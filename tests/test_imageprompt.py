@@ -304,6 +304,49 @@ class TapeV2Tests(unittest.TestCase):
             imageprompt.run_capture_cli(self.terminal(kind="product-screenshot", commands=None, size="1920x1080"))
 
 
+class CaptureGuideV2Tests(unittest.TestCase):
+    """T26: guias de captura com Pix/DSN, autoria × terceiros, HEIC e citação de kb nos avisos legais."""
+
+    def capture_cli(self, kind):
+        buf = io.StringIO()
+        with redirect_stdout(buf), redirect_stderr(io.StringIO()):
+            self.assertEqual(cli.main(["capture", kind]), 0)
+        return buf.getvalue()
+
+    def test_product_screenshot_covers_pix_dsn_and_fictitious_data(self):
+        g = kb.load("assets")["capture"]["product-screenshot"]
+        blob = json.dumps(g, ensure_ascii=False).lower()
+        for word in ("cpf/cnpj", "nome do pagador", "chave pix", "endtoendid", "copia e cola",
+                     "database_url", "dsn", "dados fictícios", "e-mails"):
+            self.assertIn(word, blob)
+        out = self.capture_cli("product-screenshot").lower()
+        for word in ("pix", "endtoendid", "database_url", "dsn", "dados fictícios"):
+            self.assertIn(word, out)
+
+    def test_person_photo_separates_the_person_from_third_parties_and_cites_heic(self):
+        g = kb.load("assets")["capture"]["person-photo"]
+        blob = json.dumps(g, ensure_ascii=False).lower()
+        for word in ("própria pessoa", "terceiros", "consentimento escrito", "heic", "jpeg",
+                     "cmp.lgpd.art8-consentimento-forma-prova"):
+            self.assertIn(word, blob)
+        out = self.capture_cli("person-photo")
+        low = out.lower()
+        for word in ("própria pessoa", "terceiros", "heic", "direito autoral"):
+            self.assertIn(word, low)
+        self.assertIn("[kb: cmp.lgpd.art8-consentimento-forma-prova]", out)
+
+    def test_every_legal_claim_cites_an_existing_kb_id(self):
+        ids = {item["id"] for item in kb.load("kb")["items"]}
+        for name, g in kb.load("assets")["capture"].items():
+            for entry in g.get("legal", []):
+                with self.subTest(capture=name):
+                    self.assertIsInstance(entry, dict)
+                    self.assertTrue(entry.get("text", "").strip())
+                    self.assertTrue(entry.get("kb"), name)
+                    for ref in entry["kb"]:
+                        self.assertIn(ref, ids, (name, ref))
+
+
 class GenerateTests(unittest.TestCase):
     def ns(self, **kw):
         base = dict(prompt="flat card", prompt_file=None, model=None, platform="linkedin", aspect_ratio=None, resolution=None, quality=None, n=1, out="out/x.png",

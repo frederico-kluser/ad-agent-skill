@@ -256,6 +256,7 @@
     "Ajuste a janela: recorte só o painel relevante (não a janela inteira), amplie o texto da interface, feche notificações e abas pessoais.",
     "Capture/exporte em escala 2x (tela de alta densidade) para sobreviver à recompressão da rede.",
     "Cubra qualquer dado pessoal ou segredo com RETÂNGULO 100% OPACO: blur e mosaico podem ser revertidos; ao exportar PDF/TIFF, achate as camadas.",
+    "Se os dados da tela forem inventados, escreva 'dados fictícios' na legenda do post (ou na própria captura).",
     "Teste no tamanho de exibição: abra no celular ou reduza a janela a ~400-600 px; se precisar de zoom, refaça (de 1920 para 600 px um rótulo de 24 px vira ~7,5 px).",
     "Escreva o alt text (fato principal primeiro) e, se fizer sentido, ofereça o texto/código também como texto."
    ],
@@ -264,9 +265,12 @@
     "macOS": "Shift+Cmd+5 ou CleanShot X (só macOS)",
     "Linux": "a ferramenta de captura do seu ambiente (não verificado nesta pesquisa)"
    },
-   "checks": [
-    "Sem chaves/tokens, e-mails, URLs internas nem dados de clientes na imagem",
-    "Recorte não é apagamento: o bug aCropalypse (CVE-2023-28303, corrigido em março/2023) deixava recuperar o trecho cortado em capturas do Snipping Tool/Snip & Sketch antigos",
+    "checks": [
+     "Sem chaves/tokens, e-mails, URLs internas nem dados de clientes na imagem",
+     "Campos de Pix a cobrir com retângulo opaco em comprovantes/checkout: CPF/CNPJ, nome do pagador, chave Pix, endToEndId e o QR code (inclusive o 'copia e cola')",
+     "Cubra DATABASE_URL/DSN e strings de conexão (host, usuário, senha) em terminais, .env e painéis de banco; e-mails, telefones e nomes de pessoas reais também saem da imagem",
+     "Dados fictícios estão marcados na legenda ('dados fictícios') e nenhum dado real de cliente foi usado, nem parcialmente mascarado",
+     "Recorte não é apagamento: o bug aCropalypse (CVE-2023-28303, corrigido em março/2023) deixava recuperar o trecho cortado em capturas do Snipping Tool/Snip & Sketch antigos",
     "Proporção e peso conforme a rede: ad.py image-check",
     "Alt text escrito"
    ],
@@ -367,7 +371,9 @@
   "person-photo": {
    "label": "Foto da pessoa (fundador/dev) para o post",
    "steps": [
-    "Obtenha ANTES o consentimento escrito da pessoa, com a finalidade (posts e anúncios da empresa) — veja os avisos legais abaixo.",
+    "Defina de quem é a foto: se for a PRÓPRIA pessoa (o fundador/dev), o consentimento dela é implícito — só confirme o uso (posts e anúncios) e a legenda.",
+    "Se a foto é de TERCEIROS (cliente, colega, convidado, plateia), obtenha ANTES consentimento escrito e para finalidade determinada; guarde o registro do consentimento (LGPD art. 8º) — veja os avisos legais abaixo.",
+    "iPhone grava HEIC por padrão: exporte como JPEG antes de ad.py strip-gps (o strip-gps atual reescreve JPEG; HEIC/AVIF não é reescrito).",
     "Luz natural suave de janela (de frente para a janela, luzes do ambiente apagadas), fundo liso e limpo a ~1-1,2 m atrás, câmera traseira do celular (orientação de blogs de retrato, nível D).",
     "Câmera na altura dos olhos ou levemente acima; evite ângulo de baixo para cima; inclinar para baixo no máximo ~15°.",
     "Prefira enquadramento vertical 4:5 para o feed e uma foto real, levemente imperfeita, a uma imagem de banco ou gerada por IA.",
@@ -378,20 +384,35 @@
     "ad.py strip-gps": "remove EXIF/GPS/XMP/IPTC de JPEG preservando a orientação",
     "ExifTool": "remoção completa de metadados (a própria documentação ressalva que não é garantida para todos os formatos)"
    },
-   "checks": [
-    "Consentimento registrado por escrito",
-    "Sem GPS/EXIF",
+    "checks": [
+     "Para terceiros: consentimento registrado por escrito, com finalidade; para a própria pessoa: uso confirmado e registrado",
+     "HEIC convertido para JPEG antes de strip-gps",
+     "Sem GPS/EXIF",
     "Sem crianças sem consentimento específico dos pais/responsável",
     "Fundo sem dados sensíveis (telas, quadros, crachás)"
    ],
-   "legal": [
-    "LGPD: foto que identifica pessoa é dado pessoal; consentimento deve ser livre, informado, inequívoco e para finalidade determinada (art. 5, 7 I e 8; por escrito deve constar em cláusula destacada, art. 8 §1) e cabe ao controlador provar (art. 8 §2).",
-    "Imagem de criança exige consentimento específico e em destaque de pelo menos um dos pais/responsável (art. 14).",
-    "Direito de imagem: Constituição art. 5 X e Código Civil art. 20. Isto não é aconselhamento jurídico; consulte um advogado em caso de dúvida."
-   ],
-   "caveats": [
-    "Luz frontal vs lateral diverge entre fontes; o enquadramento 4:5 e a superioridade da foto real sobre imagem de IA NÃO têm estudo em feeds (só NN/g 2010, em sites)."
-   ]
+    "legal": [
+     {
+      "text": "LGPD: foto que identifica pessoa é dado pessoal; o consentimento deve ser livre, informado, inequívoco e para finalidade determinada (autorização genérica é nula).",
+      "kb": ["priv.lgpd.photo-personal-data", "priv.lgpd.consent-definition", "cmp.lgpd.art8-4-finalidade-determinada"]
+     },
+     {
+      "text": "LGPD art. 8º: o consentimento deve ser comprovável (por escrito, em cláusula destacada, ou por outro meio); o ônus da prova é do controlador.",
+      "kb": ["cmp.lgpd.art8-consentimento-forma-prova"]
+     },
+     {
+      "text": "Imagem de criança exige consentimento específico e em destaque de pelo menos um dos pais/responsável legal (LGPD art. 14).",
+      "kb": ["priv.lgpd.children-art14"]
+     },
+     {
+      "text": "Direito de imagem: Constituição art. 5º, X e Código Civil art. 20; em campanha, autorização (de preferência documentada). Isto não é aconselhamento jurídico; consulte um advogado em caso de dúvida.",
+      "kb": ["cmp.imagem.cf88-art5-x", "cmp.imagem.cc-art20"]
+     }
+    ],
+    "caveats": [
+     "Luz frontal vs lateral diverge entre fontes; o enquadramento 4:5 e a superioridade da foto real sobre imagem de IA NÃO têm estudo em feeds (só NN/g 2010, em sites).",
+     "Direito autoral do fotógrafo (quem clicou a foto): NÃO verificado nesta pesquisa — não afirme que a empresa pode reutilizar a foto; confirme a licença com quem fotografou."
+    ]
   },
   "whiteboard-photo": {
    "label": "Foto de quadro branco/bancada (bastidor real)",

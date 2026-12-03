@@ -357,7 +357,12 @@ def run_capture_cli(a: Any) -> int:
         if x.get("legal"):
             L.append("")
             L.append("Privacidade/consentimento (não é aconselhamento jurídico):")
-            L += [f"  ! {c}" for c in x["legal"]]
+            for c in x["legal"]:
+                if isinstance(c, dict):
+                    refs = c.get("kb") or []
+                    L.append(f"  ! {c['text']}" + (f"  [kb: {', '.join(refs)}]" if refs else ""))
+                else:
+                    L.append(f"  ! {c}")
         if x.get("caveats"):
             L.append("")
             L.append("O que NÃO está verificado:")
