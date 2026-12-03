@@ -14,6 +14,16 @@ from .errors import AdError
 
 SEV_LABEL = {"error": "ERRO ", "warn": "AVISO", "info": "INFO "}
 VERDICT_LABEL = {"reprovado": "REPROVADO", "ajustar": "AJUSTAR", "aprovado": "APROVADO"}
+LINT_KINDS = ("post", "title", "comment", "thread", "alt")
+LINT_LANGS = ("auto", "pt", "en")
+SEVERITIES = ("info", "warn", "error")
+
+
+def _choice(value: str, allowed: tuple[str, ...], name: str) -> str:
+    """Valida um valor de opção com mensagem em português (o `choices` do argparse fala inglês)."""
+    if value not in allowed:
+        raise AdError(f"{name} inválido: {value}", hint="use: " + ", ".join(allowed))
+    return value
 
 
 # --------------------------------------------------------------------------- E/S
@@ -75,11 +85,22 @@ def _src_titles(slugs: list[str]) -> list[str]:
 def render_lint(r: dict, show_sources: bool = True, max_evidence: int = 3) -> str:
     c = r["counts"]
     st = r["stats"]
+    hidden = int(r.get("hidden") or 0)
     lines = []
     lines.append(f"LINT · {r['platform']} · {r['kind']} · idioma {r['lang']}  →  VEREDITO: {VERDICT_LABEL[r['verdict']]}  "
                  f"({c['error']} erros · {c['warn']} avisos · {c['info']} infos)")
+    if hidden:
+        lines.append(f"({hidden} achado(s) de severidade menor oculto(s) por --min-severity)")
     lines.append(f"Texto: {st['chars']} caracteres (UTF-16: {st['utf16']}; grafemas: {st['graphemes']}) · {st['words']} palavras · {st['paragraphs']} parágrafos · "
                  f"{st['sentences']['count']} frases (média {st['sentences']['mean']} palavras, CV {st['sentences']['cv']}) · {st['hashtags']} hashtags · {st['links']} links")
+    native = r.get("native") or {}
+    if native.get("posts"):
+        lines.append(f"Contagem nativa ({native.get('label', 'da plataforma')}) por post:")
+        for post in native["posts"]:
+            lines.append(f"  post {post['post']}: {post['count']}/{post['limit']}")
+    elif native.get("count") is not None:
+        limit = native.get("limit")
+        lines.append(f"Contagem: {native['count']}/{limit if limit is not None else '?'} ({native.get('label', 'da plataforma')})")
     if "fold" in r:
         f = r["fold"]
         lines.append("Dobra (o leitor vê antes do 'ver mais'):")
@@ -95,15 +116,21 @@ def render_lint(r: dict, show_sources: bool = True, max_evidence: int = 3) -> st
             lines.append(f"        Evidência: {ev}")
         used.extend(f["src"])
     if not r["findings"]:
-        lines.append("Nenhum achado.")
+        lines.append("Nenhum achado nesta severidade.")
     lines.append("")
-    lines.append("Checklist pré-publicação (10 pontos):")
-    mark = {"ok": "[ok]", "falhou": "[x] ", "manual": "[?] "}
-    for it in r["checklist"]:
-        m = mark.get(it["status"], "[~] ")
-        extra = f"  → {', '.join(it['rules'])}" if it["rules"] else ""
-        note = "  (julgamento humano/agente)" if it["status"] == "manual" else ("  (confirme manualmente / use image-check)" if it["status"].startswith("ok-parcial") else "")
-        lines.append(f"  {it['n']:>2}. {m} {it['title']}{extra}{note}")
+    if r["kind"] in ("comment", "title", "alt"):
+        lines.append(f"Checklist de post não se aplica a {r['kind']} (ele mede o post completo, não a peça isolada).")
+    else:
+        lines.append("Checklist pré-publicação (10 pontos):")
+        mark = {"ok": "[ok]", "falhou": "[falhou]", "manual": "[?]", "n/a": "[n/a]"}
+        for it in r["checklist"]:
+            m = mark.get(it["status"], "[~]")
+            extra = f"  → {', '.join(it['rules'])}" if it["rules"] else ""
+            note = "  (julgamento humano/agente)" if it["status"] == "manual" else ("  (confirme manualmente / use image-check)" if it["status"].startswith("ok-parcial") else "")
+            lines.append(f"  {it['n']:>2}. {m} {it['title']}{extra}{note}")
+    if r.get("footer"):
+        lines.append("")
+        lines.append(r["footer"])
     if show_sources and used:
         uniq = sorted(set(used))
         lines.append("")
@@ -116,10 +143,14 @@ def render_lint(r: dict, show_sources: bool = True, max_evidence: int = 3) -> st
 def cmd_lint(a: argparse.Namespace) -> int:
     from . import lint
 
+    _choice(a.kind, LINT_KINDS, "kind")
+    _choice(a.lang, LINT_LANGS, "lang")
+    _choice(a.min_severity, SEVERITIES, "min-severity")
     text = read_input(a.file, a.text)
     r = lint.lint_text(text, platform=a.platform, kind=a.kind, lang=a.lang, premium=a.premium, blueprint=a.blueprint)
     if a.min_severity != "info":
         keep = {"error": ("error",), "warn": ("error", "warn")}[a.min_severity]
+        r["hidden"] = sum(1 for f in r["findings"] if f["severity"] not in keep)
         r["findings"] = [f for f in r["findings"] if f["severity"] in keep]
     emit(r, a.json, lambda x: render_lint(x, max_evidence=a.max_evidence))
     if r["counts"]["error"]:
@@ -185,13 +216,20 @@ def render_platform(name: str, p: dict) -> str:
             parts.append(f"ideal {spec['ideal_pages'][0]}–{spec['ideal_pages'][1]} páginas")
         if spec.get("max_seconds"):
             parts.append(f"até {spec['max_seconds']} s")
+        if spec.get("max_pixels"):
+            parts.append(f"até {spec['max_pixels']:,} pixels".replace(",", "."))
+        if spec.get("max_frames"):
+            parts.append(f"até {spec['max_frames']} quadros")
         if spec.get("max_chars"):
             parts.append(f"até {spec['max_chars']} caracteres")
+        if spec.get("recommended_max_chars"):
+            parts.append(f"recomendado até {spec['recommended_max_chars']} caracteres")
         for r in spec.get("recommended", []) if isinstance(spec.get("recommended"), list) else []:
             parts.append(f"{r['name']} {r['width']}×{r['height']}")
         if spec.get("no_crop_ratio_range"):
             parts.append("sem corte entre " + " e ".join(spec["no_crop_ratio_range"]))
-        L.append(f"  {kind}: " + "; ".join(parts))
+        if parts:
+            L.append(f"  {kind}: " + "; ".join(parts))
     ev = p.get("evidence") or []
     if ev:
         L.append("  Evidência (valor · confiança · tipo · item da base):")
@@ -451,6 +489,8 @@ def cmd_capture(a: argparse.Namespace) -> int:
 def cmd_image_check(a: argparse.Namespace) -> int:
     from . import imagecheck
 
+    if a.asset:
+        _choice(a.asset, ("image", "gif", "document", "video"), "asset")
     p = kb.platform(a.platform)
     specs = dict(p.get("media", {}))
     specs["platform"] = a.platform
@@ -470,8 +510,20 @@ def cmd_image_check(a: argparse.Namespace) -> int:
 def cmd_strip_gps(a: argparse.Namespace) -> int:
     from . import imagestrip
 
-    r = imagestrip.strip_gps_jpeg(a.src, a.dst, overwrite=a.overwrite)
-    emit(r, a.json, lambda x: f"OK · removido: {', '.join(x['removed']) or 'nada'} · tinha GPS: {'sim' if x.get('had_gps') else 'não'} · orientação mantida: {x['kept_orientation']} · {x['bytes_before']} → {x['bytes_after']} bytes · {x['dst']}")
+    strip = getattr(imagestrip, "strip_gps", None)
+    if strip is not None:
+        r = strip(a.src, a.dst, overwrite=a.overwrite, drop_c2pa=getattr(a, "drop_c2pa", False))
+    else:  # compatibilidade enquanto o strip-gps v2 não chega
+        r = imagestrip.strip_gps_jpeg(a.src, a.dst, overwrite=a.overwrite)
+    def render(x):
+        line = f"OK · removido: {', '.join(x['removed']) or 'nada'} · tinha GPS: {'sim' if x.get('had_gps') else 'não'}"
+        if x.get("kept_orientation") is not None:
+            line += f" · orientação mantida: {x['kept_orientation']}"
+        c2pa = x.get("c2pa") or {}
+        if c2pa.get("present"):
+            line += f" · manifesto C2PA: {'removido' if c2pa.get('action') == 'removido' else 'preservado (use --drop-c2pa para remover)'}"
+        return line + f" · {x['bytes_before']} → {x['bytes_after']} bytes · {x['dst']}"
+    emit(r, a.json, render)
     return 0
 
 
@@ -537,11 +589,11 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("file", nargs="?", help="arquivo de texto ou '-' para stdin")
     s.add_argument("--text", help="texto inline (alternativa ao arquivo)")
     s.add_argument("--platform", "-p", default="linkedin", help="linkedin|x|hn|reddit|threads|bluesky|generic")
-    s.add_argument("--kind", "-k", default="post", choices=["post", "title", "comment", "thread", "alt"])
-    s.add_argument("--lang", default="auto", choices=["auto", "pt", "en"])
+    s.add_argument("--kind", "-k", default="post", help="post|title|comment|thread|alt")
+    s.add_argument("--lang", default="auto", help="auto|pt|en")
     s.add_argument("--premium", action="store_true", help="X Premium (post longo)")
     s.add_argument("--blueprint", "-b", help="checa a estrutura de um blueprint (ex.: show-hn, post-mortem, benchmark)")
-    s.add_argument("--min-severity", default="info", choices=["info", "warn", "error"])
+    s.add_argument("--min-severity", default="info", help="info|warn|error")
     s.add_argument("--max-evidence", type=int, default=3)
     s.add_argument("--strict", action="store_true", help="avisos também retornam exit 1")
     s.add_argument("--json", action="store_true")
@@ -659,7 +711,7 @@ def build_parser() -> argparse.ArgumentParser:
     s = sub.add_parser("image-check", help="valida arquivo de imagem/PDF/vídeo contra as specs da plataforma (dimensão, peso, GPS, C2PA, alt)")
     s.add_argument("file")
     s.add_argument("--platform", "-p", default="linkedin")
-    s.add_argument("--asset", choices=["image", "gif", "document", "video"])
+    s.add_argument("--asset", help="image|gif|document|video")
     s.add_argument("--alt")
     s.add_argument("--verbose", "-v", action="store_true")
     s.add_argument("--json", action="store_true")
@@ -669,6 +721,7 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("src")
     s.add_argument("dst")
     s.add_argument("--overwrite", action="store_true")
+    s.add_argument("--drop-c2pa", action="store_true", help="remove também o manifesto C2PA (APP11/JUMBF), que é preservado por padrão")
     s.add_argument("--json", action="store_true")
     s.set_defaults(fn=cmd_strip_gps)
 

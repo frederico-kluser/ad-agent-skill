@@ -387,6 +387,58 @@ class BrazilianNumberArgsTests(unittest.TestCase):
             self.assertNotIn("Traceback", err)
 
 
+class CliCosmeticsTests(unittest.TestCase):
+    """T03: oito defeitos de texto/saída, um teste de regressão por item (aqui os que vivem no cli.py)."""
+
+    def test_checklist_marks_are_words_not_brackets_x(self):
+        rc, out, _ = ad("lint", "--text", BAD, "--platform", "linkedin")
+        self.assertEqual(rc, 1)
+        self.assertIn("[falhou]", out)
+        self.assertNotIn("[x] ", out)
+
+    def test_checklist_is_not_printed_for_comment_title_and_alt(self):
+        for kind, text in (("comment", "Comentário curto sobre o índice composto no Postgres 16."), ("title", "Migrei o feed sem downtime"),
+                           ("alt", "Gráfico de barras: p99 caiu de 200 ms para 84 ms")):
+            rc, out, _ = ad("lint", "--text", text, "--platform", "linkedin", "--kind", kind)
+            self.assertEqual(rc, 0, (kind, out))
+            self.assertIn(f"Checklist de post não se aplica a {kind}", out, kind)
+            self.assertNotIn("Checklist pré-publicação (10 pontos)", out, kind)
+
+    def test_min_severity_reports_what_it_hid(self):
+        rc, out, _ = ad("lint", "--text", BAD, "--platform", "linkedin", "--min-severity", "error")
+        self.assertEqual(rc, 1)
+        self.assertRegex(out, r"\(\d+ achado\(s\) de severidade menor oculto\(s\)")
+        rc, out, _ = ad("lint", "--text", "Cortei a latência p99 de 200ms para 84ms com um índice composto no Postgres 16.", "--platform", "linkedin", "--min-severity", "error")
+        self.assertEqual(rc, 0)
+        self.assertIn("Nenhum achado nesta severidade.", out)
+        self.assertNotIn("Nenhum achado.", out)
+
+    def test_invalid_choice_is_a_portuguese_error(self):
+        for argv, expected in ((("lint", "--text", "x y z", "--kind", "banana"), "kind inválido: banana"),
+                               (("lint", "--text", "x y z", "--lang", "klingon"), "lang inválido: klingon"),
+                               (("lint", "--text", "x y z", "--min-severity", "fatal"), "min-severity inválido: fatal")):
+            rc, out, err = ad(*argv)
+            self.assertEqual(rc, 2, (argv, out, err))
+            self.assertIn(expected, err)
+            self.assertNotIn("invalid choice", err)
+            self.assertRegex(err, r"^Erro: .+ — Solução: .+")
+
+    def test_strip_gps_does_not_print_none_orientation(self):
+        with tempfile.TemporaryDirectory() as d:
+            src, dst = Path(d, "a.jpg"), Path(d, "b.jpg")
+            src.write_bytes(jpeg_without_gps())
+            rc, out, err = ad("strip-gps", str(src), str(dst))
+            self.assertEqual(rc, 0, out + err)
+            self.assertNotIn("None", out)
+            self.assertNotIn("orientação mantida", out)
+
+    def test_limits_has_no_empty_media_block(self):
+        for plat in ("linkedin", "reddit", "x", "threads", "bluesky"):
+            rc, out, _ = ad("limits", plat)
+            self.assertEqual(rc, 0)
+            self.assertNotRegex(out, r"(?m)^\s+(image|gif|document|video|alt_text):\s*$", plat)
+
+
 class InputEncodingTests(unittest.TestCase):
     """T05: UTF-16/BOM lido, cp1252 com aviso, binário recusado (antes viravam lixo aprovado)."""
 
