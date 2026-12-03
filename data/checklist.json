@@ -8,6 +8,9 @@
    "id": "fold",
    "title": "Teste da dobra (140 caracteres / 3 linhas)",
    "mode": "auto",
+   "platforms": [
+    "linkedin"
+   ],
    "rules": [
     "fold.blank_line",
     "fold.hook_cut",

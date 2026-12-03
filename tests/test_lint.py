@@ -170,6 +170,47 @@ class PlatformRuleTests(unittest.TestCase):
         self.assertIn("fold.blank_line", ids(lint.lint_text(vague, platform="linkedin")))
 
 
+class PlatformScopeTests(unittest.TestCase):
+    """T10: regras medidas no LinkedIn (Flypost/AuthoredUp) só valem onde foram medidas."""
+
+    TWEET = "I'm after feedback, not applause. If you run agents on a large repo: what should memory keep?"
+    NO_NUMBER = ("A latência da API caiu com um índice composto no Postgres; o time mediu antes e depois no mesmo ambiente, "
+                 "com acompanhamento em cada rodada de teste durante dois dias seguidos.")
+
+    def test_question_hook_only_considers_the_first_sentence(self):
+        # a pergunta está na SEGUNDA frase: não é abertura em pergunta
+        self.assertNotIn("hook.question", ids(lint.lint_text(self.TWEET, platform="x")))
+        self.assertNotIn("hook.question", ids(lint.lint_text(self.TWEET, platform="linkedin")))
+
+    def test_opening_question_still_flags_on_linkedin(self):
+        pt = "Vale a pena trocar índice por particionamento?\n\n" + GOOD_PT
+        en = "Should we partition this table instead?\n\n" + GOOD_EN
+        self.assertIn("hook.question", ids(lint.lint_text(pt, platform="linkedin"), "warn"))
+        self.assertIn("hook.question", ids(lint.lint_text(en, platform="linkedin"), "warn"))
+
+    def test_linkedin_only_rules_do_not_fire_on_other_platforms(self):
+        for plat in ("bluesky", "threads", "hn", "reddit"):
+            with self.subTest(platform=plat):
+                r = lint.lint_text(self.NO_NUMBER, platform=plat)
+                self.assertNotIn("voice.first_person", ids(r))
+                self.assertNotIn("hook.number", ids(r))
+        # o X continua no escopo de hook.number (Flypost + dados de fundadores no X), mas não no de 1ª pessoa
+        r = lint.lint_text(self.NO_NUMBER, platform="x")
+        self.assertIn("hook.number", ids(r))
+        self.assertNotIn("voice.first_person", ids(r))
+        self.assertIn("voice.first_person", ids(lint.lint_text(self.NO_NUMBER, platform="linkedin")))
+
+    def test_checklist_fold_item_is_na_outside_linkedin(self):
+        for text in (GOOD_PT, GOOD_EN):
+            for plat in ("x", "bluesky", "threads", "hn", "reddit"):
+                with self.subTest(platform=plat, lang=text[:12]):
+                    item = next(c for c in lint.lint_text(text, platform=plat)["checklist"] if c["n"] == 1)
+                    self.assertEqual(item["status"], "n/a")
+                    self.assertEqual(item["rules"], [])
+        item = next(c for c in lint.lint_text(GOOD_PT, platform="linkedin")["checklist"] if c["n"] == 1)
+        self.assertEqual(item["status"], "ok")
+
+
 class AccumulationTests(unittest.TestCase):
     ONE = "Cortamos o p99 de 200ms para 84ms. Vamos mergulhar nisso: o índice composto em orders(customer_id, created_at) resolveu o seq scan de 3 milhões de linhas."
 

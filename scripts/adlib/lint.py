@@ -323,7 +323,7 @@ def r_hook(ctx: Ctx) -> list[Finding]:
     first = _first_sentence(ctx)
     first_line = next((l for l in ctx.lines if l.strip()), "")
     ff = kb.fold_text(first_line)
-    if first.strip().endswith("?") or first_line.strip().endswith("?"):
+    if first.strip().endswith("?"):
         out.append(Finding("hook.question", "warn", "Abre com pergunta: na comparação intra-criador da Flypost (observacional, só criadores B2B), as reações caíram ~17% no LinkedIn.",
                            "Abra com o fato, o número ou o veredito; guarde a pergunta para um fecho técnico específico.", [first_line[:120]], src=src))
     if re.match(r"\s*(opiniao (impopular|polemica)|unpopular opinion|hot take|controversial opinion|polemica:)", ff):
@@ -957,8 +957,8 @@ def r_blueprint(ctx: Ctx) -> list[Finding]:
 # --------------------------------------------------------------------------- orquestração
 
 
-def _checklist_items() -> list[tuple[int, str, list[str], str]]:
-    return [(i["n"], i["title"], i["rules"], i["mode"]) for i in kb.load("checklist")["items"]]
+def _checklist_items() -> list[tuple[int, str, list[str], str, list[str]]]:
+    return [(i["n"], i["title"], i["rules"], i["mode"], i.get("platforms") or []) for i in kb.load("checklist")["items"]]
 
 
 def _build_ctx(text: str, platform: str, kind: str, lang: str, premium: bool, blueprint: str | None) -> Ctx:
@@ -1058,6 +1058,9 @@ def lint_text(text: str, platform: str = "linkedin", kind: str = "post", lang: s
     findings: list[Finding] = []
     for _rid, fn in RULES:
         findings.extend(fn(ctx))
+    # Escopo por plataforma: regras medidas numa rede não valem nas outras (data/lint_config.json → rule_scope).
+    scope = ctx.cfg.get("rule_scope", {})
+    findings = [f for f in findings if not (f.id in scope and ctx.platform not in scope[f.id])]
     findings.extend(_accumulation(findings, ctx))
     for f in findings:
         f.grade = f.grade or GRADES.get(f.id, "")
@@ -1067,7 +1070,10 @@ def lint_text(text: str, platform: str = "linkedin", kind: str = "post", lang: s
     verdict = "reprovado" if counts["error"] else "ajustar" if counts["warn"] else "aprovado"
     ids = {f.id for f in findings}
     checklist = []
-    for n, title, rule_ids, mode in _checklist_items():
+    for n, title, rule_ids, mode, platforms in _checklist_items():
+        if platforms and ctx.platform not in platforms:
+            checklist.append({"n": n, "title": title, "status": "n/a", "rules": [], "mode": mode})
+            continue
         failed = sorted(i for i in ids if any(i == r or i.startswith(r + ".") for r in rule_ids) and any(f.id == i and f.severity in ("error", "warn") for f in findings))
         if mode == "manual":
             status = "manual"

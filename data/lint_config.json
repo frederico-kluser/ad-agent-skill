@@ -1,5 +1,23 @@
 {
  "version": 2,
+ "rule_scope": {
+  "hook.question": [
+   "linkedin"
+  ],
+  "hook.number": [
+   "linkedin",
+   "x"
+  ],
+  "voice.first_person": [
+   "linkedin"
+  ],
+  "fold.blank_line": [
+   "linkedin"
+  ],
+  "fold.hook_cut": [
+   "linkedin"
+  ]
+ },
  "thresholds": {
   "hook_number_chars": 140,
   "unicode_bold_warn_ratio": 0.2,
