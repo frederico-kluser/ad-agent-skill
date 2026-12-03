@@ -131,7 +131,7 @@ injeção de prompts, auditoria de lacunas e revisão adversarial) e guardou só
   `estimativa-de-fornecedor`, `opiniao`, `pratica` ou `inferencia`, com confiança (`alta` a `muito-baixa`),
   `verified_on` (03/12/2026) e `volatility`. `python scripts/ad.py kb stale` lista o que venceu.
 
-> **Limites honestos.** Esta é a v1: o que ainda falta (linter, imagens, planejador, pesquisa) está em [docs/DEBITO_TECNICO.md](docs/DEBITO_TECNICO.md). Regras de rede mudam (X Premium e Bluesky mudaram 4 vezes em 2026): reconfirme antes de publicar.
+> **Limites honestos.** Esta é a v0.1 (SemVer pré-1.0): o que ainda falta (linter, imagens, planejador, pesquisa) está em [docs/DEBITO_TECNICO.md](docs/DEBITO_TECNICO.md). Regras de rede mudam (X Premium e Bluesky mudaram 4 vezes em 2026): reconfirme antes de publicar.
 > Faixas de resultado de fornecedores e agências são estimativas, não benchmarks oficiais. O linter mede **forma**, não
 > verdade nem autoria. A conformidade legal é orientação, **não aconselhamento jurídico**.
 
