@@ -1,0 +1,155 @@
+{
+ "verificador": "V2-P3B05",
+ "pass": 3,
+ "batch": 5,
+ "registros": [
+  {
+   "id": "x.reach.official-reply-priority",
+   "veredito": "confirmada",
+   "evidencia": "Basic: ...reply prioritization... Premium: ...larger reply prioritization... Premium+: ...largest reply prioritization...",
+   "metodo": "web_fetch",
+   "url_lida": "https://web.archive.org/web/20261203110904/https://help.x.com/en/using-x/x-premium",
+   "nota": "help.x.com devolveu HTTP 404 no fetch direto (2 tentativas); lido no snapshot Wayback de 2026-12-03. A página não publica multiplicadores de alcance e diz que a X está 'testing the levels' de priorização de assinantes; 'única declaração oficial achada' é assertiva de busca do manual, não do texto."
+  },
+  {
+   "id": "alt.bluesky.adocao.independente",
+   "veredito": "confirmada",
+   "evidencia": "I collected 2,851,876 skeets containing at least one image between July 14 and July 21, 2025 ... Actually, 19.9% ... 2019: only 0.1% of image tweets had image descriptions",
+   "metodo": "web_fetch",
+   "url_lida": "https://digitalseams.com/blog/image-descriptions-on-bluesky",
+   "nota": "19,9% é a variante 'AT-URIs-with-captions / unique AT-URIs, excluding bots' (a página também lista 18,6%, 20,0% e 21,5%); o texto arredonda para 19% e afirma que 80% dos posts com imagem não têm descrição."
+  },
+  {
+   "id": "ch.alura.podcast-network-q29c",
+   "veredito": "confirmada",
+   "evidencia": "Conecte-se aos podcasts da Alura, da FIAP e da PM3 que, juntas, formam o maior ecossistema de ensino tech do Brasil.",
+   "metodo": "urllib",
+   "url_lida": "https://www.alura.com.br/bf-FH-LUIZ/podcasts",
+   "nota": "A página lista os 8 shows do brief: Hipsters Ponto Talks, Hipsters Ponto Tech, Like A Boss, Dev sem Fronteiras, IA Sob Controle, Mesa de Produto, Decode, FIAPCast. O extrator de fetch trouxe só o topo; o HTML cru (urllib) trouxe a lista. 'Maior ecossistema...' é autodeclaração da própria rede."
+  },
+  {
+   "id": "bsky.img.size-api-reject-unconfirmed",
+   "veredito": "parcial",
+   "evidencia": "CDNs may serve transformed (resized, transcoded, etc) versions of the original blob.",
+   "valor_correto": "A página citada sustenta só o CDN. 'maxSize: 2000000' e a citação 'lexicon validation has not always included blob size validation' estão no GitHub discussion #4832 (bnewbold, 7/abr/2026, 1 MB → 2 MB); 'compressImage em toda imagem' não foi verificado em fonte lida.",
+   "metodo": "web_fetch",
+   "url_lida": "https://atproto.com/guides/images-and-video + https://github.com/bluesky-social/atproto/discussions/4832",
+   "nota": "O snapshot Wayback de 2026-12-03 do guia termina em 'Blob objects' e também não traz maxSize/compressImage: o guia não é a fonte desses pontos."
+  },
+  {
+   "id": "li.hashtags.flypost-faixas-reacoes",
+   "veredito": "confirmada",
+   "evidencia": "1–2 hashtags | 1.00× | No change | 907 | 51%; 3–5 hashtags | 0.92× | −8% | 971 | 44%; 6+ hashtags | 0.94× | −6% | 699 | 45%; 'About a third of posts still use them.'",
+   "metodo": "web_fetch",
+   "url_lida": "https://www.flypost.io/learn/linkedin-algorithm-study-data",
+   "nota": "Tabela 'Ten tactics that failed' da rodada de out/2026; amostras e '% que se beneficiou' batem (51%, 44%, 45%)."
+  },
+  {
+   "id": "li.cta.comment-keyword-minus24",
+   "veredito": "confirmada",
+   "evidencia": "Before July those posts earned about 13% more reactions ... Since July they earn about 24% fewer, and only 36% of the people still using them came out ahead. (120 creators)",
+   "metodo": "web_fetch",
+   "url_lida": "https://www.flypost.io/learn/linkedin-algorithm-study-data + https://magicpost.in/it/studi/engagement-bait-linkedin",
+   "nota": "Parte MagicPost lida no estudo dele (684.000 posts; 'Prima +9% ... Dopo −52% dal 27 luglio 2026'); a Flypost só diz 'roughly half of them'. Números compatíveis."
+  },
+  {
+   "id": "li.style.flypost-concrete-detail-15pct",
+   "veredito": "confirmada",
+   "evidencia": "Include a concrete detail | 1.15× | +15% | 1,000 | 62% ... 'a real number, a named company or tool, a specific example, earned about 15% more'",
+   "metodo": "web_fetch",
+   "url_lida": "https://www.flypost.io/learn/linkedin-algorithm-study-data",
+   "nota": "Tática nova da rodada de outubro, medida em 83.185 posts de abr–set/2026 lidos por IA."
+  },
+  {
+   "id": "fmt.linkedin.flypost-image-35",
+   "veredito": "confirmada",
+   "evidencia": "Attach an image | 1.35× | +35% | 1,047 | 73% ... 'It worked for 73% of the 1,047 creators we could test this way, in every region and at every audience size'",
+   "metodo": "web_fetch",
+   "url_lida": "https://www.flypost.io/learn/linkedin-algorithm-study-data",
+   "nota": "Em julho o número era 33% ('so it has held steady')."
+  },
+  {
+   "id": "li.hashtags.obsoleta-bloco-generico",
+   "veredito": "parcial",
+   "evidencia": "3–5 hashtags | 0.92× | −8% | 971 | 44%; 6+ hashtags | 0.94× | −6% | 699 | 45%",
+   "valor_correto": "A pior faixa é 3–5 hashtags (−8%), não 6+ (−6%). O resto confere: 3+ = −6% a −8%; 1–2 = 1,00× (sem mudança); Sprout (guia de mai/2026) e Hootsuite recomendam 3–5 sem citar dados.",
+   "metodo": "web_fetch",
+   "url_lida": "https://www.flypost.io/learn/linkedin-algorithm-study-data",
+   "nota": "A data 'mai/2026' é do guia da Sprout; a Flypost cita o guia de algoritmo da Hootsuite como jul/2026 em outra seção."
+  },
+  {
+   "id": "hook.flypost-opening-question-and-you",
+   "veredito": "confirmada",
+   "evidencia": "'17% down, the worst opener we tested. Only 31% of creators benefited.' (685 creators) ... Write at the reader ('you') | 0.90× | −10% | 1,382 | 35%",
+   "metodo": "web_fetch",
+   "url_lida": "https://www.flypost.io/learn/linkedin-algorithm-study-data",
+   "nota": "O recorte '>400 criadores' é inferência consistente com a tabela: as táticas piores que −17% têm amostras menores (polls 47, comment keyword 120)."
+  },
+  {
+   "id": "hook.flypost-number-first-line-8pct",
+   "veredito": "confirmada",
+   "evidencia": "a first line containing a number earned about 8% more reactions, across 1,772 creators. Making the number the very first word did nothing reliable (288 creators).",
+   "metodo": "web_fetch",
+   "url_lida": "https://www.flypost.io/learn/linkedin-algorithm-study-data",
+   "nota": "MagicPost: '35 median against 26' curtidas; a Flypost ressalva que a comparação deles é entre autores, então parte da diferença mede quem escreve ganchos com número."
+  },
+  {
+   "id": "li.style.flypost-generic-advice-minus13",
+   "veredito": "confirmada",
+   "evidencia": "posts with neither a story nor a detail, the generic advice that fills most feeds, earned about 13% less",
+   "metodo": "web_fetch",
+   "url_lida": "https://www.flypost.io/learn/linkedin-algorithm-study-data + https://magicpost.in/pt-br/blog/posts-de-ia-menos-engajamento-linkedin",
+   "nota": "MagicPost (estudo AI slop): '40.937 posts, 660 criadores ... passaram de 13% para 23% abaixo da média de posts de seus autores' desde 27/jul/2026 — números que não estão na página da Flypost."
+  },
+  {
+   "id": "li.links.roth-no-algorithm-link-rule",
+   "veredito": "parcial",
+   "evidencia": "Daniel Roth, LinkedIn's VP of Content and Editor in Chief, said in an October 2026 comment on Amanda Natividad's post about this study that 'we don't have anything in the algo about links.'",
+   "valor_correto": "A citação e a explicação (quem clica sai para ler e não reage) constam da Flypost, atribuídas a um comentário na publicação de Amanda Natividad. A atribuição a 'Emily Groch' não foi localizada em fonte lida.",
+   "metodo": "web_fetch",
+   "url_lida": "https://www.flypost.io/learn/linkedin-algorithm-study-data",
+   "nota": "A Flypost acrescenta que posts com link tendem a ser mais promocionais e que os dados não separam os dois efeitos."
+  },
+  {
+   "id": "media.linkedin.flypost-image-content-unknown",
+   "veredito": "confirmada",
+   "evidencia": "Our data tells us whether a post had an image, not what was in it. ... A screenshot, a photo of the thing you're describing, or a plain chart all clear that bar.",
+   "metodo": "web_fetch",
+   "url_lida": "https://www.flypost.io/learn/linkedin-algorithm-study-data",
+   "nota": "'Imagem única relevante' não é medido; a sugestão de print/foto/gráfico é opinião prática do fornecedor, como o brief classifica."
+  },
+  {
+   "id": "li.cta.flypost-end-question-minus7",
+   "veredito": "confirmada",
+   "evidencia": "End with a question | 0.93× | −7% | 924 | 41% ... 'the typical change was about half an extra comment and about 7% fewer reactions'",
+   "metodo": "web_fetch",
+   "url_lida": "https://www.flypost.io/learn/linkedin-algorithm-study-data + https://magicpost.in/it/studi/engagement-bait-linkedin",
+   "nota": "MagicPost: a 'domanda finale' 'non si è mossa: il 4% sotto un post medio' — coerente com 'mesmo nível da média'; a ressalva do brief sobre a métrica exata procede."
+  },
+  {
+   "id": "li.hashtags.flypost-observacional-reacoes",
+   "veredito": "confirmada",
+   "evidencia": "someone's hashtag posts can still differ from their other posts in topic or format. ... We measured reactions and comments only. We never measured impressions.",
+   "metodo": "web_fetch",
+   "url_lida": "https://www.flypost.io/learn/linkedin-algorithm-study-data",
+   "nota": "Estudo intra-criador, sem randomização, de uma empresa de ferramentas de escrita; usa medianas e exclui reposts."
+  },
+  {
+   "id": "li.length.flypost-intra-creator",
+   "veredito": "parcial",
+   "evidencia": "the same person's long posts (1,500 characters or more) earned about 14% more than their own short ones (under 500), in the same format ... most of that turned out to be long posts carrying images",
+   "valor_correto": "Rodada de out/2026: +14% (o +13% é de jul/2026). No só-texto, a página de out/2026 relata 153 criadores e 'a small bump', enquanto 121 criadores e 48%×52% são da rodada de jul/2026 (post de Sam Cassman, ago/2026). As imagens explicam o gap bruto, não os +14% (que já é 'in the same format').",
+   "metodo": "web_fetch",
+   "url_lida": "https://www.flypost.io/learn/linkedin-algorithm-study-data + https://www.linkedin.com/posts/sam-cassman-a5837847_at-flypost-we-tested-the-commonly-touted-activity-7490649306920763392--N4t",
+   "nota": "'Post típico ≈1.000 caracteres' e 'sem número mágico' conferem na página."
+  },
+  {
+   "id": "li.links.flypost-13pct-observational",
+   "veredito": "confirmada",
+   "evidencia": "the same person's posts with a link got about 13% fewer reactions ... A post that is mainly a link share, a headline and a URL, does clearly worse: about 11% down",
+   "metodo": "web_fetch",
+   "url_lida": "https://www.flypost.io/learn/linkedin-algorithm-study-data",
+   "nota": "Metodologia confere: 116.000+ posts de 2.400+ criadores, out/2025–set/2026, reposts excluídos, reações (não impressões), intra-autor, observacional."
+  }
+ ]
+}

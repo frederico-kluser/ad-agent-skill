@@ -1,0 +1,107 @@
+{
+  "verificador": "V2-P3B12",
+  "pass": 3,
+  "batch": 12,
+  "registros": [
+    {
+      "id": "x.rank.diversity-formula",
+      "veredito": "confirmada",
+      "evidencia": "multiplier(position) = (1 - floor) × decay^position + floor",
+      "metodo": "web_fetch",
+      "url_lida": "https://raw.githubusercontent.com/richeshgupta/x-algorithm-docs/main/07-scoring-and-ranking.md",
+      "nota": "O doc citado traz a fórmula literal e exemplos com decay=0,5; porém sua tabela de exemplo usa floor=0,1 (2º ×0,55). O floor 0,25 vem dos defaults oficiais lidos via busca: ScoredTweetsParam.scala (twitter/the-algorithm) — AuthorDiversityDecayFactor default 0.5 e AuthorDiversityFloor default 0.25; leitura independente de 14/08/2026 confirma 0,5/0,25 e 2º post = 62,5%. Não existe corte fixo de 0,5: o código aplica decaimento multiplicativo ao weighted_score."
+    },
+    {
+      "id": "img.openrouter.prices",
+      "veredito": "parcial",
+      "evidencia": "Pricing is $0.15 per 1K/2K output image and $0.33 per 4K output image.",
+      "valor_correto": "Confirmados: Seedream 4.5 US$ 0,04 por imagem, qualquer tamanho ('Pricing is $0.04 per output image, regardless of size'); Riverflow V2 Pro US$ 0,15 (1K/2K) e US$ 0,33 (4K), font_inputs US$ 0,03 por fonte, máx. 2. NÃO confirmado: openai/gpt-image-2 a US$ 0,006 (prompt curto) e US$ 0,0135 (longo) — a API da OpenRouter só publica preço por token (prompt 0,000008; image_output 0,00003) e a página /openai/gpt-image-2 devolve a descrição do GPT-5.3-Codex. 'Acertou o texto' não é verificável numa fonte de preço.",
+      "metodo": "web_fetch",
+      "url_lida": "https://openrouter.ai/sourceful/riverflow-v2-pro",
+      "nota": "Também lidas /bytedance-seed/seedream-4.5 e /api/v1/models/openai/gpt-image-2/endpoints; a coleta de imagens não renderiza os cartões de preço dos 12 modelos."
+    },
+    {
+      "id": "img.openrouter.top-models-slugs",
+      "veredito": "parcial",
+      "evidencia": "The current top models are Nano Banana 2.1, Nano Banana 2 (Gemini 3.1 Flash Image), and GPT Image 2.5 Sunburst.",
+      "valor_correto": "Em 03/12/2026 a coleção nomeia Nano Banana 2.1, Nano Banana 2 (Gemini 3.1 Flash Image) e GPT Image 2.5 Sunburst — 'Seedream 5.0 Flash' NÃO aparece. Dos slugs, seedream-4.5, riverflow-v2-pro e flux.2-klein-4b resolvem como modelos de imagem; openai/gpt-image-2 existe na API (id 'openai/gpt-image-2', 'OpenAI: GPT Image 2', text+image->image), mas a página HTML devolve descrição do GPT-5.3-Codex.",
+      "metodo": "web_fetch",
+      "url_lida": "https://openrouter.ai/collections/image-models",
+      "nota": "A lista é rotativa (o snapshot do brief é de 08/09/2026); a diferença do top-3 pode ser rotação, mas o nome 'Seedream 5.0 Flash' não se sustenta na página de hoje."
+    },
+    {
+      "id": "li.rank.360brew-paper-150b",
+      "veredito": "confirmada",
+      "evidencia": "We introduce our research pre-production model, 360Brew V1.0, a 150B parameter, decoder-only model that has been trained and fine-tuned on LinkedIn's data and tasks.",
+      "metodo": "web_fetch",
+      "url_lida": "https://arxiv.org/abs/2501.16450",
+      "nota": "'[Submitted on 27 Jan 2025 (v1), last revised 23 Aug 2025 (this version, v4)]' — data confere. Texto completo lido no espelho ar5iv (150B, decoder-only, Mixtral 8x22, dados/tarefas do LinkedIn). Atenção: o paper foi RETIRADO ('This paper has been withdrawn by Hamed Firooz'; nota do admin do arXiv sobre licença) e o ar5iv é espelho, não o registro vivo."
+    },
+    {
+      "id": "priv.exif.location-off-howto",
+      "veredito": "confirmada",
+      "evidencia": "前往“设置” >“隐私与安全性”>“定位服务”>“相机”，然后轻点“永不”。",
+      "metodo": "web_fetch",
+      "url_lida": "https://support.apple.com/guide/personal-safety/manage-location-metadata-in-photos-ips0d7a5df82/web",
+      "nota": "Página servida em chinês (mesmo guia, '发布日期: 2026年9月'). Confere os três pontos: metadados só são coletados se a Câmera puder acessar Serviços de Localização (Ajustes > Privacidade e Segurança > Serviços de Localização > Câmera > Nunca); ao compartilhar, Opções > desligar 'Localização'; e no Fotos do Mac, 'Imagem > Localização' > 'Ocultar Localização' (ou 'Restaurar Localização Original')."
+    },
+    {
+      "id": "cmp.aiact.escopo-sem-retroatividade-open-source",
+      "veredito": "parcial",
+      "evidencia": "Content generated prior to 2 August 2026 does not need to be labelled retroactively. Nonetheless, the Commission encourages relevant deployers to do so, where possible",
+      "valor_correto": "Confirmada só a 1ª metade (sem rotulagem retroativa; só encorajada 'where possible'). O FAQ citado NÃO trata de código aberto e não há URL da FLI no brief; a frase atribuída à FLI não foi verificada. Indício na mesma direção: as Orientações da Comissão sobre o art. 50 (OJ C/2026/6005, §2.4.3) dizem que sistemas sob licença livre/aberta ficam fora do AI Act 'salvo' se sujeitos ao art. 50 — o art. 50 alcança quem está no seu escopo, mas isso não confirma a formulação da FLI.",
+      "metodo": "web_fetch",
+      "url_lida": "https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act",
+      "nota": "O FAQ também registra a carência: para sistemas já no mercado antes de 02/08/2026, a marcação/detecção do art. 50(2) só é exigida a partir de 02/12/2026."
+    },
+    {
+      "id": "cmp.aiact.deepfake-definicao-excecao-artistica",
+      "veredito": "confirmada",
+      "evidencia": "AI-generated or manipulated image, audio or video content that resembles existing persons, objects, places, entities or events and would falsely appear to a person to be authentic or truthful.",
+      "metodo": "web_fetch",
+      "url_lida": "https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act",
+      "nota": "Exceção artística literal: 'Some deepfakes are part of evidently artistic, creative, satirical, fictional or analogous works or programmes. For these, the transparency obligation is limited to the disclosure of the deepfake content in an appropriate manner that does not hamper the display or enjoyment of the work.' O FAQ detalha 3 critérios cumulativos (resemblance, existing, false appearance)."
+    },
+    {
+      "id": "bsky.links.client-shortening",
+      "veredito": "confirmada",
+      "evidencia": "const path = (urlp.pathname === '/' ? '' : urlp.pathname) + urlp.search + urlp.hash; if (path.length > 15) return urlp.host + path.slice(0, 13) + '...'",
+      "metodo": "web_fetch",
+      "url_lida": "https://raw.githubusercontent.com/bluesky-social/social-app/main/src/lib/strings/url-helpers.ts",
+      "nota": "shortenLinks (rich-text-manip.ts) troca o texto pelo retorno de toShortUrl e reescreve apenas facet.index; a feature #link mantém a URL completa no campo uri. O limite de 300 graphemes não está no index.ts citado: vem do lexicon app.bsky.feed.post (300 graphemes / 3000 bytes UTF-8; erro 'Record/text must not be longer than 300 graphemes')."
+    },
+    {
+      "id": "cmp.gdpr.art7-consentimento",
+      "veredito": "confirmada",
+      "evidencia": "Where processing is based on consent, the controller shall be able to demonstrate that the data subject has consented to processing of his or her personal data.",
+      "metodo": "web_fetch",
+      "url_lida": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679",
+      "nota": "Art. 7(2) 'clearly distinguishable ... intelligible and easily accessible form, using clear and plain language'; 7(3) 'It shall be as easy to withdraw as to give consent'; 7(4) desempenho de contrato/serviço condicionado a consentimento para dados não necessários pesa contra a liberdade. Texto do JO L 119/1, 4.5.2016."
+    },
+    {
+      "id": "cmp.gdpr.art6-base-legal",
+      "veredito": "confirmada",
+      "evidencia": "Point (f) of the first subparagraph shall not apply to processing carried out by public authorities in the performance of their tasks.",
+      "metodo": "web_fetch",
+      "url_lida": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679",
+      "nota": "Art. 6(1)(a)-(f) conferem um a um (consentimento, contrato, obrigação legal, interesses vitais, tarefa pública, interesses legítimos); (f) ressalva 'except where such interests are overridden by the interests or fundamental rights and freedoms of the data subject'. O fetch cortou após o art. 20, mas arts. 6 e 7 foram lidos integralmente."
+    },
+    {
+      "id": "paid.google-search.metadata-b2b-2025-q31c",
+      "veredito": "confirmada",
+      "evidencia": "Google Ads | 56 | 6.33% | $9.76 | $617.91 | 1.9% | $524",
+      "metodo": "web_fetch",
+      "url_lida": "https://metadata.io/b2b-advertising-benchmarks",
+      "nota": "Os números batem exatamente (CTR 6,33%, CPC US$ 9,76, CPM US$ 617,91, clique→lead 1,9%, CPL US$ 524, n=56), MAS não estão no URL do brief (localiq.com/blog/search-advertising-benchmarks): vêm da Metadata (153 anunciantes B2B, gasto 2025, método e CSV publicados). A fonte/URL do item deve ser corrigida para metadata.io. A tese de CPM não comparável também é da Metadata: 'a search impression and a feed impression are not the same unit'."
+    },
+    {
+      "id": "paid.google-search.wordstream-2026-all-industries-q31c",
+      "veredito": "parcial",
+      "evidencia": "The average CTR for search advertising in 2026 across industries is 6.64%.",
+      "valor_correto": "Confirmados os quatro números: CTR 6,64%, CPC US$ 5,42, CVR 8,18%, CPL US$ 66,69 (média de todas as indústrias; tabelas com 23 setores, Google + Microsoft Ads). NÃO constam no artigo: '13.000+ campanhas' (o texto diz apenas 'thousands of our customers' campaigns'), a janela 'abr/2025–mar/2026' e a 'edição 2025: CVR 7,52%'.",
+      "metodo": "web_fetch",
+      "url_lida": "https://localiq.com/blog/search-advertising-benchmarks",
+      "nota": "'Não é recorte de software/tecnologia' está correto: não há linha Software/Technology nas tabelas (só 'Business Services', 'Industrial & Commercial' etc.)."
+    }
+  ]
+}

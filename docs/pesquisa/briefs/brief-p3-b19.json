@@ -1,0 +1,214 @@
+{
+ "pass": 3,
+ "batch": 19,
+ "total": 18,
+ "sources": [
+  "buffer-com-resources-social-media-metrics",
+  "buffer-com-resources-state-of-social-media-engagement-2026",
+  "help-x-com-en-using-x-write-image-descriptions",
+  "raw-githubusercontent-com-xai-org-x-algorithm-main-docs-bidirectional-boost-chan",
+  "raw-githubusercontent-com-xai-org-x-algorithm-main-home-mixer-params-param-rs",
+  "reddit-com-r-selfhosted-comments-1x6ywou-new-project-megathread-week-of-15-oct-2",
+  "redditinc-com-policies-user-agreement"
+ ],
+ "items": [
+  {
+   "id": "fmt.buffer.link-not-always-last",
+   "claim": "Link externo fica por último só em Threads (2,34%) e X (2,25%). No LinkedIn o texto puro (3,18%) fica abaixo do link (3,81%); no Bluesky link e texto empatam (mediana de 3 interações). Buffer, dados de 2025, publicado em 5/mar/2026.",
+   "value": "LinkedIn: texto 3,18% < link 3,81%",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "buffer-com-resources-state-of-social-media-engagement-2026",
+   "fonte_titulo": "The State of Social Media Engagement in 2026: 52M+ Posts Analyzed",
+   "nivel": "B",
+   "url": "https://buffer.com/resources/state-of-social-media-engagement-2026/"
+  },
+  {
+   "id": "fmt.linkedin.carousel-lead-unstable",
+   "claim": "No LinkedIn, tratar carrossel/PDF e multi-imagem como empatados no topo, ambos acima de imagem única e texto. O líder do Socialinsider muda: 2024 multi-imagem 6,60% > documento 6,10%; 2025 documento 7,00% > 6,45%; 2º tri/2026 multi-imagem 6,90% > documento 6,60%.",
+   "value": "documento ≈ multi-imagem > imagem única > texto",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "buffer-com-resources-state-of-social-media-engagement-2026",
+   "fonte_titulo": "The State of Social Media Engagement in 2026: 52M+ Posts Analyzed",
+   "nivel": "B",
+   "url": "https://buffer.com/resources/state-of-social-media-engagement-2026/"
+  },
+  {
+   "id": "fmt.buffer.year-label",
+   "claim": "As medianas por formato da Buffer vêm de dados de 2025 (coleta de jan/2024 a dez/2025), publicadas em 5/mar/2026. Rotular 'Buffer, dados de 2025 (publicado em mar/2026)'.",
+   "value": "dados de 2025",
+   "tipo": "estudo-observacional",
+   "confianca": "alta",
+   "fonte": "buffer-com-resources-state-of-social-media-engagement-2026",
+   "fonte_titulo": "The State of Social Media Engagement in 2026: 52M+ Posts Analyzed",
+   "nivel": "B",
+   "url": "https://buffer.com/resources/state-of-social-media-engagement-2026/"
+  },
+  {
+   "id": "th.fmt.buffer-engagement-by-format",
+   "claim": "Buffer (2025, mediana da taxa de engajamento no Threads): vídeo 5,55%; imagem 4,55%; texto 2,79%; link 2,34%. Posts com link ficam em último entre os quatro formatos; fonte única de analytics, correlação e não prova de penalidade.",
+   "value": "vídeo 5,55 / imagem 4,55 / texto 2,79 / link 2,34 (%)",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "buffer-com-resources-state-of-social-media-engagement-2026",
+   "fonte_titulo": "The State of Social Media Engagement in 2026: 52M+ Posts Analyzed",
+   "nivel": "B",
+   "url": "https://buffer.com/resources/state-of-social-media-engagement-2026/"
+  },
+  {
+   "id": "th.measurement.buffer-engagement-definition",
+   "claim": "No Buffer, a taxa de engajamento = engajamentos ÷ alcance (contas únicas que viram o post); sem alcance, usa-se o equivalente mais próximo (impressões ou views). No Threads, engajamentos = curtidas + reposts + respostas + citações.",
+   "value": "engajamentos ÷ alcance",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "buffer-com-resources-state-of-social-media-engagement-2026",
+   "fonte_titulo": "The State of Social Media Engagement in 2026: 52M+ Posts Analyzed",
+   "nivel": "B",
+   "url": "https://buffer.com/resources/state-of-social-media-engagement-2026/"
+  },
+  {
+   "id": "fmt.x.ordinal-text-reach",
+   "claim": "Ordinal (X): posts só de texto têm média de 35.975 impressões contra 18.334 dos posts com imagem (quase o dobro de alcance), mas a imagem converte maior parcela de quem alcança. Resumo da Ordinal: alcance = texto; interação por visualização = imagem.",
+   "value": "35.975 vs 18.334 impressões",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "buffer-com-resources-state-of-social-media-engagement-2026",
+   "fonte_titulo": "The State of Social Media Engagement in 2026: 52M+ Posts Analyzed",
+   "nivel": "B",
+   "url": "https://buffer.com/resources/state-of-social-media-engagement-2026/"
+  },
+  {
+   "id": "cmp.reddit.automacao-termos",
+   "claim": "Contrato do Usuário do Reddit: é proibido usar os serviços de modo automatizado (inclusive bots) que interfira, desative, perturbe ou sobrecarregue o serviço; coleta automatizada de dados só como permitido nos termos ou no robots.txt. Não é uma proibição de toda automação.",
+   "value": "automação que interfere/sobrecarrega: proibida",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "redditinc-com-policies-user-agreement",
+   "fonte_titulo": "Reddit User Agreement (automação e coleta de dados)",
+   "nivel": "A",
+   "url": "https://www.redditinc.com/policies/user-agreement"
+  },
+  {
+   "id": "x.w26.defaults-sync-volatility",
+   "claim": "Segundo o README, scripts de cron ajustam os defaults do param.rs para os valores de produção. Favorite era 0,5 no diff de 13/jul/2026 e é 0,708 em 03/12/2026; o boost de reply bidirecional caiu de 20 para 15 em 24/jul/2026. Datar todo peso citado.",
+   "value": "Favorite 0,5 → 0,708; boost 20 → 15",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "raw-githubusercontent-com-xai-org-x-algorithm-main-docs-bidirectional-boost-chan",
+   "fonte_titulo": "Example algorithm diff: bidirectional follow boost (docs/BIDIRECTIONAL_BOOST_CHANGE.md)",
+   "nivel": "A",
+   "url": "https://raw.githubusercontent.com/xai-org/x-algorithm/main/docs/BIDIRECTIONAL_BOOST_CHANGE.md"
+  },
+  {
+   "id": "x.w26.asymmetry-ratios",
+   "claim": "Com Favorite 0,708 (03/12/2026): Reply, Quote e ShareViaDM ≈ 7,1× like; FollowAuthor ≈ 5,7×; ShareViaCopyLink ≈ 28,2×. Negativos: Report ≈ −330,5×; Mute ≈ −83,1×; NotInterested ≈ −78,7×; Block ≈ −44,1×. Cálculo próprio sobre param.rs.",
+   "value": "Reply ≈7,1× like; ShareViaCopyLink ≈28,2×; Report ≈−330,5×",
+   "tipo": "codigo-aberto",
+   "confianca": "alta",
+   "fonte": "raw-githubusercontent-com-xai-org-x-algorithm-main-docs-bidirectional-boost-chan",
+   "fonte_titulo": "Example algorithm diff: bidirectional follow boost (docs/BIDIRECTIONAL_BOOST_CHANGE.md)",
+   "nivel": "A",
+   "url": "https://raw.githubusercontent.com/xai-org/x-algorithm/main/docs/BIDIRECTIONAL_BOOST_CHANGE.md"
+  },
+  {
+   "id": "x.w26.bidirectional-boost-history",
+   "claim": "Em 13/jul/2026, após teste A/B (valores 5, 10, 15 e 20; maioria dos usuários em 0), o boost de reply bidirecional de 20 foi lançado a muitos usuários; em 24/jul/2026 caiu para 15 (param.rs 20,0 → 15,0). Em 03/12/2026 vale 15,0; o boost de dwell é 0,0.",
+   "value": "13/jul/2026: 20; 24/jul/2026: 15; 03/12/2026: 15,0",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "raw-githubusercontent-com-xai-org-x-algorithm-main-docs-bidirectional-boost-chan",
+   "fonte_titulo": "Example algorithm diff: bidirectional follow boost (docs/BIDIRECTIONAL_BOOST_CHANGE.md)",
+   "nivel": "A",
+   "url": "https://raw.githubusercontent.com/xai-org/x-algorithm/main/docs/BIDIRECTIONAL_BOOST_CHANGE.md"
+  },
+  {
+   "id": "med.buffer.denominator-ambiguous",
+   "claim": "Na Buffer (relatório de 5/mar/2026) a taxa é engajamentos ÷ alcance, com impressões/views como substituto: artigo, Central de Ajuda e guia de métricas concordam. Só a página-resumo do relatório cita (curtidas+comentários+compartilhamentos+salvamentos) ÷ seguidores × 100.",
+   "value": "engajamentos ÷ alcance (impressões/views como substituto)",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "buffer-com-resources-social-media-metrics",
+   "fonte_titulo": "20 Social Media Metrics to Track (With Formulas and Benchmarks)",
+   "nivel": "B",
+   "url": "https://buffer.com/resources/social-media-metrics"
+  },
+  {
+   "id": "rd.link-drop-depende-da-comunidade",
+   "claim": "Não há regra única de 'link drop': o Reddit exige respeitar as regras do sub e participar sem spam (Regra 2). r/webdev pede 'no excessive self-promotion' e limita projetos ao Showoff Saturday; r/selfhosted manda projetos com menos de 3 meses ao New Project Megathread.",
+   "value": "depende do sub",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "reddit-com-r-selfhosted-comments-1x6ywou-new-project-megathread-week-of-15-oct-2",
+   "fonte_titulo": "New Project Megathread - Week of 15 Oct 2026 : r/selfhosted",
+   "nivel": "A",
+   "url": "https://www.reddit.com/r/selfhosted/comments/1x6ywou/new_project_megathread_week_of_15_oct_2026"
+  },
+  {
+   "id": "alt.pratica.sem-imagem-de",
+   "claim": "Central de Ajuda do X: não escrever 'Photo of' nem 'Image of' (a tecnologia assistiva já anuncia que é imagem), mas mencionar quando for captura de tela. O WebAIM dá a mesma regra para 'image of'/'graphic of'; dizer foto ou ilustração só quando for conteúdo importante.",
+   "value": "sem 'imagem de'; citar 'captura de tela'",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "help-x-com-en-using-x-write-image-descriptions",
+   "fonte_titulo": "How to write great image descriptions | X Help Center",
+   "nivel": "A",
+   "url": "https://help.x.com/en/using-x/write-image-descriptions"
+  },
+  {
+   "id": "alt.threads.transcricao",
+   "claim": "Transcrever no alt o texto de uma captura é diretriz geral do W3C (imagem de texto: o alt deve ter as mesmas palavras) e o X pede indicar quando é captura de tela. Suporte e limite de alt no Threads não foram verificados em Q28.",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "help-x-com-en-using-x-write-image-descriptions",
+   "fonte_titulo": "How to write great image descriptions | X Help Center",
+   "nivel": "A",
+   "url": "https://help.x.com/en/using-x/write-image-descriptions"
+  },
+  {
+   "id": "alt.pratica.nao-repetir-post",
+   "claim": "Central de Ajuda do X: não repita no texto alternativo a informação que já está no post. Na amostra da Agent Sky, 5,0% das descrições eram exatamente o texto do post — informação nula para quem usa leitor de tela.",
+   "value": "não duplicar o texto do post",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "help-x-com-en-using-x-write-image-descriptions",
+   "fonte_titulo": "How to write great image descriptions | X Help Center",
+   "nivel": "A",
+   "url": "https://help.x.com/en/using-x/write-image-descriptions"
+  },
+  {
+   "id": "alt.x.sucinto",
+   "claim": "X (Central de Ajuda): leitores de tela antigos paravam de ler em 200–250 caracteres; isso já não ocorre, mas a sucintez do alt continua importante (acesso 2026-12-03).",
+   "value": "200-250 caracteres (comportamento antigo)",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "help-x-com-en-using-x-write-image-descriptions",
+   "fonte_titulo": "How to write great image descriptions | X Help Center",
+   "nivel": "A",
+   "url": "https://help.x.com/en/using-x/write-image-descriptions"
+  },
+  {
+   "id": "x.readme.predicted-actions",
+   "claim": "O README lista as ações previstas: engajamento (favorite, reply, repost, quote, share, share via DM, share via copy link), cliques, atenção (dwell, dwell time, click dwell time...), follow author e negativas (not interested, mute, block, report, not dwelled).",
+   "value": "Engagement: favorite · reply · repost · quote · share · share via DM · share via copy link. Clicks: post · profile · link · photo expand · video open · quoted post. Attention: video quality view · dwell · dwell time · click dwell time · video continuation seconds · profile visit seconds. Author: follow author. Negative: not interested · mute author · block author · report · not dwelled",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "raw-githubusercontent-com-xai-org-x-algorithm-main-home-mixer-params-param-rs",
+   "fonte_titulo": "home-mixer/params/param.rs",
+   "nivel": "A",
+   "url": "https://raw.githubusercontent.com/xai-org/x-algorithm/main/home-mixer/params/param.rs"
+  },
+  {
+   "id": "x.rank.score-prob-times-weight",
+   "claim": "README: o Phoenix prevê uma probabilidade por ação; ações positivas têm pesos positivos e as negativas, negativos. Os pesos (home-mixer/params/param.rs) multiplicam a probabilidade prevista para o leitor (ou valores contínuos, como tempo de permanência), não contagens.",
+   "value": "Score = Σ peso × P(ação)",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "raw-githubusercontent-com-xai-org-x-algorithm-main-home-mixer-params-param-rs",
+   "fonte_titulo": "home-mixer/params/param.rs",
+   "nivel": "A",
+   "url": "https://raw.githubusercontent.com/xai-org/x-algorithm/main/home-mixer/params/param.rs"
+  }
+ ]
+}

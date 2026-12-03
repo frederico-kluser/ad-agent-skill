@@ -1,0 +1,260 @@
+{
+ "pass": 2,
+ "batch": 7,
+ "total": 18,
+ "sources": [
+  "buffer-com-resources-state-of-social-media-engagement-2026",
+  "buffer-com-resources-twitter-timeline-algorithm",
+  "bytediagram-com-blog-best-free-tools-animated-architecture-diagrams-html",
+  "cbs-dk-en-latest-ai-labels-reduce-social-media-engagement",
+  "danfking-github-io-blog-2026-04-23-show-hn-by-the-numbers",
+  "dicionario-priberam-org-celular",
+  "digitalseams-com-blog-image-descriptions-on-bluesky",
+  "en-wikipedia-org-wiki-wikipedia-signs-of-ai-writing"
+ ],
+ "items": [
+  {
+   "id": "links.utm-chatgpt-openai",
+   "claim": "O ChatGPT pode acrescentar utm_source=openai ou utm_source=chatgpt.com a URLs usadas como fonte (Wikipedia EN, 03/12/2026). Analistas relatam que a FAQ de publishers da OpenAI (15/10/2026) diz que é automático. Apagar o parâmetro dos links antes de publicar.",
+   "value": "utm_source=chatgpt.com; utm_source=openai",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "en-wikipedia-org-wiki-wikipedia-signs-of-ai-writing",
+   "fonte_titulo": "Wikipedia:Signs of AI writing (advice page do WikiProject AI Cleanup; revisão com conteúdo de nov/2026)",
+   "nivel": "B",
+   "url": "https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing"
+  },
+  {
+   "id": "lex.en.era-gpt",
+   "claim": "A Wikipédia EN (2026) separa o léxico por era. GPT-4 (2023–meados/2024): Additionally, delve, tapestry, testament, landscape, intricate, meticulously…; GPT-4o (meados/2024–meados/2025): fostering, showcasing, highlighting…; GPT-5 (meados/2025–meados/2026): só emphasizing, enhance, highlighting, showcasing.",
+   "value": {
+    "gpt4_2023_meados2024": [
+     "Additionally",
+     "boasts",
+     "bolstered",
+     "crucial",
+     "delve",
+     "emphasizing",
+     "enduring",
+     "garner",
+     "intricate/intricacies",
+     "interplay",
+     "key",
+     "landscape",
+     "meticulously",
+     "pivotal",
+     "underscore",
+     "tapestry",
+     "testament",
+     "valuable",
+     "vibrant"
+    ],
+    "gpt4o_meados2024_meados2025": [
+     "align with",
+     "bolstered",
+     "crucial",
+     "emphasizing",
+     "enhance",
+     "enduring",
+     "fostering",
+     "highlighting",
+     "pivotal",
+     "showcasing",
+     "underscore",
+     "vibrant"
+    ],
+    "gpt5_meados2025_meados2026": [
+     "emphasizing",
+     "enhance",
+     "highlighting",
+     "showcasing"
+    ]
+   },
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "en-wikipedia-org-wiki-wikipedia-signs-of-ai-writing",
+   "fonte_titulo": "Wikipedia:Signs of AI writing (advice page do WikiProject AI Cleanup; revisão com conteúdo de nov/2026)",
+   "nivel": "B",
+   "url": "https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing"
+  },
+  {
+   "id": "alt.bluesky.adocao.independente",
+   "claim": "Medição independente (Digital Seams): de 2,8 milhões de posts com imagem do Firehose do Bluesky, coletados de 14 a 21/jul/2025, 19,9% tinham descrição — ou seja, ≈80% sem. No Twitter em 2019 eram 0,1% (Gleason et al.).",
+   "value": "19,9% com alt (≈80% sem)",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "digitalseams-com-blog-image-descriptions-on-bluesky",
+   "fonte_titulo": "Image descriptions on Bluesky — Digital Seams",
+   "nivel": "B",
+   "url": "https://digitalseams.com/blog/image-descriptions-on-bluesky"
+  },
+  {
+   "id": "lex.pt.telemovel-celular-pt-pt",
+   "claim": "Priberam: 'celular' (Brasil) é o aparelho portátil cujo equivalente no português de Portugal é 'telemóvel'; a Wikipédia PT lembra que, em textos formais, as diferenças entre PT-BR e PT-PT são bem menores que no vernáculo.",
+   "value": {
+    "pt-pt": "telemóvel",
+    "pt-br": "celular"
+   },
+   "tipo": "estudo-observacional",
+   "confianca": "alta",
+   "fonte": "dicionario-priberam-org-celular",
+   "fonte_titulo": "Significado de celular - Dicionário Priberam da Língua Portuguesa",
+   "nivel": "B",
+   "url": "https://dicionario.priberam.org/celular"
+  },
+  {
+   "id": "exp.hn.show-hn-volume-dilution",
+   "claim": "O volume de Show HN quase triplicou desde 2019 (28.000 posts em 2025; “Your post now competes with ~200 others per day”), diluindo a chance de qualquer limiar; a mediana ficou em 2 pontos mesmo com o volume mensal mais que dobrando em 24 meses.",
+   "value": "~200 Show HN por dia",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "danfking-github-io-blog-2026-04-23-show-hn-by-the-numbers",
+   "fonte_titulo": "Show HN by the Numbers: 188,000 Posts, 14 Years of Data, and What Actually Predicts GitHub Stars",
+   "nivel": "B",
+   "url": "https://danfking.github.io/blog/2026/04/23/show-hn-by-the-numbers"
+  },
+  {
+   "id": "exp.hn.github-share-all-show-hn-27pct",
+   "claim": "No dataset de Daniel King (API Algolia; todos os Show HN de 2012 a abril de 2026), 51.338 de 188.085 posts (27%) ligam a um repositório GitHub. O período é muito mais longo que o do 38,7% (52 semanas, base de 35,4%): a participação do GitHub entre os Show HN depende da janela.",
+   "value": "27% (51.338 de 188.085)",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "danfking-github-io-blog-2026-04-23-show-hn-by-the-numbers",
+   "fonte_titulo": "Show HN by the Numbers: 188,000 Posts, 14 Years of Data, and What Actually Predicts GitHub Stars",
+   "nivel": "B",
+   "url": "https://danfking.github.io/blog/2026/04/23/show-hn-by-the-numbers"
+  },
+  {
+   "id": "ai.cbs.rotulo-queda-engajamento-q19a",
+   "claim": "Efeito causal do rótulo (CBS, 2 experimentos online): com conteúdo idêntico, rotular o post como IA reduz o engajamento emocional. Conteúdo emocional: −24 pp (AI-enhanced) e −46 pp (AI-generated); conteúdo racional: −13 pp e −27 pp. O efeito é do rótulo visível, não de a IA ter escrito.",
+   "value": "emocional −24/−46 pp; racional −13/−27 pp (AI-enhanced/AI-generated)",
+   "tipo": "estudo-controlado",
+   "confianca": "moderada",
+   "fonte": "cbs-dk-en-latest-ai-labels-reduce-social-media-engagement",
+   "fonte_titulo": "AI labels reduce social media engagement",
+   "nivel": "B",
+   "url": "https://www.cbs.dk/en/latest/ai-labels-reduce-social-media-engagement"
+  },
+  {
+   "id": "ai.label.cbs-effect-sizes",
+   "claim": "Com rótulo visível, o engajamento caiu (pp): em conteúdo emocional, 'AI-generated' -46 e 'AI-enhanced' -24; em conteúdo racional, 'AI-generated' -27 e 'AI-enhanced' -13. O efeito é do rótulo (conteúdo idêntico), não de um texto que apenas soa como IA.",
+   "value": "-46 / -27 / -24 / -13 pp",
+   "tipo": "estudo-controlado",
+   "confianca": "moderada",
+   "fonte": "cbs-dk-en-latest-ai-labels-reduce-social-media-engagement",
+   "fonte_titulo": "AI labels reduce social media engagement",
+   "nivel": "B",
+   "url": "https://www.cbs.dk/en/latest/ai-labels-reduce-social-media-engagement"
+  },
+  {
+   "id": "ai.label.cbs-timing",
+   "claim": "Quando conteúdo 'AI-enhanced' foi rotulado só depois de visto, o efeito negativo (em conteúdo emocional) caiu cerca de 13 pontos percentuais; para conteúdo totalmente gerado por IA, o momento do rótulo não fez diferença e a queda de engajamento foi a mesma.",
+   "value": "13 pp (efeito reduzido)",
+   "tipo": "estudo-controlado",
+   "confianca": "moderada",
+   "fonte": "cbs-dk-en-latest-ai-labels-reduce-social-media-engagement",
+   "fonte_titulo": "AI labels reduce social media engagement",
+   "nivel": "B",
+   "url": "https://www.cbs.dk/en/latest/ai-labels-reduce-social-media-engagement"
+  },
+  {
+   "id": "ai.cbs.desenho-2-experimentos-q19a",
+   "claim": "A CBS conduziu duas experiências online com quase 700 participantes, que viram posts rotulados como human-created, AI-enhanced ou AI-generated. O estudo é de Freya Seeger, Michael Wessel e Christiane Lehrer, publicado na revista Electronic Markets.",
+   "value": "2 experimentos; quase 700 participantes",
+   "tipo": "estudo-controlado",
+   "confianca": "moderada",
+   "fonte": "cbs-dk-en-latest-ai-labels-reduce-social-media-engagement",
+   "fonte_titulo": "AI labels reduce social media engagement",
+   "nivel": "B",
+   "url": "https://www.cbs.dk/en/latest/ai-labels-reduce-social-media-engagement"
+  },
+  {
+   "id": "ai.label.cbs-design",
+   "claim": "Duas experiências online da CBS (quase 700 participantes; Seeger, Wessel e Lehrer, Electronic Markets) expuseram posts rotulados como humano, 'AI-enhanced' ou 'AI-generated', com conteúdo idêntico: só o rótulo mudou. Afeta a resposta emocional e a disposição de curtir/compartilhar/interagir.",
+   "value": "~700 participantes; 2 experiências",
+   "tipo": "estudo-controlado",
+   "confianca": "moderada",
+   "fonte": "cbs-dk-en-latest-ai-labels-reduce-social-media-engagement",
+   "fonte_titulo": "AI labels reduce social media engagement",
+   "nivel": "B",
+   "url": "https://www.cbs.dk/en/latest/ai-labels-reduce-social-media-engagement"
+  },
+  {
+   "id": "ai.cbs.momento-do-rotulo-q19a",
+   "claim": "Na CBS, rotular o conteúdo AI-enhanced só depois de o usuário vê-lo reduziu o efeito negativo em ~13 pp. Para conteúdo 100% gerado por IA, o momento do rótulo não fez diferença.",
+   "value": "~13 pp (AI-enhanced, rótulo posterior)",
+   "tipo": "estudo-controlado",
+   "confianca": "moderada",
+   "fonte": "cbs-dk-en-latest-ai-labels-reduce-social-media-engagement",
+   "fonte_titulo": "AI labels reduce social media engagement",
+   "nivel": "B",
+   "url": "https://www.cbs.dk/en/latest/ai-labels-reduce-social-media-engagement"
+  },
+  {
+   "id": "tool.bytediagram",
+   "claim": "ByteDiagram (bytediagram.com) existe. Segundo o próprio fornecedor (blog de 06/10/2026), o plano gratuito inclui GIF (animado e Timeline) e o MP4 está só nos planos pagos. Limites do free em 07/10/2026: projetos ilimitados, 2 créditos de IA/mês e até 30 nós.",
+   "value": "GIF grátis; MP4 pago; free: 30 nós, 2 créditos de IA/mês",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "bytediagram-com-blog-best-free-tools-animated-architecture-diagrams-html",
+   "fonte_titulo": "Best Free Tools for Animated Architecture Diagrams",
+   "nivel": "B",
+   "url": "https://bytediagram.com/blog/best-free-tools-animated-architecture-diagrams.html"
+  },
+  {
+   "id": "fmt.x.text-vs-image-tradeoff",
+   "claim": "No X, 'texto curto e afiado vence' só em parte: texto lidera a taxa mediana na Buffer (3,56% vs imagem 3,40%, quase empate) e tem ~2× as impressões (Ordinal), mas a imagem converte mais por impressão (0,79% vs 0,68%).",
+   "value": "texto: alcance; imagem: taxa por impressão",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "buffer-com-resources-twitter-timeline-algorithm",
+   "fonte_titulo": "Buffer: guia sobre o algoritmo da timeline do X (título não exibido na extração)",
+   "nivel": "B",
+   "url": "https://buffer.com/resources/twitter-timeline-algorithm/"
+  },
+  {
+   "id": "fmt.x.free-accounts-links-near-zero",
+   "claim": "Buffer (18,8 M posts de 71 mil contas do X): desde mar/2025 posts com link de contas gratuitas têm ~0% de engajamento (texto ~0,40%, vídeo ~0,25%); em Premium, link ~0,28%, texto ~0,90%, vídeo ~0,85%. Premium tem ~10× mais alcance por post.",
+   "value": "links de contas gratuitas ~0% desde mar/2025",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "buffer-com-resources-state-of-social-media-engagement-2026",
+   "fonte_titulo": "The State of Social Media Engagement in 2026: 52M+ Posts Analyzed",
+   "nivel": "B",
+   "url": "https://buffer.com/resources/state-of-social-media-engagement-2026/"
+  },
+  {
+   "id": "fmt.buffer.sample-52m",
+   "claim": "O relatório da Buffer analisa mais de 52 milhões de posts de 200.000+ contas (Instagram, TikTok, LinkedIn, X, Threads, Facebook e Bluesky), coletados de janeiro/2024 a dezembro/2025 e publicados em 5/mar/2026.",
+   "value": "52+ milhões de posts; 200.000+ contas",
+   "tipo": "estudo-observacional",
+   "confianca": "alta",
+   "fonte": "buffer-com-resources-state-of-social-media-engagement-2026",
+   "fonte_titulo": "The State of Social Media Engagement in 2026: 52M+ Posts Analyzed",
+   "nivel": "B",
+   "url": "https://buffer.com/resources/state-of-social-media-engagement-2026/"
+  },
+  {
+   "id": "med.buffer.platform-metrics",
+   "claim": "Na análise de formatos da Buffer a métrica varia: taxa de engajamento na maioria das redes, % do alcance no Instagram, interações totais no Bluesky e Mastodon, views no YouTube. O LinkedIn inclui cliques na taxa; a maioria das outras redes não.",
+   "value": "LinkedIn inclui cliques",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "buffer-com-resources-state-of-social-media-engagement-2026",
+   "fonte_titulo": "The State of Social Media Engagement in 2026: 52M+ Posts Analyzed",
+   "nivel": "B",
+   "url": "https://buffer.com/resources/state-of-social-media-engagement-2026/"
+  },
+  {
+   "id": "exp.buffer.platform-medians-2025",
+   "claim": "Buffer, mediana geral de engajamento em 2025 (entre parênteses, 2024): LinkedIn ~6,1% (~6,5%), a mais alta do dataset; X ~2,8% (~2,0%); Threads ~3,6% (~4,4%).",
+   "value": "LinkedIn ~6,1%; X ~2,8%; Threads ~3,6%",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "buffer-com-resources-state-of-social-media-engagement-2026",
+   "fonte_titulo": "The State of Social Media Engagement in 2026: 52M+ Posts Analyzed",
+   "nivel": "B",
+   "url": "https://buffer.com/resources/state-of-social-media-engagement-2026/"
+  }
+ ]
+}

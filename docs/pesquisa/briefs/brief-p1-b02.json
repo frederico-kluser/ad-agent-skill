@@ -1,0 +1,213 @@
+{
+ "pass": 1,
+ "batch": 2,
+ "total": 18,
+ "sources": [
+  "ai-google-dev-gemini-api-docs-image-generation",
+  "alura-com-br-bf-fh-luiz-podcasts",
+  "api-github-com-repos-blader-humanizer",
+  "atproto-com-guides-images-and-video",
+  "blog-cloudflare-com-18-november-2025-outage",
+  "blog-cloudflare-com-fail-small-resilience-plan"
+ ],
+ "items": [
+  {
+   "id": "img.prompt.negative-space-background",
+   "claim": "A doc do Gemini recomenda o template de composição minimalista com espaço negativo para criar fundos (sites, apresentações, material de marketing) onde o texto será sobreposto: assunto num canto do quadro e proporção declarada no prompt.",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "ai-google-dev-gemini-api-docs-image-generation",
+   "fonte_titulo": "Nano Banana image generation",
+   "nivel": "A",
+   "url": "https://ai.google.dev/gemini-api/docs/image-generation"
+  },
+  {
+   "id": "img.prompt.gemini-template",
+   "claim": "Doc do Gemini: 'Create a [image type] for [brand/concept] with the text “[text to render]” in a [font style]. The design should be [style description], with a [color scheme].' Descrever a fonte de modo descritivo. Google Cloud: 'text-first hack', fechar o texto na conversa antes de pedir a imagem.",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "ai-google-dev-gemini-api-docs-image-generation",
+   "fonte_titulo": "Nano Banana image generation",
+   "nivel": "A",
+   "url": "https://ai.google.dev/gemini-api/docs/image-generation"
+  },
+  {
+   "id": "cmp.provenance.generated-images",
+   "claim": "Segundo a OpenAI, imagens do ChatGPT ou da API trazem Content Credentials (C2PA) e marca d'água SynthID; o C2PA se perde com screenshot ou conversão, enquanto a marca d'água resiste a edições leves, recorte e screenshots (não a recorte pesado ou compressão). Segundo o Google, toda imagem do Gemini leva SynthID.",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "ai-google-dev-gemini-api-docs-image-generation",
+   "fonte_titulo": "Nano Banana image generation",
+   "nivel": "A",
+   "url": "https://ai.google.dev/gemini-api/docs/image-generation"
+  },
+  {
+   "id": "ch.alura.podcast-network-q29c",
+   "claim": "A página de podcasts reúne os da Alura, da FIAP e da PM3 e se autodeclara 'o maior ecossistema de ensino tech do Brasil': Hipsters Ponto Tech, Like A Boss, Dev sem Fronteiras, Mesa de Produto, Decode, FIAPCast, IA Sob Controle e Hipsters Ponto Talks.",
+   "value": "autopromoção: regra pública não encontrada; pré-requisitos: não encontrados; público: sem número; risco: 'maior ecossistema' é autodeclarado",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "alura-com-br-bf-fh-luiz-podcasts",
+   "fonte_titulo": "Podcasts Alura, FIAP e PM3 (Hipsters Ponto Tech e outros)",
+   "nivel": "A",
+   "url": "https://www.alura.com.br/bf-FH-LUIZ/podcasts"
+  },
+  {
+   "id": "ai.humanizer.repo-stars-forks",
+   "claim": "A API oficial do GitHub mostra 73.545 estrelas e 5.771 forks para blader/humanizer (resposta com updated_at 2026-11-25T20:16:22Z, lida em 2026-12-03), licença MIT, criado em 2026-01-18. Escrever 'cerca de 73 mil estrelas (nov/2026)' ou ler o contador ao vivo.",
+   "value": 73545,
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "api-github-com-repos-blader-humanizer",
+   "fonte_titulo": "GitHub REST API: metadados do repositório blader/humanizer (estrelas, forks, licença, datas)",
+   "nivel": "A",
+   "url": "https://api.github.com/repos/blader/humanizer"
+  },
+  {
+   "id": "ai.humanizer.open-source-and-sources",
+   "claim": "blader/humanizer é open-source (licença MIT). O README declara 'Wikipedia: Signs of AI writing is the source for the pattern list' (mantida pelo WikiProject AI Cleanup) e cita El Attar, Dönmez, Maurer e Falenska (2026) como base da cautela de que a maioria dos sinais muda com o modelo e o tipo de texto.",
+   "value": "MIT",
+   "tipo": "codigo-aberto",
+   "confianca": "alta",
+   "fonte": "api-github-com-repos-blader-humanizer",
+   "fonte_titulo": "GitHub REST API: metadados do repositório blader/humanizer (estrelas, forks, licença, datas)",
+   "nivel": "A",
+   "url": "https://api.github.com/repos/blader/humanizer"
+  },
+  {
+   "id": "bsky.img.size-api-reject-unconfirmed",
+   "claim": "O maxSize 2000000 é do schema e o app o usa, mas o time diz que a validação de lexicon 'has not always included blob size validation': a rejeição de blob maior por API/PDS não é garantida. O app roda compressImage em toda imagem (várias passadas) e o CDN pode servir versões transformadas.",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "atproto-com-guides-images-and-video",
+   "fonte_titulo": "Images and Video - AT Protocol",
+   "nivel": "A",
+   "url": "https://atproto.com/guides/images-and-video"
+  },
+  {
+   "id": "bp.postmortem.measurement-5xx-baseline",
+   "claim": "O post mede o incidente pelo volume de erros HTTP 5xx (o volume anterior a 11:20 é a linha de base esperada, contra o pico) e por horários de recuperação (14:30, 17:06). Latência aparece só qualitativamente (‘elevated latency’ no dashboard); não há CPU nem custo nos trechos lidos.",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "blog-cloudflare-com-18-november-2025-outage",
+   "fonte_titulo": "Cloudflare outage on November 18, 2025",
+   "nivel": "A",
+   "url": "https://blog.cloudflare.com/18-november-2025-outage"
+  },
+  {
+   "id": "bp.postmortem.duration-two-definitions",
+   "claim": "A Cloudflare (19/12/2025) resume a queda de 18/11 como ‘approximately two hours and ten minutes’ de falhas na entrega de tráfego; o post-mortem marca o início por volta de 11:20, tráfego core ‘largamente normal’ às 14:30 (≈3 h 10) e todos os sistemas normais às 17:06 (≈5 h 46).",
+   "value": "≈2 h 10 min (post de 19/12/2025) vs. 14:30 e 17:06 (post-mortem)",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "blog-cloudflare-com-18-november-2025-outage",
+   "fonte_titulo": "Cloudflare outage on November 18, 2025",
+   "nivel": "A",
+   "url": "https://blog.cloudflare.com/18-november-2025-outage"
+  },
+  {
+   "id": "bp.postmortem.cloudflare.published-same-day",
+   "claim": "As falhas começaram por volta de 11:20 de 18/11/2025 e o post-mortem e a sua submissão ao HN são datados de 18/11/2025: publicado no mesmo dia (<24 h), confirmado ao nível de data. A hora exata de publicação não consta nas fontes lidas.",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "blog-cloudflare-com-18-november-2025-outage",
+   "fonte_titulo": "Cloudflare outage on November 18, 2025",
+   "nivel": "A",
+   "url": "https://blog.cloudflare.com/18-november-2025-outage"
+  },
+  {
+   "id": "bp.postmortem.cloudflare.tone-apology-systems",
+   "claim": "O post pede desculpas de forma direta (‘We know we let you down today’) e foca nos sistemas e processos que falharam (‘what systems and processes failed’), sem apontar indivíduos nos trechos lidos.",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "blog-cloudflare-com-18-november-2025-outage",
+   "fonte_titulo": "Cloudflare outage on November 18, 2025",
+   "nivel": "A",
+   "url": "https://blog.cloudflare.com/18-november-2025-outage"
+  },
+  {
+   "id": "bp.postmortem.proof-real-error-message",
+   "claim": "A prova técnica do post da Cloudflare inclui a mensagem de erro real do proxy (‘thread fl2_worker_thread panicked: called Result::unwrap() on an Err value’) e o trecho de código Rust do FL2 que checava o limite de features (arquivo com mais de 200 features).",
+   "value": "thread fl2_worker_thread panicked: called Result::unwrap() on an Err value",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "blog-cloudflare-com-18-november-2025-outage",
+   "fonte_titulo": "Cloudflare outage on November 18, 2025",
+   "nivel": "A",
+   "url": "https://blog.cloudflare.com/18-november-2025-outage"
+  },
+  {
+   "id": "bp.postmortem.fix-operational-no-diff",
+   "claim": "A correção foi operacional: parar a geração e a propagação do arquivo ruim, inserir manualmente um arquivo bom conhecido na fila de distribuição e forçar o reinício do proxy principal. A prova é a mensagem de pânico, o trecho de código que falhou e o gráfico de erros 5xx, não um diff.",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "blog-cloudflare-com-18-november-2025-outage",
+   "fonte_titulo": "Cloudflare outage on November 18, 2025",
+   "nivel": "A",
+   "url": "https://blog.cloudflare.com/18-november-2025-outage"
+  },
+  {
+   "id": "bp.postmortem.safeguards-cloudflare-four",
+   "claim": "O post lista 4 salvaguardas: endurecer a ingestão de arquivos de configuração gerados pela própria Cloudflare como se fossem entrada de usuário; mais kill switches globais; eliminar a possibilidade de core dumps ou relatórios de erro sobrecarregarem recursos; revisar os modos de falha em todos os módulos do proxy.",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "blog-cloudflare-com-18-november-2025-outage",
+   "fonte_titulo": "Cloudflare outage on November 18, 2025",
+   "nivel": "A",
+   "url": "https://blog.cloudflare.com/18-november-2025-outage"
+  },
+  {
+   "id": "bp.postmortem.wrong-hypothesis-ddos-status-page",
+   "claim": "A Cloudflare admite que ‘initially wrongly suspected’ um ataque DDoS em hiperescala. O que quase enganou: a status page caiu por coincidência e parte da equipe passou a crer que um atacante visava sistemas e status page; a oscilação entre arquivo bom e ruim (gerado a cada cinco minutos) confundiu o diagnóstico.",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "blog-cloudflare-com-18-november-2025-outage",
+   "fonte_titulo": "Cloudflare outage on November 18, 2025",
+   "nivel": "A",
+   "url": "https://blog.cloudflare.com/18-november-2025-outage"
+  },
+  {
+   "id": "bp.postmortem.cloudflare.trigger-no-euphemism",
+   "claim": "O post-mortem oficial da Cloudflare sobre a queda de 18/11/2025 atribui o gatilho a uma mudança de permissões num sistema de banco de dados, que fez o banco gerar múltiplas entradas num ‘feature file’ do Bot Management; o arquivo dobrou de tamanho.",
+   "value": "mudança de permissões no banco → ‘feature file’ do Bot Management dobrou de tamanho",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "blog-cloudflare-com-18-november-2025-outage",
+   "fonte_titulo": "Cloudflare outage on November 18, 2025",
+   "nivel": "A",
+   "url": "https://blog.cloudflare.com/18-november-2025-outage"
+  },
+  {
+   "id": "bp.postmortem.cloudflare.mechanism-and-no-attack",
+   "claim": "O arquivo dobrado foi propagado a todas as máquinas da rede e passou de um limite de tamanho do software de roteamento, que falhou. O post afirma que a falha não foi causada, direta ou indiretamente, por ciberataque ou atividade maliciosa de qualquer tipo.",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "blog-cloudflare-com-18-november-2025-outage",
+   "fonte_titulo": "Cloudflare outage on November 18, 2025",
+   "nivel": "A",
+   "url": "https://blog.cloudflare.com/18-november-2025-outage"
+  },
+  {
+   "id": "bp.postmortem.code-orange-dated-safeguards",
+   "claim": "Em 19/12/2025 a Cloudflare publicou o plano ‘Code Orange: Fail Small’ (Dane Knecht): exigir rollouts controlados para qualquer mudança de configuração propagada à rede, como já se faz para binários, com entregas ‘By the end of Q1’ — exemplo de salvaguarda com data comprometida.",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "blog-cloudflare-com-fail-small-resilience-plan",
+   "fonte_titulo": "Code Orange: Fail Small — our resilience plan following recent incidents",
+   "nivel": "A",
+   "url": "https://blog.cloudflare.com/fail-small-resilience-plan"
+  }
+ ]
+}

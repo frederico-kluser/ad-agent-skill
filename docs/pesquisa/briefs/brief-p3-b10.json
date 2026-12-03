@@ -1,0 +1,171 @@
+{
+ "pass": 3,
+ "batch": 10,
+ "total": 14,
+ "sources": [
+  "flypost-io-learn-types-of-linkedin-posts",
+  "github-com-twitter-the-algorithm-blob-main-home-mixer-server-src-main-scala-com-",
+  "github-com-xai-org-x-algorithm",
+  "klaviyo-com-marketing-resources-ai-consumer-trends-dclid-cikshdbvrpmdfrkpiakdoew",
+  "news-linkedin-com-2026-keeping-conversations-real-on-linkedin",
+  "socialinsider-io-social-media-benchmarks-linkedin",
+  "support-reddithelp-com-hc-en-us-articles-360045989712-why-can-t-i-see-my-post",
+  "w3-org-wai-test-evaluate-easy-checks-image-alt"
+ ],
+ "items": [
+  {
+   "id": "li.slop.detector-94",
+   "claim": "Em 20/mai/2026, Laura Lorenzetti disse que, em testes iniciais, o LinkedIn identificava 'conteúdo genérico' corretamente 94% das vezes; em 8/out/2026, Tim Jurka (VP de Engenharia) citou '94% de precisão' na detecção de AI slop em todos os posts distribuídos além da rede imediata. Autorrelato.",
+   "value": "94%",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "news-linkedin-com-2026-keeping-conversations-real-on-linkedin",
+   "fonte_titulo": "Keeping conversations real on LinkedIn (publicado originalmente por Laura Lorenzetti em 20/05/2026)",
+   "nivel": "A",
+   "url": "https://news.linkedin.com/2026/keeping-conversations-real-on-linkedin"
+  },
+  {
+   "id": "li.slop.policy-2026-05-20",
+   "claim": "Política anunciada em 20/mai/2026: conteúdo que parece gerado por IA e sem perspectiva clara tem menor chance de ser distribuído além da rede imediata; posts sinalizados não são removidos, apenas suprimidos das recomendações.",
+   "value": "menor distribuição além da rede imediata",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "news-linkedin-com-2026-keeping-conversations-real-on-linkedin",
+   "fonte_titulo": "Keeping conversations real on LinkedIn (publicado originalmente por Laura Lorenzetti em 20/05/2026)",
+   "nivel": "A",
+   "url": "https://news.linkedin.com/2026/keeping-conversations-real-on-linkedin"
+  },
+  {
+   "id": "li.policy.ai-assist-ok-voice",
+   "claim": "Orientação oficial do LinkedIn (20/mai/2026): 'It's ok to use AI to help you write, but your posts and comments need to represent your voice and your perspectives.' O risco está em conteúdo genérico e sem perspectiva, não em usar IA como apoio.",
+   "value": "IA como apoio ok; voz e perspectiva próprias",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "news-linkedin-com-2026-keeping-conversations-real-on-linkedin",
+   "fonte_titulo": "Keeping conversations real on LinkedIn (publicado originalmente por Laura Lorenzetti em 20/05/2026)",
+   "nivel": "A",
+   "url": "https://news.linkedin.com/2026/keeping-conversations-real-on-linkedin"
+  },
+  {
+   "id": "ai.flypost.types-vs-text",
+   "claim": "Flypost, reações vs os textos do mesmo criador: imagem cerca de +35%, vídeo +15%, carrossel +11%, link −11% e enquete −58% (menos da metade das reações de um texto). Recomendação do fornecedor: imagem por padrão e texto quando as palavras são o ponto.",
+   "value": "vídeo +15%; carrossel +11%; link −11%; enquete −58%",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "flypost-io-learn-types-of-linkedin-posts",
+   "fonte_titulo": "The 8 Types of LinkedIn Posts, Ranked by Our Data",
+   "nivel": "B",
+   "url": "https://www.flypost.io/learn/types-of-linkedin-posts"
+  },
+  {
+   "id": "fmt.socialinsider.linkedin-q2-2026",
+   "claim": "Socialinsider, LinkedIn, 2º tri/2026: multi-imagem 6,90% (de 6,80% no 1º tri), documentos nativos 6,60% (de 6,90%), texto puro 3,95%. Multi-imagem gera mais curtidas em todas as faixas (10–50 mil seguidores: 65 vs 30 em documento nativo).",
+   "value": "multi-imagem 6,90%; documentos 6,60%; texto 3,95%",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "socialinsider-io-social-media-benchmarks-linkedin",
+   "fonte_titulo": "LinkedIn Organic Benchmarks 2026",
+   "nivel": "B",
+   "url": "https://www.socialinsider.io/social-media-benchmarks/linkedin"
+  },
+  {
+   "id": "x.div23.discount-formula",
+   "claim": "DiversityDiscountProvider.scala (2023): desconto = (1 − Floor) × Decay^posição + Floor, com Decay 0,5 e Floor 0,25; posição = rank por score entre posts do mesmo autor. Multiplicadores: 1º 100%; 2º 62,5%; 3º 43,75%; 4º 34,4%; 5º ~29,7%; piso 25% (assíntota). Não é '−50% por post' nem 'piso após 4 posts'.",
+   "value": "Decay 0,5; Floor 0,25; 1º 100%, 2º 62,5%, 3º 43,75%, 4º 34,4%, 5º ~29,7%",
+   "tipo": "codigo-aberto",
+   "confianca": "alta",
+   "fonte": "github-com-twitter-the-algorithm-blob-main-home-mixer-server-src-main-scala-com-",
+   "fonte_titulo": "the-algorithm/home-mixer/.../scored_tweets/scorer/DiversityDiscountProvider.scala",
+   "nivel": "A",
+   "url": "https://github.com/twitter/the-algorithm/blob/main/home-mixer/server/src/main/scala/com/twitter/home_mixer/product/scored_tweets/scorer/DiversityDiscountProvider.scala"
+  },
+  {
+   "id": "alt.pratica.grafico",
+   "claim": "W3C: em gráficos, o alt deve ser curto, dizer o tipo de imagem e resumir o ponto-chave; a descrição detalhada vai em outro lugar (por exemplo, numa tabela de dados).",
+   "value": "tipo de imagem + ponto-chave",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "w3-org-wai-test-evaluate-easy-checks-image-alt",
+   "fonte_titulo": "[Draft] Image Alternative Text - Easy Checks | Web Accessibility Initiative (WAI) | W3C",
+   "nivel": "A",
+   "url": "https://www.w3.org/WAI/test-evaluate/easy-checks/image-alt"
+  },
+  {
+   "id": "rd.spam-filter.karma-historico",
+   "claim": "Contas novas ou com pouco karma podem ser pegas pelo filtro de spam do Reddit; ganhar um pouco de karma comentando em outro post da mesma comunidade ajuda a passar pelo filtro (Central de Ajuda, índice de 05/10/2026).",
+   "value": "karma baixo → filtro de spam",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "support-reddithelp-com-hc-en-us-articles-360045989712-why-can-t-i-see-my-post",
+   "fonte_titulo": "Why can't I see my post? – Reddit Help (índice de 05/10/2026)",
+   "nivel": "A",
+   "url": "https://support.reddithelp.com/hc/en-us/articles/360045989712-Why-can-t-I-see-my-post"
+  },
+  {
+   "id": "x.hashtags.readme-sem-fator-hashtag",
+   "claim": "O README oficial do X (xai-org/x-algorithm; atualização de 14/08/2026) descreve a nota como probabilidades de ação × pesos no código, mais 3 ajustes: diversidade de autor, desconto fora da rede e boost de novo autor. Nenhum fator de hashtag aparece nos trechos lidos.",
+   "value": "sem fator de hashtag (trechos lidos)",
+   "tipo": "codigo-aberto",
+   "confianca": "moderada",
+   "fonte": "github-com-xai-org-x-algorithm",
+   "fonte_titulo": "xai-org/x-algorithm: Algorithm powering the For You feed on X (README)",
+   "nivel": "A",
+   "url": "https://github.com/xai-org/x-algorithm"
+  },
+  {
+   "id": "x.hashtags.no-ranker-weight",
+   "claim": "No README oficial do ranking do X, o score soma peso × P(ação) só para ações previstas (curtir, responder, repostar, citar, cliques, dwell, seguir, silenciar, bloquear, denunciar); não há ação 'hashtag'. Como o ranker usa texto e tópicos não está documentado nas fontes lidas.",
+   "value": "sem ação 'hashtag' no README",
+   "tipo": "codigo-aberto",
+   "confianca": "moderada",
+   "fonte": "github-com-xai-org-x-algorithm",
+   "fonte_titulo": "xai-org/x-algorithm: Algorithm powering the For You feed on X (README)",
+   "nivel": "A",
+   "url": "https://github.com/xai-org/x-algorithm"
+  },
+  {
+   "id": "x.rank.readme-desconto-fora-da-rede",
+   "claim": "O README oficial do X descreve um desconto fora da rede: posts de contas que o espectador não segue, e também respostas e reposts de contas seguidas, são multiplicados por um fator menor que 1 (valor não dado nos trechos lidos).",
+   "value": "fator < 1",
+   "tipo": "codigo-aberto",
+   "confianca": "moderada",
+   "fonte": "github-com-xai-org-x-algorithm",
+   "fonte_titulo": "xai-org/x-algorithm: Algorithm powering the For You feed on X (README)",
+   "nivel": "A",
+   "url": "https://github.com/xai-org/x-algorithm"
+  },
+  {
+   "id": "x.rank.score-formula-468x",
+   "claim": "README oficial do ranking do X (indexado em 13/ago/2026): Score final = Σ (peso_i × P(ação_i)); os pesos escalam probabilidades previstas, não contagens brutas. Ilustra com denúncia 468× mais pesada que curtida ('1 report cancels out 468 likes'), não 738×.",
+   "value": "468x",
+   "tipo": "codigo-aberto",
+   "confianca": "moderada",
+   "fonte": "github-com-xai-org-x-algorithm",
+   "fonte_titulo": "xai-org/x-algorithm: Algorithm powering the For You feed on X (README)",
+   "nivel": "A",
+   "url": "https://github.com/xai-org/x-algorithm"
+  },
+  {
+   "id": "ai.klaviyo.58-ai-holdouts-only",
+   "claim": "Na Klaviyo, 58% dos 'AI Holdouts' (uma das quatro personas de consumidor de IA) perdem confiança se a marca claramente usa conteúdo de IA no marketing. Não é o índice de todos os consumidores, como sugere um post de terceiros que cita a Klaviyo.",
+   "value": "58% dos AI Holdouts",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "klaviyo-com-marketing-resources-ai-consumer-trends-dclid-cikshdbvrpmdfrkpiakdoew",
+   "fonte_titulo": "How Your Customers Use AI to Shop (2026 Trends) — Klaviyo",
+   "nivel": "B",
+   "url": "https://www.klaviyo.com/marketing-resources/ai-consumer-trends?dclid=CIKshdbvrpMDFRkPiAkdOEwbEg"
+  },
+  {
+   "id": "ai.klaviyo.32-generic-ai-trust-less",
+   "claim": "Klaviyo (pesquisa com 8.000+ consumidores globais): cerca de 1 em 5 vê semanalmente conteúdo de IA genérico ou de baixa qualidade vindo de marcas, e 32% dizem que isso os faz confiar menos nas marcas.",
+   "value": "32% confiam menos; ~1 em 5 vê semanalmente",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "klaviyo-com-marketing-resources-ai-consumer-trends-dclid-cikshdbvrpmdfrkpiakdoew",
+   "fonte_titulo": "How Your Customers Use AI to Shop (2026 Trends) — Klaviyo",
+   "nivel": "B",
+   "url": "https://www.klaviyo.com/marketing-resources/ai-consumer-trends?dclid=CIKshdbvrpMDFRkPiAkdOEwbEg"
+  }
+ ]
+}

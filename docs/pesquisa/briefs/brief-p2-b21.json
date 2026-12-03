@@ -1,0 +1,160 @@
+{
+ "pass": 2,
+ "batch": 21,
+ "total": 13,
+ "sources": [
+  "dev-reddithelp-com",
+  "developers-facebook-com-docs-threads-overview",
+  "developers-facebook-com-docs-threads-posts",
+  "developers-facebook-com-docs-threads-reference-publishing",
+  "developers-facebook-com-threads-text-attachments",
+  "developers-google-com-style-images",
+  "digital-strategy-ec-europa-eu-en-faqs-transparency-obligations-under-article-50-",
+  "digital-strategy-ec-europa-eu-en-policies-guidelines-ai-transparency-obligations"
+ ],
+ "items": [
+  {
+   "id": "cmp.aiact.codigo-pratica-voluntario",
+   "claim": "O Código de Prática sobre marcação e rotulagem de conteúdo gerado por IA é uma ferramenta voluntária, com ícones para divulgar a natureza artificial de imagens, áudio e texto. A data de publicação final e o desenho dos ícones não foram verificados (a FLI, em 14/05/2026, previa finalização em junho/2026).",
+   "value": "voluntário; data final não verificada",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "digital-strategy-ec-europa-eu-en-policies-guidelines-ai-transparency-obligations",
+   "fonte_titulo": "Guidelines on transparency obligations for providers and deployers of certain AI systems",
+   "nivel": "A",
+   "url": "https://digital-strategy.ec.europa.eu/en/policies/guidelines-ai-transparency-obligations"
+  },
+  {
+   "id": "cmp.aiact.art50-2-marcacao-provedores",
+   "claim": "Art. 50(2): provedores de sistemas de IA (inclusive de uso geral) que geram áudio, imagem, vídeo ou texto sintéticos devem marcar as saídas em formato legível por máquina e detectável como geradas ou manipuladas, com soluções eficazes, interoperáveis, robustas e confiáveis, na medida do tecnicamente viável.",
+   "value": "art. 50(2) — em vigor desde 02/08/2026 (carência até 02/12/2026 p/ sistemas antigos)",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "digital-strategy-ec-europa-eu-en-policies-guidelines-ai-transparency-obligations",
+   "fonte_titulo": "Guidelines on transparency obligations for providers and deployers of certain AI systems",
+   "nivel": "A",
+   "url": "https://digital-strategy.ec.europa.eu/en/policies/guidelines-ai-transparency-obligations"
+  },
+  {
+   "id": "cmp.aiact.escopo-sem-retroatividade-open-source",
+   "claim": "A Comissão: conteúdo gerado antes de 02/08/2026 não precisa ser rotulado retroativamente (apenas encorajado, quando possível). A FLI (nível C) diz que as obrigações do art. 50 alcançam provedores e deployers de sistemas de IA de código aberto, que não são isentos.",
+   "value": "sem retroatividade; open source não isento",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "digital-strategy-ec-europa-eu-en-faqs-transparency-obligations-under-article-50-",
+   "fonte_titulo": "Transparency obligations under Article 50 of the AI Act (FAQ)",
+   "nivel": "A",
+   "url": "https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act"
+  },
+  {
+   "id": "cmp.aiact.deepfake-definicao-excecao-artistica",
+   "claim": "Deepfake: imagem, áudio ou vídeo gerado/manipulado por IA semelhante a pessoas, objetos, lugares, entidades ou eventos existentes e “would falsely appear to a person to be authentic or truthful”. Obras evidentemente artísticas, criativas, satíricas ou ficcionais: basta divulgação apropriada, sem prejudicar a fruição.",
+   "value": "deepfake = pareceria falsamente autêntico",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "digital-strategy-ec-europa-eu-en-faqs-transparency-obligations-under-article-50-",
+   "fonte_titulo": "Transparency obligations under Article 50 of the AI Act (FAQ)",
+   "nivel": "A",
+   "url": "https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act"
+  },
+  {
+   "id": "cap.redaction.opaque-overlay",
+   "claim": "Para esconder PII/segredos em screenshot, usar sobreposição de cor sólida com 100% de opacidade; não confiar em blur, mosaico ou efeitos semelhantes, que podem ser revertidos para revelar a informação original (guia de estilo do Google, 09/10/2026). Ao exportar para formatos com camadas (PDF, TIFF), achatar a imagem.",
+   "value": "100% de opacidade",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "developers-google-com-style-images",
+   "fonte_titulo": "Diagrams, figures, and other images — Google developer documentation style guide",
+   "nivel": "A",
+   "url": "https://developers.google.com/style/images"
+  },
+  {
+   "id": "th.limit.text-attachment-10k",
+   "claim": "O Threads aceita um text_attachment de até 10.000 caracteres em posts ou respostas, só em posts só de texto; não vale com enquete e o link do próprio anexo conta no limite de 5 links.",
+   "value": "10.000 caracteres (so posts de texto)",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "developers-facebook-com-threads-text-attachments",
+   "fonte_titulo": "Meta for Developers — Threads API: Text attachments",
+   "nivel": "A",
+   "url": "https://developers.facebook.com/documentation/threads/create-posts/text-attachments"
+  },
+  {
+   "id": "th.alt.alt-text-1000",
+   "claim": "A API oficial do Threads aceita texto alternativo (alt_text) de até 1.000 caracteres em imagens e vídeos. Transcrever o texto das capturas de tela no alt é boa prática, não regra.",
+   "value": 1000,
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "developers-facebook-com-docs-threads-reference-publishing",
+   "fonte_titulo": "Publish with the Threads API | Meta for Developers",
+   "nivel": "A",
+   "url": "https://developers.facebook.com/docs/threads/reference/publishing"
+  },
+  {
+   "id": "th.topic.forbidden-chars",
+   "claim": "A Topic Tag do Threads não pode conter ponto (.) nem e-comercial (&) (documentação de publicação da Meta); a lista oficial só proíbe esses dois.",
+   "value": "proibidos: . e &",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "developers-facebook-com-docs-threads-posts",
+   "fonte_titulo": "Threads posts | Meta for Developers",
+   "nivel": "A",
+   "url": "https://developers.facebook.com/docs/threads/posts"
+  },
+  {
+   "id": "th.links.link-attachment-text-only",
+   "claim": "O card de pré-visualização de link (link_attachment) do Threads só funciona em posts só de texto; não funciona com imagem, vídeo ou carrossel.",
+   "value": "só posts de texto",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "developers-facebook-com-docs-threads-posts",
+   "fonte_titulo": "Threads posts | Meta for Developers",
+   "nivel": "A",
+   "url": "https://developers.facebook.com/docs/threads/posts"
+  },
+  {
+   "id": "med.all.table-status",
+   "claim": "A maioria dos limites de arquivo/duração confere com fontes oficiais, mas há erros: Threads carrossel é 20 (não 10); X vídeo é 512 MB/140 s ou 16 GB (não 1 GB); X GIF de 15 MB só na web. Muitos pixels recomendados não têm fonte oficial (2026-12-03).",
+   "value": "3 correções; pixels sem fonte",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "developers-facebook-com-docs-threads-posts",
+   "fonte_titulo": "Threads posts | Meta for Developers",
+   "nivel": "A",
+   "url": "https://developers.facebook.com/docs/threads/posts"
+  },
+  {
+   "id": "th.api.rate-250",
+   "claim": "Perfis do Threads são limitados a 250 posts publicados via API em uma janela móvel de 24 h; um carrossel conta como 1 post.",
+   "value": 250,
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "developers-facebook-com-docs-threads-overview",
+   "fonte_titulo": "Threads API overview | Meta for Developers (Updated: Dec 22, 2025)",
+   "nivel": "A",
+   "url": "https://developers.facebook.com/docs/threads/overview"
+  },
+  {
+   "id": "rd.flair.obrigatoria-varia-por-sub",
+   "claim": "A flair obrigatória é configurável por moderador (is_flair_required na API) e varia por subreddit; Showoff Saturday é confirmado em r/webdev, mas 'Showcase' não aparece em nenhuma regra lida.",
+   "value": "is_flair_required",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "dev-reddithelp-com",
+   "fonte_titulo": "reddit.com: api documentation (POST /api/submit; requisitos de submissão por moderador)",
+   "nivel": "A",
+   "url": "https://dev.reddithelp.com"
+  },
+  {
+   "id": "rd.mod.requisitos-configuraveis",
+   "claim": "Pela documentação oficial da API, moderadores podem ativar requisitos por subreddit: comprimento mín./máx. do título, strings obrigatórias ou bloqueadas, flair obrigatória e whitelist/blacklist de domínios.",
+   "value": "is_flair_required; domain_whitelist/blacklist; strings; título mín./máx.",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "dev-reddithelp-com",
+   "fonte_titulo": "reddit.com: api documentation (POST /api/submit; requisitos de submissão por moderador)",
+   "nivel": "A",
+   "url": "https://dev.reddithelp.com"
+  }
+ ]
+}

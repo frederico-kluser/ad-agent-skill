@@ -1,0 +1,214 @@
+{
+ "pass": 2,
+ "batch": 23,
+ "total": 18,
+ "sources": [
+  "blog-cloudflare-com-18-november-2025-outage",
+  "blog-cloudflare-com-fail-small-resilience-plan",
+  "bsky-app-profile-bsky-app-post-3mni6hmaff22u",
+  "bsky-app-profile-bsky-app-post-3mnslrkd6ok2g",
+  "bsky-social-about-blog-7-27-2023-custom-feeds",
+  "business-daily-dev-resources-developer-ads-pricing-options-best-channels",
+  "business-reddit-com-advertise-ad-types-image-ads"
+ ],
+ "items": [
+  {
+   "id": "paid.reddit.image-file-size-3mb-vs-20mb",
+   "claim": "Tamanho máximo de arquivo em anúncio de imagem do Reddit: 3 MB segundo o Learning Hub (27/01/2026), mas a página oficial Image Ads lista JPEG/PNG de até 20 MB (1:1 ou 16:9, 1200×628 px ou mais). Orientar até 3 MB, o valor mais restritivo.",
+   "value": "3 MB (Learning Hub) x 20 MB (Image Ads)",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "business-reddit-com-advertise-ad-types-image-ads",
+   "fonte_titulo": "Image Ads | Reddit for Business",
+   "nivel": "A",
+   "url": "https://www.business.reddit.com/advertise/ad-types/image-ads"
+  },
+  {
+   "id": "paid.dailydev.managed-plan-no-public-rate-q31b",
+   "claim": "A daily.dev Ads não publica tabela: vende plano gerenciado em três tamanhos (Starter, Growth, Scale), 'quoted per company'. O pacote junta página de empresa verificada, vaga na homepage, campanhas In-Feed por stack, conteúdo patrocinado com 'read floor', patrocínios mensais e slots de digest, medidos por um pixel.",
+   "value": "sem tabela; plano Starter/Growth/Scale sob cotação",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "business-daily-dev-resources-developer-ads-pricing-options-best-channels",
+   "fonte_titulo": "Developer ads pricing, options and best channels in 2026 | daily.dev Ads (data na busca: 2026-10-07; oficial só para claims da própria daily.dev)",
+   "nivel": "A",
+   "url": "https://business.daily.dev/resources/developer-ads-pricing-options-best-channels"
+  },
+  {
+   "id": "bsky.custom-feeds.descricao-palavra-chave",
+   "claim": "É prática coerente consultar a descrição do Custom Feed do nicho antes de escolher a palavra-gatilho ou hashtag: a API expõe a descrição de cada feed e o blog oficial cita feeds por palavra-chave. Bsky Growth (D) diz que feeds por hashtag exigem a hashtag específica.",
+   "value": "ler a descrição do feed",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "bsky-social-about-blog-7-27-2023-custom-feeds",
+   "fonte_titulo": "Blog do Bluesky sobre Custom Feeds (post de 27/07/2023, conforme a URL)",
+   "nivel": "A",
+   "url": "https://bsky.social/about/blog/7-27-2023-custom-feeds"
+  },
+  {
+   "id": "bsky.custom-feeds.motor-de-descoberta",
+   "claim": "A documentação oficial do Bluesky define Custom Feeds como geradores de feed algorítmicos (o que o usuário vê como timeline), criáveis por qualquer pessoa; o blog oficial (27/07/2023) os descreve como mercado aberto escolhido pelo usuário, usável como 'superpowered hashtags' e por palavras-chave.",
+   "value": "Custom Feeds",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "bsky-social-about-blog-7-27-2023-custom-feeds",
+   "fonte_titulo": "Blog do Bluesky sobre Custom Feeds (post de 27/07/2023, conforme a URL)",
+   "nivel": "A",
+   "url": "https://bsky.social/about/blog/7-27-2023-custom-feeds"
+  },
+  {
+   "id": "exp.hashtags.estrutural-threads-bluesky-exagero",
+   "claim": "Há mecanismo oficial de descoberta por etiqueta no Threads (tag de tópico desde 07/12/2023) e no Bluesky (Custom Feeds por palavra-chave), mas 'apenas' é exagero: o LinkedIn ainda aceita hashtags (efeito nulo a negativo) e o X mantém hashtags em posts comuns.",
+   "value": "Threads + Bluesky (não exclusivo)",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "bsky-social-about-blog-7-27-2023-custom-feeds",
+   "fonte_titulo": "Blog do Bluesky sobre Custom Feeds (post de 27/07/2023, conforme a URL)",
+   "nivel": "A",
+   "url": "https://bsky.social/about/blog/7-27-2023-custom-feeds"
+  },
+  {
+   "id": "bsky.feeds.reach-model-unverified",
+   "claim": "Confirmado: descoberta por Custom Feeds, um mercado aberto de feeds escolhidos pelo usuário (blog oficial, 2023). Não verificados: o papel de reposts e da 'vizinhança social' no alcance e o 'Following estritamente cronológico' em 2026.",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "bsky-social-about-blog-7-27-2023-custom-feeds",
+   "fonte_titulo": "Blog do Bluesky sobre Custom Feeds (post de 27/07/2023, conforme a URL)",
+   "nivel": "A",
+   "url": "https://bsky.social/about/blog/7-27-2023-custom-feeds"
+  },
+  {
+   "id": "bsky.img.gallery-embed",
+   "claim": "Galeria é outro embed (app.bsky.embed.gallery, campo items): limite suave de 10 itens nas UIs de autoria e teto de schema 20, anunciada em 02/06/2026; o post oficial da v1.123 (08/06/2026) começa com 'You can now attach up to' (número truncado no trecho lido).",
+   "value": "soft 10 / schema 20",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "bsky-app-profile-bsky-app-post-3mnslrkd6ok2g",
+   "fonte_titulo": "Post da conta oficial @bsky.app (08/06/2026): v1.123 is live (trecho truncado)",
+   "nivel": "A",
+   "url": "https://bsky.app/profile/bsky.app/post/3mnslrkd6ok2g"
+  },
+  {
+   "id": "bsky.limits.volatility-2026",
+   "claim": "Limites do Bluesky mudaram em 2026: imagem 1→2 MB e 4000x4000 (22/04), galeria anunciada (02/06), vídeo 100→300 MB (04/06) e 10 min (25/08). Há proposta comunitária (#5171) para 2.000 graphemes, mas em 07/04/2026 o time reafirmou o limite de 300.",
+   "value": "revisar a cada release",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "bsky-app-profile-bsky-app-post-3mni6hmaff22u",
+   "fonte_titulo": "Post da conta oficial @bsky.app (04/06/2026): limite de upload de vídeo de 100MB para 300MB",
+   "nivel": "A",
+   "url": "https://bsky.app/profile/bsky.app/post/3mni6hmaff22u"
+  },
+  {
+   "id": "bp.postmortem.code-orange-dated-safeguards",
+   "claim": "Em 19/12/2025 a Cloudflare publicou o plano ‘Code Orange: Fail Small’ (Dane Knecht): exigir rollouts controlados para qualquer mudança de configuração propagada à rede, como já se faz para binários, com entregas ‘By the end of Q1’ — exemplo de salvaguarda com data comprometida.",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "blog-cloudflare-com-fail-small-resilience-plan",
+   "fonte_titulo": "Code Orange: Fail Small — our resilience plan following recent incidents",
+   "nivel": "A",
+   "url": "https://blog.cloudflare.com/fail-small-resilience-plan"
+  },
+  {
+   "id": "bp.postmortem.measurement-5xx-baseline",
+   "claim": "O post mede o incidente pelo volume de erros HTTP 5xx (o volume anterior a 11:20 é a linha de base esperada, contra o pico) e por horários de recuperação (14:30, 17:06). Latência aparece só qualitativamente (‘elevated latency’ no dashboard); não há CPU nem custo nos trechos lidos.",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "blog-cloudflare-com-18-november-2025-outage",
+   "fonte_titulo": "Cloudflare outage on November 18, 2025",
+   "nivel": "A",
+   "url": "https://blog.cloudflare.com/18-november-2025-outage"
+  },
+  {
+   "id": "bp.postmortem.duration-two-definitions",
+   "claim": "A Cloudflare (19/12/2025) resume a queda de 18/11 como ‘approximately two hours and ten minutes’ de falhas na entrega de tráfego; o post-mortem marca o início por volta de 11:20, tráfego core ‘largamente normal’ às 14:30 (≈3 h 10) e todos os sistemas normais às 17:06 (≈5 h 46).",
+   "value": "≈2 h 10 min (post de 19/12/2025) vs. 14:30 e 17:06 (post-mortem)",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "blog-cloudflare-com-18-november-2025-outage",
+   "fonte_titulo": "Cloudflare outage on November 18, 2025",
+   "nivel": "A",
+   "url": "https://blog.cloudflare.com/18-november-2025-outage"
+  },
+  {
+   "id": "bp.postmortem.cloudflare.published-same-day",
+   "claim": "As falhas começaram por volta de 11:20 de 18/11/2025 e o post-mortem e a sua submissão ao HN são datados de 18/11/2025: publicado no mesmo dia (<24 h), confirmado ao nível de data. A hora exata de publicação não consta nas fontes lidas.",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "blog-cloudflare-com-18-november-2025-outage",
+   "fonte_titulo": "Cloudflare outage on November 18, 2025",
+   "nivel": "A",
+   "url": "https://blog.cloudflare.com/18-november-2025-outage"
+  },
+  {
+   "id": "bp.postmortem.cloudflare.tone-apology-systems",
+   "claim": "O post pede desculpas de forma direta (‘We know we let you down today’) e foca nos sistemas e processos que falharam (‘what systems and processes failed’), sem apontar indivíduos nos trechos lidos.",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "blog-cloudflare-com-18-november-2025-outage",
+   "fonte_titulo": "Cloudflare outage on November 18, 2025",
+   "nivel": "A",
+   "url": "https://blog.cloudflare.com/18-november-2025-outage"
+  },
+  {
+   "id": "bp.postmortem.proof-real-error-message",
+   "claim": "A prova técnica do post da Cloudflare inclui a mensagem de erro real do proxy (‘thread fl2_worker_thread panicked: called Result::unwrap() on an Err value’) e o trecho de código Rust do FL2 que checava o limite de features (arquivo com mais de 200 features).",
+   "value": "thread fl2_worker_thread panicked: called Result::unwrap() on an Err value",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "blog-cloudflare-com-18-november-2025-outage",
+   "fonte_titulo": "Cloudflare outage on November 18, 2025",
+   "nivel": "A",
+   "url": "https://blog.cloudflare.com/18-november-2025-outage"
+  },
+  {
+   "id": "bp.postmortem.fix-operational-no-diff",
+   "claim": "A correção foi operacional: parar a geração e a propagação do arquivo ruim, inserir manualmente um arquivo bom conhecido na fila de distribuição e forçar o reinício do proxy principal. A prova é a mensagem de pânico, o trecho de código que falhou e o gráfico de erros 5xx, não um diff.",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "blog-cloudflare-com-18-november-2025-outage",
+   "fonte_titulo": "Cloudflare outage on November 18, 2025",
+   "nivel": "A",
+   "url": "https://blog.cloudflare.com/18-november-2025-outage"
+  },
+  {
+   "id": "bp.postmortem.safeguards-cloudflare-four",
+   "claim": "O post lista 4 salvaguardas: endurecer a ingestão de arquivos de configuração gerados pela própria Cloudflare como se fossem entrada de usuário; mais kill switches globais; eliminar a possibilidade de core dumps ou relatórios de erro sobrecarregarem recursos; revisar os modos de falha em todos os módulos do proxy.",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "blog-cloudflare-com-18-november-2025-outage",
+   "fonte_titulo": "Cloudflare outage on November 18, 2025",
+   "nivel": "A",
+   "url": "https://blog.cloudflare.com/18-november-2025-outage"
+  },
+  {
+   "id": "bp.postmortem.wrong-hypothesis-ddos-status-page",
+   "claim": "A Cloudflare admite que ‘initially wrongly suspected’ um ataque DDoS em hiperescala. O que quase enganou: a status page caiu por coincidência e parte da equipe passou a crer que um atacante visava sistemas e status page; a oscilação entre arquivo bom e ruim (gerado a cada cinco minutos) confundiu o diagnóstico.",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "blog-cloudflare-com-18-november-2025-outage",
+   "fonte_titulo": "Cloudflare outage on November 18, 2025",
+   "nivel": "A",
+   "url": "https://blog.cloudflare.com/18-november-2025-outage"
+  },
+  {
+   "id": "bp.postmortem.cloudflare.trigger-no-euphemism",
+   "claim": "O post-mortem oficial da Cloudflare sobre a queda de 18/11/2025 atribui o gatilho a uma mudança de permissões num sistema de banco de dados, que fez o banco gerar múltiplas entradas num ‘feature file’ do Bot Management; o arquivo dobrou de tamanho.",
+   "value": "mudança de permissões no banco → ‘feature file’ do Bot Management dobrou de tamanho",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "blog-cloudflare-com-18-november-2025-outage",
+   "fonte_titulo": "Cloudflare outage on November 18, 2025",
+   "nivel": "A",
+   "url": "https://blog.cloudflare.com/18-november-2025-outage"
+  }
+ ]
+}

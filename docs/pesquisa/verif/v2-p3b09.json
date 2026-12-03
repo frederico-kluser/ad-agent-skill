@@ -1,0 +1,160 @@
+{
+  "verificador": "V2-P3B09",
+  "pass": 3,
+  "batch": 9,
+  "registros": [
+    {
+      "id": "x.w23.good-click-v2-not-dwell",
+      "veredito": "confirmada",
+      "evidencia": "the user will click into the conversation of this Tweet and stay there for at least 2 minutes. … scored_tweets_model_weight_good_click_v2: 10.0",
+      "valor_correto": "",
+      "metodo": "web_fetch",
+      "url_lida": "https://raw.githubusercontent.com/twitter/the-algorithm-ml/main/projects/home/recap/README.md; https://raw.githubusercontent.com/twitter/the-algorithm-ml/78c3235eee5b4e111ccacb7d48e80eca019e480c/projects/home/recap/README.md",
+      "nota": "README atual (pesos de 05/04/2023): good_click_v2 = 10.0, descrição exatamente '≥2 min na conversa'. Na 1ª versão (78c3235) a linha é 'recap.engagement.is_good_clicked_convo_desc_v2: 11*', então 'dizia 11' confere. DwellWeight 0,05 confere no param.rs de 2026 (xai-org/x-algorithm) lido em 03/12/2026; a data da transição 0 (13/ago) → 0,05 (25/ago) não pôde ser checada no histórico do arquivo (a página de commits devolveu 404), fica sem confirmação primária."
+    },
+    {
+      "id": "x.w23.reply-13-5-vs-27",
+      "veredito": "confirmada",
+      "evidencia": "scored_tweets_model_weight_reply: 13.5 … (1ª versão, 78c3235) recap.engagement.is_replied: 27 … (April 5, 2023)",
+      "valor_correto": "",
+      "metodo": "web_fetch",
+      "url_lida": "https://raw.githubusercontent.com/twitter/the-algorithm-ml/main/projects/home/recap/README.md; https://raw.githubusercontent.com/twitter/the-algorithm-ml/78c3235eee5b4e111ccacb7d48e80eca019e480c/projects/home/recap/README.md",
+      "nota": "13,5 é o valor do README atual, datado de 05/04/2023 na própria página; a 1ª versão listava reply = 27. O '~7x o like' de 2026 fecha com o param.rs de 2026: ReplyWeight 5.0 / FavoriteWeight 0.708 = 7,06."
+    },
+    {
+      "id": "x.w23.documented-in-readme-not-hardcoded",
+      "veredito": "confirmada",
+      "evidencia": "Update heavy ranker README with: - Clarification that engagement probability weights aren't hardcoded in the code. - Explanation of how the engagement probability weights were obtained.",
+      "valor_correto": "",
+      "metodo": "web_fetch",
+      "url_lida": "https://github.com/twitter/the-algorithm-ml/commit/b852108",
+      "nota": "O README atual documenta os 10 pesos e diz que vêm de um arquivo de configuração lido pelo serving stack (ScoredTweetsParam.scala#L84); a mensagem do commit b852108 confirma o esclarecimento. A 1ª versão (78c3235) lista reply = 27. Só a parte de 2026 (publicação do param.rs em 13/ago/2026 e ausência de constantes antes) não é checável na fonte citada."
+    },
+    {
+      "id": "x.w23.reply-engaged-by-author-75",
+      "veredito": "confirmada",
+      "evidencia": "scored_tweets_model_weight_reply_engaged_by_author: 75.0 … (1ª versão) recap.engagement.is_replied_reply_engaged_by_author: 75",
+      "valor_correto": "",
+      "metodo": "web_fetch",
+      "url_lida": "https://raw.githubusercontent.com/twitter/the-algorithm-ml/main/projects/home/recap/README.md",
+      "nota": "75,0 nos dois READMEs de 2023 (atual e commit 78c3235). O param.rs de 2026 não tem ação 'reply engaged by author' nem peso 75 — coerente com a ressalva da afirmação."
+    },
+    {
+      "id": "paid.carbon.format-targeting-q31b",
+      "veredito": "confirmada",
+      "evidencia": "One native ad (small image plus text) on over 350 active, hand-picked developer and design sites … Page context and site category, plus country, OS and browser",
+      "valor_correto": "",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.carbonads.net/compare",
+      "nota": "Tabela 'Side by side' da própria Carbon; a coluna Targeting termina 'so you reach the right readers with no reader profiles', o que cobre o 'sem perfil de leitor'. Também: 'Each ad is an image plus a description of up to 100 characters' e 'one ad per page, matched to the page and the site'."
+    },
+    {
+      "id": "paid.carbon.pricing-quoted-q31b",
+      "veredito": "confirmada",
+      "evidencia": "Carbon prices by CPM (cost per thousand ad views) and quotes each campaign. Campaigns are planned around 1M+ impressions a month, with the rate worked out with our team.",
+      "valor_correto": "",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.carbonads.net/compare",
+      "nota": "'A native pay-per-click option is also available' aparece na tabela e no FAQ. Não há preço em dólar nem mínimo publicado para a Carbon (só para concorrentes: EthicalAds US$ 1.000, Stack Overflow US$ 15.000); o FAQ diz que campanhas menores são possíveis, mas não recomendadas."
+    },
+    {
+      "id": "hn.format.urls-in-submission-text",
+      "veredito": "confirmada",
+      "evidencia": "Urls become links, except in the text field of a submission.",
+      "valor_correto": "",
+      "metodo": "web_fetch",
+      "url_lida": "https://news.ycombinator.com/formatdoc",
+      "nota": "Frase literal do formatdoc. A conclusão operacional (link no campo URL ou em comentário) é inferência direta da regra: comentários não são 'text field of a submission' e portanto linkificam; o texto da submissão não."
+    },
+    {
+      "id": "priv.exif.exiftool-not-guaranteed",
+      "veredito": "confirmada",
+      "evidencia": "ExifTool is not guaranteed to remove metadata completely … all APP segments (except Adobe APP14, which is not removed by default) and trailers are removed",
+      "valor_correto": "",
+      "metodo": "web_fetch",
+      "url_lida": "https://exiftool.org",
+      "nota": "Trecho completo na página oficial: 'For JPEG images, all APP segments (except Adobe APP14, which is not removed by default) and trailers are removed which effectively removes all metadata, but for other formats the results are less complete'. A ressalva para outros formatos está na mesma frase."
+    },
+    {
+      "id": "fmt.emoji.bullets-decorative-headings",
+      "veredito": "confirmada",
+      "evidencia": "Decorative headings … Sentence case; remove emojis and arrows … Affixing emoji at the beginning of section titles or list entries.",
+      "valor_correto": "",
+      "metodo": "web_fetch",
+      "url_lida": "https://raw.githubusercontent.com/blader/humanizer/main/README.md; https://en.wikipedia.org/w/api.php?action=parse&page=Wikipedia:Signs_of_AI_writing&prop=wikitext&section=24",
+      "nota": "Humanizer #20 traz '🚀 Launch Phase:' e manda usar sentence case e remover emojis/setas; #19 manda remover o negrito decorativo. A Wikipedia (seção Style) lista emoji no início de títulos/itens, 'inline-header vertical lists' e 'Overuse of boldface in prose'."
+    },
+    {
+      "id": "fmt.triads.forced-triads",
+      "veredito": "confirmada",
+      "evidencia": "Forced triads … Use the number of items the meaning needs … LLMs overuse the rule of three … make superficial analyses appear more comprehensive",
+      "valor_correto": "",
+      "metodo": "web_fetch",
+      "url_lida": "https://raw.githubusercontent.com/blader/humanizer/main/README.md; https://en.wikipedia.org/w/api.php?action=parse&page=Wikipedia:Signs_of_AI_writing&prop=wikitext&section=23",
+      "nota": "Humanizer #6: 'innovation, inspiration, and insights'; 'three examples plus a lesson'. Wikipedia, 'Rule of three': LLMs overuse it 'to make superficial analyses appear more comprehensive' e o sinal é mais forte 'where most people would not bother to include such stylistic flourishes, like edit summaries'."
+    },
+    {
+      "id": "fmt.dash.alternatives-blader-8",
+      "veredito": "confirmada",
+      "evidencia": "Dashes as the universal connector (weak alone) … Use periods, commas, colons, or parentheses; match a sample that uses dashes … humans are more likely to use commas, parentheses, colons",
+      "valor_correto": "",
+      "metodo": "web_fetch",
+      "url_lida": "https://raw.githubusercontent.com/blader/humanizer/main/README.md; https://en.wikipedia.org/w/api.php?action=parse&page=Wikipedia:Signs_of_AI_writing&prop=wikitext&section=70",
+      "nota": "A Wikipedia lista 'commas, parentheses, colons, or (misused) hyphens' — a afirmação omite hifens/travessões curtos, mas não contradiz. Contexto de 2026: a própria Wikipedia põe o travessão em 'Historical indicators (2022–September 2026)'."
+    },
+    {
+      "id": "fmt.curly-quotes.weak-alone",
+      "veredito": "confirmada",
+      "evidencia": "Curly quotation marks (weak alone) … Using curly quotation marks (“”) and apostrophes (’) instead of straight ones.",
+      "valor_correto": "",
+      "metodo": "web_fetch",
+      "url_lida": "https://raw.githubusercontent.com/blader/humanizer/main/README.md; https://en.wikipedia.org/w/api.php?action=parse&page=Wikipedia:Signs_of_AI_writing&prop=wikitext&section=24",
+      "nota": "Humanizer #21 está marcado *weak alone* e corrige para aspas retas (antes: said “the project” / depois: said \"the project\"). Wikipedia (Style) confirma aspas e apóstrofos curvos como marcador."
+    },
+    {
+      "id": "fmt.blader.policy-weak-alone",
+      "veredito": "parcial",
+      "evidencia": "It edits any of the first five on one sighting, and acts on a pattern marked weak alone only when other tells appear in the same passage, because a careful writer may use any one of them on purpose.",
+      "valor_correto": "weak alone são cinco padrões: #8 travessão, #9 qualificadores empilhados, #10 hifens, #11 voz passiva/sujeito ausente e #21 aspas curvas",
+      "metodo": "web_fetch",
+      "url_lida": "https://raw.githubusercontent.com/blader/humanizer/main/README.md",
+      "nota": "A política (numeração do mais forte ao mais fraco, editar qualquer um dos 5 primeiros numa só ocorrência e 'weak alone' só com outros indícios) está literalmente correta. Falta na enumeração o #11 'Passive voice and missing subjects (*weak alone*)' — a lista de 4 itens está incompleta."
+    },
+    {
+      "id": "fmt.chatbot-residue.great-question",
+      "veredito": "confirmada",
+      "evidencia": "Chatbot residue … Great question! ... I hope this helps! … Remove the wrapper and keep the content",
+      "valor_correto": "",
+      "metodo": "web_fetch",
+      "url_lida": "https://raw.githubusercontent.com/blader/humanizer/main/README.md",
+      "nota": "Padrão #22 do README, com as duas frases literais no campo 'Before' e a instrução 'Remove the wrapper and keep the content' no 'After'."
+    },
+    {
+      "id": "tool.screen-studio",
+      "veredito": "confirmada",
+      "evidencia": "Every Screen Studio feature is available in every plan … Export up to 4K at 60 fps … Yearly Save 69% $9/mo. … Monthly $29/mo.",
+      "valor_correto": "",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.screen.studio",
+      "nota": "FAQ: 'macOS Ventura 13.1 or higher is recommended' e 'only supports macOS'; 'purchasing one-time licenses was possible in the past, but is no longer available for new purchases'. US$ 9/mo é o plano anual (cobrado por ano) e US$ 29/mo o mensal; o texto de venda repete 'from $9 per month billed yearly, or $29 per month billed monthly'."
+    },
+    {
+      "id": "exp.hn.cloudflare-postmortem-1465-916",
+      "veredito": "confirmada",
+      "evidencia": "1465 points by eastdakota on Nov 18, 2025 | past | favorite | 916 comments",
+      "valor_correto": "",
+      "metodo": "web_fetch",
+      "url_lida": "https://news.ycombinator.com/item?id=45973709",
+      "nota": "Título do item: 'Cloudflare outage on November 18, 2025 post mortem (cloudflare.com)'. Pontos, autor, data e número de comentários conferem exatamente com a leitura de 03/12/2026."
+    },
+    {
+      "id": "x.premium.plans-and-price",
+      "veredito": "confirmada",
+      "evidencia": "Longer posts are a feature of X Premium and the Plus, Premium, Super, and Ultra plans on The X Subscription … Basic: Starts at $3/month or $32/year on web",
+      "valor_correto": "",
+      "metodo": "web_fetch",
+      "url_lida": "https://help.x.com/en/using-x/how-to-post; https://help.x.com/en/using-x/x-premium-faq",
+      "nota": "How to Post confirma 'The X Subscription' (Plus, Premium, Super, Ultra). Os três tiers e o preço ('Basic: Starts at $3/month or $32/year on web, or your local pricing and any applicable tax') estão hoje na 'X Premium FAQ': o caminho /en/using-x/about-x-premium devolve 404 e o arquivo de 2024 da página 'About X Premium' lista os três tiers. O FAQ documenta mapeamento parcial na seção de anúncios ('Legacy X Premium and X Subscription Plus'; 'Legacy X Premium+ and X Subscription Premium'), então 'mapeamento não documentado' vale estritamente para as duas páginas citadas."
+    }
+  ]
+}

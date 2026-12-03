@@ -1,0 +1,154 @@
+{
+  "verificador": "V2-P2B05",
+  "pass": 2,
+  "batch": 5,
+  "registros": [
+    {
+      "id": "ai.sprout.unlabeled-ai-top-gripe",
+      "veredito": "confirmada",
+      "evidencia": "The top grievance (28%) is posting AI-generated content without a clear label. | Over half (56%) of users report seeing AI slop \"often\" or \"very often,\" with 83% encountering it at least sometimes.",
+      "metodo": "web_fetch",
+      "url_lida": "https://sproutsocial.substack.com/p/less-slop-more-intention-how-2026 ; https://web.archive.org/web/20261125185938/https://media.sproutsocial.com/uploads/2026/03/Sprout-Social-Q1-2026-Pulse-Survey-Analysis.pdf",
+      "nota": "O PDF do brief não é legível por estas ferramentas: o fetch direto falhou e o snapshot do Wayback (25/11/2026) devolveu só o cabeçalho, sem texto; tentei ainda extrair o texto em memória com zlib/regex e os streams vêm com fonte CID, ilegíveis. Verifiquei no resumo da própria Sprout (01/04/2026), sobre a mesma Q1 Pulse Survey (2.000+ usuários de EUA, Reino Unido e Austrália; secundárias falam em 2.250+). 28% é a 'top grievance' quando perguntados da única coisa que queriam que marcas parassem de fazer; engagement bait vem em 2º com 23%. 56% 'often/very often' e 83% 'at least sometimes' são literais."
+    },
+    {
+      "id": "ai.sprout.unfollow-ai-slop",
+      "veredito": "parcial",
+      "evidencia": "Half of Gen Z users have already unfollowed or blocked a brand or creator because their content felt like low-effort AI slop.",
+      "valor_correto": "50% da Geração Z CONFIRMADO na fonte da própria Sprout (01/04/2026). 44% dos millennials NÃO confirmado na fonte primária: o PDF do brief está inacessível e o número só aparece em secundárias (Upstart Factory, 06/05/2026: '44% of millennials have already blocked, muted, or unfollowed'; roopcreativeagency, 17/08/2026, que cita 2.250+ entrevistados em fev/2026 e dá 38% Gen X / 29% boomers). A ação na fonte da Sprout é 'unfollowed or blocked'; o 'muted' só consta nas secundárias.",
+      "metodo": "web_fetch",
+      "url_lida": "https://sproutsocial.substack.com/p/less-slop-more-intention-how-2026 ; https://www.roopcreativeagency.com/post/what-is-ai-slop-and-why-is-it-costing-brands-trust-in-2026",
+      "nota": "Duas secundárias independentes repetem a mesma quebra por geração (50/44/38/29), o que torna o 44% provável, mas por regra não certifico número de fonte primária não lida. O PDF existe (214.949 bytes, 19 streams) mas o texto está em fonte CID sem ToUnicode decodificável offline com biblioteca padrão."
+    },
+    {
+      "id": "paid.google-search.metadata-b2b-2025-q31c",
+      "veredito": "parcial",
+      "evidencia": "The average CPC for search advertising across all industries in 2026 is $5.42. | The average CTR for search advertising in 2026 across industries is 6.64%.",
+      "valor_correto": "Os números são da Metadata (2025; 153 anunciantes B2B, 56 no corte Google Ads), NÃO da LocaliQ: a página citada no brief não menciona Metadata, B2B nem CPM de busca, e traz CTR 6,64% / CPC US$ 5,42 / CPL US$ 66,69 / CVR 8,18%. Secundárias confirmam o dataset da Metadata: CTR 6,33% mediano entre 56 anunciantes (growigami), CPC US$ 9,76 (milan-novotny) e US$ 524 por lead de CRM (MotiveGTM). CPM US$ 617,91 e clique→lead 1,9% não aparecem literalmente: ambos derivam de 9,76/524 = 1,86% e de 9,76 × 6,33% × 1.000 ≈ US$ 617,81.",
+      "metodo": "web_fetch",
+      "url_lida": "https://localiq.com/blog/search-advertising-benchmarks ; https://growigami.com/tools/ctr-calculator ; https://www.milan-novotny.com/statistics/linkedin-ads-vs-google-ads-statistics/ ; https://motivegtm.com/google-ads-meeting-targets-no-growth",
+      "nota": "A URL citada também traz CPL US$ 66,69 e CVR 8,18% — médias gerais, não B2B. O valor do claim está certo, mas a atribuição do brief está trocada: a URL da LocaliQ é da média geral, não do recorte B2B da Metadata. Sem ler o relatório primário da Metadata, fica parcial (valores corroborados só por agregadores)."
+    },
+    {
+      "id": "paid.google-search.wordstream-2026-all-industries-q31c",
+      "veredito": "confirmada",
+      "evidencia": "The average CTR for search advertising in 2026 across industries is 6.64%. | The average conversion rate for Google Ads in 2026 across industries is 8.18%.",
+      "metodo": "web_fetch",
+      "url_lida": "https://localiq.com/blog/search-advertising-benchmarks",
+      "nota": "CPC US$ 5,42 ('The average CPC for search advertising across all industries in 2026 is $5.42') e CPL US$ 66,69 (\u0027The average CPL for search advertising in 2026 is $66.69\u0027) também literais. Contei 23 linhas de indústria na tabela de CPC, batendo o '23 indústrias'. A lista não tem linha de software/tecnologia (SaaS), então 'não é recorte de software' se sustenta. Fora da página lida: o tamanho '13.000+ campanhas' (13.474 aparece em MotiveGTM citando nota da Metadata) e a janela abr/2025–mar/2026, que a página não declara; o CVR 7,52% da edição 2025 não foi verificado."
+    },
+    {
+      "id": "ai.klaviyo.58-ai-holdouts-only",
+      "veredito": "confirmada",
+      "evidencia": "The AI Holdout: low trust, low frequency | 96% of AI Holdouts don't use AI when shopping ... 58% say they trust brands less for using AI-generated content.",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.klaviyo.com/solutions/ai/consumer-trust-in-ai ; https://www.klaviyo.com/marketing-resources/ai-consumer-trends?dclid=CIKshdbvrpMDFRkPiAkdOEwbEg",
+      "nota": "O 58% está na página 'consumer trust in AI' (mesmo 2026 AI Consumer Trends Report), não na URL de marketing-resources do brief (que só lista as 4 personas). O contraste do claim procede: AI Enthusiast 39% confiam menos, AI Skeptic 36%, 61% dos consumidores em geral são neutros e 32% confiam menos — logo 58% não é índice geral. O 58% é sobre 'using AI-generated content', ligeiramente mais amplo que 'conteúdo de IA no marketing'."
+    },
+    {
+      "id": "ai.klaviyo.32-generic-ai-trust-less",
+      "veredito": "confirmada",
+      "evidencia": "Nearly 1 in 5 consumers told us that they see low-quality or generic AI content from brands weekly. For some, it leaves a meaningful impression: 32% say it makes them trust brands less.",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.klaviyo.com/marketing-resources/ai-consumer-trends?dclid=CIKshdbvrpMDFRkPiAkdOEwbEg ; https://www.klaviyo.com/solutions/ai/consumer-trust-in-ai",
+      "nota": "Os 8.000+ consumidores globais estão literais na página citada ('we surveyed 8,000+ global consumers'). 'Nearly 1 in 5' ≈ 20%, o claim arredonda para '~1 em 5' — aceitável."
+    },
+    {
+      "id": "ai.flypost.types-vs-text",
+      "veredito": "confirmada",
+      "evidencia": "Image 1.35× +35% 1,047 73% | Video 1.15× +15% 618 60% | Document carousel 1.11× +11% 224 55% | Link 0.89× −11% 566 43% | Poll 0.42× −58% 47 9%",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.flypost.io/learn/types-of-linkedin-posts",
+      "nota": "A enquete a 0,42× é mesmo 'menos da metade das reações de um texto'. Recomendação do fornecedor literal: 'Use an image by default, text when the words are the point'. Ressalvas da própria página: 47 criadores com enquetes e 224 com carrossel (amostras finas), e o link cai 11% na página de formatos contra 13% na página do estudo — são páginas diferentes do mesmo dataset (a de formatos mede 'posts mainly a link')."
+    },
+    {
+      "id": "li.hashtags.flypost-faixas-reacoes",
+      "veredito": "confirmada",
+      "evidencia": "1–2 hashtags | 1.00× | No change | 907 | 51% ... 3–5 hashtags | 0.92× | −8% | 971 | 44% ... 6+ hashtags | 0.94× | −6% | 699 | 45%",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.flypost.io/learn/linkedin-algorithm-study-data",
+      "nota": "'About a third of posts still use them' também literal. O '(0%)' do claim corresponde à coluna 'No change' (1,00×); atenção que a última coluna (51%) é 'who benefited', não a variação. Ordem das faixas: 3–5 é a pior (−8%), 6+ é menos ruim (−6%) — relevante para o item seguinte."
+    },
+    {
+      "id": "li.cta.comment-keyword-minus24",
+      "veredito": "confirmada",
+      "evidencia": "\"Comment KEYWORD\" (since July) | 0.76× | −24% | 120 | 36% ... Before July those posts earned about 13% more reactions than the same person's other posts. Since July they earn about 24% fewer",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.flypost.io/learn/linkedin-algorithm-study-data ; https://blog.grow-tharchitect.com/p/comment-keyword-is-dead-grow-th-monthly-roundup-5491",
+      "nota": "'+13% → −24%, 120 criadores, 36%' literal, incluindo 'only 36% of the people still using them came out ahead'. A parte MagicPost: a Flypost só diz 'roughly half of them'; o detalhe (684.000 posts, 16.000 criadores; +9% de impressões antes → 52% abaixo da média depois da semana de 27/07/2026) vem do estudo da MagicPost, corroborado pelo boletim Grow-th. Métricas diferentes: Flypost mede reações, MagicPost impressões — o claim não confunde as duas."
+    },
+    {
+      "id": "li.style.flypost-concrete-detail-15pct",
+      "veredito": "confirmada",
+      "evidencia": "Include a concrete detail | 1.15× | +15% | 1,000 | 62% | a real number, a named company or tool, a specific example, earned about 15% more",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.flypost.io/learn/linkedin-algorithm-study-data",
+      "nota": "A definição do claim ('número real, empresa ou ferramenta nomeada, exemplo específico') é quase literal. Ressalva metodológica: detalhe e história foram julgados por IA em 83.185 posts de abr–set/2026, então esse achado cobre 6 meses, não os 12 do resto do estudo."
+    },
+    {
+      "id": "fmt.linkedin.flypost-image-35",
+      "veredito": "confirmada",
+      "evidencia": "Attach an image | 1.35× | +35% | 1,047 | 73% ... It worked for 73% of the 1,047 creators we could test this way, in every region and at every audience size.",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.flypost.io/learn/linkedin-algorithm-study-data",
+      "nota": "O +35% é contra os posts de texto do MESMO criador ('than their own text posts'), como o claim diz; em julho era 33% e a página nota que se manteve. A página de formatos repete 1,35×/1.047/73%."
+    },
+    {
+      "id": "li.hashtags.obsoleta-bloco-generico",
+      "veredito": "parcial",
+      "evidencia": "3–5 hashtags | 0.92× | −8% | 971 | 44% ... 6+ hashtags | 0.94× | −6% | 699 | 45% ... 1–2 hashtags | 1.00× | No change | 907 | 51%",
+      "valor_correto": "A faixa de 3+ custa 6–8% (confirmado), mas '6 caem na pior faixa' está invertido: a pior é 3–5 (−8%); 6+ custa −6%, ou seja, MENOS que 3–5. 1–2 hashtags = 1,00× / sem mudança (confirmado). Sprout (guia atualizado em maio/2026, 'limit yourself to three to five hashtags per post') e Hootsuite recomendam 3–5 sem citar dados (confirmado); 'bloco genérico = texto automatizado' segue opinião sem estudo, como o próprio claim assume.",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.flypost.io/learn/linkedin-algorithm-study-data",
+      "nota": "Só a sub-afirmação sobre 6+ precisa de correção; o resto do item (incluindo a síntese 'obsoleta e contraproducente') se apoia nos números literais."
+    },
+    {
+      "id": "hook.flypost-opening-question-and-you",
+      "veredito": "confirmada",
+      "evidencia": "Open with a question 0.83× −17% 685 31% ... 17% down, the worst opener we tested. Only 31% of creators benefited. ... Write at the reader (\"you\") 0.90× −10% 1,382 35%",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.flypost.io/learn/linkedin-algorithm-study-data",
+      "nota": "'Pior das táticas testadas com >400 criadores' confere: a única pior é 'Comment KEYWORD' (−24%), mas com 120 criadores; entre as de 400+ a pergunta na abertura é a última colocada (0,83×). A página acrescenta que a pergunta também perde no fecho, mas custa bem menos."
+    },
+    {
+      "id": "hook.flypost-number-first-line-8pct",
+      "veredito": "confirmada",
+      "evidencia": "a first line containing a number earned about 8% more reactions, across 1,772 creators. Making the number the very first word did nothing reliable (288 creators).",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.flypost.io/learn/linkedin-algorithm-study-data",
+      "nota": "MagicPost também literal: 'first lines containing a number earn more likes (35 median against 26)'. A ressalva do claim ('parte da diferença mede quem escreve esses ganchos') é a da própria página: 'theirs compares across different posters, so part of their gap measures who writes number-led hooks'."
+    },
+    {
+      "id": "li.style.flypost-generic-advice-minus13",
+      "veredito": "confirmada",
+      "evidencia": "earned about 13% less ... Desde a semana de 27 de julho de 2026, os posts sem detalhe concreto nem experiência vivida passaram de 13% para 23% abaixo do post médio do autor.",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.flypost.io/learn/linkedin-algorithm-study-data ; https://magicpost.in/pt-br/estudos/ai-slop-linkedin",
+      "nota": "Flypost (reações): 'posts with neither a story nor a detail, the generic advice that fills most feeds, earned about 13% less'. MagicPost (impressões): 40.937 posts / 660 criadores confirmados; −13% de 1º/04 a 26/07/2026 e −23% desde 27/07/2026. O claim encadeia '13% a 23% ... desde a semana de 27/jul' — preciso é: 13% ANTES, 23% DEPOIS da data. Métricas distintas (reações × impressões) estão corretamente separadas no claim."
+    },
+    {
+      "id": "li.links.roth-no-algorithm-link-rule",
+      "veredito": "confirmada",
+      "evidencia": "Daniel Roth, LinkedIn's VP of Content and Editor in Chief, said in an October 2026 comment on Amanda Natividad's post about this study that \"we don't have anything in the algo about links.\"",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.flypost.io/learn/linkedin-algorithm-study-data",
+      "nota": "A explicação ('followers who click a link are off reading it, so they don't react or comment') e a ressalva da Flypost (link posts tendem a ser promocionais e 'our data can't separate the two', no FAQ) estão literais. Dois senões: 'Emily Groch' não é citada em nenhum ponto da página (atribuição não verificada), e isto é um comentário de Roth, não documento do LinkedIn — o tipo 'oficial' do brief é generoso; o próprio estudo trata como declaração."
+    },
+    {
+      "id": "media.linkedin.flypost-image-content-unknown",
+      "veredito": "confirmada",
+      "evidencia": "Our data tells us whether a post had an image, not what was in it. ... A screenshot, a photo of the thing you're describing, or a plain chart all clear that bar.",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.flypost.io/learn/linkedin-algorithm-study-data",
+      "nota": "A página de formatos repete: 'Our data records whether a post had an image, not what was in it'. A sugestão de print/foto/gráfico é opinião do fornecedor, como o claim classifica; 'imagem única relevante' sendo inferência do manual é meta-afirmação editorial, não algo que a fonte possa confirmar ou negar."
+    },
+    {
+      "id": "li.cta.flypost-end-question-minus7",
+      "veredito": "confirmada",
+      "evidencia": "End with a question | 0.93× | −7% | 924 | 41% ... Across 924 creators, the typical change was about half an extra comment and about 7% fewer reactions.",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.flypost.io/learn/linkedin-algorithm-study-data",
+      "nota": "Números literais (0,93×, −7%, 924, 41%). A parte MagicPost ('pergunta no fecho no mesmo nível da média do autor desde 27/07/2026') não foi localizada nas páginas da MagicPost lidas — o estudo de AI slop não trata de pergunta no fecho; o próprio claim já a marca como não confirmada, então não contamino o veredito. A Flypost diz que a penalidade 'has eased a little since July'."
+    }
+  ]
+}

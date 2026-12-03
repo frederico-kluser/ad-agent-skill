@@ -40,7 +40,7 @@
    "value": "hashtags −8%/−6% | 'comente' −24% | link −13% | broetry sem estudo",
    "type": "estudo-observacional",
    "confidence": "moderada",
-   "caveat": "O manual agrupa tudo como 'perderam tração mensurável ou acionam filtros de supressão'. Só parte é mensurável; veja cada item (li.hashtags.*, links, ai-images, broetry).",
+   "caveat": "O manual agrupa tudo como 'perderam tração mensurável ou acionam filtros de supressão'. Só parte é mensurável; veja cada item (li.hashtags.*, links, ai-images, broetry). Verificação adversarial (rodada 2): parcial — One or two hashtags did exactly nothing. Thr",
    "sources": [
     "flypost-io-learn-linkedin-algorithm-study-data"
    ],
@@ -599,7 +599,7 @@
    "value": 76666,
    "type": "oficial",
    "confidence": "alta",
-   "caveat": "Estrelas medem atenção, não adoção.",
+   "caveat": "Estrelas medem atenção, não adoção. Verificação adversarial (rodada 2): parcial — \"stargazers_count\": 76709, | \"stargazers_count\": 76709, \"pushed_at\": \"2026-11-19T18:53:14Z\", \"license\": {\"key\": \"mit\",  Valor correto apontado: 76.709 estrelas na leitura (2026-1",
    "sources": [
     "github-api-humanizer"
    ],
@@ -1683,8 +1683,8 @@
    "claim": "O LinkedIn descreve representações de LLM de membros e conteúdo, sinais profissionais (setor, experiência, skills, geografia), contexto e histórico de engajamento do leitor (leu, curtiu, comentou, reabriu, ignorou). 'Perfil do autor' como insumo de ranking não aparece nos trechos oficiais lidos.",
    "value": "histórico de engajamento do leitor: oficial; perfil do autor: não visto",
    "type": "oficial",
-   "confidence": "moderada",
-   "caveat": "Manual (L024): avalia em conjunto texto do post, perfil do autor e histórico do leitor. Isso descreve o sistema de 12/03/2026, não o 360Brew. Um explicador oficial veio com espaçamento corrompido.",
+   "confidence": "baixa",
+   "caveat": "Manual (L024): avalia em conjunto texto do post, perfil do autor e histórico do leitor. Isso descreve o sistema de 12/03/2026, não o 360Brew. Um explicador oficial veio com espaçamento corrompido. Verificação adversarial (rodada 2): 1 refutação — For posts, we",
    "sources": [
     "linkedin-com-blog-engineering-feed-engineering-the-next-generation-of-linkedins-",
     "linkedin-com-posts-timjurka-the-linkedin-feed-is-where-professionals-activity-74"
@@ -1974,7 +1974,7 @@
    "value": "~31/07/2026 (imprensa de 31/07 e 01/08/2026)",
    "type": "oficial",
    "confidence": "moderada",
-   "caveat": "Manual (L088): 'em agosto de 2026 … primeira grande rede'. Pressroom: 'reporting content as \"seems like AI slop.\" These reports help inform our classifiers'. Data e 'primeira rede' seguem só na imprensa (nível C).",
+   "caveat": "Manual (L088): 'em agosto de 2026 … primeira grande rede'. Pressroom: 'reporting content as \"seems like AI slop.\" These reports help inform our classifiers'. Data e 'primeira rede' seguem só na imprensa (nível C). Verificação adversarial (rodada 2): parcial — ",
    "sources": [
     "officechai-com-ai-linkedin-now-lets-users-report-posts-as-seems-like-ai-slop",
     "techdogs-com-tech-news-td-newsdesk-linkedin-adds-seems-like-ai-slop-button-block",
@@ -2704,7 +2704,7 @@
    "value": 372126,
    "type": "estudo-observacional",
    "confidence": "moderada",
-   "caveat": "O mesmo estudo aparece em F2 e F3 (conta como uma só fonte); metodologia além do trecho lido não verificada. Agregadores só o repetem.",
+   "caveat": "O mesmo estudo aparece em F2 e F3 (conta como uma só fonte); metodologia além do trecho lido não verificada. Agregadores só o repetem. Verificação adversarial (rodada 2): parcial — «We analyzed 372,126 LinkedIn posts from personal profiles (September 2025 thro",
    "sources": [
     "authoredup-com-blog-linkedin-character-limit",
     "authoredup-com-blog-linkedin-post-statistics"
@@ -2736,7 +2736,7 @@
    "value": "575→1.400 impressões; 2,10%→2,67% engajamento",
    "type": "estudo-observacional",
    "confidence": "moderada",
-   "caveat": "Só perfis pessoais, posts com ≥1 impressão. Comentários medianos: 1 (1–400) a 7 (2.501–3.000). Parcela de posts por faixa: 17,3%, 14,2%, 17,6%, 16,7%, 23,1%, 6,8%, 4,3%.",
+   "caveat": "Só perfis pessoais, posts com ≥1 impressão. Comentários medianos: 1 (1–400) a 7 (2.501–3.000). Parcela de posts por faixa: 17,3%, 14,2%, 17,6%, 16,7%, 23,1%, 6,8%, 4,3%. Verificação adversarial (rodada 2): parcial — Avoid sub-400-character posts. They underper",
    "sources": [
     "authoredup-com-blog-linkedin-character-limit",
     "authoredup-com-blog-linkedin-post-statistics"
@@ -2768,7 +2768,7 @@
    "value": "+27% (2,67% vs 2,10%)",
    "type": "estudo-observacional",
    "confidence": "moderada",
-   "caveat": "Manual: '1.301 a 2.500 caracteres ↔ 27% mais engajamento' sem dizer que é mediana por faixa nem que +27% é o melhor caso. Faixa ótima segundo a AuthoredUp: 1.301–2.500 (2,61–2,67%).",
+   "caveat": "Manual: '1.301 a 2.500 caracteres ↔ 27% mais engajamento' sem dizer que é mediana por faixa nem que +27% é o melhor caso. Faixa ótima segundo a AuthoredUp: 1.301–2.500 (2,61–2,67%). Verificação adversarial (rodada 2): parcial — Posts between 1,301 and 2,500 ch",
    "sources": [
     "authoredup-com-blog-linkedin-character-limit",
     "authoredup-com-blog-linkedin-post-statistics"
@@ -2801,7 +2801,7 @@
    "value": "<400: 2,10%; 2.501–3.000: 2,62%",
    "type": "estudo-observacional",
    "confidence": "moderada",
-   "caveat": "Observacional de fornecedor (perfis pessoais, set/2025–fev/2026), sem controle de criador/formato; 'mais enxuto quase sempre ganha' é a leitura da AuthoredUp.",
+   "caveat": "Observacional de fornecedor (perfis pessoais, set/2025–fev/2026), sem controle de criador/formato; 'mais enxuto quase sempre ganha' é a leitura da AuthoredUp. Verificação adversarial (rodada 2): parcial — Avoid sub-400-character posts. They underperform across",
    "sources": [
     "authoredup-com-blog-linkedin-character-limit"
    ],
@@ -2832,7 +2832,7 @@
    "value": "≈+13–14%; post típico ≈1.000 caracteres",
    "type": "estudo-observacional",
    "confidence": "moderada",
-   "caveat": "Manual: 'teste controlado no mesmo autor da Flypost'. É comparação intra-criador observacional (710 criadores/83.495 posts no post de ago/2026), não experimento; recorte só-texto (121 vs 153 criadores) a confirmar.",
+   "caveat": "Manual: 'teste controlado no mesmo autor da Flypost'. É comparação intra-criador observacional (710 criadores/83.495 posts no post de ago/2026), não experimento; recorte só-texto (121 vs 153 criadores) a confirmar. Verificação adversarial (rodada 2): parcial —",
    "sources": [
     "flypost-io-learn-linkedin-algorithm-study-data",
     "linkedin-com-posts-sam-cassman-a5837847-at-flypost-we-tested-the-commonly-touted",
@@ -3300,7 +3300,7 @@
    "value": "param.rs, release de 13/ago/2026",
    "type": "codigo-aberto",
    "confidence": "alta",
-   "caveat": "Manual: pesos 'documentados' em ScoredTweetsParam.scala (2023) e xai-org/x-algorithm como uma tabela só. O arquivo de 2023 não foi checado aqui (ver Q3.2). Jan e mai/2026 não constam do README.",
+   "caveat": "Manual: pesos 'documentados' em ScoredTweetsParam.scala (2023) e xai-org/x-algorithm como uma tabela só. O arquivo de 2023 não foi checado aqui (ver Q3.2). Jan e mai/2026 não constam do README. Verificação adversarial (rodada 2): parcial — Adds key configurati",
    "sources": [
     "raw-githubusercontent-com-xai-org-x-algorithm-main-readme-md",
     "raw-githubusercontent-com-xai-org-x-algorithm-main-home-mixer-params-param-rs",
@@ -3334,7 +3334,7 @@
    "value": "Favorite 0,5 → 0,708; boost 20 → 15",
    "type": "oficial",
    "confidence": "alta",
-   "caveat": "Data exata da mudança de Favorite não verificada. Issue #203 (nível D): VqvWeight e DwellWeight mudaram entre 17/ago e 12/set/2026 sem changelog. Experimentos com <10% do tráfego podem não aparecer.",
+   "caveat": "Data exata da mudança de Favorite não verificada. Issue #203 (nível D): VqvWeight e DwellWeight mudaram entre 17/ago e 12/set/2026 sem changelog. Experimentos com <10% do tráfego podem não aparecer. Verificação adversarial (rodada 2): parcial — param!(Favorite",
    "sources": [
     "raw-githubusercontent-com-xai-org-x-algorithm-main-readme-md",
     "raw-githubusercontent-com-xai-org-x-algorithm-main-docs-bidirectional-boost-chan",
@@ -3369,7 +3369,7 @@
    "value": "13/jul/2026: 20; 24/jul/2026: 15; 03/12/2026: 15,0",
    "type": "oficial",
    "confidence": "alta",
-   "caveat": "Fonte: docs/BIDIRECTIONAL_BOOST_CHANGE.md e param.rs. Motivo citado: resultados de experimento e feedback (ex.: Copa do Mundo com pouca discussão de contas não seguidas). Soma Reply 5 + 15 = 20 só por terceiros.",
+   "caveat": "Fonte: docs/BIDIRECTIONAL_BOOST_CHANGE.md e param.rs. Motivo citado: resultados de experimento e feedback (ex.: Copa do Mundo com pouca discussão de contas não seguidas). Soma Reply 5 + 15 = 20 só por terceiros. Verificação adversarial (rodada 2): parcial — we",
    "sources": [
     "raw-githubusercontent-com-xai-org-x-algorithm-main-docs-bidirectional-boost-chan",
     "raw-githubusercontent-com-xai-org-x-algorithm-main-home-mixer-params-param-rs",
@@ -4119,7 +4119,7 @@
    "value": "2023: −369/0,5 = 738×; 2026 (F6): ≈331×",
    "type": "codigo-aberto",
    "confidence": "moderada",
-   "caveat": "Manual: −369 'não cancela 738 likes' (princípio certo, números de 2023). F6 é terceiro (nível C); a razão do param.rs de 03/12/2026 (≈330,5×) e a nota do README (468×) estão em Q3.1.",
+   "caveat": "Manual: −369 'não cancela 738 likes' (princípio certo, números de 2023). F6 é terceiro (nível C); a razão do param.rs de 03/12/2026 (≈330,5×) e a nota do README (468×) estão em Q3.1. Verificação adversarial (rodada 2): parcial — scored_tweets_model_weight_repo",
    "sources": [
     "github-com-twitter-the-algorithm-ml-blob-main-projects-home-recap-readme-md",
     "medium-com-farid-plus-the-x-algorithm-in-2026-explained-from-the-open-source-cod"
@@ -4186,7 +4186,7 @@
    "value": "",
    "type": "codigo-aberto",
    "confidence": "moderada",
-   "caveat": "Manual: pesos 'documentados' em ScoredTweetsParam.scala e xai-org/x-algorithm. ScoredTweetsParam.scala não foi lido; datas dos commits de 2023 não aparecem na extração; F6 e F7 são terceiros (nível C).",
+   "caveat": "Manual: pesos 'documentados' em ScoredTweetsParam.scala e xai-org/x-algorithm. ScoredTweetsParam.scala não foi lido; datas dos commits de 2023 não aparecem na extração; F6 e F7 são terceiros (nível C). Verificação adversarial (rodada 2): parcial — The weight o",
    "sources": [
     "github-com-twitter-the-algorithm-ml-commit-b85210863f7a94efded0ef5c5ccf4ff427678",
     "github-com-twitter-the-algorithm-ml-blob-main-projects-home-recap-readme-md",
@@ -4222,7 +4222,7 @@
    "value": "2023: 27× e 150×; 2026 (F6): ≈7× e ≈28×",
    "type": "codigo-aberto",
    "confidence": "moderada",
-   "caveat": "Manual (L021): razões de 2023 apresentadas como atuais. F6 é nível C (interesse comercial). O ≈28× bate com (5,0+15,0)/0,708 do param.rs de 03/12/2026 (Q3.1; cálculo próprio).",
+   "caveat": "Manual (L021): razões de 2023 apresentadas como atuais. F6 é nível C (interesse comercial). O ≈28× bate com (5,0+15,0)/0,708 do param.rs de 03/12/2026 (Q3.1; cálculo próprio). Verificação adversarial (rodada 2): parcial — scored_tweets_model_weight_reply: 13.5",
    "sources": [
     "github-com-twitter-the-algorithm-ml-blob-main-projects-home-recap-readme-md",
     "medium-com-farid-plus-the-x-algorithm-in-2026-explained-from-the-open-source-cod"
@@ -4844,7 +4844,7 @@
    "value": "prioridade de respostas: Basic < Premium < Premium+",
    "type": "oficial",
    "confidence": "alta",
-   "caveat": "A ajuda oficial não confirma o ~10× da Buffer (dado observacional de fonte única).",
+   "caveat": "A ajuda oficial não confirma o ~10× da Buffer (dado observacional de fonte única). Verificação adversarial (rodada 2): parcial — \"reply prioritization\" (Basic) | \"larger reply prioritization\" (Premium) | \"largest reply  Valor correto apontado: A ordenação Basi",
    "sources": [
     "help-x-com-en-using-x-x-premium"
    ],
@@ -4905,7 +4905,7 @@
    "claim": "README oficial do ranking do X: Score final = Σ (peso_i × P(ação_i)); os pesos escalam probabilidades previstas, não contagens brutas. O item lia 'denúncia 468× mais pesada que curtida' como equivalência, leitura que o próprio README (nota de 14/08/2026) chama de incorreta; ver x.rank.report-468-vs-738.",
    "value": "468x",
    "type": "codigo-aberto",
-   "confidence": "baixa",
+   "confidence": "muito-baixa",
    "caveat": "Manual: 'denúncia de −369 não cancela 738 likes' — princípio certo. O '468×' é exemplo de leitura ERRADA no próprio README (14/08/2026), não um peso; a razão corrigida está em x.rank.report-468-vs-738. −369/−74 não confirmados (Q3).",
    "sources": [
     "github-com-xai-org-x-algorithm"
@@ -5099,7 +5099,7 @@
    "value": "teste A/B no próprio perfil",
    "type": "estudo-observacional",
    "confidence": "moderada",
-   "caveat": "Manual: link na 1ª resposta como prática mais segura (contorno nascido de Musk admitir, em 2024, menor alcance de links; via AdTechRadar). Buffer (até ago/2025) e PPC Land (jan/2026, −94%) ainda pedem cautela.",
+   "caveat": "Manual: link na 1ª resposta como prática mais segura (contorno nascido de Musk admitir, em 2024, menor alcance de links; via AdTechRadar). Buffer (até ago/2025) e PPC Land (jan/2026, −94%) ainda pedem cautela. Verificação adversarial (rodada 2): parcial — Put ",
    "sources": [
     "opentweet-io-answers-does-x-penalize-links-2026",
     "adtechradar-com-2026-07-28-x-throttling-posts-with-links",
@@ -5262,7 +5262,7 @@
    "value": "sem limiar oficial",
    "type": "oficial",
    "confidence": "moderada",
-   "caveat": "Manual: '3–5+ hashtags arriscam sinalização de spam'. Vem de guias externos (nível D), não verificados; só o uso manipulativo de hashtags em alta é vedado.",
+   "caveat": "Manual: '3–5+ hashtags arriscam sinalização de spam'. Vem de guias externos (nível D), não verificados; só o uso manipulativo de hashtags em alta é vedado. Verificação adversarial (rodada 2): parcial — using trending or popular hashtags with an intent to subve",
    "sources": [
     "help-x-com-en-rules-and-policies-authenticity",
     "help-x-com-en-using-x-how-to-use-hashtags"
@@ -6423,7 +6423,7 @@
    "value": "27% (51.338 de 188.085)",
    "type": "estudo-observacional",
    "confidence": "moderada",
-   "caveat": "Blog pessoal (nível B, 23/04/2026), lido por trechos; sem intervalo de confiança. Não comparável diretamente ao 38,7%: período e dataset diferentes.",
+   "caveat": "Blog pessoal (nível B, 23/04/2026), lido por trechos; sem intervalo de confiança. Não comparável diretamente ao 38,7%: período e dataset diferentes. Verificação adversarial (rodada 2): parcial — 188,085 posts total, of which 51,338 (27%) link to a GitHub repo.",
    "sources": [
     "danfking-github-io-blog-2026-04-23-show-hn-by-the-numbers"
    ],
@@ -6729,7 +6729,7 @@
    "value": "28.302 posts em 2025 (≈78/dia); o '~200/dia' do blog não fecha com o dataset",
    "type": "estudo-observacional",
    "confidence": "moderada",
-   "caveat": "Duas fontes lidas por trecho (blog de King e README do dataset de 24 meses); observacional. O '~200/dia' aparece no texto de King, mas 28.302 posts em 2025 dão ≈78/dia e 188.085 em ~14 anos dão ≈37/dia.",
+   "caveat": "Duas fontes lidas por trecho (blog de King e README do dataset de 24 meses); observacional. O '~200/dia' aparece no texto de King, mas 28.302 posts em 2025 dão ≈78/dia e 188.085 em ~14 anos dão ≈37/dia. Verificação adversarial (rodada 2): parcial — 2025 hit 28",
    "sources": [
     "danfking-github-io-blog-2026-04-23-show-hn-by-the-numbers",
     "github-com-m0nk111-qwen-agent-showhn-traction-24mo"
@@ -7130,7 +7130,7 @@
    "value": "best (padrão, 28/10/2026)",
    "type": "oficial",
    "confidence": "moderada",
-   "caveat": "O manual pressupunha a fórmula como ranking vigente em 2026 ('10× mais votos a cada 12,5 h'): vale para o código de 2006–2015; nenhuma doc oficial lida liga o Hot de produção a ela.",
+   "caveat": "O manual pressupunha a fórmula como ranking vigente em 2026 ('10× mais votos a cada 12,5 h'): vale para o código de 2006–2015; nenhuma doc oficial lida liga o Hot de produção a ela. Verificação adversarial (rodada 2): parcial — Some users will start to see sor",
    "sources": [
     "support-reddithelp-com-hc-en-us-articles-23511859482388-reddit-s-approach-to-con",
     "support-reddithelp-com-hc-en-us-articles-360045989712-why-can-t-i-see-my-post",
@@ -7454,7 +7454,7 @@
    "value": "is_flair_required",
    "type": "oficial",
    "confidence": "moderada",
-   "caveat": "A página /about do r/webdev (arquivo de 23/11/2026) não menciona flair obrigatória; is_flair_required é configurável por sub. 'Showcase' não aparece; página viva do Reddit: 403.",
+   "caveat": "A página /about do r/webdev (arquivo de 23/11/2026) não menciona flair obrigatória; is_flair_required é configurável por sub. 'Showcase' não aparece; página viva do Reddit: 403. Verificação adversarial (rodada 2): parcial — \"is_flair_required: Boolean. If True",
    "sources": [
     "dev-reddithelp-com",
     "reddit-com-r-webdev-about"
@@ -8997,7 +8997,7 @@
    "value": "soft 10 / schema 20",
    "type": "oficial",
    "confidence": "moderada",
-   "caveat": "Manual: 'galerias de 5–10 desde Jun/2026'. Número do app e disponibilidade geral não confirmados; 'APIs/schedulers podem limitar a 4' não verificado. Cada imagem da galeria também tem maxSize 2000000.",
+   "caveat": "Manual: 'galerias de 5–10 desde Jun/2026'. Número do app e disponibilidade geral não confirmados; 'APIs/schedulers podem limitar a 4' não verificado. Cada imagem da galeria também tem maxSize 2000000. Verificação adversarial (rodada 2): parcial — v1.123 is liv",
    "sources": [
     "lexicon-garden-lexicon-did-plc-4v4y5r3lwsbtmsxhile2ljac-app-bsky-embed-gallery",
     "github-com-bluesky-social-atproto-discussions-5032",
@@ -9032,7 +9032,7 @@
    "value": "",
    "type": "oficial",
    "confidence": "moderada",
-   "caveat": "Manual: '≤2.000.000 bytes evita rejeição via API ou recompressão destrutiva' e 'é rejeitado ou comprimido de forma agressiva'. Formato/qualidade do reencode e 'agressiva' não foram verificados (código não lido).",
+   "caveat": "Manual: '≤2.000.000 bytes evita rejeição via API ou recompressão destrutiva' e 'é rejeitado ou comprimido de forma agressiva'. Formato/qualidade do reencode e 'agressiva' não foram verificados (código não lido). Verificação adversarial (rodada 2): parcial — \"C",
    "sources": [
     "lexicon-garden-lexicon-did-plc-4v4y5r3lwsbtmsxhile2ljac-app-bsky-embed-images",
     "github-com-bluesky-social-social-app-blob-main-src-lib-api-index-ts",
@@ -9256,7 +9256,7 @@
    "value": "revisar a cada release",
    "type": "oficial",
    "confidence": "moderada",
-   "caveat": "A proposta #5171 é só discussão comunitária (nível D). Releases posteriores à v1.123 não foram pesquisados; rever os limites periodicamente.",
+   "caveat": "A proposta #5171 é só discussão comunitária (nível D). Releases posteriores à v1.123 não foram pesquisados; rever os limites periodicamente. Verificação adversarial (rodada 2): parcial — Pssst: We bumped the video upload limit from 100MB to 300MB to make posti",
    "sources": [
     "bsky-app-profile-did-plc-z72i7hdynmk6r22z27h6tvur-post-3mk4lzkrnk22d-ref-src-emb",
     "github-com-bluesky-social-atproto-discussions-5032",
@@ -9358,7 +9358,7 @@
    "value": "medianas; vs outros posts do mesmo criador",
    "type": "estudo-observacional",
    "confidence": "moderada",
-   "caveat": "Manual: 'variação nas reações vs média do próprio autor' e 'história pessoal (vs conselho)'. Corrigir os rótulos: mediana, não média; base = outros posts do mesmo criador.",
+   "caveat": "Manual: 'variação nas reações vs média do próprio autor' e 'história pessoal (vs conselho)'. Corrigir os rótulos: mediana, não média; base = outros posts do mesmo criador. Verificação adversarial (rodada 2): parcial — We then compared each person's story posts",
    "sources": [
     "flypost-io-learn-linkedin-algorithm-study-data"
    ],
@@ -9621,7 +9621,7 @@
    "value": "≈−13% (reações); −13% → −23% (alcance, MagicPost)",
    "type": "estudo-observacional",
    "confidence": "moderada",
-   "caveat": "Manual: 'conselhos abstratos sem números ou ferramentas nomeadas −13%'. A definição da Flypost inclui a ausência de história, não só de números; n e % de beneficiados não aparecem nos trechos lidos.",
+   "caveat": "Manual: 'conselhos abstratos sem números ou ferramentas nomeadas −13%'. A definição da Flypost inclui a ausência de história, não só de números; n e % de beneficiados não aparecem nos trechos lidos. Verificação adversarial (rodada 2): parcial — posts with neit",
    "sources": [
     "flypost-io-learn-linkedin-algorithm-study-data",
     "magicpost-in-studies-linkedin-ai-slop"
@@ -9789,7 +9789,7 @@
    "value": "imagem +35%; carrossel +11%",
    "type": "estudo-observacional",
    "confidence": "moderada",
-   "caveat": "AuthoredUp (3 mi de posts) corrobora em engajamento: imagem 1,33×, carrossel/documento 1,30×. Carrossel tem amostra menor (224 criadores) e % de beneficiados menor (55%).",
+   "caveat": "AuthoredUp (3 mi de posts) corrobora em engajamento: imagem 1,33×, carrossel/documento 1,30×. Carrossel tem amostra menor (224 criadores) e % de beneficiados menor (55%). Verificação adversarial (rodada 2): parcial — The same person's image posts earned 35% mo",
    "sources": [
     "flypost-io-learn-linkedin-algorithm-study-data",
     "authoredup-com-blog-best-performing-content-on-linkedin"
@@ -9857,7 +9857,7 @@
    "value": "−58% (47 criadores)",
    "type": "estudo-observacional",
    "confidence": "moderada",
-   "caveat": "Manual: 'forte queda de reações'. % de beneficiados não aparece nos trechos lidos. Enquetes são 1,16% dos posts no estudo do AuthoredUp (mar/2025–fev/2026), compatível com o n pequeno.",
+   "caveat": "Manual: 'forte queda de reações'. % de beneficiados não aparece nos trechos lidos. Enquetes são 1,16% dos posts no estudo do AuthoredUp (mar/2025–fev/2026), compatível com o n pequeno. Verificação adversarial (rodada 2): parcial — And polls were the worst thin",
    "sources": [
     "flypost-io-learn-linkedin-algorithm-study-data",
     "authoredup-com-blog-best-performing-content-on-linkedin"
@@ -9925,7 +9925,7 @@
    "value": "enquete 1,78× alcance / 0,37× engajamento",
    "type": "estudo-observacional",
    "confidence": "moderada",
-   "caveat": "'Engajamento' = reações, comentários e compartilhamentos (mais amplo que as 'reações' da Flypost). A Flypost chama o AuthoredUp de 'entre pessoas diferentes'; ele diz normalizar pela mediana de cada perfil.",
+   "caveat": "'Engajamento' = reações, comentários e compartilhamentos (mais amplo que as 'reações' da Flypost). A Flypost chama o AuthoredUp de 'entre pessoas diferentes'; ele diz normalizar pela mediana de cada perfil. Verificação adversarial (rodada 2): parcial — Polls g",
    "sources": [
     "authoredup-com-blog-best-performing-content-on-linkedin"
    ],
@@ -10367,8 +10367,8 @@
    "claim": "Nos 217 posts virais de IA no X (26 out–22 nov/2026), 31% abriram com número, 66% tinham foto ou vídeo e a mediana foi de 277 caracteres: padrão parecido com o dos virais de fundadores.",
    "value": "31% número; 66% mídia; mediana 277",
    "type": "estudo-observacional",
-   "confidence": "moderada",
-   "caveat": "Mesma empresa e método da coorte de fundadores: não é replicação independente. Composição dos virais, sem grupo de controle.",
+   "confidence": "muito-baixa",
+   "caveat": "Mesma empresa e método da coorte de fundadores: não é replicação independente. Composição dos virais, sem grupo de controle. Verificação adversarial (rodada 2): refutada por 2 verificadores — 29% led with a number and 62% had a photo or video. The median one w",
    "sources": [
     "postel-app-viral-ai"
    ],
@@ -10386,7 +10386,7 @@
    "manual_lines": [
     "EXT"
    ],
-   "manual_verdict": "extensao",
+   "manual_verdict": "nao-verificavel",
    "q": "Q10",
    "verification_level": "trechos",
    "supersedes": [],
@@ -10662,7 +10662,7 @@
    "value": "atenuação por autor",
    "type": "opiniao",
    "confidence": "moderada",
-   "caveat": "Nenhuma das quatro leituras é oficial e podem não ser independentes entre si; o código oficial não foi lido. Tipo rebaixado: só análises de terceiros, código oficial não lido.",
+   "caveat": "Nenhuma das quatro leituras é oficial e podem não ser independentes entre si; o código oficial não foi lido. Tipo rebaixado: só análises de terceiros, código oficial não lido. Verificação adversarial (rodada 2): parcial — multiplier(position) = (1 - floor) x d",
    "sources": [
     "gist-github-com-serudda-57e4fae581fdd79c3c60abb2677d1913",
     "github-com-imjuneai-x-algorithm-2026",
@@ -10696,7 +10696,7 @@
    "value": "commits 20, 21, 24, 25/nov/2026",
    "type": "oficial",
    "confidence": "moderada",
-   "caveat": "Só as datas de commit foram lidas; os arquivos dos scorers e de parâmetros não foram lidos (a extração devolveu só navegação).",
+   "caveat": "Só as datas de commit foram lidas; os arquivos dos scorers e de parâmetros não foram lidos (a extração devolveu só navegação). Verificação adversarial (rodada 2): parcial — CI agent | 2026-11-20, 2026-11-21, 2026-11-24, 2026-11-25; e depois 2026-12-02T08:59:59",
    "sources": [
     "github-com-xai-org-x-algorithm-commits-main-home-mixer"
    ],
@@ -11431,7 +11431,7 @@
    "value": "74 → 138 estrelas (mediana, 3 dias antes → 3 dias depois); 121–289 (média, 24 h–7 d)",
    "type": "estudo-observacional",
    "confidence": "moderada",
-   "caveat": "Síntese de duas populações distintas. O ‘138 depois’ só foi lido na síntese da Scout7 (nível D); o ‘74 antes’ vem do PDF primário (trecho). Milhares de estrelas são cauda de poucos virais.",
+   "caveat": "Síntese de duas populações distintas. O ‘138 depois’ só foi lido na síntese da Scout7 (nível D); o ‘74 antes’ vem do PDF primário (trecho). Milhares de estrelas são cauda de poucos virais. Verificação adversarial (rodada 2): parcial — \"gained 74 stars in the f",
    "sources": [
     "arxiv-org-html-2511-04453v1",
     "dcc-ufmg-br-mtov-pub-2018-ieee-computer-pdf",
@@ -11913,7 +11913,7 @@
    "value": "",
    "type": "oficial",
    "confidence": "moderada",
-   "caveat": "O fuso dos horários do post (11:20, 14:30, 17:06) e do HN não aparece explícito: ‘<24 h’ assume o mesmo fuso.",
+   "caveat": "O fuso dos horários do post (11:20, 14:30, 17:06) e do HN não aparece explícito: ‘<24 h’ assume o mesmo fuso. Verificação adversarial (rodada 2): parcial — On 18 November 2025 at 11:20 UTC ... Cloudflare's network began experiencing significant f Valor correto",
    "sources": [
     "news-ycombinator-com-item-id-45973709",
     "blog-cloudflare-com-18-november-2025-outage",
@@ -12100,7 +12100,7 @@
    "value": "≈2 h 10 min (post de 19/12/2025) vs. 14:30 e 17:06 (post-mortem)",
    "type": "oficial",
    "confidence": "alta",
-   "caveat": "≈3 h 10 e ≈5 h 46 são contas do pesquisador a partir dos horários do post (fuso não explícito). Ao citar ‘impacto exato’, declarar qual definição de duração foi usada.",
+   "caveat": "≈3 h 10 e ≈5 h 46 são contas do pesquisador a partir dos horários do post (fuso não explícito). Ao citar ‘impacto exato’, declarar qual definição de duração foi usada. Verificação adversarial (rodada 2): parcial — Core traffic was largely flowing as normal by ",
    "sources": [
     "blog-cloudflare-com-18-november-2025-outage",
     "blog-cloudflare-com-fail-small-resilience-plan"
@@ -12259,8 +12259,8 @@
    "claim": "O post mede o incidente pelo volume de erros HTTP 5xx (o volume anterior a 11:20 é a linha de base esperada, contra o pico) e por horários de recuperação (14:30, 17:06). Latência aparece só qualitativamente (‘elevated latency’ no dashboard); não há CPU nem custo nos trechos lidos.",
    "value": "",
    "type": "oficial",
-   "confidence": "moderada",
-   "caveat": "O manual pedia medição antes/depois (latência, CPU ou custo): é boa prática, mas a métrica certa depende do caso.",
+   "confidence": "baixa",
+   "caveat": "O manual pedia medição antes/depois (latência, CPU ou custo): é boa prática, mas a métrica certa depende do caso. Verificação adversarial (rodada 2): 1 refutação — we observed significant increases in latency of responses from our CDN during the impact period.",
    "sources": [
     "blog-cloudflare-com-18-november-2025-outage"
    ],
@@ -12292,7 +12292,7 @@
    "value": "",
    "type": "oficial",
    "confidence": "alta",
-   "caveat": "Confirma a parte ‘sem culpar pessoas, foco no processo’ do manual.",
+   "caveat": "Confirma a parte ‘sem culpar pessoas, foco no processo’ do manual. Verificação adversarial (rodada 2): parcial — it must focus on identifying the contributing causes of the incident without indicting any Valor correto apontado: Confirmado só o trecho do Google",
    "sources": [
     "sre-google-sre-book-postmortem-culture",
     "postmortems-pagerduty-com-culture-blameless",
@@ -12357,7 +12357,7 @@
    "value": "",
    "type": "oficial",
    "confidence": "moderada",
-   "caveat": "Sugestão de linter (do pesquisador): sujeito = sistema/equipe, nunca indivíduo. O Etsy diverge em parte: quer que o engenheiro detalhe o ‘why’, porque a ação fazia sentido na hora.",
+   "caveat": "Sugestão de linter (do pesquisador): sujeito = sistema/equipe, nunca indivíduo. O Etsy diverge em parte: quer que o engenheiro detalhe o ‘why’, porque a ação fazia sentido na hora. Verificação adversarial (rodada 2): parcial — Ask “what” and “how” questions ra",
    "sources": [
     "postmortems-pagerduty-com-culture-blameless",
     "etsy-com-codeascraft-blameless-postmortems"
@@ -15920,7 +15920,7 @@
    "value": "3+ = −6% a −8% das reações",
    "type": "estudo-observacional",
    "confidence": "moderada",
-   "caveat": "O manual dizia que o bloco #Innovation #Tech #Coding… evita penalização: a penalização é medida; a percepção de texto automatizado não. No X não há dado de desempenho, só a posição de Musk.",
+   "caveat": "O manual dizia que o bloco #Innovation #Tech #Coding… evita penalização: a penalização é medida; a percepção de texto automatizado não. No X não há dado de desempenho, só a posição de Musk. Verificação adversarial (rodada 2): parcial — One or two hashtags did ",
    "sources": [
     "flypost-io-learn-linkedin-algorithm-study-data"
    ],
@@ -16023,7 +16023,7 @@
    "value": "17/12/2024; 27/06/2025",
    "type": "opiniao",
    "confidence": "moderada",
-   "caveat": "Fonte única de imprensa (nível C); o tweet original não foi lido. O pedido não é regra do algoritmo: o banimento vale só para anúncios. Tipo rebaixado: fonte única de imprensa; tweet original não lido.",
+   "caveat": "Fonte única de imprensa (nível C); o tweet original não foi lido. O pedido não é regra do algoritmo: o banimento vale só para anúncios. Tipo rebaixado: fonte única de imprensa; tweet original não lido. Verificação adversarial (rodada 2): parcial — Os anúncios ",
    "sources": [
     "meioemensagem-com-br-midia-elon-musk-decreta-fim-das-hashtags-em-anuncios-no-x"
    ],
@@ -16086,7 +16086,7 @@
    "value": "sem fator de hashtag (trechos lidos)",
    "type": "codigo-aberto",
    "confidence": "moderada",
-   "caveat": "O manual dizia 'sem multiplicador positivo publicado no código-fonte': a ausência não foi provada no código completo e os pesos aprendidos não são publicados. Só trechos do README foram lidos.",
+   "caveat": "O manual dizia 'sem multiplicador positivo publicado no código-fonte': a ausência não foi provada no código completo e os pesos aprendidos não são publicados. Só trechos do README foram lidos. Verificação adversarial (rodada 2): parcial — Three adjustments fol",
    "sources": [
     "github-com-xai-org-x-algorithm"
    ],
@@ -16280,7 +16280,7 @@
    "value": "Custom Feeds",
    "type": "oficial",
    "confidence": "alta",
-   "caveat": "Prova que o mecanismo existe, não que 3–5 feeds deem 3–5× de alcance (ver item não verificado). Nem todo feed usa hashtag.",
+   "caveat": "Prova que o mecanismo existe, não que 3–5 feeds deem 3–5× de alcance (ver item não verificado). Nem todo feed usa hashtag. Verificação adversarial (rodada 2): parcial — we provide an open marketplace of feeds and let users choose which ones they want to use. V",
    "sources": [
     "docs-bsky-app-docs-bluesky-api-custom-feeds",
     "bsky-social-about-blog-7-27-2023-custom-feeds"
@@ -16312,7 +16312,7 @@
    "value": "ler a descrição do feed",
    "type": "oficial",
    "confidence": "moderada",
-   "caveat": "Os exemplos do manual (#rustlang, #opensource) não foram verificados em nenhum feed real; feeds por hashtag/palavra-chave são só um tipo possível.",
+   "caveat": "Os exemplos do manual (#rustlang, #opensource) não foram verificados em nenhum feed real; feeds por hashtag/palavra-chave são só um tipo possível. Verificação adversarial (rodada 2): parcial — You can also think of these feeds as super-powered hashtags or list",
    "sources": [
     "docs-bsky-app-docs-bluesky-api-custom-feeds",
     "bsky-social-about-blog-7-27-2023-custom-feeds",
@@ -16467,7 +16467,7 @@
    "value": "Threads + Bluesky (não exclusivo)",
    "type": "oficial",
    "confidence": "moderada",
-   "caveat": "O manual dizia que, em 2026, etiquetas só têm papel estrutural nesses dois. Imprensa (jun/2025) disse que o Threads não adotou hashtags: a tag de tópico oficial existe desde 07/12/2023 (definição de 'hashtag' difere).",
+   "caveat": "O manual dizia que, em 2026, etiquetas só têm papel estrutural nesses dois. Imprensa (jun/2025) disse que o Threads não adotou hashtags: a tag de tópico oficial existe desde 07/12/2023 (definição de 'hashtag' difere). Verificação adversarial (rodada 2): parcia",
    "sources": [
     "threads-com-threads-post-c0j6xsyriid",
     "threads-com-threads-post-dcpy-orpqh",
@@ -16723,7 +16723,7 @@
    "value": "Pangram: TPR 99,3%; FPR 2,7%",
    "type": "estudo-controlado",
    "confidence": "alta",
-   "caveat": "Manual: 'quem usa LLMs todos os dias é o melhor detetor de IA existente'. Correto: empate com 1 detector comercial, que supera cada expert individualmente. Sem replicação independente com modelos de 2026.",
+   "caveat": "Manual: 'quem usa LLMs todos os dias é o melhor detetor de IA existente'. Correto: empate com 1 detector comercial, que supera cada expert individualmente. Sem replicação independente com modelos de 2026. Verificação adversarial (rodada 2): parcial — EXPERT MA",
    "sources": [
     "aclanthology-org-2025-acl-long-267-pdf"
    ],
@@ -16784,7 +16784,7 @@
    "value": "TPR 56,7%; FPR 51,7%",
    "type": "estudo-controlado",
    "confidence": "alta",
-   "caveat": "Só 4 não experts (n pequeno). A Tabela 1 traz FPR 4,0% para os experts (texto: 3,3%). Vale para artigos longos de não ficção em inglês.",
+   "caveat": "Só 4 não experts (n pequeno). A Tabela 1 traz FPR 4,0% para os experts (texto: 3,3%). Vale para artigos longos de não ficção em inglês. Verificação adversarial (rodada 2): parcial — Avg. TPR 56.7 92.7 | Avg. FPR 51.7 4.0 | Avg. Confidence 4.03 4.39 (Table 1) V",
    "sources": [
     "aclanthology-org-2025-acl-long-267-pdf"
    ],
@@ -17363,7 +17363,7 @@
    "value": "menor distribuição além da rede imediata",
    "type": "oficial",
    "confidence": "alta",
-   "caveat": "Anúncio de Laura Lorenzetti (Pressroom, 20/mai/2026), repercutido por The Independent e Social Media Today (21/mai). Autodeclaração da plataforma: efeito sem auditoria independente.",
+   "caveat": "Anúncio de Laura Lorenzetti (Pressroom, 20/mai/2026), repercutido por The Independent e Social Media Today (21/mai). Autodeclaração da plataforma: efeito sem auditoria independente. Verificação adversarial (rodada 2): parcial — When content appears to be gener",
    "sources": [
     "news-linkedin-com-2026-keeping-conversations-real-on-linkedin",
     "the-independent-com-tech-linkedin-ai-slop-posts-b2980848-html",
@@ -17396,7 +17396,7 @@
    "value": "30/jul/2026",
    "type": "oficial",
    "confidence": "moderada",
-   "caveat": "Manual: 'Em agosto de 2026 … denunciar AI slop'. TechCrunch/Originality datam o anúncio em 30/07; Pressroom: 'Within the first two weeks after launching [...] in August'. Sinal de feedback, não denúncia formal.",
+   "caveat": "Manual: 'Em agosto de 2026 … denunciar AI slop'. TechCrunch/Originality datam o anúncio em 30/07; Pressroom: 'Within the first two weeks after launching [...] in August'. Sinal de feedback, não denúncia formal. Verificação adversarial (rodada 2): parcial — Lin",
    "sources": [
     "gadgetreview-com-linkedin-users-flagged-ai-slop-over-a-million-times-now-what",
     "originality-ai-blog-linkedin-ai-study-engagement",
@@ -17560,7 +17560,7 @@
    "value": "94%",
    "type": "oficial",
    "confidence": "moderada",
-   "caveat": "Manual: 'precisão de 94% anunciada pela VP de Produto em maio/2026'. Maio não usa 'precisão'; cargo: 'VP de produto' (Independent) vs 'Global Editorial VP' (SMT). Sem auditoria; recall e falsos positivos não divulgados.",
+   "caveat": "Manual: 'precisão de 94% anunciada pela VP de Produto em maio/2026'. Maio não usa 'precisão'; cargo: 'VP de produto' (Independent) vs 'Global Editorial VP' (SMT). Sem auditoria; recall e falsos positivos não divulgados. Verificação adversarial (rodada 2): parc",
    "sources": [
     "news-linkedin-com-2026-keeping-conversations-real-on-linkedin",
     "the-independent-com-tech-linkedin-ai-slop-posts-b2980848-html",
@@ -18967,7 +18967,7 @@
    "value": "rollout jun–jul/2026",
    "type": "opiniao",
    "confidence": "moderada",
-   "caveat": "Manual (L088): 'agosto de 2026, primeira grande rede'. Originality.AI e Unite.AI indicam jun–jul; a Pressroom do LinkedIn (15/09/2026) diz agosto. Tipo rebaixado: só blogs/imprensa.",
+   "caveat": "Manual (L088): 'agosto de 2026, primeira grande rede'. Originality.AI e Unite.AI indicam jun–jul; a Pressroom do LinkedIn (15/09/2026) diz agosto. Tipo rebaixado: só blogs/imprensa. Verificação adversarial (rodada 2): parcial — It appears inside LinkedIn's thr",
    "sources": [
     "originality-ai-blog-linkedin-ai-study-engagement",
     "unite-ai-why-ai-slop-beats-humans-for-engagement-on-linkedin"
@@ -19254,8 +19254,8 @@
    "claim": "A API oficial do GitHub mostra 73.545 estrelas e 5.771 forks para blader/humanizer (resposta com updated_at 2026-11-25T20:16:22Z, lida em 2026-12-03), licença MIT, criado em 2026-01-18. Escrever 'cerca de 73 mil estrelas (nov/2026)' ou ler o contador ao vivo.",
    "value": 73545,
    "type": "oficial",
-   "confidence": "alta",
-   "caveat": "Manual (L095): 'mais de 74 mil estrelas em novembro de 2026': não confirmado. O snapshot pode ser cópia em cache; sem contador ao vivo nem valor exato de novembro. Média ≈7 mil estrelas/mês (cálculo próprio).",
+   "confidence": "moderada",
+   "caveat": "Manual (L095): 'mais de 74 mil estrelas em novembro de 2026': não confirmado. O snapshot pode ser cópia em cache; sem contador ao vivo nem valor exato de novembro. Média ≈7 mil estrelas/mês (cálculo próprio). Verificação adversarial (rodada 2): 1 refutação — \"",
    "sources": [
     "api-github-com-repos-blader-humanizer"
    ],
@@ -19320,7 +19320,7 @@
    "value": "não apenas... mas... | não é só..., é... | não é..., é... | nem..., nem..., apenas...",
    "type": "codigo-aberto",
    "confidence": "moderada",
-   "caveat": "A Wikipédia PT é tradução/adaptação do ensaio em inglês (lida em 2026-12-03): os equivalentes PT não provam frequência em português.",
+   "caveat": "A Wikipédia PT é tradução/adaptação do ensaio em inglês (lida em 2026-12-03): os equivalentes PT não provam frequência em português. Verificação adversarial (rodada 2): parcial — 1. **Not X but Y:** \"It's not just a feature, it's a shift.\" | #1 «Not X but Y»: ",
    "sources": [
     "github-com-blader-humanizer-blob-main-readme-md",
     "pt-wikipedia-org-wiki-wikip-c3-a9dia-sinais-de-texto-gerado-por-intelig-c3-aanci"
@@ -20313,7 +20313,7 @@
    },
    "type": "estudo-observacional",
    "confidence": "alta",
-   "caveat": "O manual cita só 'quase 280 mil vídeos': corpus da versão inicial, superado pelo da v3 (com podcasts). Contagens da imprensa (PCWorld, heise: nível C) vêm do resumo; v3 e v4 são preprints (nível B).",
+   "caveat": "O manual cita só 'quase 280 mil vídeos': corpus da versão inicial, superado pelo da v3 (com podcasts). Contagens da imprensa (PCWorld, heise: nível C) vêm do resumo; v3 e v4 são preprints (nível B). Verificação adversarial (rodada 2): parcial — we apply econom",
    "sources": [
     "pcworld-com-article-2824519-forget-youtuber-voice-people-are-talking-like-chatgp",
     "heise-de-en-news-study-is-ai-changing-human-language-10458205-html",
@@ -20388,7 +20388,7 @@
    "value": "",
    "type": "estudo-observacional",
    "confidence": "moderada",
-   "caveat": "Evidência observacional (preprints v3/v4, nível B), não experimento. O LREC 2026 trata a atribuição à IA de picos lexicais pós-2022 como 'inferência plausível, mas ainda uma suposição'.",
+   "caveat": "Evidência observacional (preprints v3/v4, nível B), não experimento. O LREC 2026 trata a atribuição à IA de picos lexicais pós-2022 como 'inferência plausível, mas ainda uma suposição'. Verificação adversarial (rodada 2): parcial — Across the GPT-score distrib",
    "sources": [
     "arxiv-org-html-2409-01754v3",
     "pcworld-com-article-2824519-forget-youtuber-voice-people-are-talking-like-chatgp",
@@ -20740,7 +20740,7 @@
    ],
    "type": "estudo-observacional",
    "confidence": "moderada",
-   "caveat": "A premissa de que 'outrossim', 'ademais' e 'no tocante a' seriam só PT-PT não se confirma. Para 'no tocante a' não há fonte de região; rótulos em Houaiss/Michaelis não verificados. Evidência de nível C.",
+   "caveat": "A premissa de que 'outrossim', 'ademais' e 'no tocante a' seriam só PT-PT não se confirma. Para 'no tocante a' não há fonte de região; rótulos em Houaiss/Michaelis não verificados. Evidência de nível C. Verificação adversarial (rodada 2): parcial — Ademais é s",
    "sources": [
     "pt-wiktionary-org-wiki-ademais",
     "dicio-com-br-outrossim",
@@ -21237,7 +21237,7 @@
    ],
    "type": "estudo-observacional",
    "confidence": "moderada",
-   "caveat": "Sem fonte lida: blazingly fast, 10x, disruptive, powerful. 'Revolutionary', 'game-changing', 'cutting-edge' são buzzwords de marketing (daily.dev), não vocabulário de IA.",
+   "caveat": "Sem fonte lida: blazingly fast, 10x, disruptive, powerful. 'Revolutionary', 'game-changing', 'cutting-edge' são buzzwords de marketing (daily.dev), não vocabulário de IA. Verificação adversarial (rodada 2): parcial — ''pivotal'',<ref name=\"Kobak\" /><ref name=\"",
    "sources": [
     "en-wikipedia-org-wiki-wikipedia-signs-of-ai-writing",
     "github-com-softaworks-agent-toolkit-blob-main-skills-writing-clearly-and-concise",
@@ -22313,7 +22313,7 @@
    "value": "regra de bolso do GPTZero: perplexidade > 85 = mais provavelmente humana",
    "type": "estudo-observacional",
    "confidence": "alta",
-   "caveat": "Definições intuitivas; a formal (exponencial da média do −log p por token) não foi lida na fonte. O '85' vem do GPTZero (fornecedor), sem método: não usar como limiar.",
+   "caveat": "Definições intuitivas; a formal (exponencial da média do −log p por token) não foi lida na fonte. O '85' vem do GPTZero (fornecedor), sem método: não usar como limiar. Verificação adversarial (rodada 2): parcial — If a generative language model can predict the",
    "sources": [
     "pmc-ncbi-nlm-nih-gov-articles-pmc10382961",
     "arxiv-org-html-2507-10475v1",
@@ -22579,8 +22579,8 @@
    "claim": "Em 14 features estilométricas (EMNLP 2026), as mais estáveis para separar IA de humano são diversidade lexical, entropia e burstiness (dispersão de frequência de palavras), todas com coeficiente positivo: IA tem burstiness MAIS alta, efeito pequeno. Tamanho médio de frase: d de Cohen de −0,19 a 0,57 conforme o domínio.",
    "value": "burstiness d por domínio: 0,29; 0,08; 0,25; −0,17; 0,03; tamanho médio de frase d: −0,19 a 0,57",
    "type": "estudo-observacional",
-   "confidence": "moderada",
-   "caveat": "Lido só em trechos. A burstiness aqui é dispersão de frequência de palavras, não variação de tamanho de frase; d de sinal misto por domínio (convenção de sinal presumida).",
+   "confidence": "baixa",
+   "caveat": "Lido só em trechos. A burstiness aqui é dispersão de frequência de palavras, não variação de tamanho de frase; d de sinal misto por domínio (convenção de sinal presumida). Verificação adversarial (rodada 2): 1 refutação — entropy and lexical diversity have the",
    "sources": [
     "aclanthology-org-2026-emnlp-main-1725-pdf"
    ],
@@ -23315,7 +23315,7 @@
    "value": "weak alone: travessão, aspas curvas, qualificadores empilhados, hifens",
    "type": "codigo-aberto",
    "confidence": "moderada",
-   "caveat": "README de uma ferramenta de edição: prática de projeto, não medição. Referência útil para a severidade do linter.",
+   "caveat": "README de uma ferramenta de edição: prática de projeto, não medição. Referência útil para a severidade do linter. Verificação adversarial (rodada 2): parcial — It edits any of the first five on one sighting, and acts on a pattern marked *weak alone*  | It edit",
    "sources": [
     "github-com-blader-humanizer"
    ],
@@ -23609,7 +23609,7 @@
    "value": "utm_source=chatgpt.com; utm_source=openai",
    "type": "oficial",
    "confidence": "moderada",
-   "caveat": "FAQ oficial de publishers da OpenAI (lida em 2026-12-03): 'ChatGPT automatically includes the UTM parameter utm_source=chatgpt.com in referral URLs'. A variante utm_source=openai vem de relatos de analistas, sem a FAQ.",
+   "caveat": "FAQ oficial de publishers da OpenAI (lida em 2026-12-03): 'ChatGPT automatically includes the UTM parameter utm_source=chatgpt.com in referral URLs'. A variante utm_source=openai vem de relatos de analistas, sem a FAQ. Verificação adversarial (rodada 2): parci",
    "sources": [
     "en-wikipedia-org-wiki-wikipedia-signs-of-ai-writing",
     "performancemarketinghub-com-analytics-tracking-privacy-chatgpt-referral-traffic",
@@ -24180,7 +24180,7 @@
    "value": "engajamentos ÷ alcance (impressões/views como substituto)",
    "type": "oficial",
    "confidence": "alta",
-   "caveat": "O manual dizia 'por seguidor'. Rotular como 'taxa de engajamento (denominador: alcance/impressões; páginas da Buffer divergem)'. Um guia da Buffer chama ÷ seguidores de 'fórmula mais comum' e admite impressões.",
+   "caveat": "O manual dizia 'por seguidor'. Rotular como 'taxa de engajamento (denominador: alcance/impressões; páginas da Buffer divergem)'. Um guia da Buffer chama ÷ seguidores de 'fórmula mais comum' e admite impressões. Verificação adversarial (rodada 2): parcial — Eng",
    "sources": [
     "buffer-com-resources-state-of-social-media-engagement-2026",
     "buffer-com-social-media-benchmarks-state-of-social-media-engagement-2026",
@@ -24312,7 +24312,7 @@
    "value": "52+ milhões de posts; 200.000+ contas",
    "type": "estudo-observacional",
    "confidence": "alta",
-   "caveat": "Dataset de contas Buffer: a própria Buffer descreve as medianas como desempenho típico do seu dataset, não benchmarks universais.",
+   "caveat": "Dataset de contas Buffer: a própria Buffer descreve as medianas como desempenho típico do seu dataset, não benchmarks universais. Verificação adversarial (rodada 2): parcial — We analyzed over 52 million posts across 10 platforms | 200,000+ creators, small bus",
    "sources": [
     "buffer-com-social-media-benchmarks-state-of-social-media-engagement-2026",
     "buffer-com-resources-state-of-social-media-engagement-2026"
@@ -24343,7 +24343,7 @@
    "value": "dados de 2025",
    "type": "estudo-observacional",
    "confidence": "alta",
-   "caveat": "O manual rotulava o gráfico como 'em 2026'. A taxa por formato também não é 'por seguidor' de forma inequívoca (ver med.buffer.denominator-ambiguous).",
+   "caveat": "O manual rotulava o gráfico como 'em 2026'. A taxa por formato também não é 'por seguidor' de forma inequívoca (ver med.buffer.denominator-ambiguous). Verificação adversarial (rodada 2): parcial — cross-platform baselines use 2025 data with year-over-year comp",
    "sources": [
     "buffer-com-social-media-benchmarks-state-of-social-media-engagement-2026",
     "buffer-com-resources-state-of-social-media-engagement-2026"
@@ -24406,7 +24406,7 @@
    "value": "LinkedIn: texto 3,18% < link 3,81%",
    "type": "estudo-observacional",
    "confidence": "moderada",
-   "caveat": "O manual dizia que posts com link externo ficam 'consistentemente na base da tabela'; vale para Threads e X, não para LinkedIn nem Bluesky.",
+   "caveat": "O manual dizia que posts com link externo ficam 'consistentemente na base da tabela'; vale para Threads e X, não para LinkedIn nem Bluesky. Verificação adversarial (rodada 2): parcial — Link posts at 3.81%. Text posts at 3.18%. | Link posts at 4.43%. | Images ",
    "sources": [
     "buffer-com-resources-state-of-social-media-engagement-2026"
    ],
@@ -24599,7 +24599,7 @@
    "value": "LinkedIn ~6,1%; X ~2,8%; Threads ~3,6%",
    "type": "estudo-observacional",
    "confidence": "moderada",
-   "caveat": "A lista de faixas do mesmo artigo cita o X em ~2,5%. Outras fontes diferem (Sociavault via Ordinal: 1,22% em 2025; Buffer, contas gratuitas: ~0%): a mediana depende de estudo e denominador.",
+   "caveat": "A lista de faixas do mesmo artigo cita o X em ~2,5%. Outras fontes diferem (Sociavault via Ordinal: 1,22% em 2025; Buffer, contas gratuitas: ~0%): a mediana depende de estudo e denominador. Verificação adversarial (rodada 2): parcial — LinkedIn has the highest",
    "sources": [
     "buffer-com-resources-state-of-social-media-engagement-2026",
     "tryordinal-com-blog-twitter-x-engagement-data-study",
@@ -24700,7 +24700,7 @@
    "value": "multi-imagem 6,90%; documentos 6,60%; texto 3,95%",
    "type": "estudo-observacional",
    "confidence": "moderada",
-   "caveat": "O Meet Lea (nível D) diz que o corte do 2º tri não muda o ranking, o que contradiz o Socialinsider. Um trecho de busca cita o 3º tri/2026 com outros números (não conferido).",
+   "caveat": "O Meet Lea (nível D) diz que o corte do 2º tri não muda o ranking, o que contradiz o Socialinsider. Um trecho de busca cita o 3º tri/2026 com outros números (não conferido). Verificação adversarial (rodada 2): parcial — Multi-image posts maintained a high enga",
    "sources": [
     "socialinsider-io-social-media-benchmarks-linkedin",
     "meet-lea-com-en-blog-linkedin-content-formats-performance"
@@ -24986,7 +24986,7 @@
    "value": "texto: alcance; imagem: taxa por impressão",
    "type": "estudo-observacional",
    "confidence": "moderada",
-   "caveat": "Posts de 100–200 caracteres têm a maior taxa na Ordinal, enquanto a mediana dos virais de fundadores na Postel é 277 caracteres. Depende da métrica (alcance vs por impressão); fontes de fornecedor.",
+   "caveat": "Posts de 100–200 caracteres têm a maior taxa na Ordinal, enquanto a mediana dos virais de fundadores na Postel é 277 caracteres. Depende da métrica (alcance vs por impressão); fontes de fornecedor. Verificação adversarial (rodada 2): parcial — Text posts lead ",
    "sources": [
     "tryordinal-com-blog-twitter-x-engagement-data-study",
     "buffer-com-resources-twitter-timeline-algorithm",
@@ -25339,7 +25339,7 @@
    "value": "50% Geração Z; 44% millennials",
    "type": "estudo-observacional",
    "confidence": "moderada",
-   "caveat": "Mede conteúdo de baixo esforço ou repetitivo em geral, não só imagens de IA. Gen X 38% e boomers 29% (ordem pela legenda do gráfico). Metodologia (n, países, datas) não lida; fonte única (B).",
+   "caveat": "Mede conteúdo de baixo esforço ou repetitivo em geral, não só imagens de IA. Gen X 38% e boomers 29% (ordem pela legenda do gráfico). Metodologia (n, países, datas) não lida; fonte única (B). Verificação adversarial (rodada 2): parcial — 50% of Gen Z have alre",
    "sources": [
     "media-sproutsocial-com-uploads-2026-03-sprout-social-q1-2026-pulse-survey-analys"
    ],
@@ -25752,7 +25752,7 @@
    "value": "+35% de reações (73% de 1.047 criadores)",
    "type": "estudo-observacional",
    "confidence": "moderada",
-   "caveat": "O contraste com a SocialNexis é do manual (a SocialNexis não cita a Flypost). A Flypost mede só reações e comentários, não alcance, e mede 'imagem' em geral: não fala em imagens 'substantivas' nem separa as de IA.",
+   "caveat": "O contraste com a SocialNexis é do manual (a SocialNexis não cita a Flypost). A Flypost mede só reações e comentários, não alcance, e mede 'imagem' em geral: não fala em imagens 'substantivas' nem separa as de IA. Verificação adversarial (rodada 2): parcial — ",
    "sources": [
     "flypost-io-learn-linkedin-algorithm-study-data",
     "flypost-io-learn-types-of-linkedin-posts",
@@ -25786,7 +25786,7 @@
    "value": "só reações e comentários",
    "type": "estudo-observacional",
    "confidence": "alta",
-   "caveat": "Afirmação do fornecedor sobre o campo todo; serve de cautela metodológica ao citar 'alcance' de estudos externos ao LinkedIn.",
+   "caveat": "Afirmação do fornecedor sobre o campo todo; serve de cautela metodológica ao citar 'alcance' de estudos externos ao LinkedIn. Verificação adversarial (rodada 2): parcial — Reactions and comments only. We never measured impressions. Nobody outside LinkedIn can ",
    "sources": [
     "flypost-io-learn-linkedin-algorithm-study-data"
    ],
@@ -25850,7 +25850,7 @@
    "value": "ícone CR = metadados C2PA",
    "type": "oficial",
    "confidence": "moderada",
-   "caveat": "Página oficial da Ajuda lida em 2026-12-03: 'cryptographically signed using C2PA Content Credentials will be noted with the C2PA icon'. O selo indica credenciais de proveniência, não apenas 'gerado por IA'.",
+   "caveat": "Página oficial da Ajuda lida em 2026-12-03: 'cryptographically signed using C2PA Content Credentials will be noted with the C2PA icon'. O selo indica credenciais de proveniência, não apenas 'gerado por IA'. Verificação adversarial (rodada 2): parcial — the “Cr",
    "sources": [
     "linkedin-com-pulse-linkedin-adopts-c2pa-standard-patrick-corrigan-kwldf",
     "linkedin-com-pulse-linkedins-new-content-credentials-what-sirme",
@@ -26240,7 +26240,7 @@
    "value": "Theme, Padding, Margin, MarginFill, BorderRadius, WindowBar",
    "type": "codigo-aberto",
    "confidence": "alta",
-   "caveat": "O README recomenda combinar Margin + MarginFill ao usar BorderRadius (exemplo oficial: Margin 60). Valores padrão de Padding e demais ajustes não foram lidos.",
+   "caveat": "O README recomenda combinar Margin + MarginFill ao usar BorderRadius (exemplo oficial: Margin 60). Valores padrão de Padding e demais ajustes não foram lidos. Verificação adversarial (rodada 2): parcial — Set Theme \"Catppuccin Frappe\" ... See the full list by ",
    "sources": [
     "raw-githubusercontent-com-charmbracelet-vhs-main-readme-md"
    ],
@@ -26428,7 +26428,7 @@
    "value": "GIF grátis; MP4 pago; free: 30 nós, 2 créditos de IA/mês",
    "type": "estimativa-de-fornecedor",
    "confidence": "moderada",
-   "caveat": "Parcial quanto ao manual (L149: 'MP4/GIF'). Fonte é o blog do fornecedor (nível B), parte interessada. Artigo do DEV (nível D) cita GIF ou MP4 sem ressalva: provável diferença de data. Tipo: estimativa de fornecedor.",
+   "caveat": "Parcial quanto ao manual (L149: 'MP4/GIF'). Fonte é o blog do fornecedor (nível B), parte interessada. Artigo do DEV (nível D) cita GIF ou MP4 sem ressalva: provável diferença de data. Tipo: estimativa de fornecedor. Verificação adversarial (rodada 2): parcial",
    "sources": [
     "bytediagram-com-blog-how-to-create-animated-architecture-diagrams-html",
     "bytediagram-com-blog-best-free-tools-animated-architecture-diagrams-html",
@@ -28637,7 +28637,7 @@
    "value": "X sem corte 3:4–2:1; Bluesky 4000 px/2000000 bytes",
    "type": "oficial",
    "confidence": "moderada",
-   "caveat": "Manual (L160): fora da proporção nativa ou acima do limite a plataforma recorta ou 'recomprime agressivamente'. O comportamento exato por plataforma não foi lido (2026-12-03); define as mensagens do image-check.",
+   "caveat": "Manual (L160): fora da proporção nativa ou acima do limite a plataforma recorta ou 'recomprime agressivamente'. O comportamento exato por plataforma não foi lido (2026-12-03); define as mensagens do image-check. Verificação adversarial (rodada 2): parcial — th",
    "sources": [
     "help-x-com-en-using-x-posting-gifs-and-pictures",
     "raw-githubusercontent-com-bluesky-social-social-app-main-src-lib-constants-ts",
@@ -28671,7 +28671,7 @@
    "value": "3 correções; pixels sem fonte",
    "type": "oficial",
    "confidence": "moderada",
-   "caveat": "Manual (L160): 'especificações técnicas verificadas em 2026 por plataforma'. 'Verificadas' é exagero: pixels recomendados e metas 'ideais' não têm fonte oficial lida.",
+   "caveat": "Manual (L160): 'especificações técnicas verificadas em 2026 por plataforma'. 'Verificadas' é exagero: pixels recomendados e metas 'ideais' não têm fonte oficial lida. Verificação adversarial (rodada 2): parcial — \"轮播帖子中，图片和/或视频总数不得超过 20\" | 轮播帖子中，图片和/或视频总数不得超过 ",
    "sources": [
     "developers-facebook-com-docs-threads-posts",
     "help-x-com-en-using-x-x-videos",
@@ -28800,7 +28800,7 @@
    "value": "2000 caracteres",
    "type": "codigo-aberto",
    "confidence": "moderada",
-   "caveat": "Confere com o manual (L167). constants.ts (2026-12-03): 'export const MAX_ALT_TEXT = 2000'; o histórico 1.000→2.000 vem de issues do repositório (2024–2025) e blog de fornecedor.",
+   "caveat": "Confere com o manual (L167). constants.ts (2026-12-03): 'export const MAX_ALT_TEXT = 2000'; o histórico 1.000→2.000 vem de issues do repositório (2024–2025) e blog de fornecedor. Verificação adversarial (rodada 2): parcial — 2,000 characters per image (as of O",
    "sources": [
     "github-com-bluesky-social-social-app-issues-7454",
     "github-com-bluesky-social-social-app-issues-4998",
@@ -29344,7 +29344,7 @@
    "value": "mesmas palavras; ≤1000 (X) / ≤2000 (Bluesky)",
    "type": "oficial",
    "confidence": "alta",
-   "caveat": "Confere com o manual (L171: 'transcreva o código ou texto de capturas'). O limite do Bluesky foi elevado para 2.000 justamente para caber o texto de capturas (issue de ago/2024).",
+   "caveat": "Confere com o manual (L171: 'transcreva o código ou texto de capturas'). O limite do Bluesky foi elevado para 2.000 justamente para caber o texto de capturas (issue de ago/2024). Verificação adversarial (rodada 2): parcial — If the image is not a logo, text in",
    "sources": [
     "w3-org-wai-eo-drafts-tutorials-images",
     "w3-org-wai-test-evaluate-easy-checks-image-alt",
@@ -30757,7 +30757,7 @@
    "value": "projeto pessoal: pode; divulgar produto: não",
    "type": "oficial",
    "confidence": "moderada",
-   "caveat": "Comunicados lidos na íntegra em 03/12/2026 (28/04/2025 e 09/09/2026): 'A TAG Projetos não é para divulgar portfólios, produtos próprios, landing pages ou qualquer forma de marketing'. Regras completas não lidas.",
+   "caveat": "Comunicados lidos na íntegra em 03/12/2026 (28/04/2025 e 09/09/2026): 'A TAG Projetos não é para divulgar portfólios, produtos próprios, landing pages ou qualquer forma de marketing'. Regras completas não lidas. Verificação adversarial (rodada 2): parcial — A ",
    "sources": [
     "reddit-com-r-brdev-comments-1k9wap7-modera-c3-a7-c3-a3o-sobre-o-uso-da-tag-proje",
     "reddit-com-r-brdev-comments-1wb66i6-modera-c3-a7-c3-a3o-sac-do-rbrdev"
@@ -31763,7 +31763,7 @@
    "value": "Changelog News: sim, sem comercial; Lobsters: <1/4; Product Hunt: sim, sem pedir upvote",
    "type": "oficial",
    "confidence": "moderada",
-   "caveat": "Síntese de regras oficiais lidas por trecho (2026-12-03); a divergência vem da definição de autopromoção de cada canal, não de contradição entre fontes.",
+   "caveat": "Síntese de regras oficiais lidas por trecho (2026-12-03); a divergência vem da definição de autopromoção de cada canal, não de contradição entre fontes. Verificação adversarial (rodada 2): parcial — Submitting your own work is also encouraged. ... Commercial p",
    "sources": [
     "changelog-com-news-submit",
     "lobste-rs-about",
@@ -31826,7 +31826,7 @@
    "value": "adaptação por canal: confirmada; quantidade 'seis': não verificada",
    "type": "oficial",
    "confidence": "moderada",
-   "caveat": "Regras lidas em trechos em 2026-12-03 (r/brdev só por snippet de busca). A confirmação vale para adaptar ao canal e ao objetivo, não para o número de estruturas.",
+   "caveat": "Regras lidas em trechos em 2026-12-03 (r/brdev só por snippet de busca). A confirmação vale para adaptar ao canal e ao objetivo, não para o número de estruturas. Verificação adversarial (rodada 2): parcial — É permitido, e até encorajado, promover seu próprio ",
    "sources": [
     "reddit-com-r-brdev-new-after-ddnfmxhpn2nmca-3d-3d-sort-new-t-day",
     "github-com-rustdevbr-vagas",
@@ -32052,7 +32052,7 @@
    "value": "autopromoção: só vagas (regra para produto/projeto não consta); pré-requisitos: nome da empresa não confirmado; risco: issue sem manutenção fechada em 14 dias; público: não medido",
    "type": "oficial",
    "confidence": "moderada",
-   "caveat": "A citação literal do prazo de 14 dias é a do PHPDevBR; para o Node.js BR consta só a indicação de mesmo prazo. Exigência do nome da empresa não confirmada para este repositório.",
+   "caveat": "A citação literal do prazo de 14 dias é a do PHPDevBR; para o Node.js BR consta só a indicação de mesmo prazo. Exigência do nome da empresa não confirmada para este repositório. Verificação adversarial (rodada 2): parcial — **Atenção**: Não aceitaremos vagas s",
    "sources": [
     "github-com-nodejsdevbr-vagas",
     "github-com-phpdevbr-vagas"
@@ -32247,7 +32247,7 @@
    "value": "autopromoção: não é anúncio, é palestra técnica avaliada por comitê; pré-requisito: submissão no Call4Papers ligada a uma trilha; público: ver ch.tdc.audience-self-declared-q29c; risco: aceite depende do comitê",
    "type": "oficial",
    "confidence": "moderada",
-   "caveat": "Site oficial lido em trechos (2026-12-03). Prazos, critérios de aceite e regra sobre palestra comercial não verificados; enquadrar o texto como palestra técnica é inferência.",
+   "caveat": "Site oficial lido em trechos (2026-12-03). Prazos, critérios de aceite e regra sobre palestra comercial não verificados; enquadrar o texto como palestra técnica é inferência. Verificação adversarial (rodada 2): parcial — Toda palestra está vinculada a uma tril",
    "sources": [
     "thedevconf-com-call4papers",
     "thedevconf-com-en",
@@ -34036,7 +34036,7 @@
    "value": "3 MB (Learning Hub) x 20 MB (Image Ads)",
    "type": "oficial",
    "confidence": "moderada",
-   "caveat": "Duas páginas oficiais do Reddit divergem, com causa desconhecida; o Help Center (ref. 32 do manual) não pôde ser extraído para desempatar.",
+   "caveat": "Duas páginas oficiais do Reddit divergem, com causa desconhecida; o Help Center (ref. 32 do manual) não pôde ser extraído para desempatar. Verificação adversarial (rodada 2): parcial — JPEG/PNG ≤ 20 MB, 1 : 1 or 16 : 9, 1200 × 628 px+ Valor correto apontado: C",
    "sources": [
     "business-reddit-com-learning-hub-articles-reddit-image-ad-specs",
     "business-reddit-com-advertise-ad-types-image-ads"
@@ -34522,7 +34522,7 @@
    "value": "US$ 5,25 CPM (All developers) e US$ 5,40 CPM (AI/ML, c/ 10% de desconto)",
    "type": "oficial",
    "confidence": "moderada",
-   "caveat": "Preços publicados pelo veículo; os cliques são estimativa dele ('Est. ~340 clickthroughs'), não resultado medido nem garantia.",
+   "caveat": "Preços publicados pelo veículo; os cliques são estimativa dele ('Est. ~340 clickthroughs'), não resultado medido nem garantia. Verificação adversarial (rodada 2): parcial — English Speaking Campaign | $ 1,500 | 285k impressions | Rate $5.25 CPM - AI / ML Campa",
    "sources": [
     "ethicalads-io-advertisers-pricing"
    ],
@@ -35413,7 +35413,7 @@
    "value": "US$ 4,19 | 9,39 | €5,98 | 13,23 | 17,54",
    "type": "estudo-observacional",
    "confidence": "moderada",
-   "caveat": "Kiin, Dreamdata e ZenABM lidos via agregadores (primários não abertos); bases diferem (mediana × ponderado; qualquer clique × landing page). Sempre dizer qual clique e qual média.",
+   "caveat": "Kiin, Dreamdata e ZenABM lidos via agregadores (primários não abertos); bases diferem (mediana × ponderado; qualquer clique × landing page). Sempre dizer qual clique e qual média. Verificação adversarial (rodada 2): parcial — A B2B lead from LinkedIn costs $20",
    "sources": [
     "thegrowthsyndicate-com-benchmark-linkedin-ads-cost-benchmarks",
     "metadata-io-linkedin-ads-cost-b2b",
@@ -35450,7 +35450,7 @@
    "value": "0,67% | 0,96% (qualquer clique) | 0,23% (landing page) | 0,42% (imagem única)",
    "type": "estudo-observacional",
    "confidence": "moderada",
-   "caveat": "Kiin e ZenABM lidos via agregadores (nível C/D); populações e bases diferentes, não comparáveis entre si. Dados em US$, EUA/global, sem Brasil.",
+   "caveat": "Kiin e ZenABM lidos via agregadores (nível C/D); populações e bases diferentes, não comparáveis entre si. Dados em US$, EUA/global, sem Brasil. Verificação adversarial (rodada 2): parcial — Click-through rate is 0.67% and 5.9% of clicks convert. Across 138 adv",
    "sources": [
     "metadata-io-linkedin-ads-cost-b2b",
     "thegrowthsyndicate-com-benchmark-linkedin-ads-cost-benchmarks",
@@ -35485,7 +35485,7 @@
    "value": "US$ 164 (conteúdo) | 343 (demo) | 202 (ponderado) | 376 (mediana)",
    "type": "estudo-observacional",
    "confidence": "moderada",
-   "caveat": "Definição de lead e tipo de média mudam o número (explicação provável: método). Metadata vende plataforma de mídia paga B2B (conflito de interesse); Kiin lido via agregador.",
+   "caveat": "Definição de lead e tipo de média mudam o número (explicação provável: método). Metadata vende plataforma de mídia paga B2B (conflito de interesse); Kiin lido via agregador. Verificação adversarial (rodada 2): parcial — The weighted $202 sits at the 26th perce",
    "sources": [
     "thegrowthsyndicate-com-benchmark-linkedin-ads-cost-benchmarks",
     "metadata-io-linkedin-ads-cost-b2b",
@@ -35620,7 +35620,7 @@
    "value": "ponderado por gasto; n por corte; CC BY 4.0",
    "type": "estudo-observacional",
    "confidence": "moderada",
-   "caveat": "Método lido em trechos de duas páginas da Metadata; o relatório primário filtrável (111 cortes) não foi aberto. Ponderado por gasto favorece anunciantes grandes.",
+   "caveat": "Método lido em trechos de duas páginas da Metadata; o relatório primário filtrável (111 cortes) não foi aberto. Ponderado por gasto favorece anunciantes grandes. Verificação adversarial (rodada 2): parcial — From 153 B2B advertisers running paid media through ",
    "sources": [
     "metadata-io-linkedin-ads-cost-b2b",
     "metadata-io-b2b-advertising-benchmarks"
@@ -35718,7 +35718,7 @@
    "value": "CTR 6,64% | CPC US$ 5,42 | CVR 8,18% | CPL US$ 66,69 (média geral)",
    "type": "estudo-observacional",
    "confidence": "moderada",
-   "caveat": "Fornecedoras de gestão de anúncios (conflito de interesse); a consulta declara 13.474 campanhas de busca dos EUA; 2025: 16.000+ campanhas, abr/2024–mar/2025. Linha Technology/Software não extraída.",
+   "caveat": "Fornecedoras de gestão de anúncios (conflito de interesse); a consulta declara 13.474 campanhas de busca dos EUA; 2025: 16.000+ campanhas, abr/2024–mar/2025. Linha Technology/Software não extraída. Verificação adversarial (rodada 2): parcial — The average CPC ",
    "sources": [
     "localiq-com-blog-search-advertising-benchmarks",
     "wordstream-com-blog-conversion-rate-benchmarks",
@@ -35754,7 +35754,7 @@
    "value": "CTR 6,33% | CPC US$ 9,76 | CPL US$ 524 | clique→lead 1,9%",
    "type": "estudo-observacional",
    "confidence": "moderada",
-   "caveat": "Amostra pequena (56) de uma fornecedora de mídia paga (conflito de interesse); 2025, EUA/global, US$. Média geral WordStream de 2026 (CPC US$ 5,42) é de outra população.",
+   "caveat": "Amostra pequena (56) de uma fornecedora de mídia paga (conflito de interesse); 2025, EUA/global, US$. Média geral WordStream de 2026 (CPC US$ 5,42) é de outra população. Verificação adversarial (rodada 2): parcial — The average CPC for search advertising acros",
    "sources": [
     "metadata-io-b2b-advertising-benchmarks",
     "localiq-com-blog-search-advertising-benchmarks"
@@ -36323,7 +36323,7 @@
    "value": "",
    "type": "oficial",
    "confidence": "alta",
-   "caveat": "A doc recomenda o Gemini 3 Pro Image para ativos profissionais. Docs lidas por trechos (Gemini API: nível A; Google Cloud Blog: nível B).",
+   "caveat": "A doc recomenda o Gemini 3 Pro Image para ativos profissionais. Docs lidas por trechos (Gemini API: nível A; Google Cloud Blog: nível B). Verificação adversarial (rodada 2): parcial — \"Create a [image type] for [brand/concept] with the text \"[text to render]\" ",
    "sources": [
     "ai-google-dev-gemini-api-docs-image-generation",
     "cloud-google-com-blog-products-ai-machine-learning-ultimate-prompting-guide-for-"
@@ -36389,7 +36389,7 @@
    "value": "",
    "type": "oficial",
    "confidence": "moderada",
-   "caveat": "Citação literal registrada só para o Google (Cloud Blog, nível B); BFL e OpenAI vêm do resumo da pesquisa. Escolher a regra pela família do modelo.",
+   "caveat": "Citação literal registrada só para o Google (Cloud Blog, nível B); BFL e OpenAI vêm do resumo da pesquisa. Escolher a regra pela família do modelo. Verificação adversarial (rodada 2): parcial — \"State exclusions such as unwanted text, logos, or watermarks.\" | ",
    "sources": [
     "cloud-google-com-blog-products-ai-machine-learning-ultimate-prompting-guide-for-",
     "docs-bfl-ai-guides-prompting-guide-flux2",
@@ -36690,7 +36690,7 @@
    "value": "",
    "type": "oficial",
    "confidence": "moderada",
-   "caveat": "Os demais slugs (Gemini, FLUX.2 Pro/Max, Recraft) não foram confirmados nesta pesquisa. A OpenRouter avisa: o Elo mostra o que votantes preferiram nos prompts deles, não nos seus; usar só como shortlist.",
+   "caveat": "Os demais slugs (Gemini, FLUX.2 Pro/Max, Recraft) não foram confirmados nesta pesquisa. A OpenRouter avisa: o Elo mostra o que votantes preferiram nos prompts deles, não nos seus; usar só como shortlist. Verificação adversarial (rodada 2): parcial — The curren",
    "sources": [
     "openrouter-ai-collections-image-models",
     "openrouter-ai-docs-features-multimodal-image-generation",
@@ -36863,7 +36863,7 @@
    "value": "",
    "type": "oficial",
    "confidence": "moderada",
-   "caveat": "Páginas lidas por trechos (a da OpenAI sem data de publicação visível). Não testado se OpenRouter/provedores preservam C2PA/SynthID na imagem devolvida.",
+   "caveat": "Páginas lidas por trechos (a da OpenAI sem data de publicação visível). Não testado se OpenRouter/provedores preservam C2PA/SynthID na imagem devolvida. Verificação adversarial (rodada 2): parcial — All generated images include a SynthID watermark. Valor corre",
    "sources": [
     "help-openai-com-en-articles-8912793-c2pa-in-chatgpt-images",
     "ai-google-dev-gemini-api-docs-image-generation",
@@ -36933,7 +36933,7 @@
    "value": "",
    "type": "oficial",
    "confidence": "moderada",
-   "caveat": "Valores de set/2026 (blog e páginas de modelo da OpenRouter, nível B); o preço é por imagem, megapixel ou token conforme o modelo. Alegações de qualidade são do fornecedor.",
+   "caveat": "Valores de set/2026 (blog e páginas de modelo da OpenRouter, nível B); o preço é por imagem, megapixel ou token conforme o modelo. Alegações de qualidade são do fornecedor. Verificação adversarial (rodada 2): parcial — Pricing is $0.04 per output image, regard",
    "sources": [
     "openrouter-ai-blog-insights-image-generation-models-compared",
     "openrouter-ai-collections-image-models",
@@ -37196,7 +37196,7 @@
    "value": "ler usage.cost; unidades: imagem | megapixel | token",
    "type": "oficial",
    "confidence": "moderada",
-   "caveat": "Os preços das páginas de benchmark são ao vivo e mudam a cada rodada: citar com data de acesso (2026-12-03). O exemplo do Nano Banana 2.1 vem de 3 galerias ao vivo.",
+   "caveat": "Os preços das páginas de benchmark são ao vivo e mudam a cada rodada: citar com data de acesso (2026-12-03). O exemplo do Nano Banana 2.1 vem de 3 galerias ao vivo. Verificação adversarial (rodada 2): parcial — Pricing units differ too. Some endpoints bill per",
    "sources": [
     "openrouter-ai-blog-tutorials-image-generation-models",
     "openrouter-ai-blog-insights-image-generation-models-compared",
@@ -37947,8 +37947,8 @@
    "claim": "LGPD art. 7º, §4º: dispensa-se o consentimento para dados tornados manifestamente públicos pelo titular, 'resguardados os direitos do titular e os princípios previstos nesta Lei'; a dispensa não afasta as demais obrigações (art. 7º, §6º). Foto de perfil pública não é licença para usar em campanha (inferência).",
    "value": "",
    "type": "oficial",
-   "confidence": "moderada",
-   "caveat": "NÃO é aconselhamento jurídico. A conclusão sobre foto de perfil é inferência da skill a partir do texto legal; ANPD e jurisprudência não lidas.",
+   "confidence": "baixa",
+   "caveat": "NÃO é aconselhamento jurídico. A conclusão sobre foto de perfil é inferência da skill a partir do texto legal; ANPD e jurisprudência não lidas. Verificação adversarial (rodada 2): 1 refutação — § 2º (Revogado). (Redação dada pela Lei nº 13.853, de 2019) § 7º O",
    "sources": [
     "planalto-gov-br-ccivil-03-ato2015-2018-2018-lei-l13709-htm"
    ],
@@ -38635,7 +38635,7 @@
    "value": "",
    "type": "codigo-aberto",
    "confidence": "moderada",
-   "caveat": "Manual: 'MP4/WebM nativo (e GIF leve apenas para README.md)'. A aceitação por rede é escopo de Q26 (specs de mídia). O CoAnimator é fornecedor (nível D).",
+   "caveat": "Manual: 'MP4/WebM nativo (e GIF leve apenas para README.md)'. A aceitação por rede é escopo de Q26 (specs de mídia). O CoAnimator é fornecedor (nível D). Verificação adversarial (rodada 2): parcial — Output out.gif | Output out.mp4 | Output out.webm | Output o",
    "sources": [
     "github-com-charmbracelet-vhs",
     "coanimator-com-blog-github-readme-demo-gif"
@@ -39002,7 +39002,7 @@
    "value": "ostensivo e distinguível do conteúdo editorial",
    "type": "oficial",
    "confidence": "alta",
-   "caveat": "Autorregulamentação; página do CONAR lida por trechos em 03/12/2026. Não é aconselhamento jurídico.",
+   "caveat": "Autorregulamentação; página do CONAR lida por trechos em 03/12/2026. Não é aconselhamento jurídico. Verificação adversarial (rodada 2): parcial — A natureza publicitária de conteúdo divulgado por um terceiro (influenciador, afiliado, “e Valor correto apontado:",
    "sources": [
     "conar-org-br-codigos"
    ],
@@ -39585,7 +39585,7 @@
    "value": "LGPD art. 10, §3º e art. 7º, §7º — lei em vigor",
    "type": "oficial",
    "confidence": "moderada",
-   "caveat": "Não lidos: art. 7º IX e o caput do art. 10. A orientação da ANPD sobre marketing direto e e-mail frio a devs, mesmo com dados públicos (GitHub/LinkedIn), segue sem fonte. Não é aconselhamento jurídico.",
+   "caveat": "Não lidos: art. 7º IX e o caput do art. 10. A orientação da ANPD sobre marketing direto e e-mail frio a devs, mesmo com dados públicos (GitHub/LinkedIn), segue sem fonte. Não é aconselhamento jurídico. Verificação adversarial (rodada 2): parcial — § 3º A autor",
    "sources": [
     "planalto-gov-br-ccivil-03-ato2015-2018-2018-lei-l13709-htm"
    ],
@@ -40282,7 +40282,7 @@
    "value": "voluntário; data final não verificada",
    "type": "oficial",
    "confidence": "moderada",
-   "caveat": "A Comissão usa dois nomes: “Marking and Labelling of AI-generated Content” (página do AI Act) e “Transparency of AI-generated Content” (Guidelines). Não é aconselhamento jurídico.",
+   "caveat": "A Comissão usa dois nomes: “Marking and Labelling of AI-generated Content” (página do AI Act) e “Transparency of AI-generated Content” (Guidelines). Não é aconselhamento jurídico. Verificação adversarial (rodada 2): parcial — Adherence to the code of practice ",
    "sources": [
     "digital-strategy-ec-europa-eu-en-policies-regulatory-framework-ai",
     "artificialintelligenceact-eu-transparency-rules-article-50",
@@ -40317,7 +40317,7 @@
    "value": "sem retroatividade; open source não isento",
    "type": "oficial",
    "confidence": "moderada",
-   "caveat": "A parte de open source vem da FLI (nível C), não da Comissão. Não é aconselhamento jurídico.",
+   "caveat": "A parte de open source vem da FLI (nível C), não da Comissão. Não é aconselhamento jurídico. Verificação adversarial (rodada 2): parcial — Content generated prior to 2 August 2026 does not need to be labelled retroactively. Nonet Valor correto apontado: Confir",
    "sources": [
     "digital-strategy-ec-europa-eu-en-faqs-transparency-obligations-under-article-50-",
     "artificialintelligenceact-eu-transparency-rules-article-50"
@@ -40609,7 +40609,7 @@
    "value": "Wait+Line /[$#%>][ ]*$/ (timeout 15 s)",
    "type": "codigo-aberto",
    "confidence": "alta",
-   "caveat": "Lido no README do VHS (commit ce3c02e8, acesso 2026-12-03). Prompt customizado (com um símbolo diferente de $, #, % ou >) não casa com esse regex: nesse caso use o sufixo cmd@Ns do gerador.",
+   "caveat": "Lido no README do VHS (commit ce3c02e8, acesso 2026-12-03). Prompt customizado (com um símbolo diferente de $, #, % ou >) não casa com esse regex: nesse caso use o sufixo cmd@Ns do gerador. Verificação adversarial (rodada 2): parcial — timeout := v.Options.Wai",
    "sources": [
     "raw-githubusercontent-com-charmbracelet-vhs-main-readme-md",
     "github-com-charmbracelet-vhs"

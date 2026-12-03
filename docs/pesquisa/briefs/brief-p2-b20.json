@@ -1,0 +1,149 @@
+{
+ "pass": 2,
+ "batch": 20,
+ "total": 12,
+ "sources": [
+  "ecfr-gov-current-title-16-chapter-i-subchapter-b-part-255",
+  "ethicalads-io-advertisers-pricing",
+  "eur-lex-europa-eu-legal-content-en-txt-html-uri-celex-32016r0679",
+  "excalidraw-com",
+  "exiftool-org",
+  "github-api-humanizer",
+  "github-com-asciinema-agg",
+  "github-com-blader-humanizer"
+ ],
+ "items": [
+  {
+   "id": "fmt.dash.alternatives-blader-8",
+   "claim": "blader/humanizer #8 ('Dashes as the universal connector', weak alone): trocar travessões por pontos, vírgulas, dois-pontos ou parênteses, ou imitar uma amostra do autor que usa travessões. A Wikipedia aponta vírgulas, parênteses e dois-pontos como o que humanos usariam no lugar.",
+   "value": "",
+   "tipo": "codigo-aberto",
+   "confianca": "moderada",
+   "fonte": "github-com-blader-humanizer",
+   "fonte_titulo": "blader/humanizer (README)",
+   "nivel": "A",
+   "url": "https://github.com/blader/humanizer"
+  },
+  {
+   "id": "fmt.curly-quotes.weak-alone",
+   "claim": "O blader/humanizer (#21) marca 'Curly quotation marks' como 'weak alone' (só age com outros indícios no trecho) e corrige para aspas retas; a Wikipedia lista aspas e apóstrofos curvos em vez de retos como marcador.",
+   "value": "",
+   "tipo": "codigo-aberto",
+   "confianca": "moderada",
+   "fonte": "github-com-blader-humanizer",
+   "fonte_titulo": "blader/humanizer (README)",
+   "nivel": "A",
+   "url": "https://github.com/blader/humanizer"
+  },
+  {
+   "id": "fmt.blader.policy-weak-alone",
+   "claim": "Política do blader/humanizer: padrões numerados do mais forte ao mais fraco; edita qualquer um dos 5 primeiros numa só ocorrência e só age em padrões 'weak alone' (travessão, aspas curvas, qualificadores empilhados, hifens) quando há outros indícios no mesmo trecho, porque um autor cuidadoso pode usá-los de propósito.",
+   "value": "weak alone: travessão, aspas curvas, qualificadores empilhados, hifens",
+   "tipo": "codigo-aberto",
+   "confianca": "moderada",
+   "fonte": "github-com-blader-humanizer",
+   "fonte_titulo": "blader/humanizer (README)",
+   "nivel": "A",
+   "url": "https://github.com/blader/humanizer"
+  },
+  {
+   "id": "fmt.chatbot-residue.great-question",
+   "claim": "O blader/humanizer (#22, 'Chatbot residue') lista frases como 'Great question! ... I hope this helps!' e manda remover o invólucro e manter o conteúdo.",
+   "value": "",
+   "tipo": "codigo-aberto",
+   "confianca": "moderada",
+   "fonte": "github-com-blader-humanizer",
+   "fonte_titulo": "blader/humanizer (README)",
+   "nivel": "A",
+   "url": "https://github.com/blader/humanizer"
+  },
+  {
+   "id": "tool.agg",
+   "claim": "O agg converte gravações asciinema (.cast) em GIF otimizado via gifski; o README lista só saída GIF, sem MP4/WebM. Entrada: arquivo local, stdin ou URL HTTP(S). Uso: `agg demo.cast demo.gif`. Release mais recente: v1.9.0 (29/05/2026).",
+   "value": "GIF (gifski); v1.9.0, 29/05/2026",
+   "tipo": "codigo-aberto",
+   "confianca": "moderada",
+   "fonte": "github-com-asciinema-agg",
+   "fonte_titulo": "asciinema/agg — página do repositório no GitHub (README e releases)",
+   "nivel": "A",
+   "url": "https://github.com/asciinema/agg"
+  },
+  {
+   "id": "ai.humanizer.stars",
+   "claim": "O repositório blader/humanizer (licença MIT, último push em 19/11/2026) tinha 76.666 estrelas em 03/12/2026 pela API do GitHub; o número cresce rápido (o manual cita >74 mil em nov/2026).",
+   "value": 76666,
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "github-api-humanizer",
+   "fonte_titulo": "GitHub API — blader/humanizer (estrelas, licença, último push)",
+   "nivel": "A",
+   "url": "https://api.github.com/repos/blader/humanizer"
+  },
+  {
+   "id": "priv.exif.exiftool-not-guaranteed",
+   "claim": "ExifTool avisa que não garante remover metadados por completo. Em JPEG remove todos os segmentos APP (exceto Adobe APP14, que não sai por padrão) e os trailers, o que na prática apaga todos os metadados; para os demais formatos a documentação ressalva (trecho truncado na leitura): conferir o arquivo final.",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "exiftool-org",
+   "fonte_titulo": "ExifTool by Phil Harvey",
+   "nivel": "A",
+   "url": "https://exiftool.org"
+  },
+  {
+   "id": "tool.excalidraw",
+   "claim": "Excalidraw é um whiteboard open source de estilo desenhado à mão, colaborativo e com criptografia ponta a ponta, liberado sob licença MIT. O app web guarda os desenhos no armazenamento do navegador, que pode ser limpo; o próprio app orienta salvar em arquivo regularmente.",
+   "value": "MIT",
+   "tipo": "codigo-aberto",
+   "confianca": "alta",
+   "fonte": "excalidraw-com",
+   "fonte_titulo": "Excalidraw Whiteboard (app web)",
+   "nivel": "A",
+   "url": "https://excalidraw.com"
+  },
+  {
+   "id": "cmp.gdpr.art7-consentimento",
+   "claim": "GDPR art. 7: o controlador deve poder demonstrar que o titular consentiu; o pedido deve ser distinguível e claro; a revogação é possível a qualquer momento e deve ser tão fácil quanto o consentimento; condicionar o serviço a dados não necessários pesa contra a liberdade do consentimento.",
+   "value": "GDPR art. 7(1)–(4) — em vigor",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "eur-lex-europa-eu-legal-content-en-txt-html-uri-celex-32016r0679",
+   "fonte_titulo": "Regulation (EU) 2016/679 (GDPR) — texto no Jornal Oficial da UE",
+   "nivel": "A",
+   "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679"
+  },
+  {
+   "id": "cmp.gdpr.art6-base-legal",
+   "claim": "GDPR (Regulamento UE 2016/679), art. 6(1): o tratamento só é lícito se ao menos uma base se aplicar — consentimento, contrato, obrigação legal, interesses vitais, tarefa pública ou interesses legítimos (f); estes não valem se prevalecerem direitos e liberdades do titular. Autoridades públicas não podem usar (f).",
+   "value": "GDPR art. 6(1)(a)–(f) — em vigor",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "eur-lex-europa-eu-legal-content-en-txt-html-uri-celex-32016r0679",
+   "fonte_titulo": "Regulation (EU) 2016/679 (GDPR) — texto no Jornal Oficial da UE",
+   "nivel": "A",
+   "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679"
+  },
+  {
+   "id": "paid.ethicalads.examples-q4-2026-q31b",
+   "claim": "Exemplos oficiais (Q4 2026): US$ 1.500 = 285 mil impressões a US$ 5,25 CPM para 'All developers' (US, UK, Canadá, Irlanda, Austrália, Nova Zelândia), ~340 cliques estimados; US$ 4.500 = 833 mil impressões a US$ 5,40 CPM para AI/ML (com 10% de desconto), ~1.000 cliques estimados.",
+   "value": "US$ 5,25 CPM (All developers) e US$ 5,40 CPM (AI/ML, c/ 10% de desconto)",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "ethicalads-io-advertisers-pricing",
+   "fonte_titulo": "Transparent pricing for advertising to developers - EthicalAds (Pricing for Q4 2026)",
+   "nivel": "A",
+   "url": "https://www.ethicalads.io/advertisers/pricing"
+  },
+  {
+   "id": "cmp.ftc.endorsement-guides-16cfr255",
+   "claim": "FTC Endorsement Guides (16 CFR Part 255, revisados em 2023): quando há conexão material entre endossante e vendedor — pagamento, produto grátis, relação comercial, familiar ou pessoal — ela deve ser divulgada de forma clara e conspícua; “clara e conspícua” é definida em §255.0(f). Os guias interpretam o §5 do FTC Act.",
+   "value": "divulgar conexão material, clara e conspicuamente",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "ecfr-gov-current-title-16-chapter-i-subchapter-b-part-255",
+   "fonte_titulo": "16 CFR Part 255 — Guides Concerning Use of Endorsements and Testimonials in Advertising (eCFR)",
+   "nivel": "A",
+   "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-B/part-255"
+  }
+ ]
+}

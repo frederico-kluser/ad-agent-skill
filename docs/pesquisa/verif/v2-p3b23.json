@@ -1,0 +1,152 @@
+{
+  "verificador": "V2-P3B23",
+  "pass": 3,
+  "batch": 23,
+  "registros": [
+    {
+      "id": "img.prompt.negative-space-background",
+      "veredito": "confirmada",
+      "evidencia": "5. Minimalist & negative space design. Excellent for creating backgrounds for websites, presentations, or marketing materials where text will be overlaid.",
+      "metodo": "web_fetch",
+      "url_lida": "https://ai.google.dev/gemini-api/docs/image-generation",
+      "nota": "Template literal: 'A minimalist composition featuring a single [subject] positioned in the [bottom-right/top-left/etc.] of the frame. The background is a vast, empty [color] canvas, creating significant negative space. Soft, subtle lighting. [Aspect ratio].'"
+    },
+    {
+      "id": "img.prompt.gemini-template",
+      "veredito": "parcial",
+      "evidencia": "Create a [image type] for [brand/concept] with the text \"[text to render]\" in a [font style]. The design should be [style description], with a [color scheme].",
+      "valor_correto": "Template e 'descreva a fonte de modo descritivo' batem literalmente ('Be clear about the text, the font style (descriptively)'). O 'text-first' existe na própria doc do Gemini, não como 'hack' do Google Cloud: 'When generating text for an image, Gemini works best if you first generate the text and then ask for an image with the text.' A atribuição ao Google Cloud ('text-first hack') não se verifica nesta fonte.",
+      "metodo": "web_fetch",
+      "url_lida": "https://ai.google.dev/gemini-api/docs/image-generation",
+      "nota": "Trecho citado está em '3. Accurate text in images' > Template; o text-first está em 'Limitations'."
+    },
+    {
+      "id": "cmp.provenance.generated-images",
+      "veredito": "parcial",
+      "evidencia": "All generated images include a SynthID watermark.",
+      "valor_correto": "A doc do Gemini só afirma, para o Google: 'All generated images include a SynthID watermark.' Nada sobre C2PA/Content Credentials, sobre perda do C2PA em screenshot/conversão ou sobre resistência do SynthID a edição/recorte: a metade 'segundo a OpenAI' não consta nesta fonte. Na página oficial de geração de imagens da OpenAI (lida: platform.openai.com/docs/guides/image-generation) também não há seção de proveniência/C2PA/SynthID.",
+      "metodo": "web_fetch",
+      "url_lida": "https://ai.google.dev/gemini-api/docs/image-generation",
+      "nota": "Atribuir SynthID (marca do Google) a imagens da OpenAI sem fonte primária da OpenAI é o ponto frágil; a afirmação do Google está confirmada."
+    },
+    {
+      "id": "cmp.ftc.endorsement-guides-16cfr255",
+      "veredito": "confirmada",
+      "evidencia": "(f) For purposes of this part, \"clear and conspicuous\" means that a disclosure is difficult to miss (i.e., easily noticeable) and easily understandable by ordinary consumers.",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-B/part-255",
+      "nota": "§255.5(a): 'such connection must be disclosed clearly and conspicuously. Material connections can include a business, family, or personal relationship. They can include monetary payment or the provision of free or discounted products'. §255.0(a): 'the Guides address the application of section 5 of the FTC Act'. Revisão de 2023: 'Source: 88 FR 48102, July 26, 2023'. Condição omitida na afirmação: a conexão só é divulgável se 'not reasonably expected by the audience'."
+    },
+    {
+      "id": "ch.rustdevbr.vagas-issues-q29c",
+      "veredito": "confirmada",
+      "evidencia": "Caso a issue passe de 30 dias e não tiver manutenção, a mesma será fechada automaticamente.",
+      "metodo": "web_fetch",
+      "url_lida": "https://github.com/rustdevbr/vagas",
+      "nota": "README: 'Espaço para a divulgação de vagas para desenvolvedores via issues do Github' (título 'Vagas (Somente vagas de Rust)'); 'no titulo desta issue, coloque o nome da cidade entre colchetes seguido do nome da vaga e nome da empresa'; 'Não aceitaremos vagas sem o nome da empresa contratante.'"
+    },
+    {
+      "id": "ch.l041.channel-culture-adaptation-q29c",
+      "veredito": "parcial",
+      "evidencia": "Abra uma issue e, no titulo desta issue, coloque o nome da cidade entre colchetes seguido do nome da vaga e nome da empresa.",
+      "valor_correto": "A fonte lida cobre só o canal RustDevBr (issue com cidade entre colchetes no título + vaga + empresa; vaga sem nome da empresa não é aceita; 30 dias sem manutenção fecha a issue). As regras do r/brdev (proibição de divulgar/lançar produto) e do TDC (palestras por trilha via Call4Papers, comitê técnico) não constam nesta fonte e ficam não verificadas; a contagem 'seis' canais também não.",
+      "metodo": "web_fetch",
+      "url_lida": "https://github.com/rustdevbr/vagas"
+    },
+    {
+      "id": "bp.postmortem.measurement-5xx-baseline",
+      "veredito": "parcial",
+      "evidencia": "The volume prior to 11:20 is the expected baseline of 5xx errors observed across our network.",
+      "valor_correto": "Há CPU no post: 'significant increases in latency of responses from our CDN during the impact period. This was due to large amounts of CPU being consumed by our debugging and observability systems'. Custo não aparece. 5xx (baseline antes de 11:20 vs. pico) e os horários 14:30/17:06 estão corretos; 'elevated latency' aparece no trecho do dashboard/backlog.",
+      "metodo": "web_fetch",
+      "url_lida": "https://blog.cloudflare.com/18-november-2025-outage"
+    },
+    {
+      "id": "bp.postmortem.duration-two-definitions",
+      "veredito": "parcial",
+      "evidencia": "Core traffic was largely flowing as normal by 14:30 ... As of 17:06 all systems at Cloudflare were functioning as normal.",
+      "valor_correto": "O post-mortem de 18/11 confirma 11:20 (intro), 14:30 e 17:06, e a aritmética (3h10 / 5h46). Já 'approximately two hours and ten minutes' NÃO está neste post: a frase vem de material posterior da Cloudflare (Code Orange: Fail Small, atribuído a 19/12/2025 no brief), que não foi lido (fetch direto de blog.cloudflare.com/code-orange-fail-small/ falhou). O intro diz 11:20, mas a tabela de timeline diz '11:28 Impact starts' e '11:05' para a mudança no banco.",
+      "metodo": "web_fetch",
+      "url_lida": "https://blog.cloudflare.com/18-november-2025-outage"
+    },
+    {
+      "id": "bp.postmortem.cloudflare.published-same-day",
+      "veredito": "parcial",
+      "evidencia": "On 18 November 2025 at 11:20 UTC ... Cloudflare's network began experiencing significant failures. Today was Cloudflare's worst outage since 2019.",
+      "valor_correto": "O 'mesmo dia' só se sustenta pelo texto ('Today...', 'We know we let you down today'), não por data explícita de publicação, que não aparece no conteúdo lido; a data da submissão ao HN não consta nesta fonte. Início: '11:20' no intro, mas '11:28 Impact starts' na tabela de timeline.",
+      "metodo": "web_fetch",
+      "url_lida": "https://blog.cloudflare.com/18-november-2025-outage"
+    },
+    {
+      "id": "bp.postmortem.cloudflare.tone-apology-systems",
+      "veredito": "confirmada",
+      "evidencia": "\"We know we let you down today.\" ... \"This post is an in-depth recount of exactly what happened and what systems and processes failed.\"",
+      "metodo": "web_fetch",
+      "url_lida": "https://blog.cloudflare.com/18-november-2025-outage",
+      "nota": "Também: 'We are sorry for the impact to our customers and to the Internet in general.' Nenhum indivíduo é culpado no texto (assinatura institucional/'on behalf of the entire team')."
+    },
+    {
+      "id": "bp.postmortem.proof-real-error-message",
+      "veredito": "confirmada",
+      "evidencia": "thread fl2_worker_thread panicked: called Result::unwrap() on an Err value ... When the bad file with more than 200 features was propagated to our servers, this limit was hit",
+      "metodo": "web_fetch",
+      "url_lida": "https://blog.cloudflare.com/18-november-2025-outage",
+      "nota": "A mensagem aparece em bloco de código como 'This resulted in the following panic'; o código Rust é citado como 'The FL2 Rust code that makes the check and was the source of the unhandled error is shown below'. Limite declarado: 200 features contra uso atual de ~60."
+    },
+    {
+      "id": "bp.postmortem.fix-operational-no-diff",
+      "veredito": "confirmada",
+      "evidencia": "stopping the generation and propagation of the bad feature file and manually inserting a known good file into the feature file distribution queue ... forcing a restart of our core proxy",
+      "metodo": "web_fetch",
+      "url_lida": "https://blog.cloudflare.com/18-november-2025-outage",
+      "nota": "Timeline: 14:24 'Stopped creation and propagation', 14:24 'Test of new file complete', 14:30 'A correct Bot Management configuration file was deployed globally'. Não há diff no post; a prova é o pânico, o trecho Rust e o gráfico de 5xx."
+    },
+    {
+      "id": "bp.postmortem.safeguards-cloudflare-four",
+      "veredito": "confirmada",
+      "evidencia": "Hardening ingestion of Cloudflare-generated configuration files in the same way we would for user-generated input",
+      "metodo": "web_fetch",
+      "url_lida": "https://blog.cloudflare.com/18-november-2025-outage",
+      "nota": "São exatamente 4 itens na seção 'Remediation and follow-up steps': hardening da ingestão; 'Enabling more global kill switches for features'; 'Eliminating the ability for core dumps or other error reports to overwhelm system resources'; 'Reviewing failure modes for error conditions across all core proxy modules'."
+    },
+    {
+      "id": "bp.postmortem.wrong-hypothesis-ddos-status-page",
+      "veredito": "confirmada",
+      "evidencia": "After we initially wrongly suspected the symptoms we were seeing were caused by a hyper-scale DDoS attack",
+      "metodo": "web_fetch",
+      "url_lida": "https://blog.cloudflare.com/18-november-2025-outage",
+      "nota": "Status page: 'it turned out to be a coincidence, it led some of the team diagnosing the issue to believe that an attacker may be targeting both our systems as well as our status page'. Oscilação: 'the file was being generated every five minutes' / 'every five minutes there was a chance of either a good or a bad set of configuration files'."
+    },
+    {
+      "id": "bp.postmortem.cloudflare.trigger-no-euphemism",
+      "veredito": "confirmada",
+      "evidencia": "triggered by a change to one of our database systems' permissions which caused the database to output multiple entries into a \"feature file\" ... That feature file, in turn, doubled in size.",
+      "metodo": "web_fetch",
+      "url_lida": "https://blog.cloudflare.com/18-november-2025-outage"
+    },
+    {
+      "id": "bp.postmortem.cloudflare.mechanism-and-no-attack",
+      "veredito": "confirmada",
+      "evidencia": "The issue was not caused, directly or indirectly, by a cyber attack or malicious activity of any kind.",
+      "metodo": "web_fetch",
+      "url_lida": "https://blog.cloudflare.com/18-november-2025-outage",
+      "nota": "Mecanismo: 'The larger-than-expected feature file was then propagated to all the machines that make up our network.' + 'The software had a limit on the size of the feature file that was below its doubled size. That caused the software to fail.'"
+    },
+    {
+      "id": "hn.show.plausible.first-comment-and-license",
+      "veredito": "confirmada",
+      "evidencia": "Hello HN! ... you can now self-host Plausible on your server too! The project is battle-tested running on more than 5,000 sites",
+      "metodo": "web_fetch",
+      "url_lida": "https://news.ycombinator.com/item?id=24696145",
+      "nota": "Data 06/10/2020 confirmada via API do HN (item JSON: time 1601977767, título 'Show HN: Plausible – Self-Hosted Google Analytics alternative', autor markosaric). Ordem: saudação, self-host, 5.000 sites, 180M page views, e só depois 'standard Elixir/Phoenix application backed by a PostgreSQL database ... Clickhouse database'. Licença: 'thanks! we're big fans of open source so wanted as permissive licence as possible.' A pergunta sobre licença não aparece no texto extraído, só a resposta."
+    },
+    {
+      "id": "x.hashtags.still-searchable",
+      "veredito": "confirmada",
+      "evidencia": "If you post with a hashtag on a public account, anyone who does a search for that hashtag may find your post.",
+      "metodo": "web_fetch",
+      "url_lida": "https://web.archive.org/web/2026/https://help.x.com/en/using-x/how-to-use-hashtags",
+      "nota": "help.x.com direto retornou erro 404 do proxy de fetch; lido via Wayback. A página trata hashtags como função normal ('A hashtag—written with a # symbol—is used to index keywords or topics' e 'We recommend using no more than 2 hashtags per post as best practice'). O recorte 'Threads e Bluesky fora do escopo de Q4' é decisão de escopo do estudo, não afirmação da central de ajuda."
+    }
+  ]
+}

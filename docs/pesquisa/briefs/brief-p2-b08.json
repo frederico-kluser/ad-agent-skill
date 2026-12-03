@@ -1,0 +1,213 @@
+{
+ "pass": 2,
+ "batch": 8,
+ "total": 18,
+ "sources": [
+  "authoredup-com-blog-best-performing-content-on-linkedin",
+  "authoredup-com-blog-linkedin-character-limit",
+  "brand24-com-blog-why-people-hate-ai-content-report",
+  "buffer-com-resources-links-on-x",
+  "buffer-com-resources-social-media-metrics",
+  "buffer-com-resources-state-of-social-media-engagement-2026"
+ ],
+ "items": [
+  {
+   "id": "fmt.buffer.dominant-format-flips",
+   "claim": "Na Buffer (dados de 2025) o formato dominante muda por rede: LinkedIn = carrossel/PDF, Threads = vídeo, X = texto (quase empatado com imagem). Não há formato campeão universal: escolher o formato por plataforma.",
+   "value": "",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "buffer-com-resources-state-of-social-media-engagement-2026",
+   "fonte_titulo": "The State of Social Media Engagement in 2026: 52M+ Posts Analyzed",
+   "nivel": "B",
+   "url": "https://buffer.com/resources/state-of-social-media-engagement-2026/"
+  },
+  {
+   "id": "fmt.buffer.link-not-always-last",
+   "claim": "Link externo fica por último só em Threads (2,34%) e X (2,25%). No LinkedIn o texto puro (3,18%) fica abaixo do link (3,81%); no Bluesky link e texto empatam (mediana de 3 interações). Buffer, dados de 2025, publicado em 5/mar/2026.",
+   "value": "LinkedIn: texto 3,18% < link 3,81%",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "buffer-com-resources-state-of-social-media-engagement-2026",
+   "fonte_titulo": "The State of Social Media Engagement in 2026: 52M+ Posts Analyzed",
+   "nivel": "B",
+   "url": "https://buffer.com/resources/state-of-social-media-engagement-2026/"
+  },
+  {
+   "id": "fmt.linkedin.carousel-lead-unstable",
+   "claim": "No LinkedIn, tratar carrossel/PDF e multi-imagem como empatados no topo, ambos acima de imagem única e texto. O líder do Socialinsider muda: 2024 multi-imagem 6,60% > documento 6,10%; 2025 documento 7,00% > 6,45%; 2º tri/2026 multi-imagem 6,90% > documento 6,60%.",
+   "value": "documento ≈ multi-imagem > imagem única > texto",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "buffer-com-resources-state-of-social-media-engagement-2026",
+   "fonte_titulo": "The State of Social Media Engagement in 2026: 52M+ Posts Analyzed",
+   "nivel": "B",
+   "url": "https://buffer.com/resources/state-of-social-media-engagement-2026/"
+  },
+  {
+   "id": "fmt.buffer.year-label",
+   "claim": "As medianas por formato da Buffer vêm de dados de 2025 (coleta de jan/2024 a dez/2025), publicadas em 5/mar/2026. Rotular 'Buffer, dados de 2025 (publicado em mar/2026)'.",
+   "value": "dados de 2025",
+   "tipo": "estudo-observacional",
+   "confianca": "alta",
+   "fonte": "buffer-com-resources-state-of-social-media-engagement-2026",
+   "fonte_titulo": "The State of Social Media Engagement in 2026: 52M+ Posts Analyzed",
+   "nivel": "B",
+   "url": "https://buffer.com/resources/state-of-social-media-engagement-2026/"
+  },
+  {
+   "id": "th.fmt.buffer-engagement-by-format",
+   "claim": "Buffer (2025, mediana da taxa de engajamento no Threads): vídeo 5,55%; imagem 4,55%; texto 2,79%; link 2,34%. Posts com link ficam em último entre os quatro formatos; fonte única de analytics, correlação e não prova de penalidade.",
+   "value": "vídeo 5,55 / imagem 4,55 / texto 2,79 / link 2,34 (%)",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "buffer-com-resources-state-of-social-media-engagement-2026",
+   "fonte_titulo": "The State of Social Media Engagement in 2026: 52M+ Posts Analyzed",
+   "nivel": "B",
+   "url": "https://buffer.com/resources/state-of-social-media-engagement-2026/"
+  },
+  {
+   "id": "th.measurement.buffer-engagement-definition",
+   "claim": "No Buffer, a taxa de engajamento = engajamentos ÷ alcance (contas únicas que viram o post); sem alcance, usa-se o equivalente mais próximo (impressões ou views). No Threads, engajamentos = curtidas + reposts + respostas + citações.",
+   "value": "engajamentos ÷ alcance",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "buffer-com-resources-state-of-social-media-engagement-2026",
+   "fonte_titulo": "The State of Social Media Engagement in 2026: 52M+ Posts Analyzed",
+   "nivel": "B",
+   "url": "https://buffer.com/resources/state-of-social-media-engagement-2026/"
+  },
+  {
+   "id": "fmt.x.ordinal-text-reach",
+   "claim": "Ordinal (X): posts só de texto têm média de 35.975 impressões contra 18.334 dos posts com imagem (quase o dobro de alcance), mas a imagem converte maior parcela de quem alcança. Resumo da Ordinal: alcance = texto; interação por visualização = imagem.",
+   "value": "35.975 vs 18.334 impressões",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "buffer-com-resources-state-of-social-media-engagement-2026",
+   "fonte_titulo": "The State of Social Media Engagement in 2026: 52M+ Posts Analyzed",
+   "nivel": "B",
+   "url": "https://buffer.com/resources/state-of-social-media-engagement-2026/"
+  },
+  {
+   "id": "med.buffer.denominator-ambiguous",
+   "claim": "Na Buffer (relatório de 5/mar/2026) a taxa é engajamentos ÷ alcance, com impressões/views como substituto: artigo, Central de Ajuda e guia de métricas concordam. Só a página-resumo do relatório cita (curtidas+comentários+compartilhamentos+salvamentos) ÷ seguidores × 100.",
+   "value": "engajamentos ÷ alcance (impressões/views como substituto)",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "buffer-com-resources-social-media-metrics",
+   "fonte_titulo": "20 Social Media Metrics to Track (With Formulas and Benchmarks)",
+   "nivel": "B",
+   "url": "https://buffer.com/resources/social-media-metrics"
+  },
+  {
+   "id": "x.links.first-reply-rule",
+   "claim": "Bier (28/jul/2026): não é mais preciso pôr links em respostas; OpenTweet (60 contas, 2026): 1,05× de impressões com link e nenhum ganho ao mover o link. Sugestão: link no post principal quando for o objetivo, comparar no próprio perfil e só mover para a 1ª resposta se o alcance cair.",
+   "value": "teste A/B no próprio perfil",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "buffer-com-resources-links-on-x",
+   "fonte_titulo": "Do Posts with Links Affect Content Performance on X?",
+   "nivel": "B",
+   "url": "http://buffer.com/resources/links-on-x"
+  },
+  {
+   "id": "x.links.buffer-link-engagement",
+   "claim": "Buffer (18,8 mi de posts, dados até ago/2025): desde mar/2025 posts com link de contas não Premium têm engajamento mediano 0%; em Premium, ~0,28%. Link é o pior formato nas duas camadas (gratuitas/Premium: imagem 0,20/0,42%, vídeo 0,25/0,85%, texto 0,40/0,90%).",
+   "value": "0% gratuitas / ~0,28% Premium (ago/2025)",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "buffer-com-resources-links-on-x",
+   "fonte_titulo": "Do Posts with Links Affect Content Performance on X?",
+   "nivel": "B",
+   "url": "http://buffer.com/resources/links-on-x"
+  },
+  {
+   "id": "ai.brand24.product-images-trigger",
+   "claim": "Brand24 (228.200 menções de conteúdo de IA, mai/2026): imagens/fotos de produto geradas por IA são o gatilho mais comum de menções negativas a marcas em games, comida, moda, e-commerce e esportes; o público as lê como sinal de baixa qualidade do produto, não como atalho visual.",
+   "value": "228.200 menções; 48% negativas",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "brand24-com-blog-why-people-hate-ai-content-report",
+   "fonte_titulo": "AI-Generated Content Is Killing Brand Trust. 48% of People Hate AI Slop [2026 Study]",
+   "nivel": "B",
+   "url": "https://brand24.com/blog/why-people-hate-ai-content-report/"
+  },
+  {
+   "id": "ai.risk.reputational-documented",
+   "claim": "O risco reputacional de conteúdo e imagens de IA está documentado: Brand24 (mai/2026; imagens de produto de IA lideram menções negativas), Sprout Pulse Q1 2026 (50% da Geração Z já largou conta por 'AI slop') e Klaviyo (2026; 32% confiam menos ao ver IA genérica).",
+   "value": "risco reputacional documentado",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "brand24-com-blog-why-people-hate-ai-content-report",
+   "fonte_titulo": "AI-Generated Content Is Killing Brand Trust. 48% of People Hate AI Slop [2026 Study]",
+   "nivel": "B",
+   "url": "https://brand24.com/blog/why-people-hate-ai-content-report/"
+  },
+  {
+   "id": "ai.brand24.label-ai-honesty",
+   "claim": "Brand24 (mai/2026): ser honesto sobre usar IA generativa é o maior motor de sentimento positivo: #aigenerated (564 usos) é quase todo positivo e #aislop (399 usos) quase todo negativo. Rotular a IA vale mais do que escondê-la.",
+   "value": "#aigenerated 564 (positivo); #aislop 399 (negativo)",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "brand24-com-blog-why-people-hate-ai-content-report",
+   "fonte_titulo": "AI-Generated Content Is Killing Brand Trust. 48% of People Hate AI Slop [2026 Study]",
+   "nivel": "B",
+   "url": "https://brand24.com/blog/why-people-hate-ai-content-report/"
+  },
+  {
+   "id": "li.length.authoredup-27pct-best-band",
+   "claim": "O '+27%' (1.301–2.500 vs <400) é a MEDIANA da taxa de engajamento por post na melhor faixa: 2,67% (2.001–2.500) vs 2,10% (≈+0,5 p.p.). 1.301–2.000 dá 2,61% (≈+24%) e 2.501–3.000 dá 2,62% (≈+25%). Perfis pessoais, set/2025–fev/2026; observacional.",
+   "value": "+27% (2,67% vs 2,10%)",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "authoredup-com-blog-linkedin-character-limit",
+   "fonte_titulo": "LinkedIn Character Limits 2026: All Limits + Best Post Length Data (resultado datado 02/04/2026; 'atualizada em jul/2026' segundo F8)",
+   "nivel": "B",
+   "url": "https://authoredup.com/blog/linkedin-character-limit"
+  },
+  {
+   "id": "li.length.authoredup-bands-table",
+   "claim": "AuthoredUp, mediana por faixa (engajamento; impressões): 1–400: 2,10%; 575 · 401–700: 2,24%; 825 · 701–1.000: 2,31%; 964 · 1.001–1.300: 2,44%; 1.046 · 1.301–2.000: 2,61%; 1.106 · 2.001–2.500: 2,67%; 1.174 · 2.501–3.000: 2,62%; 1.400.",
+   "value": "575→1.400 impressões; 2,10%→2,67% engajamento",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "authoredup-com-blog-linkedin-character-limit",
+   "fonte_titulo": "LinkedIn Character Limits 2026: All Limits + Best Post Length Data (resultado datado 02/04/2026; 'atualizada em jul/2026' segundo F8)",
+   "nivel": "B",
+   "url": "https://authoredup.com/blog/linkedin-character-limit"
+  },
+  {
+   "id": "li.length.authoredup-avoid-short-and-max",
+   "claim": "AuthoredUp: posts <400 caracteres são o pior grupo (2,10% de engajamento mediano, 575 impressões, 1 comentário); encostar nos 3.000 não ajuda: 2,62% em 2.501–3.000 vs 2,67% em 2.001–2.500, embora a mediana de impressões seja a maior (1.400); só 4,3% dos posts ficam nessa faixa.",
+   "value": "<400: 2,10%; 2.501–3.000: 2,62%",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "authoredup-com-blog-linkedin-character-limit",
+   "fonte_titulo": "LinkedIn Character Limits 2026: All Limits + Best Post Length Data (resultado datado 02/04/2026; 'atualizada em jul/2026' segundo F8)",
+   "nivel": "B",
+   "url": "https://authoredup.com/blog/linkedin-character-limit"
+  },
+  {
+   "id": "li.length.authoredup-372k-study",
+   "claim": "A AuthoredUp analisou 372.126 posts de perfis pessoais (set/2025 a fev/2026, só posts com ≥1 impressão) e mediu a taxa de engajamento por faixa de caracteres. Estudo observacional de fornecedor, sem controle de criador nem de formato.",
+   "value": 372126,
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "authoredup-com-blog-linkedin-character-limit",
+   "fonte_titulo": "LinkedIn Character Limits 2026: All Limits + Best Post Length Data (resultado datado 02/04/2026; 'atualizada em jul/2026' segundo F8)",
+   "nivel": "B",
+   "url": "https://authoredup.com/blog/linkedin-character-limit"
+  },
+  {
+   "id": "fmt.poll-flypost-minus58-n47",
+   "claim": "Flypost (out/2026): enquetes renderam −58% de reações vs os outros posts do mesmo criador, a pior tática do estudo, mas só 47 criadores qualificaram: 'indício forte, não número firme'. A Flypost diz que nada em seus dados recomenda enquete.",
+   "value": "−58% (47 criadores)",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "authoredup-com-blog-best-performing-content-on-linkedin",
+   "fonte_titulo": "Best Performing Content on LinkedIn in 2026: What the Data Says",
+   "nivel": "B",
+   "url": "https://authoredup.com/blog/best-performing-content-on-linkedin"
+  }
+ ]
+}

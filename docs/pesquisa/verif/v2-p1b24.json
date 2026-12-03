@@ -1,0 +1,82 @@
+{
+  "verificador": "V2-P1B24",
+  "pass": 1,
+  "batch": 24,
+  "registros": [
+    {
+      "id": "lex.pt.ademais-outrossim-formal-br",
+      "veredito": "parcial",
+      "evidencia": "Ademais é sinônimo de: demais, além de",
+      "valor_correto": "Dicio não registra 'ademais' e 'outrossim' como sinônimos entre si: a página de 'ademais' lista apenas 'demais, além de', e a de 'outrossim' não tem seção de sinônimos. O uso formal é atestado (exemplos de Migalhas, 25/04/2018, e Folha de S.Paulo, 24/08/2011, na página de 'outrossim'). A citação de O Estado de S. Paulo (31/08/2008) não aparece na entrada principal do Wikcionário lida.",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.dicio.com.br/outrossim",
+      "nota": "Também lidas: https://www.dicio.com.br/ademais e https://pt.wiktionary.org/wiki/outrossim. Nenhuma das três menciona 'marca de IA'. A parte 'textos formais diferem pouco entre PT-BR e PT-PT' não tem fonte nas páginas lidas."
+    },
+    {
+      "id": "alt.bluesky.limite-historico",
+      "veredito": "parcial",
+      "evidencia": "2,000 characters per image (as of October 2026)",
+      "valor_correto": "2.000 caracteres por imagem (out/2026) e 300 no post estão confirmados. Falta o histórico: o blog citado não menciona limite de 1.000 em ago/2024 nem elevação até jan/2025, e a busca em commits do bluesky-social/social-app só localizou 'Increase alt text limit to 1000' (24/04/2023), sem commit de elevação para 2.000.",
+      "metodo": "web_fetch",
+      "url_lida": "https://getskyscraper.com/blog/how-to-add-alt-text-on-bluesky",
+      "nota": "O blog de fornecedor repete 2.000 em out/2026, como o brief diz ('How long can alt text be? | 2,000 characters per image'). A cronologia 1.000 (ago/2024) -> 2.000 (até jan/2025) não foi confirmada em fonte primária."
+    },
+    {
+      "id": "x.rank.diversity-scorer-atenua",
+      "veredito": "confirmada",
+      "evidencia": "Prevents a single author from dominating the feed: multiplier(position) = (1 - floor) × decay^position + floor",
+      "metodo": "web_fetch",
+      "url_lida": "https://github.com/richeshgupta/x-algorithm-docs/blob/main/07-scoring-and-ranking.md",
+      "nota": "A doc citada mostra a atenuação por posição do autor (1º = 1.0; 2º = 0.55 no exemplo com floor 0.1). O quantificador 'quatro análises' não é verificável diretamente, mas outras leituras independentes do código (Mujeeb Muhideen, 13/08/2026; xDoctor, 29/09/2026) descrevem o mesmo mecanismo."
+    },
+    {
+      "id": "x.rank.diversity-formula",
+      "veredito": "confirmada",
+      "evidencia": "Author diversity (each extra post from the same author in a feed decays by 0.5 toward a floor of 0.25)",
+      "metodo": "busca",
+      "url_lida": "https://xdoctor.app/learn/updates/2026-09",
+      "nota": "A doc citada no brief traz a fórmula e decay 0,5, mas usa floor 0,1 no exemplo (2º post ×0,55). O floor 0,25 e os multiplicadores 0,625/0,4375/0,344 são confirmados por leituras de terceiros do código: xDoctor (29/09/2026) e Mujeeb Muhideen (13/08/2026, 'decay 0.5, floor 0.25... 2nd post... 0.63x, the 3rd 0.44x, asymptotically 0.25x'). A aritmética do brief confere."
+    },
+    {
+      "id": "fmt.linkedin-native-bold-button-test",
+      "veredito": "confirmada",
+      "evidencia": "On October 29, 2026, pettauer.net reported that a LinkedIn post by Thoman Gaiswinkler showed a \"B\" button in the post composer.",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.linkedscore.app/blog/how-to-bold-text-on-linkedin",
+      "nota": "A página confirma: teste em poucas contas, iOS em 25/11/2026 (Radu Oncescu), só negrito (sem itálico/sublinhado), só no compositor de posts, sem anúncio, 'Help article... lists no bold control', 'Last checked: November 30, 2026'."
+    },
+    {
+      "id": "x.hashtags.musk-pedido-dez2024-e-anuncios-jun2025",
+      "veredito": "confirmada",
+      "evidencia": "Please stop using hashtags. The system doesn’t need them anymore and they look ugly",
+      "metodo": "busca",
+      "url_lida": "https://thenationaldesk.com/news/from-the-desk/they-look-ugly-elon-musk-asks-x-users-to-stop-using-hashtags-social-media-platform-billionaire-tesla-donald-trump-electric-car-manufacturer-tesla-spacex-technology-company-brain-link-company-neuralink-xai-tunneling-operator-boring-co",
+      "nota": "National Desk (17/12/2024, terça) traz a frase literal. A fonte do brief (Meio & Mensagem, 26/06/2025) confirma que os anúncios perdem as hashtags a partir de sexta, 27/06/2025, e que 'Postagens convencionais deverão seguir com as hashtags'; o pedido de dez/2024 aparece lá em paráfrase."
+    },
+    {
+      "id": "li.slop.opcao-seems-like-ai-slop-q01a",
+      "veredito": "confirmada",
+      "evidencia": "The feature was announced by Hari Srinivasan, LinkedIn’s Chief Product Officer for its ecosystem",
+      "metodo": "web_fetch",
+      "url_lida": "https://officechai.com/ai/linkedin-now-lets-users-report-posts-as-seems-like-ai-slop",
+      "nota": "O texto confirma a opção nos menus de post e comentário 'right next to the usual report and hide options' e que o feedback 'tune the models'. Data ~31/07/2026 corroborada pelo TechCrunch (30/07/2026, 'On Thursday') e pela Vulse (início de ago/2026); a página do OfficeChai não exibe data no texto extraído. 'Primeira rede' é da SMT ('first social media platform to introduce an AI slop reporting option'), não do LinkedIn; a Vulse descreve 'testing'."
+    },
+    {
+      "id": "cmp.linkedin.slop-comments-20pct-in-testing",
+      "veredito": "parcial",
+      "evidencia": "In testing we’re already seeing a >20% reduction in views of slop comments, and they will be rolled out to everyone soon.",
+      "valor_correto": "Teor literal confirmado (>20% de redução em teste; lançamento 'to everyone soon'), mas as datas do brief não conferem com os metadados de publicação: a SMT aparece indexada em 14/11/2026 (sindicância Yahoo: 2026-11-14T16:00Z) e o post de Hari Srinivasan em 12/11/2026 (2026-11-12T16:00Z), não 15/11 e 17/11.",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.socialmediatoday.com/news/linkedin-cracks-down-on-ai-generated-comments/874707/",
+      "nota": "A citação e o enquadramento ('In testing', 'will be rolled out to everyone soon') estão literais no artigo; a datação veio de metadados de busca (SMT/Yahoo e LinkedIn), não do corpo extraído da página."
+    },
+    {
+      "id": "cmp.linkedin.slop-classifiers-private-flag",
+      "veredito": "confirmada",
+      "evidencia": "LinkedIn will begin privately flagging in users’ dashboards when people believe their content is coming off as inauthentic due to heavy use of AI.",
+      "metodo": "web_fetch",
+      "url_lida": "https://techcrunch.com/2026/07/30/linkedin-adds-a-button-to-report-ai-generated-slop",
+      "nota": "TechCrunch (URL 2026/07/30) confirma também: 'introducing new classifiers to identify if a post is AI slop or other low-quality content, which would reduce the amount of slop you’d see in suggested content recommendations from outside your network'."
+    }
+  ]
+}

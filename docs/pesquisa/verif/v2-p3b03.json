@@ -1,0 +1,149 @@
+{
+  "verificador": "V2-P3B03",
+  "pass": 3,
+  "batch": 3,
+  "registros": [
+    {
+      "id": "x.links.buffer-link-engagement",
+      "veredito": "confirmada",
+      "evidencia": "As of August 2025, Link posts had 0% engagement rate on regular accounts ~0.28% engagement rate on Premium accounts",
+      "metodo": "web_fetch",
+      "url_lida": "https://buffer.com/resources/links-on-x",
+      "nota": "18,8 mi de posts de 71 mil contas (publicado 14/10/2025). Também: imagem 0,20/0,42; vídeo 0,25/0,85; texto 0,40/0,90; 'fall to absolute zero after March 2025' e 'median engagement rates stuck at zero'. Buffer é fornecedora de social media (fonte interessada), mas os números batem literalmente."
+    },
+    {
+      "id": "paid.ethicalads.examples-q4-2026-q31b",
+      "veredito": "confirmada",
+      "evidencia": "English Speaking Campaign $ 1,500 285k impressions ... All developers Rate $5.25 CPM | AI / ML Campaign $ 4,500 833k impressions ... Rate $5.40 CPM (10% discount for $3k+)",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.ethicalads.io/advertisers/pricing",
+      "nota": "Página 'Pricing for Q4 2026'. Os cliques NÃO são publicados: ~340 e ~1.000 derivam do CTR 0,122% do painel de exemplo (285k x 0,122% ~ 348; 833k x 0,122% ~ 1.016). A geo do exemplo AI/ML é 'North America, W. Europe, Australia, New Zealand' (não a coluna US/UK/CA/IE/AU/NZ)."
+    },
+    {
+      "id": "lex.en.adjetivos-com-fonte",
+      "veredito": "parcial",
+      "evidencia": "crucial, ... intricate/intricacies, ... meticulous/meticulously, pivotal, robust, showcase, tapestry (as an abstract noun), testament, underscore (as a verb), ... vibrant",
+      "valor_correto": "Os seis adjetivos constam da lista 'Words to watch' de 2026, mas 'robust' é o único sem nota de rodapé própria (sem fonte individual). 'seamless' NÃO está na página da Wikipédia (só 'seamlessly', em exemplos): a atribuição vem da softaworks (documento derivado da Wikipédia), que lista '*seamless/seamlessly*'.",
+      "metodo": "web_fetch",
+      "url_lida": "https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing",
+      "nota": "Confirmei 'seamless' na softaworks (raw.githubusercontent.com/softaworks/agent-toolkit/main/skills/writing-clearly-and-concisely/signs-of-ai-writing.md: 'Words to watch: ... *robust*,[^1] *seamless/seamlessly*,[^1]'). Eras: crucial/pivotal/vibrant estão na GPT-4 e na GPT-4o; intricate só na GPT-4; nenhum na GPT-5 (emphasizing, enhance, highlighting, showcasing)."
+    },
+    {
+      "id": "lex.en.foster-underscore-showcase",
+      "veredito": "confirmada",
+      "evidencia": "- Mid-2024 to mid-2025 (GPT-4o): align with, bolstered, crucial, emphasizing, enhance, enduring, fostering, highlighting, pivotal, showcasing, underscore, vibrant",
+      "metodo": "web_fetch",
+      "url_lida": "https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing",
+      "nota": "Bate item a item: fostering, underscore e showcasing na era GPT-4o; showcasing também em 'Mid-2025 to mid-2026 (GPT-5): emphasizing, enhance, highlighting, showcasing'."
+    },
+    {
+      "id": "links.utm-chatgpt-openai",
+      "veredito": "parcial",
+      "evidencia": "ChatGPT may add the UTM parameters utm_source=openai or utm_source=chatgpt.com to URLs that it is using as sources.",
+      "valor_correto": "Os dois parâmetros e o 'pode acrescentar' estão confirmados na Wikipédia. A 2ª frase não: não há menção a FAQ de publishers da OpenAI nem a 15/10/2026 na página (a única nota é 'See T387903') e o brief não dá URL dessa FAQ — atribuição não verificada.",
+      "metodo": "web_fetch",
+      "url_lida": "https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing",
+      "nota": "A página é advice page do WikiProject AI Cleanup (não é política) e diz 'may add', não 'sempre'. Data da revisão não consta no texto lido ('As of October 2026')."
+    },
+    {
+      "id": "lex.en.era-gpt",
+      "veredito": "confirmada",
+      "evidencia": "- 2023 to mid-2024 (GPT-4): boasts, bolstered, crucial, delve ... intricate/intricacies, interplay, key, landscape, meticulously, pivotal, underscore, tapestry, testament, valuable, vibrant",
+      "metodo": "web_fetch",
+      "url_lida": "https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing",
+      "nota": "As três listas batem exatamente (19, 12 e 4 itens). A página acrescenta à GPT-5 'plus words associated with Canned emphasis on notability, attribution, and media coverage'."
+    },
+    {
+      "id": "x.hashtags.musk-pedido-dez2024-e-anuncios-jun2025",
+      "veredito": "parcial",
+      "evidencia": "Os anúncios do X, antigo Twitter, não terão mais hashtags a partir da próxima sexta-feira, 27. (...) Em dezembro do ano passado, (...) pediu que os usuários parassem de usar a ferramenta",
+      "valor_correto": "Fim das hashtags em anúncios a partir de 27/06/2025 confirmado (matéria de 26/06/2025) e posts comuns seguem livres ('Postagens convencionais deverão seguir com as hashtags'). Mas a fonte só diz 'em dezembro do ano passado': a data 17/12/2024 e a citação literal em inglês não constam do texto lido (só paráfrase em português).",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.meioemensagem.com.br/midia/elon-musk-decreta-fim-das-hashtags-em-anuncios-no-x",
+      "nota": "O post de Musk aparece como embed (não renderizado no fetch). 27/06/2025 foi sexta-feira, coerente com 'na próxima sexta-feira, 27'."
+    },
+    {
+      "id": "ai.brand24.product-images-trigger",
+      "veredito": "confirmada",
+      "evidencia": "Don't use AI for product photos: they're the most common trigger for negative brand AI mentions across gaming, food, fashion, e-commerce, and sports",
+      "metodo": "web_fetch",
+      "url_lida": "https://brand24.com/blog/why-people-hate-ai-content-report/",
+      "nota": "Literal: 'Consumers don't read them as a visual shortcut but as a signal about low product quality.' 228.200 menções em mai/2026, 48% negativas (109,2k), página atualizada em 12/06/2026. Estudo de social listening da própria Brand24 (fornecedora; fonte interessada)."
+    },
+    {
+      "id": "ai.risk.reputational-documented",
+      "veredito": "confirmada",
+      "evidencia": "I tracked 228,200 mentions of AI-generated content in May 2026 using Brand24 media monitoring: 48% are negative",
+      "metodo": "busca",
+      "url_lida": "https://brand24.com/blog/why-people-hate-ai-content-report/",
+      "nota": "Brand24 confere. Os números de Sprout e Klaviyo não aparecem no trecho lido do Brand24; conferi em fontes secundárias e batem: eMarketer (Klaviyo 2026: 7% confiam mais, 32% menos) e cobertura da Q1 2026 Pulse (50% da Gen Z bloqueou, mutou ou deixou de seguir marca por 'AI slop' — o claim estreita para 'largou conta')."
+    },
+    {
+      "id": "ai.brand24.label-ai-honesty",
+      "veredito": "confirmada",
+      "evidencia": "#aigenerated (564 uses) is almost entirely positive. #aislop (399 uses) is almost entirely negative.",
+      "metodo": "web_fetch",
+      "url_lida": "https://brand24.com/blog/why-people-hate-ai-content-report/",
+      "nota": "A página se contradiz: na lista 'Top hashtags' dá '#aigenerated (1.5k uses)' contra 564 nos key takeaways (e #aislop só aparece na tabela, com 399). O claim repete o par dos key takeaways. 'Strongest driver of positive sentiment' também está literal."
+    },
+    {
+      "id": "x.w23.score-weight-times-probability",
+      "veredito": "confirmada",
+      "evidencia": "score = sum_i { (weight of engagement i) * (probability of engagement i) }",
+      "metodo": "web_fetch",
+      "url_lida": "https://github.com/twitter/the-algorithm-ml/blob/main/projects/home/recap/README.md",
+      "nota": "Também 'combined into a final model score by doing a weighted sum across the predicted engagement probabilities' e 'each output representing the probability'. A parte 'F6 relata o mesmo aviso no código de 2026' não é verificável nesta URL (F6 sem link no brief)."
+    },
+    {
+      "id": "x.w23.negative-feedback-v2-74",
+      "veredito": "confirmada",
+      "evidencia": "scored_tweets_model_weight_negative_feedback_v2: The probability the user will react negatively (requesting \"show less often\" on the Tweet or author, block or mute the Tweet author).",
+      "metodo": "web_fetch",
+      "url_lida": "https://github.com/twitter/the-algorithm-ml/blob/main/projects/home/recap/README.md",
+      "nota": "O peso é '-74.0', na lista 'current weighting of probabilities (April 5, 2023)'. A descrição inclui bloquear e silenciar, não só silenciar — o claim está certo e a data de 2023 também."
+    },
+    {
+      "id": "x.w23.report-369-vs-738",
+      "veredito": "parcial",
+      "evidencia": "scored_tweets_model_weight_report: -369.0 ... scored_tweets_model_weight_fav: 0.5 ... the current weighting of probabilities (April 5, 2023)",
+      "valor_correto": "2023: report -369,0 / fav 0,5 = 738x (razão de pesos) confirmado. A parte de 2026 (F6: ~331x) não é verificável: o README só tem os pesos de 5/abr/2023 e o brief não traz URL nem valores da fonte F6.",
+      "metodo": "web_fetch",
+      "url_lida": "https://github.com/twitter/the-algorithm-ml/blob/main/projects/home/recap/README.md",
+      "nota": "O próprio README avisa que os pesos foram calibrados para contribuição média quase igual por engajamento, então 738x é razão de pesos, não efeito multiplicativo sobre um like."
+    },
+    {
+      "id": "x.w23.asymmetry-27x-150x-vs-2026",
+      "veredito": "parcial",
+      "evidencia": "scored_tweets_model_weight_reply: 13.5 ... scored_tweets_model_weight_reply_engaged_by_author: 75.0 ... scored_tweets_model_weight_fav: 0.5",
+      "valor_correto": "2023: 13,5/0,5 = 27x e 75,0/0,5 = 150x confirmados (razões de pesos). As razões de 2026 (F6: ~7x e ~28x) não são verificáveis: F6 não tem URL no brief e não estão no README, que só lista os pesos de abr/2023.",
+      "metodo": "web_fetch",
+      "url_lida": "https://github.com/twitter/the-algorithm-ml/blob/main/projects/home/recap/README.md",
+      "nota": "Mesma ressalva do README: pesos foram calibrados para contribuição média quase igual, logo as razões não são efeito por engajamento."
+    },
+    {
+      "id": "x.w23.heavy-ranker-weight-list",
+      "veredito": "confirmada",
+      "evidencia": "scored_tweets_model_weight_fav: 0.5 ... scored_tweets_model_weight_reply_engaged_by_author: 75.0 ... scored_tweets_model_weight_report: -369.0",
+      "metodo": "web_fetch",
+      "url_lida": "https://github.com/twitter/the-algorithm-ml/blob/main/projects/home/recap/README.md",
+      "nota": "Os dez valores batem verbatim, na ordem do README: fav 0,5; retweet 1,0; reply 13,5; good_profile_click 12,0; video_playback50 0,005; reply_engaged_by_author 75,0; good_click 11,0; good_click_v2 10,0; negative_feedback_v2 -74,0; report -369,0 (versão de 5/abr/2023, commit b852108)."
+    },
+    {
+      "id": "bsky.img.gallery-embed",
+      "veredito": "parcial",
+      "evidencia": "v1.123 is live! You can now attach up to 10 photos in posts. We listened to your feedback and redesigned the photo carousel.",
+      "valor_correto": "soft 10 / schema 20 CORRETOS (lexicon app.bsky.embed.gallery: items com 'maxLength': 20 e 'Clients should currently enforce a soft limit of 10 items in authoring UIs'). Mas o post da v1.123 NÃO começa com 'You can now attach up to' e o número NÃO está truncado: é '10 photos'. A galeria foi anunciada na Discussion #5032 ('soft limit of 10 images, and a hard limit of 20', ~01/06/2026 UTC), não nesse post.",
+      "metodo": "web_fetch",
+      "url_lida": "https://bsky.app/profile/bsky.app/post/3mnslrkd6ok2g",
+      "nota": "Post exibido como '2026年6月9日 05:10' (fuso do fetch) = 08/06/2026 ~21:10 UTC, compatível com a data do claim. Data de 02/06/2026 do anúncio: a discussion aparece indexada em 2026-06-01T16:00Z."
+    },
+    {
+      "id": "alt.linkedin.botao-alt",
+      "veredito": "confirmada",
+      "evidencia": "altText | String | The alternate text of this thumbnail. Used for screen reader accessibility. Maximum length is 4,086 characters, recommended length is less than 120 characters.",
+      "metodo": "web_fetch",
+      "url_lida": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/images-api?view=li-lms-2026-10",
+      "nota": "A parte do botão ALT vem do LinkedIn Help, não da URL da API: 'Alternative text: Click ALT to add alternative text for members using voice-over screen readers' (help/sales-navigator/answer/a527229), visto em busca. O limite do campo no app não está documentado nas páginas lidas — só a API. Versão li-lms-2026-10 na URL confere."
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+{
+ "verificador": "V2-P2B12",
+ "pass": 2,
+ "batch": 12,
+ "registros": [
+  {
+   "id": "rd.regras-plataforma-2-e-5",
+   "veredito": "confirmada",
+   "evidencia": "Participate authentically in communities where you have a personal interest, and do not spam or engage in disruptive behaviors (including content manipulation)",
+   "metodo": "web_fetch",
+   "url_lida": "https://redditinc.com/policies/reddit-rules",
+   "nota": "Regra 5 literal: 'Be authentic. You don't have to use your real name, but do not intentionally mislead others or impersonate an individual or entity in a deceptive manner.'"
+  },
+  {
+   "id": "rd.webdev.showoff-saturday",
+   "veredito": "confirmada",
+   "evidencia": "Sharing your project, portfolio, or any other content that you want to either show off or request feedback on is limited to Showoff Saturday.",
+   "metodo": "web_fetch",
+   "url_lida": "https://web.archive.org/web/20260824170931/https://old.reddit.com/r/webdev/",
+   "nota": "Snapshot 24/08/2026 (reddit.com e old.reddit.com devolvem 404 ao fetcher). Mesma barra lateral: 'Read and follow reddiquette; no excessive self-promotion. Please refer to the Reddit 9:1 rule'."
+  },
+  {
+   "id": "rd.link-drop-depende-da-comunidade",
+   "veredito": "confirmada",
+   "evidencia": "This weekly thread is the new official home for sharing your new projects (younger than three months) with the community.",
+   "metodo": "web_fetch",
+   "url_lida": "https://arctic-shift.photon-reddit.com/api/posts/ids?ids=1x6ywou&fields=title,selftext,created_utc",
+   "nota": "Conteúdo do post 1x6ywou: título 'New Project Megathread - Week of 15 Oct 2026', created_utc 1792101662 (15/10/2026), 'Standalone new project posts will be removed'. reddit.com bloqueia o fetcher (404), por isso o arquivo Reddit. Parte r/webdev: ver rd.webdev.showoff-saturday."
+  },
+  {
+   "id": "x.readme.author-diversity",
+   "veredito": "confirmada",
+   "evidencia": "Author Diversity: each post after an author's first is multiplied by a decaying factor, down to a floor.",
+   "metodo": "web_fetch",
+   "url_lida": "https://raw.githubusercontent.com/xai-org/x-algorithm/main/README.md",
+   "nota": "Fator e piso não são divulgados no README; a ressalva da afirmação está correta."
+  },
+  {
+   "id": "x.readme.phoenix-oct2026",
+   "veredito": "confirmada",
+   "evidencia": "The Phoenix ranking model now does a better job of estimating how long you'll spend on each post",
+   "metodo": "web_fetch",
+   "url_lida": "https://raw.githubusercontent.com/xai-org/x-algorithm/main/README.md",
+   "nota": "Seção 'October 13th, 2026': 'Phoenix retrieval is now also trained to surface posts that people read all the way through.'"
+  },
+  {
+   "id": "x.readme.predicted-actions",
+   "veredito": "confirmada",
+   "evidencia": "Engagement favorite · reply · repost · quote · share · share via DM · share via copy link",
+   "metodo": "web_fetch",
+   "url_lida": "https://raw.githubusercontent.com/xai-org/x-algorithm/main/README.md",
+   "nota": "As 5 linhas do README (Engagement/Clicks/Attention/Author/Negative) batem item a item com o value, inclusive 'Negative not interested · mute author · block author · report · not dwelled'."
+  },
+  {
+   "id": "x.rank.score-prob-times-weight",
+   "veredito": "confirmada",
+   "evidencia": "Final Score = Σ (weight_i × P(action_i))",
+   "metodo": "web_fetch",
+   "url_lida": "https://raw.githubusercontent.com/xai-org/x-algorithm/main/README.md",
+   "nota": "README: 'Positive actions carry positive weights, negative actions negative ones'; 'they scale the predicted probabilities (or predicted continuous values, e.g. dwell time) — they do not scale the raw engagement counts'. param.rs confirma os sinais (Favorite 0,708 vs Report -234,0)."
+  },
+  {
+   "id": "x.code.comments-home-timeline-only",
+   "veredito": "confirmada",
+   "evidencia": "it must take place on a post served in Home Timeline. Directly navigating to a post (i.e., coordinating via groupchat) has no ranking impact.",
+   "metodo": "web_fetch",
+   "url_lida": "https://raw.githubusercontent.com/xai-org/x-algorithm/main/home-mixer/params/param.rs",
+   "nota": "2º comentário, literal: 'These weights reflect a combination of how much an action is valued in ranking and typical propensities of these actions across the X network (e.g. negative feedback is overall rare).'"
+  },
+  {
+   "id": "x.readme.phoenix-and-update-dates",
+   "veredito": "confirmada",
+   "evidencia": "- [October 26th, 2026](#october-26th-2026)\n  - [October 13th, 2026](#october-13th-2026)\n  - [October 8th, 2026](#october-8th-2026)",
+   "metodo": "web_fetch",
+   "url_lida": "https://raw.githubusercontent.com/xai-org/x-algorithm/main/README.md",
+   "nota": "A lista segue com September 18th, August 14th e August 13th de 2026; não há entradas de janeiro nem de maio. Conteúdo por data: 13/ago = 'Adds key configuration parameters (including weights...)' + código de treino; 14/ago = 'How weights work' + Brazil2026ElectionFilter; 26/out = filtro removido."
+  },
+  {
+   "id": "x.w26.open-source-vs-chart1",
+   "veredito": "parcial",
+   "evidencia": "Adds key configuration parameters (including weights used to blend predicted action values into a score for a post)",
+   "valor_correto": "Confirmado: os pesos estão em home-mixer/params/param.rs desde a release de 13/08/2026 (arquivo com 'last sync 2026-12-02T16:00:30Z'): Favorite 0,708; Reply 5,0; Retweet 1,0; Quote 5,0; ShareViaDM 5,0; ShareViaCopyLink 20,0; FollowAuthor 4,0; Report -234,0; Mute -58,8; NotInterested -55,72; Block -31,2. Os números +75/+13,5/+12/+10/-74/-369 NÃO aparecem no repositório. Falta: não foi possível ler o 'gráfico 1' citado, logo 'os valores diferem do gráfico 1' e 'só circulam em agregador (nível D)' seguem sem fonte primária.",
+   "metodo": "web_fetch",
+   "url_lida": "https://raw.githubusercontent.com/xai-org/x-algorithm/main/README.md",
+   "nota": "README, release de 13/08/2026, primeiro bullet. Ausência dos números verificada na leitura integral de param.rs."
+  },
+  {
+   "id": "x.hashtags.no-weight-in-param",
+   "veredito": "confirmada",
+   "evidencia": "// Each weight multiplies the *predicted* probability of that\n// action (P(favorite), P(repost), …) or a continuous value e.g.",
+   "metodo": "web_fetch",
+   "url_lida": "https://raw.githubusercontent.com/xai-org/x-algorithm/main/home-mixer/params/param.rs",
+   "nota": "Leitura integral (sync 2026-12-02): nenhum parâmetro de hashtag na sequência de pesos; a sequência vai de FavoriteWeight a NotDwelledWeight, toda por ação prevista. As ressalvas ('Grok interpreta o texto', '3–5+ hashtags = spam') continuam sem fonte."
+  },
+  {
+   "id": "x.w26.defaults-sync-volatility",
+   "veredito": "confirmada",
+   "evidencia": "we run cron scripts that set the defaults in this repository's code to be the primary production values",
+   "metodo": "web_fetch",
+   "url_lida": "https://raw.githubusercontent.com/xai-org/x-algorithm/main/README.md",
+   "nota": "Diff de 13/07/2026 traz 'param!(FavoriteWeight, f64, ..., 0.5)' como linha de contexto; param.rs atual: Favorite 0,708 e BidirectionalFollowReplyWeightBoost 15,0; diff de 24/07/2026: 20.0 -> 15.0. Também lido docs/BIDIRECTIONAL_BOOST_CHANGE.md."
+  },
+  {
+   "id": "x.w26.asymmetry-ratios",
+   "veredito": "confirmada",
+   "evidencia": "param!(FavoriteWeight, f64, \"rust_home_mixer_favorite_weight\", 0.708);",
+   "metodo": "web_fetch",
+   "url_lida": "https://raw.githubusercontent.com/xai-org/x-algorithm/main/home-mixer/params/param.rs",
+   "nota": "Recalculado sobre 0,708: Reply/Quote/ShareViaDM 5,0 = 7,06x; FollowAuthor 4,0 = 5,65x (afirmação diz 5,7x); ShareViaCopyLink 20,0 = 28,25x; Report -234,0 = -330,5x; Mute -58,8 = -83,1x; NotInterested -55,72 = -78,7x; Block -31,2 = -44,1x. Todos os valores citados conferem."
+  },
+  {
+   "id": "x.w26.bidirectional-boost-history",
+   "veredito": "confirmada",
+   "evidencia": "we set the bidirectional follow reply boost value to 15 instead of 20",
+   "metodo": "web_fetch",
+   "url_lida": "https://raw.githubusercontent.com/xai-org/x-algorithm/main/docs/BIDIRECTIONAL_BOOST_CHANGE.md",
+   "nota": "Doc: A/B começou em 10/07/2026 com valores 5, 10, 15 e 20 e 'most users' value was set to 0'; em 13/07/2026 'we rolled out a boost value of 20 to many users'; em 24/07/2026 15 em vez de 20. param.rs atual: boost 15,0 e BidirectionalFollowDwellWeightBoost 0,0."
+  },
+  {
+   "id": "rd.rank.hot-aberto-so-votos-liquidos-e-idade",
+   "veredito": "confirmada",
+   "evidencia": "cpdef long score(long ups, long downs):\n    return ups - downs",
+   "metodo": "web_fetch",
+   "url_lida": "https://raw.githubusercontent.com/reddit-archive/reddit/master/r2/r2/lib/db/_sorts.pyx",
+   "nota": "Assinaturas: 'cpdef double hot(long ups, long downs, date)' e '_hot(long ups, long downs, double date)' — sem nº de comentários; 's = score(ups, downs)'. A proporção ups/downs só aparece em controversy (magnitude = ups+downs; balance = downs/ups ou ups/downs)."
+  },
+  {
+   "id": "rd.rank.hot-vigencia-2026-best-padrao",
+   "veredito": "parcial",
+   "evidencia": "Content on a community page is sorted by “best” by default, though for logged-in users, you have the option to modify this default in your settings",
+   "valor_correto": "Confirmado: 'best' é o padrão da página da comunidade (artigo lido em 03/12/2026, revisão de 28/10/2026) e o changelog de 10/11/2026 lista Hot, Top, Best e New como sorts selecionáveis ('Some users will start to see sorting options on their Following feeds, like Hot, Top, Best, and New'). Não confirmado: o 'hot' por padrão de 05/10/2026 vem da MESMA página 'Reddit's Approach to Content Recommendations' em versão anterior (leitura de 05-06/10/2026 registrada por fonte terciária), não de 'outro artigo' — não localizei artigo distinto que ainda diga hot.",
+   "metodo": "web_fetch",
+   "url_lida": "https://support.reddithelp.com/hc/en-us/articles/23511859482388-Reddit-s-Approach-to-Content-Recommendations",
+   "nota": "Changelog lido em support.reddithelp.com/hc/en-us/articles/55472297340308-Changelog-November-10-2026. O artigo citado no brief (_sorts.pyx) não cobre vigência de 2026."
+  },
+  {
+   "id": "rd.rank.primeiros-10-votos-correcao",
+   "veredito": "confirmada",
+   "evidencia": "order = log10(max(abs(s), 1))",
+   "metodo": "web_fetch",
+   "url_lida": "https://raw.githubusercontent.com/reddit-archive/reddit/master/r2/r2/lib/db/_sorts.pyx",
+   "nota": "Aritmética: log10(10)-log10(1)=1, log10(100)-log10(10)=1, log10(1000)-log10(100)=1 -> 10 votos = 90 votos = 900 votos por década; 1 ponto = 45000 s = 12,5 h. A formulação '10 = 100 = 1000' é de fato imprecisa (seria 10 = 90 = 900)."
+  },
+  {
+   "id": "rd.rank.hot-formula-log10-45000",
+   "veredito": "confirmada",
+   "evidencia": "seconds = date - 1134028003\n    return round(sign * order + seconds / 45000, 7)",
+   "metodo": "web_fetch",
+   "url_lida": "https://raw.githubusercontent.com/reddit-archive/reddit/master/r2/r2/lib/db/_sorts.pyx",
+   "nota": "order = log10(max(abs(s),1)); sign = 1/-1/0 conforme s; s = ups - downs. 45000 s = 12,5 h por década de score líquido."
+  }
+ ]
+}

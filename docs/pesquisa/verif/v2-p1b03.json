@@ -1,0 +1,115 @@
+{
+  "verificador": "V2-P1B03",
+  "pass": 1,
+  "batch": 3,
+  "registros": [
+    {
+      "id": "bsky.limits.volatility-2026",
+      "veredito": "parcial",
+      "evidencia": "Pssst: We bumped the video upload limit from 100MB to 300MB to make posting bigger videos easier.",
+      "valor_correto": "Confirmado apenas o salto video 100 MB -> 300 MB. O post e de 2026-06-05 01:45 UTC+8 (= 04/06/2026 UTC/Brasilia). NAO constam do post citado: imagem 1->2 MB e 4000x4000 (22/04), galeria (02/06), video de 10 min (25/08), proposta #5171 de 2.000 graphemes e a reafirmacao de 07/04/2026 do limite de 300 — cada um precisaria da sua propria fonte.",
+      "metodo": "web_fetch",
+      "url_lida": "https://bsky.app/profile/bsky.app/post/3mni6hmaff22u",
+      "nota": "Reply de usuario, nao contestado pelo time, esclarece: 'the blob size limit is unchanged, this is just a change to the uploadVideo endpoint'."
+    },
+    {
+      "id": "bsky.img.gallery-embed",
+      "veredito": "parcial",
+      "evidencia": "v1.123 is live! You can now attach up to 10 photos in posts. ... It only appears for posts with at least 5 photos.",
+      "valor_correto": "O numero NAO esta truncado: o post oficial diz 'You can now attach up to 10 photos in posts' (v1.123, 08/06/2026 em Brasilia). Confirmados os 10 itens; NAO constam deste post o embed app.bsky.embed.gallery com campo items, o teto de schema 20 nem o anuncio de 02/06/2026.",
+      "metodo": "web_fetch",
+      "url_lida": "https://bsky.app/profile/bsky.app/post/3mnslrkd6ok2g",
+      "nota": "A frase inicial real e 'v1.123 is live!', nao 'You can now attach up to'."
+    },
+    {
+      "id": "bsky.custom-feeds.descricao-palavra-chave",
+      "veredito": "parcial",
+      "evidencia": "You can also think of these feeds as super-powered hashtags or lists. ... Use keywords to add your posts to topic-specific feeds.",
+      "valor_correto": "O blog de 27/07/2023 confirma feeds por palavra-chave/hashtag ('super-powered hashtags', 'Use keywords'), mas NAO afirma que a API expoe a descricao de cada feed nem que feeds por hashtag exijam a hashtag especifica (afirmacao atribuida a 'Bsky Growth', nivel D, sem URL). Ler a descricao do feed antes de escolher a palavra-gatilho segue como pratica razoavel, nao como fato documentado nesta fonte.",
+      "metodo": "web_fetch",
+      "url_lida": "https://bsky.social/about/blog/7-27-2023-custom-feeds"
+    },
+    {
+      "id": "bsky.custom-feeds.motor-de-descoberta",
+      "veredito": "confirmada",
+      "evidencia": "On Bluesky, anyone can create a feed ... we provide an open marketplace of feeds and let users choose which ones they want to use.",
+      "metodo": "web_fetch",
+      "url_lida": "https://bsky.social/about/blog/7-27-2023-custom-feeds",
+      "nota": "O post tambem usa 'algorithmic choice', 'algorithmic custom feeds' e 'super-powered hashtags'; a parte 'documentacao oficial' e satisfeita pelo proprio blog oficial."
+    },
+    {
+      "id": "exp.hashtags.estrutural-threads-bluesky-exagero",
+      "veredito": "parcial",
+      "evidencia": "Use keywords to add your posts to topic-specific feeds. For example, any post with the test tube emoji appears in the popular What's Science feed.",
+      "valor_correto": "A fonte citada (blog do Bluesky) sustenta apenas a metade Bluesky (Custom Feeds por palavra-chave/hashtag). A tag de topico do Threads (07/12/2023), a aceitacao de hashtags no LinkedIn e a permanencia no X nao aparecem no blog e ficaram sem fonte lida.",
+      "metodo": "web_fetch",
+      "url_lida": "https://bsky.social/about/blog/7-27-2023-custom-feeds",
+      "nota": "O item cita 4 plataformas e aponta so 1 URL; a refutacao de 'apenas' depende de fontes que nao foram lidas."
+    },
+    {
+      "id": "bsky.feeds.reach-model-unverified",
+      "veredito": "confirmada",
+      "evidencia": "we provide an open marketplace of feeds and let users choose which ones they want to use ... subscribe to algorithmic custom feeds that prioritize your local social graph.",
+      "metodo": "web_fetch",
+      "url_lida": "https://bsky.social/about/blog/7-27-2023-custom-feeds",
+      "nota": "O rotulo 'nao verificado' subestima a fonte: o proprio blog cita 'posts from accounts near your social graph' e feeds que priorizam o grafo social local. 'Following estritamente cronologico' nao aparece no post de 2023."
+    },
+    {
+      "id": "paid.dailydev.managed-plan-no-public-rate-q31b",
+      "veredito": "confirmada",
+      "evidencia": "one managed plan in three sizes: Starter, Growth and Scale, quoted per company rather than from a public rate card",
+      "metodo": "web_fetch",
+      "url_lida": "https://business.daily.dev/resources/developer-ads-pricing-options-best-channels",
+      "nota": "O pacote bate item a item: pagina de empresa verificada, seat na homepage, In-Feed Native Ads/Digest por stack, Sponsored Content com 'read-floor commitment', Engagement Ads mensais (minimo de 1 mes) e 'conversion pixel'."
+    },
+    {
+      "id": "paid.reddit.image-file-size-3mb-vs-20mb",
+      "veredito": "parcial",
+      "evidencia": "JPEG/PNG ≤ 20 MB, 1 : 1 or 16 : 9, 1200 × 628 px+",
+      "valor_correto": "Confirmado o teto de 20 MB para JPEG/PNG, 1:1 ou 16:9, 1200x628 px+ (snapshot de 09/11/2026 da pagina oficial). O '3 MB' atribuido ao Learning Hub (27/01/2026) NAO foi lido e nao aparece na pagina oficial. 'Orientar ate 3 MB' continua sendo prudencia, nao o limite publicado.",
+      "metodo": "web_fetch",
+      "url_lida": "https://web.archive.org/web/20261109223610/https://www.business.reddit.com/advertise/ad-types/image-ads",
+      "nota": "A URL direta do brief devolveu erro de fetch (HTTP 404); o snapshot do Wayback foi usado como fallback."
+    },
+    {
+      "id": "cmp.pl2338.status-camara-2026-12",
+      "veredito": "parcial",
+      "evidencia": "Situação: Aguardando Parecer do(a) Relator(a) na Comissão Especial sobre Inteligência Artificial (PL 2338/23)",
+      "valor_correto": "A ficha confere: situacao exata 'Aguardando Parecer do(a) Relator(a)', Comissao Especial, 'Regime de Tramitacao: Prioridade (Art. 151, II, RICD)', autor Senado Federal (Rodrigo Pacheco) e continua Projeto de Lei (ultima acao 13/11/2026). O numero '34 titulares' (atribuido a Agencia Camara, 10/06/2025) NAO aparece na ficha lida: falta ler a fonte da Agencia Camara.",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2487262"
+    },
+    {
+      "id": "paid.carbon.format-targeting-q31b",
+      "veredito": "confirmada",
+      "evidencia": "One native ad (small image plus text) ... Page context and site category, plus country, OS and browser, so you reach the right readers with no reader profiles",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.carbonads.net/compare",
+      "nota": "Sem perfil de leitor; a pagina repete 'pixels are optional ... never retargeting'."
+    },
+    {
+      "id": "paid.carbon.pricing-quoted-q31b",
+      "veredito": "confirmada",
+      "evidencia": "Pay per thousand ad views (CPM). Carbon quotes each campaign. Campaigns are planned around 1M+ impressions a month ... A native pay-per-click option is also available.",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.carbonads.net/compare",
+      "nota": "Nenhum minimo em dolares publicado: a FAQ so diz que campanhas menores sao possiveis mas nao recomendadas."
+    },
+    {
+      "id": "ch.compare.self-promo-tolerance",
+      "veredito": "parcial",
+      "evidencia": "Submitting your own work is also encouraged. ... Commercial products/services. Sponsorship is your path.",
+      "valor_correto": "So a parte do Changelog News foi confirmada (aceita o proprio trabalho; recusa produto/servico comercial e manda patrocinar). As regras do Lobsters (<1/4 do historico, veto nos primeiros 70 dias) e do Product Hunt (proibe pedir upvote e conta de empresa) nao estao nesta pagina e nao foram lidas.",
+      "metodo": "web_fetch",
+      "url_lida": "https://changelog.com/news/submit"
+    },
+    {
+      "id": "ch.coverage.five-more-global-channels",
+      "veredito": "parcial",
+      "evidencia": "Here's a short list of things that we aren't interested in ... How-to's and tutorials ... Commercial products/services. Sponsorship is your path.",
+      "valor_correto": "A fonte citada cobre 1 dos >=5 canais (Changelog News, com regras proprias de submissao: sem how-to, sem comercial, sem sugestao de podcast, markdown aceito). Nao foram lidos os outros quatro (Product Hunt, Lobsters, dev.to, awesome-lists) nem os formatos 'ficha do PH', 'pitch', 'entrada curada' e 'link + tags'. A contagem 'seis' segue como escolha de design, nao como achado.",
+      "metodo": "web_fetch",
+      "url_lida": "https://changelog.com/news/submit"
+    }
+  ]
+}

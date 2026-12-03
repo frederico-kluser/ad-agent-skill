@@ -1,0 +1,154 @@
+{
+  "verificador": "V2-P1B12",
+  "pass": 1,
+  "batch": 12,
+  "registros": [
+    {
+      "id": "hn.show.supabase.beta-opening-comment",
+      "veredito": "confirmada",
+      "evidencia": "Hey HN, Supabase is an open source Firebase alternative. We're building the features of Firebase using enterprise-grade open source tools.",
+      "metodo": "web_fetch",
+      "url_lida": "https://news.ycombinator.com/item?id=25289254",
+      "nota": "Título/data conferidos na API do HN (Algolia): story 25289233 = 'Supabase Beta: Auth, SQL Editor, Benchmarks', 2020-12-03, 217 pontos; comentário 25289254 de kiwicopple em 2020-12-03T14:42:02Z."
+    },
+    {
+      "id": "exp.hn.cloudflare-postmortem-1465-916",
+      "veredito": "confirmada",
+      "evidencia": "1465 points by eastdakota on Nov 18, 2025 | past | favorite | 916 comments",
+      "metodo": "web_fetch",
+      "url_lida": "https://news.ycombinator.com/item?id=45973709",
+      "nota": "Contadores lidos na página do item em 2026-12-03; batem com o valor do brief."
+    },
+    {
+      "id": "hn.show.shownew-threshold",
+      "veredito": "confirmada",
+      "evidencia": "Every Show HN appears on shownew. Once it clears a small points threshold, it will appear on the show page in the top bar.",
+      "metodo": "web_fetch",
+      "url_lida": "https://news.ycombinator.com/showhn.html",
+      "nota": "A frase citada está em showhn.html, NÃO em newsfaq.html (o URL do brief). O FAQ traz a equivalente: 'all Show HNs on newest and shownew, but there is a small points threshold before a post makes it to ask or show'. Nenhuma das páginas informa o número do limiar."
+    },
+    {
+      "id": "hn.ranking.other-factors",
+      "veredito": "confirmada",
+      "evidencia": "Other factors affecting rank include user flags, anti-abuse software, software which demotes overheated discussions, account or site weighting, and moderator action.",
+      "metodo": "web_fetch",
+      "url_lida": "https://news.ycombinator.com/newsfaq.html",
+      "nota": "FAQ confirma também 'Some votes are dropped by anti-abuse software.' e '[flagged]: Users flagged the post as breaking the guidelines or otherwise not belonging on HN.'"
+    },
+    {
+      "id": "hn.ranking.karma-no-effect",
+      "veredito": "confirmada",
+      "evidencia": "Do posts by users with more karma rank higher? No.",
+      "metodo": "web_fetch",
+      "url_lida": "https://news.ycombinator.com/newsfaq.html",
+      "nota": "'account or site weighting' consta na lista de fatores; 'Green indicates a new account.' idem."
+    },
+    {
+      "id": "hn.ranking.points-over-time-power",
+      "veredito": "confirmada",
+      "evidencia": "The basic algorithm divides points by a power of the time since a story was submitted. Comments in threads are ranked the same way.",
+      "metodo": "web_fetch",
+      "url_lida": "https://news.ycombinator.com/newsfaq.html",
+      "nota": "'You can't derive rank from votes and time alone.' (FAQ, resposta 'Why is A ranked below B even though A has more points and is newer?')"
+    },
+    {
+      "id": "hn.l077-show-ask-prefix-partial-q31b",
+      "veredito": "confirmada",
+      "evidencia": "Off topic: blog posts, sign-up pages, newsletters, lists, and other reading material. Those can't be tried out, so can't be Show HNs.",
+      "metodo": "web_fetch",
+      "url_lida": "https://news.ycombinator.com/showhn.html",
+      "nota": "FAQ define Ask HN: 'Ask HN lists questions and other text submissions.' A parte 'não divulgação de produto' é inferência declarada no próprio item."
+    },
+    {
+      "id": "hn.show.title-prefix",
+      "veredito": "confirmada",
+      "evidencia": "To post, submit a story whose title begins with \"Show HN\".",
+      "metodo": "web_fetch",
+      "url_lida": "https://news.ycombinator.com/showhn.html",
+      "nota": "Frase literal em showhn.html; o URL do brief (newsfaq.html) não a contém. As páginas lidas não restringem os prefixos a Show/Ask (o FAQ cita ainda 'Who Is Hiring?')."
+    },
+    {
+      "id": "hn.ranking.legacy-formula",
+      "veredito": "confirmada",
+      "evidencia": "(let base (- (scorefn s) 1) (if (> base 0) (expt base .8) base)) (expt (/ (+ (item-age s) timebase*) 60) gravity)",
+      "metodo": "web_fetch",
+      "url_lida": "https://raw.githubusercontent.com/wting/hackernews/master/news.arc",
+      "nota": "Mesmo arquivo: '(= gravity* 1.8 timebase* 120 front-threshold* 1'. Nuances: scorefn padrão é realscore (= score − sockvotes); o resultado é multiplicado por contro-factor/no-url/lightweight; base <= 0 não recebe ^0,8. A fonte real é o espelho wting/hackernews (news.arc), não o FAQ indicado no brief."
+    },
+    {
+      "id": "hn.l077-show-hn-confirmed-ask-hn-unverified-q31c",
+      "veredito": "confirmada",
+      "evidencia": "To post, submit a story whose title begins with \"Show HN\".",
+      "metodo": "web_fetch",
+      "url_lida": "https://news.ycombinator.com/showhn.html",
+      "nota": "newsguidelines.html respondeu 200 e NÃO contém regra alguma sobre '#': a proibição de hashtag segue sem fonte oficial. O FAQ define Ask HN mas não exige prefixo, então 'Ask HN não verificado' continua correto. O status 'parcial' declarado no item é fiel às fontes oficiais."
+    },
+    {
+      "id": "hn.show-hn.nao-trivial-sem-pedir-votos",
+      "veredito": "confirmada",
+      "evidencia": "The project should be non-trivial. Don't post quickly-generated one-offs; anybody can do that now.",
+      "metodo": "web_fetch",
+      "url_lida": "https://news.ycombinator.com/showhn.html",
+      "nota": "'Please don't ask friends to upvote or comment. That's not ok on HN.'"
+    },
+    {
+      "id": "hn.show-hn.official-rules-q31c",
+      "veredito": "confirmada",
+      "evidencia": "New features and upgrades (\"Foo 1.3.1 is out\") generally aren't substantive enough to be Show HNs. A major overhaul is probably ok.",
+      "metodo": "web_fetch",
+      "url_lida": "https://news.ycombinator.com/showhn.html",
+      "nota": "Os demais pontos estão literalmente na mesma página: título começa com 'Show HN'; blog posts/cadastros/newsletters/listas 'can't be Show HNs. Make a regular submission instead'; 'Don't post landing pages or fundraisers'; 'Please don't ask friends to upvote or comment.'"
+    },
+    {
+      "id": "hn.show-hn.prefixo-e-escopo",
+      "veredito": "confirmada",
+      "evidencia": "Show HN is for something you've made that other people can play with.",
+      "metodo": "web_fetch",
+      "url_lida": "https://news.ycombinator.com/showhn.html",
+      "nota": "Escopo confirmado: 'Off topic: blog posts, sign-up pages, newsletters, lists, and other reading material...' e 'Don't post landing pages or fundraisers.'"
+    },
+    {
+      "id": "img.openrouter.prices",
+      "veredito": "parcial",
+      "evidencia": "Pricing is $0.04 per output image, regardless of size.",
+      "valor_correto": "Confirmado só o Seedream 4.5: US$ 0,04 por imagem, qualquer tamanho ('Pricing is $0.04 per output image, regardless of size', from $0.04/image). NÃO confirmados: openai/gpt-image-2 US$ 0,006/0,0135 por token (a URL /openai/gpt-image-2 devolveu conteúdo do GPT-5.3-Codex, não do modelo), Riverflow V2 Pro US$ 0,15/0,33 e font_inputs US$ 0,03 (máx. 2).",
+      "metodo": "web_fetch",
+      "url_lida": "https://openrouter.ai/bytedance-seed/seedream-4.5",
+      "nota": "A página de coleção só diz 'Pricing is per image, megapixel, or token depending on the model', sem preços; as demais linhas de preço não foram lidas em fonte primária."
+    },
+    {
+      "id": "img.openrouter.top-models-slugs",
+      "veredito": "parcial",
+      "evidencia": "The current top models are Nano Banana 2.1, Nano Banana 2 (Gemini 3.1 Flash Image), and GPT Image 2.5 Sunburst.",
+      "valor_correto": "Em 03/12/2026 o top-3 da coleção é Nano Banana 2.1, Nano Banana 2 (Gemini 3.1 Flash Image) e GPT Image 2.5 Sunburst — 'Seedream 5.0 Flash' não aparece nessa frase. Dos slugs, só bytedance-seed/seedream-4.5 foi confirmado (a página resolve e mostra 'Seedream 4.5'); openai/gpt-image-2 devolveu conteúdo de outro modelo e sourceful/riverflow-v2-pro e black-forest-labs/flux.2-klein-4b não foram lidos.",
+      "metodo": "web_fetch",
+      "url_lida": "https://openrouter.ai/collections/image-models",
+      "nota": "O snapshot do brief é datado de 08/09/2026; a lista de 12 modelos não renderizou no fetch, só a frase dos 'current top models' e o texto das FAQs."
+    },
+    {
+      "id": "priv.lgpd.sensitive-biometric",
+      "veredito": "confirmada",
+      "evidencia": "dado genético ou biométrico, quando vinculado a uma pessoa natural",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm",
+      "nota": "Art. 5º, II transcrito no Planalto; art. 11, I: 'quando o titular ou seu responsável legal consentir, de forma específica e destacada, para finalidades específicas'. A recomendação final ('evitar fotos...') é inferência prática, não texto legal."
+    },
+    {
+      "id": "cmp.lgpd.art10-3-ripd-interesse-legitimo",
+      "veredito": "parcial",
+      "evidencia": "§ 3º A autoridade nacional poderá solicitar ao controlador relatório de impacto à proteção de dados pessoais, quando o tratamento tiver como fundamento seu interesse legítimo",
+      "valor_correto": "Art. 10, §3º ok. Mas o art. 7º, §7º não é regra geral de tratamento posterior: vale só para os dados dos §§ 3º e 4º do art. 7º (políticas públicas e estudos por órgão de pesquisa), como diz o próprio texto ('O tratamento posterior dos dados pessoais a que se referem os §§ 3º e 4º deste artigo...').",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm",
+      "nota": "Art. 7º, §7º incluído pela Lei 13.853/2019, com marca 'Vigência' no texto compilado."
+    },
+    {
+      "id": "cmp.lgpd.art9-acesso-transparencia",
+      "veredito": "confirmada",
+      "evidencia": "O titular tem direito ao acesso facilitado às informações sobre o tratamento de seus dados, que deverão ser disponibilizadas de forma clara, adequada e ostensiva",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm",
+      "nota": "Incisos I–VII conferem um a um (finalidade; forma e duração; controlador; contato; uso compartilhado; responsabilidades; direitos do titular). Lei em vigor."
+    }
+  ]
+}

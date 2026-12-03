@@ -1,0 +1,219 @@
+{
+ "pass": 1,
+ "batch": 22,
+ "total": 18,
+ "sources": [
+  "news-cornell-edu-stories-2023-03-ai-or-human-written-language-assumptions-mislea",
+  "nngroup-com-articles-photos-as-web-content",
+  "openrouter-ai-benchmarks-media-images",
+  "openrouter-ai-blog-insights-image-generation-models-compared",
+  "openrouter-ai-blog-tutorials-image-generation-models",
+  "originality-ai-blog-linkedin-ai-study-engagement",
+  "postel-app-viral-ai",
+  "postel-app-viral-founders"
+ ],
+ "items": [
+  {
+   "id": "proof.primeira-mao.nao-inimitavel",
+   "claim": "Recomende o detalhe de primeira mão como boa prática de redação, não como algo 'impossível de um modelo gerar' nem prova de autoria humana (PNAS 2023: marcas de experiência pessoal são igualmente prováveis em IA). O valor está em ser verificável pelo leitor: commit, link, número.",
+   "value": [
+    "commit",
+    "link",
+    "número"
+   ],
+   "tipo": "estudo-controlado",
+   "confianca": "moderada",
+   "fonte": "news-cornell-edu-stories-2023-03-ai-or-human-written-language-assumptions-mislea",
+   "fonte_titulo": "AI- or human-written language? Assumptions mislead (comunicado institucional sobre Jakesch, Hancock & Naaman, PNAS 2023)",
+   "nivel": "B",
+   "url": "https://news.cornell.edu/stories/2023/03/ai-or-human-written-language-assumptions-mislead"
+  },
+  {
+   "id": "ai.pnas2023.mais-humano-que-humano",
+   "claim": "Menções a família e vida pessoal e pronomes de 1ª pessoa, tomados como sinal humano, são 'equally likely' em texto de IA; em três experimentos de validação pré-registrados, a IA explorou essas heurísticas e foi avaliada como humana com mais confiabilidade que texto humano real.",
+   "value": "",
+   "tipo": "estudo-controlado",
+   "confianca": "moderada",
+   "fonte": "news-cornell-edu-stories-2023-03-ai-or-human-written-language-assumptions-mislea",
+   "fonte_titulo": "AI- or human-written language? Assumptions mislead (comunicado institucional sobre Jakesch, Hancock & Naaman, PNAS 2023)",
+   "nivel": "B",
+   "url": "https://news.cornell.edu/stories/2023/03/ai-or-human-written-language-assumptions-mislead"
+  },
+  {
+   "id": "visual.nng.relevant-real-images",
+   "claim": "NN/g (eyetracking em sites, 2010; revisto em 13/08/2026): usuários examinam fotos e imagens com informação relevante, inclusive de produtos e de pessoas reais, e ignoram imagens decorativas e fotos de banco de imagens de pessoas genéricas. O NN/g lê enquadramento ruim e postura relaxada como sinal de foto real.",
+   "value": "",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "nngroup-com-articles-photos-as-web-content",
+   "fonte_titulo": "Photos as Web Content",
+   "nivel": "B",
+   "url": "https://www.nngroup.com/articles/photos-as-web-content"
+  },
+  {
+   "id": "img.openrouter.billing-units-usage-cost-q32a",
+   "claim": "A unidade de cobrança varia (imagem, megapixel ou token): prompt longo só encarece modelos por token. O custo faturado pode diferir do listado; compare gerando 1 imagem por modelo e lendo usage.cost. Ex.: o Nano Banana 2.1 aparece a ~US$ 0,035, ~0,040 e ~0,038 em três prompts.",
+   "value": "ler usage.cost; unidades: imagem | megapixel | token",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "openrouter-ai-benchmarks-media-images",
+   "fonte_titulo": "Image benchmarks | OpenRouter",
+   "nivel": "B",
+   "url": "https://openrouter.ai/benchmarks/media/images"
+  },
+  {
+   "id": "img.openrouter.seedream-5-cost-q32a",
+   "claim": "Tabela de 20 modelos do OpenRouter (2026-09-18): Seedream 5.0 Lite faturou US$ 0,0350 e Seedream 5.0 Pro US$ 0,0900, ambos retornando 2048x2048 JPEG, cobrança por imagem. Na galeria de benchmarks, o Pro aparece a ~US$ 0,090 e ~124 s de latência no prompt 'Full wine glass'.",
+   "value": "Lite US$ 0,0350 | Pro US$ 0,0900 (2048x2048)",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "openrouter-ai-benchmarks-media-images",
+   "fonte_titulo": "Image benchmarks | OpenRouter",
+   "nivel": "B",
+   "url": "https://openrouter.ai/benchmarks/media/images"
+  },
+  {
+   "id": "img.openrouter.flux2-family-cost-q32a",
+   "claim": "Tabela de 20 modelos do OpenRouter (2026-09-18): FLUX.2 pro faturou US$ 0,0300 por imagem 1024x1024 JPEG (cobrança por megapixel); na mesma tabela, klein-4b US$ 0,0140, flex US$ 0,0500 e max US$ 0,0700. A página do provedor lista o flex a US$ 0,06 por megapixel, diferente do faturado.",
+   "value": "klein-4b US$ 0,014 | pro 0,030 | flex 0,050 | max 0,070",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "openrouter-ai-blog-insights-image-generation-models-compared",
+   "fonte_titulo": "Image Generation Models Compared: Cost, Edit, Quality",
+   "nivel": "B",
+   "url": "https://openrouter.ai/blog/insights/image-generation-models-compared"
+  },
+  {
+   "id": "img.openrouter.gpt-image-2-cost-q32a",
+   "claim": "Tabela de 20 modelos do OpenRouter (2026-09-18): openai/gpt-image-2 foi o mais barato, US$ 0,0060 por imagem 1024x1024 PNG, cobrança por token (quality não declarado). No teste de texto da embalagem de café o mesmo modelo faturou US$ 0,0135; só o quality move o custo de US$ 0,006 a US$ 0,211.",
+   "value": "US$ 0,0060 (tabela) | US$ 0,0135 (teste de texto) | até US$ 0,211 (quality)",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "openrouter-ai-blog-insights-image-generation-models-compared",
+   "fonte_titulo": "Image Generation Models Compared: Cost, Edit, Quality",
+   "nivel": "B",
+   "url": "https://openrouter.ai/blog/insights/image-generation-models-compared"
+  },
+  {
+   "id": "img.openrouter.gemini-image-costs-q32a",
+   "claim": "Tabela de 20 modelos do OpenRouter (2026-09-18), 1024x1024 PNG, cobrança por token: google/gemini-3.1-flash-image faturou US$ 0,0672 por imagem e google/gemini-3-pro-image, o mais caro da tabela, US$ 0,1344.",
+   "value": "3.1 Flash US$ 0,0672 | 3 Pro US$ 0,1344 (1024x1024)",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "openrouter-ai-blog-insights-image-generation-models-compared",
+   "fonte_titulo": "Image Generation Models Compared: Cost, Edit, Quality",
+   "nivel": "B",
+   "url": "https://openrouter.ai/blog/insights/image-generation-models-compared"
+  },
+  {
+   "id": "img.openrouter.recraft-v4-1-cost-q32a",
+   "claim": "Tabela de 20 modelos do OpenRouter (2026-09-18): recraft/recraft-v4.1 faturou US$ 0,0350 por imagem 1024x1024 WebP, cobrança por imagem; a variante recraft-v4.1-vector custou US$ 0,0800 (SVG).",
+   "value": "US$ 0,0350 (WebP) | US$ 0,0800 (SVG, vetor)",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "openrouter-ai-blog-insights-image-generation-models-compared",
+   "fonte_titulo": "Image Generation Models Compared: Cost, Edit, Quality",
+   "nivel": "B",
+   "url": "https://openrouter.ai/blog/insights/image-generation-models-compared"
+  },
+  {
+   "id": "img.openrouter.seed-n-support",
+   "claim": "OpenRouter: não existe seed em Gemini, Grok, OpenAI, Riverflow, Recraft e MAI (e n é limitado a 1 em FLUX.2, Gemini, Grok, Riverflow e MAI). No FLUX.2 Klein o mesmo seed reproduziu a imagem byte a byte. Consistência de série em Gemini/OpenAI não pode contar com seed.",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "openrouter-ai-blog-insights-image-generation-models-compared",
+   "fonte_titulo": "Image Generation Models Compared: Cost, Edit, Quality",
+   "nivel": "B",
+   "url": "https://openrouter.ai/blog/insights/image-generation-models-compared"
+  },
+  {
+   "id": "img.openrouter.cost-spread-20-models-q32a",
+   "claim": "Comparativo do OpenRouter (1 prompt, 20 modelos, configuração padrão): a mesma imagem foi faturada entre US$ 0,006 e US$ 0,134 (22x). Só o parâmetro quality dos modelos da OpenAI moveu a imagem de US$ 0,006 a US$ 0,211. Não há modelo de imagem ':free'; os baratos começam em cerca de 1 centavo de dólar.",
+   "value": "US$ 0,006–0,134 (padrão) | OpenAI quality: US$ 0,006–0,211",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "openrouter-ai-blog-tutorials-image-generation-models",
+   "fonte_titulo": "Image Generation Models: Choosing One, Fixing Errors",
+   "nivel": "B",
+   "url": "https://openrouter.ai/blog/tutorials/image-generation-models"
+  },
+  {
+   "id": "ai.originality.81pct-jul2026-q19a",
+   "claim": "Originality.AI (atualização de jul/2026): 4.061 de 5.000 posts públicos do LinkedIn (≥100 palavras, 9 tópicos, limiar de 15% de 'AI Allowance') eram 'Likely AI': 81,2%, contra pouco mais da metade no fim de 2024. Estudo observacional.",
+   "value": "4.061/5.000 = 81,2% Likely AI (jul/2026)",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "originality-ai-blog-linkedin-ai-study-engagement",
+   "fonte_titulo": "LinkedIn AI Content Study: 81% of Long-Form Posts Are Likely AI - 'Seems Like AI Slop' Feature Rolling Out (30/07/2026; mesma página em /blog/ai-content-published-linkedin)",
+   "nivel": "B",
+   "url": "https://originality.ai/blog/linkedin-ai-study-engagement"
+  },
+  {
+   "id": "li.slop.button-launch",
+   "claim": "A opção 'Seems like AI slop' (sinal de feedback no menu de três pontos; não é denúncia formal nem remoção automática) começou a ser liberada em 30/jul/2026 (Gadget Review, Originality.AI); a Pressroom diz 'em agosto'. O LinkedIn não disse se está disponível globalmente.",
+   "value": "30/jul/2026",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "originality-ai-blog-linkedin-ai-study-engagement",
+   "fonte_titulo": "LinkedIn AI Content Study: 81% of Long-Form Posts Are Likely AI - 'Seems Like AI Slop' Feature Rolling Out (30/07/2026; mesma página em /blog/ai-content-published-linkedin)",
+   "nivel": "B",
+   "url": "https://originality.ai/blog/linkedin-ai-study-engagement"
+  },
+  {
+   "id": "li.slop.opcao-denunciar-jun-jul2026-q19a",
+   "claim": "A opção 'Seems like AI slop' existe: fica no menu de três pontos de posts e anúncios, ao lado de 'Not interested' e 'Report post/ad', em rollout já em jun–jul/2026. 'Agosto de 2026' e 'primeira grande rede' não foram confirmados. O LinkedIn diz reduzir a distribuição de conteúdo genérico e repetitivo que parece IA.",
+   "value": "rollout jun–jul/2026",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "originality-ai-blog-linkedin-ai-study-engagement",
+   "fonte_titulo": "LinkedIn AI Content Study: 81% of Long-Form Posts Are Likely AI - 'Seems Like AI Slop' Feature Rolling Out (30/07/2026; mesma página em /blog/ai-content-published-linkedin)",
+   "nivel": "B",
+   "url": "https://originality.ai/blog/linkedin-ai-study-engagement"
+  },
+  {
+   "id": "med.postel.nov2026-midia-69pct",
+   "claim": "Em 2–29 nov/2026, 69% dos 61 posts virais de fundadores no X tinham foto ou vídeo (23% vídeo).",
+   "value": "69%",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "postel-app-viral-ai",
+   "fonte_titulo": "Viral AI Posts on X: What's Working Right Now",
+   "nivel": "B",
+   "url": "https://www.postel.app/viral/ai"
+  },
+  {
+   "id": "hook.postel.coorte-ia-nov2026",
+   "claim": "Nos 217 posts virais de IA no X (26 out–22 nov/2026), 31% abriram com número, 66% tinham foto ou vídeo e a mediana foi de 277 caracteres: padrão parecido com o dos virais de fundadores.",
+   "value": "31% número; 66% mídia; mediana 277",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "postel-app-viral-ai",
+   "fonte_titulo": "Viral AI Posts on X: What's Working Right Now",
+   "nivel": "B",
+   "url": "https://www.postel.app/viral/ai"
+  },
+  {
+   "id": "hook.postel.numero-definicao",
+   "claim": "Na Postel (2–29 nov/2026), 'abre com número' é figura, valor ou percentual na linha de abertura; o exemplo da própria página tem o número no meio da frase ('once you turn 30, it becomes almost impossible to get into YC'). Regra operacional: a 1ª linha contém um número.",
+   "value": "número na 1ª linha",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "postel-app-viral-founders",
+   "fonte_titulo": "What's going viral with founders on X (Viral Startup Posts on X: What's Working Right Now)",
+   "nivel": "B",
+   "url": "https://www.postel.app/viral/founders"
+  },
+  {
+   "id": "x.postel.nov2026-mediana-277",
+   "claim": "A mediana dos 61 posts virais de fundadores no X (2–29 nov/2026) foi de 277 caracteres.",
+   "value": 277,
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "postel-app-viral-founders",
+   "fonte_titulo": "What's going viral with founders on X (Viral Startup Posts on X: What's Working Right Now)",
+   "nivel": "B",
+   "url": "https://www.postel.app/viral/founders"
+  }
+ ]
+}

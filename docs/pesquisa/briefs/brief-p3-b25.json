@@ -1,0 +1,114 @@
+{
+ "pass": 3,
+ "batch": 25,
+ "total": 9,
+ "sources": [
+  "arxiv-org-html-2304-02819v3",
+  "arxiv-org-html-2511-04453v1",
+  "etsy-com-codeascraft-blameless-postmortems",
+  "gov-br-anpd-pt-br-centrais-de-conteudo-materiais-educativos-e-publicacoes-guia-o",
+  "linkedin-com-blog-engineering-feed-profile-relevance-boosting-feed-relevance-wit",
+  "support-reddithelp-com-hc-en-us-articles-23511859482388-reddit-s-approach-to-con"
+ ],
+ "items": [
+  {
+   "id": "exp.hn.stars-launch-effect-ai-tools",
+   "claim": "Em 138 lançamentos de ferramentas de IA no HN (2024–2025), a média foi de 121 estrelas em 24 h, 189 em 48 h e 289 em 7 dias; as medianas são bem menores (poucos virais puxam a média). Cálculo próprio: 24 h ≈ 42% e 48 h ≈ 65% da média de 7 dias.",
+   "value": "121 / 189 / 289 estrelas (24 h / 48 h / 7 d; média)",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "arxiv-org-html-2511-04453v1",
+   "fonte_titulo": "Launch-Day Diffusion: Tracking Hacker News Impact on GitHub Stars for AI Tools",
+   "nivel": "B",
+   "url": "https://arxiv.org/html/2511.04453v1"
+  },
+  {
+   "id": "bp.postmortem.blameless-what-how-nonspecific-respondent",
+   "claim": "PagerDuty recomenda perguntar ‘o quê’ e ‘como’ em vez de ‘quem’ ou ‘por quê’ e abstrair a ação humana para um ‘respondente inespecífico’ (qualquer um poderia ter cometido o mesmo erro).",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "etsy-com-codeascraft-blameless-postmortems",
+   "fonte_titulo": "Blameless PostMortems and a Just Culture (Etsy Engineering)",
+   "nivel": "B",
+   "url": "https://www.etsy.com/codeascraft/blameless-postmortems"
+  },
+  {
+   "id": "ai.detect.liang2023-flagged-by-any",
+   "claim": "Dos 7 detectores, todos marcaram como IA 18 das 91 redações TOEFL (19,78%) e pelo menos um marcou 89 das 91 (97,80%); nas redações de alunos americanos do 8º ano a acurácia foi quase perfeita.",
+   "value": "97,80% (≥1 detector); 19,78% (todos)",
+   "tipo": "estudo-controlado",
+   "confianca": "alta",
+   "fonte": "arxiv-org-html-2304-02819v3",
+   "fonte_titulo": "GPT detectors are biased against non-native English writers",
+   "nivel": "B",
+   "url": "https://arxiv.org/html/2304.02819v3"
+  },
+  {
+   "id": "ai.detect.liang2023-fpr-61-22",
+   "claim": "Os 61,22% são a média da FPR de 7 detectores de 2023 sobre 91 redações TOEFL de não nativos (fórum educacional chinês): um estudo único (Liang et al., arXiv v3, 10/jul/2023), não 'sínteses de avaliações'. Controle: 88 redações de alunos americanos do 8º ano, erro médio 5,19%.",
+   "value": 61.22,
+   "tipo": "estudo-controlado",
+   "confianca": "alta",
+   "fonte": "arxiv-org-html-2304-02819v3",
+   "fonte_titulo": "GPT detectors are biased against non-native English writers",
+   "nivel": "B",
+   "url": "https://arxiv.org/html/2304.02819v3"
+  },
+  {
+   "id": "ai.detect.liang2023-vocab-sensitivity",
+   "claim": "Pedir ao ChatGPT para enriquecer o vocabulário das redações TOEFL reduziu a FPR média de 61,22% para 11,77%; simplificar o vocabulário de redações de nativos (8º ano) elevou a taxa média de erro de 5,19% para 56,65%.",
+   "value": "61,22%→11,77%; 5,19%→56,65%",
+   "tipo": "estudo-controlado",
+   "confianca": "alta",
+   "fonte": "arxiv-org-html-2304-02819v3",
+   "fonte_titulo": "GPT detectors are biased against non-native English writers",
+   "nivel": "B",
+   "url": "https://arxiv.org/html/2304.02819v3"
+  },
+  {
+   "id": "li.feed.profile-relevance-limiar-viral-q01a",
+   "claim": "Blog de engenharia do LinkedIn (09/11/2026, data do metadado de busca): o recuperador Profile Relevance (embeddings de LLM) só recomenda um post depois de uma ação viral (like, comentário ou share) de um membro não conectado; posts relevantes podem alcançar públicos fora da rede.",
+   "value": "limiar: 1 ação viral de não conectado; online: +0,54% Feed Updates Viewed, +0,94% viral rate, -18,8% hide rate",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "linkedin-com-blog-engineering-feed-profile-relevance-boosting-feed-relevance-wit",
+   "fonte_titulo": "Profile Relevance: Boosting Feed Relevance with LLMs at LinkedIn",
+   "nivel": "A",
+   "url": "https://www.linkedin.com/blog/engineering/feed/profile-relevance-boosting-feed-relevance-with-llms-at-linkedin"
+  },
+  {
+   "id": "rd.rank.sinais-oficiais-de-recomendacao",
+   "claim": "A Central de Ajuda do Reddit (índice de 28/10/2026) descreve a recomendação em etapas (candidatos, filtros de spam, modelos preditivos) e lista como sinais do conteúdo: upvotes e downvotes, comunidade, histórico de comentários do post, tipo, idade e flair.",
+   "value": "votos, comunidade, comentários, tipo, idade, flair",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "support-reddithelp-com-hc-en-us-articles-23511859482388-reddit-s-approach-to-con",
+   "fonte_titulo": "Reddit’s Approach to Content Recommendations – Reddit Help (índice de 28/10/2026)",
+   "nivel": "A",
+   "url": "https://support.reddithelp.com/hc/en-us/articles/23511859482388-Reddit-s-Approach-to-Content-Recommendations"
+  },
+  {
+   "id": "cmp.anpd.banner-consentimento",
+   "claim": "Guia da ANPD: o consentimento para cookies deve ser livre, informado e inequívoco; o banner deve permitir aceitar ou recusar por categoria, sem opções pré-selecionadas nem consentimento tácito, e a revogação deve ser tão fácil quanto o aceite. Orientação oficial.",
+   "value": "banner: aceite/recusa por categoria; revogação fácil",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "gov-br-anpd-pt-br-centrais-de-conteudo-materiais-educativos-e-publicacoes-guia-o",
+   "fonte_titulo": "Guia Orientativo Cookies e Proteção de Dados Pessoais (PDF da ANPD; conteúdo lido)",
+   "nivel": "A",
+   "url": "https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia-orientativo-cookies-e-protecao-de-dados-pessoais.pdf"
+  },
+  {
+   "id": "cmp.anpd.cookies-base-legal",
+   "claim": "Guia Orientativo Cookies e Proteção de Dados Pessoais (ANPD): cookies podem coletar dados pessoais e seu uso só é admitido se o controlador identificar a hipótese legal do art. 7º (ou do art. 11, para dados sensíveis); o guia detalha consentimento e legítimo interesse. Documento oficial, orientação vigente.",
+   "value": "Guia ANPD de cookies (2022, atualizado em 23/01/2025)",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "gov-br-anpd-pt-br-centrais-de-conteudo-materiais-educativos-e-publicacoes-guia-o",
+   "fonte_titulo": "Guia Orientativo Cookies e Proteção de Dados Pessoais (PDF da ANPD; conteúdo lido)",
+   "nivel": "A",
+   "url": "https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia-orientativo-cookies-e-protecao-de-dados-pessoais.pdf"
+  }
+ ]
+}

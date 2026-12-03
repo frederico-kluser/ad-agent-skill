@@ -1,0 +1,182 @@
+{
+ "pass": 3,
+ "batch": 22,
+ "total": 15,
+ "sources": [
+  "github-com-bluesky-social-social-app-blob-main-src-view-com-composer-composer-ts",
+  "hn-newsguidelines",
+  "linkedin-com-help-linkedin-answer-a1311816",
+  "news-linkedin-com-2026-how-linkedin-is-tackling-ai-slop",
+  "news-ycombinator-com-item-id-25289254",
+  "planalto-gov-br-ccivil-03-leis-l9610-htm",
+  "postel-app-viral-ai",
+  "raw-githubusercontent-com-charmbracelet-vhs-main-readme-md"
+ ],
+ "items": [
+  {
+   "id": "bsky.thread.reply-ref",
+   "claim": "Fios no Bluesky são posts encadeados por resposta: o schema app.bsky.feed.post define #replyRef e o composer oficial trabalha com fios (thread.posts).",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "github-com-bluesky-social-social-app-blob-main-src-view-com-composer-composer-ts",
+   "fonte_titulo": "social-app: src/view/com/composer/Composer.tsx",
+   "nivel": "A",
+   "url": "https://github.com/bluesky-social/social-app/blob/main/src/view/com/composer/Composer.tsx"
+  },
+  {
+   "id": "hn.ai-comments-banned",
+   "claim": "A diretriz do Hacker News proíbe comentários gerados ou editados por IA: 'Don't post generated text or AI-edited text. HN is for conversation between humans.' A mesma página bane texto gerado em posts: 'Please don't put generated text in HN posts'.",
+   "value": "proibido (comentários gerados ou editados por IA)",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "hn-newsguidelines",
+   "fonte_titulo": "Hacker News Guidelines (oficial)",
+   "nivel": "A",
+   "url": "https://news.ycombinator.com/newsguidelines.html"
+  },
+  {
+   "id": "hn.title.site-and-media",
+   "claim": "Se o título inclui o nome do site, as diretrizes pedem para removê-lo (o site já é exibido); para vídeo ou PDF, acrescente [video] ou [pdf] ao título; submeta a fonte original.",
+   "value": "[video] / [pdf]",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "hn-newsguidelines",
+   "fonte_titulo": "Hacker News Guidelines (oficial)",
+   "nivel": "A",
+   "url": "https://news.ycombinator.com/newsguidelines.html"
+  },
+  {
+   "id": "li.slop.button-mechanics",
+   "claim": "Os flags do botão são sinais de treino de classificadores, não remoções automáticas (Jurka, 8/out/2026: o feedback treina os sistemas de detecção). Ao sinalizar, o post some para quem sinalizou (404 Media); o autor vê uma dica em Post analytics quando o conteúdo atinge um limiar de feedback.",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "news-linkedin-com-2026-how-linkedin-is-tackling-ai-slop",
+   "fonte_titulo": "How LinkedIn is Continuing to Tackle AI Slop (data do índice: 15/09/2026)",
+   "nivel": "A",
+   "url": "https://news.linkedin.com/2026/how-linkedin-is-tackling-ai-slop"
+  },
+  {
+   "id": "li.slop.button-1m-uses",
+   "claim": "Segundo a Pressroom do LinkedIn, mais de 1 milhão de membros usaram 'Seems like AI slop' nas primeiras DUAS semanas; SMT (8/out) e Gadget Review (24/ago) falam em 'menos de três semanas'/'cerca de três' desde 30/jul. Usar '>1 milhão em 2–3 semanas'; é feedback, não denúncia formal.",
+   "value": ">1 milhão em 2–3 semanas",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "news-linkedin-com-2026-how-linkedin-is-tackling-ai-slop",
+   "fonte_titulo": "How LinkedIn is Continuing to Tackle AI Slop (data do índice: 15/09/2026)",
+   "nivel": "A",
+   "url": "https://news.linkedin.com/2026/how-linkedin-is-tackling-ai-slop"
+  },
+  {
+   "id": "li.slop.views-minus-40",
+   "claim": "O LinkedIn afirma que seus esforços já reduziram em 40% as visualizações de conteúdo classificado por ele como AI slop; o número mede a distribuição do que já foi classificado, não o volume de IA publicado.",
+   "value": "-40% de visualizações",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "news-linkedin-com-2026-how-linkedin-is-tackling-ai-slop",
+   "fonte_titulo": "How LinkedIn is Continuing to Tackle AI Slop (data do índice: 15/09/2026)",
+   "nivel": "A",
+   "url": "https://news.linkedin.com/2026/how-linkedin-is-tackling-ai-slop"
+  },
+  {
+   "id": "li.slop.definition",
+   "claim": "Definição oficial do LinkedIn: AI slop é conteúdo de baixo esforço, provavelmente gerado por IA, que pode soar polido mas não tem ponto de vista claro, perspectiva própria ou substância; vai além do estilo e inclui conteúdo genérico, repetitivo, reciclado ou feito para 'gamar' a atenção.",
+   "value": "sem ponto de vista claro, perspectiva própria ou substância",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "news-linkedin-com-2026-how-linkedin-is-tackling-ai-slop",
+   "fonte_titulo": "How LinkedIn is Continuing to Tackle AI Slop (data do índice: 15/09/2026)",
+   "nivel": "A",
+   "url": "https://news.linkedin.com/2026/how-linkedin-is-tackling-ai-slop"
+  },
+  {
+   "id": "med.linkedin.video.pages",
+   "claim": "LinkedIn Páginas e Career Pages: vídeo de até 10 min e 5 GB; AVI, QuickTime e MOV deixaram de ser aceitos (Help atualizado há ~4 anos, acesso 2026-12-03). Difere dos 15 min do desktop para membros.",
+   "value": "10 min; 5 GB (Páginas)",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "linkedin-com-help-linkedin-answer-a1311816",
+   "fonte_titulo": "Video specifications for your LinkedIn Pages and Career Pages | LinkedIn Help (Last updated: 4 years ago)",
+   "nivel": "A",
+   "url": "https://www.linkedin.com/help/linkedin/answer/a1311816"
+  },
+  {
+   "id": "hn.show.supabase.beta-opening-comment",
+   "claim": "Na thread ‘Supabase Beta: Auth, SQL Editor, Benchmarks’ (03/12/2020), o comentário de abertura do fundador começa com uma frase seca sobre o que o produto é: ‘Hey HN, Supabase is an open source Firebase alternative. We're building the features of Firebase using enterprise-grade open source tools.’",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "news-ycombinator-com-item-id-25289254",
+   "fonte_titulo": "Comentário de kiwicopple na thread ‘Supabase Beta: Auth, SQL Editor, Benchmarks’ (03/12/2020) | Hacker News",
+   "nivel": "A",
+   "url": "https://news.ycombinator.com/item?id=25289254"
+  },
+  {
+   "id": "tool.vhs.set-size",
+   "claim": "`Set Width`/`Set Height` definem o terminal em pixels (tutorial: 1200 e 600; outros exemplos: 300 e 1000). `Set Columns` (ex.: 100) e `Set Rows` (ex.: 40) definem em células e não se combinam com o Width/Height correspondente.",
+   "value": "Width/Height em px; Columns/Rows em células",
+   "tipo": "codigo-aberto",
+   "confianca": "alta",
+   "fonte": "raw-githubusercontent-com-charmbracelet-vhs-main-readme-md",
+   "fonte_titulo": "charmbracelet/vhs — README (branch main)",
+   "nivel": "A",
+   "url": "https://raw.githubusercontent.com/charmbracelet/vhs/main/README.md"
+  },
+  {
+   "id": "tool.vhs.output-formats",
+   "claim": "O comando Output do VHS aceita GIF (`Output out.gif`), MP4 (`Output out.mp4`), WebM (`Output out.webm`) e uma pasta de frames PNG (`Output frames/`). Um mesmo .tape pode ter várias linhas Output e todas são renderizadas.",
+   "value": "GIF, MP4, WebM, PNG (sequência)",
+   "tipo": "codigo-aberto",
+   "confianca": "alta",
+   "fonte": "raw-githubusercontent-com-charmbracelet-vhs-main-readme-md",
+   "fonte_titulo": "charmbracelet/vhs — README (branch main)",
+   "nivel": "A",
+   "url": "https://raw.githubusercontent.com/charmbracelet/vhs/main/README.md"
+  },
+  {
+   "id": "tool.vhs.set-appearance",
+   "claim": "`Set Theme \"Catppuccin Frappe\"` (tema embutido, ou JSON com as 16 cores base + foreground/background; lista em `vhs themes`); `Set Padding` e `Set Margin` em px; `Set MarginFill \"#6B50FF\"` (cor/arquivo); `Set BorderRadius 10`; `Set WindowBar` (Colorful, ColorfulRight, Rings, RingsRight).",
+   "value": "Theme, Padding, Margin, MarginFill, BorderRadius, WindowBar",
+   "tipo": "codigo-aberto",
+   "confianca": "alta",
+   "fonte": "raw-githubusercontent-com-charmbracelet-vhs-main-readme-md",
+   "fonte_titulo": "charmbracelet/vhs — README (branch main)",
+   "nivel": "A",
+   "url": "https://raw.githubusercontent.com/charmbracelet/vhs/main/README.md"
+  },
+  {
+   "id": "cmp.autoral.foto-autorizacao",
+   "claim": "Lei nº 9.610/1998 (Direitos Autorais), art. 7º, VII, e art. 29: obras fotográficas são protegidas e a utilização depende de autorização prévia e expressa do autor, por quaisquer modalidades; a proteção patrimonial dura 70 anos (art. 44). Usar foto de terceiro sem licença não é automaticamente livre. Lei em vigor.",
+   "value": "foto = obra protegida; autorização prévia e expressa",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "planalto-gov-br-ccivil-03-leis-l9610-htm",
+   "fonte_titulo": "Lei nº 9.610, de 19 de fevereiro de 1998 — Lei de Direitos Autorais (texto compilado)",
+   "nivel": "A",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/l9610.htm"
+  },
+  {
+   "id": "med.postel.nov2026-midia-69pct",
+   "claim": "Em 2–29 nov/2026, 69% dos 61 posts virais de fundadores no X tinham foto ou vídeo (23% vídeo).",
+   "value": "69%",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "postel-app-viral-ai",
+   "fonte_titulo": "Viral AI Posts on X: What's Working Right Now",
+   "nivel": "B",
+   "url": "https://www.postel.app/viral/ai"
+  },
+  {
+   "id": "hook.postel.coorte-ia-nov2026",
+   "claim": "Nos 217 posts virais de IA no X (26 out–22 nov/2026), 31% abriram com número, 66% tinham foto ou vídeo e a mediana foi de 277 caracteres: padrão parecido com o dos virais de fundadores.",
+   "value": "31% número; 66% mídia; mediana 277",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "postel-app-viral-ai",
+   "fonte_titulo": "Viral AI Posts on X: What's Working Right Now",
+   "nivel": "B",
+   "url": "https://www.postel.app/viral/ai"
+  }
+ ]
+}

@@ -178,7 +178,7 @@ injeção de prompts, auditoria de lacunas e revisão adversarial) e guardou só
 - **Verificação adversarial independente:** 184 afirmações centrais (limites, políticas, correções, canais, expectativas,
   conformidade) foram relidas na fonte primária por 3 ou mais verificadores cada: 495 confirmações, 77 parciais e 3 refutações,
   todas corrigidas na base (ex.: existe um Show HN do Excalidraw; o Bluesky aceita até 10 imagens por post desde jun/2026).
-- **A pesquisa corrigiu o manual:** 46 afirmações corrigidas, 9 refutadas, 337 parcialmente confirmadas e 177 que **não
+- **A pesquisa corrigiu o manual:** 46 afirmações corrigidas, 9 refutadas, 337 parcialmente confirmadas e 178 que **não
   foi possível verificar** (marcadas como tal). Veja `python scripts/ad.py kb corrections`. Exemplos:
   - o **360Brew** é um modelo de pesquisa de jan/2025 (base Mixtral 8x22), não o feed de 2026, e o VP de Engenharia do
     LinkedIn respondeu em 14/04/2026 que ele não é usado no ranking (foi um teste encerrado);

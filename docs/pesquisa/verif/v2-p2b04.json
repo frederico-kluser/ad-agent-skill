@@ -1,0 +1,156 @@
+{
+  "verificador": "V2-P2B04",
+  "pass": 2,
+  "batch": 4,
+  "registros": [
+    {
+      "id": "img.openrouter.flux2-family-cost-q32a",
+      "veredito": "confirmada",
+      "evidencia": "black-forest-labs/flux.2-flex listed $0.06 per megapixel and billed us $0.05 for a one-megapixel image.",
+      "metodo": "web_fetch",
+      "url_lida": "https://openrouter.ai/blog/insights/image-generation-models-compared",
+      "nota": "Tabela: '| black-forest-labs/flux.2-klein-4b | $0.0140 | 1024x1024 | JPEG | megapixel |', '| black-forest-labs/flux.2-pro | $0.0300 | ... | megapixel |', flex $0.0500, max $0.0700 - as quatro linhas batem. A data 2026-09-18 e o datePublished do post (precos medidos em 11/09/2026)."
+    },
+    {
+      "id": "img.openrouter.gpt-image-2-cost-q32a",
+      "veredito": "confirmada",
+      "evidencia": "It billed $0.006 on a short prompt and $0.0135 on a longer one, which made it the cheapest model we measured",
+      "metodo": "web_fetch",
+      "url_lida": "https://openrouter.ai/blog/insights/image-generation-models-compared",
+      "nota": "Linha '| openai/gpt-image-2 | $0.0060 | 1024x1024 | PNG | token |'; quality: unset 196 tokens/$0.0060, low igual, high 7.024/$0.2108; 'the quality setting moved the same image from $0.006 to $0.211'. O 'so o quality' e forte: o proprio post diz que o comprimento do prompt tambem muda a conta no modelo por token (0,006 -> 0,0135)."
+    },
+    {
+      "id": "img.openrouter.gemini-image-costs-q32a",
+      "veredito": "confirmada",
+      "evidencia": "| google/gemini-3.1-flash-image | $0.0672 | 1024x1024 | PNG | token |",
+      "metodo": "web_fetch",
+      "url_lida": "https://openrouter.ai/blog/insights/image-generation-models-compared",
+      "nota": "Ultima linha: '| google/gemini-3-pro-image | $0.1344 | 1024x1024 | PNG | token |' - o maior valor das 20 linhas ('One image at default settings billed between $0.006 and $0.134')."
+    },
+    {
+      "id": "img.openrouter.recraft-v4-1-cost-q32a",
+      "veredito": "confirmada",
+      "evidencia": "| recraft/recraft-v4.1 | $0.0350 | 1024x1024 | WebP | image |",
+      "metodo": "web_fetch",
+      "url_lida": "https://openrouter.ai/blog/insights/image-generation-models-compared",
+      "nota": "Variante: '| recraft/recraft-v4.1-vector | $0.0800 | vector | SVG | image |'; texto: 'Sourceful and Recraft returned WebP, and Recraft's vector model returned SVG'."
+    },
+    {
+      "id": "img.openrouter.seed-n-support",
+      "veredito": "confirmada",
+      "evidencia": "n, the number of images you get back from one call, is capped at 1 on FLUX.2, Gemini, Grok, Riverflow, and MAI. seed does not exist on Gemini, Grok, OpenAI, Riverflow, Recraft, or MAI.",
+      "metodo": "web_fetch",
+      "url_lida": "https://openrouter.ai/blog/insights/image-generation-models-compared",
+      "nota": "'Where it exists on FLUX.2 Klein, the same seed reproduced the image byte for byte.' A tabela de parametros repete 'seed: no' para Gemini, Grok, OpenAI, Recraft, Riverflow e MAI."
+    },
+    {
+      "id": "img.openrouter.billing-units-usage-cost-q32a",
+      "veredito": "confirmada",
+      "evidencia": "Your prompt length changes your bill on the per-token models, since openai/gpt-image-2 billed $0.006 on the one-line prompt earlier and $0.0135 on this longer one.",
+      "metodo": "urllib",
+      "url_lida": "https://openrouter.ai/benchmarks/media/images ; https://openrouter.ai/blog/insights/image-generation-models-compared",
+      "nota": "Unidades confirmadas ('Some endpoints bill per image, some per megapixel, and some per token'), custo faturado difere do listado e a pratica e ler usage.cost. O trio do Nano Banana 2.1 esta no JSON embutido da galeria: costUsd 0.035349 (full-glass), 0.040395 (times-square) e 0.038817 (portraits) - ~0,035, ~0,040 e ~0,038 em tres prompts."
+    },
+    {
+      "id": "img.openrouter.seedream-5-cost-q32a",
+      "veredito": "confirmada",
+      "evidencia": "| bytedance-seed/seedream-5-0-pro | $0.0900 | 2048x2048 | JPEG | image |",
+      "metodo": "web_fetch",
+      "url_lida": "https://openrouter.ai/blog/insights/image-generation-models-compared ; https://openrouter.ai/benchmarks/media/images",
+      "nota": "Lite: '| bytedance-seed/seedream-5-0-lite | $0.0350 | 2048x2048 | JPEG | image |'. Na galeria do prompt 'Full wine glass', o registro 'ByteDance Seed: Seedream 5.0 Pro' tem costUsd 0.09 e durationMs 123609 (123,6 s ~ 124 s)."
+    },
+    {
+      "id": "visual.nng.relevant-real-images",
+      "veredito": "parcial",
+      "evidencia": "Users pay close attention to photos and other images that contain relevant information but ignore fluffy pictures used to “jazz up” web pages.",
+      "valor_correto": "Confirmado o achado de eyetracking (fotos com informacao relevante, produtos e pessoas reais; decorativas e stock de modelos genericos ignoradas) e as datas: datePublished 2010-11-01, dateModified 2026-08-13. Falta a ultima frase: nada na pagina sustenta que o NN/g leia 'enquadramento ruim e postura relaxada' como sinal de foto real - 'framing' e 'posture' tem 0 ocorrencias no HTML (126.874 chars); o texto cita 'the degree of student slouch' justamente para dizer que o usuario nao esta ali para julga-la, e trata a foto como filler.",
+      "metodo": "urllib",
+      "url_lida": "https://www.nngroup.com/articles/photos-as-web-content",
+      "nota": "Artigo: 'Some types of pictures are completely ignored... Other types of pictures are treated as important content and scrutinized. Photos of products and real people (as opposed to stock photos of models) often fall into this category.' Datas lidas no JSON-LD do HTML bruto."
+    },
+    {
+      "id": "proof.primeira-mao.nao-inimitavel",
+      "veredito": "parcial",
+      "evidencia": "However, such language is equally likely to be produced by AI language models.",
+      "valor_correto": "A fonte sustenta a primeira metade: mencoes a familia e vivencias e pronomes de 1a pessoa sao 'equally likely' em texto de IA e nao provam autoria humana. A parte normativa ('o valor esta em ser verificavel pelo leitor: commit, link, numero' e 'nem prova de autoria humana') nao e achado do estudo nem consta desta fonte: e recomendacao de redacao.",
+      "metodo": "web_fetch",
+      "url_lida": "https://news.cornell.edu/stories/2023/03/ai-or-human-written-language-assumptions-mislead",
+      "nota": "Comunicado do Cornell Chronicle (Tom Fleischman) sobre Jakesch, Hancock & Naaman, PNAS, 7/03/2023; 4.600 participantes e 7.600 'verbal self-presentations'."
+    },
+    {
+      "id": "ai.pnas2023.mais-humano-que-humano",
+      "veredito": "confirmada",
+      "evidencia": "AI can exploit people’s heuristics to produce text that people more reliably rate as human-written than actual human-written text.",
+      "metodo": "web_fetch",
+      "url_lida": "https://news.cornell.edu/stories/2023/03/ai-or-human-written-language-assumptions-mislead",
+      "nota": "Imediatamente antes: 'People cited mentions of family and life experiences, as well as the use of first-person pronouns, as evidence of human language. However, such language is equally likely to be produced by AI language models.' A frase dos tres experimentos e: 'In three pre-registered validation experiments...'"
+    },
+    {
+      "id": "ai.pnas2023.deteccao-acaso",
+      "veredito": "confirmada",
+      "evidencia": "proficiency at detecting AI-generated language was generally a toss-up across the board, people were consistently influenced by the same verbal cues, leading to the same flawed judgments",
+      "metodo": "web_fetch",
+      "url_lida": "https://news.cornell.edu/stories/2023/03/ai-or-human-written-language-assumptions-mislead ; http://www.mornaaman.com",
+      "nota": "A URL do brief (mornaaman.com) nao contem 'toss-up'; o trecho, o erro simetrico ('erroneously assuming that mentions of personal experiences and the use of “I” pronouns indicated human authors. They also thought that convoluted phrasing was AI-generated') e a data estao no comunicado da Cornell, que a propria claim nomeia ('published March 7')."
+    },
+    {
+      "id": "ai.naaman.afiliacao-pnas",
+      "veredito": "confirmada",
+      "evidencia": "Human Heuristics for AI-Generated Language Are Flawed ... Proceedings of the National Academy of Sciences (PNAS). 2023.",
+      "metodo": "web_fetch",
+      "url_lida": "http://www.mornaaman.com ; https://news.cornell.edu/stories/2023/03/ai-or-human-written-language-assumptions-mislead",
+      "nota": "A home confirma 'Professor of Information Science, Cornell Tech' e a coautoria (Jakesch, Hancock, Naaman) do PNAS 2023. Os nomes exatos 'Jacobs Technion-Cornell Institute' e 'Cornell Ann S. Bowers College of Computing and Information Science' nao estao na home: vem do comunicado da Cornell."
+    },
+    {
+      "id": "paid.linkedin.cpl-benchmarks-q31c",
+      "veredito": "parcial",
+      "evidencia": "The weighted $202 sits at the 26th percentile. The advertiser in the middle of the market pays $376, nearly double.",
+      "valor_correto": "Bloco Metadata exato: $202 ponderado por gasto = percentil 26, mediana $376, p10 $109, p25 $196, p75 $658, p90 $1.340, e o n=88 e real (caption do HTML bruto: 'LinkedIn cost per lead, distribution across 88 advertisers, 2025'; o $202 cobre 138). Kiin: $164 conteudo e $343 demo exatos (kiin.co, 489 anunciantes). Ressalva: $292 nao e corte de Lead Gen Forms - no relatorio de LGF os EUA dao $210 (conteudo) e $376 (demo); $292 e a mediana por lead dos EUA no painel Kiin de 1.071 contas (secundario thegrowthsyndicate.com), populacao diferente.",
+      "metodo": "web_fetch",
+      "url_lida": "https://metadata.io/linkedin-ads-cost-b2b ; https://kiin.co/research/linkedin-lead-gen-forms-benchmarks ; https://www.thegrowthsyndicate.com/benchmark/linkedin-ads-cost-benchmarks",
+      "nota": "A claim agrega Metadata e Kiin sob uma unica fonte/url (metadata.io), que so contem as cifras da Metadata. O '88' da distribuicao some na extracao de texto e so aparece no caption do HTML (verificado com urllib)."
+    },
+    {
+      "id": "paid.linkedin.ctr-benchmarks-q31c",
+      "veredito": "parcial",
+      "evidencia": "Click-through rate is 0.67% and 5.9% of clicks convert. Across 138 advertisers, 2025.",
+      "valor_correto": "0,67% (ponderado por gasto, 138 anunciantes, 2025) exato; 0,96% (qualquer clique) e 0,23% (clique em landing page) sao as medianas Kiin confirmadas; 0,42% e a mediana ZenABM de imagem unica, publicada em 2026-02-16. Erro de populacao: a ZenABM declara '2,828 ads across 211 companies', nao '7 empresas' (um secundario, runwithfoxes.com, fala em 'seven B2B software companies' para o corte por formato).",
+      "metodo": "web_fetch",
+      "url_lida": "https://metadata.io/linkedin-ads-cost-b2b ; https://zenabm.com/blog/linkedin-single-image-ads-benchmarks ; https://www.thegrowthsyndicate.com/benchmark/linkedin-ads-cost-benchmarks",
+      "nota": "ZenABM primario: 'Median CTR is 0.42%' e '2,828 ads across 211 companies and $5.5M in total spend'; a versao .md informa 'Published: 2026-02-16'. Kiin via TGS: 'the median account reaches 0.23%' e 'Counting every chargeable click, the median is 0.96%'."
+    },
+    {
+      "id": "paid.linkedin.metadata-format-cpl-q31c",
+      "veredito": "confirmada",
+      "evidencia": "Document ads, at $142 per lead against $200 for image and $265 for video. ... Conversation ads are the most expensive at $362.",
+      "metodo": "web_fetch",
+      "url_lida": "https://metadata.io/linkedin-ads-cost-b2b",
+      "nota": "Tabela de formato com os quatro valores exatos: Document $142, Image $200, Video $265, Conversation $362 (repetida em metadata.io/b2b-advertising-benchmarks)."
+    },
+    {
+      "id": "paid.linkedin.cpc-no-single-number-q31c",
+      "veredito": "parcial",
+      "evidencia": "A B2B lead from LinkedIn costs $202 on a spend-weighted basis, at $9.39 per click and $63.19 per thousand impressions.",
+      "valor_correto": "Os cinco valores conferem: $4,19 (mediana, qualquer clique, Kiin) e $17,54 (mediana, clique em landing page), com $21,68 so EUA; $9,39 (Metadata, ponderado por gasto, todos os formatos); EUR 5,98 (Dreamdata, 'CPC up from EUR 5.35 to EUR 5.98'); $13,23 (mediana ZenABM, imagem unica). Erro: a populacao ZenABM e 2.828 anuncios em 211 empresas, nao em 7.",
+      "metodo": "web_fetch",
+      "url_lida": "https://metadata.io/linkedin-ads-cost-b2b ; https://www.thegrowthsyndicate.com/benchmark/linkedin-ads-cost-benchmarks ; https://zenabm.com/blog/linkedin-single-image-ads-benchmarks",
+      "nota": "A tese (CPC depende da definicao; nao ha numero unico) e sustentada. So o $9,39 esta na pagina citada; os demais vem de Kiin, Dreamdata e ZenABM, e a claim os atribui corretamente pelos nomes."
+    },
+    {
+      "id": "paid.all.metadata-cpl-by-platform-q31c",
+      "veredito": "confirmada",
+      "evidencia": "Across 153 B2B advertisers and $57.6M of 2025 spend: LinkedIn costs $202 per lead at a 0.67% click-through rate, Facebook $145, Instagram $138 and Google Ads $524.",
+      "metodo": "web_fetch",
+      "url_lida": "https://metadata.io/b2b-advertising-benchmarks",
+      "nota": "Tabela por canal: LinkedIn n=138 (CTR 0,67%, CPL $202), Facebook n=71 ($145), Instagram n=49 ($138), Google Ads n=56 ($524); '153 B2B advertisers... $57.6M... 211,000 leads'."
+    },
+    {
+      "id": "paid.linkedin.metadata-method-conflict-q31c",
+      "veredito": "confirmada",
+      "evidencia": "Figures are spend-weighted aggregates, not averages of advertiser averages. A cut is published only with at least 5 advertisers, $50,000 of spend, and no single advertiser above half of it.",
+      "metodo": "web_fetch",
+      "url_lida": "https://metadata.io/b2b-advertising-benchmarks ; https://metadata.io/linkedin-ads-cost-b2b",
+      "nota": "Tambem: 'Cuts that fail those thresholds are absent rather than zeroed', 'anonymized dataset, 111 published cuts, CC BY 4.0' e 'Every figure is a spend-weighted aggregate across advertisers who ran LinkedIn in 2025'. 'Vende plataforma de midia paga B2B' e inferencia sustentada pelo proprio site, nao um numero. Nuance: o artigo de CTR da Metadata descreve a mesma linha de LinkedIn como medianas (apontado pelo TGS), o que conflita com 'toda cifra e ponderada por gasto'."
+    }
+  ]
+}

@@ -1,0 +1,214 @@
+{
+ "pass": 2,
+ "batch": 19,
+ "total": 18,
+ "sources": [
+  "github-com-blader-humanizer",
+  "github-com-blader-humanizer-blob-main-readme-md",
+  "github-com-bluesky-social-atproto-discussions-4832",
+  "github-com-bluesky-social-social-app-blob-main-src-lib-api-index-ts",
+  "github-com-bluesky-social-social-app-blob-main-src-lib-constants-ts",
+  "github-com-bluesky-social-social-app-blob-main-src-view-com-composer-composer-ts",
+  "github-com-charmbracelet-vhs"
+ ],
+ "items": [
+  {
+   "id": "tool.vhs.wait",
+   "claim": "No VHS, `Wait` espera uma expressão regular aparecer na tela; `Wait+Line` e `Wait+Screen` limitam o escopo e `@10ms` ajusta o intervalo de checagem. O timeout padrão é 15 s. Em vez de um Sleep fixo depois de um comando longo, use `Wait+Line /[$#%>][ ]*$/` (prompt do shell voltou).",
+   "value": "Wait+Line /[$#%>][ ]*$/ (timeout 15 s)",
+   "tipo": "codigo-aberto",
+   "confianca": "alta",
+   "fonte": "github-com-charmbracelet-vhs",
+   "fonte_titulo": "charmbracelet/vhs — página do repositório no GitHub (README renderizado)",
+   "nivel": "A",
+   "url": "https://github.com/charmbracelet/vhs"
+  },
+  {
+   "id": "tool.vhs.fontsize-46-example",
+   "claim": "O '~46 px' do manual vem do tutorial oficial do VHS: terminal de 1200x600 com `Set FontSize 46`. É só valor de exemplo; os outros exemplos do README usam `Set FontSize` 10, 20 e 40. O README não prescreve um tamanho ideal de fonte.",
+   "value": "Set FontSize 46 (exemplo; outros: 10, 20, 40)",
+   "tipo": "codigo-aberto",
+   "confianca": "alta",
+   "fonte": "github-com-charmbracelet-vhs",
+   "fonte_titulo": "charmbracelet/vhs — página do repositório no GitHub (README renderizado)",
+   "nivel": "A",
+   "url": "https://github.com/charmbracelet/vhs"
+  },
+  {
+   "id": "tool.vhs.set-timing",
+   "claim": "`Set TypingSpeed` (atraso por tecla; exemplos 500ms, 1s, 0.1 = 100 ms), sobrescrevível com `Type@500ms \"texto\"`; `Set PlaybackSpeed` (0.5 = 2× mais lento; 1.0 normal, o padrão; 2.0 = 2× mais rápido); `Set Framerate 60`; `Set LoopOffset 5` ou `50%` (frame inicial do loop do GIF).",
+   "value": "TypingSpeed, PlaybackSpeed (padrão 1.0), Framerate, LoopOffset",
+   "tipo": "codigo-aberto",
+   "confianca": "alta",
+   "fonte": "github-com-charmbracelet-vhs",
+   "fonte_titulo": "charmbracelet/vhs — página do repositório no GitHub (README renderizado)",
+   "nivel": "A",
+   "url": "https://github.com/charmbracelet/vhs"
+  },
+  {
+   "id": "tool.vhs.overview",
+   "claim": "O VHS (Charm) descreve a gravação do terminal como código: um arquivo .tape de texto (versionável no Git) roda com `vhs demo.tape`. O README o apresenta como 'Write terminal GIFs as code for integration testing and demoing your CLI tools'.",
+   "value": "vhs demo.tape",
+   "tipo": "codigo-aberto",
+   "confianca": "alta",
+   "fonte": "github-com-charmbracelet-vhs",
+   "fonte_titulo": "charmbracelet/vhs — página do repositório no GitHub (README renderizado)",
+   "nivel": "A",
+   "url": "https://github.com/charmbracelet/vhs"
+  },
+  {
+   "id": "tool.vhs.install",
+   "claim": "Instalação do VHS pelo README: macOS/Linux `brew install vhs`; Arch `pacman -S vhs`; Nix `nix-env -iA nixpkgs.vhs`; Windows `scoop install vhs`. Também há imagem Docker com as dependências incluídas. Depois: `vhs demo.tape`.",
+   "value": "brew | pacman | nix-env | scoop | Docker",
+   "tipo": "codigo-aberto",
+   "confianca": "alta",
+   "fonte": "github-com-charmbracelet-vhs",
+   "fonte_titulo": "charmbracelet/vhs — página do repositório no GitHub (README renderizado)",
+   "nivel": "A",
+   "url": "https://github.com/charmbracelet/vhs"
+  },
+  {
+   "id": "bsky.thread.reply-ref",
+   "claim": "Fios no Bluesky são posts encadeados por resposta: o schema app.bsky.feed.post define #replyRef e o composer oficial trabalha com fios (thread.posts).",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "github-com-bluesky-social-social-app-blob-main-src-view-com-composer-composer-ts",
+   "fonte_titulo": "social-app: src/view/com/composer/Composer.tsx",
+   "nivel": "A",
+   "url": "https://github.com/bluesky-social/social-app/blob/main/src/view/com/composer/Composer.tsx"
+  },
+  {
+   "id": "bsky.alt.fits-x-1000",
+   "claim": "Um alt text de até 1.000 caracteres cabe no limite de 2.000 do app do Bluesky. Para a imagem única nas duas redes, o lado Bluesky está confirmado; o limite de 1.000 do X está fora do escopo de Q8 (Q28).",
+   "value": "<=1000 cabe em 2000",
+   "tipo": "codigo-aberto",
+   "confianca": "moderada",
+   "fonte": "github-com-bluesky-social-social-app-blob-main-src-lib-constants-ts",
+   "fonte_titulo": "social-app: src/lib/constants.ts (branch main)",
+   "nivel": "A",
+   "url": "https://github.com/bluesky-social/social-app/blob/main/src/lib/constants.ts"
+  },
+  {
+   "id": "bsky.links.client-shortening",
+   "claim": "O cliente oficial reescreve o texto antes de gravar (shortenLinks): troca a URL por host + até 13 caracteres de caminho/query/hash + '...' quando esse trecho passa de 15, e guarda a URL completa na facet #link. Via API, sem encurtar o texto, a URL inteira conta nos 300 graphemes.",
+   "value": "host + 13 caracteres + '...'",
+   "tipo": "codigo-aberto",
+   "confianca": "moderada",
+   "fonte": "github-com-bluesky-social-social-app-blob-main-src-lib-api-index-ts",
+   "fonte_titulo": "social-app: src/lib/api/index.ts (criação de post, embeds de imagem/galeria/vídeo)",
+   "nivel": "A",
+   "url": "https://github.com/bluesky-social/social-app/blob/main/src/lib/api/index.ts"
+  },
+  {
+   "id": "med.all.crop-recompress",
+   "claim": "Recorte: o Help do X só garante foto única inteira entre 3:4 e 2:1; o cliente do Bluesky redimensiona/comprime para caber em 4000 px e 2.000.000 bytes. Acima do limite, as docs lidas descrevem limite/validação (X: 'photos can be up to 5MB'), não 'recompressão agressiva'.",
+   "value": "X sem corte 3:4–2:1; Bluesky 4000 px/2000000 bytes",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "github-com-bluesky-social-atproto-discussions-4832",
+   "fonte_titulo": "Increasing Bluesky Post Image Size Limit (Discussion #4832, Dev Announcements)",
+   "nivel": "A",
+   "url": "https://github.com/bluesky-social/atproto/discussions/4832"
+  },
+  {
+   "id": "ai.humanizer.label-not-in-readme",
+   "claim": "A hierarquia se confirma no README (os 5 primeiros dos 26 padrões são os 'most common signs' e são editados 'on one sighting'), mas 'armadilhas retóricas de morte instantânea' e 'vícios primários' são termos do manual: o README não os usa.",
+   "value": "",
+   "tipo": "codigo-aberto",
+   "confianca": "alta",
+   "fonte": "github-com-blader-humanizer-blob-main-readme-md",
+   "fonte_titulo": "humanizer/README.md at main · blader/humanizer",
+   "nivel": "A",
+   "url": "https://github.com/blader/humanizer/blob/main/README.md"
+  },
+  {
+   "id": "ai.humanizer.not-for-detectors",
+   "claim": "O README declara que o Humanizer 'edits for human readers. It does not try to get past AI detectors, and detectors still flag most of its output'. A Wikipédia EN diz que detectores têm taxas de erro não triviais e cita um estudo de 2025 em que humanos não distinguiram texto de LLM melhor que o acaso.",
+   "value": "não tenta passar por detectores",
+   "tipo": "codigo-aberto",
+   "confianca": "alta",
+   "fonte": "github-com-blader-humanizer-blob-main-readme-md",
+   "fonte_titulo": "humanizer/README.md at main · blader/humanizer",
+   "nivel": "A",
+   "url": "https://github.com/blader/humanizer/blob/main/README.md"
+  },
+  {
+   "id": "ai.pattern.not-x-but-y.pt-adaptation",
+   "claim": "O padrão está no README #1 ('It's not just a feature, it's a shift.'), mas 'Não é apenas uma biblioteca, é uma mudança de paradigma' é adaptação do manual, sem ocorrência literal na fonte. Equivalentes PT na Wikipédia PT: 'não apenas... mas...', 'não é só..., é...', 'não é..., é...', 'nem..., nem..., apenas...'.",
+   "value": "não apenas... mas... | não é só..., é... | não é..., é... | nem..., nem..., apenas...",
+   "tipo": "codigo-aberto",
+   "confianca": "moderada",
+   "fonte": "github-com-blader-humanizer-blob-main-readme-md",
+   "fonte_titulo": "humanizer/README.md at main · blader/humanizer",
+   "nivel": "A",
+   "url": "https://github.com/blader/humanizer/blob/main/README.md"
+  },
+  {
+   "id": "ai.humanizer.catalog-names",
+   "claim": "Catálogo do README (#1 a #26), do mais forte ao mais fraco: #1 Not X but Y, #2 fechos de uma linha e fragmentos, #3 ditados que soam profundos, #4 abertura encenada, #5 argumentar contra ninguém; #8, #9, #10, #11 e #21 são 'weak alone'. Lista completa em value.",
+   "value": "1 Not X but Y; 2 fechos de uma linha e fragmentos dramáticos; 3 ditados que soam profundos; 4 abertura encenada antes do ponto; 5 argumentar contra ninguém; 6 tríades forçadas; 7 aberturas de frase repetidas; 8 travessões como conector universal (weak alone); 9 qualificadores empilhados (weak alone); 10 pares hifenizados em todo lugar (weak alone); 11 voz passiva e sujeito ausente (weak alone); 12 palavras de IA superusadas; 13 significância inflada; 14 conexão ou associação vaga; 15 frases em -ing rasas; 16 linguagem de vendas; 17 autoridade emprestada; 18 evitar is/are/has; 19 negrito como decoração; 20 títulos decorativos; 21 aspas curvas (weak alone); 22 resíduo de chatbot; 23 avisos de limite de conhecimento e palpites; 24 título repetido na primeira frase; 25 escrever sobre o documento em vez do assunto; 26 reexplicar o que o leitor já sabe",
+   "tipo": "codigo-aberto",
+   "confianca": "alta",
+   "fonte": "github-com-blader-humanizer-blob-main-readme-md",
+   "fonte_titulo": "humanizer/README.md at main · blader/humanizer",
+   "nivel": "A",
+   "url": "https://github.com/blader/humanizer/blob/main/README.md"
+  },
+  {
+   "id": "ai.pattern.staged-openers.aqui-vai-a-verdade",
+   "claim": "O README exemplifica a abertura encenada com 'Here's the thing.' (≈ 'O ponto é este.'), 'Honestly?' e 'The hard part is...'; 'Here's the truth' ('Aqui vai a verdade:') não aparece na fonte lida: tratar 'Aqui vai a verdade:' como adaptação do manual.",
+   "value": "Here's the thing.",
+   "tipo": "codigo-aberto",
+   "confianca": "moderada",
+   "fonte": "github-com-blader-humanizer-blob-main-readme-md",
+   "fonte_titulo": "humanizer/README.md at main · blader/humanizer",
+   "nivel": "A",
+   "url": "https://github.com/blader/humanizer/blob/main/README.md"
+  },
+  {
+   "id": "ai.humanizer.catalog-26-top5-on-sight",
+   "claim": "O README do blader/humanizer (branch main, lido em 2026-12-03) cataloga 26 padrões numerados do mais forte e comum ao mais fraco e reescreve qualquer um dos 5 primeiros 'on one sighting' (à primeira ocorrência); eles são os 'most common signs' de escrita de IA.",
+   "value": "26 padrões; 5 primeiros à primeira ocorrência",
+   "tipo": "codigo-aberto",
+   "confianca": "alta",
+   "fonte": "github-com-blader-humanizer-blob-main-readme-md",
+   "fonte_titulo": "humanizer/README.md at main · blader/humanizer",
+   "nivel": "A",
+   "url": "https://github.com/blader/humanizer/blob/main/README.md"
+  },
+  {
+   "id": "ai.pattern.dramatic-closers.sem-atalhos",
+   "claim": "O README cita 'No prior. No nostalgia.' como fragmento dramático; 'Sem nostalgia' corresponde a 'No nostalgia', mas 'Sem atalhos' ('No shortcuts') não aparece na fonte lida: tratar 'Sem atalhos. Sem nostalgia.' como adaptação parcial do manual.",
+   "value": "No prior. No nostalgia.",
+   "tipo": "codigo-aberto",
+   "confianca": "moderada",
+   "fonte": "github-com-blader-humanizer-blob-main-readme-md",
+   "fonte_titulo": "humanizer/README.md at main · blader/humanizer",
+   "nivel": "A",
+   "url": "https://github.com/blader/humanizer/blob/main/README.md"
+  },
+  {
+   "id": "fmt.emoji.bullets-decorative-headings",
+   "claim": "blader/humanizer #20 (títulos decorativos) manda usar sentence case e remover emojis e setas ('🚀 Launch Phase:'); #19 manda remover o negrito decorativo. A Wikipedia lista emoji no início de títulos ou itens de lista, listas verticais com cabeçalho em linha e excesso de negrito.",
+   "value": "",
+   "tipo": "codigo-aberto",
+   "confianca": "moderada",
+   "fonte": "github-com-blader-humanizer",
+   "fonte_titulo": "blader/humanizer (README)",
+   "nivel": "A",
+   "url": "https://github.com/blader/humanizer"
+  },
+  {
+   "id": "fmt.triads.forced-triads",
+   "claim": "O blader/humanizer lista 'Forced triads' (#6: 'innovation, inspiration, and insights'; três exemplos mais uma lição) e manda usar o número de itens que o sentido pede. A Wikipedia diz que LLMs a usam em excesso para parecer mais completos, e que o sinal é mais forte onde ninguém acrescentaria floreios.",
+   "value": "",
+   "tipo": "codigo-aberto",
+   "confianca": "moderada",
+   "fonte": "github-com-blader-humanizer",
+   "fonte_titulo": "blader/humanizer (README)",
+   "nivel": "A",
+   "url": "https://github.com/blader/humanizer"
+  }
+ ]
+}

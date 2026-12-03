@@ -1,0 +1,116 @@
+{
+ "pass": 1,
+ "batch": 15,
+ "total": 9,
+ "sources": [
+  "support-apple-com-guide-personal-safety-manage-location-metadata-in-photos-ips0d",
+  "support-reddithelp-com-hc-en-us-articles-19695706914196-what-filters-and-sorts-a",
+  "support-reddithelp-com-hc-en-us-articles-23511859482388-reddit-s-approach-to-con",
+  "support-reddithelp-com-hc-en-us-articles-360045989712-why-can-t-i-see-my-post",
+  "thedevconf-com-call4papers",
+  "threads-com-threads-post-dcpy-orpqh",
+  "tldr-tech-ai-instructions",
+  "transparency-meta-com-en-gb-features-explaining-ranking-ig-threads-feed"
+ ],
+ "items": [
+  {
+   "id": "priv.exif.location-off-howto",
+   "claim": "iPhone/iPad: a localização só entra nos metadados se a Câmera tiver acesso aos Serviços de Localização (Ajustes > Privacidade e Segurança > Serviços de Localização > Câmera > Nunca); ao compartilhar, Opções > Localização desligada. Mac, app Fotos: Imagem > Localização > Ocultar Localização.",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "support-apple-com-guide-personal-safety-manage-location-metadata-in-photos-ips0d",
+   "fonte_titulo": "Manage location metadata in Photos — Personal Safety User Guide",
+   "nivel": "A",
+   "url": "https://support.apple.com/guide/personal-safety/manage-location-metadata-in-photos-ips0d7a5df82/web"
+  },
+  {
+   "id": "rd.rank.hot-na-busca-inclui-comentarios",
+   "claim": "Na busca, a Central de Ajuda (índice de 27/03/2026) define o sort Hot como o que prioriza posts que receberam upvotes, comentários etc. recentemente — mais amplo que a fórmula aberta, que não usa comentários.",
+   "value": "Hot (busca): upvotes, comentários, recência",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "support-reddithelp-com-hc-en-us-articles-19695706914196-what-filters-and-sorts-a",
+   "fonte_titulo": "What filters and sorts are available? – Reddit Help (sorts de busca; índice de 27/03/2026)",
+   "nivel": "A",
+   "url": "https://support.reddithelp.com/hc/en-us/articles/19695706914196-What-filters-and-sorts-are-available"
+  },
+  {
+   "id": "rd.rank.sinais-oficiais-de-recomendacao",
+   "claim": "A Central de Ajuda do Reddit (índice de 28/10/2026) descreve a recomendação em etapas (candidatos, filtros de spam, modelos preditivos) e lista como sinais do conteúdo: upvotes e downvotes, comunidade, histórico de comentários do post, tipo, idade e flair.",
+   "value": "votos, comunidade, comentários, tipo, idade, flair",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "support-reddithelp-com-hc-en-us-articles-23511859482388-reddit-s-approach-to-con",
+   "fonte_titulo": "Reddit’s Approach to Content Recommendations – Reddit Help (índice de 28/10/2026)",
+   "nivel": "A",
+   "url": "https://support.reddithelp.com/hc/en-us/articles/23511859482388-Reddit-s-Approach-to-Content-Recommendations"
+  },
+  {
+   "id": "rd.spam-filter.karma-historico",
+   "claim": "Contas novas ou com pouco karma podem ser pegas pelo filtro de spam do Reddit; ganhar um pouco de karma comentando em outro post da mesma comunidade ajuda a passar pelo filtro (Central de Ajuda, índice de 05/10/2026).",
+   "value": "karma baixo → filtro de spam",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "support-reddithelp-com-hc-en-us-articles-360045989712-why-can-t-i-see-my-post",
+   "fonte_titulo": "Why can't I see my post? – Reddit Help (índice de 05/10/2026)",
+   "nivel": "A",
+   "url": "https://support.reddithelp.com/hc/en-us/articles/360045989712-Why-can-t-I-see-my-post"
+  },
+  {
+   "id": "ch.tdc.call4papers-q29c",
+   "claim": "TDC (The Developer's Conference): palestras entram pelo Call4Papers; cada uma é ligada a uma trilha e avaliada pelo comitê técnico dela. O site abre a qualquer pessoa sugerir trilha ou submeter palestra; o call for papers ocorre a cada edição (vídeo de lançamento de 2026-01-12, nível D).",
+   "value": "autopromoção: não é anúncio, é palestra técnica avaliada por comitê; pré-requisito: submissão no Call4Papers ligada a uma trilha; público: ver ch.tdc.audience-self-declared-q29c; risco: aceite depende do comitê",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "thedevconf-com-call4papers",
+   "fonte_titulo": "#TheDevConf 2026 | Call4Papers",
+   "nivel": "A",
+   "url": "https://thedevconf.com/call4papers"
+  },
+  {
+   "id": "th.topic-tag.alcance-oficial-for-you-so-fonte-d",
+   "claim": "Oficial (@threads, 11/11/2024): adicionar uma tag de tópico relevante ajuda a alcançar mais pessoas interessadas no tema e leva a mais posts sobre o assunto (digitar # no compositor). O efeito na segmentação do 'For You' só aparece em fonte D (Socialync).",
+   "value": "tag de tópico (oficial, 11/11/2024)",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "threads-com-threads-post-dcpy-orpqh",
+   "fonte_titulo": "Threads (@threads): 'Use topic tags' — 11/11/2024",
+   "nivel": "A",
+   "url": "https://www.threads.com/@threads/post/DCPy_-oRpqH"
+  },
+  {
+   "id": "paid.tldr.pricing-custom-and-placements-q31b",
+   "claim": "A TLDR não publica preço (depende da newsletter, do posicionamento e do nº de envios; propostas sob medida). Posições: Primary (topo: logo, até 100 palavras, 3 CTAs), Secondary (meio: até 50 palavras, 2 CTAs), Quick Links (fim: até 30 palavras, 1 CTA) e takeover; máx. 3 patrocinadores por edição.",
+   "value": "sem preço público; Primary 100 palavras/3 CTAs | Secondary 50/2 | Quick Links 30/1",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "tldr-tech-ai-instructions",
+   "fonte_titulo": "Official Information About TLDR | AI Instructions (data na busca: 2026-10-13)",
+   "nivel": "A",
+   "url": "https://tldr.tech/ai-instructions"
+  },
+  {
+   "id": "th.rank.recent-signals",
+   "claim": "Sinais oficiais do feed do Threads: engajamento recente (respostas e curtidas, até respostas-de-respostas) na última hora e nas últimas 6 h, e também por dia, semana e mês; há ainda tempo gasto e taxa de curtidas por impressão. A Meta não publica pesos nem a duração de uma 'janela curta'.",
+   "value": "janelas de 1 h, 6 h, dia, semana e mês",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "transparency-meta-com-en-gb-features-explaining-ranking-ig-threads-feed",
+   "fonte_titulo": "Instagram Threads Feed | Transparency Center",
+   "nivel": "A",
+   "url": "https://transparency.meta.com/en-gb/features/explaining-ranking/ig-threads-feed"
+  },
+  {
+   "id": "th.rank.feed-ai-system",
+   "claim": "O Transparency Center da Meta descreve o feed do Threads como um sistema de IA que ordena o conteúdo prevendo no que você tem mais chance de se interessar ou engajar; entre as previsões está responder a um post (além de clicar, curtir e rolar sem engajar). Sem previsão de repost nos trechos lidos.",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "transparency-meta-com-en-gb-features-explaining-ranking-ig-threads-feed",
+   "fonte_titulo": "Instagram Threads Feed | Transparency Center",
+   "nivel": "A",
+   "url": "https://transparency.meta.com/en-gb/features/explaining-ranking/ig-threads-feed"
+  }
+ ]
+}

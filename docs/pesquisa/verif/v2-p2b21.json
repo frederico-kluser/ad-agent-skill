@@ -1,0 +1,114 @@
+{
+  "verificador": "V2-P2B21",
+  "pass": 2,
+  "batch": 21,
+  "registros": [
+    {
+      "id": "cmp.aiact.codigo-pratica-voluntario",
+      "veredito": "parcial",
+      "evidencia": "Adherence to the code of practice is voluntary. | Annex I provides an optional EU icon in three variants | publication of the code on 10 June 2026",
+      "valor_correto": "voluntário; Código publicado em 10/06/2026; Anexo I traz ícone UE opcional em três variantes para rótulos (deepfakes e texto)",
+      "metodo": "web_fetch",
+      "url_lida": "https://digital-strategy.ec.europa.eu/en/faqs/code-practice-transparency-ai-generated-content",
+      "nota": "A página de políticas citada só afirma que aderir ao código é voluntário. A data final (10/06/2026) e o ícone (três variantes, Anexo I) estão na FAQ do Código: o item os dava como não verificados."
+    },
+    {
+      "id": "cmp.aiact.art50-2-marcacao-provedores",
+      "veredito": "confirmada",
+      "evidencia": "AI-generated or manipulated content are marked in a machine-readable format and detectable as artificially generated or manipulated",
+      "metodo": "web_fetch",
+      "url_lida": "https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act",
+      "nota": "A frase completa começa 'providers of AI systems, including general-purpose AI systems, generating synthetic audio, image, video or text content...'; a mesma FAQ fala em marcas 'effective, reliable, robust and interoperable' e a Code FAQ acrescenta 'as far as technically feasible'. Carência: 'Providers of such systems must comply with those obligations only as from 2 December 2026' (só sistemas no mercado antes de 02/08/2026)."
+    },
+    {
+      "id": "cmp.aiact.escopo-sem-retroatividade-open-source",
+      "veredito": "confirmada",
+      "evidencia": "Content generated prior to 2 August 2026 does not need to be labelled retroactively.",
+      "metodo": "web_fetch",
+      "url_lida": "https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act",
+      "nota": "Open source: Guidelines C/2026/6005 §2.4.3 — 'providers and deployers of open-source AI systems within the scope of Article 50 AI Act still need to ensure compliance with their respective transparency obligations.' A atribuição à FLI (nível C) não foi lida; a substância confere com a fonte oficial."
+    },
+    {
+      "id": "cmp.aiact.deepfake-definicao-excecao-artistica",
+      "veredito": "confirmada",
+      "evidencia": "AI-generated or manipulated image, audio or video content that resembles existing persons, objects, places, entities or events and would falsely appear to a person to be authentic or truthful",
+      "metodo": "web_fetch",
+      "url_lida": "https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act",
+      "nota": "Exceção artística literal: 'the transparency obligation is limited to the disclosure of the deepfake content in an appropriate manner that does not hamper the display or enjoyment of the work.'"
+    },
+    {
+      "id": "cap.redaction.opaque-overlay",
+      "veredito": "confirmada",
+      "evidencia": "hide it with a solid-color overlay with 100% opacity. Don't rely on blurs, mosaic effects, or similar image-processing effects to obscure PII",
+      "metodo": "web_fetch",
+      "url_lida": "https://developers.google.com/style/images",
+      "nota": "Também literal: 'If you're exporting an image to a format that can include information on separate layers (for example, PDF or TIFF), flatten the image on export.' Rodapé: 'Last updated 2026-10-09 UTC'. A página trata de PII, não de segredos."
+    },
+    {
+      "id": "th.limit.text-attachment-10k",
+      "veredito": "confirmada",
+      "evidencia": "文字附件可支持您在帖子或回复中分享长文内容（不超过 10,000 字符） | 文字附件仅可附加到纯文字帖子中 | 包含投票的帖子暂不支持附加文字附件",
+      "metodo": "web_fetch",
+      "url_lida": "https://developers.facebook.com/documentation/threads/create-posts/text-attachments",
+      "nota": "Tradução: text_attachment em posts ou respostas, até 10.000 caracteres; só posts de texto; não com enquete. O link do anexo conta no limite de 5 se for diferente dos URLs do text (se repetido, conta uma vez)."
+    },
+    {
+      "id": "th.alt.alt-text-1000",
+      "veredito": "confirmada",
+      "evidencia": "alt_text的最大长度为 1000 个字符",
+      "metodo": "web_fetch",
+      "url_lida": "https://developers.facebook.com/docs/threads/reference/publishing",
+      "nota": "Campo descrito como texto de acessibilidade para imagem ou vídeo no post. A página fixa só o máximo de 1.000; 'transcrever o texto da captura' é boa prática, não regra da Meta."
+    },
+    {
+      "id": "th.topic.forbidden-chars",
+      "veredito": "confirmada",
+      "evidencia": "不支持以下字符： | 句号 (.) | & 符号",
+      "metodo": "web_fetch",
+      "url_lida": "https://developers.facebook.com/docs/threads/posts",
+      "nota": "É a lista do parâmetro topic_tag. Na seção de hashtags no texto, a mesma doc lista mais terminadores (espaço, @, !, ?, vírgula, ponto e vírgula, dois-pontos), então 'só esses dois' vale para a Topic Tag, não para hashtag no corpo."
+    },
+    {
+      "id": "th.links.link-attachment-text-only",
+      "veredito": "confirmada",
+      "evidencia": "此功能仅适用于纯文字帖，该功能不适用于图片帖、视频帖或轮播帖。",
+      "metodo": "web_fetch",
+      "url_lida": "https://developers.facebook.com/docs/threads/posts",
+      "nota": "Repetido no parâmetro link_attachment: '仅可用于 media_type=TEXT 帖子'."
+    },
+    {
+      "id": "med.all.table-status",
+      "veredito": "parcial",
+      "evidencia": "轮播帖子中，图片和/或视频总数不得超过 20。",
+      "valor_correto": "Threads carrossel 20 confirmado. X/GIF não constam da URL citada: help.x.com confirma 140 s para não-Premium e 16 GB para Premium (4 h); docs.x.com dão 8 GB/20 min no tweet_video padrão e 512 MB/140 s apenas em DM — o '512 MB' não se confirma para post e as fontes oficiais divergem no teto. GIF: 15 MB consta no Media Studio (web); 'só na web' não confirmado. 'Pixels sem fonte' é asserção interna não verificável.",
+      "metodo": "web_fetch",
+      "url_lida": "https://developers.facebook.com/docs/threads/posts",
+      "nota": "Item é meta-afirmação sobre a tabela de limites; só a correção do carrossel é verificável na fonte citada. As demais foram checadas em help.x.com/docs.x.com via busca."
+    },
+    {
+      "id": "th.api.rate-250",
+      "veredito": "confirmada",
+      "evidencia": "Threads 主页在连续 24 小时内仅能通过 API 发布 250 个帖子。轮播算作单个帖子。",
+      "metodo": "web_fetch",
+      "url_lida": "https://developers.facebook.com/docs/threads/overview",
+      "nota": "O exemplo do endpoint threads_publishing_limit devolve quota_total: 250 e quota_duration: 86400; a página de posts repete o mesmo limite."
+    },
+    {
+      "id": "rd.flair.obrigatoria-varia-por-sub",
+      "veredito": "parcial",
+      "evidencia": "Fetch moderator-designated requirements to post to the subreddit. | is_flair_required: Boolean. If True, flair must be set at submission time.",
+      "valor_correto": "API confirmada (is_flair_required por subreddit, via GET /api/v1/subreddit/post_requirements). A parte sobre r/webdev ('Showoff Saturday' confirmado; 'Showcase' ausente das regras lidas) não consta da fonte citada e não foi verificada — o fetch das regras devolveu 404.",
+      "metodo": "web_fetch",
+      "url_lida": "https://dev.reddithelp.com",
+      "nota": "O item mistura a API oficial (verificada) com uma observação de pesquisa sobre r/webdev que precisa de fonte própria."
+    },
+    {
+      "id": "rd.mod.requisitos-configuraveis",
+      "veredito": "confirmada",
+      "evidencia": "domain_whitelist: List of strings. Users submissions MUST be from one of these domains | is_flair_required: Boolean. If True, flair must be set at submission time.",
+      "metodo": "web_fetch",
+      "url_lida": "https://dev.reddithelp.com",
+      "nota": "A lista (não exaustiva) também traz body_blacklisted_strings, body_restriction_policy, domain_blacklist, title_blacklisted_strings, title_required_strings, title_text_max_length e title_text_min_length."
+    }
+  ]
+}

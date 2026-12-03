@@ -1,0 +1,113 @@
+{
+  "verificador": "V2-P3B08",
+  "pass": 3,
+  "batch": 8,
+  "registros": [
+    {
+      "id": "ai.detect.acl2025-corpus",
+      "veredito": "confirmada",
+      "evidencia": "We hire annotators to read 300 non-fiction English articles, label them as either human-written or AI-generated",
+      "metodo": "urllib",
+      "url_lida": "https://aclanthology.org/2025.acl-long.267.pdf",
+      "nota": "Tabela 6 do PDF (média e desvio, n=30 por condição): GPT-4o 652,5/625,1; Claude-3.5-Sonnet 793,1/710,8; GPT-4o parafraseado 777,8/654,9; o1-pro 728,4/813,8; o1-pro 'humanized' 739,0/815,6 (humano/IA). Faixa das médias de IA: 625,1–815,6 (~625–816), então 'em média' está correto; 'minimal pairs' aparece literalmente. Abstract conferido em https://aclanthology.org/2025.acl-long.267/ (web_fetch)."
+    },
+    {
+      "id": "ch.tdc.call4papers-q29c",
+      "veredito": "parcial",
+      "evidencia": "Toda palestra está vinculada a uma trilha específica e será avaliada pelo comitê técnico da trilha, composto pelas pessoas que estão coordenando a trilha.",
+      "valor_correto": "Confirmado: toda palestra entra pelo Call4Papers, é vinculada a uma trilha e é avaliada pelo comitê técnico dela (inclusive convidados e patrocinadores). NÃO se confirma 'qualquer pessoa sugerir trilha': 0 ocorrências de 'suger'/'sugira' na página. E 12/01/2026 é a ABERTURA do CFP do TDC Summit São Paulo, não data de 'vídeo de lançamento'.",
+      "metodo": "web_fetch",
+      "url_lida": "https://thedevconf.com/call4papers",
+      "nota": "Checagem negativa por urllib (0 hits para 'suger'/'sugira'); a página lista janelas de submissão por evento (TDC Summit SP 12/01–12/02/2026 etc.)."
+    },
+    {
+      "id": "med.linkedin.image",
+      "veredito": "confirmada",
+      "evidencia": "A MultiImage post is a post containing multiple images (minimum of 2 images and maximum of 20 images).",
+      "metodo": "web_fetch",
+      "url_lida": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/multiimage-post-api",
+      "nota": "O schema repete o limite ('Minimum of 2 images and maximum of 20 images'). A página avisa que a Marketing Version 202601 será sunset em 15/01/2027; altText tem máximo de 4.086 caracteres."
+    },
+    {
+      "id": "li.ranking.pesos-nao-publicados-q01a",
+      "veredito": "confirmada",
+      "evidencia": "your actions (long dwells, likes, comments, shares) are embedded and interleaved with post representations",
+      "metodo": "urllib",
+      "url_lida": "https://linkedin.com/blog/engineering/feed/engineering-the-next-generation-of-linkedins-feed",
+      "nota": "Data 12/03/2026 confirmada no HTML ('March 12, 2026', autor Hristo Danchev). Nenhum peso/multiplicador de sinal publicado; 0 ocorrências de 'save'/'saves'. O post lista também click, skip, recência e afinidade — sempre sem pesos."
+    },
+    {
+      "id": "li.rank.no-official-weights",
+      "veredito": "confirmada",
+      "evidencia": "Our systems evaluate a number of signals, like information you've chosen to share on your own profile such as industry, experience, skills and geography.",
+      "metodo": "urllib",
+      "url_lida": "https://linkedin.com/blog/engineering/feed/engineering-the-next-generation-of-linkedins-feed",
+      "nota": "ATENÇÃO: o único '2×' do post oficial NÃO é multiplicador de feed — é speedup do kernel de atenção ('an additional 2× speedup over PyTorch's standard scaled dot-product attention'). '5×' e '15×' não aparecem na página."
+    },
+    {
+      "id": "li.feed.mecanismo-oficial-12mar2026-q01a",
+      "veredito": "confirmada",
+      "evidencia": "Instead of scoring each post in isolation, GR processes more than a thousand of your historical interactions to understand temporal patterns and long-term interests.",
+      "metodo": "web_fetch",
+      "url_lida": "https://linkedin.com/blog/engineering/feed/engineering-the-next-generation-of-linkedins-feed",
+      "nota": "Também literal: 'a unified retrieval system leveraging advances in LLMs to generate a high-quality representation of our members and content, and a sequential ranking model'. Data 'March 12, 2026' confirmada no HTML."
+    },
+    {
+      "id": "li.ranking.insumos-perfil-autor-q01a",
+      "veredito": "refutada",
+      "evidencia": "For posts, we include format, author information (name, headline, company, industry), engagement counts, article metadata, and post text.",
+      "valor_correto": "O perfil do autor É insumo oficial: o prompt dos posts inclui 'author information (name, headline, company, industry)' e o GR captura 'viewer information (profile, headline, company, industry)'. Só o resto do item confere (representações de LLM de membros/conteúdo, sinais profissionais de setor/experiência/skills/geografia e histórico leu/curtiu/comentou/reabriu/ignorou).",
+      "metodo": "web_fetch",
+      "url_lida": "https://linkedin.com/blog/engineering/feed/engineering-the-next-generation-of-linkedins-feed",
+      "nota": "Contradiz outro item do mesmo brief (li.rank.feed-2026-03-llm-gr), que está correto ao citar nome/headline/empresa/setor do autor."
+    },
+    {
+      "id": "li.rank.feed-2026-03-llm-gr",
+      "veredito": "confirmada",
+      "evidencia": "Instead of scoring each post in isolation, GR processes more than a thousand of your historical interactions",
+      "metodo": "web_fetch",
+      "url_lida": "https://linkedin.com/blog/engineering/feed/engineering-the-next-generation-of-linkedins-feed",
+      "nota": "Trecho do autor confirmado: 'author information (name, headline, company, industry), engagement counts, article metadata, and post text'. Retrieval unificado por embeddings de LLM e Generative Recommender confirmados."
+    },
+    {
+      "id": "li.hashtags.llm-le-texto-sem-hashtag-q01a",
+      "veredito": "confirmada",
+      "evidencia": "a unified retrieval system leveraging advances in LLMs to generate a high-quality representation of our members and content",
+      "metodo": "urllib",
+      "url_lida": "https://linkedin.com/blog/engineering/feed/engineering-the-next-generation-of-linkedins-feed",
+      "nota": "0 ocorrências de 'hashtag' e de '360Brew' na página — nada afirma que hashtags sejam irrelevantes. A parte X/Phoenix/Grok está declarada fora do escopo e não foi checada aqui."
+    },
+    {
+      "id": "alt.bluesky.adocao.agentsky",
+      "veredito": "confirmada",
+      "evidencia": "Image posts with alt text on every image | 25.6% (3,831 of 14,965) ... Image posts with no alt text at all | 74.3% (11,117)",
+      "metodo": "web_fetch",
+      "url_lida": "https://useagentsky.com/blog/how-to-add-alt-text-on-bluesky",
+      "nota": "Janela 14:31–15:01 UTC de segunda, 26/10/2026 (30 min), 91.451 posts novos, 14.965 com imagem; 'some images but not others' 0,1% (17). Todos os números do item batem exatamente. Estudo do próprio fornecedor (Agent Sky), com ressalva de snapshot único."
+    },
+    {
+      "id": "paid.tldr.pricing-custom-and-placements-q31b",
+      "veredito": "confirmada",
+      "evidencia": "Pricing depends on the newsletter, the placement and the number of sends. TLDR builds custom proposals based on an advertiser's goals and budget.",
+      "metodo": "web_fetch",
+      "url_lida": "https://tldr.tech/ai-instructions",
+      "nota": "Posições literais: Primary 'top of the newsletter... up to 100 words and three calls to action'; Secondary 'middle... up to 50 words and two calls to action'; Quick Links 'bottom... up to 30 words and one call to action'; takeover incluído. 'Each issue carries no more than three sponsors'. A página não exibe a data de atualização (campo vazio), então a data '2026-10-13' do brief não foi confirmável."
+    },
+    {
+      "id": "rd.regras-plataforma-2-e-5",
+      "veredito": "confirmada",
+      "evidencia": "Abide by community rules. Participate authentically in communities where you have a personal interest, and do not spam or engage in disruptive behaviors (including content manipulation)",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.redditinc.com/policies/reddit-rules",
+      "nota": "Regra 5 literal: 'Be authentic. You don't have to use your real name, but do not intentionally mislead others or impersonate an individual or entity in a deceptive manner.'"
+    },
+    {
+      "id": "cmp.x.automacao-termos",
+      "veredito": "confirmada",
+      "evidencia": "access or search or attempt to access or search the Services by any means (automated or otherwise) other than through our currently available, published interfaces",
+      "metodo": "web_fetch",
+      "url_lida": "https://x.com/en/tos",
+      "nota": "Complemento literal: '(NOTE: crawling or scraping the Services in any form, for any purpose without our prior written consent is expressly prohibited)' e 'unless you have been specifically allowed to do so in a separate agreement with us'. ToS com vigência 09/10/2026. help.x.com/en/rules-and-policies/x-automation retornou HTTP 403 para mim também — consistente com 'não pôde ser lida'."
+    }
+  ]
+}

@@ -1,0 +1,215 @@
+{
+ "pass": 3,
+ "batch": 11,
+ "total": 18,
+ "sources": [
+  "arxiv-org-html-2603-27006v1",
+  "blog-cloudflare-com-fail-small-resilience-plan",
+  "cbs-dk-en-latest-ai-labels-reduce-social-media-engagement",
+  "github-com-richeshgupta-x-algorithm-docs-blob-main-07-scoring-and-ranking-md",
+  "help-x-com-en-rules-and-policies-x-rules",
+  "openrouter-ai-benchmarks-media-images",
+  "raw-githubusercontent-com-reddit-archive-reddit-master-r2-r2-lib-db-sorts-pyx",
+  "reddit-com-r-brdev-comments-1k9wap7-modera-c3-a7-c3-a3o-sobre-o-uso-da-tag-proje"
+ ],
+ "items": [
+  {
+   "id": "cmp.x.rules-manipulacao-spam",
+   "claim": "The X Rules (Platform Manipulation and Spam): “You may not use X's services in a manner intended to artificially amplify or suppress information or engage in behavior that manipulates or disrupts people's experience on X.”",
+   "value": "sem manipulação artificial da plataforma",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "help-x-com-en-rules-and-policies-x-rules",
+   "fonte_titulo": "The X Rules",
+   "nivel": "A",
+   "url": "https://help.x.com/en/rules-and-policies/x-rules"
+  },
+  {
+   "id": "cmp.x.rules-midia-sintetica",
+   "claim": "The X Rules: “You may not deceptively share synthetic or manipulated media that are likely to cause harm. In addition, we may label posts containing synthetic and manipulated media to help people understand their authenticity and to provide additional context.”",
+   "value": "proibido compartilhar de forma enganosa; o X pode rotular",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "help-x-com-en-rules-and-policies-x-rules",
+   "fonte_titulo": "The X Rules",
+   "nivel": "A",
+   "url": "https://help.x.com/en/rules-and-policies/x-rules"
+  },
+  {
+   "id": "bp.postmortem.code-orange-dated-safeguards",
+   "claim": "Em 19/12/2025 a Cloudflare publicou o plano ‘Code Orange: Fail Small’ (Dane Knecht): exigir rollouts controlados para qualquer mudança de configuração propagada à rede, como já se faz para binários, com entregas ‘By the end of Q1’ — exemplo de salvaguarda com data comprometida.",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "blog-cloudflare-com-fail-small-resilience-plan",
+   "fonte_titulo": "Code Orange: Fail Small — our resilience plan following recent incidents",
+   "nivel": "A",
+   "url": "https://blog.cloudflare.com/fail-small-resilience-plan"
+  },
+  {
+   "id": "ch.r-brdev",
+   "claim": "Comunicados de moderação do r/brdev: é permitido compartilhar projetos pessoais, mas não divulgar produto; a TAG Projetos não é para divulgar portfólios, produtos próprios, landing pages nem qualquer forma de marketing pessoal.",
+   "value": "projeto pessoal: pode; divulgar produto: não",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "reddit-com-r-brdev-comments-1k9wap7-modera-c3-a7-c3-a3o-sobre-o-uso-da-tag-proje",
+   "fonte_titulo": "[Moderação] Sobre o uso da TAG Projetos : r/brdev",
+   "nivel": "D",
+   "url": "https://www.reddit.com/r/brdev/comments/1k9wap7/modera%C3%A7%C3%A3o_sobre_o_uso_da_tag_projetos"
+  },
+  {
+   "id": "ai.cbs.rotulo-queda-engajamento-q19a",
+   "claim": "Efeito causal do rótulo (CBS, 2 experimentos online): com conteúdo idêntico, rotular o post como IA reduz o engajamento emocional. Conteúdo emocional: −24 pp (AI-enhanced) e −46 pp (AI-generated); conteúdo racional: −13 pp e −27 pp. O efeito é do rótulo visível, não de a IA ter escrito.",
+   "value": "emocional −24/−46 pp; racional −13/−27 pp (AI-enhanced/AI-generated)",
+   "tipo": "estudo-controlado",
+   "confianca": "moderada",
+   "fonte": "cbs-dk-en-latest-ai-labels-reduce-social-media-engagement",
+   "fonte_titulo": "AI labels reduce social media engagement",
+   "nivel": "B",
+   "url": "https://www.cbs.dk/en/latest/ai-labels-reduce-social-media-engagement"
+  },
+  {
+   "id": "ai.label.cbs-effect-sizes",
+   "claim": "Com rótulo visível, o engajamento caiu (pp): em conteúdo emocional, 'AI-generated' -46 e 'AI-enhanced' -24; em conteúdo racional, 'AI-generated' -27 e 'AI-enhanced' -13. O efeito é do rótulo (conteúdo idêntico), não de um texto que apenas soa como IA.",
+   "value": "-46 / -27 / -24 / -13 pp",
+   "tipo": "estudo-controlado",
+   "confianca": "moderada",
+   "fonte": "cbs-dk-en-latest-ai-labels-reduce-social-media-engagement",
+   "fonte_titulo": "AI labels reduce social media engagement",
+   "nivel": "B",
+   "url": "https://www.cbs.dk/en/latest/ai-labels-reduce-social-media-engagement"
+  },
+  {
+   "id": "ai.label.cbs-timing",
+   "claim": "Quando conteúdo 'AI-enhanced' foi rotulado só depois de visto, o efeito negativo (em conteúdo emocional) caiu cerca de 13 pontos percentuais; para conteúdo totalmente gerado por IA, o momento do rótulo não fez diferença e a queda de engajamento foi a mesma.",
+   "value": "13 pp (efeito reduzido)",
+   "tipo": "estudo-controlado",
+   "confianca": "moderada",
+   "fonte": "cbs-dk-en-latest-ai-labels-reduce-social-media-engagement",
+   "fonte_titulo": "AI labels reduce social media engagement",
+   "nivel": "B",
+   "url": "https://www.cbs.dk/en/latest/ai-labels-reduce-social-media-engagement"
+  },
+  {
+   "id": "ai.cbs.desenho-2-experimentos-q19a",
+   "claim": "A CBS conduziu duas experiências online com quase 700 participantes, que viram posts rotulados como human-created, AI-enhanced ou AI-generated. O estudo é de Freya Seeger, Michael Wessel e Christiane Lehrer, publicado na revista Electronic Markets.",
+   "value": "2 experimentos; quase 700 participantes",
+   "tipo": "estudo-controlado",
+   "confianca": "moderada",
+   "fonte": "cbs-dk-en-latest-ai-labels-reduce-social-media-engagement",
+   "fonte_titulo": "AI labels reduce social media engagement",
+   "nivel": "B",
+   "url": "https://www.cbs.dk/en/latest/ai-labels-reduce-social-media-engagement"
+  },
+  {
+   "id": "ai.label.cbs-design",
+   "claim": "Duas experiências online da CBS (quase 700 participantes; Seeger, Wessel e Lehrer, Electronic Markets) expuseram posts rotulados como humano, 'AI-enhanced' ou 'AI-generated', com conteúdo idêntico: só o rótulo mudou. Afeta a resposta emocional e a disposição de curtir/compartilhar/interagir.",
+   "value": "~700 participantes; 2 experiências",
+   "tipo": "estudo-controlado",
+   "confianca": "moderada",
+   "fonte": "cbs-dk-en-latest-ai-labels-reduce-social-media-engagement",
+   "fonte_titulo": "AI labels reduce social media engagement",
+   "nivel": "B",
+   "url": "https://www.cbs.dk/en/latest/ai-labels-reduce-social-media-engagement"
+  },
+  {
+   "id": "ai.cbs.momento-do-rotulo-q19a",
+   "claim": "Na CBS, rotular o conteúdo AI-enhanced só depois de o usuário vê-lo reduziu o efeito negativo em ~13 pp. Para conteúdo 100% gerado por IA, o momento do rótulo não fez diferença.",
+   "value": "~13 pp (AI-enhanced, rótulo posterior)",
+   "tipo": "estudo-controlado",
+   "confianca": "moderada",
+   "fonte": "cbs-dk-en-latest-ai-labels-reduce-social-media-engagement",
+   "fonte_titulo": "AI labels reduce social media engagement",
+   "nivel": "B",
+   "url": "https://www.cbs.dk/en/latest/ai-labels-reduce-social-media-engagement"
+  },
+  {
+   "id": "rd.rank.hot-aberto-so-votos-liquidos-e-idade",
+   "claim": "Na função hot do código aberto, o único insumo de votos é score = ups − downs e a assinatura hot(ups, downs, date) não recebe nº de comentários; a proporção ups/downs só é usada na função 'controversy'.",
+   "value": "score = ups − downs; sem comentários",
+   "tipo": "codigo-aberto",
+   "confianca": "alta",
+   "fonte": "raw-githubusercontent-com-reddit-archive-reddit-master-r2-r2-lib-db-sorts-pyx",
+   "fonte_titulo": "reddit/r2/r2/lib/db/_sorts.pyx at master · reddit-archive/reddit (funções hot e controversy; copyright 2006–2015)",
+   "nivel": "A",
+   "url": "https://raw.githubusercontent.com/reddit-archive/reddit/master/r2/r2/lib/db/_sorts.pyx"
+  },
+  {
+   "id": "rd.rank.hot-vigencia-2026-best-padrao",
+   "claim": "Usar a fórmula Hot como modelo mental, não promessa: a Central de Ajuda diz que a página da comunidade é ordenada por 'best' por padrão (índice de 28/10/2026), outro artigo ainda diz 'hot' (05/10/2026) e o changelog de 10/11/2026 mantém Hot como sort selecionável.",
+   "value": "best (padrão, 28/10/2026)",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "raw-githubusercontent-com-reddit-archive-reddit-master-r2-r2-lib-db-sorts-pyx",
+   "fonte_titulo": "reddit/r2/r2/lib/db/_sorts.pyx at master · reddit-archive/reddit (funções hot e controversy; copyright 2006–2015)",
+   "nivel": "A",
+   "url": "https://raw.githubusercontent.com/reddit-archive/reddit/master/r2/r2/lib/db/_sorts.pyx"
+  },
+  {
+   "id": "rd.rank.primeiros-10-votos-correcao",
+   "claim": "Pela fórmula Hot aberta (log10), os 10 primeiros votos líquidos pesam o mesmo que os 90 seguintes (até 100) e os 900 seguintes (até 1.000); cada 10× no score líquido = +1 ponto = 12,5 h. 'Os 10 primeiros = os 100 seguintes = os 1.000 seguintes' é formulação imprecisa de Salihefendic.",
+   "value": "10 = 90 = 900 votos líquidos",
+   "tipo": "codigo-aberto",
+   "confianca": "moderada",
+   "fonte": "raw-githubusercontent-com-reddit-archive-reddit-master-r2-r2-lib-db-sorts-pyx",
+   "fonte_titulo": "reddit/r2/r2/lib/db/_sorts.pyx at master · reddit-archive/reddit (funções hot e controversy; copyright 2006–2015)",
+   "nivel": "A",
+   "url": "https://raw.githubusercontent.com/reddit-archive/reddit/master/r2/r2/lib/db/_sorts.pyx"
+  },
+  {
+   "id": "rd.rank.hot-formula-log10-45000",
+   "claim": "No código aberto do Reddit (reddit-archive/reddit, _sorts.pyx): hot = sinal·log10(max(|ups−downs|,1)) + (t − 1134028003)/45000. Cada 10× no score líquido equivale a 45.000 s = 12,5 h de idade; o score não decai com o tempo, mas posts mais novos ganham mais pontos de tempo.",
+   "value": "45.000 s = 12,5 h por 10× de score líquido",
+   "tipo": "codigo-aberto",
+   "confianca": "alta",
+   "fonte": "raw-githubusercontent-com-reddit-archive-reddit-master-r2-r2-lib-db-sorts-pyx",
+   "fonte_titulo": "reddit/r2/r2/lib/db/_sorts.pyx at master · reddit-archive/reddit (funções hot e controversy; copyright 2006–2015)",
+   "nivel": "A",
+   "url": "https://raw.githubusercontent.com/reddit-archive/reddit/master/r2/r2/lib/db/_sorts.pyx"
+  },
+  {
+   "id": "img.openrouter.billing-units-usage-cost-q32a",
+   "claim": "A unidade de cobrança varia (imagem, megapixel ou token): prompt longo só encarece modelos por token. O custo faturado pode diferir do listado; compare gerando 1 imagem por modelo e lendo usage.cost. Ex.: o Nano Banana 2.1 aparece a ~US$ 0,035, ~0,040 e ~0,038 em três prompts.",
+   "value": "ler usage.cost; unidades: imagem | megapixel | token",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "openrouter-ai-benchmarks-media-images",
+   "fonte_titulo": "Image benchmarks | OpenRouter",
+   "nivel": "B",
+   "url": "https://openrouter.ai/benchmarks/media/images"
+  },
+  {
+   "id": "img.openrouter.seedream-5-cost-q32a",
+   "claim": "Tabela de 20 modelos do OpenRouter (2026-09-18): Seedream 5.0 Lite faturou US$ 0,0350 e Seedream 5.0 Pro US$ 0,0900, ambos retornando 2048x2048 JPEG, cobrança por imagem. Na galeria de benchmarks, o Pro aparece a ~US$ 0,090 e ~124 s de latência no prompt 'Full wine glass'.",
+   "value": "Lite US$ 0,0350 | Pro US$ 0,0900 (2048x2048)",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "openrouter-ai-benchmarks-media-images",
+   "fonte_titulo": "Image benchmarks | OpenRouter",
+   "nivel": "B",
+   "url": "https://openrouter.ai/benchmarks/media/images"
+  },
+  {
+   "id": "fmt.emdash.human-baseline-3-23",
+   "claim": "Linha de base humana do preprint: média de 3,23 travessões por 1.000 palavras, faixa 0,33–17,12. O texto diz que a frequência varia enormemente entre autores e gêneros humanos e que o achado não é que LLMs 'exagerem' frente a todo texto humano (GPT-5.4: 1,43).",
+   "value": "média 3,23; faixa 0,33–17,12",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "arxiv-org-html-2603-27006v1",
+   "fonte_titulo": "The Last Fingerprint: How Markdown Training Shapes LLM Prose (HTML v1; mesmo preprint que F1)",
+   "nivel": "B",
+   "url": "https://arxiv.org/html/2603.27006v1"
+  },
+  {
+   "id": "x.rank.diversity-scorer-atenua",
+   "claim": "Quatro análises de terceiros do código aberto do ranking do X (xai-org/x-algorithm) concordam que o scorer de diversidade de autor atenua as notas de posts repetidos do mesmo autor: mais posts, menos exposição por post.",
+   "value": "atenuação por autor",
+   "tipo": "codigo-aberto",
+   "confianca": "moderada",
+   "fonte": "github-com-richeshgupta-x-algorithm-docs-blob-main-07-scoring-and-ranking-md",
+   "fonte_titulo": "x-algorithm-docs: 07-scoring-and-ranking.md",
+   "nivel": "C",
+   "url": "https://github.com/richeshgupta/x-algorithm-docs/blob/main/07-scoring-and-ranking.md"
+  }
+ ]
+}

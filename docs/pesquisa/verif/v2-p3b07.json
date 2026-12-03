@@ -1,0 +1,152 @@
+{
+ "verificador": "V2-P3B07",
+ "pass": 3,
+ "batch": 7,
+ "registros": [
+  {
+   "id": "ai.study.cmu-confounders",
+   "veredito": "confirmada",
+   "evidencia": "traced most of the higher engagement to longer posts and fewer external links ... more explicit requests to comment, share, and follow ... may be from AI bots and routines, rather than people",
+   "metodo": "web_fetch",
+   "url_lida": "https://www.unite.ai/why-ai-slop-beats-humans-for-engagement-on-linkedin/",
+   "nota": "Os tres elementos (mais longos, menos links, mais CTAs) e a ressalva sobre bots aparecem literalmente no texto; o trecho de evidencia foi compactado com '...' por limite de 200 caracteres"
+  },
+  {
+   "id": "ai.study.cmu-engagement-plus-5-6",
+   "veredito": "confirmada",
+   "evidencia": "EditLens open-weight model ... 995,629 public posts from 420,288 authors ... 44,936 authors tracked over time ... 5.6% more engagement per post, posted 10.7% more often, and wrote 6.8% longer posts",
+   "metodo": "web_fetch",
+   "url_lida": "https://www.unite.ai/why-ai-slop-beats-humans-for-engagement-on-linkedin/",
+   "nota": "Todos os numeros batem (995.629 / 420.288 / 44.936 / 5,6% / 10,7% / 6,8%); trecho compactado com '...'"
+  },
+  {
+   "id": "th.alt.alt-text-1000",
+   "veredito": "confirmada",
+   "evidencia": "alt_text\n字符串\n非必要。\nThreads 帖子中图片或视频的辅助功能文本标签或描述。\n注意：\nalt_text的最大长度为 1000 个字符。",
+   "metodo": "web_fetch",
+   "url_lida": "https://developers.facebook.com/docs/threads/reference/publishing",
+   "nota": "Doc oficial (atualizado 2026-10-30) servida em chines (traducao automatica da Meta, mesmo com locale=en_US); parametro alt_text do POST /{threads-user-id}/threads, para imagem ou video, limite de 1000 caracteres. A segunda frase ('boa pratica, nao regra') e editorial e nao consta da doc"
+  },
+  {
+   "id": "hn.show.supabase.founder-replies",
+   "veredito": "confirmada",
+   "evidencia": "Actually we chose Postgres specifically because it is scalable. I had to switch from Firebase in my previous company because we hit some scaling limits. ... we haven't yet reached feature parity",
+   "metodo": "web_fetch",
+   "url_lida": "https://news.ycombinator.com/item?id=23319901",
+   "nota": "Thread = story 23319901, criada 2020-05-27T06:13:59Z (27/05/2020), autor vira28. Os 4 elementos sao comentarios de kiwicopple na mesma thread: decisao/dor (07:42Z), paridade (07:38Z) e preco 'Right now we're free! But we welcome contributions' (08:44Z). Data/autores confirmados pela API do HN (Algolia/firebaseio) porque a pagina nao expoe carimbo de tempo nos comentarios"
+  },
+  {
+   "id": "visual.nng.relevant-real-images",
+   "veredito": "confirmada",
+   "evidencia": "Users pay close attention to photos and other images that contain relevant information but ignore fluffy pictures ... users ignore stock photos of generic people",
+   "metodo": "web_fetch",
+   "url_lida": "https://www.nngroup.com/articles/photos-as-web-content/",
+   "nota": "Jakob Nielsen, publicado 2010-10-31, 'Last reviewed Aug. 13, 2026'. Fotos de produtos e de pessoas reais: 'Photos of products and real people (as opposed to stock photos of models)'. Sobre enquadramento/postura: 'stock photos would rarely be this poorly cropped or show models slouching' - ressalva: o autor escreve 'My guess is', ou seja, e conjectura dele, nao medicao"
+  },
+  {
+   "id": "ai.detect.acl2025-humanized-robust",
+   "veredito": "confirmada",
+   "evidencia": "[Tabela 2, coluna O1-PRO HUMANIZED] EXPERT MAJORITY VOTE 100 (0); BINOCULARS (ACCURACY) 6.67 (0); FAST-DETECTGPT (FPR=0.05) 23.3 (3.3); RADAR 0 (3.3)",
+   "metodo": "urllib",
+   "url_lida": "https://aclanthology.org/2025.acl-long.267.pdf",
+   "nota": "Texto do PDF (baixado por urllib e extraido localmente; espacos entre palavras se perdem na extracao). 'mais dificil': a humanizacao e a tentativa de evasao mais forte do artigo e a coluna em que os detectores desabam; o paper nao escreve literalmente 'hardest'. 6.67% aparece como '6.67', nao '6.7'"
+  },
+  {
+   "id": "ai.detect.acl2025-stories-pilot",
+   "veredito": "confirmada",
+   "evidencia": "Average 69.3 81.3 ... Expert Annotator 1 96.7 93.3 ... Table 16: Story performance of initial 5 annotators, which included 4 nonexpert annotators and expert annotator #1",
+   "metodo": "urllib",
+   "url_lida": "https://aclanthology.org/2025.acl-long.267.pdf",
+   "nota": "Linhas da Tabela 16: 73.3/76.7, 43.3/80.0, 66.7/80.0, expert 96.7/93.3, 66.7/76.7; medias conferem (69.34 / 81.34). Pilot study com contos do r/WritingPrompts, Tabela 16 no apendice (numeracao >9). '92,7% e 1 em 300' vem dos artigos de nao ficcao"
+  },
+  {
+   "id": "ai.detect.acl2025-nonexperts-near-chance",
+   "veredito": "confirmada",
+   "evidencia": "Avg. TPR 56.7 92.7 | Avg. FPR 51.7 4.0 | Avg. Confidence 4.03 4.39 (Table 1: nonexperts perform similar to random chance ..., while experts are highly accurate)",
+   "metodo": "urllib",
+   "url_lida": "https://aclanthology.org/2025.acl-long.267.pdf",
+   "nota": "A Tabela 1 traz 51.7 e 4.0; o corpo do texto diz 'FPR of 52.5%' para nao experts e 'average FPR ... was 3.3%' para experts - o artigo e internamente inconsistente. A afirmacao cita a Tabela 1, que bate. 'raramente ou nunca usam LLM' = 'not using LLMs at all, or using LLMs only for non-writing tasks'. Superestimacao: 'suggesting they may be overestimating their detection abilities'"
+  },
+  {
+   "id": "ai.detect.acl2025-expert-criterion",
+   "veredito": "confirmada",
+   "evidencia": "five high-performing annotators who frequently use LLMs for writing tasks (e.g., editing, copywriting, creative writing) ... Annotator 4 Weekly ... Annotator 5 Weekly",
+   "metodo": "urllib",
+   "url_lida": "https://aclanthology.org/2025.acl-long.267.pdf",
+   "nota": "Tabela 4 (bloco Expert): Annotator 1 Daily, Annotator 2 Weekly, Annotator 3 Daily, Annotator 4 Weekly, Annotator 5 Weekly. Ou seja, as linhas 4 e 5 sao Weekly, mas o Annotator 2 tambem e Weekly - 'Weekly' nao se limita as linhas 4-5"
+  },
+  {
+   "id": "ai.detect.acl2025-expert-cues",
+   "veredito": "confirmada",
+   "evidencia": "reveals that they pick up on not just vocabulary and sentence structure-related clues but also more complex properties like originality and tone",
+   "metodo": "urllib",
+   "url_lida": "https://aclanthology.org/2025.acl-long.267.pdf",
+   "nota": "A Tabela 17 tambem tem a categoria TONE (9.3%) e a frase-chave 'While vocabulary and sentence structure form the most frequent clues, more complex phenomena like originality, clarity, formality, and factuality are also distinguishing features'"
+  },
+  {
+   "id": "ai.detect.acl2025-annotators-cost",
+   "veredito": "confirmada",
+   "evidencia": "They were compensated $2 per candidate text, resulting in an hourly rate of about $15-$30 USD. Ultimately, we collect 1740 annotations from 9 annotators at a total cost of $4.9K USD.",
+   "metodo": "urllib",
+   "url_lida": "https://aclanthology.org/2025.acl-long.267.pdf",
+   "nota": "O abstract diz '1790 annotations' e a secao de metodos diz '1740 annotations'; a afirmacao usa 1740, que e o numero do metodos/detalhado. '9 anotadores (4 nao experts + 5 experts; expert #1 veio do grupo inicial)' confere com a legenda da Tabela 4"
+  },
+  {
+   "id": "ai.detect.acl2025-ties-pangram",
+   "veredito": "parcial",
+   "evidencia": "only Pangram Humanizers (average TPR of 99.3% with FPR of 2.7% for base model) matches the human expert majority vote",
+   "metodo": "urllib",
+   "url_lida": "https://aclanthology.org/2025.acl-long.267.pdf",
+   "valor_correto": "o empate do voto dos 5 experts (TPR 99,3%/FPR 0%) e com 'Pangram Humanizers' (TPR 99,3%/FPR 2,7%); o detector Pangram na forma base tem 98,0%/2,0% (Tabela 2)",
+   "nota": "A conclusao de 'empate' esta correta; o que falta e o nome da linha: a Tabela 2 tem duas linhas de Pangram - PANGRAM HUMANIZERS 99,3 (2,7) e PANGRAM 98,0 (2). Atribuir 99,3/2,7 a 'Pangram' sem qualificar mistura as duas"
+  },
+  {
+   "id": "ai.detect.acl2025-majority-vote-1-in-300",
+   "veredito": "confirmada",
+   "evidencia": "the majority vote among five such 'expert' annotators misclassifies only 1 of 300 articles ... even in the presence of evasion tactics like paraphrasing and humanization",
+   "metodo": "urllib",
+   "url_lida": "https://aclanthology.org/2025.acl-long.267.pdf",
+   "nota": "Na Tabela 2 o voto majoritario e 96.7 (0) na coluna O1-PRO e 100 (0) nas demais, com OVERALL 99.3 (0). 96,7% de 30 artigos = 29/30 (1 erro); 99,3% de 150 artigos de IA = 149/150; FPR 0 em todas as colunas - unico erro em 300 artigos"
+  },
+  {
+   "id": "ai.detect.acl2025-individual-experts",
+   "veredito": "confirmada",
+   "evidencia": "[Tabela 2, coluna OVERALL] ANNOTATOR 1 96.7 (6.7); ANNOTATOR 2 88.0 (12); ANNOTATOR 3 59.3 (2); ANNOTATOR 4 97.3 (6); ANNOTATOR 5 93.3 (1.3)",
+   "metodo": "urllib",
+   "url_lida": "https://aclanthology.org/2025.acl-long.267.pdf",
+   "nota": "Anotador 3: O1-PRO 16,7 (0) e O1-PRO HUMANIZED 0 (3,3) - a FPR humanizada dele e 3,3%, nao 0. Medias recalculadas aqui: TPR (96,7+88,0+59,3+97,3+93,3)/5 = 86,92; FPR (6,7+12+2+6+1,3)/5 = 5,6. Bate com o 'calculo do verificador'"
+  },
+  {
+   "id": "ai.detect.acl2025-detector-table",
+   "veredito": "confirmada",
+   "evidencia": "[Tabela 2, coluna OVERALL] EXPERT MAJORITY VOTE 99.3 (0); PANGRAM 98.0 (2); GPTZERO 85.3 (0.7); FAST-DETECTGPT 80.0 (7.2); BINOCULARS 66.7 (1.3); BINOCULARS (LOWFPR) 40.0 (0); RADAR 15.3 (2)",
+   "metodo": "urllib",
+   "url_lida": "https://aclanthology.org/2025.acl-long.267.pdf",
+   "nota": "Todos os pares TPR (FPR) batem com as linhas da Tabela 2; os rotulos completos sao FAST-DETECTGPT (FPR=0.05) e RADAR (FPR=0.05), e BINOCULARS aparece em dois modos (ACCURACY e LOWFPR)"
+  },
+  {
+   "id": "ai.detect.acl2025-paraphrase-robust",
+   "veredito": "confirmada",
+   "evidencia": "third set of 60 articles, where the 30 AI-generated articles go through an additional round of paraphrasing ... again correctly detects the labels of all 60 articles",
+   "metodo": "urllib",
+   "url_lida": "https://aclanthology.org/2025.acl-long.267.pdf",
+   "nota": "Coluna 'GPT-4O PARAPHRASED' da Tabela 2: EXPERT MAJORITY VOTE 100 (0); e o texto diz que 'TPR and FPR remain almost unchanged in this experiment'. Modelo parafraseado: GPT-4O (2024-08-06)"
+  },
+  {
+   "id": "ai.detect.acl2025-citation",
+   "veredito": "confirmada",
+   "evidencia": "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), pages 5342-5373 ... Jenna Russell, Marzena Karpinska, Mohit Iyyer",
+   "metodo": "urllib",
+   "url_lida": "https://aclanthology.org/2025.acl-long.267.pdf",
+   "nota": "Cabecalho do PDF confirma ACL 2025 (27 jul-1 ago 2025, (c)2025 ACL) e os tres autores; 'artigo longo' = Volume 1: Long Papers. 'Revisto por pares' nao esta impresso no PDF - decorre de ser publicado nos proceedings da ACL (checagem de busca, nao de leitura)"
+  },
+  {
+   "id": "ai.detect.acl2025-expert-tpr-fpr",
+   "veredito": "confirmada",
+   "evidencia": "achieving a TPR of 92.7%. The average FPR for this population of annotators was 3.3% ... The majority vote out of these five annotators correctly determined authorship of all 60 articles",
+   "metodo": "urllib",
+   "url_lida": "https://aclanthology.org/2025.acl-long.267.pdf",
+   "nota": "Experimento 1: 60 artigos (30 humanos + 30 GPT-4O 2024-08-06), sem treino nem feedback ('even without any specialized training or feedback'). Inconsistencia do proprio artigo: a Tabela 1 arredonda a FPR dos experts para 4,0, enquanto o corpo do texto diz 3,3% - o 3,3% bate com a media recalculada da coluna GPT-4O da Tabela 2 (3,34)"
+  }
+ ]
+}

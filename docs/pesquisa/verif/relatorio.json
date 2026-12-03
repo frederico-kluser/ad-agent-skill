@@ -1,0 +1,1354 @@
+{
+ "registros_novos": 1140,
+ "itens": 380,
+ "refutadas_2": [
+  "hook.postel.coorte-ia-nov2026"
+ ],
+ "refutadas_1": [
+  "style.burst.stylometric-14-features-2026",
+  "ai.humanizer.repo-stars-forks",
+  "bp.postmortem.measurement-5xx-baseline",
+  "x.rank.score-formula-468x",
+  "li.ranking.insumos-perfil-autor-q01a",
+  "priv.lgpd.public-data-art7"
+ ],
+ "parciais": [
+  "ai.detect.acl2025-nonexperts-near-chance",
+  "ai.detect.acl2025-expert-criterion",
+  "ai.detect.acl2025-ties-pangram",
+  "ai.maxplanck.humanos-imitam-llm",
+  "img.prompt.gemini-template",
+  "cmp.provenance.generated-images",
+  "bsky.img.size-api-reject-unconfirmed",
+  "bp.postmortem.duration-two-definitions",
+  "bp.postmortem.cloudflare.published-same-day",
+  "bsky.limits.volatility-2026",
+  "bsky.img.gallery-embed",
+  "bsky.custom-feeds.descricao-palavra-chave",
+  "bsky.custom-feeds.motor-de-descoberta",
+  "exp.hashtags.estrutural-threads-bluesky-exagero",
+  "paid.reddit.image-file-size-3mb-vs-20mb",
+  "cmp.pl2338.status-camara-2026-12",
+  "ch.compare.self-promo-tolerance",
+  "ch.coverage.five-more-global-channels",
+  "cmp.conar.terceiros-ostensiva",
+  "cmp.conar.publi-proprio-projeto",
+  "img.prompt.negatives-diverge",
+  "exp.hn.stars-order-of-magnitude",
+  "rd.flair.obrigatoria-varia-por-sub",
+  "med.all.table-status",
+  "cmp.aiact.escopo-sem-retroatividade-open-source",
+  "cmp.aiact.codigo-pratica-voluntario",
+  "paid.ethicalads.examples-q4-2026-q31b",
+  "ai.humanizer.stars",
+  "fmt.blader.policy-weak-alone",
+  "ai.pattern.not-x-but-y.pt-adaptation",
+  "med.all.crop-recompress",
+  "cap.video.mp4-webm-gif-readme",
+  "tool.vhs.wait",
+  "ch.nodejsdevbr.vagas-issues-q29c",
+  "ch.l041.channel-culture-adaptation-q29c",
+  "x.w23.documented-in-readme-not-hardcoded",
+  "x.w23.report-369-vs-738",
+  "x.w23.asymmetry-27x-150x-vs-2026",
+  "x.hashtags.readme-sem-fator-hashtag",
+  "x.rank.repo-commits-nov2026",
+  "x.hashtags.spam-threshold",
+  "x.reach.official-reply-priority",
+  "cmp.linkedin.automacao-comentario-dm",
+  "li.slop.detector-94",
+  "li.slop.policy-2026-05-20",
+  "img.openrouter.prices",
+  "img.openrouter.top-models-slugs",
+  "cmp.lgpd.art10-3-ripd-interesse-legitimo",
+  "style.burst.def-perplexity",
+  "tool.vhs.set-appearance",
+  "rd.rank.hot-vigencia-2026-best-padrao",
+  "x.w26.defaults-sync-volatility",
+  "x.w26.bidirectional-boost-history",
+  "x.w26.open-source-vs-chart1",
+  "cmp.reddit.automacao-termos",
+  "bp.postmortem.blameless-definition",
+  "ch.tdc.call4papers-q29c",
+  "alt.pratica.captura-texto",
+  "ai.maxplanck.corpus-versoes",
+  "fmt.poll-flypost-minus58-n47",
+  "fmt.flypost-image-and-carousel",
+  "fmt.authoredup-3m-format-multipliers",
+  "li.length.authoredup-27pct-best-band",
+  "li.length.authoredup-bands-table",
+  "li.length.authoredup-avoid-short-and-max",
+  "li.length.authoredup-372k-study",
+  "x.links.first-reply-rule",
+  "med.buffer.denominator-ambiguous",
+  "fmt.buffer.sample-52m",
+  "exp.buffer.platform-medians-2025",
+  "fmt.buffer.link-not-always-last",
+  "fmt.linkedin.carousel-lead-unstable",
+  "fmt.buffer.year-label",
+  "fmt.x.text-vs-image-tradeoff",
+  "tool.bytediagram",
+  "exp.hn.show-hn-volume-dilution",
+  "exp.hn.github-share-all-show-hn-27pct",
+  "lex.en.adjetivos-com-fonte",
+  "links.utm-chatgpt-openai",
+  "bp.postmortem.blameless-what-how-nonspecific-respondent",
+  "li.hashtags.obsoleta-bloco-generico",
+  "li.style.flypost-generic-advice-minus13",
+  "li.links.roth-no-algorithm-link-rule",
+  "li.length.flypost-intra-creator",
+  "ai.flypost.image-35-any-image",
+  "ai.flypost.reactions-not-impressions",
+  "frame.2024-formulas",
+  "exp.flypost-chart-reading",
+  "paid.google-search.metadata-b2b-2025-q31c",
+  "paid.google-search.wordstream-2026-all-industries-q31c",
+  "ai.sprout.unfollow-ai-slop",
+  "paid.linkedin.metadata-method-conflict-q31c",
+  "paid.linkedin.cpl-benchmarks-q31c",
+  "paid.linkedin.ctr-benchmarks-q31c",
+  "paid.linkedin.cpc-no-single-number-q31c",
+  "proof.primeira-mao.nao-inimitavel",
+  "visual.nng.relevant-real-images",
+  "img.openrouter.billing-units-usage-cost-q32a",
+  "li.slop.button-launch",
+  "li.slop.opcao-denunciar-jun-jul2026-q19a",
+  "fmt.socialinsider.linkedin-q2-2026",
+  "lex.pt.ademais-outrossim-formal-br",
+  "alt.bluesky.limite-historico",
+  "x.rank.diversity-scorer-atenua",
+  "x.hashtags.musk-pedido-dez2024-e-anuncios-jun2025",
+  "li.slop.opcao-seems-like-ai-slop-q01a",
+  "cmp.linkedin.slop-comments-20pct-in-testing",
+  "ai.linkedin.cr-label-c2pa",
+  "ch.r-brdev"
+ ],
+ "confirmadas": 908,
+ "vereditos": {
+  "style.burst.larger-llms-closer-to-humans": {
+   "confirmada": 3
+  },
+  "ai.detect.acl2025-humanized-robust": {
+   "confirmada": 3
+  },
+  "ai.detect.acl2025-stories-pilot": {
+   "confirmada": 3
+  },
+  "ai.detect.acl2025-nonexperts-near-chance": {
+   "confirmada": 2,
+   "parcial": 1
+  },
+  "ai.detect.acl2025-expert-criterion": {
+   "parcial": 2,
+   "confirmada": 1
+  },
+  "ai.detect.acl2025-expert-cues": {
+   "confirmada": 3
+  },
+  "ai.detect.acl2025-annotators-cost": {
+   "confirmada": 3
+  },
+  "ai.detect.acl2025-ties-pangram": {
+   "parcial": 2,
+   "confirmada": 1
+  },
+  "ai.detect.acl2025-majority-vote-1-in-300": {
+   "confirmada": 3
+  },
+  "ai.detect.acl2025-individual-experts": {
+   "confirmada": 3
+  },
+  "ai.detect.acl2025-detector-table": {
+   "confirmada": 3
+  },
+  "ai.detect.acl2025-paraphrase-robust": {
+   "confirmada": 3
+  },
+  "ai.detect.acl2025-citation": {
+   "confirmada": 3
+  },
+  "ai.detect.acl2025-expert-tpr-fpr": {
+   "confirmada": 3
+  },
+  "ai.detect.acl2025-corpus": {
+   "confirmada": 3
+  },
+  "style.burst.stylometric-14-features-2026": {
+   "parcial": 2,
+   "refutada": 1
+  },
+  "ai.maxplanck.humanos-imitam-llm": {
+   "parcial": 3
+  },
+  "style.burst.sentence-length-language-dependent": {
+   "confirmada": 3
+  },
+  "img.prompt.negative-space-background": {
+   "confirmada": 3
+  },
+  "img.prompt.gemini-template": {
+   "parcial": 3
+  },
+  "cmp.provenance.generated-images": {
+   "confirmada": 2,
+   "parcial": 1
+  },
+  "ch.alura.podcast-network-q29c": {
+   "confirmada": 3
+  },
+  "ai.humanizer.repo-stars-forks": {
+   "parcial": 2,
+   "refutada": 1
+  },
+  "ai.humanizer.open-source-and-sources": {
+   "confirmada": 3
+  },
+  "bsky.img.size-api-reject-unconfirmed": {
+   "parcial": 3
+  },
+  "bp.postmortem.measurement-5xx-baseline": {
+   "parcial": 2,
+   "refutada": 1
+  },
+  "bp.postmortem.duration-two-definitions": {
+   "confirmada": 2,
+   "parcial": 1
+  },
+  "bp.postmortem.cloudflare.published-same-day": {
+   "confirmada": 2,
+   "parcial": 1
+  },
+  "bp.postmortem.cloudflare.tone-apology-systems": {
+   "confirmada": 3
+  },
+  "bp.postmortem.proof-real-error-message": {
+   "confirmada": 3
+  },
+  "bp.postmortem.fix-operational-no-diff": {
+   "confirmada": 3
+  },
+  "bp.postmortem.safeguards-cloudflare-four": {
+   "confirmada": 3
+  },
+  "bp.postmortem.wrong-hypothesis-ddos-status-page": {
+   "confirmada": 3
+  },
+  "bp.postmortem.cloudflare.trigger-no-euphemism": {
+   "confirmada": 3
+  },
+  "bp.postmortem.cloudflare.mechanism-and-no-attack": {
+   "confirmada": 3
+  },
+  "bp.postmortem.code-orange-dated-safeguards": {
+   "confirmada": 3
+  },
+  "bsky.limits.volatility-2026": {
+   "parcial": 3
+  },
+  "bsky.img.gallery-embed": {
+   "parcial": 3
+  },
+  "bsky.custom-feeds.descricao-palavra-chave": {
+   "parcial": 3
+  },
+  "bsky.custom-feeds.motor-de-descoberta": {
+   "confirmada": 2,
+   "parcial": 1
+  },
+  "exp.hashtags.estrutural-threads-bluesky-exagero": {
+   "parcial": 3
+  },
+  "bsky.feeds.reach-model-unverified": {
+   "confirmada": 3
+  },
+  "paid.dailydev.managed-plan-no-public-rate-q31b": {
+   "confirmada": 3
+  },
+  "paid.reddit.image-file-size-3mb-vs-20mb": {
+   "parcial": 1,
+   "confirmada": 2
+  },
+  "cmp.pl2338.status-camara-2026-12": {
+   "parcial": 1,
+   "confirmada": 2
+  },
+  "paid.carbon.format-targeting-q31b": {
+   "confirmada": 3
+  },
+  "paid.carbon.pricing-quoted-q31b": {
+   "confirmada": 3
+  },
+  "ch.compare.self-promo-tolerance": {
+   "parcial": 2,
+   "confirmada": 1
+  },
+  "ch.coverage.five-more-global-channels": {
+   "parcial": 1,
+   "confirmada": 1,
+   "nao-verificavel": 1
+  },
+  "tool.cleanshot": {
+   "confirmada": 3
+  },
+  "cmp.conar.terceiros-ostensiva": {
+   "confirmada": 2,
+   "parcial": 1
+  },
+  "cmp.conar.guia-autopromocao-conexao-material": {
+   "confirmada": 3
+  },
+  "cmp.conar.guia-video-live": {
+   "confirmada": 3
+  },
+  "cmp.conar.guia-definicao-contrapartida": {
+   "confirmada": 3
+  },
+  "cmp.conar.publi-proprio-projeto": {
+   "parcial": 2,
+   "confirmada": 1
+  },
+  "cmp.conar.guia-como-identificar": {
+   "confirmada": 3
+  },
+  "img.prompt.negatives-diverge": {
+   "parcial": 1,
+   "confirmada": 2
+  },
+  "img.prompt.openai-exact-text": {
+   "confirmada": 3
+  },
+  "img.check.diagram-labels-facts": {
+   "confirmada": 3
+  },
+  "exp.hn.stars-order-of-magnitude": {
+   "parcial": 3
+  },
+  "rd.flair.obrigatoria-varia-por-sub": {
+   "parcial": 3
+  },
+  "rd.mod.requisitos-configuraveis": {
+   "confirmada": 3
+  },
+  "th.api.rate-250": {
+   "confirmada": 3
+  },
+  "th.topic.forbidden-chars": {
+   "confirmada": 3
+  },
+  "th.links.link-attachment-text-only": {
+   "confirmada": 3
+  },
+  "med.all.table-status": {
+   "parcial": 3
+  },
+  "th.alt.alt-text-1000": {
+   "confirmada": 3
+  },
+  "th.limit.text-attachment-10k": {
+   "confirmada": 3
+  },
+  "cap.redaction.opaque-overlay": {
+   "confirmada": 3
+  },
+  "cmp.aiact.escopo-sem-retroatividade-open-source": {
+   "confirmada": 2,
+   "parcial": 1
+  },
+  "cmp.aiact.deepfake-definicao-excecao-artistica": {
+   "confirmada": 3
+  },
+  "cmp.aiact.codigo-pratica-voluntario": {
+   "parcial": 3
+  },
+  "cmp.aiact.art50-2-marcacao-provedores": {
+   "confirmada": 3
+  },
+  "cmp.ftc.endorsement-guides-16cfr255": {
+   "confirmada": 3
+  },
+  "paid.ethicalads.examples-q4-2026-q31b": {
+   "parcial": 1,
+   "confirmada": 2
+  },
+  "cmp.gdpr.art7-consentimento": {
+   "confirmada": 3
+  },
+  "cmp.gdpr.art6-base-legal": {
+   "confirmada": 3
+  },
+  "tool.excalidraw": {
+   "confirmada": 3
+  },
+  "priv.exif.exiftool-not-guaranteed": {
+   "confirmada": 3
+  },
+  "ai.humanizer.stars": {
+   "parcial": 3
+  },
+  "tool.agg": {
+   "confirmada": 3
+  },
+  "fmt.emoji.bullets-decorative-headings": {
+   "confirmada": 3
+  },
+  "fmt.triads.forced-triads": {
+   "confirmada": 3
+  },
+  "fmt.dash.alternatives-blader-8": {
+   "confirmada": 3
+  },
+  "fmt.curly-quotes.weak-alone": {
+   "confirmada": 3
+  },
+  "fmt.blader.policy-weak-alone": {
+   "confirmada": 1,
+   "parcial": 2
+  },
+  "fmt.chatbot-residue.great-question": {
+   "confirmada": 3
+  },
+  "ai.humanizer.label-not-in-readme": {
+   "confirmada": 3
+  },
+  "ai.humanizer.not-for-detectors": {
+   "confirmada": 3
+  },
+  "ai.pattern.not-x-but-y.pt-adaptation": {
+   "confirmada": 1,
+   "parcial": 2
+  },
+  "ai.humanizer.catalog-names": {
+   "confirmada": 3
+  },
+  "ai.pattern.staged-openers.aqui-vai-a-verdade": {
+   "confirmada": 3
+  },
+  "ai.humanizer.catalog-26-top5-on-sight": {
+   "confirmada": 3
+  },
+  "ai.pattern.dramatic-closers.sem-atalhos": {
+   "confirmada": 3
+  },
+  "med.all.crop-recompress": {
+   "parcial": 3
+  },
+  "bsky.links.client-shortening": {
+   "confirmada": 3
+  },
+  "bsky.alt.fits-x-1000": {
+   "confirmada": 3
+  },
+  "bsky.thread.reply-ref": {
+   "confirmada": 3
+  },
+  "tool.vhs.tape-minimal": {
+   "confirmada": 3
+  },
+  "tool.vhs.tape-structure": {
+   "confirmada": 3
+  },
+  "cap.video.mp4-webm-gif-readme": {
+   "parcial": 3
+  },
+  "tool.vhs.wait": {
+   "parcial": 3
+  },
+  "tool.vhs.fontsize-46-example": {
+   "confirmada": 3
+  },
+  "tool.vhs.set-timing": {
+   "confirmada": 3
+  },
+  "tool.vhs.overview": {
+   "confirmada": 3
+  },
+  "tool.vhs.install": {
+   "confirmada": 3
+  },
+  "ch.nodejsdevbr.vagas-issues-q29c": {
+   "parcial": 3
+  },
+  "ai.editlens.paper-iclr2026-q19a": {
+   "confirmada": 3
+  },
+  "ch.phpdevbr.vagas-issues-q29c": {
+   "confirmada": 3
+  },
+  "ch.rustdevbr.vagas-issues-q29c": {
+   "confirmada": 3
+  },
+  "ch.l041.channel-culture-adaptation-q29c": {
+   "parcial": 3
+  },
+  "x.div23.discount-formula": {
+   "confirmada": 3
+  },
+  "x.w23.good-click-v2-not-dwell": {
+   "confirmada": 3
+  },
+  "x.w23.reply-13-5-vs-27": {
+   "confirmada": 3
+  },
+  "x.w23.documented-in-readme-not-hardcoded": {
+   "confirmada": 2,
+   "parcial": 1
+  },
+  "x.w23.reply-engaged-by-author-75": {
+   "confirmada": 3
+  },
+  "x.w23.score-weight-times-probability": {
+   "confirmada": 3
+  },
+  "x.w23.negative-feedback-v2-74": {
+   "confirmada": 3
+  },
+  "x.w23.report-369-vs-738": {
+   "confirmada": 2,
+   "parcial": 1
+  },
+  "x.w23.asymmetry-27x-150x-vs-2026": {
+   "confirmada": 2,
+   "parcial": 1
+  },
+  "x.w23.heavy-ranker-weight-list": {
+   "confirmada": 3
+  },
+  "x.hashtags.readme-sem-fator-hashtag": {
+   "confirmada": 2,
+   "parcial": 1
+  },
+  "x.hashtags.no-ranker-weight": {
+   "confirmada": 3
+  },
+  "x.rank.readme-desconto-fora-da-rede": {
+   "confirmada": 3
+  },
+  "x.rank.score-formula-468x": {
+   "parcial": 2,
+   "refutada": 1
+  },
+  "x.rank.repo-commits-nov2026": {
+   "parcial": 1,
+   "confirmada": 2
+  },
+  "cmp.anpd.banner-consentimento": {
+   "confirmada": 3
+  },
+  "cmp.anpd.cookies-base-legal": {
+   "confirmada": 3
+  },
+  "ch.product-hunt.text-limits": {
+   "confirmada": 3
+  },
+  "x.hashtags.spam-threshold": {
+   "confirmada": 1,
+   "parcial": 2
+  },
+  "cmp.x.rules-manipulacao-spam": {
+   "confirmada": 3
+  },
+  "cmp.x.rules-midia-sintetica": {
+   "confirmada": 3
+  },
+  "x.premium.plans-and-price": {
+   "confirmada": 3
+  },
+  "x.hashtags.still-searchable": {
+   "confirmada": 3
+  },
+  "alt.pratica.sem-imagem-de": {
+   "confirmada": 3
+  },
+  "alt.threads.transcricao": {
+   "confirmada": 3
+  },
+  "alt.pratica.nao-repetir-post": {
+   "confirmada": 3
+  },
+  "alt.x.sucinto": {
+   "confirmada": 3
+  },
+  "x.reach.official-reply-priority": {
+   "confirmada": 2,
+   "parcial": 1
+  },
+  "hn.ai-comments-banned": {
+   "confirmada": 3
+  },
+  "hn.title.site-and-media": {
+   "confirmada": 3
+  },
+  "alt.linkedin.botao-alt": {
+   "confirmada": 3
+  },
+  "med.linkedin.image": {
+   "confirmada": 3
+  },
+  "li.ranking.pesos-nao-publicados-q01a": {
+   "confirmada": 3
+  },
+  "li.rank.no-official-weights": {
+   "confirmada": 3
+  },
+  "li.feed.mecanismo-oficial-12mar2026-q01a": {
+   "confirmada": 3
+  },
+  "li.ranking.insumos-perfil-autor-q01a": {
+   "parcial": 2,
+   "refutada": 1
+  },
+  "li.rank.feed-2026-03-llm-gr": {
+   "confirmada": 3
+  },
+  "li.hashtags.llm-le-texto-sem-hashtag-q01a": {
+   "confirmada": 3
+  },
+  "li.feed.profile-relevance-limiar-viral-q01a": {
+   "confirmada": 3
+  },
+  "med.linkedin.video.pages": {
+   "confirmada": 3
+  },
+  "cmp.linkedin.automacao-comentario-dm": {
+   "parcial": 1,
+   "confirmada": 2
+  },
+  "cmp.linkedin.promoted-rotulo": {
+   "confirmada": 3
+  },
+  "cmp.linkedin.pcp-engajamento-artificial": {
+   "confirmada": 3
+  },
+  "cmp.linkedin.pcp-spam-promocional": {
+   "confirmada": 3
+  },
+  "cmp.linkedin.pcp-sorteios": {
+   "confirmada": 3
+  },
+  "cmp.linkedin.pcp-midia-sintetica": {
+   "confirmada": 3
+  },
+  "li.feed.explicador-oficial-mai2026-q01a": {
+   "confirmada": 3
+  },
+  "li.compliance.pods-automacao-12mar2026-q01a": {
+   "confirmada": 3
+  },
+  "li.slop.penalizacao-so-linkedin-q01a": {
+   "confirmada": 3
+  },
+  "ch.lobsters.ranking-user-activity": {
+   "confirmada": 3
+  },
+  "ch.lobsters.invite-accountability": {
+   "confirmada": 3
+  },
+  "li.slop.button-mechanics": {
+   "confirmada": 3
+  },
+  "li.slop.button-1m-uses": {
+   "confirmada": 3
+  },
+  "li.slop.views-minus-40": {
+   "confirmada": 3
+  },
+  "li.slop.definition": {
+   "confirmada": 3
+  },
+  "li.slop.detector-94": {
+   "parcial": 1,
+   "confirmada": 2
+  },
+  "li.slop.policy-2026-05-20": {
+   "parcial": 2,
+   "confirmada": 1
+  },
+  "li.policy.ai-assist-ok-voice": {
+   "confirmada": 3
+  },
+  "hn.format.urls-in-submission-text": {
+   "confirmada": 3
+  },
+  "hn.show.title-pattern-observed": {
+   "confirmada": 3
+  },
+  "hn.show.excalidraw.show-hn-exists": {
+   "confirmada": 3
+  },
+  "hn.show.excalidraw.upvote-ask-example": {
+   "confirmada": 3
+  },
+  "hn.show.supabase.founder-replies": {
+   "confirmada": 3
+  },
+  "hn.show.plausible.first-comment-and-license": {
+   "confirmada": 3
+  },
+  "hn.show.supabase.beta-opening-comment": {
+   "confirmada": 3
+  },
+  "exp.hn.cloudflare-postmortem-1465-916": {
+   "confirmada": 3
+  },
+  "hn.show.shownew-threshold": {
+   "confirmada": 3
+  },
+  "hn.ranking.other-factors": {
+   "confirmada": 3
+  },
+  "hn.ranking.karma-no-effect": {
+   "confirmada": 3
+  },
+  "hn.ranking.points-over-time-power": {
+   "confirmada": 3
+  },
+  "hn.l077-show-ask-prefix-partial-q31b": {
+   "confirmada": 3
+  },
+  "hn.show.title-prefix": {
+   "confirmada": 3
+  },
+  "hn.ranking.legacy-formula": {
+   "confirmada": 3
+  },
+  "hn.l077-show-hn-confirmed-ask-hn-unverified-q31c": {
+   "confirmada": 3
+  },
+  "hn.show-hn.nao-trivial-sem-pedir-votos": {
+   "confirmada": 3
+  },
+  "hn.show-hn.official-rules-q31c": {
+   "confirmada": 3
+  },
+  "hn.show-hn.prefixo-e-escopo": {
+   "confirmada": 3
+  },
+  "img.openrouter.prices": {
+   "parcial": 3
+  },
+  "img.openrouter.top-models-slugs": {
+   "parcial": 3
+  },
+  "priv.lgpd.sensitive-biometric": {
+   "confirmada": 3
+  },
+  "cmp.lgpd.art10-3-ripd-interesse-legitimo": {
+   "parcial": 1,
+   "confirmada": 2
+  },
+  "cmp.lgpd.art9-acesso-transparencia": {
+   "confirmada": 3
+  },
+  "priv.lgpd.public-data-art7": {
+   "refutada": 1,
+   "confirmada": 2
+  },
+  "cmp.lgpd.art7-ix-legitimo-interesse": {
+   "confirmada": 3
+  },
+  "priv.lgpd.photo-personal-data": {
+   "confirmada": 3
+  },
+  "cmp.lgpd.art11-dados-sensiveis": {
+   "confirmada": 3
+  },
+  "cmp.cdc.art29-b2b": {
+   "confirmada": 3
+  },
+  "cmp.autoral.foto-autorizacao": {
+   "confirmada": 3
+  },
+  "style.burst.def-perplexity": {
+   "parcial": 1,
+   "confirmada": 2
+  },
+  "style.burst.news-study-6llms": {
+   "confirmada": 3
+  },
+  "tool.vhs.set-size": {
+   "confirmada": 3
+  },
+  "tool.vhs.output-formats": {
+   "confirmada": 3
+  },
+  "tool.vhs.set-appearance": {
+   "parcial": 1,
+   "confirmada": 2
+  },
+  "rd.rank.hot-aberto-so-votos-liquidos-e-idade": {
+   "confirmada": 3
+  },
+  "rd.rank.hot-vigencia-2026-best-padrao": {
+   "parcial": 2,
+   "nao-verificavel": 1
+  },
+  "rd.rank.primeiros-10-votos-correcao": {
+   "confirmada": 3
+  },
+  "rd.rank.hot-formula-log10-45000": {
+   "confirmada": 3
+  },
+  "x.w26.defaults-sync-volatility": {
+   "parcial": 1,
+   "confirmada": 2
+  },
+  "x.w26.asymmetry-ratios": {
+   "nao-verificavel": 1,
+   "confirmada": 2
+  },
+  "x.w26.bidirectional-boost-history": {
+   "parcial": 1,
+   "confirmada": 2
+  },
+  "x.readme.predicted-actions": {
+   "confirmada": 3
+  },
+  "x.rank.score-prob-times-weight": {
+   "confirmada": 3
+  },
+  "x.code.comments-home-timeline-only": {
+   "confirmada": 3
+  },
+  "x.readme.phoenix-and-update-dates": {
+   "confirmada": 3
+  },
+  "x.w26.open-source-vs-chart1": {
+   "parcial": 3
+  },
+  "x.hashtags.no-weight-in-param": {
+   "confirmada": 3
+  },
+  "x.readme.author-diversity": {
+   "confirmada": 3
+  },
+  "x.readme.phoenix-oct2026": {
+   "confirmada": 3
+  },
+  "rd.link-drop-depende-da-comunidade": {
+   "nao-verificavel": 1,
+   "confirmada": 2
+  },
+  "rd.webdev.showoff-saturday": {
+   "nao-verificavel": 1,
+   "confirmada": 2
+  },
+  "rd.regras-plataforma-2-e-5": {
+   "confirmada": 3
+  },
+  "cmp.reddit.automacao-termos": {
+   "confirmada": 2,
+   "parcial": 1
+  },
+  "tool.screen-studio": {
+   "confirmada": 3
+  },
+  "bp.postmortem.blameless-definition": {
+   "parcial": 1,
+   "confirmada": 2
+  },
+  "priv.exif.location-off-howto": {
+   "confirmada": 3
+  },
+  "rd.rank.hot-na-busca-inclui-comentarios": {
+   "confirmada": 3
+  },
+  "rd.rank.sinais-oficiais-de-recomendacao": {
+   "confirmada": 3
+  },
+  "rd.spam-filter.karma-historico": {
+   "confirmada": 3
+  },
+  "ch.tdc.call4papers-q29c": {
+   "parcial": 2,
+   "confirmada": 1
+  },
+  "th.topic-tag.alcance-oficial-for-you-so-fonte-d": {
+   "confirmada": 3
+  },
+  "paid.tldr.pricing-custom-and-placements-q31b": {
+   "confirmada": 3
+  },
+  "th.rank.recent-signals": {
+   "confirmada": 3
+  },
+  "th.rank.feed-ai-system": {
+   "confirmada": 3
+  },
+  "alt.pratica.captura-texto": {
+   "parcial": 3
+  },
+  "alt.pratica.grafico": {
+   "confirmada": 3
+  },
+  "cmp.x.automacao-termos": {
+   "confirmada": 3
+  },
+  "li.rank.360brew-paper-150b": {
+   "confirmada": 3
+  },
+  "rank.linkedin-360brew.150b-confirmed": {
+   "confirmada": 3
+  },
+  "li.360brew.inferencia-texto-sem-hashtags": {
+   "confirmada": 3
+  },
+  "fmt.emdash.rates-by-model": {
+   "confirmada": 3
+  },
+  "fmt.emdash.preprint-exists": {
+   "confirmada": 3
+  },
+  "fmt.emdash.prompt-ban-not-enough": {
+   "confirmada": 3
+  },
+  "ai.detect.liang2023-flagged-by-any": {
+   "confirmada": 3
+  },
+  "ai.detect.liang2023-fpr-61-22": {
+   "confirmada": 3
+  },
+  "ai.detect.liang2023-vocab-sensitivity": {
+   "confirmada": 3
+  },
+  "ai.maxplanck.corpus-versoes": {
+   "parcial": 2,
+   "confirmada": 1
+  },
+  "ai.maxplanck.v1.adept-51": {
+   "confirmada": 3
+  },
+  "exp.hn.stars-launch-effect-ai-tools": {
+   "confirmada": 3
+  },
+  "fmt.emdash.human-baseline-3-23": {
+   "confirmada": 3
+  },
+  "lex.en.substantivos-com-fonte": {
+   "confirmada": 3
+  },
+  "ai.maxplanck.v1.metodo": {
+   "confirmada": 3
+  },
+  "fmt.poll-flypost-minus58-n47": {
+   "confirmada": 2,
+   "parcial": 1
+  },
+  "fmt.flypost-image-and-carousel": {
+   "confirmada": 2,
+   "parcial": 1
+  },
+  "fmt.authoredup-3m-format-multipliers": {
+   "parcial": 1,
+   "confirmada": 2
+  },
+  "li.length.authoredup-27pct-best-band": {
+   "confirmada": 2,
+   "parcial": 1
+  },
+  "li.length.authoredup-bands-table": {
+   "parcial": 2,
+   "confirmada": 1
+  },
+  "li.length.authoredup-avoid-short-and-max": {
+   "parcial": 2,
+   "confirmada": 1
+  },
+  "li.length.authoredup-372k-study": {
+   "confirmada": 2,
+   "parcial": 1
+  },
+  "ai.brand24.product-images-trigger": {
+   "confirmada": 3
+  },
+  "ai.risk.reputational-documented": {
+   "confirmada": 3
+  },
+  "ai.brand24.label-ai-honesty": {
+   "confirmada": 3
+  },
+  "x.links.first-reply-rule": {
+   "parcial": 2,
+   "confirmada": 1
+  },
+  "x.links.buffer-link-engagement": {
+   "confirmada": 3
+  },
+  "med.buffer.denominator-ambiguous": {
+   "parcial": 3
+  },
+  "fmt.x.free-accounts-links-near-zero": {
+   "confirmada": 3
+  },
+  "fmt.buffer.sample-52m": {
+   "parcial": 3
+  },
+  "med.buffer.platform-metrics": {
+   "confirmada": 3
+  },
+  "exp.buffer.platform-medians-2025": {
+   "confirmada": 2,
+   "parcial": 1
+  },
+  "fmt.buffer.dominant-format-flips": {
+   "confirmada": 3
+  },
+  "fmt.buffer.link-not-always-last": {
+   "parcial": 3
+  },
+  "fmt.linkedin.carousel-lead-unstable": {
+   "parcial": 3
+  },
+  "fmt.buffer.year-label": {
+   "confirmada": 1,
+   "parcial": 2
+  },
+  "th.fmt.buffer-engagement-by-format": {
+   "confirmada": 3
+  },
+  "th.measurement.buffer-engagement-definition": {
+   "confirmada": 3
+  },
+  "fmt.x.ordinal-text-reach": {
+   "confirmada": 3
+  },
+  "fmt.x.text-vs-image-tradeoff": {
+   "confirmada": 2,
+   "parcial": 1
+  },
+  "tool.bytediagram": {
+   "confirmada": 2,
+   "parcial": 1
+  },
+  "ai.cbs.rotulo-queda-engajamento-q19a": {
+   "confirmada": 3
+  },
+  "ai.label.cbs-effect-sizes": {
+   "confirmada": 3
+  },
+  "ai.label.cbs-timing": {
+   "confirmada": 3
+  },
+  "ai.cbs.desenho-2-experimentos-q19a": {
+   "confirmada": 3
+  },
+  "ai.label.cbs-design": {
+   "confirmada": 3
+  },
+  "ai.cbs.momento-do-rotulo-q19a": {
+   "confirmada": 3
+  },
+  "exp.hn.show-hn-volume-dilution": {
+   "parcial": 3
+  },
+  "exp.hn.github-share-all-show-hn-27pct": {
+   "confirmada": 2,
+   "parcial": 1
+  },
+  "lex.pt.telemovel-celular-pt-pt": {
+   "confirmada": 3
+  },
+  "alt.bluesky.adocao.independente": {
+   "confirmada": 3
+  },
+  "lex.en.adjetivos-com-fonte": {
+   "confirmada": 1,
+   "parcial": 2
+  },
+  "lex.en.foster-underscore-showcase": {
+   "confirmada": 3
+  },
+  "links.utm-chatgpt-openai": {
+   "confirmada": 2,
+   "parcial": 1
+  },
+  "lex.en.era-gpt": {
+   "confirmada": 3
+  },
+  "bp.postmortem.blameless-what-how-nonspecific-respondent": {
+   "parcial": 2,
+   "confirmada": 1
+  },
+  "ai.flypost-no-claim-linkedin-penalises": {
+   "confirmada": 3
+  },
+  "li.hashtags.flypost-faixas-reacoes": {
+   "confirmada": 3
+  },
+  "li.cta.comment-keyword-minus24": {
+   "confirmada": 3
+  },
+  "li.style.flypost-concrete-detail-15pct": {
+   "confirmada": 3
+  },
+  "fmt.linkedin.flypost-image-35": {
+   "confirmada": 3
+  },
+  "li.hashtags.obsoleta-bloco-generico": {
+   "parcial": 3
+  },
+  "hook.flypost-opening-question-and-you": {
+   "confirmada": 3
+  },
+  "hook.flypost-number-first-line-8pct": {
+   "confirmada": 3
+  },
+  "li.style.flypost-generic-advice-minus13": {
+   "parcial": 1,
+   "confirmada": 2
+  },
+  "li.links.roth-no-algorithm-link-rule": {
+   "confirmada": 2,
+   "parcial": 1
+  },
+  "media.linkedin.flypost-image-content-unknown": {
+   "confirmada": 3
+  },
+  "li.cta.flypost-end-question-minus7": {
+   "confirmada": 3
+  },
+  "li.hashtags.flypost-observacional-reacoes": {
+   "confirmada": 3
+  },
+  "li.length.flypost-intra-creator": {
+   "parcial": 3
+  },
+  "li.links.flypost-13pct-observational": {
+   "confirmada": 3
+  },
+  "fmt.linkedin.flypost-carousel-video": {
+   "confirmada": 3
+  },
+  "li.links.flypost-link-minus13": {
+   "confirmada": 3
+  },
+  "exp.flypost-study-design": {
+   "confirmada": 3
+  },
+  "ai.flypost.image-35-any-image": {
+   "confirmada": 1,
+   "parcial": 2
+  },
+  "hook.flypost-first-person-19pct": {
+   "confirmada": 3
+  },
+  "ai.flypost.reactions-not-impressions": {
+   "confirmada": 2,
+   "parcial": 1
+  },
+  "hook.flypost-unpopular-opinion-no-effect": {
+   "confirmada": 3
+  },
+  "li.style.flypost-personal-story-33pct": {
+   "confirmada": 3
+  },
+  "frame.2024-formulas": {
+   "confirmada": 1,
+   "parcial": 2
+  },
+  "exp.flypost-chart-reading": {
+   "parcial": 3
+  },
+  "fmt.linkedin.flypost-intra-creator": {
+   "confirmada": 3
+  },
+  "ai.flypost.types-vs-text": {
+   "confirmada": 3
+  },
+  "ai.klaviyo.58-ai-holdouts-only": {
+   "confirmada": 3
+  },
+  "ai.klaviyo.32-generic-ai-trust-less": {
+   "confirmada": 3
+  },
+  "paid.google-search.metadata-b2b-2025-q31c": {
+   "confirmada": 2,
+   "parcial": 1
+  },
+  "paid.google-search.wordstream-2026-all-industries-q31c": {
+   "parcial": 2,
+   "confirmada": 1
+  },
+  "ai.sprout.unlabeled-ai-top-gripe": {
+   "confirmada": 3
+  },
+  "ai.sprout.unfollow-ai-slop": {
+   "parcial": 2,
+   "confirmada": 1
+  },
+  "paid.all.metadata-cpl-by-platform-q31c": {
+   "confirmada": 3
+  },
+  "paid.linkedin.metadata-method-conflict-q31c": {
+   "confirmada": 2,
+   "parcial": 1
+  },
+  "paid.linkedin.cpl-benchmarks-q31c": {
+   "parcial": 2,
+   "confirmada": 1
+  },
+  "paid.linkedin.ctr-benchmarks-q31c": {
+   "parcial": 3
+  },
+  "paid.linkedin.metadata-format-cpl-q31c": {
+   "confirmada": 3
+  },
+  "paid.linkedin.cpc-no-single-number-q31c": {
+   "parcial": 2,
+   "confirmada": 1
+  },
+  "ai.pnas2023.deteccao-acaso": {
+   "confirmada": 3
+  },
+  "ai.naaman.afiliacao-pnas": {
+   "confirmada": 3
+  },
+  "proof.primeira-mao.nao-inimitavel": {
+   "parcial": 3
+  },
+  "ai.pnas2023.mais-humano-que-humano": {
+   "confirmada": 3
+  },
+  "visual.nng.relevant-real-images": {
+   "parcial": 2,
+   "confirmada": 1
+  },
+  "img.openrouter.billing-units-usage-cost-q32a": {
+   "parcial": 2,
+   "confirmada": 1
+  },
+  "img.openrouter.seedream-5-cost-q32a": {
+   "confirmada": 3
+  },
+  "img.openrouter.flux2-family-cost-q32a": {
+   "confirmada": 3
+  },
+  "img.openrouter.gpt-image-2-cost-q32a": {
+   "confirmada": 3
+  },
+  "img.openrouter.gemini-image-costs-q32a": {
+   "confirmada": 3
+  },
+  "img.openrouter.recraft-v4-1-cost-q32a": {
+   "confirmada": 3
+  },
+  "img.openrouter.seed-n-support": {
+   "confirmada": 3
+  },
+  "img.openrouter.cost-spread-20-models-q32a": {
+   "confirmada": 3
+  },
+  "ai.originality.81pct-jul2026-q19a": {
+   "confirmada": 3
+  },
+  "li.slop.button-launch": {
+   "confirmada": 2,
+   "parcial": 1
+  },
+  "li.slop.opcao-denunciar-jun-jul2026-q19a": {
+   "parcial": 2,
+   "confirmada": 1
+  },
+  "med.postel.nov2026-midia-69pct": {
+   "confirmada": 3
+  },
+  "hook.postel.coorte-ia-nov2026": {
+   "refutada": 2,
+   "parcial": 1
+  },
+  "hook.postel.numero-definicao": {
+   "confirmada": 3
+  },
+  "x.postel.nov2026-mediana-277": {
+   "confirmada": 3
+  },
+  "x.postel.nov2026-link-externo-10pct": {
+   "confirmada": 3
+  },
+  "hook.postel.pergunta-3pct": {
+   "confirmada": 3
+  },
+  "fmt.x.postel-69-photo-video": {
+   "confirmada": 3
+  },
+  "hook.postel.nov2026-aberturas": {
+   "confirmada": 3
+  },
+  "hook.postel.convergencia-sem-controle": {
+   "confirmada": 3
+  },
+  "x.postel.viral-criterio": {
+   "confirmada": 3
+  },
+  "x.postel.janela-movel-coorte": {
+   "confirmada": 3
+  },
+  "ch.selfhosted.megathread": {
+   "confirmada": 3
+  },
+  "tool.savvyshot": {
+   "confirmada": 3
+  },
+  "fmt.socialinsider.linkedin-2025": {
+   "confirmada": 3
+  },
+  "fmt.socialinsider.linkedin-q2-2026": {
+   "parcial": 3
+  },
+  "alt.bluesky.adocao.agentsky": {
+   "confirmada": 3
+  },
+  "x.hashtags.ads-ban-2025-06": {
+   "confirmada": 3
+  },
+  "x.hashtags.musk-stop-2024-12": {
+   "confirmada": 3
+  },
+  "lex.pt.ademais-outrossim-formal-br": {
+   "parcial": 3
+  },
+  "alt.bluesky.limite-historico": {
+   "parcial": 2,
+   "confirmada": 1
+  },
+  "x.rank.diversity-scorer-atenua": {
+   "confirmada": 2,
+   "parcial": 1
+  },
+  "x.rank.diversity-formula": {
+   "confirmada": 3
+  },
+  "fmt.linkedin-native-bold-button-test": {
+   "confirmada": 3
+  },
+  "x.hashtags.musk-pedido-dez2024-e-anuncios-jun2025": {
+   "confirmada": 2,
+   "parcial": 1
+  },
+  "li.slop.opcao-seems-like-ai-slop-q01a": {
+   "confirmada": 2,
+   "parcial": 1
+  },
+  "cmp.linkedin.slop-comments-20pct-in-testing": {
+   "parcial": 3
+  },
+  "cmp.linkedin.slop-classifiers-private-flag": {
+   "confirmada": 3
+  },
+  "med.ordinal.x-method": {
+   "confirmada": 3
+  },
+  "ai.study.cmu-confounders": {
+   "confirmada": 3
+  },
+  "ai.study.cmu-engagement-plus-5-6": {
+   "confirmada": 3
+  },
+  "ai.linkedin.cr-label-c2pa": {
+   "parcial": 3
+  },
+  "ch.r-brdev": {
+   "parcial": 1,
+   "nao-verificavel": 2
+  }
+ }
+}

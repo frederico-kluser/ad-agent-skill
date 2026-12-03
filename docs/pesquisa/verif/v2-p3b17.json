@@ -1,0 +1,91 @@
+{
+ "verificador": "V2-P3B17",
+ "pass": 3,
+ "batch": 17,
+ "registros": [
+  {
+   "id": "rd.rank.hot-na-busca-inclui-comentarios",
+   "veredito": "confirmada",
+   "evidencia": "This sort prioritizes posts that have recently been getting upvotes, comments, etc.",
+   "metodo": "web_fetch",
+   "url_lida": "https://support.reddithelp.com/hc/en-us/articles/19695706914196-What-filters-and-sorts-are-available",
+   "nota": "Também literal: 'Hot can be used if you're looking for trending topics.' e, para Relevance, 'number of votes and comments'. A página não exibe data (só 'Updated'), então o índice de 27/03/2026 não é verificável nela; a comparação com a fórmula aberta (que não usa comentários) não está nesta página."
+  },
+  {
+   "id": "lex.pt.ademais-outrossim-formal-br",
+   "veredito": "parcial",
+   "evidencia": "advérbio Da mesma maneira; do mesmo jeito, da mesma forma; bem como; de igual modo",
+   "valor_correto": "Dicio registra 'outrossim' como 'além disso/também' e 'ademais' como 'além disso' (páginas separadas; uma não lista a outra como sinônimo). A citação do Wikcionário a O Estado de S. Paulo (31/08/2008) não aparece na URL do brief nem na entrada do Wikcionário (que só define 'igualmente, também, bem assim, da mesma forma'). 'Textos formais PT-BR ≈ PT-PT' não tem fonte.",
+   "metodo": "web_fetch",
+   "url_lida": "https://www.dicio.com.br/outrossim",
+   "nota": "Dicio/outrossim exemplifica com Migalhas (25/04/2018) e Folha de S.Paulo (24/08/2011); Dicio/ademais traz 'Ademais é sinônimo de: demais, além de' e exemplos da Folha. O núcleo (as duas palavras são registradas e formais) está sustentado; falta a fonte do número e da tese PT-BR × PT-PT."
+  },
+  {
+   "id": "li.feed.explicador-oficial-mai2026-q01a",
+   "veredito": "confirmada",
+   "evidencia": "Surfaces timely, relevant conversations. Even from outside your immediate network",
+   "metodo": "urllib",
+   "url_lida": "https://www.linkedin.com/posts/timjurka_the-linkedin-feed-is-where-professionals-activity-7457822308880134144-iYXb",
+   "nota": "datePublished no JSON-LD: 2026-05-06T16:03:18Z (~mai/2026). O post também diz 'Learns from long-term engagement patterns' e 'not just isolated clicks'. O detalhe técnico está no blog oficial linkado (lnkd.in/g3BwdZum → linkedin.com/blog/engineering/feed/engineering-the-next-generation-of-linkedins-feed): 'we built a Generative Recommender (GR) model for LinkedIn's Feed...' e 'unified retrieval system leveraging advances in LLMs'; o blog fala em 'long dwells' e 'skip' (não em 'reabre'). O texto veio do meta description/JSON-LD (LinkedIn bloqueia o fetcher padrão; usei urllib com UA de bot)."
+  },
+  {
+   "id": "cmp.pl2338.status-camara-2026-12",
+   "veredito": "confirmada",
+   "evidencia": "Situação: Aguardando Parecer do(a) Relator(a) na Comissão Especial sobre Inteligência Artificial (PL 2338/23)",
+   "metodo": "web_fetch",
+   "url_lida": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2487262",
+   "nota": "Também literal: 'Regime de Tramitação Prioridade (Art. 151, II, RICD)', autor 'Senado Federal - Rodrigo Pacheco' e 'Projeto de Lei' (não é lei). Última ação legislativa listada: 13/11/2026 (apensações). Os '34 titulares' não constam desta ficha; o número é corroborado por Congresso em Foco (04/04/2025: '34 titulares e o mesmo número de suplentes') e GZH (07/06/2025: '34 membros titulares e 33 suplentes'), mas a Coalizão Direitos na Rede (11/06/2025) fala em 33 — o colegiado muda com substituições de bancada."
+  },
+  {
+   "id": "style.burst.stylometric-14-features-2026",
+   "veredito": "parcial",
+   "evidencia": "this feature does not remain consistently important across domains and LLM generators",
+   "valor_correto": "Os d citados (burstiness 0,29/0,08/0,25/−0,17/0,03; frase média −0,19 a 0,57) são da Tabela 18, que mede humano × texto EDITADO por IA — não geração × humano. Para geração o artigo diz que 'entropy and lexical diversity have the highest feature stability score'; burstiness é 3º em importância global, mas 'does not remain consistently important'; só o SINAL do coeficiente é consistente (§C.5). E 'IA tem burstiness mais alta' não vale em todos os domínios (d = −0,17 em um deles).",
+   "metodo": "web_fetch",
+   "url_lida": "https://arxiv.org/html/2608.27855v1",
+   "nota": "Valores literais existem — 'Burstiness | 0.29 | 0.08 | 0.25 | -0.17 | 0.03' e 'Avg. sent. len | -0.03 | -0.19 | 0.57 | -0.11 | -0.09' — mas sob 'F.4 Cohen's d by Editing Category and Domain': 'Tables 17 and 18 report Cohen's d between human-written seeds and their edited counterparts'. O PDF do brief (aclanthology 2026.emnlp-main.1725) deu 404 no fetcher; li a versão arXiv:2608.27855v1 (28/08/2026), mesmo artigo do EMNLP 2026 (pp. 39352–39376)."
+  },
+  {
+   "id": "paid.reddit.image-file-size-3mb-vs-20mb",
+   "veredito": "confirmada",
+   "evidencia": "JPEG/PNG ≤ 20 MB, 1 : 1 or 16 : 9, 1200 × 628 px+",
+   "metodo": "web_fetch",
+   "url_lida": "https://web.archive.org/web/20261109223610/https://www.business.reddit.com/advertise/ad-types/image-ads",
+   "nota": "A URL do brief devolveu 404 no fetcher direto; a tabela veio do snapshot Wayback de 09/11/2026. O outro número também é oficial: 'Maximum file size | 3 MB' em business.reddithelp.com/articles/Knowledge/image-ad-specifications (Image Ad Specifications). Não confirmei o rótulo exato 'Learning Hub (27/01/2026)', mas os dois valores do brief existem em páginas oficiais distintas — a contradição é real: a especificação de imagem da base de conhecimento diz 'Maximum file size | 3 MB', enquanto a página de marketing e a especificação de carrossel admitem 20 MB ('Other file types: 20 MB')."
+  },
+  {
+   "id": "ai.originality.81pct-jul2026-q19a",
+   "veredito": "confirmada",
+   "evidencia": "In the much larger July analysis, 4,061 of 5,000 posts were Likely AI: 81.2%.",
+   "metodo": "web_fetch",
+   "url_lida": "https://originality.ai/blog/linkedin-ai-study-engagement",
+   "nota": "dateModified '2026-07-30T17:11:47Z' (datePublished original 2024-11-25). Também literal: 'nine topics, posts of at least 100 words, and Originality.ai's 15% AI Allowance' e 'Likely AI content has moved from roughly half of sampled long-form posts in late 2024 to well over three-quarters today'. Estudo observacional de posts públicos, não de feeds."
+  },
+  {
+   "id": "li.slop.button-launch",
+   "veredito": "parcial",
+   "evidencia": "LinkedIn has confirmed the rollout, although the company has not said whether the option is available globally.",
+   "valor_correto": "30/07/2026 é a data do próprio artigo (dateModified) que descreve o rollout em curso — não uma data de início declarada; a menção 'a Pressroom diz em agosto' não consta da página.",
+   "metodo": "web_fetch",
+   "url_lida": "https://originality.ai/blog/linkedin-ai-study-engagement",
+   "nota": "A página só afirma 'LinkedIn is rolling out' / 'ramping the ability for members to tell us'. O item '(Gadget Review, Originality.AI)' não pôde ser checado inteiro: o brief não dá URL do Gadget Review. A parte sobre não haver confirmação de disponibilidade global está literalmente sustentada."
+  },
+  {
+   "id": "li.slop.opcao-denunciar-jun-jul2026-q19a",
+   "veredito": "confirmada",
+   "evidencia": "It appears inside LinkedIn’s three-dot menu, beside “Not interested” and “Report post” or “Report ad.”",
+   "metodo": "web_fetch",
+   "url_lida": "https://originality.ai/blog/linkedin-ai-study-engagement",
+   "nota": "'em rollout já em jun–jul/2026': a página (30/07/2026) documenta o rollout em jul/2026; junho não é atestado nela. 'Agosto de 2026' e 'primeira grande rede' não aparecem — coerente com 'não confirmados'. Política de distribuição: literal 'LinkedIn says it is reducing distribution of generic, repetitive content that appears AI-generated.'"
+  },
+  {
+   "id": "bsky.limits.volatility-2026",
+   "veredito": "parcial",
+   "evidencia": "Pssst: We bumped the video upload limit from 100MB to 300MB to make posting bigger videos easier.",
+   "valor_correto": "A postagem citada (04/06/2026 BRT; 05/06 01:45 no locale da página) sustenta só o vídeo 100→300 MB. Imagem 2 MB/4000×4000 foi anunciada na v1.121 (~22/04/2026, junto com o carrossel de várias fotos) — não em 02/06. Não achei 'galeria em 02/06' nem o vídeo de 10 min em 25/08 na fonte citada (o de 10 min aparece em post de terceiro de 29/08). #5171 existe e propõe 2.000 graphemes, mas 'em 07/04/2026 o time reafirmou 300' não foi encontrado.",
+   "metodo": "web_fetch",
+   "url_lida": "https://bsky.app/profile/bsky.app/post/3mni6hmaff22u",
+   "nota": "Comentário na própria thread: 'the blob size limit is unchanged, this is just a change to the uploadVideo endpoint'. #5171 lido em github.com/bluesky-social/atproto/discussions/5171 ('Raise app.bsky.feed.post grapheme limit to 2000...'). O post da v1.121 (3mk4ogb2fd22f) não abriu diretamente; o texto de 2 MB/4000×4000 e carrossel veio de snippet de busca da conta @bsky.app. Item de volatilidade: a conclusão 'revisar a cada release' é recomendação, não fato."
+  }
+ ]
+}

@@ -1,0 +1,153 @@
+{
+  "verificador": "V2-P1B06",
+  "pass": 1,
+  "batch": 6,
+  "registros": [
+    {
+      "id": "tool.excalidraw",
+      "veredito": "confirmada",
+      "evidencia": "An open source virtual whiteboard with a hand-drawn style, collaborative and end-to-end encrypted.",
+      "metodo": "web_fetch",
+      "url_lida": "https://github.com/excalidraw/excalidraw",
+      "nota": "README: 'Free and open source : MIT licensed.' A pagina do app (excalidraw.com, locale zh) avisa: '您的绘图已保存在您的浏览器存储中。浏览器存储可能会被无意清除。将您的工作定期保存到一个文件，以避免丢失。' (= desenhos salvos no armazenamento do navegador, que pode ser limpo; salve em arquivo regularmente)."
+    },
+    {
+      "id": "priv.exif.exiftool-not-guaranteed",
+      "veredito": "confirmada",
+      "evidencia": "ExifTool is not guaranteed to remove metadata completely from a file when attempting to delete all metadata.",
+      "metodo": "web_fetch",
+      "url_lida": "https://exiftool.org",
+      "nota": "Writer Limitations: 'For JPEG images, all APP segments (except Adobe APP14, which is not removed by default) and trailers are removed which effectively removes all metadata, but for other formats the results are less complete'. Nao ha instrucao literal 'conferir o arquivo final'; o texto lista as lacunas por formato (ex.: PDF 'The original metadata is never actually removed')."
+    },
+    {
+      "id": "ai.humanizer.stars",
+      "veredito": "parcial",
+      "evidencia": "\"stargazers_count\": 76709,",
+      "valor_correto": "76.709 estrelas na leitura (2026-12-03 ~23:23 UTC); 76.666 nao se confirma. Licenca MIT e ultimo push em 2026-11-19T18:53Z conferem.",
+      "metodo": "web_fetch",
+      "url_lida": "https://api.github.com/repos/blader/humanizer",
+      "nota": "Contagem volatil: no mesmo dia a API ja devolve 76.709. Tambem na resposta: \"pushed_at\": \"2026-11-19T18:53:14Z\" e license.spdx_id \"MIT\"."
+    },
+    {
+      "id": "tool.agg",
+      "veredito": "confirmada",
+      "evidencia": "agg is a command-line tool for generating animated GIF files from terminal session recordings.",
+      "metodo": "web_fetch",
+      "url_lida": "https://github.com/asciinema/agg",
+      "nota": "README: 'uses ... gifski library'; 'input from local files, stdin, or HTTP(S) URLs'; nenhuma mencao a MP4/WebM; exemplo 'agg demo.cast demo.gif'. API /releases/latest: tag_name v1.9.0, published_at 2026-05-29T18:13:31Z."
+    },
+    {
+      "id": "fmt.emoji.bullets-decorative-headings",
+      "veredito": "confirmada",
+      "evidencia": "Affixing emoji at the beginning of section titles or list entries.",
+      "metodo": "web_fetch",
+      "url_lida": "https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing",
+      "nota": "Wikipedia tambem: 'Overuse of boldface' e 'inline-header vertical lists'. README #19: 'Remove the bold; turn a labeled list into prose'; #20: 'Sentence case; remove emojis and arrows; name what the section holds'."
+    },
+    {
+      "id": "fmt.triads.forced-triads",
+      "veredito": "confirmada",
+      "evidencia": "LLMs often use this structure to make superficial analyses appear more comprehensive.",
+      "metodo": "web_fetch",
+      "url_lida": "https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing",
+      "nota": "Wikipedia: 'LLMs overuse the rule of three' e 'This sign is stronger when it appears in contexts where most people would not bother to include such stylistic flourishes'. README #6: 'innovation, inspiration, and insights'; 'three examples plus a lesson'; 'Use the number of items the meaning needs'."
+    },
+    {
+      "id": "fmt.dash.alternatives-blader-8",
+      "veredito": "confirmada",
+      "evidencia": "uses them in places where humans are more likely to use commas, parentheses, colons, or (misused) hyphens (-) and en dashes (–)",
+      "metodo": "web_fetch",
+      "url_lida": "https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing",
+      "nota": "README #8 'Dashes as the universal connector' (weak alone): 'Use periods, commas, colons, or parentheses; match a sample that uses dashes'."
+    },
+    {
+      "id": "fmt.curly-quotes.weak-alone",
+      "veredito": "confirmada",
+      "evidencia": "Using curly quotation marks (“”) and apostrophes (’) instead of straight ones.",
+      "metodo": "web_fetch",
+      "url_lida": "https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing",
+      "nota": "README #21: 'Curly quotation marks' (weak alone), antes `said “the project”`, depois `said \"the project\"`."
+    },
+    {
+      "id": "fmt.blader.policy-weak-alone",
+      "veredito": "confirmada",
+      "evidencia": "It edits any of the first five on one sighting, and acts on a pattern marked *weak alone* only when other tells appear in the same passage",
+      "metodo": "web_fetch",
+      "url_lida": "https://raw.githubusercontent.com/blader/humanizer/main/README.md",
+      "nota": "Continua: 'because a careful writer may use any one of them on purpose'. 'weak alone' aparece em #8 (travessão), #9 (qualificadores), #10 (hifens), #11 (voz passiva) e #21 (aspas curvas); a lista do claim omite #11."
+    },
+    {
+      "id": "fmt.chatbot-residue.great-question",
+      "veredito": "confirmada",
+      "evidencia": "Great question! ... I hope this helps!",
+      "metodo": "web_fetch",
+      "url_lida": "https://raw.githubusercontent.com/blader/humanizer/main/README.md",
+      "nota": "README #22 'Chatbot residue' | 'Remove the wrapper and keep the content'."
+    },
+    {
+      "id": "ai.humanizer.label-not-in-readme",
+      "veredito": "confirmada",
+      "evidencia": "These are the most common signs of AI writing, and Humanizer rewrites any of them on sight",
+      "metodo": "web_fetch",
+      "url_lida": "https://raw.githubusercontent.com/blader/humanizer/main/README.md",
+      "nota": "'The five strongest tells' e 'It edits any of the first five on one sighting'. O README não usa 'armadilhas retóricas de morte instantânea' nem 'vícios primários': são rótulos do manual."
+    },
+    {
+      "id": "ai.humanizer.not-for-detectors",
+      "veredito": "confirmada",
+      "evidencia": "It does not try to get past AI detectors, and detectors still flag most of its output.",
+      "metodo": "web_fetch",
+      "url_lida": "https://raw.githubusercontent.com/blader/humanizer/main/README.md",
+      "nota": "Wikipedia EN: 'these tools have non-trivial error rates' e 'a 2025 study has shown that human ability to distinguish LLM text from human is no better than random chance'."
+    },
+    {
+      "id": "ai.pattern.not-x-but-y.pt-adaptation",
+      "veredito": "confirmada",
+      "evidencia": "É comum os modelos usarem construções paralelas com \"não\", \"mas\" ou \"porém\", como \"não apenas... mas...\" ou \"não é só..., é...\".",
+      "metodo": "web_fetch",
+      "url_lida": "https://pt.wikipedia.org/wiki/Wikip%C3%A9dia:Sinais_de_texto_gerado_por_intelig%C3%AAncia_artificial",
+      "nota": "README #1 'Not X but Y': \"It's not just X, it's Y\" e \"It's not just a feature, it's a shift.\"; a frase PT 'Não é apenas uma biblioteca...' não ocorre. Wikipedia PT: 'não é..., é...' ou 'nem..., nem..., apenas...'."
+    },
+    {
+      "id": "ai.humanizer.catalog-names",
+      "veredito": "confirmada",
+      "evidencia": "Humanizer numbers the patterns from strongest and most common to weakest. It edits any of the first five on one sighting",
+      "metodo": "web_fetch",
+      "url_lida": "https://raw.githubusercontent.com/blader/humanizer/main/README.md",
+      "nota": "Tabela #1-#26 confere item a item (títulos e ordem); 'weak alone' em #8, #9, #10, #11 e #21."
+    },
+    {
+      "id": "ai.pattern.staged-openers.aqui-vai-a-verdade",
+      "veredito": "confirmada",
+      "evidencia": "A staged run-up: \"Here's the thing.\" \"Honestly?\" \"The hard part is...\"",
+      "metodo": "web_fetch",
+      "url_lida": "https://raw.githubusercontent.com/blader/humanizer/main/README.md",
+      "nota": "'Here's the truth' não ocorre no README; 'Aqui vai a verdade:' é adaptação do manual."
+    },
+    {
+      "id": "ai.humanizer.catalog-26-top5-on-sight",
+      "veredito": "confirmada",
+      "evidencia": "Humanizer checks for 26 patterns in all.",
+      "metodo": "web_fetch",
+      "url_lida": "https://raw.githubusercontent.com/blader/humanizer/main/README.md",
+      "nota": "'Humanizer numbers the patterns from strongest and most common to weakest. It edits any of the first five on one sighting'. Os cinco são 'the most common signs of AI writing'."
+    },
+    {
+      "id": "ai.pattern.dramatic-closers.sem-atalhos",
+      "veredito": "confirmada",
+      "evidencia": "No prior. No nostalgia.",
+      "metodo": "web_fetch",
+      "url_lida": "https://raw.githubusercontent.com/blader/humanizer/main/README.md",
+      "nota": "README #2 'One-line closers and dramatic fragments' cita 'No prior. No nostalgia.' após 'That is the real win.'/'This shows the importance of...'. 'No shortcuts' não ocorre no README."
+    },
+    {
+      "id": "med.all.crop-recompress",
+      "veredito": "parcial",
+      "evidencia": "the bsky client and CDN will also start allowing image dimensions up to 4000 by 4000 pixels (up from 2000 by 2000)",
+      "valor_correto": "Bluesky: blobs limitados a 2 MByte (dois milhões de bytes) e cliente/CDN passam a permitir até 4000×4000 px; a fonte não afirma que o cliente redimensiona/comprime para caber no limite (fala em 'allowing' e em 'could be updated to allow uploading/resizing'). X Help: foto única inteira entre 3:4 e 2:1 e 'Photos can be up to 5MB'.",
+      "metodo": "web_fetch",
+      "url_lida": "https://github.com/bluesky-social/atproto/discussions/4832",
+      "nota": "Wayback 2026-11-24 do Help do X: 'images with standard aspect ratios (between 2:1 and 3:4) will display in full' e 'Photos can be up to 5MB'. A discussão Bluesky não descreve recompressão agressiva."
+    }
+  ]
+}

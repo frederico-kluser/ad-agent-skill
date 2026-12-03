@@ -1,0 +1,120 @@
+{
+  "verificador": "V2-P1B23",
+  "pass": 1,
+  "batch": 23,
+  "registros": [
+    {
+      "id": "x.postel.nov2026-link-externo-10pct",
+      "veredito": "confirmada",
+      "evidencia": "69% had a photo or video (23% a video), and 10% linked out.",
+      "metodo": "urllib",
+      "url_lida": "https://www.postel.app/viral/founders",
+      "nota": "Trecho só visível no HTML bruto (a extração de texto perde a tabela). O valor absoluto não é publicado (10% de 61 ~ 6 posts)."
+    },
+    {
+      "id": "hook.postel.pergunta-3pct",
+      "veredito": "confirmada",
+      "evidencia": "Asks a question / the opening line asks a question ... 3% / 2 post / s",
+      "metodo": "urllib",
+      "url_lida": "https://www.postel.app/viral/founders",
+      "nota": "Linha da tabela 'How the viral posts opened', lida nas células do HTML bruto."
+    },
+    {
+      "id": "fmt.x.postel-69-photo-video",
+      "veredito": "confirmada",
+      "evidencia": "69% had a photo or video (23% a video), and 10% linked out ... 33% led with a number ... The median one was 277 characters long",
+      "metodo": "urllib",
+      "url_lida": "https://www.postel.app/viral/founders",
+      "nota": "n=61 e janela 2–29/nov/2026 também conferem; 'photo or video' é o recorte da fonte, não 'imagem' isolada."
+    },
+    {
+      "id": "hook.postel.nov2026-aberturas",
+      "veredito": "confirmada",
+      "evidencia": "No clear hook / the opening matches none of the other rows / 39% / 24 / post / s / Leads with a number / a figure, amount or percentage in the opening line",
+      "metodo": "urllib",
+      "url_lida": "https://www.postel.app/viral/founders",
+      "nota": "As 7 linhas batem: sem gancho 39% (24), número 33% (20), lista 16% (10), I/my/we/our 3% (2), anuncia 3% (2), pergunta 3% (2), toma partido 2% (1). Definição de lista idêntica ('three or more lines that start with a number, dash, bullet or arrow')."
+    },
+    {
+      "id": "hook.postel.convergencia-sem-controle",
+      "veredito": "confirmada",
+      "evidencia": "Starts with I or we / the opening line starts with I, my, we or our ... 3% / 2 post / s",
+      "metodo": "urllib",
+      "url_lida": "https://www.postel.app/viral/founders",
+      "nota": "A fonte é descritiva ('Of the 61 startup posts that went viral...'), sem grupo de controle nem promessa causal; 1ª pessoa = 3% (2 de 61). O '+19% no LinkedIn' é número do manual interno e não foi verificado aqui."
+    },
+    {
+      "id": "x.postel.viral-criterio",
+      "veredito": "confirmada",
+      "evidencia": "A post counts as viral when it gets at least 3 times its creator's usual views and 10,000 views in all.",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.postel.app/viral/founders",
+      "nota": "'A creator's usual is the median views of their posts over the 60 days before the period ended, leaving out posts younger than three days' — 3x, 10.000, mediana de 60 dias e exclusão de posts <3 dias conferem."
+    },
+    {
+      "id": "x.postel.janela-movel-coorte",
+      "veredito": "confirmada",
+      "evidencia": "Nov 2 – Nov 29, 2026 · 61 viral posts · 51 creators ... Every Tuesday. It covers the last four full weeks (Monday to Sunday)",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.postel.app/viral/founders",
+      "nota": "Exclusões conferem ('Brands, news and fan accounts, politicians and aggregators are kept out ... original English posts ... leaving out replies and reposts'). A página traz 'Updated Dec 1, 2026'; em 03/12/2026 a janela exibida era a mesma."
+    },
+    {
+      "id": "ch.selfhosted.megathread",
+      "veredito": "confirmada",
+      "evidencia": "This weekly thread is the new official home for sharing your new projects (younger than three months) with the community.",
+      "metodo": "urllib",
+      "url_lida": "https://reddit.com/r/selfhosted/comments/1tdcr03/new_project_megathread_week_of_14_may_2026",
+      "nota": "Reddit bloqueia leitura direta (404/403); corpo lido via API de arquivo arctic-shift (JSON do post 1tdcr03). As 4 edições existem com corpo idêntico (1.497 chars, similaridade 1.0), autor AutoModerator: 14/05, 30/07, 15/10 e 26/11/2026. O texto diz 'A new thread will be posted every Friday', mas os posts são criados nas quintas 22:01 UTC."
+    },
+    {
+      "id": "tool.savvyshot",
+      "veredito": "confirmada",
+      "evidencia": "capture, beautify with gradients and device mockups, and export, all without an account or subscription. Free plan available · Windows & macOS · No account required",
+      "metodo": "web_fetch",
+      "url_lida": "https://savvyshot.app/tools/image-converter",
+      "nota": "O produto é anunciado no rodapé da página do conversor (não há página própria do app lida); Windows/macOS, plano gratuito e sem conta estão literais."
+    },
+    {
+      "id": "fmt.socialinsider.linkedin-2025",
+      "veredito": "confirmada",
+      "evidencia": "Native document 6.10% 7.00% Multi image 6.60% 6.45% Video 5.60% 6.00% Image 4.85% 5.30% Text 4.00% 4.50% Poll 4.40% 4.20% Link 3.30% 3.25%",
+      "metodo": "urllib",
+      "url_lida": "https://www.socialinsider.io/blog/linkedin-benchmarks",
+      "nota": "Tabela 'Avg Eng Rate 2024 / 2025' só no HTML bruto. Amostra 2.450.610 posts / 26.000 páginas, 'only organic posts', taxa = (reações+comentários+compartilhamentos)/impressões."
+    },
+    {
+      "id": "fmt.socialinsider.linkedin-q2-2026",
+      "veredito": "parcial",
+      "evidencia": "Multi-image posts maintained a high engagement rate in Q2 2026, climbing to 6.90% from 6.80% in the previous quarter.",
+      "valor_correto": "Edição Q2 (snapshot 12/10/2026): multi-imagem 6,90% (de 6,80%), documentos 6,60% (de 6,90%), texto 3,95%; curtidas 10–50K: multi 65 vs documento 30 (confere). Porém a edição ATUAL (Q3, snapshot 26/11/2026) revisou o 2º tri para multi-imagem 6,60% e reporta documentos 6,40% e texto 3,50% no 3º tri — o número não é estável na mesma URL.",
+      "metodo": "web_fetch",
+      "url_lida": "https://web.archive.org/web/20261010/https://www.socialinsider.io/social-media-benchmarks/linkedin",
+      "nota": "A página é atualizada por trimestre e reescreve o trimestre anterior: 6,90% existiu na edição Q2, mas a edição viva de 26/11/2026 diz 'decreasing from 6.60% in Q2'. Citar com data de leitura."
+    },
+    {
+      "id": "alt.bluesky.adocao.agentsky",
+      "veredito": "confirmada",
+      "evidencia": "I replayed half an hour of Bluesky's public post stream on October 26, 2026 and found that 74% of the 14,965 image posts had no alt text at all.",
+      "metodo": "web_fetch",
+      "url_lida": "https://useagentsky.com/blog/how-to-add-alt-text-on-bluesky",
+      "nota": "Tabela: 25,6% (3.831 de 14.965) com alt em todas; 74,3% (11.117) sem alt; 0,1% (17) em algumas (soma 14.965). Janela 14:31–15:01 UTC de 26/10/2026, 91.451 posts novos."
+    },
+    {
+      "id": "x.hashtags.ads-ban-2025-06",
+      "veredito": "confirmada",
+      "evidencia": "ban on hashtags in paid advertisements ... The restriction subsequently became part of X's advertising quality guidelines, although hashtags remain available in regular posts",
+      "metodo": "web_fetch",
+      "url_lida": "https://bestmediainfo.com/mediainfo/mediainfo-digital/elon-musk-says-x-will-bar-advertisers-from-ugly-misleading-ads-12688366",
+      "nota": "A data 27/06/2025 vem do BusinessToday (26/06/2025): 'Starting tomorrow, the esthetic nightmare that is hashtags will be banned from ads on X'. BestMediaInfo publicado em 18/10/2026 (out/2026 confere)."
+    },
+    {
+      "id": "x.hashtags.musk-stop-2024-12",
+      "veredito": "confirmada",
+      "evidencia": "Please stop using hashtags. The system doesn't need them anymore and they look ugly. — Elon Musk (@elonmusk) December 17, 2024",
+      "metodo": "web_fetch",
+      "url_lida": "https://news.abplive.com/trending/stop-using-hashtags-elon-musk-calls-for-the-end-of-the-ugly-feature-on-x-1739022",
+      "nota": "A fonte citada no brief (BusinessToday) só traz o trecho parcial e 'December 2024', sem o dia; a frase completa e a data 17/12/2024 estão no embed do post (ABP), corroboradas por News18, ETV Bharat, OdishaTV e Mashable. Meio & Mensagem e Economic Times não foram lidos."
+    }
+  ]
+}

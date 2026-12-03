@@ -1,0 +1,214 @@
+{
+ "pass": 2,
+ "batch": 12,
+ "total": 18,
+ "sources": [
+  "raw-githubusercontent-com-reddit-archive-reddit-master-r2-r2-lib-db-sorts-pyx",
+  "raw-githubusercontent-com-xai-org-x-algorithm-main-docs-bidirectional-boost-chan",
+  "raw-githubusercontent-com-xai-org-x-algorithm-main-home-mixer-params-param-rs",
+  "raw-githubusercontent-com-xai-org-x-algorithm-main-readme-md",
+  "reddit-com-r-selfhosted-comments-1x6ywou-new-project-megathread-week-of-15-oct-2",
+  "reddit-com-r-webdev",
+  "redditinc-com-policies-reddit-rules"
+ ],
+ "items": [
+  {
+   "id": "rd.regras-plataforma-2-e-5",
+   "claim": "Regra 2 do Reddit: respeitar as regras da comunidade, participar de forma autêntica e não fazer spam nem manipulação de conteúdo. Regra 5: não enganar nem se passar por pessoa ou entidade.",
+   "value": "Regras 2 e 5",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "redditinc-com-policies-reddit-rules",
+   "fonte_titulo": "Reddit Rules (políticas da plataforma)",
+   "nivel": "A",
+   "url": "https://redditinc.com/policies/reddit-rules"
+  },
+  {
+   "id": "rd.webdev.showoff-saturday",
+   "claim": "Em r/webdev, compartilhar projeto ou portfólio (para mostrar ou pedir feedback) é limitado ao Showoff Saturday; as regras também pedem seguir o reddiquette e evitar autopromoção excessiva.",
+   "value": "Showoff Saturday",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "reddit-com-r-webdev",
+   "fonte_titulo": "r/webdev — regras na barra lateral (trecho de busca; data de captura desconhecida)",
+   "nivel": "A",
+   "url": "https://www.reddit.com/r/webdev"
+  },
+  {
+   "id": "rd.link-drop-depende-da-comunidade",
+   "claim": "Não há regra única de 'link drop': o Reddit exige respeitar as regras do sub e participar sem spam (Regra 2). r/webdev pede 'no excessive self-promotion' e limita projetos ao Showoff Saturday; r/selfhosted manda projetos com menos de 3 meses ao New Project Megathread.",
+   "value": "depende do sub",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "reddit-com-r-selfhosted-comments-1x6ywou-new-project-megathread-week-of-15-oct-2",
+   "fonte_titulo": "New Project Megathread - Week of 15 Oct 2026 : r/selfhosted",
+   "nivel": "A",
+   "url": "https://www.reddit.com/r/selfhosted/comments/1x6ywou/new_project_megathread_week_of_15_oct_2026"
+  },
+  {
+   "id": "x.readme.author-diversity",
+   "claim": "O README descreve um ajuste de diversidade de autor: cada post após o primeiro do mesmo autor é multiplicado por um fator decrescente, até um piso. Fator e piso exatos não foram lidos aqui.",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "raw-githubusercontent-com-xai-org-x-algorithm-main-readme-md",
+   "fonte_titulo": "X For You Feed Algorithm (README.md)",
+   "nivel": "A",
+   "url": "https://raw.githubusercontent.com/xai-org/x-algorithm/main/README.md"
+  },
+  {
+   "id": "x.readme.phoenix-oct2026",
+   "claim": "README: em 8/out/2026 o ranking do Phoenix passou a estimar melhor quanto tempo o usuário gasta em cada post; em 13/out/2026 o retrieval também foi treinado para trazer posts que as pessoas leem até o fim.",
+   "value": "8/out/2026; 13/out/2026",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "raw-githubusercontent-com-xai-org-x-algorithm-main-readme-md",
+   "fonte_titulo": "X For You Feed Algorithm (README.md)",
+   "nivel": "A",
+   "url": "https://raw.githubusercontent.com/xai-org/x-algorithm/main/README.md"
+  },
+  {
+   "id": "x.readme.predicted-actions",
+   "claim": "O README lista as ações previstas: engajamento (favorite, reply, repost, quote, share, share via DM, share via copy link), cliques, atenção (dwell, dwell time, click dwell time...), follow author e negativas (not interested, mute, block, report, not dwelled).",
+   "value": "Engagement: favorite · reply · repost · quote · share · share via DM · share via copy link. Clicks: post · profile · link · photo expand · video open · quoted post. Attention: video quality view · dwell · dwell time · click dwell time · video continuation seconds · profile visit seconds. Author: follow author. Negative: not interested · mute author · block author · report · not dwelled",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "raw-githubusercontent-com-xai-org-x-algorithm-main-home-mixer-params-param-rs",
+   "fonte_titulo": "home-mixer/params/param.rs",
+   "nivel": "A",
+   "url": "https://raw.githubusercontent.com/xai-org/x-algorithm/main/home-mixer/params/param.rs"
+  },
+  {
+   "id": "x.rank.score-prob-times-weight",
+   "claim": "README: o Phoenix prevê uma probabilidade por ação; ações positivas têm pesos positivos e as negativas, negativos. Os pesos (home-mixer/params/param.rs) multiplicam a probabilidade prevista para o leitor (ou valores contínuos, como tempo de permanência), não contagens.",
+   "value": "Score = Σ peso × P(ação)",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "raw-githubusercontent-com-xai-org-x-algorithm-main-home-mixer-params-param-rs",
+   "fonte_titulo": "home-mixer/params/param.rs",
+   "nivel": "A",
+   "url": "https://raw.githubusercontent.com/xai-org/x-algorithm/main/home-mixer/params/param.rs"
+  },
+  {
+   "id": "x.code.comments-home-timeline-only",
+   "claim": "Comentários do param.rs: (1) a ação só conta se ocorre em post servido no Home Timeline; ir direto ao post (ex.: coordenar por grupo de chat) não tem impacto; (2) os pesos combinam o valor da ação no ranking e sua propensão típica na rede; feedback negativo é raro.",
+   "value": "",
+   "tipo": "codigo-aberto",
+   "confianca": "alta",
+   "fonte": "raw-githubusercontent-com-xai-org-x-algorithm-main-home-mixer-params-param-rs",
+   "fonte_titulo": "home-mixer/params/param.rs",
+   "nivel": "A",
+   "url": "https://raw.githubusercontent.com/xai-org/x-algorithm/main/home-mixer/params/param.rs"
+  },
+  {
+   "id": "x.readme.phoenix-and-update-dates",
+   "claim": "README (lido em 03/12/2026): Phoenix é o modelo transformer de ranking do For You. 'Notable Updates': 13/ago (parâmetros e pesos; código de treino), 14/ago (nota dos pesos; Brazil2026ElectionFilter), 18/set (só título), 8/out, 13/out e 26/out (filtro removido). Nada de jan/mai/2026.",
+   "value": "13/ago, 14/ago, 18/set, 8/out, 13/out, 26/out de 2026",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "raw-githubusercontent-com-xai-org-x-algorithm-main-home-mixer-params-param-rs",
+   "fonte_titulo": "home-mixer/params/param.rs",
+   "nivel": "A",
+   "url": "https://raw.githubusercontent.com/xai-org/x-algorithm/main/home-mixer/params/param.rs"
+  },
+  {
+   "id": "x.w26.open-source-vs-chart1",
+   "claim": "O xai-org/x-algorithm publica pesos em home-mixer/params/param.rs desde a release de 13/ago/2026 ('weights used to blend predicted action values into a score'). Os valores diferem do gráfico 1; +75, +13,5, +12, +10, −74 e −369 só circulam em agregador (nível D).",
+   "value": "param.rs, release de 13/ago/2026",
+   "tipo": "codigo-aberto",
+   "confianca": "alta",
+   "fonte": "raw-githubusercontent-com-xai-org-x-algorithm-main-home-mixer-params-param-rs",
+   "fonte_titulo": "home-mixer/params/param.rs",
+   "nivel": "A",
+   "url": "https://raw.githubusercontent.com/xai-org/x-algorithm/main/home-mixer/params/param.rs"
+  },
+  {
+   "id": "x.hashtags.no-weight-in-param",
+   "claim": "Nenhum parâmetro de hashtag aparece na sequência de pesos do param.rs (03/12/2026): os pesos são por ação prevista. Isso é consistente com 'sem peso positivo publicado', mas 'Grok interpreta o texto' e '3–5+ hashtags = spam' seguem não verificados.",
+   "value": "",
+   "tipo": "codigo-aberto",
+   "confianca": "moderada",
+   "fonte": "raw-githubusercontent-com-xai-org-x-algorithm-main-home-mixer-params-param-rs",
+   "fonte_titulo": "home-mixer/params/param.rs",
+   "nivel": "A",
+   "url": "https://raw.githubusercontent.com/xai-org/x-algorithm/main/home-mixer/params/param.rs"
+  },
+  {
+   "id": "x.w26.defaults-sync-volatility",
+   "claim": "Segundo o README, scripts de cron ajustam os defaults do param.rs para os valores de produção. Favorite era 0,5 no diff de 13/jul/2026 e é 0,708 em 03/12/2026; o boost de reply bidirecional caiu de 20 para 15 em 24/jul/2026. Datar todo peso citado.",
+   "value": "Favorite 0,5 → 0,708; boost 20 → 15",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "raw-githubusercontent-com-xai-org-x-algorithm-main-docs-bidirectional-boost-chan",
+   "fonte_titulo": "Example algorithm diff: bidirectional follow boost (docs/BIDIRECTIONAL_BOOST_CHANGE.md)",
+   "nivel": "A",
+   "url": "https://raw.githubusercontent.com/xai-org/x-algorithm/main/docs/BIDIRECTIONAL_BOOST_CHANGE.md"
+  },
+  {
+   "id": "x.w26.asymmetry-ratios",
+   "claim": "Com Favorite 0,708 (03/12/2026): Reply, Quote e ShareViaDM ≈ 7,1× like; FollowAuthor ≈ 5,7×; ShareViaCopyLink ≈ 28,2×. Negativos: Report ≈ −330,5×; Mute ≈ −83,1×; NotInterested ≈ −78,7×; Block ≈ −44,1×. Cálculo próprio sobre param.rs.",
+   "value": "Reply ≈7,1× like; ShareViaCopyLink ≈28,2×; Report ≈−330,5×",
+   "tipo": "codigo-aberto",
+   "confianca": "alta",
+   "fonte": "raw-githubusercontent-com-xai-org-x-algorithm-main-docs-bidirectional-boost-chan",
+   "fonte_titulo": "Example algorithm diff: bidirectional follow boost (docs/BIDIRECTIONAL_BOOST_CHANGE.md)",
+   "nivel": "A",
+   "url": "https://raw.githubusercontent.com/xai-org/x-algorithm/main/docs/BIDIRECTIONAL_BOOST_CHANGE.md"
+  },
+  {
+   "id": "x.w26.bidirectional-boost-history",
+   "claim": "Em 13/jul/2026, após teste A/B (valores 5, 10, 15 e 20; maioria dos usuários em 0), o boost de reply bidirecional de 20 foi lançado a muitos usuários; em 24/jul/2026 caiu para 15 (param.rs 20,0 → 15,0). Em 03/12/2026 vale 15,0; o boost de dwell é 0,0.",
+   "value": "13/jul/2026: 20; 24/jul/2026: 15; 03/12/2026: 15,0",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "raw-githubusercontent-com-xai-org-x-algorithm-main-docs-bidirectional-boost-chan",
+   "fonte_titulo": "Example algorithm diff: bidirectional follow boost (docs/BIDIRECTIONAL_BOOST_CHANGE.md)",
+   "nivel": "A",
+   "url": "https://raw.githubusercontent.com/xai-org/x-algorithm/main/docs/BIDIRECTIONAL_BOOST_CHANGE.md"
+  },
+  {
+   "id": "rd.rank.hot-aberto-so-votos-liquidos-e-idade",
+   "claim": "Na função hot do código aberto, o único insumo de votos é score = ups − downs e a assinatura hot(ups, downs, date) não recebe nº de comentários; a proporção ups/downs só é usada na função 'controversy'.",
+   "value": "score = ups − downs; sem comentários",
+   "tipo": "codigo-aberto",
+   "confianca": "alta",
+   "fonte": "raw-githubusercontent-com-reddit-archive-reddit-master-r2-r2-lib-db-sorts-pyx",
+   "fonte_titulo": "reddit/r2/r2/lib/db/_sorts.pyx at master · reddit-archive/reddit (funções hot e controversy; copyright 2006–2015)",
+   "nivel": "A",
+   "url": "https://raw.githubusercontent.com/reddit-archive/reddit/master/r2/r2/lib/db/_sorts.pyx"
+  },
+  {
+   "id": "rd.rank.hot-vigencia-2026-best-padrao",
+   "claim": "Usar a fórmula Hot como modelo mental, não promessa: a Central de Ajuda diz que a página da comunidade é ordenada por 'best' por padrão (índice de 28/10/2026), outro artigo ainda diz 'hot' (05/10/2026) e o changelog de 10/11/2026 mantém Hot como sort selecionável.",
+   "value": "best (padrão, 28/10/2026)",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "raw-githubusercontent-com-reddit-archive-reddit-master-r2-r2-lib-db-sorts-pyx",
+   "fonte_titulo": "reddit/r2/r2/lib/db/_sorts.pyx at master · reddit-archive/reddit (funções hot e controversy; copyright 2006–2015)",
+   "nivel": "A",
+   "url": "https://raw.githubusercontent.com/reddit-archive/reddit/master/r2/r2/lib/db/_sorts.pyx"
+  },
+  {
+   "id": "rd.rank.primeiros-10-votos-correcao",
+   "claim": "Pela fórmula Hot aberta (log10), os 10 primeiros votos líquidos pesam o mesmo que os 90 seguintes (até 100) e os 900 seguintes (até 1.000); cada 10× no score líquido = +1 ponto = 12,5 h. 'Os 10 primeiros = os 100 seguintes = os 1.000 seguintes' é formulação imprecisa de Salihefendic.",
+   "value": "10 = 90 = 900 votos líquidos",
+   "tipo": "codigo-aberto",
+   "confianca": "moderada",
+   "fonte": "raw-githubusercontent-com-reddit-archive-reddit-master-r2-r2-lib-db-sorts-pyx",
+   "fonte_titulo": "reddit/r2/r2/lib/db/_sorts.pyx at master · reddit-archive/reddit (funções hot e controversy; copyright 2006–2015)",
+   "nivel": "A",
+   "url": "https://raw.githubusercontent.com/reddit-archive/reddit/master/r2/r2/lib/db/_sorts.pyx"
+  },
+  {
+   "id": "rd.rank.hot-formula-log10-45000",
+   "claim": "No código aberto do Reddit (reddit-archive/reddit, _sorts.pyx): hot = sinal·log10(max(|ups−downs|,1)) + (t − 1134028003)/45000. Cada 10× no score líquido equivale a 45.000 s = 12,5 h de idade; o score não decai com o tempo, mas posts mais novos ganham mais pontos de tempo.",
+   "value": "45.000 s = 12,5 h por 10× de score líquido",
+   "tipo": "codigo-aberto",
+   "confianca": "alta",
+   "fonte": "raw-githubusercontent-com-reddit-archive-reddit-master-r2-r2-lib-db-sorts-pyx",
+   "fonte_titulo": "reddit/r2/r2/lib/db/_sorts.pyx at master · reddit-archive/reddit (funções hot e controversy; copyright 2006–2015)",
+   "nivel": "A",
+   "url": "https://raw.githubusercontent.com/reddit-archive/reddit/master/r2/r2/lib/db/_sorts.pyx"
+  }
+ ]
+}

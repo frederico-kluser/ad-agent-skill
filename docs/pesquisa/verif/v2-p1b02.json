@@ -1,0 +1,169 @@
+{
+ "verificador": "V2-P1B02",
+ "pass": 1,
+ "batch": 2,
+ "registros": [
+  {
+   "id": "img.prompt.negative-space-background",
+   "veredito": "confirmada",
+   "evidencia": "\"Excellent for creating backgrounds for websites, presentations, or marketing materials where text will be overlaid\" + \"[subject] positioned in the [bottom-right/top-left/etc.] of the frame\"",
+   "valor_correto": "",
+   "metodo": "web_fetch",
+   "url_lida": "https://ai.google.dev/gemini-api/docs/image-generation",
+   "nota": "Secção '5. Minimalist & negative space design'; o template termina com '[Aspect ratio].', ou seja, a proporção é declarada no prompt."
+  },
+  {
+   "id": "img.prompt.gemini-template",
+   "veredito": "parcial",
+   "evidencia": "\"Create a [image type] for [brand/concept] with the text \"[text to render]\" in a [font style]. The design should be [style description], with a [color scheme].\" + \"font style (descriptively)\"",
+   "valor_correto": "O template e a recomendação de descrever o estilo da fonte de modo descritivo estão literais na doc do Gemini ('Accurate text in images: ... Be clear about the text, the font style (descriptively)'). Falta o resto: a página NÃO usa o termo 'text-first hack' nem atribui isso à Google Cloud; o que ela diz é 'When generating text for an image, Gemini works best if you first generate the text and then ask for an image with the text.' Sugestão: citar essa frase do ai.google.dev e remover o rótulo 'text-first hack'/a atribuição a Google Cloud, ou indicar a URL do blog da Google Cloud onde o termo apareça.",
+   "metodo": "web_fetch+busca",
+   "url_lida": "https://ai.google.dev/gemini-api/docs/image-generation",
+   "nota": "Busca web por 'text-first hack' + Google Cloud não devolveu fonte oficial com esse termo; nenhuma página lida o usa."
+  },
+  {
+   "id": "cmp.provenance.generated-images",
+   "veredito": "confirmada",
+   "evidencia": "\"Images generated with ChatGPT or the OpenAI API include both signals\" | C2PA \"can be lost ... such as taking a screenshot or converting a file\" | \"All generated images include a SynthID watermark\"",
+   "valor_correto": "",
+   "metodo": "web_fetch+urllib",
+   "url_lida": "https://help.openai.com/en/articles/8912793-provenance-signals-content-credentials-synthid-in-openai-generated-content ; https://ai.google.dev/gemini-api/docs/image-generation",
+   "nota": "OpenAI: SynthID resiste a 'light edits, copying and pasting, cropping, or screenshots' e 'heavy image cropping, file compression ... can make a watermark undetectable'. Google: 'All generated images include a SynthID watermark' (repetido na secção Limitations)."
+  },
+  {
+   "id": "ch.alura.podcast-network-q29c",
+   "veredito": "confirmada",
+   "evidencia": "\"Conecte-se aos podcasts da Alura, da FIAP e da PM3 que, juntas, formam o maior ecossistema de ensino tech do Brasil.\" + lista com os 8 nomes no HTML",
+   "valor_correto": "",
+   "metodo": "urllib",
+   "url_lida": "https://www.alura.com.br/bf-FH-LUIZ/podcasts",
+   "nota": "HTML bruto traz 'Hipsters Ponto Talks Hipsters Ponto Tech Like A Boss Dev sem Fronteiras IA Sob Controle Mesa de Produto Decode FIAPCast' (a extração de texto simples do web_fetch não mostrava a lista). 'maior ecossistema de ensino tech do Brasil' é autodeclaração da própria página, como o item já assinala."
+  },
+  {
+   "id": "ai.humanizer.repo-stars-forks",
+   "veredito": "parcial",
+   "evidencia": "\"stargazers_count\": 76709, \"forks_count\": 6042, \"updated_at\": \"2026-12-03T23:22:25Z\", \"created_at\": \"2026-01-18T05:30:15Z\", \"spdx_id\": \"MIT\"",
+   "valor_correto": "Contagens defasadas: a API hoje devolve 76.709 estrelas e 6.042 forks, com updated_at 2026-12-03T23:22:25Z (o item cita 73.545/5.771 e updated_at 2026-11-25T20:16:22Z). Licença MIT e criação em 2026-01-18T05:30:15Z conferem. Usar 'cerca de 77 mil estrelas (dez/2026)' ou, como o próprio item recomenda, ler o contador ao vivo — a contagem cresceu ~3,2 mil em 8 dias.",
+   "metodo": "web_fetch",
+   "url_lida": "https://api.github.com/repos/blader/humanizer",
+   "nota": "Leitura em 2026-12-03T23:22Z. O número muda rápido: 'confianca: alta' num valor volátil exige a data da leitura ao lado do número."
+  },
+  {
+   "id": "ai.humanizer.open-source-and-sources",
+   "veredito": "confirmada",
+   "evidencia": "\"Wikipedia: Signs of AI writing is the source for the pattern list.\" | \"WikiProject AI Cleanup maintains the page.\" | \"caution that most signals change with the model and the text type\"",
+   "valor_correto": "",
+   "metodo": "web_fetch+urllib",
+   "url_lida": "https://raw.githubusercontent.com/blader/humanizer/main/README.md ; https://api.github.com/repos/blader/humanizer",
+   "nota": "README cita 'El Attar, Dönmez, Maurer, and Falenska, \"A Systematic Analysis of Linguistic Features in AI-Generated English Text Detection Across Domains and Models\" (2026)' e a licença MIT aparece no fim do README e no campo license da API."
+  },
+  {
+   "id": "bsky.img.size-api-reject-unconfirmed",
+   "veredito": "parcial",
+   "evidencia": "\"CDNs may serve transformed (resized, transcoded, etc) versions of the original blob.\"",
+   "valor_correto": "Só o último elo se sustenta na página citada. Não estão nela: 'maxSize 2000000', o uso do schema pelo app, a frase 'has not always included blob size validation' e o compressImage. Para publicar, citar o lexicon (app.bsky.embed.images) e o código do social-app como fontes próprias, ou marcar esses trechos como não-verificáveis.",
+   "metodo": "web_fetch+urllib",
+   "url_lida": "https://atproto.com/guides/images-and-video",
+   "nota": "HTML bruto: 0 ocorrências de 'maxSize', '2000000', 'compressImage' e 'blob size validation'. A página lida cobre 'Using blobs' e 'Blob objects' e nada sobre limites de tamanho."
+  },
+  {
+   "id": "bp.postmortem.measurement-5xx-baseline",
+   "veredito": "parcial",
+   "evidencia": "\"The volume prior to 11:20 is the expected baseline of 5xx errors\" | \"5xx error code volume returning to normal at 17:06\" | \"large amounts of CPU being consumed\"",
+   "valor_correto": "A parte da medição está certa (gráfico de 5xx, linha de base anterior a 11:20, normalização às 17:06, 'elevated latency' no dashboard). Erra ao dizer que não há CPU: o post diz 'significant increases in latency ... due to large amounts of CPU being consumed by our debugging and observability systems'. Custo, sim, não aparece.",
+   "metodo": "web_fetch",
+   "url_lida": "https://blog.cloudflare.com/18-november-2025-outage",
+   "nota": "'elevated latency' aparece na secção do dashboard ('resulted in elevated latency, reducing dashboard availability'). Não há nenhuma cifra de latência nem de custo no texto."
+  },
+  {
+   "id": "bp.postmortem.duration-two-definitions",
+   "veredito": "confirmada",
+   "evidencia": "\"failures to deliver network traffic for approximately two hours and ten minutes\" | \"Core traffic was largely flowing as normal by 14:30\" | \"As of 17:06 all systems ... functioning as normal\"",
+   "valor_correto": "",
+   "metodo": "web_fetch+urllib",
+   "url_lida": "https://blog.cloudflare.com/fail-small-resilience-plan ; https://blog.cloudflare.com/18-november-2025-outage",
+   "nota": "A citação de 2h10 é do post 'Code Orange: Fail Small' (datePublished 2025-12-19T22:35:30Z), não do post-mortem. Aritmética confere: 11:20→14:30 = 3h10; 11:20→17:06 = 5h46."
+  },
+  {
+   "id": "bp.postmortem.cloudflare.published-same-day",
+   "veredito": "confirmada",
+   "evidencia": "\"On 18 November 2025 at 11:20 UTC\" | datePublished 2025-11-18T00:00:00Z | HN: \"Cloudflare outage on November 18, 2025 post mortem\" em 2025-11-18T23:31:22Z",
+   "valor_correto": "",
+   "metodo": "web_fetch+urllib",
+   "url_lida": "https://blog.cloudflare.com/18-november-2025-outage ; https://hn.algolia.com/api/v1/search?query=Cloudflare%20outage%20November%2018&tags=story",
+   "nota": "datePublished vem como meia-noite (só a data é confiável). A submissão ao HN (1.465 pontos) é de 18/11/2025 23:31:22Z, o que limita a publicação a antes disso — é o máximo de precisão disponível; a hora exata continua fora das fontes."
+  },
+  {
+   "id": "bp.postmortem.cloudflare.tone-apology-systems",
+   "veredito": "confirmada",
+   "evidencia": "\"We know we let you down today.\" | \"what systems and processes failed\" | \"On behalf of the entire team at Cloudflare, I would like to apologize\"",
+   "valor_correto": "",
+   "metodo": "web_fetch",
+   "url_lida": "https://blog.cloudflare.com/18-november-2025-outage",
+   "nota": "Também: 'We are sorry for the impact to our customers and to the Internet in general' e 'On behalf of the entire team'. Nenhum indivíduo é responsabilizado; o texto fala de 'our systems', 'our team' e 'processes'."
+  },
+  {
+   "id": "bp.postmortem.proof-real-error-message",
+   "veredito": "confirmada",
+   "evidencia": "\"thread fl2_worker_thread panicked: called Result::unwrap() on an Err value\" | \"FL2 Rust code that makes the check\" | \"bad file with more than 200 features\"",
+   "valor_correto": "",
+   "metodo": "web_fetch",
+   "url_lida": "https://blog.cloudflare.com/18-november-2025-outage",
+   "nota": "A mensagem de pânico é literal no texto; o trecho de código Rust aparece como imagem ('shown below'), com o limite de 200 features e o uso atual de ~60."
+  },
+  {
+   "id": "bp.postmortem.fix-operational-no-diff",
+   "veredito": "confirmada",
+   "evidencia": "\"stopping the generation and propagation of the bad feature file and manually inserting a known good file into the feature file distribution queue. And then forcing a restart of our core proxy.\"",
+   "valor_correto": "",
+   "metodo": "web_fetch",
+   "url_lida": "https://blog.cloudflare.com/18-november-2025-outage",
+   "nota": "A tabela de horários confirma: 14:24 'Stopped creation and propagation'; 'A correct Bot Management configuration file was deployed globally' às 14:30. Não há diff/commit/patch publicado; a prova é a mensagem de pânico, o snippet Rust e o gráfico de 5xx."
+  },
+  {
+   "id": "bp.postmortem.safeguards-cloudflare-four",
+   "veredito": "confirmada",
+   "evidencia": "\"Hardening ingestion of Cloudflare-generated configuration files in the same way we would for user-generated input\" | \"Enabling more global kill switches for features\"",
+   "valor_correto": "",
+   "metodo": "web_fetch",
+   "url_lida": "https://blog.cloudflare.com/18-november-2025-outage",
+   "nota": "São exatamente 4 itens na lista 'we are:'. Os outros dois: 'Eliminating the ability for core dumps or other error reports to overwhelm system resources' e 'Reviewing failure modes for error conditions across all core proxy modules'."
+  },
+  {
+   "id": "bp.postmortem.wrong-hypothesis-ddos-status-page",
+   "veredito": "confirmada",
+   "evidencia": "\"initially wrongly suspected ... hyper-scale DDoS attack\" | \"status page went down ... turned out to be a coincidence\" | \"every five minutes there was a chance of either a good or a bad set\"",
+   "valor_correto": "",
+   "metodo": "web_fetch",
+   "url_lida": "https://blog.cloudflare.com/18-november-2025-outage",
+   "nota": "Trecho completo: 'it led some of the team diagnosing the issue to believe that an attacker may be targeting both our systems as well as our status page'. O post também menciona a preocupação com os ataques Aisuru no chat interno."
+  },
+  {
+   "id": "bp.postmortem.cloudflare.trigger-no-euphemism",
+   "veredito": "confirmada",
+   "evidencia": "\"triggered by a change to one of our database systems' permissions which caused the database to output multiple entries into a “feature file” ... That feature file, in turn, doubled in size.\"",
+   "valor_correto": "",
+   "metodo": "web_fetch",
+   "url_lida": "https://blog.cloudflare.com/18-november-2025-outage",
+   "nota": "O texto diz 'multiple entries into a “feature file” used by our Bot Management system'. A mudança de permissões foi às 11:05 (ClickHouse, acesso explícito às tabelas de r0)."
+  },
+  {
+   "id": "bp.postmortem.cloudflare.mechanism-and-no-attack",
+   "veredito": "confirmada",
+   "evidencia": "\"not caused, directly or indirectly, by a cyber attack or malicious activity of any kind\" | \"propagated to all the machines that make up our network\" | \"a limit on the size of the feature file\"",
+   "valor_correto": "",
+   "metodo": "web_fetch",
+   "url_lida": "https://blog.cloudflare.com/18-november-2025-outage",
+   "nota": "Ordem literal: 'The larger-than-expected feature file was then propagated to all the machines that make up our network. ... The software had a limit on the size of the feature file that was below its doubled size. That caused the software to fail.'"
+  },
+  {
+   "id": "bp.postmortem.code-orange-dated-safeguards",
+   "veredito": "confirmada",
+   "evidencia": "\"Require controlled rollouts for any configuration change that is propagated to the network, just like we do today for software binary releases.\" (1º item) + \"By the end of Q1\"",
+   "valor_correto": "",
+   "metodo": "web_fetch+urllib",
+   "url_lida": "https://blog.cloudflare.com/fail-small-resilience-plan",
+   "nota": "datePublished 2025-12-19T22:35:30Z (urllib no HTML). Autor: Dane Knecht, no fim do post. 'By the end of Q1, and largely before then, we will:' introduz os 3 compromissos com prazo."
+  }
+ ]
+}

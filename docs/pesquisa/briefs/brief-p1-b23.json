@@ -1,0 +1,171 @@
+{
+ "pass": 1,
+ "batch": 23,
+ "total": 14,
+ "sources": [
+  "bestmediainfo-com-mediainfo-mediainfo-digital-elon-musk-says-x-will-bar-advertis",
+  "businesstoday-in-amp-technology-news-story-esthetic-nightmare-elon-musk-says-has",
+  "postel-app-viral-founders",
+  "reddit-com-r-selfhosted-comments-1tdcr03-new-project-megathread-week-of-14-may-2",
+  "savvyshot-app-tools-image-converter",
+  "socialinsider-io-blog-linkedin-benchmarks",
+  "socialinsider-io-social-media-benchmarks-linkedin",
+  "useagentsky-com-blog-how-to-add-alt-text-on-bluesky"
+ ],
+ "items": [
+  {
+   "id": "x.postel.nov2026-link-externo-10pct",
+   "claim": "Em 2–29 nov/2026, 10% dos 61 posts virais de fundadores no X linkavam para fora.",
+   "value": "10%",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "postel-app-viral-founders",
+   "fonte_titulo": "What's going viral with founders on X (Viral Startup Posts on X: What's Working Right Now)",
+   "nivel": "B",
+   "url": "https://www.postel.app/viral/founders"
+  },
+  {
+   "id": "hook.postel.pergunta-3pct",
+   "claim": "Em 2–29 nov/2026, apenas 3% dos 61 posts virais de fundadores no X abriram com pergunta (2 posts).",
+   "value": "3% (2 de 61)",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "postel-app-viral-founders",
+   "fonte_titulo": "What's going viral with founders on X (Viral Startup Posts on X: What's Working Right Now)",
+   "nivel": "B",
+   "url": "https://www.postel.app/viral/founders"
+  },
+  {
+   "id": "fmt.x.postel-69-photo-video",
+   "claim": "Postel (X): dos 61 posts virais de startups em 2–29/nov/2026, 69% tinham foto ou vídeo (23% vídeo), 10% levavam a link externo e 33% abriam com um número; mediana de 277 caracteres.",
+   "value": "69% foto ou vídeo (23% vídeo); n=61",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "postel-app-viral-founders",
+   "fonte_titulo": "What's going viral with founders on X (Viral Startup Posts on X: What's Working Right Now)",
+   "nivel": "B",
+   "url": "https://www.postel.app/viral/founders"
+  },
+  {
+   "id": "hook.postel.nov2026-aberturas",
+   "claim": "Dos 61 virais de fundadores no X: sem gancho claro 39% (24 posts), número 33% (20), lista 16% (10), I/my/we/our 3% (2), anuncia algo 3% (2), pergunta 3% (2), toma partido 2% (1). 'Lista' = 3+ linhas iniciadas por número, traço, bullet ou seta.",
+   "value": "número 33%; lista 16%; sem gancho 39%",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "postel-app-viral-founders",
+   "fonte_titulo": "What's going viral with founders on X (Viral Startup Posts on X: What's Working Right Now)",
+   "nivel": "B",
+   "url": "https://www.postel.app/viral/founders"
+  },
+  {
+   "id": "hook.postel.convergencia-sem-controle",
+   "claim": "Descrever os percentuais da Postel (2–29 nov/2026) como composição dos 61 virais, sem grupo de controle: não prometer que número ou lista geram alcance, nem 'convergência' com o LinkedIn. Abertura em 1ª pessoa (+19% no LinkedIn, segundo o manual) é só 3% dos virais do X.",
+   "value": "sem gancho 39% | número 33% | lista 16% | 1ª pessoa 3%",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "postel-app-viral-founders",
+   "fonte_titulo": "What's going viral with founders on X (Viral Startup Posts on X: What's Working Right Now)",
+   "nivel": "B",
+   "url": "https://www.postel.app/viral/founders"
+  },
+  {
+   "id": "x.postel.viral-criterio",
+   "claim": "Na biblioteca de fundadores da Postel, um post é 'viral' se tiver ≥3× as views habituais do próprio autor E ≥10.000 views; o 'habitual' é a mediana das views dos posts do autor nos 60 dias anteriores ao fim do período, sem contar posts com menos de 3 dias.",
+   "value": "≥3× habitual e ≥10.000 views",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "postel-app-viral-founders",
+   "fonte_titulo": "What's going viral with founders on X (Viral Startup Posts on X: What's Working Right Now)",
+   "nivel": "B",
+   "url": "https://www.postel.app/viral/founders"
+  },
+  {
+   "id": "x.postel.janela-movel-coorte",
+   "claim": "A página de fundadores da Postel é uma janela móvel das últimas 4 semanas completas (seg–dom), atualizada toda terça; em 03/12/2026 cobria 2–29 nov/2026 (61 posts virais, 51 criadores). Exclui marcas, notícias, fã-contas, políticos e agregadores; só posts originais em inglês, sem respostas nem reposts.",
+   "value": "2–29 nov/2026; 61 posts; 51 criadores",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "postel-app-viral-founders",
+   "fonte_titulo": "What's going viral with founders on X (Viral Startup Posts on X: What's Working Right Now)",
+   "nivel": "B",
+   "url": "https://www.postel.app/viral/founders"
+  },
+  {
+   "id": "ch.selfhosted.megathread",
+   "claim": "r/selfhosted: o 'New Project Megathread' semanal é a 'casa oficial' para projetos com menos de três meses; edições confirmadas em 14/05/2026 e 30/07/2026, com a mesma estrutura em 15/10 e 26/11/2026.",
+   "value": "projetos <3 meses -> megathread semanal",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "reddit-com-r-selfhosted-comments-1tdcr03-new-project-megathread-week-of-14-may-2",
+   "fonte_titulo": "New Project Megathread - Week of 14 May 2026 : r/selfhosted (post semanal oficial do subreddit; regra publicada pelos moderadores, lida via trecho de busca porque o Reddit não é extraível)",
+   "nivel": "B",
+   "url": "https://reddit.com/r/selfhosted/comments/1tdcr03/new_project_megathread_week_of_14_may_2026"
+  },
+  {
+   "id": "tool.savvyshot",
+   "claim": "Savvyshot é um app desktop para Windows e macOS que captura e embeleza screenshots (gradientes e mockups de dispositivo) e exporta, com plano gratuito e sem exigir conta, segundo o site do próprio fornecedor.",
+   "value": "Windows e macOS; plano gratuito; sem conta",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "savvyshot-app-tools-image-converter",
+   "fonte_titulo": "Free Image Converter - Convert PNG, JPG, WebP Online | Savvyshot",
+   "nivel": "B",
+   "url": "https://savvyshot.app/tools/image-converter"
+  },
+  {
+   "id": "fmt.socialinsider.linkedin-2025",
+   "claim": "Socialinsider, LinkedIn 2025 (média por post, por impressão, só orgânico): documento nativo 7,00% > multi-imagem 6,45% > vídeo 6,00% > imagem única 5,30% > texto 4,50% > enquete 4,20% > link 3,25%. Em 2024: documento 6,10%, multi-imagem 6,60%.",
+   "value": "documento 7,00; multi-imagem 6,45; vídeo 6,00; imagem 5,30; texto 4,50",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "socialinsider-io-blog-linkedin-benchmarks",
+   "fonte_titulo": "LinkedIn Organic Benchmarks 2026 (versão em blog; mesmo estudo de F7)",
+   "nivel": "B",
+   "url": "https://www.socialinsider.io/blog/linkedin-benchmarks"
+  },
+  {
+   "id": "fmt.socialinsider.linkedin-q2-2026",
+   "claim": "Socialinsider, LinkedIn, 2º tri/2026: multi-imagem 6,90% (de 6,80% no 1º tri), documentos nativos 6,60% (de 6,90%), texto puro 3,95%. Multi-imagem gera mais curtidas em todas as faixas (10–50 mil seguidores: 65 vs 30 em documento nativo).",
+   "value": "multi-imagem 6,90%; documentos 6,60%; texto 3,95%",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "socialinsider-io-social-media-benchmarks-linkedin",
+   "fonte_titulo": "LinkedIn Organic Benchmarks 2026",
+   "nivel": "B",
+   "url": "https://www.socialinsider.io/social-media-benchmarks/linkedin"
+  },
+  {
+   "id": "alt.bluesky.adocao.agentsky",
+   "claim": "Em 26/out/2026, ao reproduzir meia hora da stream pública do Bluesky, a Agent Sky contou 14.965 posts com imagem: 74,3% (11.117) sem alt, 25,6% (3.831) com alt em todas as imagens e 0,1% (17) em apenas algumas.",
+   "value": "74,3% sem alt (14965 posts; 30 min)",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "useagentsky-com-blog-how-to-add-alt-text-on-bluesky",
+   "fonte_titulo": "How to Add Alt Text on Bluesky (and How Few Posts Have It)",
+   "nivel": "B",
+   "url": "https://useagentsky.com/blog/how-to-add-alt-text-on-bluesky"
+  },
+  {
+   "id": "x.hashtags.ads-ban-2025-06",
+   "claim": "Desde 27/jun/2025 o X baniu hashtags dos anúncios (Musk, em 26/jun/2025, chamou-as de 'pesadelo estético'); posts orgânicos continuam podendo usá-las. A restrição passou às diretrizes de qualidade de anúncios (BestMediaInfo, out/2026).",
+   "value": "27/jun/2025",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "bestmediainfo-com-mediainfo-mediainfo-digital-elon-musk-says-x-will-bar-advertis",
+   "fonte_titulo": "Elon Musk says X will bar advertisers from 'ugly', misleading ads",
+   "nivel": "C",
+   "url": "https://bestmediainfo.com/mediainfo/mediainfo-digital/elon-musk-says-x-will-bar-advertisers-from-ugly-misleading-ads-12688366"
+  },
+  {
+   "id": "x.hashtags.musk-stop-2024-12",
+   "claim": "Em 17/dez/2024 Elon Musk postou 'Please stop using hashtags. The system doesn't need them anymore and they look ugly.' (relatado por Meio & Mensagem, Economic Times e BusinessToday).",
+   "value": "17/dez/2024",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "businesstoday-in-amp-technology-news-story-esthetic-nightmare-elon-musk-says-has",
+   "fonte_titulo": "'Esthetic nightmare': Elon Musk says hashtags will be banned on X ads starting tomorrow",
+   "nivel": "C",
+   "url": "https://www.businesstoday.in/amp/technology/news/story/esthetic-nightmare-elon-musk-says-hashtags-will-be-banned-on-x-ads-starting-tomorrow-481950-2025-06-26"
+  }
+ ]
+}

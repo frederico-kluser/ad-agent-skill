@@ -1,0 +1,149 @@
+{
+ "pass": 3,
+ "batch": 12,
+ "total": 12,
+ "sources": [
+  "ar5iv-labs-arxiv-org-html-2501-16450",
+  "digital-strategy-ec-europa-eu-en-faqs-transparency-obligations-under-article-50-",
+  "eur-lex-europa-eu-legal-content-en-txt-html-uri-celex-32016r0679",
+  "github-com-bluesky-social-social-app-blob-main-src-lib-api-index-ts",
+  "github-com-richeshgupta-x-algorithm-docs-blob-main-07-scoring-and-ranking-md",
+  "localiq-com-blog-search-advertising-benchmarks",
+  "openrouter-ai-collections-image-models",
+  "support-apple-com-guide-personal-safety-manage-location-metadata-in-photos-ips0d"
+ ],
+ "items": [
+  {
+   "id": "x.rank.diversity-formula",
+   "claim": "Leituras de terceiros do código aberto do X (valores de ago/2026): multiplicador = (1−floor)×decay^posição + floor, com decay 0,5 e floor 0,25 → 1º post ×1,0, 2º ×0,625, 3º ×0,4375, 4º ×0,344…, piso ×0,25. Não é um corte fixo de 0,5.",
+   "value": "decay 0,5; floor 0,25; 2º post ×0,625",
+   "tipo": "codigo-aberto",
+   "confianca": "moderada",
+   "fonte": "github-com-richeshgupta-x-algorithm-docs-blob-main-07-scoring-and-ranking-md",
+   "fonte_titulo": "x-algorithm-docs: 07-scoring-and-ranking.md",
+   "nivel": "C",
+   "url": "https://github.com/richeshgupta/x-algorithm-docs/blob/main/07-scoring-and-ranking.md"
+  },
+  {
+   "id": "img.openrouter.prices",
+   "claim": "Preços na OpenRouter: openai/gpt-image-2, o mais barato medido, US$ 0,006 no prompt curto e US$ 0,0135 no longo (cobrado por token), e acertou o texto; Seedream 4.5, US$ 0,04 por imagem, qualquer tamanho; Riverflow V2 Pro, US$ 0,15 por imagem 1K/2K e US$ 0,33 em 4K (fontes via font_inputs: US$ 0,03 cada, máx. 2).",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "openrouter-ai-collections-image-models",
+   "fonte_titulo": "Image Generation Models | OpenRouter",
+   "nivel": "A",
+   "url": "https://openrouter.ai/collections/image-models"
+  },
+  {
+   "id": "img.openrouter.top-models-slugs",
+   "claim": "Coleção de 08/09/2026: top models Nano Banana 2 (Gemini 3.1 Flash Image), GPT Image 2.5 Sunburst e Seedream 5.0 Flash. Slugs confirmados em páginas da OpenRouter: openai/gpt-image-2, bytedance-seed/seedream-4.5, sourceful/riverflow-v2-pro, black-forest-labs/flux.2-klein-4b.",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "openrouter-ai-collections-image-models",
+   "fonte_titulo": "Image Generation Models | OpenRouter",
+   "nivel": "A",
+   "url": "https://openrouter.ai/collections/image-models"
+  },
+  {
+   "id": "li.rank.360brew-paper-150b",
+   "claim": "O paper do 360Brew V1.0 (arXiv 2501.16450; 1ª submissão em 27/01/2025) descreve um modelo 'research pre-production' de 150B parâmetros, decoder-only, treinado e ajustado com dados e tarefas do LinkedIn.",
+   "value": "150B parâmetros; 27/01/2025",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "ar5iv-labs-arxiv-org-html-2501-16450",
+   "fonte_titulo": "360Brew: A Decoder-only Foundation Model for Personalized Ranking and Recommendation (texto completo via espelho ar5iv)",
+   "nivel": "B",
+   "url": "https://ar5iv.labs.arxiv.org/html/2501.16450"
+  },
+  {
+   "id": "priv.exif.location-off-howto",
+   "claim": "iPhone/iPad: a localização só entra nos metadados se a Câmera tiver acesso aos Serviços de Localização (Ajustes > Privacidade e Segurança > Serviços de Localização > Câmera > Nunca); ao compartilhar, Opções > Localização desligada. Mac, app Fotos: Imagem > Localização > Ocultar Localização.",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "support-apple-com-guide-personal-safety-manage-location-metadata-in-photos-ips0d",
+   "fonte_titulo": "Manage location metadata in Photos — Personal Safety User Guide",
+   "nivel": "A",
+   "url": "https://support.apple.com/guide/personal-safety/manage-location-metadata-in-photos-ips0d7a5df82/web"
+  },
+  {
+   "id": "cmp.aiact.escopo-sem-retroatividade-open-source",
+   "claim": "A Comissão: conteúdo gerado antes de 02/08/2026 não precisa ser rotulado retroativamente (apenas encorajado, quando possível). A FLI (nível C) diz que as obrigações do art. 50 alcançam provedores e deployers de sistemas de IA de código aberto, que não são isentos.",
+   "value": "sem retroatividade; open source não isento",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "digital-strategy-ec-europa-eu-en-faqs-transparency-obligations-under-article-50-",
+   "fonte_titulo": "Transparency obligations under Article 50 of the AI Act (FAQ)",
+   "nivel": "A",
+   "url": "https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act"
+  },
+  {
+   "id": "cmp.aiact.deepfake-definicao-excecao-artistica",
+   "claim": "Deepfake: imagem, áudio ou vídeo gerado/manipulado por IA semelhante a pessoas, objetos, lugares, entidades ou eventos existentes e “would falsely appear to a person to be authentic or truthful”. Obras evidentemente artísticas, criativas, satíricas ou ficcionais: basta divulgação apropriada, sem prejudicar a fruição.",
+   "value": "deepfake = pareceria falsamente autêntico",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "digital-strategy-ec-europa-eu-en-faqs-transparency-obligations-under-article-50-",
+   "fonte_titulo": "Transparency obligations under Article 50 of the AI Act (FAQ)",
+   "nivel": "A",
+   "url": "https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act"
+  },
+  {
+   "id": "bsky.links.client-shortening",
+   "claim": "O cliente oficial reescreve o texto antes de gravar (shortenLinks): troca a URL por host + até 13 caracteres de caminho/query/hash + '...' quando esse trecho passa de 15, e guarda a URL completa na facet #link. Via API, sem encurtar o texto, a URL inteira conta nos 300 graphemes.",
+   "value": "host + 13 caracteres + '...'",
+   "tipo": "codigo-aberto",
+   "confianca": "moderada",
+   "fonte": "github-com-bluesky-social-social-app-blob-main-src-lib-api-index-ts",
+   "fonte_titulo": "social-app: src/lib/api/index.ts (criação de post, embeds de imagem/galeria/vídeo)",
+   "nivel": "A",
+   "url": "https://github.com/bluesky-social/social-app/blob/main/src/lib/api/index.ts"
+  },
+  {
+   "id": "cmp.gdpr.art7-consentimento",
+   "claim": "GDPR art. 7: o controlador deve poder demonstrar que o titular consentiu; o pedido deve ser distinguível e claro; a revogação é possível a qualquer momento e deve ser tão fácil quanto o consentimento; condicionar o serviço a dados não necessários pesa contra a liberdade do consentimento.",
+   "value": "GDPR art. 7(1)–(4) — em vigor",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "eur-lex-europa-eu-legal-content-en-txt-html-uri-celex-32016r0679",
+   "fonte_titulo": "Regulation (EU) 2016/679 (GDPR) — texto no Jornal Oficial da UE",
+   "nivel": "A",
+   "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679"
+  },
+  {
+   "id": "cmp.gdpr.art6-base-legal",
+   "claim": "GDPR (Regulamento UE 2016/679), art. 6(1): o tratamento só é lícito se ao menos uma base se aplicar — consentimento, contrato, obrigação legal, interesses vitais, tarefa pública ou interesses legítimos (f); estes não valem se prevalecerem direitos e liberdades do titular. Autoridades públicas não podem usar (f).",
+   "value": "GDPR art. 6(1)(a)–(f) — em vigor",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "eur-lex-europa-eu-legal-content-en-txt-html-uri-celex-32016r0679",
+   "fonte_titulo": "Regulation (EU) 2016/679 (GDPR) — texto no Jornal Oficial da UE",
+   "nivel": "A",
+   "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679"
+  },
+  {
+   "id": "paid.google-search.metadata-b2b-2025-q31c",
+   "claim": "Google Ads busca, B2B (Metadata, 2025, 56 anunciantes): CTR 6,33%, CPC US$ 9,76, 1,9% de clique-para-lead e CPL US$ 524; o CPM de busca (US$ 617,91) não é comparável ao CPM de feed. Difere da média geral por população e definição de lead, não necessariamente por erro.",
+   "value": "CTR 6,33% | CPC US$ 9,76 | CPL US$ 524 | clique→lead 1,9%",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "localiq-com-blog-search-advertising-benchmarks",
+   "fonte_titulo": "Search Advertising Benchmarks for Every Industry [2026 Data]",
+   "nivel": "B",
+   "url": "https://localiq.com/blog/search-advertising-benchmarks"
+  },
+  {
+   "id": "paid.google-search.wordstream-2026-all-industries-q31c",
+   "claim": "WordStream/LocaliQ 2026 (busca, Google e Microsoft Ads; 13.000+ campanhas em 23 indústrias, abr/2025–mar/2026): média de TODAS as indústrias com CTR 6,64%, CPC US$ 5,42, CVR 8,18% e CPL US$ 66,69. Não é recorte de software/tecnologia (linha não extraída). Edição 2025: CVR 7,52%.",
+   "value": "CTR 6,64% | CPC US$ 5,42 | CVR 8,18% | CPL US$ 66,69 (média geral)",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "localiq-com-blog-search-advertising-benchmarks",
+   "fonte_titulo": "Search Advertising Benchmarks for Every Industry [2026 Data]",
+   "nivel": "B",
+   "url": "https://localiq.com/blog/search-advertising-benchmarks"
+  }
+ ]
+}

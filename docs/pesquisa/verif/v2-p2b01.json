@@ -1,0 +1,81 @@
+{
+ "verificador": "V2-P2B01",
+ "pass": 2,
+ "batch": 1,
+ "registros": [
+  {
+   "id": "ch.r-brdev",
+   "veredito": "nao-verificavel",
+   "evidencia": "",
+   "metodo": "nenhum",
+   "url_lida": "",
+   "nota": "Fonte primaria ilegivel: reddit.com devolve HTTP 403 'Blocked' (www, old.reddit, api.reddit, .json); Wayback inacessivel nesta rede (timeout) e 404 no proxy de fetch; espelhos redlib/safereddit devolveram 429/403/desafio JS; reader r.jina.ai: 'blocked by network security'; busca nao trouxe o texto do comunicado. Nada confirmado de memoria."
+  },
+  {
+   "id": "ai.linkedin.cr-label-c2pa",
+   "veredito": "parcial",
+   "evidencia": "'Cr' icon on images and videos that contain C2PA metadata. Click the icon, and you'll be able to trace the origin of the AI-created media",
+   "valor_correto": "icone Cr = metadados C2PA; ao clicar mostra origem, fonte e historico e 'whether it was created or edited by AI' - o artigo NAO afirma identificar QUEM (pessoa/entidade) criou ou modificou",
+   "metodo": "web_fetch",
+   "url_lida": "https://www.linkedin.com/pulse/linkedin-adopts-c2pa-standard-patrick-corrigan-kwldf",
+   "nota": "Post de Patrick Corrigan (LinkedIn), publicado 15/05/2024; rotulo C2PA entra primeiro no feed e depois em ads. 'Quem criou/modificou' e inferencia do brief, nao esta no texto."
+  },
+  {
+   "id": "ai.study.cmu-confounders",
+   "veredito": "confirmada",
+   "evidencia": "AI-assisted posts were also longer, less likely to contain links, and included more explicit requests to comment, share, and follow",
+   "metodo": "web_fetch",
+   "url_lida": "https://www.unite.ai/why-ai-slop-beats-humans-for-engagement-on-linkedin/",
+   "nota": "Key Points: 'The study never rules out that bots rather than humans are driving the added engagement'; corpo: 'The researchers traced most of the higher engagement to longer posts and fewer external links'."
+  },
+  {
+   "id": "ai.study.cmu-engagement-plus-5-6",
+   "veredito": "confirmada",
+   "evidencia": "Among 44,936 authors tracked over time, those who increased their AI use subsequently received 5.6% more engagement per post",
+   "metodo": "web_fetch",
+   "url_lida": "https://www.unite.ai/why-ai-slop-beats-humans-for-engagement-on-linkedin/",
+   "nota": "'Using the EditLens open-weight model ... 995,629 public posts from 420,288 authors'; mesmo paragrafo: 'posted 10.7% more often, and wrote 6.8% longer posts'. Estudo CMU+Stanford, 1o/12/2026."
+  },
+  {
+   "id": "med.ordinal.x-method",
+   "veredito": "confirmada",
+   "evidencia": "Same posts, same window, same accounts, and a 4.7x spread from formula choice alone.",
+   "metodo": "web_fetch",
+   "url_lida": "https://www.tryordinal.com/blog/twitter-x-engagement-data-study",
+   "nota": "'Engagement rate on X is (likes + replies + reposts + quote posts) divided by impressions, multiplied by 100'; 'folding them in inflates the number by more than 50% in our data'; 'Strip out profile clicks and link clicks'."
+  },
+  {
+   "id": "cmp.linkedin.slop-classifiers-private-flag",
+   "veredito": "confirmada",
+   "evidencia": "Srinivasan said LinkedIn is also introducing new classifiers to identify if a post is AI slop or other low-quality content",
+   "metodo": "web_fetch",
+   "url_lida": "https://techcrunch.com/2026/07/30/linkedin-adds-a-button-to-report-ai-generated-slop",
+   "nota": "'reduce the amount of slop you'd see in suggested content recommendations from outside your network'; 'LinkedIn will begin privately flagging in users' dashboards'; URL data 2026/07/30."
+  },
+  {
+   "id": "cmp.linkedin.slop-comments-20pct-in-testing",
+   "veredito": "parcial",
+   "evidencia": "In testing we're already seeing a >20% reduction in views of slop comments, and they will be rolled out to everyone soon.",
+   "valor_correto": ">20% de reducao EM TESTE confirmado e atribuido a Srinivasan; artigo com datePublished 2026-11-15. Nao existe 'post de 17/11/2026': a data e posterior ao proprio artigo e nao aparece na fonte.",
+   "metodo": "web_fetch",
+   "url_lida": "https://www.socialmediatoday.com/news/linkedin-cracks-down-on-ai-generated-comments/874707/",
+   "nota": "datePublished 2026-11-15T16:00:11 lido do HTML (urllib). Contexto: 'LinkedIn is working to re-rank them and reduce their presence. Which Srinivasan said is working'. Rollout geral ainda pendente ('will be rolled out to everyone soon')."
+  },
+  {
+   "id": "li.slop.opcao-seems-like-ai-slop-q01a",
+   "veredito": "confirmada",
+   "evidencia": "It sits right next to the usual report and hide options",
+   "metodo": "web_fetch",
+   "url_lida": "https://officechai.com/ai/linkedin-now-lets-users-report-posts-as-seems-like-ai-slop",
+   "nota": "'adding a new option to its comment and post menus ... flag something with a simple label: Seems like AI slop'; anuncio por Hari Srinivasan (CPO); 'letting member feedback tune the models'. datePublished 2026-08-01, coerente com '~31/07' (TechCrunch 30/07). 'Primeira rede' e afirmacao da SMT, nao do LinkedIn."
+  },
+  {
+   "id": "x.hashtags.musk-pedido-dez2024-e-anuncios-jun2025",
+   "veredito": "confirmada",
+   "evidencia": "Os anúncios do X, antigo Twitter, não terão mais hashtags a partir da próxima sexta-feira, 27.",
+   "metodo": "web_fetch",
+   "url_lida": "https://www.meioemensagem.com.br/midia/elon-musk-decreta-fim-das-hashtags-em-anuncios-no-x",
+   "nota": "M&M 26/06/2025: 'Postagens convencionais deverão seguir com as hashtags'; pedido de Musk 'em dezembro do ano passado' (parafraseado, sem dia). Data 17/12/2024 e frase literal em ingles corroboradas por busca (fontes que embutem o tweet, 'December 17, 2024'); a M&M nao traz dia nem original."
+  }
+ ]
+}

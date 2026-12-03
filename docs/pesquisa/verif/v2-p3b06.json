@@ -1,0 +1,142 @@
+{
+ "verificador": "V2-P3B06",
+ "pass": 3,
+ "batch": 6,
+ "registros": [
+  {
+   "id": "fmt.linkedin.flypost-carousel-video",
+   "veredito": "confirmada",
+   "evidencia": "Video 1.15× +15% 618 60% | Carousel 1.11× +11% 224 55% | Image 1.35× +35% 1.047 73% | \"Treat those as worth trying rather than as safe bets.\"",
+   "metodo": "web_fetch",
+   "url_lida": "https://www.flypost.io/learn/linkedin-algorithm-study-data"
+  },
+  {
+   "id": "li.links.flypost-link-minus13",
+   "veredito": "confirmada",
+   "evidencia": "Posts with a link 0.87× −13% 1.366 40% | \"A post that is mainly a link share, a headline and a URL, does clearly worse: about 11% down on the same person's text posts.\"",
+   "metodo": "web_fetch",
+   "url_lida": "https://www.flypost.io/learn/linkedin-algorithm-study-data"
+  },
+  {
+   "id": "exp.flypost-study-design",
+   "veredito": "confirmada",
+   "evidencia": "\"116,000+ posts from 2,400+ B2B creators\"; \"at least three posts on each side (four for first lines)\"; \"Reactions and comments only. We never measured impressions.\"",
+   "metodo": "web_fetch",
+   "url_lida": "https://www.flypost.io/learn/linkedin-algorithm-study-data"
+  },
+  {
+   "id": "ai.flypost.image-35-any-image",
+   "veredito": "parcial",
+   "evidencia": "Attach an image 1.35× +35% 1.047 73% | \"73% of the 1,047 creators we could test this way\" | recorte \"October 2025 to September 2026\" | <time datetime=\"2026-10-17\">17 October 2026</time>",
+   "valor_correto": "Números e recorte corretos (+35%, 1.047 criadores, 73%, out/2025-set/2026, 116 mil posts, 2.400+). A data NÃO é 13/10/2026: a página só traz \"Last verified 17 October 2026\" (<time datetime=\"2026-10-17\">); divulgação em 13/10 não aparece no HTML.",
+   "metodo": "web_fetch",
+   "url_lida": "https://www.flypost.io/learn/linkedin-algorithm-study-data"
+  },
+  {
+   "id": "hook.flypost-first-person-19pct",
+   "veredito": "confirmada",
+   "evidencia": "Use I, my or we in the first line 1.19× +19% 1.734 69% | \"69% of them benefited, exactly as in July\" | \"weren't more likely to carry an image, and weren't any longer\"",
+   "metodo": "web_fetch",
+   "url_lida": "https://www.flypost.io/learn/linkedin-algorithm-study-data"
+  },
+  {
+   "id": "ai.flypost.reactions-not-impressions",
+   "veredito": "confirmada",
+   "evidencia": "\"Reactions and comments only. We never measured impressions. Nobody outside LinkedIn can, and any study claiming otherwise is estimating.\"",
+   "metodo": "web_fetch",
+   "url_lida": "https://www.flypost.io/learn/linkedin-algorithm-study-data",
+   "nota": "A comparação com a SocialNexis (~30% de alcance) não consta da página (0 ocorrências de \"SocialNexis\"): não verificada nesta fonte."
+  },
+  {
+   "id": "hook.flypost-unpopular-opinion-no-effect",
+   "veredito": "confirmada",
+   "evidencia": "\"Unpopular opinion…\" hook 0.98× −2% 398 47% | \"No difference. 398 creators, 47% benefiting: a coin flip.\"",
+   "metodo": "web_fetch",
+   "url_lida": "https://www.flypost.io/learn/linkedin-algorithm-study-data"
+  },
+  {
+   "id": "li.style.flypost-personal-story-33pct",
+   "veredito": "confirmada",
+   "evidencia": "Tell a personal story 1.33× +33% 1.549 75% | \"3 in 4 of the creators we tested\" | 2o lugar, atrás de Attach an image 1.35× +35% 1.047 73%",
+   "metodo": "web_fetch",
+   "url_lida": "https://www.flypost.io/learn/linkedin-algorithm-study-data"
+  },
+  {
+   "id": "frame.2024-formulas",
+   "veredito": "parcial",
+   "evidencia": "3–5 hashtags 0.92× −8% 971 | 6+ hashtags 0.94× −6% 699 | \"Comment KEYWORD\" 0.76× −24% 120 | links: \"LinkedIn says there isn't a penalty at all\" vs Forbes \"60%\"",
+   "valor_correto": "Confirmado o que tem número: hashtags −8%/−6%, \"comente PALAVRA\" −24% (intra-criador) e link −13% (LinkedIn nega penalidade; Forbes cita 60%). \"Render fotorrealista de IA só de fornecedor\" e \"broetry sem estudo\" não são tratados na página (0 ocorrências de \"broetry\"): sem verificação.",
+   "metodo": "web_fetch",
+   "url_lida": "https://www.flypost.io/learn/linkedin-algorithm-study-data"
+  },
+  {
+   "id": "exp.flypost-chart-reading",
+   "veredito": "parcial",
+   "evidencia": "\"medians rather than averages\"; \"at least 14 days old\"; \"We then compared each person's story posts against their own advice posts.\"",
+   "valor_correto": "\"História\" É comparada aos posts de conselho do mesmo criador (\"compared each person's story posts against their own advice posts\"), e não a \"outros posts\" em geral. Mediana (não média), corte de ≥14 dias, out/2026 e a checagem de IA separada estão corretos.",
+   "metodo": "web_fetch",
+   "url_lida": "https://www.flypost.io/learn/linkedin-algorithm-study-data"
+  },
+  {
+   "id": "fmt.linkedin.flypost-intra-creator",
+   "veredito": "confirmada",
+   "evidencia": "\"The same person's image posts earned 35% more reactions than their own text posts. It worked for 73% of the 1,047 creators we could test this way\"; nenhuma menção a randomização",
+   "metodo": "web_fetch",
+   "url_lida": "https://www.flypost.io/learn/linkedin-algorithm-study-data"
+  },
+  {
+   "id": "cmp.linkedin.automacao-comentario-dm",
+   "veredito": "confirmada",
+   "evidencia": "Contrato 8.2: \"Use bots or other unauthorized automated methods to [...] send or redirect messages, create, comment on, like, share, or re-share posts, or otherwise drive inauthentic engagement\"",
+   "metodo": "web_fetch",
+   "url_lida": "https://www.linkedin.com/legal/user-agreement ; https://www.linkedin.com/help/linkedin/answer/a1340567?lang=en",
+   "nota": "Ajuda (a1340567): \"automate activity on LinkedIn's website\" não é permitido e \"is a violation of LinkedIn's User Agreement\"."
+  },
+  {
+   "id": "ch.nodejsdevbr.vagas-issues-q29c",
+   "veredito": "parcial",
+   "evidencia": "\"Vagas (Somente vagas de Node.JS - JavaScript e/ou TypeScript)\"; \"via _issues_ do Github\"; \"Caso a issue passe de 14 dias e não tiver manutenção, a mesma será fechada\"; \"Front-End BR que nos inspirou\"",
+   "valor_correto": "O nome da empresa É exigido: \"Não aceitaremos vagas sem o nome da empresa contratante\" (título \"[cidade] [NOME DA EMPRESA]\") — o valor diz \"nome da empresa não confirmado\". Prazo de 14 dias, issues e inspiração Front-End BR conferem; o README não cita PHPDevBR, logo a equivalência com o prazo do PHPDevBR não é verificável aqui.",
+   "metodo": "web_fetch",
+   "url_lida": "https://github.com/nodejsdevbr/vagas"
+  },
+  {
+   "id": "ai.editlens.paper-iclr2026-q19a",
+   "veredito": "confirmada",
+   "evidencia": "\"a regression model that predicts the amount of AI editing present within a text ... state-of-the-art performance on both binary (F1=94.7%) and ternary (F1=90.4%)\"; \"[Submitted on 3 Oct 2025]\"",
+   "metodo": "web_fetch",
+   "url_lida": "https://arxiv.org/abs/2510.03154 ; https://raw.githubusercontent.com/pangramlabs/EditLens/main/README.md",
+   "nota": "README declara o paper na ICLR 2026; modelos/dados abertos em huggingface.co/pangram (models/editlens_roberta-large, dataset editlens_iclr); \"Pangram Labs\" aparece como org pangramlabs/pangram."
+  },
+  {
+   "id": "hn.show.title-pattern-observed",
+   "veredito": "confirmada",
+   "evidencia": "\"Show HN: Plausible – Self-Hosted Google Analytics alternative\" (61 caracteres, item 24696145) | \"Excalidraw – a whiteboard tool that lets you sketch hand-drawn diagrams\" | sitestr \"excalidraw.com\"",
+   "metodo": "busca",
+   "url_lida": "https://news.ycombinator.com/item?id=22101381 ; https://hn.algolia.com/api/v1/search?query=Plausible&tags=story",
+   "nota": "O item do Plausible não está no brief: os 61 caracteres conferem em 24696145 (localizado por busca na API do HN). Nenhum dos títulos tem \"!\", emoji ou superlativo; o domínio entre parênteses é o sitestr do HN."
+  },
+  {
+   "id": "hn.show.excalidraw.show-hn-exists",
+   "veredito": "confirmada",
+   "evidencia": "22146973 \"Show HN: Excalidraw – Sketch Hand-Drawn Like Diagrams\" vjeux 2020-01-25 30 pts 6 com | 22101381 2020-01-20 79 pts 21 com | 23525648 2020-06-15 241 pts 54 com, ambos sem \"Show HN\"",
+   "metodo": "urllib",
+   "url_lida": "https://hacker-news.firebaseio.com/v0/item/22146973.json"
+  },
+  {
+   "id": "hn.show.excalidraw.upvote-ask-example",
+   "veredito": "confirmada",
+   "evidencia": "\"I've always asked people to upvote for the initial submission so that it has a chance to get to the front-page. I'm happy to stop if that's against the rules.\" — vjeux, 2020-01-20",
+   "metodo": "urllib",
+   "url_lida": "https://hn.algolia.com/api/v1/items/22101381"
+  },
+  {
+   "id": "med.all.crop-recompress",
+   "veredito": "parcial",
+   "evidencia": "X: \"single photo, images with standard aspect ratios (between 2:1 and 3:4) will display in full\"; \"Photos can be up to 5MB\" | Bluesky: \"increase this to 2 MByte\"; \"up to 4000 by 4000 pixels\"",
+   "valor_correto": "Limites conferem: X 5MB e 3:4–2:1; Bluesky 2.000.000 bytes/4000×4000. Mas a discussão descreve AUMENTO de limite (\"planning to increase this to 2 MByte\"; \"client and CDN will also start allowing ... 4000 by 4000\"), não que o cliente redimensione/comprima para caber; o Help do X diz \"automatically scaled for display\".",
+   "metodo": "web_fetch",
+   "url_lida": "https://github.com/bluesky-social/atproto/discussions/4832 ; https://web.archive.org/web/2026/https://help.x.com/en/using-x/posting-gifs-and-pictures"
+  }
+ ]
+}

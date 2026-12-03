@@ -1,0 +1,193 @@
+{
+ "pass": 1,
+ "batch": 7,
+ "total": 16,
+ "sources": [
+  "github-com-bluesky-social-social-app-blob-main-src-lib-api-index-ts",
+  "github-com-bluesky-social-social-app-blob-main-src-lib-constants-ts",
+  "github-com-bluesky-social-social-app-blob-main-src-view-com-composer-composer-ts",
+  "github-com-charmbracelet-vhs",
+  "github-com-nodejsdevbr-vagas",
+  "github-com-pangramlabs-editlens-blob-main-readme-md",
+  "github-com-phpdevbr-vagas",
+  "github-com-rustdevbr-vagas"
+ ],
+ "items": [
+  {
+   "id": "bsky.links.client-shortening",
+   "claim": "O cliente oficial reescreve o texto antes de gravar (shortenLinks): troca a URL por host + até 13 caracteres de caminho/query/hash + '...' quando esse trecho passa de 15, e guarda a URL completa na facet #link. Via API, sem encurtar o texto, a URL inteira conta nos 300 graphemes.",
+   "value": "host + 13 caracteres + '...'",
+   "tipo": "codigo-aberto",
+   "confianca": "moderada",
+   "fonte": "github-com-bluesky-social-social-app-blob-main-src-lib-api-index-ts",
+   "fonte_titulo": "social-app: src/lib/api/index.ts (criação de post, embeds de imagem/galeria/vídeo)",
+   "nivel": "A",
+   "url": "https://github.com/bluesky-social/social-app/blob/main/src/lib/api/index.ts"
+  },
+  {
+   "id": "bsky.alt.fits-x-1000",
+   "claim": "Um alt text de até 1.000 caracteres cabe no limite de 2.000 do app do Bluesky. Para a imagem única nas duas redes, o lado Bluesky está confirmado; o limite de 1.000 do X está fora do escopo de Q8 (Q28).",
+   "value": "<=1000 cabe em 2000",
+   "tipo": "codigo-aberto",
+   "confianca": "moderada",
+   "fonte": "github-com-bluesky-social-social-app-blob-main-src-lib-constants-ts",
+   "fonte_titulo": "social-app: src/lib/constants.ts (branch main)",
+   "nivel": "A",
+   "url": "https://github.com/bluesky-social/social-app/blob/main/src/lib/constants.ts"
+  },
+  {
+   "id": "bsky.thread.reply-ref",
+   "claim": "Fios no Bluesky são posts encadeados por resposta: o schema app.bsky.feed.post define #replyRef e o composer oficial trabalha com fios (thread.posts).",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "github-com-bluesky-social-social-app-blob-main-src-view-com-composer-composer-ts",
+   "fonte_titulo": "social-app: src/view/com/composer/Composer.tsx",
+   "nivel": "A",
+   "url": "https://github.com/bluesky-social/social-app/blob/main/src/view/com/composer/Composer.tsx"
+  },
+  {
+   "id": "tool.vhs.tape-minimal",
+   "claim": "Tape mínimo do tutorial oficial (comentários omitidos): terminal 1200x600 com fonte 46, digita um comando, espera 500 ms, dá Enter e segura 5 s. Salvar como demo.tape e rodar `vhs demo.tape`.",
+   "value": "Output demo.gif\nSet FontSize 46\nSet Width 1200\nSet Height 600\nType \"echo 'Welcome to VHS!'\"\nSleep 500ms\nEnter\nSleep 5s",
+   "tipo": "codigo-aberto",
+   "confianca": "alta",
+   "fonte": "github-com-charmbracelet-vhs",
+   "fonte_titulo": "charmbracelet/vhs — página do repositório no GitHub (README renderizado)",
+   "nivel": "A",
+   "url": "https://github.com/charmbracelet/vhs"
+  },
+  {
+   "id": "tool.vhs.tape-structure",
+   "claim": "Em um .tape, Output, Require e todos os Set vão no topo: Set após qualquer comando que não seja Set/Output é ignorado (exceto TypingSpeed). Depois: Type, Sleep (ex.: 500ms, 5s), Enter, Tab, Space, Backspace e Hide/Show (esconde preparação como `clear`).",
+   "value": "Set no topo; TypingSpeed é a exceção",
+   "tipo": "codigo-aberto",
+   "confianca": "alta",
+   "fonte": "github-com-charmbracelet-vhs",
+   "fonte_titulo": "charmbracelet/vhs — página do repositório no GitHub (README renderizado)",
+   "nivel": "A",
+   "url": "https://github.com/charmbracelet/vhs"
+  },
+  {
+   "id": "cap.video.mp4-webm-gif-readme",
+   "claim": "O VHS renderiza MP4 e WebM além de GIF (README oficial); GIF para README é prática descrita (gravar uma só ação; começar em 600–640 px de largura e 10 fps, depois checar legibilidade e tamanho do arquivo). A aceitação de WebM por LinkedIn, X, Threads, Bluesky e Reddit não foi verificada.",
+   "value": "",
+   "tipo": "codigo-aberto",
+   "confianca": "moderada",
+   "fonte": "github-com-charmbracelet-vhs",
+   "fonte_titulo": "charmbracelet/vhs — página do repositório no GitHub (README renderizado)",
+   "nivel": "A",
+   "url": "https://github.com/charmbracelet/vhs"
+  },
+  {
+   "id": "tool.vhs.wait",
+   "claim": "No VHS, `Wait` espera uma expressão regular aparecer na tela; `Wait+Line` e `Wait+Screen` limitam o escopo e `@10ms` ajusta o intervalo de checagem. O timeout padrão é 15 s. Em vez de um Sleep fixo depois de um comando longo, use `Wait+Line /[$#%>][ ]*$/` (prompt do shell voltou).",
+   "value": "Wait+Line /[$#%>][ ]*$/ (timeout 15 s)",
+   "tipo": "codigo-aberto",
+   "confianca": "alta",
+   "fonte": "github-com-charmbracelet-vhs",
+   "fonte_titulo": "charmbracelet/vhs — página do repositório no GitHub (README renderizado)",
+   "nivel": "A",
+   "url": "https://github.com/charmbracelet/vhs"
+  },
+  {
+   "id": "tool.vhs.fontsize-46-example",
+   "claim": "O '~46 px' do manual vem do tutorial oficial do VHS: terminal de 1200x600 com `Set FontSize 46`. É só valor de exemplo; os outros exemplos do README usam `Set FontSize` 10, 20 e 40. O README não prescreve um tamanho ideal de fonte.",
+   "value": "Set FontSize 46 (exemplo; outros: 10, 20, 40)",
+   "tipo": "codigo-aberto",
+   "confianca": "alta",
+   "fonte": "github-com-charmbracelet-vhs",
+   "fonte_titulo": "charmbracelet/vhs — página do repositório no GitHub (README renderizado)",
+   "nivel": "A",
+   "url": "https://github.com/charmbracelet/vhs"
+  },
+  {
+   "id": "tool.vhs.set-timing",
+   "claim": "`Set TypingSpeed` (atraso por tecla; exemplos 500ms, 1s, 0.1 = 100 ms), sobrescrevível com `Type@500ms \"texto\"`; `Set PlaybackSpeed` (0.5 = 2× mais lento; 1.0 normal, o padrão; 2.0 = 2× mais rápido); `Set Framerate 60`; `Set LoopOffset 5` ou `50%` (frame inicial do loop do GIF).",
+   "value": "TypingSpeed, PlaybackSpeed (padrão 1.0), Framerate, LoopOffset",
+   "tipo": "codigo-aberto",
+   "confianca": "alta",
+   "fonte": "github-com-charmbracelet-vhs",
+   "fonte_titulo": "charmbracelet/vhs — página do repositório no GitHub (README renderizado)",
+   "nivel": "A",
+   "url": "https://github.com/charmbracelet/vhs"
+  },
+  {
+   "id": "tool.vhs.overview",
+   "claim": "O VHS (Charm) descreve a gravação do terminal como código: um arquivo .tape de texto (versionável no Git) roda com `vhs demo.tape`. O README o apresenta como 'Write terminal GIFs as code for integration testing and demoing your CLI tools'.",
+   "value": "vhs demo.tape",
+   "tipo": "codigo-aberto",
+   "confianca": "alta",
+   "fonte": "github-com-charmbracelet-vhs",
+   "fonte_titulo": "charmbracelet/vhs — página do repositório no GitHub (README renderizado)",
+   "nivel": "A",
+   "url": "https://github.com/charmbracelet/vhs"
+  },
+  {
+   "id": "tool.vhs.install",
+   "claim": "Instalação do VHS pelo README: macOS/Linux `brew install vhs`; Arch `pacman -S vhs`; Nix `nix-env -iA nixpkgs.vhs`; Windows `scoop install vhs`. Também há imagem Docker com as dependências incluídas. Depois: `vhs demo.tape`.",
+   "value": "brew | pacman | nix-env | scoop | Docker",
+   "tipo": "codigo-aberto",
+   "confianca": "alta",
+   "fonte": "github-com-charmbracelet-vhs",
+   "fonte_titulo": "charmbracelet/vhs — página do repositório no GitHub (README renderizado)",
+   "nivel": "A",
+   "url": "https://github.com/charmbracelet/vhs"
+  },
+  {
+   "id": "ch.nodejsdevbr.vagas-issues-q29c",
+   "claim": "NodeJSDevBR/vagas, no GitHub: repositório exclusivo de vagas Node.js (JavaScript e/ou TypeScript), divulgadas por issues. O result indica o mesmo prazo de 14 dias do PHPDevBR para fechar issue sem manutenção; a Front-End BR é citada como inspiração.",
+   "value": "autopromoção: só vagas (regra para produto/projeto não consta); pré-requisitos: nome da empresa não confirmado; risco: issue sem manutenção fechada em 14 dias; público: não medido",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "github-com-nodejsdevbr-vagas",
+   "fonte_titulo": "nodejsdevbr/vagas: Espaço para divulgação de vagas para desenvolvedores Node.JS",
+   "nivel": "A",
+   "url": "https://github.com/nodejsdevbr/vagas"
+  },
+  {
+   "id": "ai.editlens.paper-iclr2026-q19a",
+   "claim": "EditLens (Pangram Labs; arXiv 2510.03154, 03/10/2025; ICLR 2026): regressor que estima o grau de edição por IA, com modelos e dados abertos. F1 de 94,7% (binário) e 90,4% (ternário) reportados no próprio paper.",
+   "value": "F1 94,7% (binário); F1 90,4% (ternário)",
+   "tipo": "estudo-controlado",
+   "confianca": "moderada",
+   "fonte": "github-com-pangramlabs-editlens-blob-main-readme-md",
+   "fonte_titulo": "EditLens README (pangramlabs/EditLens)",
+   "nivel": "A",
+   "url": "https://github.com/pangramlabs/EditLens/blob/main/README.md"
+  },
+  {
+   "id": "ch.phpdevbr.vagas-issues-q29c",
+   "claim": "PHPDevBR/vagas, no GitHub: espaço para divulgar vagas de desenvolvedores PHP. Não aceita vaga sem o nome da empresa contratante; issue sem manutenção por mais de 14 dias é fechada por um moderador do repositório. Licença MIT em nome de PHPDevBR e FrontendBR.",
+   "value": "autopromoção: só vagas (regra para produto/projeto não consta); pré-requisito: nome da empresa; risco: issue fechada por moderador em 14 dias sem manutenção; público: não medido",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "github-com-phpdevbr-vagas",
+   "fonte_titulo": "phpdevbr/vagas: Espaço para divulgação de vagas para desenvolvedores PHP",
+   "nivel": "A",
+   "url": "https://github.com/phpdevbr/vagas"
+  },
+  {
+   "id": "ch.rustdevbr.vagas-issues-q29c",
+   "claim": "RustDevBr/vagas, no GitHub: espaço para divulgar vagas de desenvolvedores Rust por issue, com título de cidade entre colchetes, vaga e empresa. Vaga sem o nome da empresa contratante não é aceita; issue sem manutenção por mais de 30 dias é fechada automaticamente.",
+   "value": "autopromoção: só vagas (regra para produto/projeto não consta); pré-requisito: nome da empresa; risco: issue fechada em 30 dias sem manutenção; público: não medido",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "github-com-rustdevbr-vagas",
+   "fonte_titulo": "rustdevbr/vagas: Espaço para divulgação de vagas para desenvolvedores Rust",
+   "nivel": "A",
+   "url": "https://github.com/rustdevbr/vagas"
+  },
+  {
+   "id": "ch.l041.channel-culture-adaptation-q29c",
+   "claim": "Confirmado: cada canal BR impõe formato e regra próprios. O r/brdev proíbe divulgar, lançar ou promover produto (mesmo gratuito ou open source); o RustDevBr pede issue com cidade, vaga e empresa; o TDC avalia palestras por trilha, via Call4Papers, com comitê técnico.",
+   "value": "adaptação por canal: confirmada; quantidade 'seis': não verificada",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "github-com-rustdevbr-vagas",
+   "fonte_titulo": "rustdevbr/vagas: Espaço para divulgação de vagas para desenvolvedores Rust",
+   "nivel": "A",
+   "url": "https://github.com/rustdevbr/vagas"
+  }
+ ]
+}

@@ -1,0 +1,154 @@
+{
+  "verificador": "V2-P1B20",
+  "pass": 1,
+  "batch": 20,
+  "registros": [
+    {
+      "id": "hook.flypost-number-first-line-8pct",
+      "veredito": "confirmada",
+      "evidencia": "a first line containing a number earned about 8% more reactions, across 1,772 creators. Making the number the very first word did nothing reliable (288 creators)",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.flypost.io/learn/linkedin-algorithm-study-data",
+      "nota": "MagicPost lido na origem (https://magicpost.in/blog/linkedin-hooks): 1.179.958 posts; primeira linha com número = 35 curtidas medianas vs 26 sem número, comparação entre autores."
+    },
+    {
+      "id": "li.style.flypost-generic-advice-minus13",
+      "veredito": "parcial",
+      "evidencia": "posts with neither a story nor a detail, the generic advice that fills most feeds, earned about 13% less",
+      "valor_correto": "Flypost correto (≈13% menos reações). MagicPost (40.937 posts/660 criadores): 13% abaixo da média do autor de abr/2026 a 26/jul/2026 e 23% abaixo DESDE 27/jul/2026 (queda de 15% entre os mesmos criadores) — o 13% é o patamar ANTERIOR a 27/jul, não a perda 'desde' 27/jul.",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.flypost.io/learn/linkedin-algorithm-study-data",
+      "nota": "MagicPost (https://magicpost.in/studies/linkedin-algorithm-changes): 'were 13% below their author's average post from April to July 26, 2026, and 23% below since July 27'. Amostra 40.937/660 correta; só a janela temporal do 13% está trocada."
+    },
+    {
+      "id": "li.links.roth-no-algorithm-link-rule",
+      "veredito": "confirmada",
+      "evidencia": "\"we don't have anything in the algo about links.\" || \"link posts also tend to be more promotional; our data can't separate the two\"",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.flypost.io/learn/linkedin-algorithm-study-data",
+      "nota": "A página cita Daniel Roth como 'VP of Content and Editor in Chief' num comentário de out/2026 ao post de Amanda Natividad e acrescenta que cliques tiram reações; não menciona Emily Groch, cuja atribuição não foi confirmada nesta fonte."
+    },
+    {
+      "id": "media.linkedin.flypost-image-content-unknown",
+      "veredito": "confirmada",
+      "evidencia": "Our data tells us whether a post had an image, not what was in it. || A screenshot, a photo of the thing you're describing, or a plain chart all clear that bar.",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.flypost.io/learn/linkedin-algorithm-study-data",
+      "nota": "A sugestão de print/foto/gráfico é opinião do fornecedor, como o item classifica."
+    },
+    {
+      "id": "li.cta.flypost-end-question-minus7",
+      "veredito": "confirmada",
+      "evidencia": "Across 924 creators, the typical change was about half an extra comment and about 7% fewer reactions.",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.flypost.io/learn/linkedin-algorithm-study-data",
+      "nota": "Tabela: 0,93×, −7%, 924, 41%. A métrica exata do MagicPost ficou clara: impressões — pergunta no fecho −2% (1/jan–26/jul) e 0% desde 27/jul ('a closing question did not move')."
+    },
+    {
+      "id": "li.hashtags.flypost-observacional-reacoes",
+      "veredito": "confirmada",
+      "evidencia": "It can't rule out everything, because someone's hashtag posts can still differ from their other posts in topic or format. || Reactions and comments only. We never measured impressions.",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.flypost.io/learn/linkedin-algorithm-study-data",
+      "nota": "Estudo da Flypost (ferramenta de conteúdo; autor é o fundador), intra-criador e sem randomização."
+    },
+    {
+      "id": "li.length.flypost-intra-creator",
+      "veredito": "parcial",
+      "evidencia": "The text-only test is the most rigorous and the smallest, at 153 creators",
+      "valor_correto": "≈+14% no mesmo criador e formato (1.004 pares; a página não usa 13%). Texto puro: 153 criadores — não 121 —, com 48% melhores longos/52% curtos em jul/2026; em out/2026 ≈+14% e 60% longos, ainda inconclusivo. E o 'em grande parte por levarem imagem' explica o gap bruto (+88%, 64% vs 43% de imagem), não o +14% já controlado por formato.",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.flypost.io/learn/linkedin-post-length",
+      "nota": "A página principal do estudo repete '153' e 'a large part... long posts carrying images' sobre o número não-controlado."
+    },
+    {
+      "id": "li.links.flypost-13pct-observational",
+      "veredito": "confirmada",
+      "evidencia": "the same person's posts with a link got about 13% fewer reactions than their posts without one, almost exactly the July figure. Some people's link posts did better (40% of them)",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.flypost.io/learn/linkedin-algorithm-study-data",
+      "nota": "Amostra confirmada no método: 116.000+ posts, 2.400+ criadores, out/2025–set/2026, 'Reposts are excluded'."
+    },
+    {
+      "id": "fmt.linkedin.flypost-carousel-video",
+      "veredito": "confirmada",
+      "evidencia": "Video (+15%) and carousels (+11%) helped, but less, and only for a little over half the creators who used them. Treat those as worth trying rather than as safe bets.",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.flypost.io/learn/linkedin-algorithm-study-data",
+      "nota": "Tabela: carrossel 1,11×/224/55%; vídeo 1,15×/618/60%; imagem 1,35×/+35%/1.047/73%."
+    },
+    {
+      "id": "li.links.flypost-link-minus13",
+      "veredito": "confirmada",
+      "evidencia": "A post that is mainly a link share, a headline and a URL, does clearly worse: about 11% down on the same person's text posts.",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.flypost.io/learn/linkedin-algorithm-study-data",
+      "nota": "Tabela: posts com link 0,87×, −13%, 1.366, 40%."
+    },
+    {
+      "id": "exp.flypost-study-design",
+      "veredito": "confirmada",
+      "evidencia": "compares a creator against their own posts, with at least three posts on each side (four for first lines)",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.flypost.io/learn/linkedin-algorithm-study-data",
+      "nota": "Também literal: 'Reactions and comments only. We never measured impressions.'; 'Nothing counts until a post is at least 14 days old'; 'typical figures (medians)'; 'first in July 2026 and again in October'; '116,000+ posts from 2,400+ B2B creators'."
+    },
+    {
+      "id": "ai.flypost.image-35-any-image",
+      "veredito": "confirmada",
+      "evidencia": "The same person's image posts earned 35% more reactions than their own text posts. It worked for 73% of the 1,047 creators we could test",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.flypost.io/learn/linkedin-algorithm-study-data",
+      "nota": "Data de divulgação confirmada no press kit (https://www.flypost.io/press/linkedin-study-2026): 'For release: Tuesday 13 October 2026'. A página do estudo traz 'Last verified 17 October 2026'."
+    },
+    {
+      "id": "hook.flypost-first-person-19pct",
+      "veredito": "confirmada",
+      "evidencia": "first line used I, my, we or our earned about 19% more reactions than the same creator's other openers. That was tested on 1,734 creators, and 69% of them benefited, exactly as in July.",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.flypost.io/learn/linkedin-algorithm-study-data",
+      "nota": "'First-person posts weren't more likely to carry an image, and weren't any longer' — sustenta o 'não é imagem nem comprimento disfarçados'."
+    },
+    {
+      "id": "ai.flypost.reactions-not-impressions",
+      "veredito": "confirmada",
+      "evidencia": "Reactions and comments only. We never measured impressions. Nobody outside LinkedIn can, and any study claiming otherwise is estimating.",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.flypost.io/learn/linkedin-algorithm-study-data",
+      "nota": "A parte SocialNexis não é deste documento; na origem (https://socialnexis.com/guides/ai-content-linkedin-personal-brand) diz 'approximately 30% less reach and 55% less engagement ... based on 2025 to 2026 algorithm analysis' — guia de fornecedor, sem amostra declarada, logo estimativa como o item afirma."
+    },
+    {
+      "id": "hook.flypost-unpopular-opinion-no-effect",
+      "veredito": "confirmada",
+      "evidencia": "No difference. 398 creators, 47% benefiting: a coin flip.",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.flypost.io/learn/linkedin-algorithm-study-data",
+      "nota": "Tabela: 0,98×, −2%, 398, 47% — o item mantém o −2% e o trata como 'sem diferença', como a fonte."
+    },
+    {
+      "id": "li.style.flypost-personal-story-33pct",
+      "veredito": "confirmada",
+      "evidencia": "earned about a third more reactions than the same person's other posts. It worked for 3 in 4 of the 1,549 creators we could test.",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.flypost.io/learn/linkedin-algorithm-study-data",
+      "nota": "Tabela: 1,33×/+33%/1.549/75%; é o 2º maior efeito, atrás só de imagem (+35%)."
+    },
+    {
+      "id": "frame.2024-formulas",
+      "veredito": "confirmada",
+      "evidencia": "Three to five cost about 8%. Six or more cost about 6%. || Since July they earn about 24% fewer",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.flypost.io/learn/linkedin-algorithm-study-data",
+      "nota": "Tabela: 3–5 hashtags 0,92×/−8%/971; 6+ 0,94×/−6%/699; 'Comment KEYWORD' 0,76×/−24%/120; link 0,87×/−13%. O resumo do topo da página diz 'Three or more hashtags −7%' (FAQ: 'roughly 6 to 8%'), divergindo da própria tabela. As cláusulas sobre render fotorrealista de IA e 'broetry' são externas a este documento e não foram verificadas aqui."
+    },
+    {
+      "id": "exp.flypost-chart-reading",
+      "veredito": "parcial",
+      "evidencia": "We then compared each person's story posts against their own advice posts.",
+      "valor_correto": "Medianas (não médias), vs outros posts do mesmo criador e só posts com ≥14 dias: confirmado. Mas a história foi comparada com os posts de CONSELHO do mesmo criador ('story posts against their own advice posts'), com classificador binário história/conselho — logo 'não vs conselho' está errado. O −25% de IA vem de checagem separada com detector de IA, não da tabela de táticas.",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.flypost.io/learn/linkedin-algorithm-study-data",
+      "nota": "O texto do bloco também diz 'than the same person's other posts'; o método detalhado diz 'advice posts'. O número de IA ('about a quarter fewer reactions') está no método, não no gráfico."
+    }
+  ]
+}

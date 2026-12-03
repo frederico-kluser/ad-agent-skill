@@ -1,0 +1,121 @@
+{
+  "verificador": "V2-P1B14",
+  "pass": 1,
+  "batch": 14,
+  "registros": [
+    {
+      "id": "x.readme.predicted-actions",
+      "veredito": "confirmada",
+      "evidencia": "Engagement    favorite · reply · repost · quote · share · share via DM · share via copy link",
+      "metodo": "web_fetch",
+      "url_lida": "https://raw.githubusercontent.com/xai-org/x-algorithm/main/README.md",
+      "nota": "Lista idêntica no README (Scoring and Ranking), incluindo Clicks, Attention, Author e Negative. O brief aponta a fonte param.rs, que não traz essa lista categorizada; a fonte correta é o README.md do mesmo repositório."
+    },
+    {
+      "id": "x.rank.score-prob-times-weight",
+      "veredito": "confirmada",
+      "evidencia": "Final Score = Σ (weight_i × P(action_i)) ... they do not scale the raw engagement counts",
+      "metodo": "web_fetch",
+      "url_lida": "https://raw.githubusercontent.com/xai-org/x-algorithm/main/README.md",
+      "nota": "README: ações positivas com pesos positivos e negativas com negativos; param.rs confirma os negativos (ReportWeight -234.0, MuteAuthorWeight -58.8, NotInterestedWeight -55.72)."
+    },
+    {
+      "id": "x.code.comments-home-timeline-only",
+      "veredito": "confirmada",
+      "evidencia": "it must take place on a post served in Home Timeline. Directly navigating to a post (i.e., coordinating via groupchat) has no ranking impact.",
+      "metodo": "web_fetch",
+      "url_lida": "https://raw.githubusercontent.com/xai-org/x-algorithm/main/home-mixer/params/param.rs",
+      "nota": "O outro comentário confere: 'These weights reflect a combination of how much an action is valued in ranking and typical propensities of these actions across the X network (e.g. negative feedback is overall rare).'"
+    },
+    {
+      "id": "x.readme.phoenix-and-update-dates",
+      "veredito": "confirmada",
+      "evidencia": "### October 26th, 2026 ... ### October 13th, 2026 ... ### October 8th, 2026 ... ### September 18th, 2026 ... ### August 14th, 2026 ... ### August 13th, 2026",
+      "metodo": "web_fetch",
+      "url_lida": "https://raw.githubusercontent.com/xai-org/x-algorithm/main/README.md",
+      "nota": "As seis datas conferem e não há jan/mai/2026. Ressalva: o item de 18/set tem conteúdo (Under the Hood), então 'só título' só se sustenta como 'aqui só se registou o título'. Fonte correta é o README, não o param.rs indicado no brief."
+    },
+    {
+      "id": "x.w26.open-source-vs-chart1",
+      "veredito": "parcial",
+      "evidencia": "Adds key configuration parameters (including weights used to blend predicted action values into a score for a post)",
+      "valor_correto": "Confirmado: pesos publicados em home-mixer/params/param.rs desde a release de 13/ago/2026. Não verificável nesta fonte: a comparação com o 'gráfico 1' e os valores +75/+13,5/+12/+10/−74/−369 citados como de agregador (nível D) — não constam do param.rs e o brief não traz a fonte do agregador.",
+      "metodo": "web_fetch",
+      "url_lida": "https://raw.githubusercontent.com/xai-org/x-algorithm/main/README.md",
+      "nota": "Também lido o param.rs (pesos: 0.708, 1.0, 2.118, 5.0, 20.0, -55.72, -31.2, -58.8, -234.0 etc.), sem os valores do gráfico 1."
+    },
+    {
+      "id": "x.hashtags.no-weight-in-param",
+      "veredito": "confirmada",
+      "evidencia": "// watch time -- the weights do not multiply raw engagement counts.",
+      "metodo": "web_fetch",
+      "url_lida": "https://raw.githubusercontent.com/xai-org/x-algorithm/main/home-mixer/params/param.rs",
+      "nota": "Busca exaustiva no arquivo baixado (36.510 bytes): 0 ocorrências de 'hashtag' (case-insensitive); 28 parâmetros *Weight, todos por ação (FavoriteWeight, ReplyWeight, ReportWeight, GrokAnalyzeWeight=0.0 etc.)."
+    },
+    {
+      "id": "x.readme.author-diversity",
+      "veredito": "confirmada",
+      "evidencia": "**Author Diversity**: each post after an author's first is multiplied by a decaying factor, down to a floor.",
+      "metodo": "web_fetch",
+      "url_lida": "https://raw.githubusercontent.com/xai-org/x-algorithm/main/README.md",
+      "nota": "Fator e piso exatos não aparecem no README; a afirmação não os reivindica."
+    },
+    {
+      "id": "x.readme.phoenix-oct2026",
+      "veredito": "confirmada",
+      "evidencia": "The Phoenix ranking model now does a better job of estimating how long you'll spend on each post ... Phoenix retrieval ... trained to surface posts that people read all the way through.",
+      "metodo": "web_fetch",
+      "url_lida": "https://raw.githubusercontent.com/xai-org/x-algorithm/main/README.md",
+      "nota": "Seções 'October 8th, 2026' e 'October 13th, 2026' do README."
+    },
+    {
+      "id": "rd.link-drop-depende-da-comunidade",
+      "veredito": "nao-verificavel",
+      "evidencia": "HTTP 404 na URL do megathread; Wayback 404; old.reddit devolveu a página de login ('Welcome to Reddit'). Nenhum texto primário lido.",
+      "metodo": "busca",
+      "url_lida": "https://www.reddit.com/r/selfhosted/comments/1x6ywou/new_project_megathread_week_of_15_oct_2026",
+      "nota": "Busca achou 3 fontes secundárias que citam a regra do próprio sub: 'Only in the current New Project Megathread, you may post projects that are younger than 3 months (measured by first public presence...)' (reddifier, threadfox, LaunchList). Corrobora a afirmação, mas não é a fonte primária."
+    },
+    {
+      "id": "rd.webdev.showoff-saturday",
+      "veredito": "nao-verificavel",
+      "evidencia": "Reddit 403 'Blocked' no .json; old.reddit devolveu login ('Welcome to Reddit'); captura Wayback só com 'The Wayback Machine - ... Skip to main content'.",
+      "metodo": "busca",
+      "url_lida": "https://www.reddit.com/r/webdev",
+      "nota": "Busca encontrou quotes das regras do sub: 'Read and follow reddiquette; no excessive self-promotion' e 'No soliciting feedback not on Saturday' (prowlo), além de project/portfolio só no Showoff Saturday (LaunchList). Corrobora, mas a barra lateral primária não foi lida (o brief já a marca como 'trecho de busca; data de captura desconhecida')."
+    },
+    {
+      "id": "rd.regras-plataforma-2-e-5",
+      "veredito": "confirmada",
+      "evidencia": "Abide by community rules. Participate authentically in communities where you have a personal interest, and do not spam or engage in disruptive behaviors",
+      "metodo": "web_fetch",
+      "url_lida": "https://redditinc.com/policies/reddit-rules",
+      "nota": "Regra 5 literal: 'Be authentic. ... do not intentionally mislead others or impersonate an individual or entity in a deceptive manner.' A página tem 8 regras na data da leitura."
+    },
+    {
+      "id": "cmp.reddit.automacao-termos",
+      "veredito": "confirmada",
+      "evidencia": "Use the Services in any manner (automated, including via bots, or otherwise) that could interfere with, disable, disrupt, overburden, or otherwise impair the Services",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.redditinc.com/policies/user-agreement",
+      "nota": "Seção 7 'Things You Cannot Do': coleta só 'except as permitted in these Terms or in a separate agreement with Reddit', com permissão condicional de crawl 'in accordance with the parameters set forth in our robots.txt'."
+    },
+    {
+      "id": "tool.screen-studio",
+      "veredito": "confirmada",
+      "evidencia": "Screen Studio is the screen recorder for Mac that handles the hard parts: zooms, motion, sound, and framing.",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.screen.studio",
+      "nota": "Preços: 'Yearly Save 69% $9/mo', 'Monthly $29/mo'; 'Every Screen Studio feature is available in every plan'; 'Export up to 4K at 60 fps'; 'macOS Ventura 13.1 or higher is recommended'; 'purchasing one-time licenses was possible in the past, but is no longer available for new purchases'."
+    },
+    {
+      "id": "bp.postmortem.blameless-definition",
+      "veredito": "parcial",
+      "evidencia": "it must focus on identifying the contributing causes of the incident without indicting any individual or team for bad or inappropriate behavior",
+      "valor_correto": "Confirmado só o trecho do Google SRE. A definição atribuída à PagerDuty ('como o erro foi cometido, não quem o cometeu') não aparece nesta página, e o Etsy é citado apenas na nota 81 como autor da ferramenta Morgue, não como 'pioneiro da prática'.",
+      "metodo": "web_fetch",
+      "url_lida": "https://sre.google/sre-book/postmortem-culture",
+      "nota": "Capítulo 'Postmortem Culture: Learning from Failure'. Se as duas atribuições extras forem mantidas, precisam de fonte própria."
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "verificador": "V2-P1B05",
+  "pass": 1,
+  "batch": 5,
+  "registros": [
+    {
+      "id": "th.alt.alt-text-1000",
+      "veredito": "confirmada",
+      "evidencia": "Threads 帖子中图片或视频的辅助功能文本标签或描述。注意：alt_text的最大长度为 1000 个字符。",
+      "metodo": "web_fetch",
+      "url_lida": "https://developers.facebook.com/docs/threads/reference/publishing",
+      "nota": "Página servida em chinês (tradução automática da Meta; original EN por trás do link). O parâmetro alt_text é listado em POST /{threads-user-id}/threads e vale para imagem ou vídeo; o teto de 1.000 caracteres é literal. A frase final do claim (transcrever o texto das capturas no alt é boa prática) é recomendação editorial, não regra da API — a doc só a chama de rótulo de acessibilidade."
+    },
+    {
+      "id": "th.limit.text-attachment-10k",
+      "veredito": "confirmada",
+      "evidencia": "文字附件可支持您在帖子或回复中分享长文内容（不超过 10,000 字符） | 文字附件仅可附加到纯文字帖子中 | 包含投票的帖子暂不支持附加文字附件",
+      "metodo": "web_fetch",
+      "url_lida": "https://developers.facebook.com/documentation/threads/create-posts/text-attachments",
+      "nota": "Página em chinês (tradução automática; atualizada 2026-10-13). O limite de 5 links está na seção Limitações: 链接数量不得超过 5 条, e o link_attachment_url do próprio text_attachment conta como link extra quando difere dos links do campo text (seção '链接计数规则'). plaintext também é '不超过 10,000 个字符'. Desde 22/12/2025 posts com mais de 5 links falham com THREADS_API__LINK_LIMIT_EXCEEDED."
+    },
+    {
+      "id": "cap.redaction.opaque-overlay",
+      "veredito": "confirmada",
+      "evidencia": "If a source screenshot includes PII, hide it with a solid-color overlay with 100% opacity. Don't rely on blurs, mosaic effects, or similar image-processing effects to obscure PII",
+      "metodo": "web_fetch",
+      "url_lida": "https://developers.google.com/style/images",
+      "nota": "Trecho continua: such effects can be reversed to reveal the original information. E na sequência: If you're exporting an image to a format that can include information on separate layers (for example, PDF or TIFF), flatten the image on export. Página com Last updated 2026-10-09 UTC, batendo a data do claim. A seção fala de PII; segredos não são citados explicitamente, a extensão é razoável."
+    },
+    {
+      "id": "cmp.aiact.escopo-sem-retroatividade-open-source",
+      "veredito": "confirmada",
+      "evidencia": "Content generated prior to 2 August 2026 does not need to be labelled retroactively. Nonetheless, the Commission encourages relevant deployers to do so, where possible",
+      "metodo": "web_fetch",
+      "url_lida": "https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act ; https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:C_202606005",
+      "nota": "Parte 1 (sem retroatividade) literal no FAQ da Comissão (última atualização 24/07/2026) e repetida nas Diretrizes oficiais, ponto (154): outputs generated or manipulated before 2 August 2026 do not need to be marked or labelled retroactively. Parte 2 (open source não isento): NÃO está no FAQ citado, mas as Diretrizes da Comissão (OJ C/2026/6005, 12/11/2026, §2.4.3) confirmam a substância: providers and deployers of open-source AI systems within the scope of Article 50 AI Act still need to ensure compliance with their respective transparency obligations. A atribuição específica à FLI (nível C) não foi lida (o brief não traz URL dela); a previsão da FLI de finalização em junho/2026 se confirmou (Código publicado 10/06/2026)."
+    },
+    {
+      "id": "cmp.aiact.deepfake-definicao-excecao-artistica",
+      "veredito": "confirmada",
+      "evidencia": "AI-generated or manipulated image, audio or video content that resembles existing persons, objects, places, entities or events and would falsely appear to a person to be authentic or truthful",
+      "metodo": "web_fetch",
+      "url_lida": "https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act",
+      "nota": "A definição é do art. 3(60) do AI Act, citada literalmente pelo FAQ. Exceção artística, literal: Some deepfakes are part of evidently artistic, creative, satirical, fictional or analogous works or programmes. For these, the transparency obligation is limited to the disclosure of the deepfake content in an appropriate manner that does not hamper the display or enjoyment of the work. As Diretrizes (OJ C/2026/6005, §6.1.3) confirmam: deep fakes artísticos não saem da obrigação, só têm divulgação atenuada."
+    },
+    {
+      "id": "cmp.aiact.codigo-pratica-voluntario",
+      "veredito": "parcial",
+      "evidencia": "Adherence to the code of practice is voluntary. | Annex I provides an optional EU icon in three variants that deployers can rely on",
+      "valor_correto": "voluntário (confirmado) — mas o Código foi PUBLICADO em 10/06/2026 e o Anexo I traz um ícone UE opcional em 3 variantes: a 'data final' e os 'ícones' já são verificáveis, não pendências",
+      "metodo": "web_fetch",
+      "url_lida": "https://digital-strategy.ec.europa.eu/en/policies/guidelines-ai-transparency-obligations ; https://digital-strategy.ec.europa.eu/en/faqs/code-practice-transparency-ai-generated-content",
+      "nota": "A página citada (guidelines, 06/08/2026) confirma só o essencial: complementing the Code of Practice on Transparency of AI-generated Content, sem ícones nem data. O FAQ oficial do Código (última atualização 10/06/2026) fecha as duas lacunas: adherence is voluntary; After publication of the code on 10 June 2026, the Commission and the AI Board will assess its adequacy; Section 2 provides practical guidance on the design, placement and presentation of labels, disclaimers or icons; Annex I provides an optional EU icon in three variants. A página de política do Código (25/11/2026) acrescenta: The Commission and the AI Board have confirmed that the code is an adequate voluntary tool. Ou seja: a ressalva 'não verificado' do claim está desatualizada."
+    },
+    {
+      "id": "cmp.aiact.art50-2-marcacao-provedores",
+      "veredito": "confirmada",
+      "evidencia": "marked with effective, reliable, robust and interoperable machine-readable marks that enable the outputs to be detected as generated or manipulated by AI systems",
+      "metodo": "web_fetch",
+      "url_lida": "https://digital-strategy.ec.europa.eu/en/policies/guidelines-ai-transparency-obligations ; https://digital-strategy.ec.europa.eu/en/faqs/code-practice-transparency-ai-generated-content",
+      "nota": "A página citada diz: Article 50 of the AI Act applies from 2 August 2026 e Add machine-readable marks to enable the detection of AI-generated or manipulated content. O FAQ do Código confirma a carência: There is an exception for AI systems placed on the market before that date. These AI systems benefit from a transitional period for compliance until 2 December 2026. A qualificação 'na medida do tecnicamente viável' aparece no FAQ do Código: machine-readable solutions that are effective, interoperable, robust and reliable, as far as technically feasible. As Diretrizes (OJ C/2026/6005, ponto 153) repetem a grandfathering só para o art. 50(2) até 02/12/2026."
+    },
+    {
+      "id": "cmp.ftc.endorsement-guides-16cfr255",
+      "veredito": "confirmada",
+      "evidencia": "such connection must be disclosed clearly and conspicuously. Material connections can include a business, family, or personal relationship. They can include monetary payment",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-B/part-255",
+      "nota": "§255.5(a) continua: ...or the provision of free or discounted products (including products unrelated to the endorsed product) to an endorser. Definição em §255.0(f): 'clear and conspicuous' means that a disclosure is difficult to miss ... and easily understandable by ordinary consumers. §255.0(a) liga os guias ao section 5 of the FTC Act, 15 U.S.C. 45. Revisão de 2023 confirmada pela fonte: 88 FR 48102, July 26, 2023. Ressalva menor: a obrigação de divulgar só alcança conexões 'not reasonably expected by the audience' e que 'might materially affect the weight or credibility' — o claim omite esse qualificador."
+    },
+    {
+      "id": "paid.ethicalads.examples-q4-2026-q31b",
+      "veredito": "parcial",
+      "evidencia": "English Speaking Campaign | $ 1,500 | 285k impressions | Rate $5.25 CPM - AI / ML Campaign | $ 4,500 | 833k impressions | Rate $5.40 CPM (10% discount for $3k+)",
+      "valor_correto": "CPM, impressões, geografia, tópico e desconto conferem (Q4 2026); a página NÃO publica cliques estimados — os ~340 e ~1.000 cliques são inferência (285k x 0,122% ≈ 348; 833k x 0,122% ≈ 1.016) a partir do painel de demonstração de março/2024, não número oficial",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.ethicalads.io/advertisers/pricing",
+      "nota": "Cabeçalho Pricing for Q4 2026, CPM com mínimo de US$ 1.000, 10% de desconto a partir de US$ 3.000 e 15% a partir de US$ 25.000. Geografia do exemplo 'All developers': US, UK, Canada, Ireland, Australia, New Zealand (confere com o claim). O exemplo AI/ML tem geografia diferente da citada no claim (North America, W. Europe, Australia, New Zealand) — o claim não menciona, sem contradição. Os cliques só aparecem no painel 'March Advertiser overview' (0,122% CTR, dados de março/2024) — número de demonstração, não estimativa oficial do exemplo."
+    },
+    {
+      "id": "cmp.gdpr.art7-consentimento",
+      "veredito": "confirmada",
+      "evidencia": "Where processing is based on consent, the controller shall be able to demonstrate that the data subject has consented to processing of his or her personal data.",
+      "metodo": "web_fetch",
+      "url_lida": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679",
+      "nota": "Art. 7(2) literal: the request for consent shall be presented in a manner which is clearly distinguishable from the other matters, in an intelligible and easily accessible form, using clear and plain language. Art. 7(3): The data subject shall have the right to withdraw his or her consent at any time ... It shall be as easy to withdraw as to give consent. Art. 7(4): utmost account shall be taken of whether ... the performance of a contract, including the provision of a service, is conditional on consent to the processing of personal data that is not necessary for the performance of that contract. Texto do Jornal Oficial (L 119/1, 4.5.2016), lido no arquivo completo baixado."
+    },
+    {
+      "id": "cmp.gdpr.art6-base-legal",
+      "veredito": "confirmada",
+      "evidencia": "Point (f) of the first subparagraph shall not apply to processing carried out by public authorities in the performance of their tasks.",
+      "metodo": "web_fetch",
+      "url_lida": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679",
+      "nota": "Art. 6(1) abre: Processing shall be lawful only if and to the extent that at least one of the following applies, e lista (a) consentimento, (b) contrato, (c) obrigação legal, (d) interesses vitais, (e) tarefa pública, (f) interesses legítimos. A ressalva de (f) é literal: except where such interests are overridden by the interests or fundamental rights and freedoms of the data subject which require protection of personal data, in particular where the data subject is a child. Todas as seis bases e a vedação a autoridades públicas conferem com o claim."
+    }
+  ]
+}

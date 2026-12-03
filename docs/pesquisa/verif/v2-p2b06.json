@@ -1,0 +1,156 @@
+{
+  "verificador": "V2-P2B06",
+  "pass": 2,
+  "batch": 6,
+  "registros": [
+    {
+      "id": "li.hashtags.flypost-observacional-reacoes",
+      "veredito": "confirmada",
+      "evidencia": "It can't rule out everything, because someone's hashtag posts can still differ from their other posts in topic or format.",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.flypost.io/learn/linkedin-algorithm-study-data",
+      "nota": "Intra-criador explicito: 'compared their hashtag posts against their own hashtag-free posts'. Observacional, sem randomizacao declarada. Tambem: 'We never measured impressions. Nobody outside LinkedIn can, and any study claiming otherwise is estimating.' Empresa de ferramentas (Flypost vende software; 'our own included')."
+    },
+    {
+      "id": "li.length.flypost-intra-creator",
+      "veredito": "parcial",
+      "evidencia": "In July it was a coin flip: 48% of creators did better long, 52% better short.",
+      "valor_correto": "O teste so-texto e' de 153 criadores pareados (nao 121); em outubro deu ≈+14% com 60% melhores longos, mas 'could still be zero'. O '+13%' nao aparece: a fonte reporta +14% no par mesma-pessoa/mesmo-formato (1.004 pareados). O resto confere (imagem explica a maior parte do gap bruto; sem numero magico; post tipico ≈1.000 caracteres).",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.flypost.io/learn/linkedin-post-length",
+      "nota": "Página de comprimento ligada pela própria fonte citada. '64% of long posts carried an image in that July data, against 43% of short ones' e 'most of that gap is because long posts are far more likely to include an image'."
+    },
+    {
+      "id": "li.links.flypost-13pct-observational",
+      "veredito": "confirmada",
+      "evidencia": "the same person's posts with a link got about 13% fewer reactions than their posts without one, almost exactly the July figure",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.flypost.io/learn/linkedin-algorithm-study-data",
+      "nota": "Amostra/periodo batem: '116,000+ posts from 2,400+ creators' e 'October 2025 to September 2026', 'Reposts are excluded throughout'. Manchete+URL: 'about 11% down on the same person's text posts'. Mede reacoes: 'we count reactions, not views'."
+    },
+    {
+      "id": "fmt.linkedin.flypost-carousel-video",
+      "veredito": "confirmada",
+      "evidencia": "Video (+15%) and carousels (+11%) helped, but less, and only for a little over half the creators who used them. Treat those as worth trying rather than as safe bets.",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.flypost.io/learn/linkedin-algorithm-study-data",
+      "nota": "Tabela out/2026: carrossel 1.11x +11% 224 criadores 55%; video 1.15x +15% 618 60%; imagem 1.35x +35% 1.047 73%."
+    },
+    {
+      "id": "li.links.flypost-link-minus13",
+      "veredito": "confirmada",
+      "evidencia": "Posts with a link | 0.87× | −13% | 1,366 | 40%",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.flypost.io/learn/linkedin-algorithm-study-data",
+      "nota": "Conferido tambem no texto: 'Some people's link posts did better (40% of them)'. Manchete+URL ≈−11% vs posts de texto do mesmo criador."
+    },
+    {
+      "id": "exp.flypost-study-design",
+      "veredito": "confirmada",
+      "evidencia": "Every cause-and-effect claim compares a creator against their own posts, with at least three posts on each side (four for first lines).",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.flypost.io/learn/linkedin-algorithm-study-data",
+      "nota": "1a execucao jul/2026 e reexecucao out/2026; 116.000+ posts / 2.400+ criadores B2B; 'We use typical figures (medians) rather than averages'; 'Nothing counts until a post is at least 14 days old'; 'Reactions and comments only. We never measured impressions.'"
+    },
+    {
+      "id": "ai.flypost.image-35-any-image",
+      "veredito": "parcial",
+      "evidencia": "1.35× | +35% | 1,047 | 73%",
+      "valor_correto": "Os numeros conferem integralmente (+35%, 73% de 1.047 criadores, 116 mil posts, 2.400+ criadores B2B, out/2025–set/2026). A data nao: a pagina mostra 'Last verified 17 October 2026' (dateModified 2026-10-17) e nao 13/10/2026 — que tambem contradiz o proprio brief ('resultado datado 17/10/2026').",
+      "metodo": "urllib",
+      "url_lida": "https://www.flypost.io/learn/linkedin-algorithm-study-data",
+      "nota": "Data lida no HTML: 'By Sam Cassman · Last verified 17 October 2026' + JSON-LD dateModified 2026-10-17."
+    },
+    {
+      "id": "hook.flypost-first-person-19pct",
+      "veredito": "confirmada",
+      "evidencia": "earned about 19% more reactions than the same creator's other openers. That was tested on 1,734 creators, and 69% of them benefited",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.flypost.io/learn/linkedin-algorithm-study-data",
+      "nota": "'exactly as in July'; e o controle explicito: 'First-person posts weren't more likely to carry an image, and weren't any longer, than everything else.'"
+    },
+    {
+      "id": "ai.flypost.reactions-not-impressions",
+      "veredito": "parcial",
+      "evidencia": "Reactions and comments only. We never measured impressions. Nobody outside LinkedIn can",
+      "valor_correto": "A parte literal confere ('any study claiming otherwise is estimating'). Mas a fonte citada nao menciona SocialNexis nem '~30% menos alcance': essa comparacao nao e' verificavel nessa URL e precisa de fonte propria (ou fica declarada como inferencia).",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.flypost.io/learn/linkedin-algorithm-study-data",
+      "nota": "Varredura do HTML da pagina: zero ocorrencias de 'SocialNexis'."
+    },
+    {
+      "id": "hook.flypost-unpopular-opinion-no-effect",
+      "veredito": "confirmada",
+      "evidencia": "No difference. 398 creators, 47% benefiting: a coin flip.",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.flypost.io/learn/linkedin-algorithm-study-data",
+      "nota": "Tabela: 'Unpopular opinion…' hook | 0.98× | −2% | 398 | 47%. Ou seja, −2% tratado como 'no difference', exatamente como a afirmacao pede."
+    },
+    {
+      "id": "li.style.flypost-personal-story-33pct",
+      "veredito": "confirmada",
+      "evidencia": "Posts where the writer described something they actually did, saw or went through earned about a third more reactions than the same person's other posts. It worked for 3 in 4 of the 1,549 creators",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.flypost.io/learn/linkedin-algorithm-study-data",
+      "nota": "Tabela: story 1.33x +33% 1,549 75%; unico efeito acima e' imagem (+35%). Segundo maior efeito da tabela confirmado."
+    },
+    {
+      "id": "frame.2024-formulas",
+      "veredito": "parcial",
+      "evidencia": "One or two hashtags did exactly nothing. Three to five cost about 8%. Six or more cost about 6%.",
+      "valor_correto": "Os numeros citados conferem (3–5 hashtags −8%, 6+ −6%, 'Comment KEYWORD' −24%, posts com link −13%) e o conflito sobre link esta na fonte (LinkedIn nega punicao; Forbes fala em 60% de alcance). Mas 'render fotorrealista de IA so fornecedor' e 'broetry sem estudo' nao constam nesta fonte — sao afirmacoes de ausencia sobre outros estudos e nao se verificam aqui.",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.flypost.io/learn/linkedin-algorithm-study-data"
+    },
+    {
+      "id": "exp.flypost-chart-reading",
+      "veredito": "parcial",
+      "evidencia": "We then compared each person's story posts against their own advice posts.",
+      "valor_correto": "O eixo geral ('medians', 'vs the same creator's other posts', so posts ≥14 dias, imagem vs texto) confere. Mas 'historia' NAO e' vs 'os outros posts': a fonte diz que comparou os posts de historia com os posts de CONSELHO do mesmo criador. E a linha de IA vem de 'a separate check' (estudo a parte: 2.016 posts, 336 criadores), nao da mesma tabela.",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.flypost.io/learn/linkedin-algorithm-study-data",
+      "nota": "Cabecalho das tabelas diz 'compared with the same creator's other posts', mas a prosa metodologica especifica 'advice posts' para historia — a afirmacao nega exatamente isso."
+    },
+    {
+      "id": "fmt.linkedin.flypost-intra-creator",
+      "veredito": "confirmada",
+      "evidencia": "The same person's image posts earned 35% more reactions than their own text posts. It worked for 73% of the 1,047 creators we could test this way",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.flypost.io/learn/linkedin-algorithm-study-data",
+      "nota": "Nenhuma mencao a randomizacao em toda a pagina (metodologia descreve comparacao intra-criador em dados observados). 'Nao chamar de experimento controlado' procede."
+    },
+    {
+      "id": "ai.flypost-no-claim-linkedin-penalises",
+      "veredito": "confirmada",
+      "evidencia": "We can't see inside the algorithm, but AI-written posts clearly do worse.",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.flypost.io/learn/ai-generated-linkedin-posts-study",
+      "nota": "Reforca: 'LinkedIn doesn't say it penalises AI. It says it penalises slop.' e 'we couldn't hold the topic of a post steady, which is the main reason we can't say AI causes the drop'. Associacao intra-criador (236 dos 336 com ambos os tipos)."
+    },
+    {
+      "id": "bp.postmortem.blameless-what-how-nonspecific-respondent",
+      "veredito": "confirmada",
+      "evidencia": "When inquiring about a human action, abstract to an inspecific responder. Anyone could have made the same mistake.",
+      "metodo": "web_fetch",
+      "url_lida": "https://postmortems.pagerduty.com/culture/blameless/",
+      "nota": "ATENCAO: a URL do brief (etsy.com/codeascraft/blameless-postmortems) NAO contem essa recomendacao — ela e' da PagerDuty e foi confirmada na doc oficial ('Ask what and how questions rather than who or why'). Corrigir a fonte. Ortografia da fonte: 'inspecific responder'."
+    },
+    {
+      "id": "lex.en.adjetivos-com-fonte",
+      "veredito": "parcial",
+      "evidencia": "''pivotal'',<ref name=\"Kobak\" /><ref name=\"Russell\" /> ''robust'', ''showcase'',<ref name=\"Juzek\" />",
+      "valor_correto": "Os seis adjetivos constam da lista 'Words to watch' de 2026, mas 'robust' aparece SEM nota de rodape propria (sem fonte individual); 'intricate' e' da era GPT-4 (2023–meados/2024) e nao da GPT-4o. 'seamless' NAO aparece na pagina da Wikipédia (so 'seamlessly' em exemplos) — a atribuicao a softaworks nao foi verificavel por falta de URL.",
+      "metodo": "urllib",
+      "url_lida": "https://en.wikipedia.org/w/index.php?title=Wikipedia:Signs_of_AI_writing&action=raw",
+      "nota": "Confirmado que crucial/pivotal/vibrant/intricate nao constam na lista da era GPT-5 (que e' so emphasizing, enhance, highlighting, showcasing)."
+    },
+    {
+      "id": "lex.en.foster-underscore-showcase",
+      "veredito": "confirmada",
+      "evidencia": "'''Mid-2025 to mid-2026''' (GPT-5): ''emphasizing'', ''enhance'', ''highlighting'', ''showcasing''",
+      "metodo": "urllib",
+      "url_lida": "https://en.wikipedia.org/w/index.php?title=Wikipedia:Signs_of_AI_writing&action=raw",
+      "nota": "Era GPT-4o: 'align with', 'bolstered', 'crucial', 'emphasizing', 'enhance', 'enduring', 'fostering', 'highlighting', 'pivotal', 'showcasing', 'underscore', 'vibrant' — inclui fostering, underscore e showcasing, como afirmado."
+    }
+  ]
+}

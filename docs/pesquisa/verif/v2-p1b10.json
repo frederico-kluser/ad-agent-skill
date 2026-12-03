@@ -1,0 +1,137 @@
+{
+  "verificador": "V2-P1B10",
+  "pass": 1,
+  "batch": 10,
+  "registros": [
+    {
+      "id": "med.linkedin.image",
+      "veredito": "confirmada",
+      "evidencia": "A MultiImage post is a post containing multiple images (minimum of 2 images and maximum of 20 images).",
+      "metodo": "web_fetch",
+      "url_lida": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/multiimage-post-api",
+      "nota": "Confirmado tambem na tabela de schema (\"Minimum of 2 images and maximum of 20 images\"). O titulo real da pagina e \"MultiImage API\" (nao \"MultiImage Post API\"); a criacao usa POST /rest/posts e a pagina tem aviso de deprecacao da Marketing Version 202601 em 2027-01-15."
+    },
+    {
+      "id": "li.ranking.pesos-nao-publicados-q01a",
+      "veredito": "confirmada",
+      "evidencia": "your actions (long dwells, likes, comments, shares) are embedded and interleaved with post representations",
+      "metodo": "web_fetch",
+      "url_lida": "https://linkedin.com/blog/engineering/feed/engineering-the-next-generation-of-linkedins-feed",
+      "nota": "Pagina lida por inteiro: nenhum peso numerico de sinal. Sinais citados sao qualitativos (long dwells, likes, comments, shares; read/liked/commented/returned/skipped). \"saves\" nao ocorre em nenhum trecho do post nem do explicador de Tim Jurka (a palavra so aparece em comentario de terceiro). RESSALVA: os multiplicadores \"4x-5x\" e \"2x\" nao aparecem nestas fontes, portanto a atribuicao a fornecedores NAO foi verificada aqui; o unico \"2x\" da pagina e ganho de velocidade do kernel GRMIS, nao peso de ranking."
+    },
+    {
+      "id": "li.rank.no-official-weights",
+      "veredito": "confirmada",
+      "evidencia": "Our systems evaluate a number of signals, like information you've chosen to share on your own profile such as industry, experience, skills and geography.",
+      "metodo": "web_fetch",
+      "url_lida": "https://linkedin.com/blog/engineering/feed/engineering-the-next-generation-of-linkedins-feed",
+      "nota": "Texto integral lido: os sinais sao descritos sem qualquer multiplicador/peso. Os valores \"2x, 5x, 15x\" citados na afirmacao nao constam da fonte; nao foi possivel verificar aqui que sejam \"estimativas de terceiros\" (apenas se confirma que nao sao oficiais nesta pagina). A unica ocorrencia de \"2x\" e speedup de atencao (GRMIS)."
+    },
+    {
+      "id": "li.feed.mecanismo-oficial-12mar2026-q01a",
+      "veredito": "confirmada",
+      "evidencia": "Instead of scoring each post in isolation, GR processes more than a thousand of your historical interactions",
+      "metodo": "web_fetch",
+      "url_lida": "https://linkedin.com/blog/engineering/feed/engineering-the-next-generation-of-linkedins-feed",
+      "nota": "Trecho de retrieval: \"a unified retrieval system leveraging advances in LLMs to generate a high-quality representation of our members and content, and a sequential ranking model\". Data 12/03/2026 nao aparece na pagina; compativel: primeira captura no Wayback e 20260313003533 (dia seguinte) e o post do Profile Relevance (09/11/2026) remete a este blog."
+    },
+    {
+      "id": "li.ranking.insumos-perfil-autor-q01a",
+      "veredito": "parcial",
+      "evidencia": "For posts, we include format, author information (name, headline, company, industry), engagement counts, article metadata, and post text.",
+      "valor_correto": "Historico do leitor e sinais profissionais: confirmados. Mas \"perfil do autor: nao visto\" nao se sustenta: o prompt do post no retrieval unificado inclui explicitamente dados do autor (nome, headline, empresa, setor). O que o texto NAO lista e o perfil do autor entre as features do ranqueador GR, que cita \"viewer information (profile, headline, company, industry), content embeddings, engagement signals, and post metadata\".",
+      "metodo": "web_fetch",
+      "url_lida": "https://linkedin.com/blog/engineering/feed/engineering-the-next-generation-of-linkedins-feed",
+      "nota": "Sinais do leitor confirmados: \"industry, experience, skills and geography\" + \"what you've read, liked, commented on, returned back to, or simply scrolled past\". A formulacao deveria dizer que o autor entra no prompt de retrieval; para o GR so se pode afirmar que o perfil do autor nao e enumerado."
+    },
+    {
+      "id": "li.rank.feed-2026-03-llm-gr",
+      "veredito": "confirmada",
+      "evidencia": "For posts, we include format, author information (name, headline, company, industry), engagement counts, article metadata, and post text.",
+      "metodo": "web_fetch",
+      "url_lida": "https://linkedin.com/blog/engineering/feed/engineering-the-next-generation-of-linkedins-feed",
+      "nota": "Descricao do post com nome, headline, empresa e setor do autor + texto: literal. Tambem literal: \"a unified retrieval system leveraging advances in LLMs...\" e \"GR processes more than a thousand of your historical interactions\". Data 12/03/2026 nao consta da pagina; Wayback registra 20260313003533."
+    },
+    {
+      "id": "li.hashtags.llm-le-texto-sem-hashtag-q01a",
+      "veredito": "confirmada",
+      "evidencia": "a unified retrieval system leveraging advances in LLMs to generate a high-quality representation of our members and content",
+      "metodo": "web_fetch",
+      "url_lida": "https://linkedin.com/blog/engineering/feed/engineering-the-next-generation-of-linkedins-feed",
+      "nota": "A palavra \"hashtag\" nao ocorre em nenhum ponto da pagina lida por inteiro (nem \"360Brew\"): as duas negativas da afirmacao repousam em ausencia, nao em declaracao oficial. A identificacao \"(nao o 360Brew)\" e inferencia do autor do brief, nao algo dito na fonte. Escopo X/Phoenix/Grok nao checado, como o proprio texto declara."
+    },
+    {
+      "id": "li.feed.profile-relevance-limiar-viral-q01a",
+      "veredito": "confirmada",
+      "evidencia": "contents from Profile Relevance must have received a single viral action (like, comment, or share) from an unconnected member before being recommended",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.linkedin.com/blog/engineering/feed/profile-relevance-boosting-feed-relevance-with-llms-at-linkedin",
+      "nota": "Metricas tambem literais: \"a +0.54% lift in Feed Updates Viewed, a +0.94% increase in viral rate, and a -18.8% reduction in hide rate\". A data 09/11/2026 nao aparece na pagina e nao ha captura no Wayback (consulta CDX vazia); a data segue nao verificada por fonte primaria. \"Profile Relevance\" e descrito como \"an unsupervised retrieval system that uses LLM-generated embeddings\"."
+    },
+    {
+      "id": "med.linkedin.video.pages",
+      "veredito": "confirmada",
+      "evidencia": "Max file size - 5 GB | Max video duration - 10 minutes | We no longer support AVI, QuickTime, or MOV files.",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.linkedin.com/help/linkedin/answer/a1311816?lang=en",
+      "nota": "Pagina em ingles: \"Last updated: 4 years ago\", coerente com \"~4 anos\". ATENCAO: a mesma pagina servida sem ?lang=en veio em chines com \"上次更新: 1 年前\" (1 ano) — divergencia de cache/localizacao, nao do conteudo. A comparacao com os \"15 min do desktop para membros\" NAO foi verificada (outra pagina, fora desta fonte)."
+    },
+    {
+      "id": "cmp.linkedin.automacao-comentario-dm",
+      "veredito": "parcial",
+      "evidencia": "we don't allow the use of third-party software or browser extensions that scrape, modify the appearance of, or automate activity on LinkedIn's website",
+      "valor_correto": "Parte da Ajuda confirmada: \"This is a violation of LinkedIn's User Agreement\" (Last updated: 2 months ago). Nao confirmado nesta fonte: o texto do Contrato do Usuario secao 8.2 e a lista \"enviar ou redirecionar mensagens, comentar, curtir, compartilhar ou impulsionar engajamento\" — a pagina de Ajuda nao traz numero de secao nem enumera essas acoes. Para sustentar o 8.2 e preciso ler o User Agreement.",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.linkedin.com/help/linkedin/answer/a1340567?lang=en",
+      "nota": "A frase exata sobre violacao: \"Third-party software that automates tasks could potentially export or scrape data from LinkedIn and affects authenticity... This is a violation of LinkedIn's User Agreement\"."
+    },
+    {
+      "id": "cmp.linkedin.promoted-rotulo",
+      "veredito": "confirmada",
+      "evidencia": "we look to make it clear that it is an advertisement by adding an “ad”, “promoted” or “sponsored” label onto it",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.linkedin.com/help/sales-navigator/answer/a7162175",
+      "nota": "Segundo trecho literal: \"Sponsored Content can be identified by terms such as “Promoted” or “Sponsored” that appear in the upper left corner of the post, under the company name\" — a fonte especifica \"upper left corner\" (canto superior esquerdo); \"canto superior\" e compativel. Novidade nao citada no brief: posts pagos por membros recebem rotulo \"brand partnership\", que a propria pagina distingue de anuncio."
+    },
+    {
+      "id": "cmp.linkedin.pcp-engajamento-artificial",
+      "veredito": "confirmada",
+      "evidencia": "Don't do things to artificially increase engagement with your content. Respond authentically to others’ content and don’t agree with others ahead of time to like or re-share each other’s content.",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.linkedin.com/legal/professional-community-policies",
+      "nota": "Citacao literal, apenas com apostrofos tipograficos. Contexto imediato: \"Please make the effort to create original, professional, relevant, and interesting content in order to gain engagement.\""
+    },
+    {
+      "id": "cmp.linkedin.pcp-spam-promocional",
+      "veredito": "confirmada",
+      "evidencia": "We don't allow untargeted, irrelevant, obviously unwanted, unauthorized, inappropriate commercial or promotional, or gratuitously repetitive messages or similar content.",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.linkedin.com/legal/professional-community-policies",
+      "nota": "A frase comeca no original com \"Do not spam members or the platform.\" (sentenca anterior do mesmo paragrafo). Citacao sem alteracao de palavras."
+    },
+    {
+      "id": "cmp.linkedin.pcp-sorteios",
+      "veredito": "confirmada",
+      "evidencia": "You may not use LinkedIn to hold lotteries, contests, sweepstakes, or giveaways.",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.linkedin.com/legal/professional-community-policies",
+      "nota": "Frase literal dentro da secao \"Be safe\" / \"Do not promote, sell or attempt to purchase restricted goods or services\"; a lista de itens restritos continua depois (\"Do not use LinkedIn to sensationalize or capitalize on tragic events for commercial purposes.\")."
+    },
+    {
+      "id": "cmp.linkedin.pcp-midia-sintetica",
+      "veredito": "confirmada",
+      "evidencia": "Do not share synthetic or manipulated media that depicts a person saying something they did not say or doing something they did not do",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.linkedin.com/legal/professional-community-policies",
+      "nota": "Frase completa (205 caracteres, cortada aqui pelo limite de 200): \"... without clearly disclosing the fake or altered nature of the material.\" Secao \"Be Trustworthy\" / \"Do not share false or misleading content\"."
+    },
+    {
+      "id": "li.feed.explicador-oficial-mai2026-q01a",
+      "veredito": "confirmada",
+      "evidencia": "our feed now uses new AI technology, such as LLM-powered retrieval and generative recommenders for ranking that understand the semantic meaning of posts",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.linkedin.com/posts/timjurka_the-linkedin-feed-is-where-professionals-activity-7457822308880134144-iYXb",
+      "nota": "Transcricao do video (com erros do original, ex. \"sush\"): \"By learning from long-term engagement signals, sush as what members read deeply, return to, engage with, or consistently skip\" e \"including from outside a member's immediate network\". Data: nao ha data visivel na pagina; comentarios marcados \"4 个月\" (4 meses) e o id de atividade 7457822308880134144 decodificado (id>>22 ms) da 2026-05-06 16:03 UTC — compativel com ~mai/2026."
+    }
+  ]
+}

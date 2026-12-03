@@ -1,0 +1,131 @@
+{
+  "verificador": "V2-P3B01",
+  "pass": 3,
+  "batch": 1,
+  "registros": [
+    {
+      "id": "priv.lgpd.sensitive-biometric",
+      "veredito": "confirmada",
+      "evidencia": "dado genético ou biométrico, quando vinculado a uma pessoa natural; ... consentir, de forma específica e destacada, para finalidades específicas;",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm",
+      "nota": "Art. 5º, II verbatim; art. 11, I verbatim. A última frase do claim (evitar uso de fotos em biometria sem base própria) é recomendação, não texto legal."
+    },
+    {
+      "id": "cmp.lgpd.art10-3-ripd-interesse-legitimo",
+      "veredito": "confirmada",
+      "evidencia": "§ 3º A autoridade nacional poderá solicitar ao controlador relatório de impacto à proteção de dados pessoais, quando o tratamento tiver como fundamento seu interesse legítimo",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm",
+      "nota": "Art. 7º, §7º (Incluído pela Lei 13.853/2019) também verbatim: 'desde que observados os propósitos legítimos e específicos para o novo tratamento e a preservação dos direitos do titular'."
+    },
+    {
+      "id": "cmp.lgpd.art9-acesso-transparencia",
+      "veredito": "confirmada",
+      "evidencia": "Art. 9º O titular tem direito ao acesso facilitado às informações sobre o tratamento de seus dados, que deverão ser disponibilizadas de forma clara, adequada e ostensiva",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm",
+      "nota": "Incisos I a VII conferidos um a um (finalidade, forma/duração, controlador, contato, uso compartilhado, responsabilidades, direitos)."
+    },
+    {
+      "id": "priv.lgpd.public-data-art7",
+      "veredito": "confirmada",
+      "evidencia": "É dispensada a exigência do consentimento [...] para os dados tornados manifestamente públicos pelo titular, resguardados os direitos do titular e os princípios previstos nesta Lei.",
+      "metodo": "urllib",
+      "url_lida": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm",
+      "nota": "O extrator de texto dropou os §§3º-6º do art. 7º (o <strike> do HTML cobre só a âncora <a name=art7§4>). Conferido no HTML bruto via curl: §4º e §6º estão em vigor, não vetados/revogados. A frase final do claim é inferência declarada."
+    },
+    {
+      "id": "cmp.lgpd.art7-ix-legitimo-interesse",
+      "veredito": "confirmada",
+      "evidencia": "IX - quando necessário para atender aos interesses legítimos do controlador ou de terceiro, exceto no caso de prevalecerem direitos e liberdades fundamentais do titular",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm",
+      "nota": "Art. 10 caput, §1º (dados estritamente necessários), §2º (transparência) e §3º (relatório de impacto) conferidos."
+    },
+    {
+      "id": "priv.lgpd.photo-personal-data",
+      "veredito": "confirmada",
+      "evidencia": "I - dado pessoal: informação relacionada a pessoa natural identificada ou identificável;",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm",
+      "nota": "Art. 3º caput confirma o âmbito: 'qualquer operação de tratamento realizada por pessoa natural ou por pessoa jurídica de direito público ou privado'. O enquadramento da foto é interpretação, como o próprio claim declara."
+    },
+    {
+      "id": "cmp.lgpd.art11-dados-sensiveis",
+      "veredito": "confirmada",
+      "evidencia": "I - quando o titular ou seu responsável legal consentir, de forma específica e destacada, para finalidades específicas;",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm",
+      "nota": "Rol do art. 5º, II confere (origem racial/étnica, convicção religiosa, opinião política, filiação a sindicato, saúde, vida sexual, genético/biométrico). Inciso II tem alíneas a-g."
+    },
+    {
+      "id": "ai.humanizer.stars",
+      "veredito": "parcial",
+      "evidencia": "\"stargazers_count\": 76709, ... \"pushed_at\": \"2026-11-19T18:53:14Z\", ... \"license\": {\"key\": \"mit\", \"name\": \"MIT License\"}",
+      "valor_correto": "76.709 estrelas na leitura da API em 03/12/2026 (o valor 76.666 não se reproduz; contagem móvel). MIT e último push em 19/11/2026 confirmados.",
+      "metodo": "web_fetch",
+      "url_lida": "https://api.github.com/repos/blader/humanizer",
+      "nota": "O 'cresce rápido' é compatível: 76.709 > os >74 mil citados em nov/2026 no manual, mas o manual não foi lido aqui."
+    },
+    {
+      "id": "bp.postmortem.blameless-definition",
+      "veredito": "confirmada",
+      "evidencia": "it must focus on identifying the contributing causes of the incident without indicting any individual or team for bad or inappropriate behavior",
+      "metodo": "web_fetch",
+      "url_lida": "https://sre.google/sre-book/postmortem-culture/",
+      "nota": "SRE Book (cap. postmortem-culture) confirma a definição. As duas outras partes do claim vêm da página da PagerDuty (https://postmortems.pagerduty.com/culture/blameless/, lida): 'stays focused on how a mistake was made instead of who made it' e 'Etsy, a pioneer for blameless postmortems'. O SRE Book só cita o Morgue do Etsy, não 'pioneirismo'."
+    },
+    {
+      "id": "cmp.conar.terceiros-ostensiva",
+      "veredito": "parcial",
+      "evidencia": "A natureza publicitária de conteúdo divulgado por um terceiro (influenciador, afiliado, “embaixador”, parceiro ou congêneres) deverá ser ostensiva e distinguível do conteúdo editorial circundante",
+      "valor_correto": "Trecho literal existe, mas dentro do Anexo “X” – Apostas (item 2, princípio da identificação publicitária), não como regra geral. Para publicidade em geral o Código tem art. 9º (“A atividade publicitária de que trata este Código será sempre ostensiva”) e art. 28 (“O anúncio deve ser claramente distinguido como tal”).",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.conar.org.br/codigos",
+      "nota": "A frase aparece 1 única vez na página (verificado por grep na captura completa), no Anexo X de apostas; o Guia de Influenciadores é citado no mesmo anexo, cujo escopo inclui terceiros/influenciadores."
+    },
+    {
+      "id": "ch.phpdevbr.vagas-issues-q29c",
+      "veredito": "confirmada",
+      "evidencia": "Não aceitaremos vagas sem o nome da empresa contratante... Caso a issue passe de 14 dias e não tiver manutenção, a mesma será fechada por um moderador do repositório... MIT © PHPDevBR ee FrontendBR",
+      "metodo": "web_fetch",
+      "url_lida": "https://github.com/phpdevbr/vagas",
+      "nota": "README confirma escopo (só vagas PHP), exigência do nome da empresa, fechamento em 14 dias por moderador e licença MIT (o 'ee' duplicado é typo do próprio README). Nada no README sobre divulgar produto/projeto — coerente com o valor registrado."
+    },
+    {
+      "id": "rd.mod.requisitos-configuraveis",
+      "veredito": "confirmada",
+      "evidencia": "domain_whitelist: List of strings. Users submissions MUST be from one of these domains / is_flair_required: Boolean. If True, flair must be set at submission time.",
+      "metodo": "web_fetch",
+      "url_lida": "https://dev.reddithelp.com",
+      "nota": "Endpoint /r/subreddit/about/submission_requirements lista: body_blacklisted_strings, body_restriction_policy, domain_blacklist, domain_whitelist, is_flair_required, title_blacklisted_strings, title_required_strings, title_text_max_length, title_text_min_length. O 'não exaustivo' do próprio doc atenua o 'alta'."
+    },
+    {
+      "id": "rd.flair.obrigatoria-varia-por-sub",
+      "veredito": "parcial",
+      "evidencia": "Moderators may enable certain restrictions, such as minimum title length, when making a submission to their subreddit. ... is_flair_required: Boolean. If True, flair must be set at submission time.",
+      "valor_correto": "is_flair_required confirmado como requisito opcional que o moderador ativa por subreddit (endpoint /r/subreddit/about/submission_requirements). A parte empírica sobre r/webdev (Showoff Saturday existe; 'Showcase' ausente) NÃO foi relida: reddit.com devolve 403 'blocked by network security' e o Wayback só registra redirect 301 para /mod/webdev/rules/.",
+      "metodo": "web_fetch",
+      "url_lida": "https://dev.reddithelp.com",
+      "nota": "Tentei https://www.reddit.com/r/webdev/about/rules(.json) via fetch, curl e Wayback (3 tentativas): sem conteúdo de regras. O núcleo verificável do claim (campo da API) está confirmado."
+    },
+    {
+      "id": "tool.bytediagram",
+      "veredito": "parcial",
+      "evidencia": "From live GET /api/packages (7 October 2026 IST): Free includes unlimited projects, 2 AI credits/month, hard limits.nodes = 30, basic export, and GIF export.",
+      "valor_correto": "Data do blog é 07/10/2026 (datePublished 2026-10-07, não 06/10/2026 — provável conversão IST→UTC). Limites conferem: projetos ilimitados, 2 créditos de IA/mês, limits.nodes = 30, GIF + export básico no free; MP4/vídeo só em Pro (US$9/mês) e Gold/Business (US$39/mês).",
+      "metodo": "web_fetch",
+      "url_lida": "https://bytediagram.com/blog/best-free-tools-animated-architecture-diagrams.html",
+      "nota": "O próprio post declara 'ByteDiagram is our product' e 'We do not claim free MP4/video export' — fonte de fornecedor (nível B), como o brief já marca."
+    },
+    {
+      "id": "x.rank.repo-commits-nov2026",
+      "veredito": "confirmada",
+      "evidencia": "author \"CI agent\" (support@x.ai): 2026-11-20T05:53:35Z, 2026-11-21T03:11:26Z, 2026-11-24T08:24:35Z, 2026-11-25T06:24:59Z",
+      "metodo": "web_fetch",
+      "url_lida": "https://api.github.com/repos/xai-org/x-algorithm/commits?path=home-mixer&per_page=50",
+      "nota": "A página /commits/main/home-mixer deu 404 no proxy; usei a API do mesmo repositório (fonte primária equivalente). Há também commits em 02 e 03/12/2026, posteriores aos citados; a segunda metade do claim ('constantes podem ter mudado') é cautela, não fato verificável."
+    }
+  ]
+}

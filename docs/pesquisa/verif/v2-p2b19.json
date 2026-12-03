@@ -1,0 +1,154 @@
+{
+ "verificador": "V2-P2B19",
+ "pass": 2,
+ "batch": 19,
+ "registros": [
+  {
+   "id": "tool.vhs.wait",
+   "veredito": "parcial",
+   "evidencia": "optionally allows you to set the duration to wait and if you want to check the whole screen or just the last line (the scope)",
+   "valor_correto": "@10ms ajusta o TIMEOUT da espera, nao o intervalo de checagem: ExecuteWait faz `timeout = t` quando c.Options existe, e o tick de checagem e fixo (WaitTick = 10ms). Timeout padrao 15s, escopo padrao Line, regex padrao `/>$/`; o regex `Wait+Line /[$#%>][ ]*$/` nao aparece no README (e sugestao do manual).",
+   "metodo": "web_fetch",
+   "url_lida": "https://github.com/charmbracelet/vhs ; https://raw.githubusercontent.com/charmbracelet/vhs/main/command.go",
+   "nota": "Wait/Wait+Screen/Wait+Line, @time e o timeout de 15 s conferem; so o significado de @10ms diverge do codigo."
+  },
+  {
+   "id": "tool.vhs.fontsize-46-example",
+   "veredito": "confirmada",
+   "evidencia": "Set up a 1200x600 terminal with 46px font. ... Set FontSize 10 / Set FontSize 20 / Set FontSize 40",
+   "metodo": "web_fetch",
+   "url_lida": "https://github.com/charmbracelet/vhs",
+   "nota": "O 46 vem do comentario do tutorial (com Set Width 1200 / Set Height 600); a secao 'Set Font Size' lista 10, 20 e 40 e o README nao prescreve tamanho ideal."
+  },
+  {
+   "id": "tool.vhs.set-timing",
+   "veredito": "confirmada",
+   "evidencia": "Set PlaybackSpeed 0.5 # Make output 2 times slower / Set PlaybackSpeed 1.0 # Keep output at normal speed (default) / Set PlaybackSpeed 2.0 # Make output 2 times faster",
+   "metodo": "web_fetch",
+   "url_lida": "https://github.com/charmbracelet/vhs",
+   "nota": "Tambem conferem: TypingSpeed 500ms/1s e 0.1 = 100ms com 'This setting can also be overwritten per command with the @<time> syntax'; Set Framerate 60; Set LoopOffset 5 e 50%."
+  },
+  {
+   "id": "tool.vhs.overview",
+   "veredito": "confirmada",
+   "evidencia": "Write terminal GIFs as code for integration testing and demoing your CLI tools. ... vhs demo.tape",
+   "metodo": "web_fetch",
+   "url_lida": "https://github.com/charmbracelet/vhs",
+   "nota": "O README so fala em guardar no git os golden files .ascii/.txt; 'versionavel no Git' aplicado ao .tape e caracterizacao, nao frase literal da fonte."
+  },
+  {
+   "id": "tool.vhs.install",
+   "veredito": "confirmada",
+   "evidencia": "# macOS or Linux brew install vhs / # Arch Linux (btw) pacman -S vhs / # Nix nix-env -iA nixpkgs.vhs / # Windows using scoop scoop install vhs",
+   "metodo": "web_fetch",
+   "url_lida": "https://github.com/charmbracelet/vhs",
+   "nota": "Confere tambem 'Or, use Docker to run VHS directly, dependencies included' (ghcr.io/charmbracelet/vhs). O README lista ainda winget, go install, xbps, .deb/.rpm e binarios."
+  },
+  {
+   "id": "bsky.thread.reply-ref",
+   "veredito": "confirmada",
+   "evidencia": "reply_to=models.AppBskyFeedPost.ReplyRef(parent=parent, root=root) / \"reply\": {\"root\": {...}, \"parent\": {...}} / const thread = composerState.thread; thread.posts",
+   "metodo": "web_fetch",
+   "url_lida": "https://raw.githubusercontent.com/bluesky-social/social-app/main/src/view/com/composer/Composer.tsx ; https://docs.bsky.app/docs/tutorials/creating-a-post",
+   "nota": "Composer.tsx nao cita 'replyRef' literalmente, mas usa thread.posts em dezenas de pontos (thread.posts.map, thread.posts[i], thread.posts.every, isThread); o docs oficial mostra o reply com root/parent e o SDK Python expoe AppBskyFeedPost.ReplyRef. O JSON do lexicon nao pode ser lido (404 em 3 URLs)."
+  },
+  {
+   "id": "bsky.alt.fits-x-1000",
+   "veredito": "confirmada",
+   "evidencia": "export const MAX_ALT_TEXT = 2000",
+   "metodo": "web_fetch",
+   "url_lida": "https://raw.githubusercontent.com/bluesky-social/social-app/main/src/lib/constants.ts",
+   "nota": "1000 <= 2000 cabe com folga. No mesmo arquivo, MAX_GRAPHEME_LENGTH = 300. O limite de 1.000 do X nao esta nesta fonte nem foi verificado aqui (a propria afirmacao o declara fora de escopo)."
+  },
+  {
+   "id": "bsky.links.client-shortening",
+   "veredito": "confirmada",
+   "evidencia": "const path = (urlp.pathname === '/' ? '' : urlp.pathname) + urlp.search + urlp.hash ... if (path.length > 15) { return urlp.host + path.slice(0, 13) + '...' }",
+   "metodo": "web_fetch",
+   "url_lida": "https://raw.githubusercontent.com/bluesky-social/social-app/main/src/lib/strings/url-helpers.ts ; https://raw.githubusercontent.com/bluesky-social/social-app/main/src/lib/strings/rich-text-manip.ts ; https://raw.githubusercontent.com/bluesky-social/social-app/main/src/lib/api/index.ts",
+   "nota": "api/index.ts apenas chama shortenLinks(rt) em resolveRT; a regra host + 13 caracteres + '...' esta em toShortUrl (url-helpers.ts). A facet #link mantem o uri completo (shortenLinks so reajusta byteStart/byteEnd) e MAX_GRAPHEME_LENGTH = 300 esta em constants.ts."
+  },
+  {
+   "id": "med.all.crop-recompress",
+   "veredito": "parcial",
+   "evidencia": "The app.bsky.embed.images lexicon currently limits image blobs to at most 1 MByte ... planning to increase this to 2 MByte ... image dimensions up to 4000 by 4000 pixels (up from 2000 by 2000)",
+   "valor_correto": "Bluesky confirmado: 4000 px e 2.000.000 bytes (Discussao #4832 + IMAGE_SIZE_CONFIG_POSTS {maxDimension: 4000, maxSize: 2000000} usado por compressImage em src/lib/api/index.ts). A parte do X (foto unica inteira entre 3:4 e 2:1 e \"photos can be up to 5MB\") nao consta da fonte citada: o Help do X nao foi legivel (404) e so ha corroboracao secundaria (AdaptlyPost, Zolyp). Nota: docs.bsky.app/docs/tutorials/creating-a-post ainda diz 'limited to 1,000,000 bytes' (desatualizado).",
+   "metodo": "web_fetch",
+   "url_lida": "https://github.com/bluesky-social/atproto/discussions/4832 ; https://raw.githubusercontent.com/bluesky-social/social-app/main/src/lib/constants.ts ; https://raw.githubusercontent.com/bluesky-social/social-app/main/src/lib/api/index.ts ; https://help.x.com/en/using-x/posting-gifs-and-photos (404)",
+   "nota": "A afirmacao tambem se sustenta no ponto negativo (docs nao falam de 'recompressao agressiva'), mas o denominador X ficou sem fonte primaria."
+  },
+  {
+   "id": "ai.humanizer.label-not-in-readme",
+   "veredito": "confirmada",
+   "evidencia": "These are the most common signs of AI writing, and Humanizer rewrites any of them on sight ... It edits any of the first five on one sighting",
+   "metodo": "web_fetch",
+   "url_lida": "https://raw.githubusercontent.com/blader/humanizer/main/README.md",
+   "nota": "'armadilhas retoricas de morte instantanea' e 'vicios primarios' nao ocorrem no README; a hierarquia (26 padroes, do mais forte ao mais fraco) e a edicao dos 5 primeiros 'on one sighting' estao la, palavra por palavra."
+  },
+  {
+   "id": "ai.humanizer.not-for-detectors",
+   "veredito": "confirmada",
+   "evidencia": "Humanizer edits for human readers. It does not try to get past AI detectors, and detectors still flag most of its output.",
+   "metodo": "web_fetch",
+   "url_lida": "https://raw.githubusercontent.com/blader/humanizer/main/README.md ; https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing",
+   "nota": "Wikipedia EN confirma a segunda metade: 'these tools have non-trivial error rates' e 'a 2025 study has shown that human ability to distinguish LLM text from human is no better than random chance'."
+  },
+  {
+   "id": "ai.pattern.not-x-but-y.pt-adaptation",
+   "veredito": "parcial",
+   "evidencia": "1. **Not X but Y:** \"It's not just a feature, it's a shift.\"",
+   "valor_correto": "A fonte primaria confirma #1 e que a frase PT e adaptacao (nao ha ocorrencia literal). A lista de equivalentes PT NAO foi localizada: pt.wikipedia nao tem a pagina 'Sinais de escrita de IA' (a busca interna do site responde 'Pode criar a pagina com o titulo'); os quatro equivalentes citados ficaram sem fonte legivel.",
+   "metodo": "web_fetch",
+   "url_lida": "https://raw.githubusercontent.com/blader/humanizer/main/README.md ; https://pt.wikipedia.org/wiki/Wikip%C3%A9dia:Sinais_de_escrita_de_IA (404) ; https://pt.wikipedia.org/w/index.php?search=Sinais+de+escrita+de+IA",
+   "nota": "README: #1 'Not X but Y' com \"It's not just X, it's Y\" / \"This doesn't mean X. It means Y.\" e o exemplo 'It's not just a feature, it's a shift.' na lista dos cinco mais fortes."
+  },
+  {
+   "id": "ai.humanizer.catalog-names",
+   "veredito": "confirmada",
+   "evidencia": "| 1 | **Not X but Y** | \"It's not just X, it's Y\", \"This doesn't mean X. It means Y.\" | State the point directly |",
+   "metodo": "web_fetch",
+   "url_lida": "https://raw.githubusercontent.com/blader/humanizer/main/README.md",
+   "nota": "Conferi as 26 linhas: todos os nomes do value batem (#2 one-line closers/dramatic fragments ... #26 re-explaining); #8,#9,#10,#11 e #21 marcados (weak alone); #6 e 'Forced triads' com 'innovation, inspiration, and insights'."
+  },
+  {
+   "id": "ai.pattern.staged-openers.aqui-vai-a-verdade",
+   "veredito": "confirmada",
+   "evidencia": "A staged run-up: \"Here's the thing.\" \"Honestly?\" \"The hard part is...\"",
+   "metodo": "web_fetch",
+   "url_lida": "https://raw.githubusercontent.com/blader/humanizer/main/README.md",
+   "nota": "'Here's the truth' nao ocorre no README lido; o padrao #4 usa 'Let's dive in', 'Honestly? It depends...', 'The hard part is...', 'the part that doesn't'."
+  },
+  {
+   "id": "ai.humanizer.catalog-26-top5-on-sight",
+   "veredito": "confirmada",
+   "evidencia": "Humanizer numbers the patterns from strongest and most common to weakest. It edits any of the first five on one sighting",
+   "metodo": "web_fetch",
+   "url_lida": "https://raw.githubusercontent.com/blader/humanizer/main/README.md",
+   "nota": "Tambem literal: 'These are the most common signs of AI writing, and Humanizer rewrites any of them on sight' e 'Humanizer checks for 26 patterns in all'. Leitura em 2026-12-03 do README de main."
+  },
+  {
+   "id": "ai.pattern.dramatic-closers.sem-atalhos",
+   "veredito": "confirmada",
+   "evidencia": "**One-line closers and dramatic fragments** ... \"No prior. No nostalgia.\"",
+   "metodo": "web_fetch",
+   "url_lida": "https://raw.githubusercontent.com/blader/humanizer/main/README.md",
+   "nota": "Row #2: 'That is the real win.' after every section; 'This shows the importance of...' after an example; 'No prior. No nostalgia.'. 'No shortcuts' nao ocorre no README lido."
+  },
+  {
+   "id": "fmt.emoji.bullets-decorative-headings",
+   "veredito": "confirmada",
+   "evidencia": "Sentence case; remove emojis and arrows; name what the section holds / Affixing emoji at the beginning of section titles or list entries.",
+   "metodo": "web_fetch",
+   "url_lida": "https://raw.githubusercontent.com/blader/humanizer/main/README.md ; https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing",
+   "nota": "README #20 traz '🚀 Launch Phase:' como exemplo; #19 (Bold as decoration) manda 'Remove the bold; turn a labeled list into prose'. Wikipedia (secao Style): 'Overuse of boldface in prose', 'Frequently presenting information in inline-header vertical lists', 'Affixing emoji at the beginning of section titles or list entries'."
+  },
+  {
+   "id": "fmt.triads.forced-triads",
+   "veredito": "confirmada",
+   "evidencia": "LLMs overuse the rule of three ... LLMs often use this structure to make superficial analyses appear more comprehensive.",
+   "metodo": "web_fetch",
+   "url_lida": "https://raw.githubusercontent.com/blader/humanizer/main/README.md ; https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing",
+   "nota": "README #6: '**Forced triads** | \"innovation, inspiration, and insights\"; three examples plus a lesson | Use the number of items the meaning needs'. Wikipedia: 'This sign is stronger when it appears in contexts where most people would not bother to include such stylistic flourishes'."
+  }
+ ]
+}

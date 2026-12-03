@@ -1,0 +1,137 @@
+{
+  "verificador": "V2-P2B22",
+  "pass": 2,
+  "batch": 22,
+  "registros": [
+    {
+      "id": "exp.hn.stars-order-of-magnitude",
+      "veredito": "parcial",
+      "evidencia": "On the median, the projects covered by successful posts gained 74 stars in the first three days before their appearance on Hacker News",
+      "valor_correto": "O PDF confirma só o par de medianas: 74 -> 138 estrelas nos 3 dias antes/depois, nos 100 projetos com mais estrelas do GitHub e para posts bem-sucedidos (top-10%, >=132 upvotes; 3.019 posts em 96 projetos). A 'média de 121-289 em até 7 dias (138 lançamentos de IA, 2024-2025)' não está neste artigo de 2019 (amostra de 100 projetos); é de outro estudo, que o brief não cita.",
+      "metodo": "urllib",
+      "url_lida": "https://www.dcc.ufmg.br/~mtov/pub/2018-ieee-computer.pdf",
+      "nota": "web_fetch não devolveu o PDF; baixado via urllib (HTTP 200, 216.569 bytes) e extraído com pypdf (12 páginas). O estudo define posts bem-sucedidos como top-10% (>=132 upvotes) e mede estrelas ganhas em janelas de 3 dias, não de 7."
+    },
+    {
+      "id": "img.prompt.negatives-diverge",
+      "veredito": "confirmada",
+      "evidencia": "State exclusions such as unwanted text, logos, or watermarks.",
+      "metodo": "web_fetch",
+      "url_lida": "https://cookbook.openai.com/examples/multimodal/image-gen-models-prompting-guide",
+      "nota": "Cookbook (.md): 'State exclusions such as unwanted text, logos, or watermarks' e 'Ask for no extra text'; exemplo com 'No extra text, no watermarks, no unrelated logos.' Google (https://ai.google.dev/gemini-api/docs/image-generation): 'Instead of saying \"no cars,\" describe the intended scene positively: \"an empty, deserted street with no signs of traffic.\"'. BFL (https://docs.bfl.ai/guides/prompting_guide_flux2.md): 'No negative prompts: FLUX.2 does not support negative prompts.'"
+    },
+    {
+      "id": "img.prompt.openai-exact-text",
+      "veredito": "confirmada",
+      "evidencia": "Put required wording in quotes and describe its position and typography. Spell unusual words or brand names letter by letter when needed. Ask for no extra text, then check spelling and legibility",
+      "metodo": "web_fetch",
+      "url_lida": "https://cookbook.openai.com/examples/multimodal/image-gen-models-prompting-guide",
+      "nota": "Também: 'Compare medium or high quality for small text, dense information, or multiple fonts' e 'Quote the required copy and tell the model how many times it should appear' (exemplo: 'Render the tagline exactly once')."
+    },
+    {
+      "id": "img.check.diagram-labels-facts",
+      "veredito": "confirmada",
+      "evidencia": "For diagrams and information graphics, verify labels and factual relationships as well as appearance.",
+      "metodo": "web_fetch",
+      "url_lida": "https://cookbook.openai.com/examples/multimodal/image-gen-models-prompting-guide",
+      "nota": "Frase imediatamente anterior: 'Name the process, audience, and information the image should communicate.'"
+    },
+    {
+      "id": "cmp.conar.guia-autopromocao-conexao-material",
+      "veredito": "confirmada",
+      "evidencia": "a conexão material poderá abranger a divulgação de marcas de titularidade do Influenciador, a divulgação como fruto de vinculação do Influenciador como embaixador, parceiro",
+      "metodo": "urllib",
+      "url_lida": "https://conar.wpenginepowered.com/wp-content/uploads/2026/05/260525_GUIA_INFLUENCIADORES_CONAR_v6.pdf",
+      "nota": "Segue: 'ou mediante outras vinculações jurídicas, comerciais, profissionais, de trabalho e/ou emprego com a empresa Anunciante'. E: 'estímulos, programas de criação de conteúdo, hashtags sugeridas, ou suporte de produção ... poderão contribuir na configuração de sua natureza comercial'. web_fetch deu 404 no PDF; baixado via urllib (HTTP 200, 466.554 bytes; 27 páginas)."
+    },
+    {
+      "id": "cmp.conar.guia-video-live",
+      "veredito": "confirmada",
+      "evidencia": "A identificação publicitária deve ser apresentada no início do vídeo ou no momento em que ocorre o endosso publicitário pelo influenciador",
+      "metodo": "urllib",
+      "url_lida": "https://conar.wpenginepowered.com/wp-content/uploads/2026/05/260525_GUIA_INFLUENCIADORES_CONAR_v6.pdf",
+      "nota": "Para lives: 'deverá ser apresentada em texto e/ou áudio, mantido ao longo da transmissão ou com repetição periódica', no item 'Em tempo real (lives)'."
+    },
+    {
+      "id": "cmp.conar.guia-definicao-contrapartida",
+      "veredito": "confirmada",
+      "evidencia": "consideram-se conteúdos publicitários todas as menções ou conteúdos que, cumulativamente: a) promovam marcas, produtos, serviços, empresas ou sinais a eles associados",
+      "metodo": "urllib",
+      "url_lida": "https://conar.wpenginepowered.com/wp-content/uploads/2026/05/260525_GUIA_INFLUENCIADORES_CONAR_v6.pdf",
+      "nota": "Item b: 'sejam divulgados no âmbito de compromissos recíprocos, mediante a celebração de contrato ou, ainda, por meio de arranjos não instrumentalizados, estando a divulgação desses conteúdos vinculada a contrapartida, pagamento, comissionamento, benefício ou outra conexão material'."
+    },
+    {
+      "id": "cmp.conar.publi-proprio-projeto",
+      "veredito": "parcial",
+      "evidencia": "o compartilhamento de conteúdo de Usuários por Anunciantes, em seus canais ou perfis próprios de redes sociais, passará a configurar divulgação de primeira parte",
+      "valor_correto": "Vigência: 'a partir da publicação' (12/05/2026), 'com efeitos a partir de 1º de junho de 2026' — a formulação 'em vigor desde 1º/06/2026' troca vigência por efeitos. O resto confere: conteúdo de terceiro a partir de compromissos recíprocos; quando não evidente, menção explícita (#publicidade/#publi ou funcionalidade da plataforma); compartilhamento pelo anunciante = divulgação de primeira parte, sujeita às normas de publicidade.",
+      "metodo": "urllib",
+      "url_lida": "https://conar.wpenginepowered.com/wp-content/uploads/2026/05/260525_GUIA_INFLUENCIADORES_CONAR_v6.pdf",
+      "nota": "Aprovado pelo Conselho de Conteúdo em 11/05/2026, publicado em 12/05/2026, com efeitos a partir de 1º/06/2026 (p. 16 do PDF)."
+    },
+    {
+      "id": "cmp.conar.guia-como-identificar",
+      "veredito": "confirmada",
+      "evidencia": "indicando a presença de conteúdo comercial, como as indicações de “parceria paga”, “contém promoção paga” ou “contém conteúdo promocional”",
+      "metodo": "urllib",
+      "url_lida": "https://conar.wpenginepowered.com/wp-content/uploads/2026/05/260525_GUIA_INFLUENCIADORES_CONAR_v6.pdf",
+      "nota": "A regra geral está no item 1.1: quando não evidente no contexto, 'é necessária a menção explícita ... por meio da ativação de funcionalidade disponibilizada pela plataforma para a identificação da presença de conteúdo pago, ou por meio do uso das expressões de identificação como “#publicidade”, “#publi” ou outra equivalente ... considerando o vocábulo que for compreensível para a audiência impactada'. Os rótulos 'parceria paga' etc. aparecem na seção de transparência (tabela prática)."
+    },
+    {
+      "id": "cmp.conar.terceiros-ostensiva",
+      "veredito": "confirmada",
+      "evidencia": "A natureza publicitária de conteúdo divulgado por um terceiro (influenciador, afiliado, “embaixador”, parceiro ou congêneres) deverá ser ostensiva e distinguível do conteúdo editorial circundante",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.conar.org.br/codigos",
+      "nota": "O trecho está no Anexo X – Apostas do CBAP (item 2, princípio da identificação publicitária), na página /codigos, e remete ao Guia de Marketing e Publicidade por Influenciadores Digitais; não é a parte geral do Código."
+    },
+    {
+      "id": "tool.cleanshot",
+      "veredito": "confirmada",
+      "evidencia": "Designed exclusively for macOS",
+      "metodo": "web_fetch",
+      "url_lida": "https://cleanshot.com",
+      "nota": "Home: marca 'CleanShot' (H1 'there's CleanShot'); um depoimento citado usa 'CleanShot X'. /features: 'Choose between recording a video or a GIF', 'Record as MP4 H.264 Video', 'Record as GIF', 'Video editor', 'Smart Zooms', 'Text recognition (OCR)'."
+    },
+    {
+      "id": "ch.compare.self-promo-tolerance",
+      "veredito": "confirmada",
+      "evidencia": "Commercial products/services. Sponsorship is your path.",
+      "metodo": "web_fetch",
+      "url_lida": "https://changelog.com/news/submit",
+      "nota": "Changelog: 'Submitting other people's work is encouraged. Submitting your own work is also encouraged.' + recusa de 'Commercial products/services'. Lobsters (/about): 'self-promo should be less than a quarter of one's stories and comments in the last year. New users (first 70 days) are not allowed to submit self-promo.' Product Hunt (help.producthunt.com/articles/3615694 e /484940, lidos): 'asking for upvotes ... is not acceptable'; perfis devem 'represent an individual, not a company'; 'company-branded accounts' podem ser removidos."
+    },
+    {
+      "id": "ch.coverage.five-more-global-channels",
+      "veredito": "confirmada",
+      "evidencia": "Disclose the fact that they were generated or assisted by AI in the post, either upfront using the tag #ABotWroteThis or at any point in the article’s copy",
+      "metodo": "urllib",
+      "url_lida": "https://dev.to/guidelines-for-ai-assisted-articles-on-dev",
+      "nota": "5 canais fora das 6 redes do manual (SKILL.md): Product Hunt (ficha de produto; help.producthunt.com/articles/3615694), Changelog News (pitch: 'convince us why something is newsworthy'), dev.to (artigo com divulgação de IA), Lobsters (link + tags: 'they must be tagged by the submitter'), awesome-lists (entrada curada: 'leave stuff out than include too much', awesome.md). 'Seis' é escolha de design — o manual cobria 6 redes; os 5 canais existem com regras/formato próprios."
+    },
+    {
+      "id": "paid.carbon.format-targeting-q31b",
+      "veredito": "confirmada",
+      "evidencia": "One native ad (small image plus text) on over 350 active, hand-picked developer and design sites",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.carbonads.net/compare",
+      "nota": "Segmentação na tabela: 'Page context and site category, plus country, OS and browser, so you reach the right readers with no reader profiles'; no texto: 'Targeting is by page and site category ... without collecting personal data about readers'."
+    },
+    {
+      "id": "paid.carbon.pricing-quoted-q31b",
+      "veredito": "confirmada",
+      "evidencia": "Pay per thousand ad views (CPM). Carbon quotes each campaign. Campaigns are planned around 1M+ impressions a month, with the rate worked out with our team. A native pay-per-click option",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.carbonads.net/compare",
+      "nota": "Não há tabela pública de preços da Carbon na página (só concorrentes têm CPM publicado); o mínimo é volume (~1M+ impressões/mês), não valor em dólares, e 'Smaller campaigns are possible, but we don't recommend them'."
+    },
+    {
+      "id": "cmp.pl2338.status-camara-2026-12",
+      "veredito": "confirmada",
+      "evidencia": "Situação: Aguardando Parecer do(a) Relator(a) na Comissão Especial sobre Inteligência Artificial (PL 2338/23) (PL233823)",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2487262",
+      "nota": "Ficha lida em 03/12/2026: 'Projeto de Lei'; 'Regime de Tramitação: Prioridade (Art. 151, II, RICD)'; origem 'Senado Federal - Rodrigo Pacheco'. Agência Câmara 10/06/2025 (https://www.camara.leg.br/noticias/1167022-...): 'A comissão especial é composta por 34 deputados titulares e igual número de suplentes'."
+    }
+  ]
+}

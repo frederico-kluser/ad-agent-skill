@@ -1,0 +1,80 @@
+{
+ "verificador": "V2-P1B15",
+ "pass": 1,
+ "batch": 15,
+ "registros": [
+  {
+   "id": "priv.exif.location-off-howto",
+   "veredito": "confirmada",
+   "evidencia": "只有在“相机” App 可访问“定位服务”时，才能收集照片和视频的位置元数据。… 选取“图像”>“位置”，然后选取“隐藏位置”或“复原到原始位置”。",
+   "metodo": "web_fetch",
+   "url_lida": "https://support.apple.com/guide/personal-safety/manage-location-metadata-in-photos-ips0d7a5df82/web",
+   "nota": "Página servida em zh-CN (localização automática), mesmo artigo. Confirma os três passos: 设置 > 隐私与安全性 > 定位服务 > 相机 > 永不; compartilhar > 选项 > desligar 位置; Mac Fotos > 图像 > 位置 > 隐藏位置. Publicado em setembro de 2026."
+  },
+  {
+   "id": "rd.rank.hot-na-busca-inclui-comentarios",
+   "veredito": "confirmada",
+   "evidencia": "Hot: This sort prioritizes posts that have recently been getting upvotes, comments, etc. Hot can be used if you're looking for trending topics.",
+   "metodo": "web_fetch",
+   "url_lida": "https://support.reddithelp.com/hc/en-us/articles/19695706914196-What-filters-and-sorts-are-available",
+   "nota": "A página descreve os 5 sorts de posts e cita o filtro de tempo da busca; a comparação com a fórmula aberta (que não usaria comentários) é inferência externa a esta fonte. Página mostra 'Updated' sem data: o índice de 27/03/2026 não é verificável nela."
+  },
+  {
+   "id": "rd.rank.sinais-oficiais-de-recomendacao",
+   "veredito": "confirmada",
+   "evidencia": "user upvotes and downvotes, the community where the content was posted, the comment history on the post, the post type, post age, and post flairs",
+   "metodo": "web_fetch",
+   "url_lida": "https://support.reddithelp.com/hc/en-us/articles/23511859482388-Reddit-s-Approach-to-Content-Recommendations",
+   "nota": "Confirma também as etapas: candidate generation > filtrar spam/vistos/bloqueados > predictive models > sort. Página mostra 'Updated' sem data: o índice de 28/10/2026 não é verificável nela."
+  },
+  {
+   "id": "rd.spam-filter.karma-historico",
+   "veredito": "confirmada",
+   "evidencia": "you may be hitting this spam filter … even earning a small amount of karma by commenting on another post within a community, can help you get past the filter.",
+   "metodo": "web_fetch",
+   "url_lida": "https://support.reddithelp.com/hc/en-us/articles/360045989712-Why-can-t-I-see-my-post",
+   "nota": "Texto completo: 'If you're brand new to Reddit and don't have a lot of karma yet, you may be hitting this spam filter.' Página mostra 'Updated' sem data: o índice de 05/10/2026 não é verificável nela."
+  },
+  {
+   "id": "ch.tdc.call4papers-q29c",
+   "veredito": "parcial",
+   "evidencia": "Toda palestra está vinculada a uma trilha específica e será avaliada pelo comitê técnico da trilha, composto pelas pessoas que estão coordenando a trilha.",
+   "valor_correto": "Confirmado que toda palestra entra pelo Call4Papers, é vinculada a uma trilha e avaliada pelo comitê técnico dela. A página do CFP NÃO diz que qualquer pessoa pode sugerir trilha (sugestão de trilha existe à parte, no formulário Call4Trilhas) nem data vídeo de lançamento em 12/01/2026 — 12/01/2026 é o início da janela de CFP do TDC Summit São Paulo.",
+   "metodo": "web_fetch",
+   "url_lida": "https://thedevconf.com/call4papers",
+   "nota": "A página lista janelas de CFP por edição de 2026 e afirma que até convidados e patrocinadores submetem pelo Call4Papers. Busca confirmou formulário oficial Call4Trilhas TDC 2026 (fora da página do CFP)."
+  },
+  {
+   "id": "th.topic-tag.alcance-oficial-for-you-so-fonte-d",
+   "veredito": "confirmada",
+   "evidencia": "Use topic tags: Add a tag that's relevant to your post to help you reach more people who are interested in that topic. Just tap # in the composer or type # and start writing.",
+   "metodo": "web_fetch",
+   "url_lida": "https://www.threads.com/@threads/post/DCPy_-oRpqH",
+   "nota": "og:title = 'Threads (@threads) on Threads' (autoria oficial). Data 11/11/2024 não é exibida no HTML logado-out; decodificação do shortcode (esquema de ID do Instagram) dá 2024-11-11 21:51 UTC. A cláusula sobre o efeito no 'For You' só em fonte D é afirmação sobre o corpus, não verificável nesta página."
+  },
+  {
+   "id": "paid.tldr.pricing-custom-and-placements-q31b",
+   "veredito": "confirmada",
+   "evidencia": "Primary placement … up to 100 words and three calls to action. Secondary … up to 50 words and two calls to action. Quick Links … up to 30 words and one call to action.",
+   "metodo": "web_fetch",
+   "url_lida": "https://tldr.tech/ai-instructions",
+   "nota": "Confirma 'Each issue carries no more than three sponsors', o takeover ('every placement in a single issue') e preço sob medida ('Pricing depends on the newsletter, the placement and the number of sends'). A página exibe 'last updated on .' vazio: a data 2026-10-13 não é verificável nela."
+  },
+  {
+   "id": "th.rank.recent-signals",
+   "veredito": "confirmada",
+   "evidencia": "the engagement of descendants (e.g. replies, likes) on Text Post App within level 2 (i.e. replies to replies) over the past 6 hours … over the past hour",
+   "metodo": "web_fetch",
+   "url_lida": "https://transparency.meta.com/en-gb/features/explaining-ranking/ig-threads-feed",
+   "nota": "Confirma janelas past hour, past 6 hours, past day, past week, past month, recursos de tempo gasto ('amount of time spent') e 'ratio of likes to impressions'. Nenhum peso ou duração de janela é publicado; página 'UPDATED 7 MAR 2025'."
+  },
+  {
+   "id": "th.rank.feed-ai-system",
+   "veredito": "confirmada",
+   "evidencia": "selected, ranked and delivered to you by an artificial intelligence (AI) system … by predicting what you're most likely to be interested in or engage with.",
+   "metodo": "web_fetch",
+   "url_lida": "https://transparency.meta.com/en-gb/features/explaining-ranking/ig-threads-feed",
+   "nota": "Previsões listadas incluem 'How likely you are to create a reply to a post', clicar, curtir e 'scroll past a post rather than engage with it'. Repost não aparece entre as previsões; só em Share/customização."
+  }
+ ]
+}

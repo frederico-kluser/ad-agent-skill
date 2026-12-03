@@ -1,0 +1,119 @@
+{
+ "pass": 2,
+ "batch": 2,
+ "total": 9,
+ "sources": [
+  "bestmediainfo-com-mediainfo-mediainfo-digital-elon-musk-says-x-will-bar-advertis",
+  "businesstoday-in-amp-technology-news-story-esthetic-nightmare-elon-musk-says-has",
+  "dicio-com-br-outrossim",
+  "getskyscraper-com-blog-how-to-add-alt-text-on-bluesky",
+  "github-com-richeshgupta-x-algorithm-docs-blob-main-07-scoring-and-ranking-md",
+  "linkedscore-app-blog-how-to-bold-text-on-linkedin",
+  "socialinsider-io-social-media-benchmarks-linkedin",
+  "useagentsky-com-blog-how-to-add-alt-text-on-bluesky"
+ ],
+ "items": [
+  {
+   "id": "fmt.linkedin-native-bold-button-test",
+   "claim": "Botão B nativo no compositor: só teste em poucas contas, registrado desde 29/out/2026 (Thoman Gaiswinkler, via pettauer.net) e no iOS desde 25/nov/2026 (Radu Oncescu, via LinkedScore); só negrito, só em posts. Sem anúncio nem data de liberação; a Ajuda do LinkedIn não lista negrito (checado em 30/11/2026).",
+   "value": "teste restrito; sem data de liberação",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "linkedscore-app-blog-how-to-bold-text-on-linkedin",
+   "fonte_titulo": "How to Bold Text on LinkedIn in 2026: A Native Button Is in Testing",
+   "nivel": "C",
+   "url": "https://www.linkedscore.app/blog/how-to-bold-text-on-linkedin"
+  },
+  {
+   "id": "x.rank.diversity-scorer-atenua",
+   "claim": "Quatro análises de terceiros do código aberto do ranking do X (xai-org/x-algorithm) concordam que o scorer de diversidade de autor atenua as notas de posts repetidos do mesmo autor: mais posts, menos exposição por post.",
+   "value": "atenuação por autor",
+   "tipo": "codigo-aberto",
+   "confianca": "moderada",
+   "fonte": "github-com-richeshgupta-x-algorithm-docs-blob-main-07-scoring-and-ranking-md",
+   "fonte_titulo": "x-algorithm-docs: 07-scoring-and-ranking.md",
+   "nivel": "C",
+   "url": "https://github.com/richeshgupta/x-algorithm-docs/blob/main/07-scoring-and-ranking.md"
+  },
+  {
+   "id": "x.rank.diversity-formula",
+   "claim": "Leituras de terceiros do código aberto do X (valores de ago/2026): multiplicador = (1−floor)×decay^posição + floor, com decay 0,5 e floor 0,25 → 1º post ×1,0, 2º ×0,625, 3º ×0,4375, 4º ×0,344…, piso ×0,25. Não é um corte fixo de 0,5.",
+   "value": "decay 0,5; floor 0,25; 2º post ×0,625",
+   "tipo": "codigo-aberto",
+   "confianca": "moderada",
+   "fonte": "github-com-richeshgupta-x-algorithm-docs-blob-main-07-scoring-and-ranking-md",
+   "fonte_titulo": "x-algorithm-docs: 07-scoring-and-ranking.md",
+   "nivel": "C",
+   "url": "https://github.com/richeshgupta/x-algorithm-docs/blob/main/07-scoring-and-ranking.md"
+  },
+  {
+   "id": "alt.bluesky.limite-historico",
+   "claim": "Bluesky: o alt text pode ter até 2.000 caracteres por imagem (o texto do post tem 300). A interface limitava a 1.000 em ago/2024; o limite foi elevado até jan/2025 para caber o texto de capturas. Um blog de fornecedor repete 2.000 em out/2026.",
+   "value": "2000 caracteres",
+   "tipo": "codigo-aberto",
+   "confianca": "moderada",
+   "fonte": "getskyscraper-com-blog-how-to-add-alt-text-on-bluesky",
+   "fonte_titulo": "How to Add Alt Text on Bluesky: Images, GIFs & Video | Skyscraper",
+   "nivel": "C",
+   "url": "https://getskyscraper.com/blog/how-to-add-alt-text-on-bluesky"
+  },
+  {
+   "id": "lex.pt.ademais-outrossim-formal-br",
+   "claim": "'Ademais' e 'outrossim' (≈ 'além disso') têm uso atestado no registro formal brasileiro (Wikcionário cita O Estado de S. Paulo, 31/08/2008; Dicio os registra como sinônimos); textos formais diferem pouco entre PT-BR e PT-PT. Nenhuma fonte lida os lista como marca de IA.",
+   "value": [
+    "ademais",
+    "outrossim"
+   ],
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "dicio-com-br-outrossim",
+   "fonte_titulo": "Outrossim - Dicio, Dicionário Online de Português",
+   "nivel": "C",
+   "url": "https://www.dicio.com.br/outrossim"
+  },
+  {
+   "id": "x.hashtags.musk-stop-2024-12",
+   "claim": "Em 17/dez/2024 Elon Musk postou 'Please stop using hashtags. The system doesn't need them anymore and they look ugly.' (relatado por Meio & Mensagem, Economic Times e BusinessToday).",
+   "value": "17/dez/2024",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "businesstoday-in-amp-technology-news-story-esthetic-nightmare-elon-musk-says-has",
+   "fonte_titulo": "'Esthetic nightmare': Elon Musk says hashtags will be banned on X ads starting tomorrow",
+   "nivel": "C",
+   "url": "https://www.businesstoday.in/amp/technology/news/story/esthetic-nightmare-elon-musk-says-hashtags-will-be-banned-on-x-ads-starting-tomorrow-481950-2025-06-26"
+  },
+  {
+   "id": "x.hashtags.ads-ban-2025-06",
+   "claim": "Desde 27/jun/2025 o X baniu hashtags dos anúncios (Musk, em 26/jun/2025, chamou-as de 'pesadelo estético'); posts orgânicos continuam podendo usá-las. A restrição passou às diretrizes de qualidade de anúncios (BestMediaInfo, out/2026).",
+   "value": "27/jun/2025",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "bestmediainfo-com-mediainfo-mediainfo-digital-elon-musk-says-x-will-bar-advertis",
+   "fonte_titulo": "Elon Musk says X will bar advertisers from 'ugly', misleading ads",
+   "nivel": "C",
+   "url": "https://bestmediainfo.com/mediainfo/mediainfo-digital/elon-musk-says-x-will-bar-advertisers-from-ugly-misleading-ads-12688366"
+  },
+  {
+   "id": "alt.bluesky.adocao.agentsky",
+   "claim": "Em 26/out/2026, ao reproduzir meia hora da stream pública do Bluesky, a Agent Sky contou 14.965 posts com imagem: 74,3% (11.117) sem alt, 25,6% (3.831) com alt em todas as imagens e 0,1% (17) em apenas algumas.",
+   "value": "74,3% sem alt (14965 posts; 30 min)",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "useagentsky-com-blog-how-to-add-alt-text-on-bluesky",
+   "fonte_titulo": "How to Add Alt Text on Bluesky (and How Few Posts Have It)",
+   "nivel": "B",
+   "url": "https://useagentsky.com/blog/how-to-add-alt-text-on-bluesky"
+  },
+  {
+   "id": "fmt.socialinsider.linkedin-q2-2026",
+   "claim": "Socialinsider, LinkedIn, 2º tri/2026: multi-imagem 6,90% (de 6,80% no 1º tri), documentos nativos 6,60% (de 6,90%), texto puro 3,95%. Multi-imagem gera mais curtidas em todas as faixas (10–50 mil seguidores: 65 vs 30 em documento nativo).",
+   "value": "multi-imagem 6,90%; documentos 6,60%; texto 3,95%",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "socialinsider-io-social-media-benchmarks-linkedin",
+   "fonte_titulo": "LinkedIn Organic Benchmarks 2026",
+   "nivel": "B",
+   "url": "https://www.socialinsider.io/social-media-benchmarks/linkedin"
+  }
+ ]
+}

@@ -1,0 +1,165 @@
+{
+ "pass": 1,
+ "batch": 16,
+ "total": 13,
+ "sources": [
+  "ar5iv-labs-arxiv-org-html-2501-16450",
+  "arxiv-org-abs-2501-16450",
+  "arxiv-org-abs-2603-27006",
+  "arxiv-org-html-2304-02819v3",
+  "arxiv-org-html-2409-01754v3",
+  "w3-org-wai-eo-drafts-tutorials-images",
+  "w3-org-wai-test-evaluate-easy-checks-image-alt",
+  "x-com-en-tos"
+ ],
+ "items": [
+  {
+   "id": "alt.pratica.captura-texto",
+   "claim": "W3C: texto em imagens deve ser evitado; se imagens de texto forem usadas, o alt deve conter as mesmas palavras da imagem. Em capturas, transcrever dentro de 1.000 caracteres (X) ou 2.000 (Bluesky).",
+   "value": "mesmas palavras; ≤1000 (X) / ≤2000 (Bluesky)",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "w3-org-wai-eo-drafts-tutorials-images",
+   "fonte_titulo": "Images Concepts • Images • WAI Web Accessibility Tutorials",
+   "nivel": "A",
+   "url": "https://www.w3.org/WAI/EO/Drafts/tutorials/images"
+  },
+  {
+   "id": "alt.pratica.grafico",
+   "claim": "W3C: em gráficos, o alt deve ser curto, dizer o tipo de imagem e resumir o ponto-chave; a descrição detalhada vai em outro lugar (por exemplo, numa tabela de dados).",
+   "value": "tipo de imagem + ponto-chave",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "w3-org-wai-test-evaluate-easy-checks-image-alt",
+   "fonte_titulo": "[Draft] Image Alternative Text - Easy Checks | Web Accessibility Initiative (WAI) | W3C",
+   "nivel": "A",
+   "url": "https://www.w3.org/WAI/test-evaluate/easy-checks/image-alt"
+  },
+  {
+   "id": "cmp.x.automacao-termos",
+   "claim": "Termos de Serviço do X: é proibido acessar ou buscar o serviço por qualquer meio automatizado que não as interfaces publicadas pelo X, salvo autorização em contrato à parte; crawling ou scraping sem consentimento escrito é proibido. A página “Automation rules” da Ajuda não pôde ser lida.",
+   "value": "automação fora da API publicada: proibida",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "x-com-en-tos",
+   "fonte_titulo": "X Terms of Service (cláusula de acesso automatizado)",
+   "nivel": "A",
+   "url": "https://x.com/en/tos"
+  },
+  {
+   "id": "li.rank.360brew-paper-150b",
+   "claim": "O paper do 360Brew V1.0 (arXiv 2501.16450; 1ª submissão em 27/01/2025) descreve um modelo 'research pre-production' de 150B parâmetros, decoder-only, treinado e ajustado com dados e tarefas do LinkedIn.",
+   "value": "150B parâmetros; 27/01/2025",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "ar5iv-labs-arxiv-org-html-2501-16450",
+   "fonte_titulo": "360Brew: A Decoder-only Foundation Model for Personalized Ranking and Recommendation (texto completo via espelho ar5iv)",
+   "nivel": "B",
+   "url": "https://ar5iv.labs.arxiv.org/html/2501.16450"
+  },
+  {
+   "id": "rank.linkedin-360brew.150b-confirmed",
+   "claim": "O paper arXiv 2501.16450 apresenta o 360Brew V1.0 como 'a 150B parameter, decoder-only model': os 150 mil milhões de parâmetros do manual conferem.",
+   "value": "150B parâmetros, decoder-only (confere)",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "arxiv-org-abs-2501-16450",
+   "fonte_titulo": "360Brew: A Decoder-only Foundation Model for Personalized Ranking and Recommendation (arXiv 2501.16450, página de resumo; título conforme lista da Siela)",
+   "nivel": "B",
+   "url": "https://arxiv.org/abs/2501.16450"
+  },
+  {
+   "id": "li.360brew.inferencia-texto-sem-hashtags",
+   "claim": "O 360Brew V1.0 (arXiv 2501.16450, jan/2025) é um modelo decoder-only de 150B, 'pre-production', com interface em linguagem natural que verbaliza comportamentos do membro e dispensa feature engineering; o resumo não menciona hashtags.",
+   "value": "150B parâmetros; sem menção a hashtags",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "arxiv-org-abs-2501-16450",
+   "fonte_titulo": "360Brew: A Decoder-only Foundation Model for Personalized Ranking and Recommendation (arXiv 2501.16450, página de resumo; título conforme lista da Siela)",
+   "nivel": "B",
+   "url": "https://arxiv.org/abs/2501.16450"
+  },
+  {
+   "id": "fmt.emdash.rates-by-model",
+   "claim": "No preprint de mar/2026, travessões por 1.000 palavras: GPT-4.1 10,62; Claude Opus 4.6 9,09; Claude Sonnet 4 8,29; DeepSeek V3 6,95; GPT-4o 4,12; Gemini 2.5 Pro 3,53; GPT-5.4 1,43; Llama 3.1 8B e 3.3 70B Instruct 0,00. A taxa depende do modelo e da geração: não é traço universal de IA.",
+   "value": "GPT-4.1 10,62; Opus 4.6 9,09; Sonnet 4 8,29; DeepSeek V3 6,95; GPT-4o 4,12; Gemini 2.5 Pro 3,53; GPT-5.4 1,43; Llama 0,00",
+   "tipo": "estudo-controlado",
+   "confianca": "moderada",
+   "fonte": "arxiv-org-abs-2603-27006",
+   "fonte_titulo": "The Last Fingerprint: How Markdown Training Shapes LLM Prose",
+   "nivel": "B",
+   "url": "https://arxiv.org/abs/2603.27006"
+  },
+  {
+   "id": "fmt.emdash.preprint-exists",
+   "claim": "O preprint citado pela HumanizeAI existe: arXiv:2603.27006, 'The Last Fingerprint: How Markdown Training Shapes LLM Prose' (mar/2026), atribuído a E. M. Freeburg; 12 LLMs instruct de 5 provedores, ~240 mil palavras. Tese: o travessão é 'markdown vazando para a prosa', diagnóstico do fine-tuning, não defeito de estilo.",
+   "value": "arXiv:2603.27006; 12 LLMs; ~240.000 palavras",
+   "tipo": "estudo-controlado",
+   "confianca": "moderada",
+   "fonte": "arxiv-org-abs-2603-27006",
+   "fonte_titulo": "The Last Fingerprint: How Markdown Training Shapes LLM Prose",
+   "nivel": "B",
+   "url": "https://arxiv.org/abs/2603.27006"
+  },
+  {
+   "id": "fmt.emdash.prompt-ban-not-enough",
+   "claim": "No preprint, instruído a evitar markdown o GPT-4.1 cai só de 10,62 para 9,10 por 1.000 palavras (−14%); DeepSeek V3 vai de 6,95 a 5,41 e Claude Opus 4.6 de 9,09 a 0,19. Mesmo a proibição explícita falha em alguns modelos: lintar o texto final, não só instruir o modelo.",
+   "value": "GPT-4.1 10,62 → 9,10 (−14%); DeepSeek V3 6,95 → 5,41; Opus 4.6 9,09 → 0,19",
+   "tipo": "estudo-controlado",
+   "confianca": "moderada",
+   "fonte": "arxiv-org-abs-2603-27006",
+   "fonte_titulo": "The Last Fingerprint: How Markdown Training Shapes LLM Prose",
+   "nivel": "B",
+   "url": "https://arxiv.org/abs/2603.27006"
+  },
+  {
+   "id": "ai.detect.liang2023-flagged-by-any",
+   "claim": "Dos 7 detectores, todos marcaram como IA 18 das 91 redações TOEFL (19,78%) e pelo menos um marcou 89 das 91 (97,80%); nas redações de alunos americanos do 8º ano a acurácia foi quase perfeita.",
+   "value": "97,80% (≥1 detector); 19,78% (todos)",
+   "tipo": "estudo-controlado",
+   "confianca": "alta",
+   "fonte": "arxiv-org-html-2304-02819v3",
+   "fonte_titulo": "GPT detectors are biased against non-native English writers",
+   "nivel": "B",
+   "url": "https://arxiv.org/html/2304.02819v3"
+  },
+  {
+   "id": "ai.detect.liang2023-fpr-61-22",
+   "claim": "Os 61,22% são a média da FPR de 7 detectores de 2023 sobre 91 redações TOEFL de não nativos (fórum educacional chinês): um estudo único (Liang et al., arXiv v3, 10/jul/2023), não 'sínteses de avaliações'. Controle: 88 redações de alunos americanos do 8º ano, erro médio 5,19%.",
+   "value": 61.22,
+   "tipo": "estudo-controlado",
+   "confianca": "alta",
+   "fonte": "arxiv-org-html-2304-02819v3",
+   "fonte_titulo": "GPT detectors are biased against non-native English writers",
+   "nivel": "B",
+   "url": "https://arxiv.org/html/2304.02819v3"
+  },
+  {
+   "id": "ai.detect.liang2023-vocab-sensitivity",
+   "claim": "Pedir ao ChatGPT para enriquecer o vocabulário das redações TOEFL reduziu a FPR média de 61,22% para 11,77%; simplificar o vocabulário de redações de nativos (8º ano) elevou a taxa média de erro de 5,19% para 56,65%.",
+   "value": "61,22%→11,77%; 5,19%→56,65%",
+   "tipo": "estudo-controlado",
+   "confianca": "alta",
+   "fonte": "arxiv-org-html-2304-02819v3",
+   "fonte_titulo": "GPT detectors are biased against non-native English writers",
+   "nivel": "B",
+   "url": "https://arxiv.org/html/2304.02819v3"
+  },
+  {
+   "id": "ai.maxplanck.corpus-versoes",
+   "claim": "Os ~280.000 vídeos em inglês de >20.000 canais acadêmicos (Max Planck Institute for Human Development, Berlim) vêm do resumo inicial citado em jun/2025; a v3 (08/07/2025) usa 360.445 palestras + 771.591 podcasts (740.249 h); a v4 saiu em 16/07/2026.",
+   "value": {
+    "v1_videos": 280000,
+    "v3_palestras": 360445,
+    "v3_podcasts": 771591,
+    "v3_horas": 740249
+   },
+   "tipo": "estudo-observacional",
+   "confianca": "alta",
+   "fonte": "arxiv-org-html-2409-01754v3",
+   "fonte_titulo": "Empirical evidence of Large Language Model’s influence on human spoken communication (v3)",
+   "nivel": "B",
+   "url": "https://arxiv.org/html/2409.01754v3"
+  }
+ ]
+}
