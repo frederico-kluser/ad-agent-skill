@@ -65,6 +65,7 @@
    "prefer_real": "Para um diagrama com nomes reais, desenhe no Excalidraw (traço manual) ou Mermaid e exporte em 2x; use a IA só para o fundo/estilo e sobreponha os rótulos reais.",
    "text_policy": "Rótulos curtos (<=6 palavras), no máximo 5; confira cada letra e a direção das setas depois de gerar.",
    "template": "A clean, flat technical architecture diagram for a social post on {platform_name} about: {subject}. Boxes connected by clear arrows: solid arrows for the main left-to-right flow, dashed arrows for secondary relations. Exactly one accent-colored element marks the key component or bottleneck. Labels, written exactly as quoted and each appearing once, in a bold geometric sans-serif with high contrast: {texts}. Color palette: {palette}. Background: {background}. {tail}",
+   "template_no_text": "A clean, flat technical architecture diagram for a social post on {platform_name} about: {subject}. Unlabeled boxes connected by clear arrows: solid arrows for the main left-to-right flow, dashed arrows for secondary relations. Exactly one accent-colored element marks the key component or bottleneck, and the space beside each box is left clear for an overlay label. Color palette: {palette}. Background: {background}. {tail}",
    "exclusions": [
     "more than one accent color",
     "crossing arrows where avoidable",
@@ -78,6 +79,7 @@
    "prefer_real": "NÃO peça ao modelo para escrever código. Gere o código real no Ray.so/Carbon (5-20 linhas, ~80 colunas, 2x) ou capture do seu editor; use a IA, no máximo, para a moldura/fundo.",
    "text_policy": "Sem código no prompt. Só um título curto opcional; o código real entra por captura determinística.",
    "template": "A minimal editor-window backdrop for a social post on {platform_name} about: {subject}. A rounded dark panel with a soft window frame and three small window-control dots, centered, leaving the panel empty for a real code screenshot to be placed on top. Optional short title above the panel, written exactly as quoted: {texts}. Color palette: {palette}. Background: {background}. {tail}",
+   "template_no_text": "A minimal editor-window backdrop for a social post on {platform_name} about: {subject}. A rounded dark panel with a soft window frame and three small window-control dots, centered, leaving the panel empty for a real code screenshot to be placed on top. The area above the panel is left clear for an overlay title. Color palette: {palette}. Background: {background}. {tail}",
    "exclusions": [
     "any visible code, characters or syntax",
     "reflections or glossy glass"
@@ -90,6 +92,7 @@
    "prefer_real": "Se o post é sobre um produto, prefira um print real e limpo da tela; use capa tipográfica para ideias sem tela (posts de opinião/lições).",
    "text_policy": "Um headline de até 6 palavras, uma vez, exatamente como entre aspas.",
    "template": "A bold typographic cover card for a social post on {platform_name} about: {subject}. The headline, written exactly as quoted and appearing once, set large and left-aligned in the upper-left in a bold geometric sans-serif: {texts}. On the right, one simple abstract geometric motif that echoes the idea (lines, blocks or nodes). Generous negative space. Color palette: {palette}. Background: {background}. {tail}",
+   "template_no_text": "A bold typographic cover card for a social post on {platform_name} about: {subject}. Generous negative space in the upper-left, kept clear for the headline overlay to be applied by a deterministic tool. On the right, one simple abstract geometric motif that echoes the idea (lines, blocks or nodes). Color palette: {palette}. Background: {background}. {tail}",
    "exclusions": [
     "people",
     "literal depictions of computers or brains",
@@ -103,6 +106,7 @@
    "prefer_real": "Monte o carrossel inteiro no Figma/Canva/Slides com fontes reais e exporte em PDF; use a IA, no máximo, para o fundo de cada slide.",
    "text_policy": "<=30 palavras por slide (heurística de fornecedores); título grande, uma ideia por slide.",
    "template": "One slide of a swipeable carousel for {platform_name} about: {subject}. A short title at the top, large and bold, then at most three short lines of body text, all written exactly as quoted: {texts}. A small single-color shape or number marker for visual rhythm. Color palette: {palette}. Background: {background}. Keep the left and right margins wide and the bottom area clear (room for the page counter or interface controls). {tail}",
+   "template_no_text": "One slide of a swipeable carousel for {platform_name} about: {subject}. A large clear area at the top for an overlay title, then room for at most three short lines of body text to be applied later by a deterministic tool. A small single-color shape or number marker for visual rhythm. Color palette: {palette}. Background: {background}. Keep the left and right margins wide and the bottom area clear (room for the page counter or interface controls). {tail}",
    "exclusions": [
     "paragraphs of text",
     "footers or page numbers drawn into the image"
@@ -115,6 +119,7 @@
    "prefer_real": "Use SOMENTE números reais medidos por você. Para um gráfico com dados, gere no seu notebook (matplotlib/Observable) e exporte em 2x; a IA não deve inventar barras ou eixos.",
    "text_policy": "Um número grande + uma legenda curta; nunca invente valores.",
    "template": "A minimal data card for a social post on {platform_name} about: {subject}. One very large number, written exactly as quoted, with a short caption underneath, both set in a bold geometric sans-serif: {texts}. A thin, purely decorative abstract line motif. Color palette: {palette}. Background: {background}. {tail}",
+   "template_no_text": "A minimal data card for a social post on {platform_name} about: {subject}. A large clear area in the center for the measured number to be overlaid by a deterministic tool, with room for a short caption underneath. A thin, purely decorative abstract line motif. Color palette: {palette}. Background: {background}. {tail}",
    "exclusions": [
     "fake chart axes, gridlines or data points",
     "extra numbers other than the quoted one"
@@ -182,6 +187,18 @@
     "recraft/recraft-v4.1-vector",
     "recraft/recraft-v4.1"
    ]
+  },
+  "seedream": {
+   "negative": "positive-only",
+   "negative_note": "Não verificado: tratado como 'só positivo' por prudência, como o recraft; descreva o que quer, não o que evitar.",
+   "tips": [
+    "ByteDance Seedream 4.5: o fornecedor diz ter melhorado o 'small-text rendering'; não é teste independente, então revise cada letra.",
+    "No teste do OpenRouter (18/09/2026) o Seedream 5.0 devolveu 2048x2048: redimensione para o size_px da rede depois de gerar.",
+    "Confirme o slug no catálogo vivo com `ad.py generate --list-models` (o slug confirmado foi bytedance-seed/seedream-4.5)."
+   ],
+   "openrouter_models": [
+    "bytedance-seed/seedream-4.5"
+   ]
   }
  },
  "post_generation_checklist": [
@@ -204,8 +221,12 @@
  ],
  "photoreal_guard": {
   "patterns": [
-   "fotorrealis\\w+|photo-?realis\\w+|hiper-?realis\\w+|hyper-?realis\\w+|realistic photo|foto realista|stock photo|banco de imagens",
-   "headshot|portrait of (?:a|an)\\b|retrato de",
+   "fotorrealis\\w+|photo-?realis\\w+|hiper-?realis\\w+|hyper-?realis\\w+|realistic (?:photo|image)|fotos? realistas?|(?:imagem|imagens) realistas?|stock (?:photo|image)s?|bancos? de (?:imagem|imagens)|(?:imagem|imagens) de banco",
+   "\\bheadshots?\\b|\\bportraits?\\b|\\bretratos?\\b|\\bselfies?\\b|\\bavatares?\\b",
+   "\\bpessoas?\\b|\\bequipes?\\b|\\bteams?\\b|\\bpersons?\\b|\\bpeople\\b|\\bwom[ae]n\\b|\\bmen\\b|\\bman\\b|\\bboys?\\b|\\bgirls?\\b|\\bkids?\\b|\\bchild(?:ren)?\\b",
+   "\\bhomens?\\b|\\bmulheres?\\b|\\bmenin[oa]s?\\b|\\bgarot[oa]s?\\b|\\bsenhor(?:a|es|as)?\\b|\\brapa(?:z|zes)\\b|\\bmocas?\\b|\\bjovens?\\b|\\badult[oa]s?\\b|\\bcriancas?\\b|\\bcasais?\\b",
+   "\\bfotos? (?:minhas?|meus?|de|do|da|dos|das)\\b|\\b(?:photo|photograph|picture) of\\b",
+   "\\bdslr\\b|\\bcinematic\\b|\\bcinematografic\\w*",
    "\\b(?:a|an|one) (?:man|woman|person|developer|programmer|engineer|coder|hacker)\\b[^.]{0,30}(?:sitting|working|typing|coding|at (?:a )?desk)",
    "\\b(?:robot|android|cyborg)\\b[^.]{0,20}(?:coding|programming|typing|working)",
    "hacker in (?:a )?hood(?:ie|y)",
@@ -222,7 +243,9 @@
   "theme": "Dracula",
   "prep": "clear",
   "pause_after_command": "2s",
-  "hold_result": "3s"
+  "hold_result": "3s",
+  "setup_wait": "Wait+Line /[$#%>][ ]*$/",
+  "setup_wait_note": "Sintaxe do README do VHS em https://raw.githubusercontent.com/charmbracelet/vhs/main/README.md (branch main, commit ce3c02e8d90d4b59cd2489397c120e1e081997e8, lido em 03/12/2026): Wait+Line espera o regex na última linha e tem timeout padrão de 15s. O item de kb tool.vhs.wait ainda NÃO existe nesta base; precisa ser criado pelo integrador."
  },
  "capture": {
   "product-screenshot": {
@@ -233,6 +256,7 @@
     "Ajuste a janela: recorte só o painel relevante (não a janela inteira), amplie o texto da interface, feche notificações e abas pessoais.",
     "Capture/exporte em escala 2x (tela de alta densidade) para sobreviver à recompressão da rede.",
     "Cubra qualquer dado pessoal ou segredo com RETÂNGULO 100% OPACO: blur e mosaico podem ser revertidos; ao exportar PDF/TIFF, achate as camadas.",
+    "Se os dados da tela forem inventados, escreva 'dados fictícios' na legenda do post (ou na própria captura).",
     "Teste no tamanho de exibição: abra no celular ou reduza a janela a ~400-600 px; se precisar de zoom, refaça (de 1920 para 600 px um rótulo de 24 px vira ~7,5 px).",
     "Escreva o alt text (fato principal primeiro) e, se fizer sentido, ofereça o texto/código também como texto."
    ],
@@ -241,9 +265,12 @@
     "macOS": "Shift+Cmd+5 ou CleanShot X (só macOS)",
     "Linux": "a ferramenta de captura do seu ambiente (não verificado nesta pesquisa)"
    },
-   "checks": [
-    "Sem chaves/tokens, e-mails, URLs internas nem dados de clientes na imagem",
-    "Recorte não é apagamento: o bug aCropalypse (CVE-2023-28303, corrigido em março/2023) deixava recuperar o trecho cortado em capturas do Snipping Tool/Snip & Sketch antigos",
+    "checks": [
+     "Sem chaves/tokens, e-mails, URLs internas nem dados de clientes na imagem",
+     "Campos de Pix a cobrir com retângulo opaco em comprovantes/checkout: CPF/CNPJ, nome do pagador, chave Pix, endToEndId e o QR code (inclusive o 'copia e cola')",
+     "Cubra DATABASE_URL/DSN e strings de conexão (host, usuário, senha) em terminais, .env e painéis de banco; e-mails, telefones e nomes de pessoas reais também saem da imagem",
+     "Dados fictícios estão marcados na legenda ('dados fictícios') e nenhum dado real de cliente foi usado, nem parcialmente mascarado",
+     "Recorte não é apagamento: o bug aCropalypse (CVE-2023-28303, corrigido em março/2023) deixava recuperar o trecho cortado em capturas do Snipping Tool/Snip & Sketch antigos",
     "Proporção e peso conforme a rede: ad.py image-check",
     "Alt text escrito"
    ],
@@ -279,9 +306,10 @@
    "label": "Demo de terminal com VHS (.tape versionado)",
    "steps": [
     "Instale o VHS (brew/pacman/nix/scoop/Docker).",
-    "Gere o arquivo .tape: ad.py capture terminal-demo --commands 'cmd1; cmd2' --out demo.tape",
-    "Os comandos entre Hide e Show não entram no vídeo (use para preparar o ambiente).",
-    "Fonte grande: o exemplo oficial usa Set FontSize 46 num terminal de 1200x600; o gerador escala pela largura da rede.",
+    "Gere o arquivo .tape: ad.py capture terminal-demo --commands 'cmd1@3s; cmd2' --setup 'cargo install pgcrate' --out demo.tape",
+    "Os comandos de --setup rodam entre Hide e Show (não entram no vídeo) e o gerador espera o prompt voltar com Wait+Line.",
+    "A pausa depois de cada comando vem do data/assets.json (2s); --pause troca o padrão e o sufixo cmd@5s troca só naquele comando.",
+    "Fonte grande: o exemplo oficial usa Set FontSize 46 num terminal de 1200x600; o gerador escala pela largura da rede, e --size 1920x1080 fixa a fonte em 46 (~70 colunas).",
     "Renderize: vhs demo.tape (gera MP4 e GIF) e versione o .tape no Git."
    ],
    "tools": {
@@ -292,7 +320,8 @@
     "Resultado visível por tempo suficiente para ler"
    ],
    "caveats": [
-    "O tema, a velocidade de digitação e as pausas do arquivo gerado são padrões da skill; ajuste."
+    "O tema, a velocidade de digitação e as pausas do arquivo gerado são padrões da skill; ajuste.",
+    "O Wait do VHS tem timeout padrão de 15s (README, commit ce3c02e8d90d4b59cd2489397c120e1e081997e8, lido em 03/12/2026): instalações/compilações mais longas que isso devem rodar fora do .tape ou ser preparadas antes."
    ]
   },
   "code-screenshot": {
@@ -342,7 +371,9 @@
   "person-photo": {
    "label": "Foto da pessoa (fundador/dev) para o post",
    "steps": [
-    "Obtenha ANTES o consentimento escrito da pessoa, com a finalidade (posts e anúncios da empresa) — veja os avisos legais abaixo.",
+    "Defina de quem é a foto: se for a PRÓPRIA pessoa (o fundador/dev), o consentimento dela é implícito — só confirme o uso (posts e anúncios) e a legenda.",
+    "Se a foto é de TERCEIROS (cliente, colega, convidado, plateia), obtenha ANTES consentimento escrito e para finalidade determinada; guarde o registro do consentimento (LGPD art. 8º) — veja os avisos legais abaixo.",
+    "iPhone grava HEIC por padrão: exporte como JPEG antes de ad.py strip-gps (o strip-gps atual reescreve JPEG; HEIC/AVIF não é reescrito).",
     "Luz natural suave de janela (de frente para a janela, luzes do ambiente apagadas), fundo liso e limpo a ~1-1,2 m atrás, câmera traseira do celular (orientação de blogs de retrato, nível D).",
     "Câmera na altura dos olhos ou levemente acima; evite ângulo de baixo para cima; inclinar para baixo no máximo ~15°.",
     "Prefira enquadramento vertical 4:5 para o feed e uma foto real, levemente imperfeita, a uma imagem de banco ou gerada por IA.",
@@ -353,20 +384,35 @@
     "ad.py strip-gps": "remove EXIF/GPS/XMP/IPTC de JPEG preservando a orientação",
     "ExifTool": "remoção completa de metadados (a própria documentação ressalva que não é garantida para todos os formatos)"
    },
-   "checks": [
-    "Consentimento registrado por escrito",
-    "Sem GPS/EXIF",
+    "checks": [
+     "Para terceiros: consentimento registrado por escrito, com finalidade; para a própria pessoa: uso confirmado e registrado",
+     "HEIC convertido para JPEG antes de strip-gps",
+     "Sem GPS/EXIF",
     "Sem crianças sem consentimento específico dos pais/responsável",
     "Fundo sem dados sensíveis (telas, quadros, crachás)"
    ],
-   "legal": [
-    "LGPD: foto que identifica pessoa é dado pessoal; consentimento deve ser livre, informado, inequívoco e para finalidade determinada (art. 5, 7 I e 8; por escrito deve constar em cláusula destacada, art. 8 §1) e cabe ao controlador provar (art. 8 §2).",
-    "Imagem de criança exige consentimento específico e em destaque de pelo menos um dos pais/responsável (art. 14).",
-    "Direito de imagem: Constituição art. 5 X e Código Civil art. 20. Isto não é aconselhamento jurídico; consulte um advogado em caso de dúvida."
-   ],
-   "caveats": [
-    "Luz frontal vs lateral diverge entre fontes; o enquadramento 4:5 e a superioridade da foto real sobre imagem de IA NÃO têm estudo em feeds (só NN/g 2010, em sites)."
-   ]
+    "legal": [
+     {
+      "text": "LGPD: foto que identifica pessoa é dado pessoal; o consentimento deve ser livre, informado, inequívoco e para finalidade determinada (autorização genérica é nula).",
+      "kb": ["priv.lgpd.photo-personal-data", "priv.lgpd.consent-definition", "cmp.lgpd.art8-4-finalidade-determinada"]
+     },
+     {
+      "text": "LGPD art. 8º: o consentimento deve ser comprovável (por escrito, em cláusula destacada, ou por outro meio); o ônus da prova é do controlador.",
+      "kb": ["cmp.lgpd.art8-consentimento-forma-prova"]
+     },
+     {
+      "text": "Imagem de criança exige consentimento específico e em destaque de pelo menos um dos pais/responsável legal (LGPD art. 14).",
+      "kb": ["priv.lgpd.children-art14"]
+     },
+     {
+      "text": "Direito de imagem: Constituição art. 5º, X e Código Civil art. 20; em campanha, autorização (de preferência documentada). Isto não é aconselhamento jurídico; consulte um advogado em caso de dúvida.",
+      "kb": ["cmp.imagem.cf88-art5-x", "cmp.imagem.cc-art20"]
+     }
+    ],
+    "caveats": [
+     "Luz frontal vs lateral diverge entre fontes; o enquadramento 4:5 e a superioridade da foto real sobre imagem de IA NÃO têm estudo em feeds (só NN/g 2010, em sites).",
+     "Direito autoral do fotógrafo (quem clicou a foto): NÃO verificado nesta pesquisa — não afirme que a empresa pode reutilizar a foto; confirme a licença com quem fotografou."
+    ]
   },
   "whiteboard-photo": {
    "label": "Foto de quadro branco/bancada (bastidor real)",
