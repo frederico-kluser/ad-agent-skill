@@ -8,6 +8,9 @@
    "id": "fold",
    "title": "Teste da dobra (140 caracteres / 3 linhas)",
    "mode": "auto",
+   "platforms": [
+    "linkedin"
+   ],
    "rules": [
     "fold.blank_line",
     "fold.hook_cut",
@@ -32,7 +35,7 @@
   {
    "n": 3,
    "id": "anti-ai-five",
-   "title": "Filtro anti-IA: os 5 matadores",
+   "title": "Padrões de texto genérico (sinais fracos)",
    "mode": "auto",
    "rules": [
     "ai.negative_parallelism",

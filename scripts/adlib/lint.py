@@ -6,6 +6,7 @@ pesquisa possa corrigir números sem mexer no código."""
 from __future__ import annotations
 
 import re
+import unicodedata
 from dataclasses import dataclass, field
 from typing import Callable
 
@@ -15,6 +16,7 @@ from .errors import AdError
 
 SEVERITIES = ("error", "warn", "info")
 PLATFORM_KINDS = {"post", "title", "comment", "thread", "alt"}
+FOOTER = "Mede forma (limites, padrões, resíduos, segredos). Não verifica fatos, autoria nem detectores de IA."
 
 
 # --------------------------------------------------------------------------- modelos
@@ -174,7 +176,8 @@ def _compiled(lex: dict) -> dict:
     key = id(lex)
     if key in _CACHE:
         return _CACHE[key]
-    c = {"patterns": {}, "vocab": [], "closers": [], "bait": [], "chatbot": [], "superlatives": [], "secrets": [], "pii": []}
+    c = {"patterns": {}, "vocab": [], "closers": [], "bait": [], "chatbot": [], "superlatives": [], "secrets": [], "pii": [],
+         "hn_hype": []}
     for p in lex.get("patterns", []):
         c["patterns"].setdefault(p["rule"], []).append((p, re.compile(p["regex"], re.IGNORECASE)))
     for v in lex.get("vocab", []):
@@ -192,6 +195,8 @@ def _compiled(lex: dict) -> dict:
         c["secrets"].append((x, re.compile(x["regex"])))
     for x in lex.get("pii", []):
         c["pii"].append((x, re.compile(x["regex"])))
+    for rx in lex.get("hn_hype", []):
+        c["hn_hype"].append(re.compile(rx, re.IGNORECASE))
     _CACHE[key] = c
     return c
 
@@ -230,6 +235,20 @@ def _body_paragraphs(ctx: Ctx) -> list[str]:
 # --------------------------------------------------------------------------- 1. limites e dobra
 
 
+def _native_count(ctx: Ctx, text: str) -> tuple[int, str]:
+    """Contagem na unidade nativa da rede (a mesma que `r_limits` compara com o limite)."""
+    method = ctx.pcfg.get("text", {}).get("count_method", "chars")
+    if method == "threads":
+        return tu.threads_len(text), "unidades do Threads (emoji = bytes UTF-8)"
+    if method == "x_weighted":
+        return tu.x_weighted_len(text), "peso do X (URL = 23, emoji/CJK = 2)"
+    if method == "utf16":
+        return tu.utf16_len(text), "unidades UTF-16"
+    if method == "graphemes":
+        return tu.grapheme_len(text), "grafemas"
+    return len(text), "caracteres"
+
+
 @rule("limit.text", "limit.bytes", "limit.title")
 def r_limits(ctx: Ctx) -> list[Finding]:
     """Limites de texto por plataforma (post, título, bytes)."""
@@ -251,30 +270,15 @@ def r_limits(ctx: Ctx) -> list[Finding]:
         if len(parts) >= 2:
             mxp = t.get("max_chars")
             for i, p in enumerate(parts, 1):
-                n = tu.threads_len(p) if t.get("count_method") == "threads" else tu.grapheme_len(p) if t.get("count_method") == "graphemes" else len(p)
+                n, _label = _native_count(ctx, p)
                 if mxp and n > mxp:
                     out.append(Finding("limit.text", "error", f"Post {i} da thread com {n} unidades; o limite em {ctx.pcfg['name']} é {mxp} por post.", "Divida ou encurte esse post.", [p[:80]], src=src))
             return out
-    method = t.get("count_method", "chars")
+    n, label = _native_count(ctx, text)
     if ctx.premium and t.get("premium_max_chars"):
         mx = t["premium_max_chars"]
     else:
         mx = t.get("max_chars")
-    if method == "threads":
-        n = tu.threads_len(text)
-        label = "unidades do Threads (emoji = bytes UTF-8)"
-    elif method == "x_weighted":
-        n = tu.x_weighted_len(text)
-        label = "peso do X (URL = 23, emoji/CJK = 2)"
-    elif method == "utf16":
-        n = tu.utf16_len(text)
-        label = "unidades UTF-16"
-    elif method == "graphemes":
-        n = tu.grapheme_len(text)
-        label = "grafemas"
-    else:
-        n = len(text)
-        label = "caracteres"
     if mx and n > mx:
         out.append(Finding("limit.text", "error", f"Texto com {n} {label}; o limite em {ctx.pcfg['name']} é {mx}.",
                            "Corte ~30% das palavras supérfluas ou divida em thread/primeiro comentário.", src=src))
@@ -323,7 +327,7 @@ def r_hook(ctx: Ctx) -> list[Finding]:
     first = _first_sentence(ctx)
     first_line = next((l for l in ctx.lines if l.strip()), "")
     ff = kb.fold_text(first_line)
-    if first.strip().endswith("?") or first_line.strip().endswith("?"):
+    if first.strip().endswith("?"):
         out.append(Finding("hook.question", "warn", "Abre com pergunta: na comparação intra-criador da Flypost (observacional, só criadores B2B), as reações caíram ~17% no LinkedIn.",
                            "Abra com o fato, o número ou o veredito; guarde a pergunta para um fecho técnico específico.", [first_line[:120]], src=src))
     if re.match(r"\s*(opiniao (impopular|polemica)|unpopular opinion|hot take|controversial opinion|polemica:)", ff):
@@ -600,6 +604,9 @@ def _pattern_rule(ctx: Ctx, rule_id: str, severity: str, msg: str, fix: str, src
         return []
     sev = severity if strong else "info"
     note = "" if strong else " — heurística: extensão/tradução de padrão documentado em inglês; a frequência em português não foi validada"
+    if ctx.lang == "pt" and rule_id in ("ai.negative_parallelism", "ai.dramatic_closer"):
+        note += (" (padrão catalogado em inglês e traduzido; frequência em português não validada; "
+                 "kb: ai.wikipedia.pt-translation-not-frequency)")
     return [Finding(rule_id, sev, f"{msg} ({len(hits)}×){note}", fix, [tu.snippet(ctx.text, a, b) for a, b in hits[:4]], count=len(hits), src=src)]
 
 
@@ -772,6 +779,79 @@ def r_proof(ctx: Ctx) -> list[Finding]:
 # --------------------------------------------------------------------------- 5. segredos e privacidade
 
 
+_ZW_RE = re.compile(r"[\u200b-\u200f\u2060\ufeff]")
+_SECRET_PREFIX_RE = re.compile(
+    r"(?:sk-(?:or-v1-|proj-)?|gh[pousr]_|github_pat_|AKIA|ASIA|xox[baprs]-|AIza|tvly-|glpat-|hf_|"
+    r"[sr]k_(?:live|test)_|npm_|SG\.|eyJ|Bearer\s+)"
+)
+_PLACEHOLDER_RE = re.compile(r"[xX.*<>…\s_\-]+")
+
+
+def _secret_stream(s: str) -> tuple[str, list[tuple[int, int]]]:
+    """Cópia do texto SÓ para detectar segredos: NFKC, sem zero-width, %2D/%5F decodificados e quebras
+    de linha unidas. Devolve `(texto, mapa)` com o intervalo do original para cada caractere detectável."""
+    out: list[str] = []
+    spans: list[tuple[int, int]] = []
+    i, n = 0, len(s)
+    while i < n:
+        ch = s[i]
+        if ch in "\r\n":
+            while out and out[-1].isspace():
+                out.pop()
+                spans.pop()
+            i += 1
+            while i < n and s[i] in " \t\r\n":
+                i += 1
+            continue
+        if _ZW_RE.match(ch):
+            i += 1
+            continue
+        pct = s[i:i + 3]
+        if pct in ("%2D", "%2d", "%5F", "%5f"):
+            out.append("-" if pct[1] == "2" else "_")
+            spans.append((i, i + 3))
+            i += 3
+            continue
+        for c in unicodedata.normalize("NFKC", ch):
+            out.append(c)
+            spans.append((i, i + 1))
+        i += 1
+    return "".join(out), spans
+
+
+def _is_placeholder_secret(value: str) -> bool:
+    """`sk-or-v1-xxxxxxxx`, `API_KEY=<sua-chave>` ou `token=***`: valor só com x, ., *, <> ou … não é segredo."""
+    tail = _SECRET_PREFIX_RE.sub("", value, count=1)
+    tail = re.split(r"[:=]", tail)[-1].strip().strip("\"'")
+    return bool(tail) and _PLACEHOLDER_RE.fullmatch(tail) is not None
+
+
+def _secret_hits(lex: dict, text: str) -> list[tuple[str, int, int, bool]]:
+    """Segredos em `(nome, início, fim, exato)`; `exato` diz se o trecho do original é igual ao detectado."""
+    comp = _compiled(lex)
+    stream, spans = _secret_stream(text or "")
+    if not stream:
+        return []
+    hits: list[tuple[str, int, int, bool]] = []
+    for x, rx in comp["secrets"]:
+        for m in rx.finditer(stream):
+            if not m.group(0) or _is_placeholder_secret(m.group(0)):
+                continue
+            a, b = spans[m.start()][0], spans[m.end() - 1][1]
+            hits.append((x["name"], a, b, (text or "")[a:b] == m.group(0)))
+    return hits
+
+
+def _line_block(s: str, start: int, end: int) -> tuple[int, int]:
+    """Linha inteira que contém o trecho e a linha seguinte (detecção só possível no texto normalizado)."""
+    a = s.rfind("\n", 0, start) + 1
+    b = s.find("\n", end)
+    if b < 0:
+        return a, len(s)
+    nxt = s.find("\n", b + 1)
+    return a, len(s) if nxt < 0 else nxt
+
+
 def _mask(s: str) -> str:
     return tu.mask_secret(s)
 
@@ -794,9 +874,8 @@ def r_secrets(ctx: Ctx) -> list[Finding]:
     out: list[Finding] = []
     comp = _compiled(ctx.lex)
     ev = []
-    for x, rx in comp["secrets"]:
-        for m in rx.finditer(ctx.text):
-            ev.append(f"{x['name']}: {_mask(m.group(0))}")
+    for name, a, b, exact in _secret_hits(ctx.lex, ctx.text):
+        ev.append(f"{name}: {_mask(ctx.text[a:b]) if exact else '[segredo mascarado]'}")
     if ev:
         out.append(Finding("secrets.leak", "error", f"Possível segredo no texto ({len(ev)}): chave/token/credencial.",
                            "Remova ANTES de publicar e revogue/rotacione a credencial se ela já saiu da sua máquina.", ev[:4], count=len(ev), src=[]))
@@ -884,6 +963,18 @@ def r_hn(ctx: Ctx) -> list[Finding]:
             out.append(Finding("hn.body", "info", f"{npar} parágrafos: no HN prefira 2–4 parágrafos de prosa corrida.", "", src=src))
         if re.search(r"^\s*(#{1,6}\s|[-*•]\s)", ctx.text, re.MULTILINE):
             out.append(Finding("hn.body", "warn", "Cabeçalhos/listas com marcadores soam corporativos e o HN não renderiza Markdown.", "Escreva em prosa corrida.", src=src))
+        if ctx.kind in ("post", "comment"):
+            emojis = [c for c in ctx.text if tu._is_pict(c) and ord(c) > 0x2000]
+            if emojis:
+                out.append(Finding("hn.body", "warn", f"{len(emojis)} emoji(s) no texto: no HN emoji soa a marketing e os leitores desconfiam.",
+                                   "Remova os emojis; o texto tem de se sustentar sozinho.", ["".join(emojis[:8])], count=len(emojis), src=src))
+            comp = _compiled(ctx.lex)
+            for rx in comp["hn_hype"]:
+                m = rx.search(ctx.folded)
+                if m:
+                    out.append(Finding("hn.body", "warn", f"Frase de hype no texto ('{ctx.text[m.start():m.end()]}'): o HN valoriza descrição seca e fatos mensuráveis, não superlativo.",
+                                       "Diga o que o projeto faz e qual problema resolve, com número medido.", [tu.snippet(ctx.text, m.start(), m.end())], src=src))
+                    break
     return out
 
 
@@ -931,6 +1022,16 @@ def r_alt(ctx: Ctx) -> list[Finding]:
 # --------------------------------------------------------------------------- 7. blueprints (estrutura)
 
 
+def _small_sample_ok(spec: dict, folded: str) -> bool:
+    """Aceita mín/mediana/máx. quando o texto declara poucas execuções (n < max_n) e não promete percentis."""
+    accept = spec.get("regex")
+    sample = spec.get("sample_regex")
+    if not accept or not sample or not re.search(accept, folded):
+        return False
+    limit = spec.get("max_n", 30)
+    return any(int(n) < limit for n in re.findall(sample, folded) if str(n).isdigit())
+
+
 @rule("blueprint.missing")
 def r_blueprint(ctx: Ctx) -> list[Finding]:
     """Checa os elementos obrigatórios do blueprint pedido (data/blueprints.json)."""
@@ -949,6 +1050,8 @@ def r_blueprint(ctx: Ctx) -> list[Finding]:
         hay = kb.fold_text(ctx.text[: el.get("chars", 140)]) if el.get("where") == "first_chars" else ctx.folded
         found = bool(rx.search(hay)) if rx else True
         ok = (not found) if el.get("mode") == "absent" else found
+        if not ok and el.get("small_sample") and _small_sample_ok(el["small_sample"], ctx.folded):
+            ok = True
         if not ok:
             out.append(Finding(f"blueprint.{ctx.blueprint}.{el['id']}", el.get("severity", "warn"), f"[{bp['name']}] falta: {el['label']}.", el.get("hint", ""), src=src))
     return out
@@ -957,8 +1060,8 @@ def r_blueprint(ctx: Ctx) -> list[Finding]:
 # --------------------------------------------------------------------------- orquestração
 
 
-def _checklist_items() -> list[tuple[int, str, list[str], str]]:
-    return [(i["n"], i["title"], i["rules"], i["mode"]) for i in kb.load("checklist")["items"]]
+def _checklist_items() -> list[tuple[int, str, list[str], str, list[str]]]:
+    return [(i["n"], i["title"], i["rules"], i["mode"], i.get("platforms") or []) for i in kb.load("checklist")["items"]]
 
 
 def _build_ctx(text: str, platform: str, kind: str, lang: str, premium: bool, blueprint: str | None) -> Ctx:
@@ -994,6 +1097,16 @@ def _scrub(d: dict, redact: Callable[[str], str]) -> dict:
     return d
 
 
+def _native_limit(ctx: Ctx) -> int | None:
+    """Limite que a contagem nativa compara: título usa o limite de título; X Premium usa o limite premium."""
+    t = ctx.pcfg.get("text", {})
+    if ctx.kind == "title":
+        return t.get("title_max_chars")
+    if ctx.premium and t.get("premium_max_chars"):
+        return t["premium_max_chars"]
+    return t.get("max_chars")
+
+
 RULE_META.setdefault("ai.accumulation", {"fn": "_accumulation", "doc": RULE_SUMMARY["ai.accumulation"]})
 RULE_META.setdefault("blueprint.*", {"fn": "r_blueprint", "doc": "Elementos obrigatórios do molde pedido com --blueprint (data/blueprints.json)"})
 
@@ -1023,8 +1136,8 @@ def _accumulation(findings: list[Finding], ctx: Ctx) -> list[Finding]:
     if n < ctx.th.get("ai_accumulation_warn", 2):
         return []
     sev = "error" if n >= ctx.th.get("ai_accumulation_error", 3) else "warn"
-    return [Finding("ai.accumulation", sev, f"Acúmulo de sinais de texto de IA: {n} famílias independentes ({', '.join(fam)}). Cada sinal é fraco sozinho; juntos pesam: leitores frequentes de LLM detectaram texto de IA com 92,7% de verdadeiros positivos e 3,3% de falsos positivos em artigos longos (ACL 2025), "
-                    "e posts 'majoritariamente IA' tiveram ≈24% menos reações que os do mesmo criador (Flypost, observacional; não prova que o LinkedIn puna).",
+    return [Finding("ai.accumulation", sev, f"Acúmulo de sinais de texto de IA: {n} famílias independentes ({', '.join(fam)}). Cada sinal é fraco sozinho; juntos pesam: leitores frequentes de LLM detectaram texto de IA com 92,7% de verdadeiros positivos e 3,3% de falsos positivos em artigos longos (ACL 2025; estudos em inglês; leitores não especialistas ficaram perto do acaso), "
+                    "e posts 'majoritariamente IA' tiveram ≈24% menos reações (Flypost, observacional) na comparação intra-criador; não prova que o LinkedIn puna.",
                     "Reescreva à mão a partir dos seus fatos (erro real, número, decisão), com verbos simples; não 'humanize' com truques.", fam[:6], count=n,
                     src=["acl2025-human-detectors", "flypost-linkedin-study"])]
 
@@ -1036,17 +1149,41 @@ def redact_text(s: str) -> str:
 
 def find_secret_names(text: str) -> list[str]:
     """Nomes dos tipos de segredo encontrados em `text` (sem devolver o valor)."""
-    comp = _compiled(kb.load("lexicon"))
-    return sorted({x["name"] for x, rx in comp["secrets"] if rx.search(text or "")})
+    return sorted({name for name, _a, _b, _exact in _secret_hits(kb.load("lexicon"), text or "")})
 
 
 def _redactor(lex: dict) -> Callable[[str], str]:
-    comp = _compiled(lex)
-
     def red(s: str) -> str:
-        for _x, rx in comp["secrets"]:
-            s = rx.sub(lambda m: tu.mask_secret(m.group(0)), s)
-        return s
+        if not s:
+            return s
+        hits = _secret_hits(lex, s)
+        if not hits:
+            return s
+        intervals: list[tuple[int, int, str]] = []
+        for _name, a, b, exact in hits:
+            if exact:
+                intervals.append((a, b, "span"))
+            else:
+                # só a cópia normalizada casa (linha quebrada, zero-width, %2D…): mascare a linha e a seguinte
+                la, lb = _line_block(s, a, b)
+                intervals.append((la, lb, "block"))
+        intervals.sort()
+        merged: list[tuple[int, int, str]] = []
+        for a, b, kind in intervals:
+            if merged and a <= merged[-1][1]:
+                pa, pb, pkind = merged[-1]
+                merged[-1] = (pa, max(pb, b), "block" if "block" in (pkind, kind) else "span")
+            else:
+                merged.append((a, b, kind))
+        parts: list[str] = []
+        pos = 0
+        for a, b, kind in merged:
+            if a > pos:
+                parts.append(s[pos:a])
+            parts.append("[segredo mascarado]" if kind == "block" else tu.mask_secret(s[a:b]))
+            pos = max(pos, b)
+        parts.append(s[pos:])
+        return "".join(parts)
 
     return red
 
@@ -1058,6 +1195,9 @@ def lint_text(text: str, platform: str = "linkedin", kind: str = "post", lang: s
     findings: list[Finding] = []
     for _rid, fn in RULES:
         findings.extend(fn(ctx))
+    # Escopo por plataforma: regras medidas numa rede não valem nas outras (data/lint_config.json → rule_scope).
+    scope = ctx.cfg.get("rule_scope", {})
+    findings = [f for f in findings if not (f.id in scope and ctx.platform not in scope[f.id])]
     findings.extend(_accumulation(findings, ctx))
     for f in findings:
         f.grade = f.grade or GRADES.get(f.id, "")
@@ -1067,7 +1207,10 @@ def lint_text(text: str, platform: str = "linkedin", kind: str = "post", lang: s
     verdict = "reprovado" if counts["error"] else "ajustar" if counts["warn"] else "aprovado"
     ids = {f.id for f in findings}
     checklist = []
-    for n, title, rule_ids, mode in _checklist_items():
+    for n, title, rule_ids, mode, platforms in _checklist_items():
+        if platforms and ctx.platform not in platforms:
+            checklist.append({"n": n, "title": title, "status": "n/a", "rules": [], "mode": mode})
+            continue
         failed = sorted(i for i in ids if any(i == r or i.startswith(r + ".") for r in rule_ids) and any(f.id == i and f.severity in ("error", "warn") for f in findings))
         if mode == "manual":
             status = "manual"
@@ -1080,14 +1223,26 @@ def lint_text(text: str, platform: str = "linkedin", kind: str = "post", lang: s
         checklist.append({"n": n, "title": title, "status": status, "rules": failed, "mode": mode})
     stats = tu.sentence_stats(ctx.sentences)
     stats.pop("lengths", None)
+    if ctx.kind == "thread":
+        parts = _split_thread(ctx.text)
+        out_native = {
+            "label": _native_count(ctx, "")[1],
+            "posts": [{"post": i, "count": _native_count(ctx, p)[0], "limit": ctx.pcfg.get("text", {}).get("max_chars")}
+                      for i, p in enumerate(parts, 1)],
+        }
+    else:
+        n, label = _native_count(ctx, ctx.text)
+        out_native = {"count": n, "limit": _native_limit(ctx), "label": label}
     out = {
         "platform": ctx.platform,
         "kind": ctx.kind,
         "lang": ctx.lang,
+        "footer": FOOTER,
         "verdict": verdict,
         "counts": counts,
         "findings": [_scrub(f.to_dict(), redact) for f in findings],
         "checklist": checklist,
+        "native": out_native,
         "stats": {
             "chars": len(ctx.text),
             "utf16": tu.utf16_len(ctx.text),
@@ -1102,5 +1257,7 @@ def lint_text(text: str, platform: str = "linkedin", kind: str = "post", lang: s
     if ctx.platform == "linkedin" and ctx.kind in ("post", "thread") and ctx.pcfg.get("fold"):
         f = ctx.pcfg["fold"]
         pv = tu.fold_preview(ctx.text, f["mobile_chars"], f["desktop_chars"], f["lines"])
-        out["fold"] = {"mobile": redact(pv["mobile_text"]), "desktop": redact(pv["desktop_text"]), "first_lines": [redact(x) for x in pv["first_lines"]]}
+        # redija as linhas JUNTAS: um segredo quebrado em duas linhas só é detectável no texto normalizado
+        out["fold"] = {"mobile": redact(pv["mobile_text"]), "desktop": redact(pv["desktop_text"]),
+                       "first_lines": redact("\n".join(pv["first_lines"])).split("\n")}
     return out

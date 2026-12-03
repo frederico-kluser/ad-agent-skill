@@ -1906,34 +1906,51 @@
   "\\b\\d{1,2}:\\d{2}\\b",
   "\\b(?:antes|depois|before|after)\\b[^.\\n]{0,40}\\d"
  ],
+ "hn_hype": [
+  "check it out",
+  "game[- ]?chang\\w*",
+  "game changer",
+  "paradigm shift",
+  "revolutioni[sz]\\w*",
+  "disrupt\\w*",
+  "next[- ]gen\\w*",
+  "world'?s (?:first|best|fastest)",
+  "you won'?t believe",
+  "mind[- ]?blow\\w*",
+  "supercharg\\w*",
+  "unlock\\w*",
+  "seamless\\w*",
+  "effortless\\w*",
+  "10x"
+ ],
  "secrets": [
   {
    "name": "OpenAI/OpenRouter key",
-   "regex": "\\bsk-(?:or-v1-|proj-)?[A-Za-z0-9_-]{20,}"
+   "regex": "sk-(?:or-v1-|proj-)?[A-Za-z0-9_-]{20,}"
   },
   {
    "name": "GitHub token",
-   "regex": "\\bgh[pousr]_[A-Za-z0-9]{30,}"
+   "regex": "gh[pousr]_[A-Za-z0-9]{30,}"
   },
   {
    "name": "GitHub fine-grained token",
-   "regex": "\\bgithub_pat_[A-Za-z0-9_]{30,}"
+   "regex": "github_pat_[A-Za-z0-9_]{30,}"
   },
   {
    "name": "AWS access key",
-   "regex": "\\bAKIA[0-9A-Z]{16}\\b"
+   "regex": "AKIA[0-9A-Z]{16}\\b"
   },
   {
    "name": "Slack token",
-   "regex": "\\bxox[baprs]-[A-Za-z0-9-]{10,}"
+   "regex": "xox[baprs]-[A-Za-z0-9-]{10,}"
   },
   {
    "name": "Google API key",
-   "regex": "\\bAIza[0-9A-Za-z_-]{35}\\b"
+   "regex": "AIza[0-9A-Za-z_-]{35}\\b"
   },
   {
    "name": "Tavily key",
-   "regex": "\\btvly-[A-Za-z0-9]{20,}"
+   "regex": "tvly-[A-Za-z0-9]{20,}"
   },
   {
    "name": "Private key block",
@@ -1941,11 +1958,11 @@
   },
   {
    "name": "JWT",
-   "regex": "\\beyJ[A-Za-z0-9_-]{10,}\\.eyJ[A-Za-z0-9_-]{10,}\\.[A-Za-z0-9_-]{10,}"
+   "regex": "eyJ[A-Za-z0-9_-]{10,}\\.eyJ[A-Za-z0-9_-]{10,}\\.[A-Za-z0-9_-]{10,}"
   },
   {
    "name": "Bearer token",
-   "regex": "\\bBearer\\s+[A-Za-z0-9._~+/-]{24,}"
+   "regex": "Bearer\\s+[A-Za-z0-9._~+/-]{24,}"
   },
   {
    "name": "password literal",
@@ -1957,31 +1974,35 @@
   },
   {
    "name": "GitLab token",
-   "regex": "\\bglpat-[A-Za-z0-9_-]{16,}"
+   "regex": "glpat-[A-Za-z0-9_-]{16,}"
   },
   {
    "name": "Hugging Face token",
-   "regex": "\\bhf_[A-Za-z0-9]{30,}"
+   "regex": "hf_[A-Za-z0-9]{30,}"
   },
   {
    "name": "Stripe key",
-   "regex": "\\b[sr]k_(?:live|test)_[A-Za-z0-9]{16,}"
+   "regex": "[sr]k_(?:live|test)_[A-Za-z0-9]{16,}"
   },
   {
    "name": "npm token",
-   "regex": "\\bnpm_[A-Za-z0-9]{30,}"
+   "regex": "npm_[A-Za-z0-9]{30,}"
   },
   {
    "name": "AWS temporary key",
-   "regex": "\\bASIA[0-9A-Z]{16}\\b"
+   "regex": "ASIA[0-9A-Z]{16}\\b"
   },
   {
    "name": "SendGrid key",
-   "regex": "\\bSG\\.[A-Za-z0-9_-]{16,}\\.[A-Za-z0-9_-]{16,}"
+   "regex": "SG\\.[A-Za-z0-9_-]{16,}\\.[A-Za-z0-9_-]{16,}"
   },
   {
    "name": "chave/segredo em atribuição",
    "regex": "(?i)\\b(?:api[_-]?key|access[_-]?token|auth[_-]?token|client[_-]?secret|secret[_-]?key|private[_-]?key)\\s*[:=]\\s*[\\\"']?(?![.xX*<{$%\\-]{4,})[A-Za-z0-9_\\-/+=]{20,}"
+  },
+  {
+   "name": "hex longo em atribuição",
+   "regex": "(?i)(?<![A-Za-z0-9])(?:api[_-]?key|access[_-]?token|auth[_-]?token|client[_-]?secret|secret[_-]?key|private[_-]?key|key|token|secret|password|senha|passwd)\\s*[:=]\\s*[\\\"']?[0-9a-f]{40,}"
   }
  ],
  "pii": [
