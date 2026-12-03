@@ -243,7 +243,9 @@
   "theme": "Dracula",
   "prep": "clear",
   "pause_after_command": "2s",
-  "hold_result": "3s"
+  "hold_result": "3s",
+  "setup_wait": "Wait+Line /[$#%>][ ]*$/",
+  "setup_wait_note": "Sintaxe do README do VHS em https://raw.githubusercontent.com/charmbracelet/vhs/main/README.md (branch main, commit ce3c02e8d90d4b59cd2489397c120e1e081997e8, lido em 03/12/2026): Wait+Line espera o regex na última linha e tem timeout padrão de 15s. O item de kb tool.vhs.wait ainda NÃO existe nesta base; precisa ser criado pelo integrador."
  },
  "capture": {
   "product-screenshot": {
@@ -300,9 +302,10 @@
    "label": "Demo de terminal com VHS (.tape versionado)",
    "steps": [
     "Instale o VHS (brew/pacman/nix/scoop/Docker).",
-    "Gere o arquivo .tape: ad.py capture terminal-demo --commands 'cmd1; cmd2' --out demo.tape",
-    "Os comandos entre Hide e Show não entram no vídeo (use para preparar o ambiente).",
-    "Fonte grande: o exemplo oficial usa Set FontSize 46 num terminal de 1200x600; o gerador escala pela largura da rede.",
+    "Gere o arquivo .tape: ad.py capture terminal-demo --commands 'cmd1@3s; cmd2' --setup 'cargo install pgcrate' --out demo.tape",
+    "Os comandos de --setup rodam entre Hide e Show (não entram no vídeo) e o gerador espera o prompt voltar com Wait+Line.",
+    "A pausa depois de cada comando vem do data/assets.json (2s); --pause troca o padrão e o sufixo cmd@5s troca só naquele comando.",
+    "Fonte grande: o exemplo oficial usa Set FontSize 46 num terminal de 1200x600; o gerador escala pela largura da rede, e --size 1920x1080 fixa a fonte em 46 (~70 colunas).",
     "Renderize: vhs demo.tape (gera MP4 e GIF) e versione o .tape no Git."
    ],
    "tools": {
@@ -313,7 +316,8 @@
     "Resultado visível por tempo suficiente para ler"
    ],
    "caveats": [
-    "O tema, a velocidade de digitação e as pausas do arquivo gerado são padrões da skill; ajuste."
+    "O tema, a velocidade de digitação e as pausas do arquivo gerado são padrões da skill; ajuste.",
+    "O Wait do VHS tem timeout padrão de 15s (README, commit ce3c02e8d90d4b59cd2489397c120e1e081997e8, lido em 03/12/2026): instalações/compilações mais longas que isso devem rodar fora do .tape ou ser preparadas antes."
    ]
   },
   "code-screenshot": {

@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import os
 import re
+import sys
 from typing import Any
 
 from . import kb
@@ -212,21 +213,78 @@ def run_cli(a: Any) -> int:
 
 # --------------------------------------------------------------------------- captura real
 
+# Sintaxe do .tape conferida no README oficial do VHS (branch main,
+# commit ce3c02e8d90d4b59cd2489397c120e1e081997e8), lido em 03/12/2026 em
+# https://raw.githubusercontent.com/charmbracelet/vhs/main/README.md:
+# Output/Require/Set no topo; Type/Enter/Sleep; Hide/Show; Wait+Line /regex/
+# (espera o regex na última linha; timeout padrão de 15 s).
+# O item de kb `tool.vhs.wait` NÃO existe nesta base: precisa ser criado pelo integrador.
+VHS_README = "https://raw.githubusercontent.com/charmbracelet/vhs/main/README.md"
+VHS_COMMIT = "ce3c02e8d90d4b59cd2489397c120e1e081997e8"
+TAPE_COLUMNS_MIN = 70  # abaixo disso um comando longo quebra a linha no vídeo
+HEAVY_COMMANDS = ("install", "build", "compile", "cargo", "npm i", "pip install", "docker")
+_TIME_RE = re.compile(r"^\d+(?:\.\d+)?(?:ms|s)$")
+_COMMAND_PAUSE_RE = re.compile(r"^(.*\S)@(\d+(?:\.\d+)?(?:ms|s))$")
 
-def _tape(name: str, commands: list[str], platform: str, title: str | None) -> str:
-    cfg = kb.load(ASSETS)["tape"]
+
+def _time_value(value: str | None, flag: str) -> str:
+    text = (value or "").strip()
+    if not _TIME_RE.fullmatch(text):
+        raise AdError(f"{flag} inválido: {text or '(vazio)'}", hint="use milissegundos ou segundos, ex.: 3s ou 500ms")
+    return text
+
+
+def _split_command_pause(command: str) -> tuple[str, str | None]:
+    """`cmd@5s` -> ('cmd', '5s'); o sufixo só vale quando é um tempo (e-mail/URL com @ ficam intactos)."""
+    m = _COMMAND_PAUSE_RE.fullmatch(command.strip())
+    if m:
+        return m.group(1).strip(), m.group(2)
+    return command.strip(), None
+
+
+def _parse_size(value: str | None) -> tuple[int, int]:
+    m = re.fullmatch(r"(\d{3,4})x(\d{3,4})", (value or "").strip().lower())
+    if not m:
+        raise AdError(f"--size inválido: {value}", hint="use LARGURAxALTURA em pixels, ex.: 1920x1080")
+    return int(m.group(1)), int(m.group(2))
+
+
+def _tape_geometry(size: tuple[int, int] | None, platform: str, cfg: dict) -> tuple[int, int, int]:
+    """(largura, altura, fonte): no padrão a fonte escala do exemplo oficial (46 px @ 1200 px) pela largura da rede."""
+    if size:
+        return size[0], size[1], int(cfg["font_at_1200"])
     ratio = _ratio_for(platform)
     w, h = (int(x) for x in ratio["size"].split("x"))
-    # o vídeo do terminal usa a largura da plataforma; a fonte escala a partir do exemplo oficial (1200 px de largura)
-    font = max(24, round(cfg["font_at_1200"] * w / 1200))
+    return w, h, max(24, round(cfg["font_at_1200"] * w / 1200))
+
+
+def _tape_escape(command: str) -> str:
+    return command.replace("\\", "\\\\").replace('"', '\\"')
+
+
+def _tape(name: str, commands: list[str], platform: str, title: str | None, setup: list[str] | None = None,
+          pause: str | None = None, size: tuple[int, int] | None = None) -> str:
+    """Gera o .tape do VHS (v2): preparação escondida com Wait, pausa por comando (`cmd@5s`) e tamanho explícito.
+
+    Sintaxe validada no README do VHS (VHS_README, commit VHS_COMMIT, acesso 03/12/2026): `Hide`/`Show`,
+    `Type`/`Enter`/`Sleep` e `Wait+Line /regex/`. Atenção: o `Wait` tem timeout padrão de 15 s; builds mais
+    longos que isso devem rodar fora do tape. O item de kb `tool.vhs.wait` ainda precisa ser criado.
+    """
+    cfg = kb.load(ASSETS)["tape"]
+    default_pause = _time_value(pause or cfg["pause_after_command"], "--pause")
+    w, h, font = _tape_geometry(size, platform, cfg)
     L = [f"# {title or name}: gerado por ad.py capture terminal-demo (revise antes de usar)",
          f"Output {name}.mp4", f"Output {name}.gif",
          f"Set FontSize {font}", f"Set Width {w}", f"Set Height {h}", f"Set Padding {cfg['padding']}",
          f"Set TypingSpeed {cfg['typing_speed']}", f'Set Theme "{cfg["theme"]}"', "",
-         "Hide", f'Type "{cfg["prep"]}"', "Enter", "Show", "Sleep 500ms", ""]
-    for c in commands:
-        esc = c.replace("\\", "\\\\").replace('"', '\\"')
-        L += [f'Type "{esc}"', "Enter", f"Sleep {cfg['pause_after_command']}"]
+         "Hide", f'Type "{cfg["prep"]}"', "Enter"]
+    for raw in setup or []:
+        cmd, custom = _split_command_pause(raw)
+        L += [f'Type "{_tape_escape(cmd)}"', "Enter", f"Sleep {custom}" if custom else cfg["setup_wait"]]
+    L += ["Show", "Sleep 500ms", ""]
+    for raw in commands:
+        cmd, custom = _split_command_pause(raw)
+        L += [f'Type "{_tape_escape(cmd)}"', "Enter", f"Sleep {custom or default_pause}"]
     L += ["", f"Sleep {cfg['hold_result']}"]
     return "\n".join(L) + "\n"
 
@@ -244,18 +302,40 @@ def run_capture_cli(a: Any) -> int:
     g = dict(guides[a.kind])
     if a.platform:
         _ratio_for(a.platform)  # valida a plataforma (erro claro se desconhecida)
-    if a.kind == "terminal-demo" and a.commands:
-        cmds = [c.strip() for c in a.commands.split(";") if c.strip()]
+    setup_raw = getattr(a, "setup", None)
+    pause_raw = getattr(a, "pause", None)
+    size_raw = getattr(a, "size", None)
+    if a.kind != "terminal-demo" and any((setup_raw, pause_raw, size_raw)):
+        raise AdError("--setup, --pause e --size só valem para terminal-demo", hint="remova as opções ou use: ad.py capture terminal-demo --commands '...'")
+    if a.kind == "terminal-demo" and (a.commands or setup_raw):
+        cmds = [c.strip() for c in (a.commands or "").split(";") if c.strip()]
+        setup = [c.strip() for c in (setup_raw or "").split(";") if c.strip()]
+        if setup_raw and not setup:
+            raise AdError("--setup não contém nenhum comando", hint="separe os comandos com ponto e vírgula, ex.: --setup 'cargo install pgcrate'")
+        if setup and not cmds:
+            raise AdError("--setup sem --commands: o .tape ficaria só com a preparação escondida", hint="passe os comandos visíveis em --commands")
         from . import lint as _lint
 
-        leaked = _lint.find_secret_names(a.commands)
+        leaked = _lint.find_secret_names((a.commands or "") + ";" + (setup_raw or ""))
         if leaked:
             raise AdError("os comandos contêm uma credencial (" + ", ".join(leaked[:2]) + "): o .tape iria para o git e para o vídeo", hint="use uma variável de ambiente já exportada (ex.: $OPENROUTER_API_KEY) em vez do valor")
         if not cmds:
             raise AdError("--commands não contém nenhum comando", hint="separe os comandos com ponto e vírgula, ex.: --commands 'git clone URL; ./run --bench'")
+        pause = _time_value(pause_raw, "--pause") if pause_raw else None
+        size = _parse_size(size_raw) if size_raw else None
+        for raw in cmds:
+            plain, _custom = _split_command_pause(raw)
+            heavy = [token for token in HEAVY_COMMANDS if token in plain.lower()]
+            if heavy:
+                print(f"AVISO: o comando '{plain[:60]}' parece instalar/compilar ({heavy[0]}); mova para --setup "
+                      "(entre Hide e Show) para não ser digitado com o build rodando.", file=sys.stderr)
+        cfg = kb.load(ASSETS)["tape"]
+        w, h, font = _tape_geometry(size, a.platform, cfg)
         name = os.path.splitext(os.path.basename(a.out))[0] if a.out else "demo"
-        tape = _tape(name, cmds, a.platform, a.title)
+        tape = _tape(name, cmds, a.platform, a.title, setup=setup, pause=pause, size=size)
         g["tape"] = tape
+        g["terminal"] = {"width": w, "height": h, "font": font, "columns": round(w / (font * 0.6)),
+                         "columns_min": TAPE_COLUMNS_MIN}
         if a.out:
             out_dir = os.path.dirname(os.path.abspath(a.out))
             os.makedirs(out_dir, exist_ok=True)
@@ -283,6 +363,13 @@ def run_capture_cli(a: Any) -> int:
             L.append("O que NÃO está verificado:")
             L += [f"  ? {c}" for c in x["caveats"]]
         if x.get("tape"):
+            terminal = x.get("terminal")
+            if terminal:
+                L.append("")
+                L.append(f"Terminal: {terminal['width']}×{terminal['height']} px · fonte {terminal['font']} px ≈ {terminal['columns']} colunas")
+                if terminal["columns"] < terminal["columns_min"]:
+                    L.append(f"  AVISO: ~{terminal['columns']} colunas (< {terminal['columns_min']}): comandos longos quebram a linha no vídeo; "
+                             "encurte os comandos ou use --size 1920x1080 (≈70 colunas com a fonte padrão).")
             L.append("")
             L.append("Arquivo .tape gerado" + (f" em {x['tape_path']}" if x.get("tape_path") else "") + " (rode: vhs " + (os.path.basename(x.get("tape_path", "demo.tape"))) + "):")
             L.append(x["tape"])

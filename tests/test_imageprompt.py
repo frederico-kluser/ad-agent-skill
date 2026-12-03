@@ -225,6 +225,85 @@ class CaptureTests(unittest.TestCase):
             imageprompt.run_capture_cli(SimpleNamespace(kind="holograma", platform="linkedin", commands=None, title=None, out=None, json=False))
 
 
+class TapeV2Tests(unittest.TestCase):
+    """T25: .tape v2 — preparação escondida com Wait, pausa por comando (`cmd@5s`), --pause e --size."""
+
+    def terminal(self, **kw):
+        base = dict(kind="terminal-demo", platform="linkedin", commands="pgcrate demo", title="Demo", out=None, json=False,
+                    setup=None, pause=None, size=None)
+        base.update(kw)
+        return SimpleNamespace(**base)
+
+    def test_setup_runs_between_hide_and_show_and_waits_for_the_prompt(self):
+        tape = imageprompt._tape("demo", ["pgcrate demo"], "linkedin", "t", setup=["cargo install pgcrate"], pause="3s")
+        self.assertLess(tape.index("Hide"), tape.index("cargo install pgcrate"))
+        self.assertLess(tape.index("cargo install pgcrate"), tape.index("Show"))
+        self.assertLess(tape.index("Show"), tape.index("pgcrate demo"))
+        self.assertIn("Wait+Line /[$#%>][ ]*$/", tape)  # sintaxe do README do VHS (ver VHS_README/VHS_COMMIT)
+        self.assertIn("Sleep 3s", tape)
+
+    def test_setup_command_can_have_its_own_sleep(self):
+        tape = imageprompt._tape("demo", ["run"], "linkedin", "t", setup=["cargo install pgcrate@120s"])
+        self.assertIn("Sleep 120s", tape)
+        self.assertNotIn("Wait+Line", tape)
+
+    def test_per_command_pause_suffix_and_e_mail_is_not_a_pause(self):
+        self.assertEqual(imageprompt._split_command_pause("pgcrate demo@5s"), ("pgcrate demo", "5s"))
+        self.assertEqual(imageprompt._split_command_pause("ssh dev@example.com"), ("ssh dev@example.com", None))
+        tape = imageprompt._tape("demo", ["a@5s", "b"], "linkedin", "t")
+        self.assertIn('Type "a"\nEnter\nSleep 5s', tape)
+        self.assertIn('Type "b"\nEnter\nSleep 2s', tape)
+
+    def test_pause_and_size_change_the_tape(self):
+        tape = imageprompt._tape("demo", ["run"], "linkedin", "t", pause="750ms", size=(1920, 1080))
+        self.assertIn("Sleep 750ms", tape)
+        self.assertIn("Set Width 1920", tape)
+        self.assertIn("Set Height 1080", tape)
+        self.assertIn("Set FontSize 46", tape)
+
+    def test_invalid_pause_and_size_are_clean_errors(self):
+        with self.assertRaises(AdError):
+            imageprompt._time_value("3 segundos", "--pause")
+        with self.assertRaises(AdError):
+            imageprompt._parse_size("1920-1080")
+
+    def test_capture_cli_reports_columns_and_warns_below_70(self):
+        buf, err = io.StringIO(), io.StringIO()
+        with redirect_stdout(buf), redirect_stderr(err):
+            self.assertEqual(imageprompt.run_capture_cli(self.terminal()), 0)
+        out = buf.getvalue()
+        self.assertIn("1080×1350 px", out)
+        self.assertIn("≈ 44 colunas", out)
+        self.assertIn("AVISO: ~44 colunas", out)
+
+    def test_explicit_1920_size_reaches_70_columns_without_the_warning(self):
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            self.assertEqual(imageprompt.run_capture_cli(self.terminal(size="1920x1080", json=True)), 0)
+        r = json.loads(buf.getvalue())
+        self.assertEqual(r["terminal"]["columns"], 70)
+        self.assertIn("Set Width 1920", r["tape"])
+
+    def test_heavy_command_in_commands_is_flagged_for_setup_on_stderr(self):
+        err = io.StringIO()
+        with redirect_stdout(io.StringIO()), redirect_stderr(err):
+            imageprompt.run_capture_cli(self.terminal(commands="cargo install pgcrate; pgcrate demo"))
+        self.assertIn("mova para --setup", err.getvalue())
+        self.assertIn("cargo install pgcrate", err.getvalue())
+
+    def test_setup_cannot_carry_a_secret(self):
+        with self.assertRaises(AdError):
+            imageprompt.run_capture_cli(self.terminal(commands="run", setup="curl -H 'Authorization: Bearer " + "A" * 32 + "'"))
+
+    def test_setup_needs_visible_commands(self):
+        with self.assertRaises(AdError):
+            imageprompt.run_capture_cli(self.terminal(commands=None, setup="cargo install pgcrate"))
+
+    def test_tape_options_are_terminal_demo_only(self):
+        with self.assertRaises(AdError):
+            imageprompt.run_capture_cli(self.terminal(kind="product-screenshot", commands=None, size="1920x1080"))
+
+
 class GenerateTests(unittest.TestCase):
     def ns(self, **kw):
         base = dict(prompt="flat card", prompt_file=None, model=None, platform="linkedin", aspect_ratio=None, resolution=None, quality=None, n=1, out="out/x.png",
