@@ -1,0 +1,5 @@
+Show HN: <Nome> – <o que faz em uma linha> (<detalhe técnico concreto>)
+
+FORMATO, não um título pronto: a skill não escreve o título do Show HN (as diretrizes proíbem texto
+gerado ou editado por IA). Preencha o nome do projeto, o que ele faz e um detalhe técnico verificável —
+sem superlativos, sem "revolucionário" e sem pedir votos.

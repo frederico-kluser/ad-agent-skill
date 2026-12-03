@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import os
 import re
+import sys
 from typing import Any
 
 from . import kb
@@ -14,6 +15,10 @@ from . import textutil as tu
 from .errors import AdError
 
 ASSETS = "assets"
+ALT_LIMIT = 120  # rascunho de alt text: recomendação do LinkedIn e limite duro da skill
+
+# número/valor com unidade curta (a legenda de um stat-card não conta como segundo número)
+_NUMBER_LIKE = re.compile(r"^[+-]?\s*(?:r\$|us\$|\$)?\s*\d[\d.,]*\s*(?:%|x|×|s|ms|min|h|k|mil|mi|m|gb|mb|kb|tb|px)?$", re.IGNORECASE)
 
 
 # --------------------------------------------------------------------------- trava anti-fotorrealismo
@@ -33,6 +38,37 @@ def photoreal_hits(*texts: str | None) -> list[str]:
 
 def _guard_message() -> str:
     return kb.load(ASSETS).get("photoreal_guard", {}).get("message", "")
+
+
+# --------------------------------------------------------------------------- alt text
+
+
+def _looks_numeric(text: str) -> bool:
+    """Valor com unidade curta ('-58%', '1,8 s', '200ms'); legenda como 'p99 caiu 58%' não é."""
+    return bool(_NUMBER_LIKE.fullmatch(text.strip()))
+
+
+def _truncate_words(text: str, limit: int) -> str:
+    """Corta em fronteira de palavra e fecha com '…': nunca no meio de uma palavra."""
+    if len(text) <= limit:
+        return text
+    out = ""
+    for word in text.split(" "):
+        candidate = word if not out else out + " " + word
+        if len(candidate) + 1 > limit:
+            break
+        out = candidate
+    return (out.rstrip(" ,;:-") if out else "") + "…"
+
+
+def _alt_text(at: dict, subject: str, texts: list[str], limit: int = ALT_LIMIT) -> str:
+    """Rascunho de alt text ≤ limit: primeiro encurta a lista de textos, depois trunca em palavra."""
+    for n in range(len(texts), -1, -1):
+        kept = texts[:n]
+        alt = at["alt_template"].format(subject=subject, texts=", ".join(kept) if kept else subject)
+        if len(alt) <= limit:
+            return alt
+    return _truncate_words(alt, limit)
 
 
 # --------------------------------------------------------------------------- prompt
@@ -61,7 +97,8 @@ def _palette_desc(palette: str | None, style: str) -> tuple[str, str]:
     return cfg["default_palette_desc"], ""
 
 
-def build_prompt(asset: str, platform: str, title: str | None, texts: list[str] | None, palette: str | None, style: str, family: str) -> dict:
+def build_prompt(asset: str, platform: str, title: str | None, texts: list[str] | None, palette: str | None, style: str, family: str,
+                 allow_photoreal: bool = False) -> dict:
     data = kb.load(ASSETS)
     types = data["asset_types"]
     if asset not in types:
@@ -74,15 +111,23 @@ def build_prompt(asset: str, platform: str, title: str | None, texts: list[str] 
     ratio = _ratio_for(platform)
     texts = [t.strip() for t in (texts or []) if t and t.strip()]
     warnings: list[str] = []
+    hits = photoreal_hits(title, " ".join(texts))
+    if hits:
+        detail = "o prompt pede imagem fotorrealista (" + ", ".join(sorted(set(hits))[:3]) + "). " + _guard_message()
+        if not allow_photoreal:
+            raise AdError(detail, hint="use ad.py capture person-photo|product-screenshot para o ativo real, ou reescreva como card/diagrama estilizado; --allow-photoreal ignora a trava (não recomendado)")
+        warnings.append("pedido fotorrealista aceito por --allow-photoreal (" + ", ".join(sorted(set(hits))[:3]) + "): " + _guard_message())
     limits = data["text_limits"]
     if len(texts) > limits["max_items"]:
         warnings.append(f"mais de {limits['max_items']} textos na imagem: modelos erram ortografia/posição com muito texto; mande os rótulos reais para uma ferramenta determinística (Excalidraw/Figma/Canva).")
     for t in texts:
         if len(t.split()) > limits["max_words_each"]:
             warnings.append(f"o texto '{t[:40]}…' passa de {limits['max_words_each']} palavras; frases longas costumam sair com erro.")
-    hits = photoreal_hits(title, " ".join(texts))
-    if hits:
-        warnings.append("pedido soa fotorrealista (" + ", ".join(sorted(set(hits))[:3]) + "): " + _guard_message())
+    if asset == "stat-card" and sum(1 for t in texts if _looks_numeric(t)) >= 2:
+        raise AdError("stat-card aceita um número: use --text uma vez para o número e --title para a legenda",
+                      hint="ponha o segundo valor no texto do post; o card exclui números extras")
+    if not palette:
+        warnings.append("paleta padrão da skill; informe a da marca com --palette '#hex1,#hex2,…'")
     palette_desc, _bg = _palette_desc(palette, style)
     style_cfg = data["styles"][style]
     quoted = "; ".join(f'"{t}"' for t in texts) if texts else "(a text-free image with clear negative space reserved for an overlay)"
@@ -92,13 +137,14 @@ def build_prompt(asset: str, platform: str, title: str | None, texts: list[str] 
         platform_name=kb.platform(platform)["name"], subject=subject, texts=quoted, palette=palette_desc, background=style_cfg["background"],
         ratio=ratio["ratio"], size=ratio["size"], margin=data["safe_zone"]["margin_pct"], bottom=data["safe_zone"]["bottom_pct"],
     )
-    body = at["template"].format(tail=data["tails"][mode].format(**vals), **vals)
+    template = at["template"] if texts else at.get("template_no_text", at["template"])
+    body = template.format(tail=data["tails"][mode].format(**vals), **vals)
     exclusions = list(at.get("exclusions", [])) + list(data.get("global_exclusions", []))
     if mode == "explicit":
         prompt = body + "\nExclude: " + "; ".join(exclusions) + "."
     else:
         prompt = body
-    alt = at["alt_template"].format(subject=subject, texts=", ".join(texts) if texts else subject)
+    alt = _alt_text(at, subject, texts)
     return {
         "asset": asset,
         "label": at["label"],
@@ -159,28 +205,86 @@ def render_prompt(r: dict) -> str:
 def run_cli(a: Any) -> int:
     from .cli import emit
 
-    r = build_prompt(a.type, a.platform, a.title, a.text, a.palette, a.style, a.model_family)
+    r = build_prompt(a.type, a.platform, a.title, a.text, a.palette, a.style, a.model_family,
+                     allow_photoreal=getattr(a, "allow_photoreal", False))
     emit(r, a.json, render_prompt)
     return 0
 
 
 # --------------------------------------------------------------------------- captura real
 
+# Sintaxe do .tape conferida no README oficial do VHS (branch main,
+# commit ce3c02e8d90d4b59cd2489397c120e1e081997e8), lido em 03/12/2026 em
+# https://raw.githubusercontent.com/charmbracelet/vhs/main/README.md:
+# Output/Require/Set no topo; Type/Enter/Sleep; Hide/Show; Wait+Line /regex/
+# (espera o regex na última linha; timeout padrão de 15 s).
+# O item de kb `tool.vhs.wait` NÃO existe nesta base: precisa ser criado pelo integrador.
+VHS_README = "https://raw.githubusercontent.com/charmbracelet/vhs/main/README.md"
+VHS_COMMIT = "ce3c02e8d90d4b59cd2489397c120e1e081997e8"
+TAPE_COLUMNS_MIN = 70  # abaixo disso um comando longo quebra a linha no vídeo
+HEAVY_COMMANDS = ("install", "build", "compile", "cargo", "npm i", "pip install", "docker")
+_TIME_RE = re.compile(r"^\d+(?:\.\d+)?(?:ms|s)$")
+_COMMAND_PAUSE_RE = re.compile(r"^(.*\S)@(\d+(?:\.\d+)?(?:ms|s))$")
 
-def _tape(name: str, commands: list[str], platform: str, title: str | None) -> str:
-    cfg = kb.load(ASSETS)["tape"]
+
+def _time_value(value: str | None, flag: str) -> str:
+    text = (value or "").strip()
+    if not _TIME_RE.fullmatch(text):
+        raise AdError(f"{flag} inválido: {text or '(vazio)'}", hint="use milissegundos ou segundos, ex.: 3s ou 500ms")
+    return text
+
+
+def _split_command_pause(command: str) -> tuple[str, str | None]:
+    """`cmd@5s` -> ('cmd', '5s'); o sufixo só vale quando é um tempo (e-mail/URL com @ ficam intactos)."""
+    m = _COMMAND_PAUSE_RE.fullmatch(command.strip())
+    if m:
+        return m.group(1).strip(), m.group(2)
+    return command.strip(), None
+
+
+def _parse_size(value: str | None) -> tuple[int, int]:
+    m = re.fullmatch(r"(\d{3,4})x(\d{3,4})", (value or "").strip().lower())
+    if not m:
+        raise AdError(f"--size inválido: {value}", hint="use LARGURAxALTURA em pixels, ex.: 1920x1080")
+    return int(m.group(1)), int(m.group(2))
+
+
+def _tape_geometry(size: tuple[int, int] | None, platform: str, cfg: dict) -> tuple[int, int, int]:
+    """(largura, altura, fonte): no padrão a fonte escala do exemplo oficial (46 px @ 1200 px) pela largura da rede."""
+    if size:
+        return size[0], size[1], int(cfg["font_at_1200"])
     ratio = _ratio_for(platform)
     w, h = (int(x) for x in ratio["size"].split("x"))
-    # o vídeo do terminal usa a largura da plataforma; a fonte escala a partir do exemplo oficial (1200 px de largura)
-    font = max(24, round(cfg["font_at_1200"] * w / 1200))
+    return w, h, max(24, round(cfg["font_at_1200"] * w / 1200))
+
+
+def _tape_escape(command: str) -> str:
+    return command.replace("\\", "\\\\").replace('"', '\\"')
+
+
+def _tape(name: str, commands: list[str], platform: str, title: str | None, setup: list[str] | None = None,
+          pause: str | None = None, size: tuple[int, int] | None = None) -> str:
+    """Gera o .tape do VHS (v2): preparação escondida com Wait, pausa por comando (`cmd@5s`) e tamanho explícito.
+
+    Sintaxe validada no README do VHS (VHS_README, commit VHS_COMMIT, acesso 03/12/2026): `Hide`/`Show`,
+    `Type`/`Enter`/`Sleep` e `Wait+Line /regex/`. Atenção: o `Wait` tem timeout padrão de 15 s; builds mais
+    longos que isso devem rodar fora do tape. O item de kb `tool.vhs.wait` ainda precisa ser criado.
+    """
+    cfg = kb.load(ASSETS)["tape"]
+    default_pause = _time_value(pause or cfg["pause_after_command"], "--pause")
+    w, h, font = _tape_geometry(size, platform, cfg)
     L = [f"# {title or name}: gerado por ad.py capture terminal-demo (revise antes de usar)",
          f"Output {name}.mp4", f"Output {name}.gif",
          f"Set FontSize {font}", f"Set Width {w}", f"Set Height {h}", f"Set Padding {cfg['padding']}",
          f"Set TypingSpeed {cfg['typing_speed']}", f'Set Theme "{cfg["theme"]}"', "",
-         "Hide", f'Type "{cfg["prep"]}"', "Enter", "Show", "Sleep 500ms", ""]
-    for c in commands:
-        esc = c.replace("\\", "\\\\").replace('"', '\\"')
-        L += [f'Type "{esc}"', "Enter", f"Sleep {cfg['pause_after_command']}"]
+         "Hide", f'Type "{cfg["prep"]}"', "Enter"]
+    for raw in setup or []:
+        cmd, custom = _split_command_pause(raw)
+        L += [f'Type "{_tape_escape(cmd)}"', "Enter", f"Sleep {custom}" if custom else cfg["setup_wait"]]
+    L += ["Show", "Sleep 500ms", ""]
+    for raw in commands:
+        cmd, custom = _split_command_pause(raw)
+        L += [f'Type "{_tape_escape(cmd)}"', "Enter", f"Sleep {custom or default_pause}"]
     L += ["", f"Sleep {cfg['hold_result']}"]
     return "\n".join(L) + "\n"
 
@@ -198,18 +302,40 @@ def run_capture_cli(a: Any) -> int:
     g = dict(guides[a.kind])
     if a.platform:
         _ratio_for(a.platform)  # valida a plataforma (erro claro se desconhecida)
-    if a.kind == "terminal-demo" and a.commands:
-        cmds = [c.strip() for c in a.commands.split(";") if c.strip()]
+    setup_raw = getattr(a, "setup", None)
+    pause_raw = getattr(a, "pause", None)
+    size_raw = getattr(a, "size", None)
+    if a.kind != "terminal-demo" and any((setup_raw, pause_raw, size_raw)):
+        raise AdError("--setup, --pause e --size só valem para terminal-demo", hint="remova as opções ou use: ad.py capture terminal-demo --commands '...'")
+    if a.kind == "terminal-demo" and (a.commands or setup_raw):
+        cmds = [c.strip() for c in (a.commands or "").split(";") if c.strip()]
+        setup = [c.strip() for c in (setup_raw or "").split(";") if c.strip()]
+        if setup_raw and not setup:
+            raise AdError("--setup não contém nenhum comando", hint="separe os comandos com ponto e vírgula, ex.: --setup 'cargo install pgcrate'")
+        if setup and not cmds:
+            raise AdError("--setup sem --commands: o .tape ficaria só com a preparação escondida", hint="passe os comandos visíveis em --commands")
         from . import lint as _lint
 
-        leaked = _lint.find_secret_names(a.commands)
+        leaked = _lint.find_secret_names((a.commands or "") + ";" + (setup_raw or ""))
         if leaked:
             raise AdError("os comandos contêm uma credencial (" + ", ".join(leaked[:2]) + "): o .tape iria para o git e para o vídeo", hint="use uma variável de ambiente já exportada (ex.: $OPENROUTER_API_KEY) em vez do valor")
         if not cmds:
             raise AdError("--commands não contém nenhum comando", hint="separe os comandos com ponto e vírgula, ex.: --commands 'git clone URL; ./run --bench'")
+        pause = _time_value(pause_raw, "--pause") if pause_raw else None
+        size = _parse_size(size_raw) if size_raw else None
+        for raw in cmds:
+            plain, _custom = _split_command_pause(raw)
+            heavy = [token for token in HEAVY_COMMANDS if token in plain.lower()]
+            if heavy:
+                print(f"AVISO: o comando '{plain[:60]}' parece instalar/compilar ({heavy[0]}); mova para --setup "
+                      "(entre Hide e Show) para não ser digitado com o build rodando.", file=sys.stderr)
+        cfg = kb.load(ASSETS)["tape"]
+        w, h, font = _tape_geometry(size, a.platform, cfg)
         name = os.path.splitext(os.path.basename(a.out))[0] if a.out else "demo"
-        tape = _tape(name, cmds, a.platform, a.title)
+        tape = _tape(name, cmds, a.platform, a.title, setup=setup, pause=pause, size=size)
         g["tape"] = tape
+        g["terminal"] = {"width": w, "height": h, "font": font, "columns": round(w / (font * 0.6)),
+                         "columns_min": TAPE_COLUMNS_MIN}
         if a.out:
             out_dir = os.path.dirname(os.path.abspath(a.out))
             os.makedirs(out_dir, exist_ok=True)
@@ -231,12 +357,24 @@ def run_capture_cli(a: Any) -> int:
         if x.get("legal"):
             L.append("")
             L.append("Privacidade/consentimento (não é aconselhamento jurídico):")
-            L += [f"  ! {c}" for c in x["legal"]]
+            for c in x["legal"]:
+                if isinstance(c, dict):
+                    refs = c.get("kb") or []
+                    L.append(f"  ! {c['text']}" + (f"  [kb: {', '.join(refs)}]" if refs else ""))
+                else:
+                    L.append(f"  ! {c}")
         if x.get("caveats"):
             L.append("")
             L.append("O que NÃO está verificado:")
             L += [f"  ? {c}" for c in x["caveats"]]
         if x.get("tape"):
+            terminal = x.get("terminal")
+            if terminal:
+                L.append("")
+                L.append(f"Terminal: {terminal['width']}×{terminal['height']} px · fonte {terminal['font']} px ≈ {terminal['columns']} colunas")
+                if terminal["columns"] < terminal["columns_min"]:
+                    L.append(f"  AVISO: ~{terminal['columns']} colunas (< {terminal['columns_min']}): comandos longos quebram a linha no vídeo; "
+                             "encurte os comandos ou use --size 1920x1080 (≈70 colunas com a fonte padrão).")
             L.append("")
             L.append("Arquivo .tape gerado" + (f" em {x['tape_path']}" if x.get("tape_path") else "") + " (rode: vhs " + (os.path.basename(x.get("tape_path", "demo.tape"))) + "):")
             L.append(x["tape"])

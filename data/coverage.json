@@ -591,14 +591,32 @@
     "cmp.linkedin.pcp-sorteios",
     "cmp.x.rules-midia-sintetica",
     "cmp.x.rules-manipulacao-spam",
-    "cmp.reddit.regra-2-participacao-autentica"
+    "cmp.reddit.regra-2-participacao-autentica",
+    "hn.promotion.rule",
+    "tool.vhs.wait",
+    "th.limit.text-attachment-10k",
+    "cmp.lgpd.art9-acesso-transparencia",
+    "cmp.lgpd.art11-dados-sensiveis",
+    "cmp.lgpd.art7-ix-legitimo-interesse",
+    "cmp.anpd.cookies-base-legal",
+    "cmp.anpd.banner-consentimento",
+    "cmp.conar.publi-proprio-projeto",
+    "cmp.cdc.art29-b2b",
+    "cmp.linkedin.promoted-rotulo",
+    "cmp.linkedin.automacao-comentario-dm",
+    "cmp.x.automacao-termos",
+    "cmp.reddit.automacao-termos",
+    "cmp.ftc.endorsement-guides-16cfr255",
+    "cmp.gdpr.art6-base-legal",
+    "cmp.gdpr.art7-consentimento",
+    "cmp.autoral.foto-autorizacao"
    ],
    "verdicts": {
-    "confirmada": 1,
-    "contexto": 2,
-    "extensao": 466,
+    "extensao": 484,
     "nao-verificavel": 10,
-    "parcial": 3
+    "parcial": 3,
+    "contexto": 2,
+    "confirmada": 1
    }
   },
   "GRAFICO1": {
@@ -661,9 +679,9 @@
     "ai.label.cbs-effect-sizes"
    ],
    "verdicts": {
+    "parcial": 3,
     "confirmada": 2,
-    "nao-verificavel": 2,
-    "parcial": 3
+    "nao-verificavel": 2
    }
   },
   "GRAFICO4": {
@@ -722,9 +740,9 @@
     "exp.github.stars-vs-active-users-hypothetical"
    ],
    "verdicts": {
+    "parcial": 11,
     "confirmada": 1,
-    "nao-verificavel": 1,
-    "parcial": 11
+    "nao-verificavel": 1
    }
   },
   "L009": {
@@ -767,11 +785,11 @@
     "li.fornecedores.dobra-janelas-flypost-q01a"
    ],
    "verdicts": {
-    "confirmada": 1,
-    "corrigida": 2,
-    "nao-verificavel": 4,
     "parcial": 6,
-    "refutada": 2
+    "nao-verificavel": 4,
+    "corrigida": 2,
+    "refutada": 2,
+    "confirmada": 1
    }
   },
   "L015": {
@@ -815,18 +833,17 @@
     "x.hashtags.grok-semantic-claim"
    ],
    "verdicts": {
-    "confirmada": 2,
-    "corrigida": 7,
-    "nao-verificavel": 8,
     "parcial": 16,
-    "refutada": 4
+    "nao-verificavel": 8,
+    "corrigida": 7,
+    "refutada": 4,
+    "confirmada": 2
    }
   },
   "L016": {
    "items": [
     "hn.title.no-hype",
     "hn.ai.generated-text",
-    "hn.promotion.rule",
     "hn.show.try-it-no-signup",
     "hn.show.title-prefix",
     "hn.hashtags.no-official-mention",
@@ -844,11 +861,10 @@
     "hn.ranking.100pts-6h-origin-anygen"
    ],
    "verdicts": {
-    "confirmada": 3,
-    "corrigida": 2,
-    "extensao": 1,
+    "parcial": 8,
     "nao-verificavel": 4,
-    "parcial": 8
+    "confirmada": 3,
+    "corrigida": 2
    }
   },
   "L017": {
@@ -865,9 +881,9 @@
     "rd.link-drop-depende-da-comunidade"
    ],
    "verdicts": {
-    "confirmada": 1,
+    "parcial": 5,
     "nao-verificavel": 3,
-    "parcial": 6
+    "confirmada": 2
    }
   },
   "L018": {
@@ -886,9 +902,9 @@
    ],
    "verdicts": {
     "confirmada": 5,
-    "corrigida": 1,
+    "parcial": 3,
     "nao-verificavel": 2,
-    "parcial": 3
+    "corrigida": 1
    }
   },
   "L019": {
@@ -920,9 +936,9 @@
     "x.nv.q32.buffer-studies"
    ],
    "verdicts": {
+    "parcial": 4,
     "corrigida": 2,
-    "nao-verificavel": 2,
-    "parcial": 4
+    "nao-verificavel": 2
    }
   },
   "L023": {
@@ -946,9 +962,9 @@
    ],
    "verdicts": {
     "confirmada": 5,
+    "parcial": 5,
     "corrigida": 3,
-    "nao-verificavel": 3,
-    "parcial": 5
+    "nao-verificavel": 3
    }
   },
   "L024": {
@@ -987,17 +1003,16 @@
     "rank.linkedin.l024-unverified-numbers"
    ],
    "verdicts": {
-    "confirmada": 5,
-    "contexto": 1,
-    "corrigida": 7,
-    "nao-verificavel": 5,
     "parcial": 10,
-    "refutada": 4
+    "corrigida": 7,
+    "confirmada": 5,
+    "nao-verificavel": 5,
+    "refutada": 4,
+    "contexto": 1
    }
   },
   "L025": {
    "items": [
-    "hn.promotion.rule",
     "hn.ranking.other-factors",
     "hn.ranking.legacy-formula",
     "hn.ranking.pg-2010-unverified",
@@ -1013,9 +1028,8 @@
     "rank.l025-reddit-hot-new-queue-unverified"
    ],
    "verdicts": {
-    "confirmada": 3,
-    "extensao": 1,
     "nao-verificavel": 7,
+    "confirmada": 3,
     "parcial": 3
    }
   },
@@ -1038,8 +1052,8 @@
     "hook.lead-number-tension-verdict"
    ],
    "verdicts": {
-    "confirmada": 1,
-    "parcial": 6
+    "parcial": 6,
+    "confirmada": 1
    }
   },
   "L034": {
@@ -1069,8 +1083,8 @@
    ],
    "verdicts": {
     "confirmada": 6,
-    "nao-verificavel": 2,
-    "parcial": 4
+    "parcial": 4,
+    "nao-verificavel": 2
    }
   },
   "L037": {
@@ -1084,9 +1098,9 @@
     "li.exp.socialinsider-poll-4-20-unverified"
    ],
    "verdicts": {
+    "parcial": 3,
     "confirmada": 2,
-    "nao-verificavel": 2,
-    "parcial": 3
+    "nao-verificavel": 2
    }
   },
   "L041": {
@@ -1098,9 +1112,9 @@
     "ch.l041.channel-culture-adaptation-q29c"
    ],
    "verdicts": {
+    "parcial": 3,
     "confirmada": 1,
-    "nao-verificavel": 1,
-    "parcial": 3
+    "nao-verificavel": 1
    }
   },
   "L042": {
@@ -1135,11 +1149,11 @@
     "ch.hn-show.title-body-format-unverified"
    ],
    "verdicts": {
-    "confirmada": 3,
-    "contexto": 3,
-    "corrigida": 4,
     "nao-verificavel": 8,
-    "parcial": 10
+    "parcial": 8,
+    "confirmada": 5,
+    "corrigida": 4,
+    "contexto": 3
    }
   },
   "L043": {
@@ -1155,9 +1169,9 @@
    ],
    "verdicts": {
     "confirmada": 3,
-    "contexto": 1,
     "nao-verificavel": 2,
-    "parcial": 2
+    "parcial": 2,
+    "contexto": 1
    }
   },
   "L044": {
@@ -1196,8 +1210,8 @@
     "bp.postmortem.measurement-5xx-baseline"
    ],
    "verdicts": {
-    "confirmada": 1,
-    "parcial": 2
+    "parcial": 2,
+    "confirmada": 1
    }
   },
   "L048": {
@@ -1210,8 +1224,8 @@
     "bp.postmortem.safeguards-cloudflare-four"
    ],
    "verdicts": {
-    "confirmada": 2,
     "contexto": 3,
+    "confirmada": 2,
     "nao-verificavel": 1
    }
   },
@@ -1233,11 +1247,11 @@
     "bp.bip.vercel-queues-example-unverified"
    ],
    "verdicts": {
+    "parcial": 6,
     "confirmada": 4,
     "contexto": 2,
     "corrigida": 1,
-    "nao-verificavel": 1,
-    "parcial": 6
+    "nao-verificavel": 1
    }
   },
   "L051": {
@@ -1265,10 +1279,10 @@
    ],
    "verdicts": {
     "confirmada": 6,
+    "parcial": 6,
     "corrigida": 3,
-    "extensao": 2,
     "nao-verificavel": 3,
-    "parcial": 6
+    "extensao": 2
    }
   },
   "L052": {
@@ -1284,8 +1298,8 @@
    "verdicts": {
     "confirmada": 2,
     "contexto": 2,
-    "nao-verificavel": 1,
-    "parcial": 2
+    "parcial": 2,
+    "nao-verificavel": 1
    }
   },
   "L053": {
@@ -1298,9 +1312,9 @@
     "bp.humor.overused-memes-fall-flat"
    ],
    "verdicts": {
+    "parcial": 3,
     "confirmada": 2,
-    "contexto": 1,
-    "parcial": 3
+    "contexto": 1
    }
   },
   "L057": {
@@ -1322,10 +1336,10 @@
     "x.rank.diversity-scorer-atenua"
    ],
    "verdicts": {
+    "parcial": 8,
     "confirmada": 4,
-    "contexto": 1,
     "nao-verificavel": 2,
-    "parcial": 8
+    "contexto": 1
    }
   },
   "L058": {
@@ -1401,11 +1415,11 @@
     "li.links.l065-other-platforms-out-of-scope"
    ],
    "verdicts": {
+    "parcial": 9,
+    "nao-verificavel": 5,
     "confirmada": 1,
     "contexto": 1,
-    "corrigida": 1,
-    "nao-verificavel": 5,
-    "parcial": 9
+    "corrigida": 1
    }
   },
   "L069": {
@@ -1430,9 +1444,9 @@
     "exp.hashtags.estrutural-threads-bluesky-exagero"
    ],
    "verdicts": {
+    "parcial": 12,
     "confirmada": 3,
-    "nao-verificavel": 3,
-    "parcial": 12
+    "nao-verificavel": 3
    }
   },
   "L071": {
@@ -1454,9 +1468,9 @@
     "li.360brew.inferencia-texto-sem-hashtags"
    ],
    "verdicts": {
-    "confirmada": 1,
+    "parcial": 4,
     "corrigida": 2,
-    "parcial": 4
+    "confirmada": 1
    }
   },
   "L074": {
@@ -1470,8 +1484,8 @@
     "exp.hashtags.spam-fora-linkedin-nao-verificado"
    ],
    "verdicts": {
-    "nao-verificavel": 2,
-    "parcial": 5
+    "parcial": 5,
+    "nao-verificavel": 2
    }
   },
   "L075": {
@@ -1487,10 +1501,10 @@
     "exp.hashtags.spam-fora-linkedin-nao-verificado"
    ],
    "verdicts": {
+    "parcial": 4,
+    "nao-verificavel": 2,
     "confirmada": 1,
     "corrigida": 1,
-    "nao-verificavel": 2,
-    "parcial": 4,
     "refutada": 1
    }
   },
@@ -1505,8 +1519,8 @@
     "exp.hashtags.spam-fora-linkedin-nao-verificado"
    ],
    "verdicts": {
-    "confirmada": 2,
     "nao-verificavel": 4,
+    "confirmada": 2,
     "parcial": 1
    }
   },
@@ -1560,9 +1574,9 @@
    ],
    "verdicts": {
     "confirmada": 6,
-    "contexto": 2,
     "nao-verificavel": 3,
-    "parcial": 3
+    "parcial": 3,
+    "contexto": 2
    }
   },
   "L088": {
@@ -1591,10 +1605,10 @@
     "cmp.reddit.subreddit-ai-bans-unverified"
    ],
    "verdicts": {
-    "confirmada": 4,
-    "corrigida": 1,
+    "parcial": 11,
     "nao-verificavel": 6,
-    "parcial": 11
+    "confirmada": 4,
+    "corrigida": 1
    }
   },
   "L090": {
@@ -1640,10 +1654,10 @@
     "ai.cmu-linkedin.bots-e-50-palavras-q19a"
    ],
    "verdicts": {
+    "parcial": 9,
     "confirmada": 3,
-    "contexto": 1,
     "nao-verificavel": 2,
-    "parcial": 9
+    "contexto": 1
    }
   },
   "L093": {
@@ -1686,9 +1700,9 @@
     "ai.pattern.closer-rule-last-concrete-fact"
    ],
    "verdicts": {
+    "parcial": 2,
     "confirmada": 1,
-    "nao-verificavel": 1,
-    "parcial": 2
+    "nao-verificavel": 1
    }
   },
   "L099": {
@@ -1740,11 +1754,11 @@
     "lex.l105.maxplanck-e-chavoes-nao-verificados-q21a"
    ],
    "verdicts": {
+    "parcial": 5,
+    "corrigida": 2,
     "confirmada": 1,
     "contexto": 1,
-    "corrigida": 2,
-    "nao-verificavel": 1,
-    "parcial": 5
+    "nao-verificavel": 1
    }
   },
   "L107": {
@@ -1771,10 +1785,10 @@
     "lex.en.termos-do-manual-fora-das-listas-q21a"
    ],
    "verdicts": {
-    "contexto": 1,
-    "corrigida": 1,
+    "parcial": 6,
     "nao-verificavel": 3,
-    "parcial": 6
+    "contexto": 1,
+    "corrigida": 1
    }
   },
   "L110": {
@@ -1805,9 +1819,9 @@
     "lex.pt.copula-e-tem-vs-serve-como-q21a"
    ],
    "verdicts": {
+    "parcial": 7,
     "confirmada": 1,
-    "corrigida": 1,
-    "parcial": 7
+    "corrigida": 1
    }
   },
   "L112": {
@@ -1832,8 +1846,8 @@
     "lex.pt.anglicismos-e-fechos-sem-fonte-q21a"
    ],
    "verdicts": {
-    "confirmada": 2,
     "nao-verificavel": 3,
+    "confirmada": 2,
     "parcial": 1
    }
   },
@@ -1865,10 +1879,10 @@
     "style.burst.ref109-not-verified"
    ],
    "verdicts": {
+    "parcial": 9,
     "confirmada": 1,
     "corrigida": 1,
-    "nao-verificavel": 1,
-    "parcial": 9
+    "nao-verificavel": 1
    }
   },
   "L120": {
@@ -1891,9 +1905,9 @@
    ],
    "verdicts": {
     "confirmada": 10,
-    "corrigida": 1,
     "nao-verificavel": 2,
-    "parcial": 2
+    "parcial": 2,
+    "corrigida": 1
    }
   },
   "L122": {
@@ -1916,10 +1930,10 @@
     "ai.pnas2023.deteccao-acaso"
    ],
    "verdicts": {
-    "confirmada": 1,
-    "contexto": 1,
     "nao-verificavel": 2,
-    "parcial": 2
+    "parcial": 2,
+    "confirmada": 1,
+    "contexto": 1
    }
   },
   "L125": {
@@ -1933,9 +1947,9 @@
    ],
    "verdicts": {
     "contexto": 2,
+    "parcial": 2,
     "corrigida": 1,
-    "nao-verificavel": 1,
-    "parcial": 2
+    "nao-verificavel": 1
    }
   },
   "L129": {
@@ -1947,8 +1961,8 @@
     "img.l129-costliest-error-generic-ai-images-linkedin-only-q32a"
    ],
    "verdicts": {
-    "nao-verificavel": 2,
-    "parcial": 3
+    "parcial": 3,
+    "nao-verificavel": 2
    }
   },
   "L133": {
@@ -1988,10 +2002,10 @@
     "fmt.x.postel-42-unverifiable"
    ],
    "verdicts": {
+    "parcial": 9,
     "confirmada": 8,
-    "corrigida": 1,
     "nao-verificavel": 3,
-    "parcial": 9
+    "corrigida": 1
    }
   },
   "L137": {
@@ -2043,10 +2057,10 @@
     "cmp.linkedin.cr-socialnexis-only-claims"
    ],
    "verdicts": {
-    "confirmada": 2,
-    "corrigida": 1,
+    "parcial": 17,
     "nao-verificavel": 7,
-    "parcial": 17
+    "confirmada": 2,
+    "corrigida": 1
    }
   },
   "L141": {
@@ -2059,8 +2073,8 @@
    ],
    "verdicts": {
     "confirmada": 2,
-    "nao-verificavel": 1,
-    "parcial": 2
+    "parcial": 2,
+    "nao-verificavel": 1
    }
   },
   "L143": {
@@ -2082,8 +2096,8 @@
     "visual.ai-render.never-unverified"
    ],
    "verdicts": {
-    "nao-verificavel": 2,
-    "parcial": 3
+    "parcial": 3,
+    "nao-verificavel": 2
    }
   },
   "L149": {
@@ -2096,9 +2110,9 @@
     "cap.diagram.style-conventions-unverified"
    ],
    "verdicts": {
-    "confirmada": 1,
+    "parcial": 3,
     "nao-verificavel": 2,
-    "parcial": 3
+    "confirmada": 1
    }
   },
   "L150": {
@@ -2117,9 +2131,9 @@
     "cap.code.tools-annotations-unverified"
    ],
    "verdicts": {
-    "confirmada": 2,
+    "parcial": 7,
     "nao-verificavel": 3,
-    "parcial": 7
+    "confirmada": 2
    }
   },
   "L151": {
@@ -2142,9 +2156,9 @@
     "cap.video.unverified-claims"
    ],
    "verdicts": {
+    "parcial": 10,
     "confirmada": 4,
-    "nao-verificavel": 2,
-    "parcial": 10
+    "nao-verificavel": 2
    }
   },
   "L152": {
@@ -2162,8 +2176,8 @@
     "fmt.carousel.no-official-layout-spec"
    ],
    "verdicts": {
-    "confirmada": 1,
-    "parcial": 10
+    "parcial": 10,
+    "confirmada": 1
    }
   },
   "L154": {
@@ -2178,10 +2192,10 @@
     "exp.sound-off.69pct-public"
    ],
    "verdicts": {
-    "confirmada": 1,
+    "confirmada": 2,
     "corrigida": 2,
     "nao-verificavel": 2,
-    "parcial": 3
+    "parcial": 2
    }
   },
   "L155": {
@@ -2214,9 +2228,9 @@
     "med.linkedin.image.count-help"
    ],
    "verdicts": {
-    "confirmada": 3,
-    "nao-verificavel": 2,
-    "parcial": 4
+    "confirmada": 4,
+    "parcial": 3,
+    "nao-verificavel": 2
    }
   },
   "L165": {
@@ -2231,8 +2245,8 @@
    ],
    "verdicts": {
     "confirmada": 3,
-    "corrigida": 1,
     "nao-verificavel": 2,
+    "corrigida": 1,
     "parcial": 1
    }
   },
@@ -2251,10 +2265,10 @@
     "alt.threads.transcricao"
    ],
    "verdicts": {
-    "confirmada": 2,
-    "corrigida": 2,
+    "parcial": 4,
     "nao-verificavel": 3,
-    "parcial": 4
+    "confirmada": 2,
+    "corrigida": 2
    }
   },
   "L167": {
@@ -2283,9 +2297,9 @@
    ],
    "verdicts": {
     "confirmada": 8,
-    "corrigida": 1,
+    "parcial": 8,
     "nao-verificavel": 4,
-    "parcial": 8
+    "corrigida": 1
    }
   },
   "L168": {
@@ -2298,8 +2312,8 @@
     "alt.reddit.nao-verificado"
    ],
    "verdicts": {
-    "confirmada": 2,
     "nao-verificavel": 3,
+    "confirmada": 2,
     "parcial": 1
    }
   },
@@ -2311,9 +2325,9 @@
     "bsky.alt.fits-x-1000"
    ],
    "verdicts": {
+    "parcial": 2,
     "confirmada": 1,
-    "nao-verificavel": 1,
-    "parcial": 2
+    "nao-verificavel": 1
    }
   },
   "L171": {

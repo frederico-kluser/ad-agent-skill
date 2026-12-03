@@ -188,6 +188,40 @@ O CI roda a mesma coisa em Ubuntu e Windows, com Python 3.10 e 3.12.
 4. Os checks obrigatórios (`build`, `CodeQL`) precisam estar verdes; conversas de revisão resolvidas.
 5. O mantenedor integra com **squash** e apaga a branch. Rebase-merge está desativado.
 
+O `build` também valida o **título do PR** contra Conventional Commits (é ele que vira a mensagem do squash):
+título fora do padrão reprova o job, mesmo com os testes verdes. Como o evento `edited` não dispara o CI por
+padrão, ao corrigir o título empurre um commit (vazio serve) para reexecutar os checks.
+
+## Versão, changelog e release
+
+A versão é **calculada pelos commits** (SemVer pré-1.0): `feat` → MINOR, `fix` → PATCH, `!` ou
+`BREAKING CHANGE` → MAJOR. O CHANGELOG é gerado pelo release-please; **nunca** o escreva à mão.
+
+```bash
+python ~/.dsh/skills/opensource-project/scripts/oss-version.py next --json   # versão que os commits pedem
+gh workflow run release-please.yml                                          # abre/atualiza o PR de release
+```
+
+`release-please-config.json` usa `bump-minor-pre-major: true` e **não** usa
+`bump-patch-for-minor-pre-major`: antes da 1.0, um `feat` continua sendo MINOR, igual ao `oss-version.py next`
+e ao AGENTS.md. Se um dia forem divergir de propósito, documente a exceção aqui.
+
+**Limitação conhecida:** o `GITHUB_TOKEN` não dispara workflows a partir do PR de release (o GitHub suprime
+eventos gerados por esse token). O PR de release nasce sem `build`/`CodeQL` e consequentemente não pode ser
+integrado até alguém rodar os checks. Alternativas: (a) rodar `python scripts/check_skill.py` e
+`python -m unittest discover -s tests` na branch do PR de release e anotar a evidência na conversa; ou
+(b) configurar um GitHub App com token próprio (PAT de bot) para o release-please, que então dispara o CI.
+
+O repositório está em **pré-1.0**: a promoção à 1.0.0 segue os critérios de `docs/DEBITO_TECNICO.md` (débitos de
+severidade alta fechados, teste real de geração de imagem, CI verde em 3 execuções seguidas e dossiê com crítico
+concluído).
+
+## Idioma do projeto
+
+O projeto é escrito em **português** — README, SKILL.md, `references/`, mensagens da CLI, dados e comentários.
+Issues e pull requests podem vir em português ou em inglês; responda no idioma de quem abriu. Títulos de PR
+seguem Conventional Commits em português (`fix(lint): …`) e a saída da CLI é em português.
+
 ## Segurança e privacidade
 
 - **Nunca** commite chaves, tokens, e-mails ou dados de clientes (nem em testes: monte chaves falsas em tempo de execução).

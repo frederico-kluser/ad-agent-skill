@@ -1,5 +1,8 @@
 """Ponta a ponta: executa `python scripts/ad.py ...` como processo real (UTF-8, códigos de saída, erros claros, sem segredos)."""
 
+import argparse
+import contextlib
+import io
 import json
 import os
 import re
@@ -13,6 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 AD = str(ROOT / "scripts" / "ad.py")
+sys.path.insert(0, str(ROOT / "scripts"))
 FAKEKEY = "sk-or-" + "v1-" + "0123456789abcdef" * 4
 GOOD = "Cortei a latência p99 da nossa API de 200ms para 84ms. Não usei cache.\n\nO problema: toda requisição abria uma conexão nova com o Postgres. Perdi duas semanas culpando o ORM.\n\nCriei o índice (migration 0042), subi o pool de 10 para 40 e medi por 48h. O p99 caiu 58%.\n\nLimitação: o índice custa 600MB de disco e atrasa o INSERT em ~7%."
 BAD = "No cenário atual de desenvolvimento, é fundamental notar que a jornada não é apenas sobre código, é sobre soluções robustas.\n\nVamos mergulhar nisso. Aqui vai a verdade: alavancar o potencial é crucial.\n\nDeixe isso assentar.\n\nComente \"QUERO\"! #IA #Tech #Dev #Code"
@@ -43,6 +47,22 @@ def jpeg_without_gps():
 
 
 class BasicTests(unittest.TestCase):
+    def test_every_subcommand_help_runs(self):
+        """Todo `--help` é formatado com %-formatting do argparse: um `%` solto estoura ValueError."""
+        import argparse
+        import contextlib
+        import io
+
+        from adlib import cli  # noqa: PLC0415
+
+        parser = cli.build_parser()
+        sub = next(a for a in parser._actions if isinstance(a, argparse._SubParsersAction))
+        with contextlib.redirect_stdout(io.StringIO()) as out, contextlib.redirect_stderr(io.StringIO()):
+            for name in sorted(sub.choices):
+                code = cli.main([name, "--help"])
+                self.assertEqual(code, 0, f"ad.py {name} --help falhou")
+        self.assertIn("usage:", out.getvalue())
+
     def test_version_and_help(self):
         code, out, _ = ad("--version")
         self.assertEqual(code, 0)
@@ -356,6 +376,84 @@ class NoSecretsAnywhereTests(unittest.TestCase):
             code, out, err = ad(*argv, env_extra={"OPENROUTER_API_KEY": FAKEKEY})
             self.assertIsNone(re.search(r"sk-or-v1-[0-9a-f]{16,}", out + err), argv)
 
+    def test_secret_matrix_every_subcommand_and_text_option(self):
+        """T31: matriz comando × argumento — nenhum subcomando ecoa uma chave passada em texto."""
+        from adlib import cli  # noqa: PLC0415
+
+        value = "ab12" * 12  # 48 caracteres, montados em tempo de execução
+        key = "sk-or-" + "v1-" + value
+        parser = cli.build_parser()
+        subs = {name: sp for name, sp in next(a for a in parser._actions if isinstance(a, argparse._SubParsersAction)).choices.items()}
+        sentinel = object()
+        old_key = os.environ.pop("OPENROUTER_API_KEY", sentinel)
+        job = tempfile.TemporaryDirectory()
+        combos = 0
+        leaks = []
+        written = []
+
+        def run(argv):
+            out, err = io.StringIO(), io.StringIO()
+            with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+                try:
+                    cli.main(argv)
+                except SystemExit:  # argparse pode encerrar antes de o comando rodar
+                    pass
+            return out.getvalue() + err.getvalue()
+
+        try:
+            for name, sub in sorted(subs.items()):
+                positionals = [a.dest for a in sub._actions if not a.option_strings and a.nargs in (None, "?")]
+                base = [os.path.join(job.name, "nao-existe-" + key) if d in ("file", "src", "dst") else "x" for d in positionals]
+                options = [a.option_strings[0] for a in sub._actions if a.option_strings and isinstance(a, argparse._StoreAction)]
+                for opt in options:
+                    val = os.path.join(job.name, key + ".txt") if opt in ("--out", "--profile", "--prompt-file") else key
+                    text = run([name, *base, opt, val])
+                    combos += 1
+                    if key in text or value in text or "ab12ab12ab12" in text:
+                        leaks.append((name, opt, text[:120]))
+                for i, dest in enumerate(positionals):
+                    argv = [name, *base]
+                    argv[1 + i] = os.path.join(job.name, "nao-existe-" + key) if dest in ("file", "src", "dst") else key
+                    text = run(argv)
+                    combos += 1
+                    if key in text or value in text or "ab12ab12ab12" in text:
+                        leaks.append((name, dest, text[:120]))
+            # `kb` tem um segundo nível de subcomandos (search/show/stale/...): cada um é uma combinação
+            kb_subs = {n: p for n, p in next(a for a in subs["kb"]._actions if isinstance(a, argparse._SubParsersAction)).choices.items()}
+            for kb_name, kb_sub in sorted(kb_subs.items()):
+                kb_pos = [a.dest for a in kb_sub._actions if not a.option_strings and a.nargs in (None, "?")]
+                for opt in [a.option_strings[0] for a in kb_sub._actions if a.option_strings and isinstance(a, argparse._StoreAction)]:
+                    text = run(["kb", kb_name, *kb_pos, opt, key])
+                    combos += 1
+                    if key in text or value in text or "ab12ab12ab12" in text:
+                        leaks.append(("kb " + kb_name, opt, text[:120]))
+                for i, dest in enumerate(kb_pos):
+                    argv = ["kb", kb_name, *kb_pos]
+                    argv[2 + i] = key
+                    text = run(argv)
+                    combos += 1
+                    if key in text or value in text or "ab12ab12ab12" in text:
+                        leaks.append(("kb " + kb_name, dest, text[:120]))
+            # o segredo também pode vir no meio de um texto maior
+            for name, opt in (("lint", "--text"), ("lint", "--alt"), ("image-prompt", "--title"), ("image-prompt", "--palette"), ("capture", "--commands"),
+                              ("capture", "--setup"), ("where", "--has"), ("image-check", "--alt"), ("strip-gps", "--dst"), ("generate", "--model")):
+                text = run([name, opt, "prefixo " + key + " sufixo"])
+                combos += 1
+                if key in text or value in text or "ab12ab12ab12" in text:
+                    leaks.append((name, opt + " (embutido)", text[:120]))
+            for path in Path(job.name).rglob("*"):
+                if path.is_file():
+                    body = path.read_text(encoding="utf-8", errors="replace")
+                    if key in body or value in body:
+                        written.append(path.name)
+        finally:
+            job.cleanup()
+            if old_key is not sentinel:
+                os.environ["OPENROUTER_API_KEY"] = old_key  # type: ignore[assignment]
+        self.assertGreaterEqual(combos, 80, f"a matriz precisa de ≥80 combinações (tem {combos})")
+        self.assertEqual(leaks, [], json.dumps(leaks, ensure_ascii=False, indent=1))
+        self.assertEqual(written, [], "segredo vazou para arquivo gerado")
+
 
 class BrazilianNumberArgsTests(unittest.TestCase):
     """T04: os argumentos numéricos aceitam o formato brasileiro que a documentação usa."""
@@ -385,6 +483,58 @@ class BrazilianNumberArgsTests(unittest.TestCase):
             self.assertEqual(rc, 2, (argv, out, err))
             self.assertRegex(err, r"^Erro: .+ — Solução: .+", argv)
             self.assertNotIn("Traceback", err)
+
+
+class CliCosmeticsTests(unittest.TestCase):
+    """T03: oito defeitos de texto/saída, um teste de regressão por item (aqui os que vivem no cli.py)."""
+
+    def test_checklist_marks_are_words_not_brackets_x(self):
+        rc, out, _ = ad("lint", "--text", BAD, "--platform", "linkedin")
+        self.assertEqual(rc, 1)
+        self.assertIn("[falhou]", out)
+        self.assertNotIn("[x] ", out)
+
+    def test_checklist_is_not_printed_for_comment_title_and_alt(self):
+        for kind, text in (("comment", "Comentário curto sobre o índice composto no Postgres 16."), ("title", "Migrei o feed sem downtime"),
+                           ("alt", "Gráfico de barras: p99 caiu de 200 ms para 84 ms")):
+            rc, out, _ = ad("lint", "--text", text, "--platform", "linkedin", "--kind", kind)
+            self.assertEqual(rc, 0, (kind, out))
+            self.assertIn(f"Checklist de post não se aplica a {kind}", out, kind)
+            self.assertNotIn("Checklist pré-publicação (10 pontos)", out, kind)
+
+    def test_min_severity_reports_what_it_hid(self):
+        rc, out, _ = ad("lint", "--text", BAD, "--platform", "linkedin", "--min-severity", "error")
+        self.assertEqual(rc, 1)
+        self.assertRegex(out, r"\(\d+ achado\(s\) de severidade menor oculto\(s\)")
+        rc, out, _ = ad("lint", "--text", "Cortei a latência p99 de 200ms para 84ms com um índice composto no Postgres 16.", "--platform", "linkedin", "--min-severity", "error")
+        self.assertEqual(rc, 0)
+        self.assertIn("Nenhum achado nesta severidade.", out)
+        self.assertNotIn("Nenhum achado.", out)
+
+    def test_invalid_choice_is_a_portuguese_error(self):
+        for argv, expected in ((("lint", "--text", "x y z", "--kind", "banana"), "kind inválido: banana"),
+                               (("lint", "--text", "x y z", "--lang", "klingon"), "lang inválido: klingon"),
+                               (("lint", "--text", "x y z", "--min-severity", "fatal"), "min-severity inválido: fatal")):
+            rc, out, err = ad(*argv)
+            self.assertEqual(rc, 2, (argv, out, err))
+            self.assertIn(expected, err)
+            self.assertNotIn("invalid choice", err)
+            self.assertRegex(err, r"^Erro: .+ — Solução: .+")
+
+    def test_strip_gps_does_not_print_none_orientation(self):
+        with tempfile.TemporaryDirectory() as d:
+            src, dst = Path(d, "a.jpg"), Path(d, "b.jpg")
+            src.write_bytes(jpeg_without_gps())
+            rc, out, err = ad("strip-gps", str(src), str(dst))
+            self.assertEqual(rc, 0, out + err)
+            self.assertNotIn("None", out)
+            self.assertNotIn("orientação mantida", out)
+
+    def test_limits_has_no_empty_media_block(self):
+        for plat in ("linkedin", "reddit", "x", "threads", "bluesky"):
+            rc, out, _ = ad("limits", plat)
+            self.assertEqual(rc, 0)
+            self.assertNotRegex(out, r"(?m)^\s+(image|gif|document|video|alt_text):\s*$", plat)
 
 
 class InputEncodingTests(unittest.TestCase):

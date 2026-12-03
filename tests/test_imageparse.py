@@ -42,9 +42,10 @@ def chunk(typ, body=b""):
     return struct.pack(">I", len(body)) + typ + body + struct.pack(">I", zlib.crc32(typ + body))
 
 
-def png(*extra, color=2, w=1, h=1):
+def png(*extra, color=2, w=1, h=1, idat=None):
     ihdr = chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, color, 0, 0, 0))
-    return b"\x89PNG\r\n\x1a\n" + ihdr + b"".join(extra) + chunk(b"IDAT", zlib.compress(b"\x00" * 5)) + chunk(b"IEND")
+    return (b"\x89PNG\r\n\x1a\n" + ihdr + b"".join(extra)
+            + chunk(b"IDAT", zlib.compress(b"\x00" * 5) if idat is None else idat) + chunk(b"IEND"))
 
 
 def seg(marker, body):
@@ -103,6 +104,19 @@ class PngTests(unittest.TestCase):
         self.assertEqual((meta["exif_present"], meta["exif_gps"], meta["device"]), (True, True, "Canon"))
         meta = meta_of(png(chunk(b"iTXt", b"XML:com.adobe.xmp\x00\x00\x00\x00\x00" + XMP_AI)))
         self.assertEqual((meta["xmp_present"], meta["xmp_ai"]), (True, ["trainedAlgorithmicMedia"]))
+
+    def test_crc_idat_e_sobra_depois_do_iend(self):
+        ok = meta_of(png())
+        self.assertEqual((ok["png_corrupt"], ok["trailing_bytes"]), (None, 0))
+        sem_crc = bytearray(png())  # o CRC do IEND é o último campo do arquivo
+        sem_crc[-1] ^= 0xFF
+        self.assertIn("CRC", meta_of(bytes(sem_crc))["png_corrupt"] or "")
+        self.assertIn("IDAT", meta_of(png(idat=b"isto nao e um stream zlib"))["png_corrupt"] or "")
+        cortado = zlib.compress(b"\x00" * 100)[:-4]  # stream sem o final
+        self.assertIn("antes do fim do stream", meta_of(png(idat=cortado))["png_corrupt"] or "")
+        self.assertEqual(meta_of(png() + b"x" * 1024)["trailing_bytes"], 1024)
+        self.assertEqual(meta_of(jpeg() + b"TRAILER")["trailing_bytes"], 7)
+        self.assertEqual(meta_of(jpeg())["trailing_bytes"], 0)
 
 
 class JpegTests(unittest.TestCase):
@@ -187,6 +201,16 @@ class DetectRatioErrorTests(unittest.TestCase):
             self.assertEqual(detect_kind(data), kind)
         self.assertEqual(detect_kind(b"\x00\x00\x00\x14ftypqt  "), "mp4")
         self.assertEqual([detect_kind(u) for u in (b"", b"abc", b"\x00" * 16, b"RIFF\x00\x00\x00\x00WAVEfmt ")], [None] * 4)
+
+    def test_detect_kind_heic_e_avif_pela_marca_ftyp(self):
+        def ftyp(marca):
+            return b"\x00\x00\x00\x18ftyp" + marca + b"\x00\x00\x00\x00mif1" + marca
+        for marca in (b"heic", b"heix", b"mif1", b"msf1", b"heim"):
+            self.assertEqual(detect_kind(ftyp(marca)), "heic", marca)
+        for marca in (b"avif", b"avis"):
+            self.assertEqual(detect_kind(ftyp(marca)), "avif", marca)
+        for marca in (b"mp42", b"qt  ", b"isom", b"M4V ", b"3gp4"):
+            self.assertEqual(detect_kind(ftyp(marca)), "mp4", marca)
 
     def test_ratio_label(self):
         casos = {(1080, 1080): "1:1", (1080, 1350): "4:5", (1350, 1080): "5:4", (1080, 1440): "3:4", (1440, 1080): "4:3",

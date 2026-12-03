@@ -71,15 +71,73 @@ LINT · linkedin · post · idioma pt  →  VEREDITO: REPROVADO  (2 erros · 13 
 
 ## Instalação como skill de agente
 
-Funciona com qualquer cliente que leia `SKILL.md` (Claude Code, Codex, DSH, OpenCode…). Escolha **explicitamente** a raiz de skills:
+Funciona com qualquer cliente que leia `SKILL.md` (Claude Code, Codex, DSH, OpenCode…). Escolha **explicitamente** a raiz de
+skills do seu cliente:
+
+| Cliente | Raiz típica |
+|---|---|
+| Claude Code | `~/.claude/skills` |
+| Codex | `~/.codex/skills` |
+| DSH | `~/.dsh/skills` |
+| OpenCode | `~/.config/opencode/skill` |
+| agentes em geral | `~/.agents/skills` |
+
+### Por cópia (recomendado para usar)
 
 ```bash
 python scripts/install.py --root ~/.claude/skills --dry-run     # mostra o que será copiado
 python scripts/install.py --root ~/.claude/skills               # exemplos de raiz: ~/.agents/skills, ~/.codex/skills, ~/.dsh/skills
 ```
 
-O instalador copia só o necessário, **não sobrescreve** uma instalação diferente e não altera a configuração do agente.
-Para desenvolver, prefira um link simbólico da pasta do repositório para a raiz de skills.
+O instalador grava em `<raiz>/ad-agent-skill` os arquivos do pacote (só texto: `.md`, `.py`, `.json`, `.yml`, `.yaml`,
+`.txt`, `.tape`) e imprime um JSON com `state`, `destination`, `file_count` e a lista `files`. Ele **não** copia `docs/`
+nem `tests/` (documentação de desenvolvimento fica no repositório), **não** altera a configuração de nenhum agente
+(`"configuration_changed": false`) e **não sobrescreve** nada: rodar de novo sobre a mesma versão devolve
+`"state": "unchanged"`; se um arquivo instalado foi editado, ele recusa com
+`instalação existente foi alterada; nada foi sobrescrito` (não existe `--force`). O destino precisa ficar **fora** da
+árvore do repositório e não pode ser um link: se `<raiz>/ad-agent-skill` já existir (link da seção seguinte ou uma
+instalação de outra versão), o instalador responde `destino é link/junction` ou `destino contém uma instalação
+diferente` — apague o destino antes de trocar de forma. **Cópia e link não convivem no mesmo caminho.**
+
+Confira a instalação rodando o diagnóstico **de dentro da raiz**:
+
+```bash
+python ~/.claude/skills/ad-agent-skill/scripts/ad.py doctor
+```
+
+### Por link simbólico (recomendado para desenvolver)
+
+O link mantém a raiz apontando para o seu clone: editar o repositório altera a skill na hora, sem reinstalar.
+A pasta da raiz precisa existir antes (o link só cria o último nome).
+
+**Windows** (PowerShell; execute uma vez, com o PowerShell aberto normalmente ou como administrador):
+
+```powershell
+New-Item -ItemType Directory -Force "$env:USERPROFILE\.claude\skills"
+New-Item -ItemType SymbolicLink -Path "$env:USERPROFILE\.claude\skills\ad-agent-skill" -Target "C:\caminho\para\ad-agent-skill"
+```
+
+**Linux e macOS**:
+
+```bash
+mkdir -p ~/.claude/skills
+ln -s /caminho/para/ad-agent-skill ~/.claude/skills/ad-agent-skill
+```
+
+> **Aviso (Windows):** o `ln -s` do **Git Bash** cria uma **cópia** da pasta (um diretório real, não um link) — na v0.1
+> isso já causou confusão: editar o repositório não refletia na skill. No Windows use
+> `New-Item -ItemType SymbolicLink` (o modo de desenvolvedor ou uma sessão elevada é necessário para criar links).
+> Confira com `Get-Item <raiz>\ad-agent-skill | Select-Object LinkType`: deve mostrar `SymbolicLink` (numa pasta comum,
+> a mesma consulta mostra `Directory`).
+
+### Como atualizar
+
+| Instalação | Atualizar |
+|---|---|
+| link simbólico | `git pull` no repositório — o link já aponta para o código novo; nada a reinstalar |
+| cópia (`install.py`) | `git pull` no repositório, **apague** `<raiz>/ad-agent-skill` e rode `python scripts/install.py --root <raiz>` de novo (o instalador não sobrescreve) |
+
+Depois de qualquer atualização, rode `python <raiz>/ad-agent-skill/scripts/ad.py doctor` para conferir dados e fontes.
 
 ## Como o agente usa a skill
 
@@ -113,14 +171,14 @@ A skill nasceu de um manual técnico de construção de posts para devs (2026). 
 injeção de prompts, auditoria de lacunas e revisão adversarial) e guardou só o que se sustenta.
 
 - Os números abaixo saem de `python scripts/ad.py kb stats` (e `tests/test_readme_counts.py` falha se este texto divergir dos dados).
-- **1.242 itens** verificados em `data/kb.json`, ligados a **671 fontes** (213 de nível A: documentação oficial,
-  código aberto e artigos revistos; 645 foram lidas por trechos e 26 na íntegra).
+- **1.259 itens** verificados em `data/kb.json`, ligados a **682 fontes** (224 de nível A: documentação oficial,
+  código aberto e artigos revistos; 628 foram lidas por trechos e 54 na íntegra).
 - **Cobertura total do manual de origem:** cada uma das 106 unidades substantivas e os 5 gráficos têm item na base
   (`data/coverage.json`; o `check_skill.py` falha se alguma ficar sem cobertura).
 - **Verificação adversarial independente:** 184 afirmações centrais (limites, políticas, correções, canais, expectativas,
   conformidade) foram relidas na fonte primária por 3 ou mais verificadores cada: 495 confirmações, 77 parciais e 3 refutações,
   todas corrigidas na base (ex.: existe um Show HN do Excalidraw; o Bluesky aceita até 10 imagens por post desde jun/2026).
-- **A pesquisa corrigiu o manual:** 46 afirmações corrigidas, 9 refutadas, 351 parcialmente confirmadas e 162 que **não
+- **A pesquisa corrigiu o manual:** 46 afirmações corrigidas, 9 refutadas, 346 parcialmente confirmadas e 162 que **não
   foi possível verificar** (marcadas como tal). Veja `python scripts/ad.py kb corrections`. Exemplos:
   - o **360Brew** é um modelo de pesquisa de jan/2025 (base Mixtral 8x22), não o feed de 2026, e o VP de Engenharia do
     LinkedIn respondeu em 14/04/2026 que ele não é usado no ranking (foi um teste encerrado);
@@ -155,7 +213,7 @@ data/                 conhecimento verificado (kb, sources, platforms, lexicon, 
 assets/               perfil de exemplo
 tests/                testes offline;  scripts/check_skill.py  integridade do pacote e dos dados
 examples/             posts e perfis de exemplo
-docs/                 dossiê da pesquisa e débito técnico (tarefas em DAG)
+docs/                 arquitetura, protocolo de verificação, dossiê da pesquisa e débito técnico (tarefas em DAG)
 ```
 
 ## Desenvolvimento
@@ -164,6 +222,10 @@ docs/                 dossiê da pesquisa e débito técnico (tarefas em DAG)
 python scripts/check_skill.py                 # pacote, frontmatter, links, JSON, segredos, fontes e cobertura
 python -m unittest discover -s tests          # testes offline (sem rede, sem chaves)
 ```
+
+Para entender o código e acrescentar uma regra de lint, uma plataforma, um canal ou um item da base, leia
+[docs/ARQUITETURA.md](docs/ARQUITETURA.md); para o protocolo de verificação das afirmações (incluindo o prompt do
+verificador adversarial), [docs/COMO-VERIFICAR.md](docs/COMO-VERIFICAR.md).
 
 Contribuições são bem-vindas, principalmente **correções de números com a fonte primária**: veja [CONTRIBUTING.md](CONTRIBUTING.md).
 Vulnerabilidades: [SECURITY.md](SECURITY.md).

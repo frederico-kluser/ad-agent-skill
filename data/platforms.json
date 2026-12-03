@@ -80,6 +80,7 @@
       "4:5",
       "1.91:1"
      ],
+     "recommended_note": "tamanhos recomendados e faixa sem corte são convenção da skill, não oficial (kb: med.linkedin.image.nocrop)",
      "max_images": 20
     },
     "gif": {
@@ -112,13 +113,36 @@
      "formats": [
       "mp4"
      ],
+     "min_seconds": 3,
      "max_seconds": 600,
      "ideal_seconds": [
       0,
       180
      ],
+     "min_bytes": 75000,
+     "max_bytes": 5368709120,
      "min_width": 256,
-     "max_bytes": 5368709120
+     "min_height": 144,
+     "max_width": 4096,
+     "max_height": 2304,
+     "ratio_range": [
+      "1:2.4",
+      "2.4:1"
+     ],
+     "fps_range": [
+      10,
+      60
+     ],
+     "evidence": [
+      {
+       "field": "media.video",
+       "value": "256×144 a 4096×2304 px; 1:2,4 a 2,4:1; 10–60 fps; 3 s a 10 min no app (15 min no desktop); 75 KB a 5 GB",
+       "confidence": "alta",
+       "type": "oficial",
+       "kb": "med.linkedin.video",
+       "note": "limites do app móvel; o desktop aceita 15 min. O Help não diz se KB/GB são decimais ou binários"
+      }
+     ]
     },
     "alt_text": {
      "max_chars": 4086,
@@ -166,10 +190,11 @@
     },
     {
      "field": "media.video",
-     "value": "75 KB–5 GB; 3 s–15 min (desktop) / 10 min (app)",
+     "value": "75 KB–5 GB; 3 s–15 min (desktop) / 10 min (app); 256×144–4096×2304 px; 1:2,4–2,4:1; 10–60 fps",
      "confidence": "alta",
      "type": "oficial",
-     "kb": "med.linkedin.video"
+     "kb": "med.linkedin.video",
+     "note": "o Help lido não define se KB/GB são decimais ou binários"
     },
     {
      "field": "media.gif",
@@ -301,7 +326,8 @@
      "ideal_seconds": [
       0,
       45
-     ]
+     ],
+     "formats_note": "mp4/mov: não verificado na ajuda do X (a página exige login; kb: x.limit.premium-long)"
     },
     "alt_text": {
      "max_chars": 1000,
@@ -362,6 +388,13 @@
      "type": "oficial",
      "kb": "alt.x.limit",
      "note": "não é possível descrever vídeos"
+    },
+    {
+     "field": "media.video.formats",
+     "value": "mp4/mov: não verificado",
+     "confidence": "baixa",
+     "type": "inferencia",
+     "kb": "x.limit.premium-long"
     }
    ],
    "notes": [
@@ -583,7 +616,8 @@
        "width": 1080,
        "height": 1080
       }
-     ]
+     ],
+     "recommended_note": "tamanhos recomendados: convenção da skill; a Meta não publica pixels recomendados (kb: th.media.image-specs-unverified)"
     },
     "video": {
      "formats": [
@@ -595,6 +629,11 @@
     },
     "alt_text": {
      "max_chars": 1000
+    },
+    "text_attachment": {
+     "max_chars": 10000,
+     "format": "só em posts só de texto; não com enquete; o link do anexo conta no teto de 5 links",
+     "kb": "th.limit.text-attachment-10k"
     }
    },
    "evidence": [
@@ -655,6 +694,20 @@
      "type": "oficial",
      "kb": "alt.threads.limit",
      "note": "só a API foi lida, não o app"
+    },
+    {
+     "field": "media.text_attachment",
+     "value": 10000,
+     "confidence": "alta",
+     "type": "oficial",
+     "kb": "th.limit.text-attachment-10k"
+    },
+    {
+     "field": "media.image.recommended",
+     "value": "convencao da skill",
+     "confidence": "baixa",
+     "type": "inferencia",
+     "kb": "th.media.image-specs-unverified"
     }
    ],
    "notes": [
@@ -720,7 +773,8 @@
      "no_crop_ratio_range": [
       "1:2",
       "2:1"
-     ]
+     ],
+     "recommended_note": "tamanhos recomendados: convenção da skill, não oficial"
     },
     "gif": {
      "formats": [
@@ -803,6 +857,14 @@
      "confidence": "alta",
      "type": "oficial",
      "kb": "bsky.hashtags.max-64"
+    },
+    {
+     "field": "media.image.recommended",
+     "value": "convencao da skill",
+     "confidence": "baixa",
+     "type": "inferencia",
+     "kb": "med.bluesky.image",
+     "note": "pixels recomendados não são oficiais"
     }
    ],
    "notes": [

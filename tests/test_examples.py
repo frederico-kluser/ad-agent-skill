@@ -1,4 +1,4 @@
-"""Os arquivos de examples/ são exemplos reais: os bons aprovam, o ruim reprova, os perfis rodam e o instalador copia tudo."""
+"""Os arquivos de examples/ são exemplos fictícios: os bons aprovam, o ruim reprova, os perfis rodam e o instalador copia tudo."""
 
 import json
 import os
@@ -35,20 +35,31 @@ class ExampleFilesTests(unittest.TestCase):
         for rid in ("ai.accumulation", "format.chatbot_residue", "cta.engagement_bait", "hashtags.count"):
             self.assertIn(rid, ids)
 
-    def test_show_hn_title_example(self):
-        code, out, _ = ad("lint", str(EX / "show-hn-title.txt"), "--platform", "hn", "--kind", "title", "--json")
-        self.assertEqual(code, 0)
-        self.assertEqual(json.loads(out)["verdict"], "aprovado")
+    def test_show_hn_format_example_has_no_ready_title(self):
+        """T70: o exemplo é o FORMATO (a skill não escreve título de HN); nada de título pronto."""
+        text = (EX / "show-hn-format.txt").read_text(encoding="utf-8")
+        self.assertIn("Show HN: <Nome>", text)
+        self.assertIn("FORMATO", text)
+        self.assertFalse((EX / "show-hn-title.txt").exists(), "o título pronto saiu dos exemplos")
 
     def test_every_profile_runs_and_gets_a_sensible_plan(self):
         for name, must_top, must_not in (("profile-oss-br.json", "hn-show", "linkedin-ads"), ("profile-b2b-saas.json", "linkedin-posts", "reddit-brdev"),
-                                          ("profile-consultancy.json", "linkedin-posts", "linkedin-ads")):
+                                          ("profile-consultancy.json", "linkedin-posts", "linkedin-ads"),
+                                          ("profile-solo-dev-en.json", "x-posts", "reddit-brdev"),
+                                          ("profile-data-consultancy.json", "linkedin-posts", "linkedin-ads"),
+                                          ("profile-b2c-app.json", "product-hunt", "reddit-brdev")):
             code, out, err = ad("where", "--profile", str(EX / name), "--json")
             self.assertEqual(code, 0, (name, err))
             r = json.loads(out)
             ranked = {x["id"]: x for x in r["ranked"]}
             self.assertIn(ranked[must_top]["tier"], ("principal", "secundario"), name)
             self.assertNotIn(must_not, [x["id"] for x in r["ranked"] if x["tier"] in ("principal", "secundario")], name)
+
+    def test_examples_are_labelled_fictional(self):
+        text = (EX / "README.md").read_text(encoding="utf-8")
+        self.assertIn("fictícios", text)
+        self.assertIn("show-hn-format.txt", text)
+        self.assertNotIn("show-hn-title.txt", text)
 
     def test_consultancy_profile_excludes_paid_channels(self):
         _, out, _ = ad("where", "--profile", str(EX / "profile-consultancy.json"), "--json")

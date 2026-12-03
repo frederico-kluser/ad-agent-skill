@@ -7,7 +7,7 @@ Regra de ouro: **prefira o ativo real** (print do produto, captura de terminal/c
 - **Risco reputacional documentado:** Brand24 (mai/2026) vê imagens de produto de IA liderando a hostilidade; a pesquisa Sprout (1º tri/2026) mostra rejeição entre a Geração Z; experimentos da Copenhagen Business School mostram queda causal por **rótulo visível de IA**.
 - **Efeito algorítmico não comprovado:** só um fornecedor (SocialNexis, nível D, sem método) relata alcance menor e "quase nenhum" salvamento; a mesma fonte vê gráficos e diagramas gerados como exceção funcional.
 - **Procedência:** o LinkedIn exibe o ícone "CR" em imagem ou vídeo assinado com C2PA/Content Credentials. Modelos da OpenAI incluem C2PA e os do Gemini usam marca d'água SynthID. Não remova metadados para esconder a origem; divulgue o uso de IA quando for relevante.
-- A trava da skill é prudência de produto, não um achado empírico definitivo (`--allow-photoreal` a ignora, não recomendado).
+- A trava da skill é prudência de produto, não um achado empírico definitivo. `ad.py image-prompt` e `ad.py generate` **bloqueiam** (exit 2) pedidos de foto de pessoa/equipe/retrato, "foto minha/de", imagem realista, `photo of`, `cinematic`/`DSLR` e banco de imagens; `--allow-photoreal` é o único bypass (não recomendado).
 
 ## 2. Árvore de decisão
 
@@ -25,20 +25,22 @@ Regra de ouro: **prefira o ativo real** (print do produto, captura de terminal/c
 ## 3. Captura real
 
 - **Print do produto:** responda uma pergunta por imagem; dados de demonstração; recorte só o painel relevante; exporte em 2×; cubra segredos e PII com **retângulo 100% opaco** (blur e mosaico podem ser revertidos); teste em ~600 px de largura (de 1920 para 600 px um rótulo de 24 px vira ~7,5 px). Recorte não é apagamento: o bug *aCropalypse* (CVE-2023-28303, corrigido em março/2023) deixava recuperar o trecho cortado.
+  Em comprovantes/checkout, os campos que mais escapam são os de **Pix** (CPF/CNPJ, nome do pagador, chave Pix, `endToEndId`, QR code e o "copia e cola") e **`DATABASE_URL`/DSN** (host, usuário, senha) em terminais, `.env` e painéis de banco; e-mails, telefones e nomes de pessoas reais também saem da imagem. Se os dados da tela são inventados, escreva **"dados fictícios"** na legenda.
 - **Gravação de tela:** uma ação em três tempos (estado inicial → comando → resultado); assuma reprodução **sem som** e ponha legenda; MP4/WebM para as redes e GIF leve (600–640 px, 10 fps) só para README. Screen Studio e CleanShot X são só macOS; nenhum borra dados ao vivo.
-- **Terminal (VHS):** `ad.py capture terminal-demo --commands 'git clone …; ./run --bench' --platform linkedin --out demo.tape` gera o arquivo com `Output`, `Set FontSize/Width/Height/Padding/TypingSpeed/Theme`, `Hide … Show` para preparar o ambiente e `Type/Enter/Sleep`. O `FontSize 46` do exemplo oficial é para um terminal de 1200×600 (o gerador escala pela largura da rede). Instalação: `brew install vhs` (macOS/Linux), `pacman -S vhs`, `scoop install vhs` (Windows) ou Docker.
+- **Terminal (VHS):** `ad.py capture terminal-demo --commands 'git clone …; ./run --bench@5s' --setup 'cargo install pgcrate' --pause 3s --size 1920x1080 --platform linkedin --out demo.tape` gera o arquivo com `Output`, `Set FontSize/Width/Height/Padding/TypingSpeed/Theme`, `Type/Enter/Sleep` e, se houver `--setup`, `Hide … Wait+Line /[$#%>][ ]*$/ … Show` para preparar o ambiente sem gravar. O `Wait` do VHS tem **timeout padrão de 15 s** (README, commit `ce3c02e8`, lido em 03/12/2026): builds mais longos que isso precisam rodar fora do tape ou já estar prontos. O `--size` explícito mantém a fonte em 46 px (~70 colunas em 1920×1080); sem ele, a fonte escala pela largura da rede e o comando mostra ~44 colunas em 1080 px — comandos longos quebram a linha, então encurte-os. Instalação: `brew install vhs` (macOS/Linux), `pacman -S vhs`, `scoop install vhs` (Windows) ou Docker.
 - **Código:** o guia de estilo do Google contraindica imagens de código em documentação; em post social é aceitável **se** o código também estiver disponível em texto (alt text, Gist ou 1º comentário).
 
 ## 4. Foto da pessoa
 
-1. **Consentimento por escrito**, com a finalidade (posts e anúncios da empresa). LGPD: foto que identifica é dado pessoal; consentimento livre, informado, inequívoco e para finalidade determinada (art. 5, 7 e 8); por escrito, em cláusula destacada (art. 8 §1); o ônus da prova é do controlador (art. 8 §2). Criança: consentimento específico de ao menos um dos pais (art. 14). Direito de imagem: CF art. 5º X e Código Civil art. 20. Não é aconselhamento jurídico.
+1. **De quem é a foto?** Se é a **própria pessoa** (o fundador/dev se autorretrata), o consentimento dela é implícito: confirme o uso (posts e anúncios) e a legenda. Se é de **terceiros** (cliente, colega, convidado, plateia), obtenha **consentimento por escrito e para finalidade determinada** e guarde o registro. LGPD: foto que identifica é dado pessoal; consentimento livre, informado, inequívoco e para finalidade determinada (art. 5, 7 e 8); por escrito, em cláusula destacada (art. 8 §1); o ônus da prova é do controlador (art. 8 §2). Criança: consentimento específico de ao menos um dos pais (art. 14). Direito de imagem: CF art. 5º X e Código Civil art. 20. Cada aviso legal de `ad.py capture person-photo` cita o id correspondente da base (ex.: `cmp.lgpd.art8-consentimento-forma-prova`); não é aconselhamento jurídico.
 2. Luz natural suave de janela, fundo liso a ~1 m, câmera na altura dos olhos; enquadramento vertical 4:5 para o feed. (Orientações de blogs de retrato, nível D: heurística, sem estudo; a superioridade da foto real sobre imagem de IA **não** tem estudo em feeds.)
-3. Remova GPS/EXIF: `ad.py strip-gps foto.jpg foto-limpa.jpg` (mantém a orientação). No iPhone: Ajustes › Privacidade e Segurança › Serviços de Localização › Câmera › Nunca.
+3. **iPhone grava HEIC por padrão: exporte como JPEG antes** de `ad.py strip-gps` (o `strip-gps` atual reescreve JPEG; HEIC/AVIF não é reescrito). Remova GPS/EXIF: `ad.py strip-gps foto.jpg foto-limpa.jpg` (mantém a orientação). No iPhone: Ajustes › Privacidade e Segurança › Serviços de Localização › Câmera › Nunca.
 4. Confira: `ad.py image-check foto-limpa.jpg --platform linkedin`.
+5. **Direito autoral de quem clicou a foto: não verificado nesta pesquisa.** Não afirme que a empresa pode reutilizar a imagem; confirme a licença com o fotógrafo.
 
 ## 5. Prompt de imagem (IA)
 
-`ad.py image-prompt --type <diagram|code-card|cover|carousel-slide|stat-card> --platform <rede> --title "…" --text "rótulo 1" --text "rótulo 2" --palette "#0B1220,#2F6BFF,#8AA4FF,#F5F7FA" --style dark|light --model-family gemini|gpt-image|flux|recraft|generic`
+`ad.py image-prompt --type <diagram|code-card|cover|carousel-slide|stat-card> --platform <rede> --title "…" --text "rótulo 1" --text "rótulo 2" --palette "#0B1220,#2F6BFF,#8AA4FF,#F5F7FA" --style dark|light --model-family gemini|gpt-image|flux|recraft|seedream|generic`
 
 A estrutura vem das orientações da OpenAI, do Google e da BFL: tipo da peça e assunto; **texto exato entre aspas**, uma vez, com posição e tipografia; paleta (hex); composição com margens e espaço livre; proporção; exclusões. Diferenças por família:
 
@@ -46,6 +48,9 @@ A estrutura vem das orientações da OpenAI, do Google e da BFL: tipo da peça e
 - **gemini:** enquadramento **positivo** ("rua vazia", não "sem carros"); descreva a fonte de forma descritiva; todas as imagens levam SynthID.
 - **flux:** sem prompt negativo; cores por hex associadas a objetos; modelos menores ainda erram texto.
 - **recraft:** modelos vetoriais devolvem SVG (base64 de UTF-8).
+- **seedream (ByteDance):** tratado como "só positivo" por prudência (não verificado); o teste do OpenRouter devolveu 2048×2048, então redimensione para o `size_px` da rede.
+
+Casos que a skill trata explicitamente: `--type cover` sem `--text` usa um molde **sem headline**, com espaço reservado para sobrepor o texto depois; `--type stat-card` aceita **um** número em `--text` (dois valores numéricos dão erro; a legenda pode ir em `--title` ou como segundo texto não numérico); sem `--palette` o prompt usa a paleta padrão da skill e avisa para informar a da marca; o rascunho de alt text é encurtado para **≤120 caracteres**, sem cortar palavra.
 
 Texto dentro de imagem melhorou mas **não é garantido** (teste do OpenRouter, 18/09/2026, 1 prompt, 6 modelos: 5 acertaram; um escreveu "SINGLE ORISION"). Revise letra por letra e, quando o texto for essencial, sobreponha-o com uma ferramenta determinística (Excalidraw, Figma, Canva).
 

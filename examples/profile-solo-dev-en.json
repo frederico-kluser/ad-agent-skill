@@ -1,0 +1,13 @@
+{
+  "name": "tracelens",
+  "one_liner": "OpenTelemetry trace explorer that runs locally in a single binary",
+  "type": "personal-brand",
+  "goals": ["hiring", "awareness"],
+  "geo": "global",
+  "lang": "en",
+  "hours_per_week": 3,
+  "budget_usd_month": 0,
+  "assets": { "public_repo": true, "landing_page": true, "newsletter": true, "screenshots": true, "video_demo": true },
+  "followers": { "x": 2400, "linkedin": 600 },
+  "constraints": []
+}

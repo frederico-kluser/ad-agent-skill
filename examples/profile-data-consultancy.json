@@ -1,0 +1,13 @@
+{
+  "name": "Oficina de Dados",
+  "one_liner": "Consultoria de engenharia de dados e BI para empresas de médio porte",
+  "type": "agency-consultancy",
+  "goals": ["leads", "community"],
+  "geo": "BR",
+  "lang": "pt-BR",
+  "hours_per_week": 5,
+  "budget_usd_month": 0,
+  "assets": { "case_studies": true, "benchmarks": true, "landing_page": true, "founder_photo": true },
+  "followers": { "linkedin": 950 },
+  "constraints": []
+}

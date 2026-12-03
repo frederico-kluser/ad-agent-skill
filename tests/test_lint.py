@@ -170,6 +170,141 @@ class PlatformRuleTests(unittest.TestCase):
         self.assertIn("fold.blank_line", ids(lint.lint_text(vague, platform="linkedin")))
 
 
+class PlatformScopeTests(unittest.TestCase):
+    """T10: regras medidas no LinkedIn (Flypost/AuthoredUp) só valem onde foram medidas."""
+
+    TWEET = "I'm after feedback, not applause. If you run agents on a large repo: what should memory keep?"
+    NO_NUMBER = ("A latência da API caiu com um índice composto no Postgres; o time mediu antes e depois no mesmo ambiente, "
+                 "com acompanhamento em cada rodada de teste durante dois dias seguidos.")
+
+    def test_question_hook_only_considers_the_first_sentence(self):
+        # a pergunta está na SEGUNDA frase: não é abertura em pergunta
+        self.assertNotIn("hook.question", ids(lint.lint_text(self.TWEET, platform="x")))
+        self.assertNotIn("hook.question", ids(lint.lint_text(self.TWEET, platform="linkedin")))
+
+    def test_opening_question_still_flags_on_linkedin(self):
+        pt = "Vale a pena trocar índice por particionamento?\n\n" + GOOD_PT
+        en = "Should we partition this table instead?\n\n" + GOOD_EN
+        self.assertIn("hook.question", ids(lint.lint_text(pt, platform="linkedin"), "warn"))
+        self.assertIn("hook.question", ids(lint.lint_text(en, platform="linkedin"), "warn"))
+
+    def test_linkedin_only_rules_do_not_fire_on_other_platforms(self):
+        for plat in ("bluesky", "threads", "hn", "reddit"):
+            with self.subTest(platform=plat):
+                r = lint.lint_text(self.NO_NUMBER, platform=plat)
+                self.assertNotIn("voice.first_person", ids(r))
+                self.assertNotIn("hook.number", ids(r))
+        # o X continua no escopo de hook.number (Flypost + dados de fundadores no X), mas não no de 1ª pessoa
+        r = lint.lint_text(self.NO_NUMBER, platform="x")
+        self.assertIn("hook.number", ids(r))
+        self.assertNotIn("voice.first_person", ids(r))
+        self.assertIn("voice.first_person", ids(lint.lint_text(self.NO_NUMBER, platform="linkedin")))
+
+    def test_checklist_fold_item_is_na_outside_linkedin(self):
+        for text in (GOOD_PT, GOOD_EN):
+            for plat in ("x", "bluesky", "threads", "hn", "reddit"):
+                with self.subTest(platform=plat, lang=text[:12]):
+                    item = next(c for c in lint.lint_text(text, platform=plat)["checklist"] if c["n"] == 1)
+                    self.assertEqual(item["status"], "n/a")
+                    self.assertEqual(item["rules"], [])
+        item = next(c for c in lint.lint_text(GOOD_PT, platform="linkedin")["checklist"] if c["n"] == 1)
+        self.assertEqual(item["status"], "ok")
+
+
+class NativeCountTests(unittest.TestCase):
+    """T11: a saída expõe a contagem nativa da rede, por post e por thread."""
+
+    def test_post_native_uses_the_platform_unit_and_limit(self):
+        li = lint.lint_text(GOOD_PT, platform="linkedin")
+        self.assertEqual(li["native"], {"count": lint.tu.utf16_len(GOOD_PT), "limit": 3000, "label": "unidades UTF-16"})
+        x = lint.lint_text("a" * 280, platform="x")
+        self.assertEqual(x["native"], {"count": 280, "limit": 280, "label": "peso do X (URL = 23, emoji/CJK = 2)"})
+        premium = lint.lint_text("a" * 280, platform="x", premium=True)
+        self.assertEqual(premium["native"]["limit"], 25000)
+        self.assertEqual(lint.lint_text("a" * 300, platform="bluesky")["native"]["limit"], 300)
+        self.assertEqual(lint.lint_text("a" * 500, platform="threads")["native"]["limit"], 500)
+
+    def test_thread_native_lists_each_post(self):
+        bodies = ["x" * 100, "y" * 140, "z" * 193, "w" * 209, "v" * 50]
+        text = "\n\n---\n\n".join(bodies)
+        for plat, limit, counter in (("x", 280, lint.tu.x_weighted_len), ("threads", 500, lint.tu.threads_len),
+                                     ("bluesky", 300, lint.tu.grapheme_len)):
+            with self.subTest(platform=plat):
+                native = lint.lint_text(text, platform=plat, kind="thread")["native"]
+                self.assertTrue(native["label"])
+                self.assertEqual([p["post"] for p in native["posts"]], [1, 2, 3, 4, 5])
+                self.assertEqual([p["count"] for p in native["posts"]], [counter(b) for b in bodies])
+                self.assertEqual([p["limit"] for p in native["posts"]], [limit] * 5)
+
+    def test_thread_accepts_numbered_posts_too(self):
+        text = "\n\n".join(f"{i}/ post número {i} com um número real: {i}." for i in range(1, 6))
+        native = lint.lint_text(text, platform="x", kind="thread")["native"]
+        self.assertEqual(len(native["posts"]), 5)
+        self.assertEqual(native["posts"][0]["post"], 1)
+
+
+class BlueprintTests(unittest.TestCase):
+    """T12: molde `case-cliente`, regexes ancoradas e benchmark com amostra pequena."""
+
+    CASE_OK = (
+        "Reduzimos o tempo de fechamento de 14 dias para 3 dias no cliente X. "
+        "Medimos pelo dashboard financeiro na janela de janeiro a março. "
+        "O cliente autorizou a publicação do número. "
+        "No mesmo período também mudamos o ERP. "
+        "Limitação: outro time pode ter outro resultado."
+    )
+
+    def run_cli(self, argv):
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            code = cli.main(argv)
+        return code, buf.getvalue()
+
+    def test_case_cliente_is_listed(self):
+        code, out = self.run_cli(["blueprint", "case-cliente"])
+        self.assertEqual(code, 0)
+        self.assertIn("Case de cliente", out)
+        self.assertIn("antes/depois", out)
+
+    def test_case_cliente_flags_every_missing_element(self):
+        r = lint.lint_text("Melhoramos o processo e o time comemorou.", platform="linkedin", blueprint="case-cliente")
+        found = {f["id"] for f in r["findings"] if f["id"].startswith("blueprint.case-cliente.")}
+        self.assertEqual(found, {
+            "blueprint.case-cliente.before_after",
+            "blueprint.case-cliente.methodology",
+            "blueprint.case-cliente.client_auth",
+            "blueprint.case-cliente.other_changes",
+            "blueprint.case-cliente.limits",
+        })
+
+    def test_case_cliente_accepts_a_complete_case(self):
+        r = lint.lint_text(self.CASE_OK, platform="linkedin", blueprint="case-cliente")
+        self.assertEqual([f["id"] for f in r["findings"] if f["id"].startswith("blueprint.case-cliente.")], [])
+
+    def test_saveable_decision_rule_needs_a_word_boundary(self):
+        bad = lint.lint_text("Fase 5 da base de classe.", platform="linkedin", blueprint="saveable")
+        self.assertIn("blueprint.saveable.decision_rule", {f["id"] for f in bad["findings"] if f["severity"] == "warn"})
+        good = lint.lint_text("Se o time cresce, escolha o plano B; medimos 3 projetos.", platform="linkedin", blueprint="saveable")
+        self.assertNotIn("blueprint.saveable.decision_rule", {f["id"] for f in good["findings"]})
+
+    def test_benchmark_accepts_min_median_max_for_a_small_sample(self):
+        small = ("Mediana de 3 execuções no M1, versão 2.1 do banco: 84ms. Reprodução em github.com/a/b. "
+                 "Ponto de partida, não vale para produção.")
+        r = lint.lint_text(small, platform="hn", blueprint="benchmark")
+        self.assertNotIn("blueprint.benchmark.percentiles", {f["id"] for f in r["findings"]})
+        big = ("Mediana de 40 execuções no M1, versão 2.1 do banco: 84ms. Script em github.com/a/b. "
+               "Em produção pode variar.")
+        r2 = lint.lint_text(big, platform="hn", blueprint="benchmark")
+        self.assertIn("blueprint.benchmark.percentiles", {f["id"] for f in r2["findings"]})
+
+    def test_benchmark_limits_accept_scope_caveats(self):
+        for phrase in ("ponto de partida", "não vale para", "só nesta máquina"):
+            with self.subTest(phrase=phrase):
+                text = f"Medimos 84ms em 3 rodadas no M1, versão 2.1. {phrase}."
+                r = lint.lint_text(text, platform="hn", blueprint="benchmark")
+                self.assertNotIn("blueprint.benchmark.limits", {f["id"] for f in r["findings"]})
+
+
 class AccumulationTests(unittest.TestCase):
     ONE = "Cortamos o p99 de 200ms para 84ms. Vamos mergulhar nisso: o índice composto em orders(customer_id, created_at) resolveu o seq scan de 3 milhões de linhas."
 
@@ -243,6 +378,109 @@ class FormattingAndSafetyTests(unittest.TestCase):
         r = lint.lint_text(GOOD_PT, platform="linkedin")
         self.assertEqual([c["n"] for c in r["checklist"]], list(range(1, 11)))
         self.assertEqual(r["checklist"][1]["status"], "manual")
+
+
+class VerdictAndLanguageTests(unittest.TestCase):
+    """T13: o veredito é de FORMA, o item 3 não promete 'anti-IA' e o português declara a tradução."""
+
+    FOOTER = "Mede forma (limites, padrões, resíduos, segredos). Não verifica fatos, autoria nem detectores de IA."
+    PT_CAVEAT = ("padrão catalogado em inglês e traduzido; frequência em português não validada; "
+                 "kb: ai.wikipedia.pt-translation-not-frequency")
+
+    def run_cli(self, argv):
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            code = cli.main(argv)
+        return code, buf.getvalue()
+
+    def test_footer_is_in_the_result_and_in_json(self):
+        self.assertEqual(lint.lint_text(GOOD_PT, platform="linkedin")["footer"], self.FOOTER)
+        code, out = self.run_cli(["lint", "--text", GOOD_PT, "--platform", "linkedin", "--json"])
+        self.assertEqual(code, 0)
+        self.assertEqual(json.loads(out)["footer"], self.FOOTER)
+
+    def test_checklist_item_three_no_longer_promises_an_anti_ai_filter(self):
+        item = next(c for c in lint.lint_text(GOOD_PT, platform="linkedin")["checklist"] if c["n"] == 3)
+        self.assertEqual(item["title"], "Padrões de texto genérico (sinais fracos)")
+
+    def test_portuguese_rhetorical_patterns_carry_the_translation_caveat(self):
+        pt = "Não é apenas um índice, é uma mudança de paradigma.\n\nDeixe isso assentar."
+        found = {f["id"]: f for f in lint.lint_text(pt, platform="linkedin")["findings"]}
+        for rule_id in ("ai.negative_parallelism", "ai.dramatic_closer"):
+            with self.subTest(rule=rule_id):
+                self.assertIn(self.PT_CAVEAT, found[rule_id]["message"])
+        en = "It's not just a tool, it's a game changer."
+        for f in lint.lint_text(en, platform="linkedin")["findings"]:
+            if f["id"] in ("ai.negative_parallelism", "ai.dramatic_closer"):
+                self.assertNotIn("padrão catalogado em inglês e traduzido", f["message"])
+
+    def test_accumulation_declares_english_studies_and_the_flypost_number(self):
+        text = (AccumulationTests.ONE + " Não é apenas um índice, é uma mudança de paradigma."
+                "\n\nDeixe isso assentar.")
+        acc = next(f for f in lint.lint_text(text, platform="linkedin")["findings"] if f["id"] == "ai.accumulation")
+        self.assertIn("estudos em inglês; leitores não especialistas ficaram perto do acaso", acc["message"])
+        self.assertIn("≈24% menos reações (Flypost, observacional)", acc["message"])
+
+    def test_hn_comment_flags_emoji_and_hype(self):
+        r = lint.lint_text("Check it out! 🚀 This thing is game-changing.", platform="hn", kind="comment")
+        hn = [f["message"] for f in r["findings"] if f["id"] == "hn.body" and f["severity"] == "warn"]
+        self.assertTrue(any("emoji" in m for m in hn), hn)
+        self.assertTrue(any("Check it out" in m for m in hn), hn)
+
+
+class SecretDetectionV3Tests(unittest.TestCase):
+    """T30: segredos escondidos (linha quebrada, zero-width, %2D, prefixo colado, hex) e placeholders."""
+
+    KEY = "sk-or-" + "v1-" + "0123456789abcdef" * 2
+
+    def assert_secret_is_masked(self, text, value):
+        r = lint.lint_text(text, platform="linkedin")
+        self.assertIn("secrets.leak", ids(r, "error"))
+        dump = json.dumps(r, ensure_ascii=False)
+        self.assertNotIn(value[4:], dump)
+        self.assertTrue(all("secrets.leak" != f["id"] or value[4:] not in " ".join(f["evidence"]) for f in r["findings"]))
+        return r
+
+    def test_secret_broken_across_two_lines(self):
+        broken = self.KEY[:20] + "\n" + self.KEY[20:]
+        self.assert_secret_is_masked(f"Meu script:\n{broken}\nfim.", self.KEY)
+        masked = lint.redact_text(f"Meu script:\n{broken}\nfim.")
+        self.assertIn("[segredo mascarado]", masked)
+        self.assertNotIn(self.KEY[4:], masked)
+
+    def test_zero_width_inside_the_value(self):
+        hidden = self.KEY[:8] + "\u200b" + self.KEY[8:]
+        self.assert_secret_is_masked(f"Use {hidden} no teste.", self.KEY)
+
+    def test_percent_encoded_separator(self):
+        encoded = "sk-or%2Dv1-" + "0123456789abcdef" * 2
+        self.assert_secret_is_masked(f"Use {encoded} no teste.", encoded)
+
+    def test_glued_prefix_is_still_detected(self):
+        glued = "abc" + self.KEY
+        self.assert_secret_is_masked(f"Script {glued} pronto.", self.KEY)
+        self.assertIn("secrets.leak", ids(lint.lint_text(f"script:{glued}", platform="linkedin"), "error"))
+
+    def test_long_hex_after_api_key(self):
+        hex_value = "ab12" * 12  # 48 caracteres hexadecimais
+        r = lint.lint_text(f"OPENROUTER_API_KEY={hex_value} e rode o script.", platform="linkedin")
+        self.assertIn("secrets.leak", ids(r, "error"))
+        dump = json.dumps(r, ensure_ascii=False)
+        self.assertNotIn(hex_value, dump)
+        self.assertNotIn(hex_value[4:], dump)
+
+    def test_placeholders_are_not_secrets(self):
+        for text in ("sk-or-v1-" + "x" * 24, "<sua-chave>", "token=***"):
+            with self.subTest(text=text):
+                self.assertEqual(lint.find_secret_names("Use " + text + " no exemplo."), [])
+                self.assertNotIn("secrets.leak", ids(lint.lint_text("Use " + text + " no exemplo.", platform="linkedin")))
+        self.assertEqual(lint.redact_text("sk-or-v1-" + "x" * 24), "sk-or-v1-" + "x" * 24)
+
+    def test_exact_secret_never_shows_more_than_four_characters(self):
+        masked = lint.redact_text(f"chave {self.KEY} fim")
+        self.assertNotIn(self.KEY[4:], masked)
+        self.assertTrue(masked.startswith("chave sk-o…("), masked)
+        self.assertEqual(lint.find_secret_names("x " + self.KEY + " y"), ["OpenAI/OpenRouter key"])
 
 
 class CliTests(unittest.TestCase):

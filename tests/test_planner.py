@@ -1,11 +1,13 @@
 """Planejador de canais (`where`) e moldes de post (`blueprint`): determinismo, regras de ranking e erros claros."""
 
+import copy
 import io
 import json
+import re
 import sys
 import tempfile
 import unittest
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -14,9 +16,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from adlib import cli, kb, planner  # noqa: E402
 from adlib.errors import AdError  # noqa: E402
 
+ROOT = Path(__file__).resolve().parents[1]
+
 
 def args(**kw):
-    base = dict(profile=None, type=None, goal=None, geo=None, lang=None, hours=None, budget=None, has=None, followers=None, json=False, top=None)
+    base = dict(profile=None, type=None, goal=None, geo=None, lang=None, hours=None, budget=None, has=None, followers=None, answer=None, json=False, top=None)
     base.update(kw)
     return SimpleNamespace(**base)
 
@@ -198,6 +202,309 @@ class ProfileValidationRegressionTests(unittest.TestCase):
         self.assertIn("github-readme", [c for step in r["plan"] for c in step["channels"]])
 
 
+OSS = dict(type="oss-library", goal=["adoption", "feedback"], geo="BR", hours=4, budget=0,
+           has="public_repo,demo_no_signup,benchmarks,screenshots,founder_photo", followers=["linkedin=800", "x=150", "bluesky=40"])
+
+
+class PlanTests(unittest.TestCase):
+    """T40 · o plano é completo, agrupado por launch_order, e o que não cabe nas horas vai para "se sobrar tempo"."""
+
+    def test_plan_lists_every_recommendable_channel_in_launch_order_steps(self):
+        r = rank(**OSS)
+        channels = kb.load("channels")["channels"]
+        eligible = {x["id"] for x in r["ranked"] if x["tier"] in ("principal", "secundario", "opcional")}
+        in_plan = [cid for step in r["plan"] for cid in step["channels"]]
+        self.assertEqual(set(in_plan), eligible)
+        self.assertEqual(len(in_plan), len(set(in_plan)))
+        self.assertFalse(r["overflow"])
+        self.assertGreater(len(in_plan), 5)  # o bug cortava em 5
+        self.assertEqual([s["step"] for s in r["plan"]], list(range(1, len(r["plan"]) + 1)))
+        orders = [s["launch_order"] for s in r["plan"]]
+        self.assertEqual(orders, sorted(orders))
+        ranked = by_id(r)
+        for step in r["plan"]:
+            self.assertEqual({channels[cid]["launch_order"] for cid in step["channels"]}, {step["launch_order"]})
+            scores = [ranked[cid]["score"] for cid in step["channels"]]
+            self.assertEqual(scores, sorted(scores, reverse=True))
+
+    def test_channels_that_do_not_fit_the_weekly_hours_go_to_extra_time(self):
+        scoring = kb.load("channels")["scoring"]
+        channels = kb.load("channels")["channels"]
+        r = rank(**{**OSS, "hours": 2})
+        plan_ids = {cid for step in r["plan"] for cid in step["channels"]}
+        overflow = {x["id"] for x in r["overflow"]}
+        self.assertIn("hn-show", overflow)  # esforço alto = 4 h/semana
+        self.assertNotIn("hn-show", plan_ids)
+        self.assertIn("github-readme", plan_ids)  # esforço médio = 2 h/semana
+        self.assertIn("bluesky", plan_ids)  # esforço baixo = 1 h/semana
+        for cid in overflow:
+            self.assertGreater(scoring["effort_hours"][channels[cid]["effort_level"]], 2, cid)
+        for cid in plan_ids:
+            self.assertLessEqual(scoring["effort_hours"][channels[cid]["effort_level"]], 2, cid)
+        no_hours = rank(**{k: v for k, v in OSS.items() if k != "hours"})
+        self.assertFalse(no_hours["overflow"])  # sem horas informadas não dá para dizer que sobra
+
+    def test_docs_site_is_a_foundation_printed_only_before_launching(self):
+        channels = kb.load("channels")
+        self.assertNotIn("docs-site", channels["channels"])
+        foundations = channels["foundations"]
+        self.assertEqual([f["id"] for f in foundations], ["docs-site"])
+        foundation = foundations[0]
+        self.assertEqual(foundation["name"], "Documentação e teste grátis sem fricção")
+        self.assertTrue(foundation["why"].strip())
+        self.assertTrue(foundation["kb"])
+        r = rank(**OSS)
+        self.assertEqual(r["foundations"], foundations)
+        self.assertNotIn("docs-site", [x["id"] for x in r["ranked"]])
+        out = planner.render(r)
+        self.assertNotIn("docs-site", out)
+        self.assertEqual(out.count(foundation["name"]), 1)
+        head = out.index("ANTES DE DIVULGAR")
+        self.assertNotIn(foundation["name"], out[:head])
+        self.assertIn(foundation["name"], out[head:])
+
+    def test_scoring_weights_live_in_the_data_file_and_are_used(self):
+        channels = kb.load("channels")
+        sc = channels["scoring"]
+        self.assertEqual(channels["scoring_note"], "heurística da skill, sem fonte, confiança baixa")
+        self.assertEqual(sc["effort_hours"], {"baixo": 1, "medio": 2, "alto": 4})
+        self.assertEqual(sc["followers"], {"high": 5000, "high_bonus": 1.0, "mid": 1000, "mid_bonus": 0.5, "low": 200, "low_penalty": 0.8})
+        self.assertEqual(sc["language_penalty"], 1.8)
+        self.assertEqual(sc["fit_missing"], 2)
+        self.assertEqual(sc["goal_none"], 3.0)
+        self.assertEqual(sc["tiers"]["principal_min"], 55)
+        self.assertEqual(sc["adequacy"], {"alta_min": 70, "media_min": 45})
+        prof = planner.load_profile(args(**OSS))
+        hn = channels["channels"]["hn-show"]
+        base = planner.score_channel("hn-show", hn, prof, sc)["raw"]
+        no_language_barrier = dict(sc)
+        no_language_barrier["language_penalty"] = 0.0
+        self.assertGreater(planner.score_channel("hn-show", hn, prof, no_language_barrier)["raw"], base)
+
+    def test_paid_channels_below_the_official_minimum_are_excluded_with_the_reason(self):
+        r20 = rank(type="b2b-saas", goal=["leads"], budget=20)
+        excluded = {e["id"]: e["reason"] for e in r20["excluded"]}
+        self.assertEqual(excluded["linkedin-ads"], "orçamento abaixo do mínimo oficial (US$ 300/mês)")
+        self.assertEqual(excluded["reddit-ads"], "orçamento abaixo do mínimo oficial (US$ 3.000/mês)")
+        self.assertNotIn("x-ads", excluded)  # sem mínimo numérico oficial
+        self.assertNotIn("linkedin-ads", by_id(r20))
+        r500 = rank(type="b2b-saas", goal=["leads"], budget=500)
+        self.assertIn("linkedin-ads", by_id(r500))
+        self.assertIn("reddit-ads", {e["id"] for e in r500["excluded"]})
+        self.assertNotIn("x-ads", {e["id"] for e in r500["excluded"]})
+        r3000 = rank(type="b2b-saas", goal=["leads"], budget=3000)
+        self.assertIn("reddit-ads", by_id(r3000))
+
+    def test_unknown_follower_network_is_an_error_listing_the_valid_ones(self):
+        with self.assertRaises(AdError) as caught:
+            planner.load_profile(args(followers=["linkdin=900"]))
+        message = f"{caught.exception.message} {caught.exception.hint}"
+        for network in ("bluesky", "hn", "linkedin", "reddit", "threads", "x"):
+            self.assertIn(network, message)
+        self.assertEqual(planner.load_profile(args(followers=["reddit=900"]))["followers"], {"reddit": 900})
+
+    def test_profile_without_type_and_goals_returns_only_questions(self):
+        result = planner.recommend(planner.normalize_profile({}))
+        self.assertEqual(result["ranked"], [])
+        self.assertEqual(result["plan"], [])
+        self.assertTrue(result["needs_info"])
+        self.assertTrue(all(q.strip() for q in result["questions"]))
+        out = planner.render(result)
+        self.assertIn("Preciso de mais informações", out)
+        self.assertNotIn("PLANO EM ORDEM", out)
+        self.assertNotIn("PRINCIPAL", out)
+        self.assertNotIn("adequação", out)
+        self.assertIn("?", out)
+
+    def test_render_uses_adequacy_labels_and_declares_the_inference(self):
+        out = planner.render(rank(**OSS))
+        self.assertNotIn("/100", out)
+        self.assertNotIn("pontuação", out)
+        self.assertIn("adequação: alta", out)
+        self.assertIn("inferência da skill (confiança baixa)", out)
+        self.assertIn("não probabilidade de sucesso", out)
+        self.assertIn("não é promessa de resultado", out)
+        self.assertIn("regras verificadas", out)
+
+    def test_plan_lines_name_each_channel_once(self):
+        r = rank(**OSS)
+        out = planner.render(r)
+        lines = [line for line in out.splitlines() if re.match(r"  \d+\. ", line)]
+        self.assertEqual(len(lines), len(r["plan"]))
+        for step, line in zip(r["plan"], lines):
+            for name in step["names"]:
+                self.assertEqual(line.count(name), 1, (name, line))
+
+    def test_linkedin_ai_risk_text_is_backed_by_kb(self):
+        channel = kb.load("channels")["channels"]["linkedin-posts"]
+        risks = " ".join(channel["risks"])
+        self.assertIn("≈24% menos reações (Flypost, observacional)", risks)
+        self.assertNotIn("−25%", risks)
+        self.assertIn("ai.flypost-ai-posts-minus24-minus32", channel["kb"])
+        item = next(i for i in kb.load("kb")["items"] if i["id"] == "ai.flypost-ai-posts-minus24-minus32")
+        self.assertIn("24%", item["value"])
+
+
+class AskTests(unittest.TestCase):
+    """T47 · evitar por resposta, comprador B2B, linha orgânica, pros/riscos e texto por país."""
+
+    BASE = dict(type="oss-library", goals=["adoption", "feedback"], geo="BR", lang="pt-BR", hours_per_week=4,
+                budget_usd_month=0, assets={"public_repo": True, "demo_no_signup": True},
+                followers={"linkedin": 800, "x": 150, "bluesky": 40})
+
+    def test_avoid_question_appears_until_answered_and_the_answer_can_avoid_the_channel(self):
+        base = planner.normalize_profile(dict(self.BASE))
+        r = planner.recommend(base)
+        questions = " ".join(r["questions"])
+        self.assertIn("O projeto é auto-hospedável?", questions)
+        self.assertIn("Dá para experimentar sem cadastro?", questions)
+        self.assertNotEqual(by_id(r)["reddit-selfhosted"]["tier"], "evitar")
+        answered = planner.recommend({**base, "answers": {"self_hostable": False}})
+        self.assertEqual(by_id(answered)["reddit-selfhosted"]["tier"], "evitar")
+        self.assertIn("reddit-selfhosted", [a["id"] for a in answered["avoid"]])
+        self.assertTrue(any("auto-hospedável" in w for w in by_id(answered)["reddit-selfhosted"]["why"]))
+        self.assertNotIn("reddit-selfhosted", [c for step in answered["plan"] for c in step["channels"]])
+        no_signup = planner.recommend({**base, "answers": {"testable_no_signup": False}})
+        self.assertEqual(by_id(no_signup)["hn-show"]["tier"], "evitar")
+        yes = planner.recommend({**base, "answers": {"self_hostable": True}})
+        self.assertNotEqual(by_id(yes)["reddit-selfhosted"]["tier"], "evitar")
+        self.assertNotIn("O projeto é auto-hospedável?", " ".join(yes["questions"]))
+
+    def test_answers_come_from_the_profile_json_and_flags_win(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d, "p.json")
+            path.write_text(json.dumps({"type": "oss-library", "goals": ["adoption"], "geo": "BR", "answers": {"self_hostable": False}}), encoding="utf-8")
+            p = planner.load_profile(args(profile=str(path)))
+            self.assertEqual(p["answers"], {"self_hostable": False})
+            p2 = planner.load_profile(args(profile=str(path), answer=["self_hostable=sim"]))
+            self.assertEqual(p2["answers"], {"self_hostable": True})
+            p3 = planner.load_profile(args(answer=["testable_no_signup=nao"]))
+            self.assertEqual(p3["answers"], {"testable_no_signup": False})
+
+    def test_run_cli_already_reads_the_answer_flag_when_the_cli_provides_it(self):
+        """A flag --answer é criada no cli.py do integrador; o planner já a lê com getattr e converte em 'answers'."""
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            planner.run_cli(args(type="oss-library", goal=["adoption"], has="public_repo,demo_no_signup", answer=["self_hostable=nao"], json=True))
+        result = json.loads(buf.getvalue())
+        self.assertEqual(by_id(result)["reddit-selfhosted"]["tier"], "evitar")
+        self.assertTrue(any(a["id"] == "reddit-selfhosted" for a in result["avoid"]))
+
+    def test_answers_are_validated(self):
+        for bad in ({"answers": {"nao_existe": True}}, {"answers": {"self_hostable": "talvez"}}, {"answers": {"self_hostable": 1}}):
+            with self.assertRaises(AdError, msg=repr(bad)):
+                planner.normalize_profile(bad)
+        for bad_flag in ("self_hostable", "self_hostable=?", "=sim"):
+            with self.assertRaises(AdError, msg=bad_flag):
+                planner.load_profile(args(answer=[bad_flag]))
+
+    def test_buyer_and_organic_baseline_are_validated(self):
+        for bad in ({"buyer": 5}, {"organic_baseline": "sim"}, {"organic_baseline": 1}):
+            with self.assertRaises(AdError, msg=repr(bad)):
+                planner.normalize_profile(bad)
+        profile = planner.normalize_profile({"buyer": "CFO e time financeiro", "organic_baseline": True})
+        self.assertEqual(profile["buyer"], "CFO e time financeiro")
+        self.assertIs(profile["organic_baseline"], True)
+        self.assertEqual(planner.normalize_profile({"answers": ["self_hostable=sim"]})["answers"], {"self_hostable": True})
+
+    def test_b2b_without_buyer_asks_who_buys(self):
+        r = rank(type="b2b-saas", goal=["leads"], budget=500)
+        self.assertTrue(any("Quem compra (cargo/área)?" == q for q in r["questions"]))
+        complete = planner.recommend(planner.normalize_profile({"type": "b2b-saas", "goals": ["leads"], "budget_usd_month": 500, "buyer": "CFO e time financeiro"}))
+        self.assertFalse(any("Quem compra" in q for q in complete["questions"]))
+        agency = rank(type="agency-consultancy", goal=["leads"], budget=500)
+        self.assertTrue(any("Quem compra" in q for q in agency["questions"]))
+        self.assertFalse(any("Quem compra" in q for q in rank(**OSS)["questions"]))
+
+    def test_paid_channels_wait_for_the_organic_baseline(self):
+        r = rank(type="b2b-saas", goal=["leads"], budget=500)
+        linkedin = by_id(r)["linkedin-ads"]
+        self.assertEqual(linkedin["tier"], "ainda-nao")
+        self.assertTrue(any("meça o orgânico antes" in m for m in linkedin["missing"]))
+        self.assertEqual(by_id(r)["x-ads"]["tier"], "ainda-nao")
+        prof = planner.normalize_profile({"type": "b2b-saas", "goals": ["leads"], "budget_usd_month": 500, "organic_baseline": True})
+        measured = planner.recommend(prof)
+        self.assertNotEqual(by_id(measured)["linkedin-ads"]["tier"], "ainda-nao")
+        self.assertNotEqual(by_id(measured)["x-ads"]["tier"], "ainda-nao")
+        agency = rank(type="agency-consultancy", goal=["leads"], budget=500)
+        self.assertEqual(by_id(agency)["linkedin-ads"]["tier"], "ainda-nao")
+        oss = rank(**{**OSS, "budget": 1000})  # tipo não-B2B: não espera linha orgânica
+        self.assertNotEqual(by_id(oss)["linkedin-ads"]["tier"], "ainda-nao")
+
+    def test_render_prints_pros_avoid_when_and_all_risks_up_to_five(self):
+        r = rank(**OSS)
+        out = planner.render(r)
+        self.assertIn("Prós:", out)
+        self.assertIn("Evite quando:", out)
+        for risk in by_id(r)["hn-show"]["risks"]:  # 5 riscos: todos aparecem
+            self.assertIn(risk, out)
+        many = copy.deepcopy(r)
+        target = next(x for x in many["ranked"] if x["id"] == "hn-show")
+        target["risks"] = [f"risco {i}" for i in range(7)]
+        target["kb"] = ["hn.show.definition"]
+        text = planner.render(many)
+        self.assertIn("risco 0; risco 1; risco 2 (+4 riscos: ad.py kb show hn.show.definition)", text)
+        self.assertNotIn("risco 6", text)
+
+    def test_brazilian_notes_are_kept_out_of_pros_risks_and_global_output(self):
+        br = rank(**OSS)
+        linkedin = by_id(br)["linkedin-posts"]
+        self.assertTrue(linkedin["br_notes"])
+        self.assertFalse(any("No Brasil" in p for p in linkedin["pros"]))
+        self.assertIn("No Brasil: alcance potencial", planner.render(br))
+        global_result = rank(**{**OSS, "geo": "global", "lang": "en"})
+        global_text = planner.render({**global_result, "top": 99})
+        self.assertNotIn("No Brasil", global_text)
+        self.assertNotIn("alcance potencial de anúncios", global_text)
+        for cid, channel in kb.load("channels")["channels"].items():
+            for field in ("pros", "risks"):
+                self.assertFalse(any("No Brasil" in text for text in channel.get(field, [])), (cid, field))
+
+
+class WhereCliTests(unittest.TestCase):
+    """CLI do `where`: perguntas sem perfil, erro claro de rede e orçamento abaixo do mínimo."""
+
+    def run_cli(self, argv):
+        out, err = io.StringIO(), io.StringIO()
+        with redirect_stdout(out), redirect_stderr(err):
+            code = cli.main(argv)
+        return code, out.getvalue(), err.getvalue()
+
+    def test_where_without_arguments_only_asks_questions(self):
+        code, out, _ = self.run_cli(["where"])
+        self.assertEqual(code, 0)
+        self.assertIn("Preciso de mais informações", out)
+        self.assertNotIn("PLANO EM ORDEM", out)
+        self.assertNotIn("PRINCIPAL", out)
+
+    def test_followers_typo_is_a_clear_cli_error(self):
+        code, out, err = self.run_cli(["where", "--followers", "linkdin=900"])
+        self.assertEqual(code, 2)
+        self.assertIn("Erro:", err)
+        self.assertIn("Solução:", err)
+        self.assertIn("linkedin", err)
+        self.assertEqual(out, "")
+
+    def test_json_has_the_full_plan_and_the_foundations(self):
+        code, out, err = self.run_cli(["where", "--profile", str(ROOT / "examples" / "profile-oss-br.json"), "--json"])
+        self.assertEqual(code, 0, err)
+        r = json.loads(out)
+        eligible = {x["id"] for x in r["ranked"] if x["tier"] in ("principal", "secundario", "opcional")}
+        self.assertEqual({cid for step in r["plan"] for cid in step["channels"]}, eligible)
+        self.assertEqual([f["id"] for f in r["foundations"]], ["docs-site"])
+        self.assertIn("inferência da skill (confiança baixa)", r["disclaimer"])
+        self.assertNotIn("/100", out)
+
+    def test_budget_below_the_minimum_excludes_the_paid_channel_with_the_reason(self):
+        code, out, _ = self.run_cli(["where", "--type", "b2b-saas", "--goal", "leads", "--budget", "20", "--json"])
+        self.assertEqual(code, 0)
+        reasons = {e["id"]: e["reason"] for e in json.loads(out)["excluded"]}
+        self.assertEqual(reasons["linkedin-ads"], "orçamento abaixo do mínimo oficial (US$ 300/mês)")
+        code, out, _ = self.run_cli(["where", "--type", "b2b-saas", "--goal", "leads", "--budget", "500", "--json"])
+        self.assertEqual(code, 0)
+        self.assertIn("linkedin-ads", {x["id"] for x in json.loads(out)["ranked"]})
+
+
 class BlueprintCliTests(unittest.TestCase):
     def run_cli(self, argv):
         buf = io.StringIO()
@@ -209,7 +516,7 @@ class BlueprintCliTests(unittest.TestCase):
         code, out = self.run_cli(["blueprint", "--json"])
         self.assertEqual(code, 0)
         names = [r["id"] for r in json.loads(out)]
-        self.assertEqual(sorted(names), ["benchmark", "humor", "post-mortem", "saveable", "show-hn", "workflow-in-public"])
+        self.assertEqual(sorted(names), ["benchmark", "case-cliente", "humor", "post-mortem", "saveable", "show-hn", "workflow-in-public"])
         for n in names:
             code, out = self.run_cli(["blueprint", n, "--json"])
             bp = json.loads(out)

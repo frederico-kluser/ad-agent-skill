@@ -67,7 +67,7 @@
     {
      "id": "first_comment_limits",
      "label": "limitações ou trade-off assumidos",
-     "regex": "(limita|nao (faz|suporta|cobre)|ainda nao|trade-?off|tradeoff|caveat|limitation|doesn'?t (support|handle)|not (yet|supported)|known issue|falta)",
+     "regex": "\\b(?:limita\\w*|nao (?:faz|suporta|cobre)\\b|ainda nao\\b|trade-?off\\b|tradeoff\\b|caveat\\b|limitations?\\b|doesn'?t (?:support|handle)\\b|not (?:yet|supported)\\b|known issue\\b|falta\\b)",
      "severity": "warn",
      "kinds": [
       "post",
@@ -78,7 +78,7 @@
     {
      "id": "first_comment_license",
      "label": "licença ou como rodar",
-     "regex": "(licen[cs]|mit\\b|apache|gpl|bsd|docker|npm |pip |cargo |go install|brew |git clone)",
+     "regex": "\\b(?:licen[cs]\\w*|mit|apache|gpl|bsd|docker|npm|pip|cargo|go install|brew|git clone)\\b",
      "severity": "info",
      "kinds": [
       "post",
@@ -150,7 +150,7 @@
     {
      "id": "blameless",
      "label": "sem culpar pessoas (sujeito = sistema/equipe)",
-     "regex": "(foi culpa d|a culpa foi|fulano errou|o estagiario|it was (his|her|their) fault|blame the|someone (screwed|messed))",
+     "regex": "\\b(?:foi culpa d|a culpa foi|fulano errou|o estagiario|it was (?:his|her|their) fault|blame the|someone (?:screwed|messed))",
      "mode": "absent",
      "severity": "warn",
      "kinds": [
@@ -162,7 +162,7 @@
     {
      "id": "safeguards",
      "label": "salvaguardas contra repetição",
-     "regex": "(alerta|teste|limite|guarda|runbook|processo|monitor|safeguard|alert|guardrail|rollback|canary|circuit)",
+     "regex": "\\b(?:alerta|teste|limite|guarda|runbook|processo|monitor|safeguard|alert|guardrail|rollback|canary|circuit)",
      "severity": "warn",
      "kinds": [
       "post",
@@ -225,7 +225,7 @@
     {
      "id": "tradeoff",
      "label": "trade-off ou alternativa descartada",
-     "regex": "(em vez de|ao inves|descart|alternativa|troca|trade-?off|instead of|rather than|chose|escolhi|optamos)",
+     "regex": "\\b(?:em vez de|ao inves|descart\\w*|alternativa|troca|trade-?off|instead of|rather than|chose|escolhi|optamos)",
      "severity": "info",
      "kinds": [
       "post",
@@ -283,7 +283,7 @@
     {
      "id": "environment",
      "label": "hardware/versão/ambiente declarados",
-     "regex": "(cpu|core|vcpu|ram|gb|ssd|nvme|versao|version|v\\d|kernel|linux|ubuntu|macos|windows|aws|gcp|m1|m2|ryzen|xeon|node|python|rust|go\\d)",
+     "regex": "\\b(?:cpu|cores?|vcpus?|ram|ssd|nvme|gb|tb|versao|version|v\\d+|kernel|linux|ubuntu|macos|windows|aws|gcp|m1|m2|ryzen|xeon|node|python|rust|go\\d+)\\b",
      "severity": "warn",
      "kinds": [
       "post",
@@ -295,7 +295,12 @@
     {
      "id": "percentiles",
      "label": "percentis (p50/p99/máx.), não só média",
-     "regex": "(\\bp(50|75|90|95|99|999)\\b|percentil|percentile|\\bmax\\b|maximo|maximum|\\bp99\\.9)",
+     "regex": "(\\bp(50|75|90|95|99|999)\\b|\\bpercenti\\w*|\\bmax\\b|\\bmaximo\\b|\\bmaximum\\b|\\bp99\\.9)",
+     "small_sample": {
+      "regex": "\\b(?:min|minimo|minima|mediana|median|max|maximo|maxima|maximum)\\b",
+      "sample_regex": "\\b([1-9]\\d?)\\s*(?:execucoes|rodadas|runs|repeticoes|iterations)\\b",
+      "max_n": 30
+     },
      "severity": "warn",
      "kinds": [
       "post",
@@ -307,7 +312,7 @@
     {
      "id": "repro",
      "label": "script/reprodução disponível",
-     "regex": "(github\\.com|gist|script|reproduz|reproduc|repo|repositorio|bench\\.sh|makefile|docker)",
+     "regex": "\\b(?:github\\.com|gist|script|reproduz\\w*|reproduc\\w*|repo|repositorio|bench\\.sh|makefile|docker)",
      "severity": "warn",
      "kinds": [
       "post",
@@ -319,7 +324,7 @@
     {
      "id": "limits",
      "label": "limites do teste assumidos",
-     "regex": "(nao (prova|mede|cobre|testei)|limita|apenas (em|nesse)|so (em|nesse)|em producao|does not|doesn'?t (prove|measure)|only (on|in|for)|caveat)",
+     "regex": "\\b(?:nao (?:prova|mede|cobre|testei)|limita\\w*|apenas (?:em|nesse)|so (?:em|nesse)|em producao|does not|doesn'?t (?:prove|measure)|only (?:on|in|for)|caveat|ponto de partida|nao vale para|so nesta maquina)",
      "severity": "info",
      "kinds": [
       "post",
@@ -327,6 +332,112 @@
       "comment"
      ],
      "hint": "Diga o que o teste não prova."
+    }
+   ],
+   "kb": []
+  },
+  "case-cliente": {
+   "name": "Case de cliente com número antes/depois",
+   "when": "Você tem um resultado medido em um cliente (antes/depois) e autorização para publicá-lo: serve para mostrar valor com contexto, não para prometer que outro time terá o mesmo resultado.",
+   "platforms": [
+    "linkedin",
+    "x",
+    "bluesky",
+    "threads"
+   ],
+   "structure": [
+    {
+     "label": "Número antes/depois com unidade",
+     "guidance": "O resultado com a mesma unidade dos dois lados (ex.: 'de 14 dias para 3 dias', 'de 22% para 9%'): sem antes/depois não é case, é opinião."
+    },
+    {
+     "label": "Como foi contado",
+     "guidance": "De onde saiu o número (dashboard, consulta SQL, planilha), a janela e quem contou; sem isso o leitor não pode comparar com o próprio time."
+    },
+    {
+     "label": "Autorização do cliente",
+     "guidance": "Diga que o cliente autorizou o número; sem autorização, anonimize a empresa e confirme que nem nome nem dados identificáveis aparecem."
+    },
+    {
+     "label": "O que mais mudou no período",
+     "guidance": "Outras mudanças no mesmo período (produto, sazonalidade, equipe) e o que não pode ser atribuído ao que você fez."
+    },
+    {
+     "label": "Limite",
+     "guidance": "Declare que outro time pode ter outro resultado: case é um caso, não um benchmark público."
+    }
+   ],
+   "do": [
+    "Mesma unidade e mesma janela nos dois lados do antes/depois",
+    "Nomear a fonte do número (dashboard, query, planilha)",
+    "Confirmar por escrito a autorização do cliente antes de publicar",
+    "Dizer o que mais mudou no período e o que é atribuição sua"
+   ],
+   "dont": [
+    "Publicar número de cliente sem autorização",
+    "Trocar de unidade entre antes e depois ('14 dias' vs. '3x mais rápido')",
+    "Prometer 'o mesmo resultado para o seu time'",
+    "Esconder outras mudanças do período para inflar o crédito do projeto"
+   ],
+   "verified_examples": [],
+   "caveats": [
+    "estrutura recomendada pela skill; sem estudo nem exemplo real verificado"
+   ],
+   "checks": [
+    {
+     "id": "before_after",
+     "label": "número antes/depois com unidade",
+     "regex": "(?:\\bantes\\b[^\\n]{0,120}\\d|\\bdepois\\b[^\\n]{0,120}\\d|\\bde\\b[^\\n]{0,60}\\bpara\\b[^\\n]{0,60}\\d|\\d[^\\n]{0,80}(?:->|→|\\bpara\\b|\\bto\\b)\\s*\\d)",
+     "severity": "warn",
+     "kinds": [
+      "post",
+      "thread"
+     ],
+     "hint": "Traga os dois números na mesma unidade: 'de X para Y'."
+    },
+    {
+     "id": "methodology",
+     "label": "como foi contado (fonte e janela)",
+     "regex": "\\b(?:como (?:foi|contamos|medimos|calculamos)|metodologia|metodo|definicao|definimos|contad[oa]|medid\\w*|fonte do numero|dashboard|planilha|analytics|query|sql|formula|janela)",
+     "severity": "warn",
+     "kinds": [
+      "post",
+      "thread"
+     ],
+     "hint": "Diga a fonte do número e a janela em que foi medido."
+    },
+    {
+     "id": "client_auth",
+     "label": "autorização do cliente",
+     "regex": "\\b(?:autoriz\\w*|permissao|consentimento|aprovad[oa] pelo cliente|com aprovacao|sob nda|anonimiz\\w*|authori[sz]ed|permission)",
+     "severity": "warn",
+     "kinds": [
+      "post",
+      "thread"
+     ],
+     "hint": "Diga que o cliente autorizou; sem isso, anonimize a empresa."
+    },
+    {
+     "id": "other_changes",
+     "label": "o que mais mudou no período",
+     "regex": "\\b(?:no mesmo periodo|na mesma janela|durante o mesmo|outras mudancas|tambem mudou|mudou junto|concorrencia|sazonalidade|alem do case|durante o periodo|other changes|same period)",
+     "severity": "warn",
+     "kinds": [
+      "post",
+      "thread"
+     ],
+     "hint": "Liste o que mais mudou no período para não superatribuir o resultado."
+    },
+    {
+     "id": "limits",
+     "label": "limite explícito (outro time pode ter outro resultado)",
+     "regex": "\\b(?:outro time|outra equipe|outro contexto|resultado diferente|pode variar|nao generaliza|nao vale para todos|limitacao|limite do case|another team|different team|results may vary|your mileage)",
+     "severity": "warn",
+     "kinds": [
+      "post",
+      "thread"
+     ],
+     "hint": "Feche dizendo que outro time pode ter outro resultado."
     }
    ],
    "kb": []
@@ -371,7 +482,7 @@
     {
      "id": "decision_rule",
      "label": "regra de decisão explícita",
-     "regex": "(se |quando |if |when |escolha|choose|use .* quando|vale a pena|nao vale)",
+     "regex": "\\b(?:se|quando|if|when|escolha|choose|use .* quando|vale a pena|nao vale)\\b",
      "severity": "warn",
      "kinds": [
       "post"

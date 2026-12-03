@@ -3224,7 +3224,7 @@
   "gov-br-anpd-pt-br-centrais-de-conteudo-materiais-educativos-e-publicacoes-guia-o": {
    "slug": "gov-br-anpd-pt-br-centrais-de-conteudo-materiais-educativos-e-publicacoes-guia-o",
    "url": "https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia-orientativo-cookies-e-protecao-de-dados-pessoais.pdf",
-   "title": "Guia Orientativo Cookies e Proteção de Dados Pessoais (página do arquivo no site da ANPD; só metadados lidos)",
+   "title": "Guia Orientativo Cookies e Proteção de Dados Pessoais (PDF da ANPD; conteúdo lido)",
    "authors": "ANPD",
    "year": "2022",
    "venue": "ANPD (gov.br)",
@@ -3827,7 +3827,7 @@
    "venue": "LinkedIn Engineering Blog",
    "type": "oficial",
    "tier": "A",
-   "read": "trechos",
+   "read": "integral",
    "accessed": "2026-12-03"
   },
   "linkedin-com-blog-engineering-feed-profile-relevance-boosting-feed-relevance-wit": {
@@ -3863,7 +3863,7 @@
    "venue": "LinkedIn Help",
    "type": "oficial",
    "tier": "A",
-   "read": "trechos",
+   "read": "integral",
    "accessed": "2026-12-03"
   },
   "linkedin-com-help-linkedin-answer-a521719": {
@@ -3875,7 +3875,7 @@
    "venue": "LinkedIn Help",
    "type": "oficial",
    "tier": "A",
-   "read": "trechos",
+   "read": "integral",
    "accessed": "2026-12-03"
   },
   "linkedin-com-help-linkedin-answer-a523054": {
@@ -3887,7 +3887,7 @@
    "venue": "LinkedIn Help",
    "type": "oficial",
    "tier": "A",
-   "read": "trechos",
+   "read": "integral",
    "accessed": "2026-12-03"
   },
   "linkedin-com-help-linkedin-answer-a527229": {
@@ -3899,7 +3899,7 @@
    "venue": "linkedin.com/help",
    "type": "oficial",
    "tier": "A",
-   "read": "trechos",
+   "read": "integral",
    "accessed": "2026-12-03"
   },
   "linkedin-com-help-linkedin-answer-a528176": {
@@ -3911,7 +3911,7 @@
    "venue": "LinkedIn Help Center",
    "type": "oficial",
    "tier": "A",
-   "read": "trechos",
+   "read": "integral",
    "accessed": "2026-12-03"
   },
   "linkedin-com-help-linkedin-answer-a564109": {
@@ -3923,7 +3923,7 @@
    "venue": "LinkedIn Help",
    "type": "oficial",
    "tier": "A",
-   "read": "trechos",
+   "read": "integral",
    "accessed": "2026-12-03"
   },
   "linkedin-com-help-linkedin-answer-a6282984": {
@@ -3935,7 +3935,7 @@
    "venue": "LinkedIn Help Center",
    "type": "documentacao",
    "tier": "A",
-   "read": "trechos",
+   "read": "integral",
    "accessed": "2026-12-03"
   },
   "linkedin-com-help-lms-answer-a1502134": {
@@ -5146,7 +5146,7 @@
    "venue": "Hacker News",
    "type": "oficial",
    "tier": "A",
-   "read": "trechos",
+   "read": "integral",
    "accessed": "2026-12-03"
   },
   "nextwaveservices-com-post-social-media-image-sizes-2026-cheat-sheet": {
@@ -6059,7 +6059,7 @@
    "venue": "Reddit (r/brdev)",
    "type": "forum",
    "tier": "D",
-   "read": "trechos",
+   "read": "integral",
    "accessed": "2026-12-03"
   },
   "reddit-com-r-brdev-comments-1wb66i6-modera-c3-a7-c3-a3o-sac-do-rbrdev": {
@@ -6071,7 +6071,7 @@
    "venue": "Reddit (r/brdev)",
    "type": "forum",
    "tier": "D",
-   "read": "trechos",
+   "read": "integral",
    "accessed": "2026-12-03"
   },
   "reddit-com-r-brdev-new-after-ddnfmxhpn2nmca-3d-3d-sort-new-t-day": {
@@ -6107,7 +6107,7 @@
    "venue": "Reddit (r/LocalLLaMA)",
    "type": "oficial",
    "tier": "A",
-   "read": "trechos",
+   "read": "integral",
    "accessed": "2026-12-03"
   },
   "reddit-com-r-localllama-new": {
@@ -6131,7 +6131,7 @@
    "venue": "Reddit (r/programming)",
    "type": "oficial",
    "tier": "A",
-   "read": "trechos",
+   "read": "integral",
    "accessed": "2026-12-03"
   },
   "reddit-com-r-programming-comments-1t4odyl-looking-for-feedback-on-ai-content-in": {
@@ -6143,7 +6143,7 @@
    "venue": "Reddit (r/programming)",
    "type": "oficial",
    "tier": "A",
-   "read": "trechos",
+   "read": "integral",
    "accessed": "2026-12-03"
   },
   "reddit-com-r-programming-comments-1tlh5aj-announcement-weve-updated-the-rules-an": {
@@ -6155,7 +6155,7 @@
    "venue": "Reddit (r/programming)",
    "type": "oficial",
    "tier": "A",
-   "read": "trechos",
+   "read": "integral",
    "accessed": "2026-12-03"
   },
   "reddit-com-r-saas-comments-1s5twuh-build-in-public-almost-killed-my-startup-nobo": {
@@ -6179,7 +6179,7 @@
    "venue": "Reddit (r/selfhosted)",
    "type": "oficial",
    "tier": "A",
-   "read": "trechos",
+   "read": "integral",
    "accessed": "2026-12-03"
   },
   "reddit-com-r-selfhosted-comments-1rmt39o-rules-update-new-project-friday-here-to": {
@@ -6191,7 +6191,7 @@
    "venue": "Reddit (r/selfhosted)",
    "type": "oficial",
    "tier": "A",
-   "read": "trechos",
+   "read": "integral",
    "accessed": "2026-12-03"
   },
   "reddit-com-r-selfhosted-comments-1tdcr03-new-project-megathread-week-of-14-may-2": {
@@ -6203,7 +6203,7 @@
    "venue": "Reddit",
    "type": "oficial",
    "tier": "B",
-   "read": "trechos",
+   "read": "integral",
    "accessed": "2026-12-03"
   },
   "reddit-com-r-selfhosted-comments-1vb7psc-new-project-megathread-week-of-30-jul-2": {
@@ -6215,7 +6215,7 @@
    "venue": "Reddit",
    "type": "oficial",
    "tier": "B",
-   "read": "trechos",
+   "read": "integral",
    "accessed": "2026-12-03"
   },
   "reddit-com-r-selfhosted-comments-1x6ywou-new-project-megathread-week-of-15-oct-2": {
@@ -6227,7 +6227,7 @@
    "venue": "Reddit (r/selfhosted)",
    "type": "oficial",
    "tier": "A",
-   "read": "trechos",
+   "read": "integral",
    "accessed": "2026-12-03"
   },
   "reddit-com-r-selfhosted-comments-1y6e3xm-new-project-megathread-week-of-26-nov-2": {
@@ -6239,7 +6239,7 @@
    "venue": "Reddit (r/selfhosted)",
    "type": "oficial",
    "tier": "A",
-   "read": "trechos",
+   "read": "integral",
    "accessed": "2026-12-03"
   },
   "reddit-com-r-sideproject": {
@@ -6287,7 +6287,7 @@
    "venue": "Reddit (r/webdev)",
    "type": "oficial",
    "tier": "A",
-   "read": "trechos",
+   "read": "integral",
    "accessed": "2026-12-03"
   },
   "redditgrow-ai-blog-reddit-ads-statistics-2026": {
@@ -8030,6 +8030,137 @@
    "type": "blogue",
    "tier": "D",
    "read": "trechos",
+   "accessed": "2026-12-03"
+  },
+  "developers-facebook-com-threads-text-attachments": {
+   "url": "https://developers.facebook.com/documentation/threads/create-posts/text-attachments",
+   "title": "Meta for Developers — Threads API: Text attachments",
+   "type": "oficial",
+   "tier": "A",
+   "year": 2026,
+   "venue": "Meta for Developers",
+   "read": "integral",
+   "accessed": "2026-12-03",
+   "slug": "developers-facebook-com-threads-text-attachments"
+  },
+  "planalto-gov-br-ccivil-03-leis-l9610-htm": {
+   "slug": "planalto-gov-br-ccivil-03-leis-l9610-htm",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/l9610.htm",
+   "title": "Lei nº 9.610, de 19 de fevereiro de 1998 — Lei de Direitos Autorais (texto compilado)",
+   "authors": "Presidência da República / Congresso Nacional",
+   "year": "1998",
+   "venue": "Planalto — Legislação",
+   "type": "norma",
+   "tier": "A",
+   "read": "trechos",
+   "accessed": "2026-12-03"
+  },
+  "ecfr-gov-current-title-16-chapter-i-subchapter-b-part-255": {
+   "slug": "ecfr-gov-current-title-16-chapter-i-subchapter-b-part-255",
+   "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-B/part-255",
+   "title": "16 CFR Part 255 — Guides Concerning Use of Endorsements and Testimonials in Advertising (eCFR)",
+   "authors": "Federal Trade Commission (texto do Federal Register)",
+   "year": "2023",
+   "venue": "eCFR (88 FR 48102, 26/07/2023)",
+   "type": "norma",
+   "tier": "A",
+   "read": "integral",
+   "accessed": "2026-12-03"
+  },
+  "ftc-gov-business-guidance-advertising-marketing-endorsements-influencers-reviews": {
+   "slug": "ftc-gov-business-guidance-advertising-marketing-endorsements-influencers-reviews",
+   "url": "https://www.ftc.gov/business-guidance/advertising-marketing/endorsements-influencers-reviews",
+   "title": "Endorsements, Influencers, and Reviews — FTC Business Guidance",
+   "authors": "Federal Trade Commission",
+   "year": "2026",
+   "venue": "ftc.gov",
+   "type": "oficial",
+   "tier": "A",
+   "read": "trechos",
+   "accessed": "2026-12-03"
+  },
+  "linkedin-com-help-sales-navigator-answer-a7162175": {
+   "slug": "linkedin-com-help-sales-navigator-answer-a7162175",
+   "url": "https://www.linkedin.com/help/sales-navigator/answer/a7162175",
+   "title": "Ad types in LinkedIn Ads (LinkedIn Marketing Solutions Help)",
+   "authors": "LinkedIn",
+   "year": "s.d. (vigente em 2026-12-03; atualizado há ~4 meses no acesso)",
+   "venue": "LinkedIn Help",
+   "type": "oficial",
+   "tier": "A",
+   "read": "integral",
+   "accessed": "2026-12-03"
+  },
+  "linkedin-com-help-linkedin-answer-a1340567": {
+   "slug": "linkedin-com-help-linkedin-answer-a1340567",
+   "url": "https://www.linkedin.com/help/linkedin/answer/a1340567?lang=en",
+   "title": "Automated activity on LinkedIn (LinkedIn Help)",
+   "authors": "LinkedIn",
+   "year": "s.d. (vigente em 2026-12-03)",
+   "venue": "LinkedIn Help",
+   "type": "oficial",
+   "tier": "A",
+   "read": "integral",
+   "accessed": "2026-12-03"
+  },
+  "linkedin-com-legal-user-agreement": {
+   "slug": "linkedin-com-legal-user-agreement",
+   "url": "https://www.linkedin.com/legal/user-agreement",
+   "title": "LinkedIn User Agreement (seção 8.2, 'Don'ts')",
+   "authors": "LinkedIn",
+   "year": "s.d. (vigente em 2026-12-03)",
+   "venue": "LinkedIn (legal)",
+   "type": "oficial",
+   "tier": "A",
+   "read": "integral",
+   "accessed": "2026-12-03"
+  },
+  "x-com-en-tos": {
+   "slug": "x-com-en-tos",
+   "url": "https://x.com/en/tos",
+   "title": "X Terms of Service (cláusula de acesso automatizado)",
+   "authors": "X Corp.",
+   "year": "s.d. (vigente em 2026-12-03)",
+   "venue": "X (Termos de Serviço)",
+   "type": "oficial",
+   "tier": "A",
+   "read": "trechos",
+   "accessed": "2026-12-03"
+  },
+  "redditinc-com-policies-user-agreement": {
+   "slug": "redditinc-com-policies-user-agreement",
+   "url": "https://www.redditinc.com/policies/user-agreement",
+   "title": "Reddit User Agreement (automação e coleta de dados)",
+   "authors": "Reddit, Inc.",
+   "year": "s.d. (vigente em 2026-12-03)",
+   "venue": "Reddit (políticas)",
+   "type": "oficial",
+   "tier": "A",
+   "read": "trechos",
+   "accessed": "2026-12-03"
+  },
+  "eur-lex-europa-eu-legal-content-en-txt-html-uri-celex-32016r0679": {
+   "slug": "eur-lex-europa-eu-legal-content-en-txt-html-uri-celex-32016r0679",
+   "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679",
+   "title": "Regulation (EU) 2016/679 (GDPR) — texto no Jornal Oficial da UE",
+   "authors": "Parlamento Europeu e Conselho da União Europeia",
+   "year": "2016",
+   "venue": "EUR-Lex (OJ L 119/1, 4.5.2016)",
+   "type": "norma",
+   "tier": "A",
+   "read": "trechos",
+   "accessed": "2026-12-03"
+  },
+  "docs-x-com-x-api-media-quickstart-best-practices": {
+   "slug": "docs-x-com-x-api-media-quickstart-best-practices",
+   "url": "https://docs.x.com/x-api/media/quickstart/best-practices.md",
+   "title": "X API — Media best practices: size, duration and format limits",
+   "authors": "X Developer Platform",
+   "year": "2026",
+   "venue": "docs.x.com",
+   "type": "documentacao",
+   "tier": "A",
+   "read": "integral",
    "accessed": "2026-12-03"
   }
  }

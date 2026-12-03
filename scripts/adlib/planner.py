@@ -1,7 +1,8 @@
 """Planejador de canais: dado o perfil da empresa, recomenda ONDE publicar (ranking explicável), em que ordem e o que evitar.
 
 Determinístico: a mesma entrada produz sempre a mesma saída. Os pesos e os fatos vêm de data/channels.json;
-nada aqui promete resultado (use `ad.py expect` para faixas honestas)."""
+nada aqui promete resultado (use `ad.py expect` para faixas honestas). A pontuação interna (0–100) é só uma
+heurística da skill: NÃO é probabilidade de sucesso e não deve ser lida como medição."""
 
 from __future__ import annotations
 
@@ -17,12 +18,61 @@ from .errors import AdError
 
 KNOWN_ASSETS = ("public_repo", "demo_no_signup", "landing_page", "video_demo", "benchmarks", "case_studies", "founder_photo", "screenshots", "newsletter")
 
+# canais que entram no plano; os demais tiers são "evitar" e "ainda-nao"
+PLAN_TIERS = ("principal", "secundario", "opcional")
+
+# tipos de empresa em que anúncio só faz sentido depois de medir o orgânico (T47)
+PAID_ORGANIC_TYPES = ("b2b-saas", "agency-consultancy")
+ORGANIC_WAIT = "meça o orgânico antes (informe organic_baseline=true no perfil)"
+
+ANSWER_YES = frozenset({"sim", "s", "true", "1", "yes"})
+ANSWER_NO = frozenset({"nao", "não", "n", "false", "0", "no"})
+
 
 # --------------------------------------------------------------------------- perfil
 
 
 def _split(s: str | None) -> list[str]:
     return [x.strip() for x in (s or "").split(",") if x.strip()]
+
+
+def _answer_bool(value: Any, key: str) -> bool:
+    if isinstance(value, bool):
+        return value
+    if isinstance(value, str):
+        low = value.strip().lower()
+        if low in ANSWER_YES:
+            return True
+        if low in ANSWER_NO:
+            return False
+    raise AdError(f"resposta inválida para '{key}': {value!r}", hint="use sim ou nao, ex.: --answer self_hostable=nao")
+
+
+def _parse_answers(raw: Any) -> dict[str, bool]:
+    """Aceita {"chave": true} (perfil JSON) ou ["chave=sim", ...] (flag --answer repetível)."""
+    if raw is None:
+        return {}
+    if isinstance(raw, dict):
+        answers: dict[str, bool] = {}
+        for key, value in raw.items():
+            name = str(key).strip().lower()
+            if not name:
+                raise AdError("resposta sem chave em 'answers'", hint="use chave=sim|nao, ex.: self_hostable=nao")
+            answers[name] = _answer_bool(value, name)
+        return answers
+    items = [raw] if isinstance(raw, str) else raw
+    if isinstance(items, (list, tuple)):
+        answers = {}
+        for item in items:
+            if not isinstance(item, str) or "=" not in item:
+                raise AdError(f"--answer inválido: {item!r}", hint="use chave=sim|nao, ex.: --answer self_hostable=nao")
+            key, value = item.split("=", 1)
+            name = key.strip().lower()
+            if not name:
+                raise AdError(f"--answer inválido: {item!r}", hint="use chave=sim|nao, ex.: --answer self_hostable=nao")
+            answers[name] = _answer_bool(value.strip(), name)
+        return answers
+    raise AdError("perfil inválido: 'answers' deve ser um objeto {\"chave\": true} ou uma lista 'chave=sim|nao'", hint="ex.: --answer self_hostable=nao")
 
 
 def load_profile(args: Any) -> dict:
@@ -67,6 +117,11 @@ def load_profile(args: Any) -> dict:
             k, v = item.split("=", 1)
             f[k.strip().lower()] = v.strip()
         prof["followers"] = f
+    # A flag --answer (repetível) chega como lista de strings; o cli.py do integrador pode ainda não criá-la.
+    if getattr(args, "answer", None):
+        answers = _parse_answers(prof.get("answers"))
+        answers.update(_parse_answers(list(args.answer)))
+        prof["answers"] = answers
     return normalize_profile(prof, ch)
 
 
@@ -129,6 +184,7 @@ def normalize_profile(p: dict, ch: dict | None = None) -> dict:
     for k in assets:
         if k not in KNOWN_ASSETS:
             raise AdError(f"ativo desconhecido: {k}", hint="use: " + ", ".join(KNOWN_ASSETS))
+    valid_networks = sorted({str(c["platform"]) for c in ch["channels"].values() if c.get("platform")})
     raw_fol = p.get("followers")
     if raw_fol is not None and not isinstance(raw_fol, dict):
         raise AdError("perfil inválido: 'followers' deve ser um objeto { \"linkedin\": 800 }", hint="ex.: --followers linkedin=800")
@@ -137,6 +193,8 @@ def normalize_profile(p: dict, ch: dict | None = None) -> dict:
         key = str(k).strip().lower()
         if not re.fullmatch(r"[a-z][a-z0-9_-]*", key):
             raise AdError(f"--followers/followers inválido: canal '{k}'", hint="use o nome da rede, ex.: linkedin=500")
+        if key not in valid_networks:
+            raise AdError(f"rede desconhecida em followers: {k}", hint="redes válidas (canal com platform): " + ", ".join(valid_networks))
         followers[key] = _number(v, f"followers.{key}", as_int=True)  # type: ignore[assignment]
         if followers[key] is None:
             raise AdError(f"followers.{key} sem valor", hint="use canal=N, ex.: linkedin=500")
@@ -144,6 +202,18 @@ def normalize_profile(p: dict, ch: dict | None = None) -> dict:
     for c in constraints:
         if c not in KNOWN_CONSTRAINTS:
             raise AdError(f"restrição desconhecida: {c}", hint="use: " + ", ".join(KNOWN_CONSTRAINTS))
+    raw_buyer = p.get("buyer")
+    if raw_buyer is not None and not isinstance(raw_buyer, str):
+        raise AdError("perfil inválido: 'buyer' deve ser texto (quem compra: cargo/área)", hint='ex.: "buyer": "CFO e time financeiro"')
+    buyer = (raw_buyer or "").strip() or None
+    organic = p.get("organic_baseline")
+    if organic is not None and not isinstance(organic, bool):
+        raise AdError("perfil inválido: 'organic_baseline' deve ser true ou false", hint='ex.: "organic_baseline": true')
+    answers = _parse_answers(p.get("answers"))
+    ask_keys = sorted({a["key"] for c in ch["channels"].values() for a in c.get("ask", [])})
+    for key in answers:
+        if key not in ask_keys:
+            raise AdError(f"resposta para pergunta desconhecida: {key}", hint="perguntas disponíveis: " + (", ".join(ask_keys) if ask_keys else "nenhuma"))
     geo = p.get("geo")
     lang = p.get("lang") or ("pt-BR" if str(geo or "").upper() == "BR" else "en")
     if not isinstance(lang, str) or not isinstance(geo or "", str):
@@ -160,17 +230,19 @@ def normalize_profile(p: dict, ch: dict | None = None) -> dict:
         "assets": assets,
         "followers": followers,
         "constraints": constraints,
+        "buyer": buyer,
+        "organic_baseline": organic,
+        "answers": answers,
     }
 
 
 # --------------------------------------------------------------------------- pontuação
 
 
-def _goal_score(c: dict, goals: list[str]) -> float:
-    gf = c.get("goal_fit", {})
+def _goal_score(c: dict, goals: list[str], sc: dict) -> float:
     if not goals:
-        return 3.0
-    vals = sorted((gf.get(g, 1) for g in goals), reverse=True)[:2]
+        return float(sc["goal_none"])
+    vals = sorted((c.get("goal_fit", {}).get(g, sc["goal_default"]) for g in goals), reverse=True)[: int(sc["goal_top_n"])]
     return sum(vals) / len(vals)
 
 
@@ -182,12 +254,14 @@ def _missing(c: dict, assets: dict) -> list[str]:
     return miss
 
 
-def score_channel(cid: str, c: dict, prof: dict) -> dict:
+def score_channel(cid: str, c: dict, prof: dict, scoring: dict | None = None) -> dict:
+    """Pontua um canal. TODOS os pesos vêm de channels.json → scoring (nada de números mágicos)."""
+    sc = scoring or kb.load("channels")["scoring"]
     reasons: list[str] = []
     t = prof["type"]
-    fit = c.get("fit", {}).get(t, 2) if t else 2.5
-    goal = _goal_score(c, prof["goals"])
-    raw = 2.0 * fit + 1.6 * goal
+    fit = c.get("fit", {}).get(t, sc["fit_missing"]) if t else sc["fit_default"]
+    goal = _goal_score(c, prof["goals"], sc)
+    raw = sc["fit_weight"] * fit + sc["goal_weight"] * goal
     reasons.append(f"encaixe com o tipo de empresa: {fit}/5" if t else "tipo de empresa não informado (peso neutro)")
     if prof["goals"]:
         reasons.append(f"encaixe com o objetivo ({', '.join(prof['goals'])}): {round(goal, 1)}/5")
@@ -195,84 +269,86 @@ def score_channel(cid: str, c: dict, prof: dict) -> dict:
     langs = c.get("languages", [])
     plang = prof["lang"][:2].lower()
     if langs and plang not in langs and "any" not in langs:
-        raw -= 1.8
+        raw -= sc["language_penalty"]
         reasons.append(f"o canal opera em {'/'.join(langs)}; seu texto está em {prof['lang']} (barreira de idioma)")
     if prof["geo"] == "BR" and "BR" in c.get("geo", []):
-        raw += 1.0
+        raw += sc["br_geo_bonus"]
         reasons.append("audiência brasileira no canal")
     elif prof["geo"] == "BR" and c.get("geo") == ["global"] and langs == ["en"]:
         reasons.append("canal global em inglês: o público brasileiro ali é minoria")
     # audiência própria
     plat = c.get("platform")
     fol = prof["followers"].get(plat) if plat else None
+    fol_cfg = sc["followers"]
     if c.get("needs_audience") and fol is None:
         reasons.append(f"seguidores em {plat} não informados (peso neutro; informe com --followers {plat}=N)")
     elif c.get("needs_audience"):
-        if fol >= 5000:
-            raw += 1.0
+        if fol >= fol_cfg["high"]:
+            raw += fol_cfg["high_bonus"]
             reasons.append(f"você já tem {fol} seguidores em {plat}")
-        elif fol >= 1000:
-            raw += 0.5
+        elif fol >= fol_cfg["mid"]:
+            raw += fol_cfg["mid_bonus"]
             reasons.append(f"você tem {fol} seguidores em {plat}")
-        elif fol < 200:
-            raw -= 0.8
+        elif fol < fol_cfg["low"]:
+            raw -= fol_cfg["low_penalty"]
             reasons.append(f"audiência própria pequena em {plat} ({fol}): o alcance inicial será baixo")
     # tempo
     h = prof["hours_per_week"]
     eff = c.get("effort_level", "medio")
+    hours_cfg = sc["hours"]
     if h is not None:
-        if h < 2 and eff == "alto":
-            raw -= 1.2
+        if h < hours_cfg["high_effort_below"] and eff == "alto":
+            raw -= hours_cfg["high_effort_penalty"]
             reasons.append("esforço alto para poucas horas semanais")
-        elif h >= 6 and eff == "baixo":
-            raw += 0.2
+        elif h >= hours_cfg["low_effort_from"] and eff == "baixo":
+            raw += hours_cfg["low_effort_bonus"]
     # pré-requisitos
     missing = _missing(c, prof["assets"])
     if missing:
-        raw -= 3.0
+        raw -= sc["missing_prerequisite_penalty"]
         reasons.append("falta: " + "; ".join(missing))
     return {"raw": raw, "reasons": reasons, "missing": missing}
 
 
-def recommend(prof: dict) -> dict:
-    ch = kb.load("channels")
-    scored = []
-    excluded = []
-    max_raw = 2.0 * 5 + 1.6 * 5 + 1.0 + 1.0
-    for cid, c in sorted(ch["channels"].items()):
-        if c.get("paid") and (prof["budget_usd_month"] is None or prof["budget_usd_month"] <= 0 or "no_paid" in prof["constraints"]):
-            why = "orçamento não informado (informe --budget para considerar anúncios)" if prof["budget_usd_month"] is None and "no_paid" not in prof["constraints"] else "campanha paga e o orçamento informado é zero (ou 'no_paid')"
-            excluded.append({"id": cid, "name": c["name"], "reason": why})
-            continue
-        if "no_english" in prof["constraints"] and c.get("languages") == ["en"]:
-            excluded.append({"id": cid, "name": c["name"], "reason": "canal só em inglês e a restrição 'no_english' foi marcada"})
-            continue
-        s = score_channel(cid, c, prof)
-        score = max(0, min(100, round(100 * s["raw"] / max_raw)))
-        scored.append((score, cid, c, s))
-    scored.sort(key=lambda x: (-x[0], x[1]))
-    ranked = []
-    principals = 0
-    for score, cid, c, s in scored:
-        if s["missing"]:
-            tier = "ainda-nao"  # pré-requisito obrigatório ausente: nunca recomendar como principal/secundário
-        elif principals < 2 and score >= 55:
-            tier = "principal"
-            principals += 1
-        elif score >= 45:
-            tier = "secundario"
-        elif score >= 30:
-            tier = "opcional"
-        else:
-            tier = "evitar"
-        ranked.append({
-            "id": cid, "name": c["name"], "score": score, "tier": tier, "kind": c.get("kind"),
-            "why": s["reasons"], "missing": s["missing"], "blueprints": c.get("blueprints", []),
-            "effort": c.get("effort"), "cadence": c.get("cadence"), "risks": c.get("risks", []), "avoid_when": c.get("avoid_when", []),
-            "pros": c.get("pros", []), "launch_order": c.get("launch_order", 5), "window": c.get("window"), "kb": c.get("kb", []),
-            "expect": c.get("expect_campaign"),
-        })
-    questions = []
+def _adequacy(score: int, sc: dict) -> str:
+    cfg = sc["adequacy"]
+    if score >= cfg["alta_min"]:
+        return "alta"
+    if score >= cfg["media_min"]:
+        return "média"
+    return "baixa"
+
+
+def _br_int(value: Any) -> str:
+    return f"{int(round(float(value))):,}".replace(",", ".")
+
+
+def _paid_exclusion(c: dict, prof: dict) -> str | None:
+    """Motivo para excluir um canal pago do ranking (None = pode entrar)."""
+    if "no_paid" in prof["constraints"]:
+        return "campanha paga e a restrição 'no_paid' foi marcada"
+    budget = prof["budget_usd_month"]
+    if budget is None:
+        return "orçamento não informado (informe --budget para considerar anúncios)"
+    if budget <= 0:
+        return "campanha paga e o orçamento informado é zero"
+    minimum = c.get("min_budget_usd_month")
+    if minimum is not None and budget < minimum:
+        return f"orçamento abaixo do mínimo oficial (US$ {_br_int(minimum)}/mês)"
+    return None
+
+
+def _exclusion_reason(c: dict, prof: dict) -> str | None:
+    """Motivo para o canal ficar fora do ranking (None = entra)."""
+    if "no_english" in prof["constraints"] and c.get("languages") == ["en"]:
+        return "canal só em inglês e a restrição 'no_english' foi marcada"
+    if c.get("paid"):
+        return _paid_exclusion(c, prof)
+    return None
+
+
+def _profile_questions(prof: dict, ch: dict) -> list[str]:
+    questions: list[str] = []
     if not prof["type"]:
         questions.append("Que tipo de projeto/empresa é? (" + ", ".join(sorted(ch["company_types"])) + ")")
     if not prof["goals"]:
@@ -285,8 +361,97 @@ def recommend(prof: dict) -> dict:
         questions.append("O que já existe? (" + ", ".join(KNOWN_ASSETS) + ")")
     if not prof["followers"]:
         questions.append("Quantos seguidores você tem em cada rede (LinkedIn, X, Bluesky)? Isso muda o alcance esperado.")
-    top = [r for r in ranked if r["tier"] in ("principal", "secundario")][:5]
-    plan = build_plan(top)
+    if prof["type"] in PAID_ORGANIC_TYPES and not prof.get("buyer"):
+        questions.append("Quem compra (cargo/área)?")
+    return questions
+
+
+def recommend(prof: dict) -> dict:
+    ch = kb.load("channels")
+    sc = ch["scoring"]
+    disclaimer = (
+        "Recomendação baseada em regras verificadas em " + ch.get("verified_on", "?") +
+        "; a adequação é inferência da skill (confiança baixa), não probabilidade de sucesso (não é promessa de resultado). "
+        "Regras das redes mudam: reconfirme limites e políticas antes de publicar (ad.py kb stale)."
+    )
+    if not prof["type"] and not prof["goals"]:
+        return {
+            "profile": prof,
+            "ranked": [],
+            "plan": [],
+            "overflow": [],
+            "prerequisites": [],
+            "excluded": [],
+            "avoid": [],
+            "foundations": [],
+            "questions": _profile_questions(prof, ch),
+            "needs_info": True,
+            "disclaimer": disclaimer,
+        }
+    scored = []
+    excluded = []
+    max_raw = float(sc["fit_weight"] * sc["max_note"] + sc["goal_weight"] * sc["max_note"] + sc["br_geo_bonus"] + sc["followers"]["high_bonus"])
+    pending_questions: list[str] = []
+    asked: set[str] = set()
+    for cid, c in sorted(ch["channels"].items()):
+        why = _exclusion_reason(c, prof)
+        if why:
+            excluded.append({"id": cid, "name": c["name"], "reason": why})
+            continue
+        s = score_channel(cid, c, prof, sc)
+        score = max(0, min(100, round(100 * s["raw"] / max_raw)))
+        scored.append((score, cid, c, s))
+        for ask in c.get("ask", []):
+            if ask["key"] in prof["answers"] or ask["key"] in asked:
+                continue
+            asked.add(ask["key"])
+            pending_questions.append(ask["question"])
+    scored.sort(key=lambda x: (-x[0], x[1]))
+    ranked = []
+    principals = 0
+    tiers = sc["tiers"]
+    effort_hours = sc["effort_hours"]
+    for score, cid, c, s in scored:
+        avoid_reason = None
+        for ask in c.get("ask", []):
+            key = ask["key"]
+            if key not in prof["answers"]:
+                continue
+            answer = prof["answers"][key]
+            if answer == bool(ask.get("avoid_if", False)):
+                answer_text = "sim" if answer else "não"
+                avoid_reason = f"você respondeu '{answer_text}' para \"{ask['question']}\"; por isso o canal não encaixa"
+        if c.get("paid") and prof["type"] in PAID_ORGANIC_TYPES and prof["organic_baseline"] is not True:
+            if ORGANIC_WAIT not in s["missing"]:
+                s["missing"].append(ORGANIC_WAIT)
+        if avoid_reason:
+            tier = "evitar"
+            s["reasons"].insert(0, avoid_reason)
+        elif s["missing"]:
+            tier = "ainda-nao"  # pré-requisito obrigatório ausente: nunca recomendar como principal/secundário
+        elif principals < tiers["max_principals"] and score >= tiers["principal_min"]:
+            tier = "principal"
+            principals += 1
+        elif score >= tiers["secundario_min"]:
+            tier = "secundario"
+        elif score >= tiers["opcional_min"]:
+            tier = "opcional"
+        else:
+            tier = "evitar"
+        ranked.append({
+            "id": cid, "name": c["name"], "score": score, "tier": tier, "kind": c.get("kind"),
+            "adequacy": _adequacy(score, sc),
+            "why": s["reasons"], "missing": s["missing"], "blueprints": c.get("blueprints", []),
+            "effort": c.get("effort"), "cadence": c.get("cadence"), "risks": c.get("risks", []), "avoid_when": c.get("avoid_when", []),
+            "pros": c.get("pros", []), "br_notes": c.get("br_notes", []), "launch_order": c.get("launch_order", 5),
+            "window": c.get("window"), "kb": c.get("kb", []), "expect": c.get("expect_campaign"),
+            "effort_level": c.get("effort_level", "medio"), "weekly_hours": effort_hours.get(c.get("effort_level", "medio")),
+            "ask": c.get("ask", []),
+        })
+    questions = _profile_questions(prof, ch)
+    questions.extend(pending_questions)
+    candidates = [r for r in ranked if r["tier"] in PLAN_TIERS]
+    plan, overflow = build_plan(candidates, prof["hours_per_week"], effort_hours)
     prereq: dict[str, list[str]] = {}
     for r in ranked:
         if r["tier"] == "ainda-nao":
@@ -296,29 +461,50 @@ def recommend(prof: dict) -> dict:
         "profile": prof,
         "ranked": ranked,
         "plan": plan,
+        "overflow": overflow,
         "prerequisites": [{"asset": k, "unlocks": v} for k, v in sorted(prereq.items())],
         "excluded": excluded,
         "avoid": [{"id": r["id"], "name": r["name"], "why": r["why"][:2]} for r in ranked if r["tier"] == "evitar"],
+        "foundations": ch.get("foundations", []),
         "questions": questions,
-        "disclaimer": "Recomendação baseada em regras verificadas em " + ch.get("verified_on", "?") + "; não é promessa de resultado. Regras das redes mudam: reconfirme limites e políticas antes de publicar (ad.py kb stale).",
+        "needs_info": False,
+        "scoring_note": ch.get("scoring_note", ""),
+        "disclaimer": disclaimer,
     }
 
 
-def build_plan(top: list[dict]) -> list[dict]:
-    """Agrupa os canais escolhidos por ordem de lançamento (launch_order) em passos."""
+def build_plan(channels: list[dict], hours_per_week: float | None = None, effort_hours: dict | None = None) -> tuple[list[dict], list[dict]]:
+    """Agrupa os canais recomendáveis por ordem de lançamento (menor primeiro; dentro do grupo, maior score primeiro).
+
+    Devolve (plano, sobra). O plano é completo: todo canal recomendável entra no passo do seu launch_order.
+    Um canal cujo esforço semanal (effort_level → channels.json → scoring.effort_hours) excede as horas
+    disponíveis vai para "se sobrar tempo" — ele só cabe achando mais tempo. Sem horas informadas, nada sobra.
+    """
+    effort_hours = effort_hours or kb.load("channels")["scoring"]["effort_hours"]
+    ordered = sorted(channels, key=lambda r: (r["launch_order"], -r["score"], r["id"]))
+    selected: list[dict] = []
+    overflow: list[dict] = []
+    for r in ordered:
+        cost = float(effort_hours.get(r.get("effort_level", "medio"), effort_hours["medio"]))
+        if hours_per_week is None or cost <= float(hours_per_week) + 1e-9:
+            selected.append(r)
+        else:
+            overflow.append(r)
     steps: dict[int, list[dict]] = {}
-    for r in top:
+    for r in selected:
         steps.setdefault(r["launch_order"], []).append(r)
     plan = []
     for i, (order, chs) in enumerate(sorted(steps.items()), 1):
+        chs.sort(key=lambda r: (-r["score"], r["id"]))
         plan.append({
             "step": i,
+            "launch_order": order,
             "channels": [c["id"] for c in chs],
             "names": [c["name"] for c in chs],
-            "when": "; ".join(f"{c['name']}: {c['window']}" for c in chs if c.get("window")),
+            "when": "; ".join(c["window"] for c in chs if c.get("window")),
             "blueprints": sorted({b for c in chs for b in c.get("blueprints", [])}),
         })
-    return plan
+    return plan, overflow
 
 
 # --------------------------------------------------------------------------- saída
@@ -326,16 +512,40 @@ def build_plan(top: list[dict]) -> list[dict]:
 
 TIER_LABEL = {"principal": "PRINCIPAL", "secundario": "secundário", "opcional": "opcional", "evitar": "evitar", "ainda-nao": "AINDA NÃO (falta pré-requisito)"}
 
+MAX_RISKS_VERBATIM = 5
+RISKS_SHOWN = 3
+
+
+def _fmt_hours(value: Any) -> str:
+    n = float(value)
+    if n.is_integer():
+        return str(int(n))
+    return f"{n:g}".replace(".", ",")
+
+
+def _risks_text(x: dict) -> str:
+    risks = x.get("risks", [])
+    if len(risks) <= MAX_RISKS_VERBATIM:
+        return "; ".join(risks)
+    kb_ids = x.get("kb") or ["?"]
+    return "; ".join(risks[:RISKS_SHOWN]) + f" (+{len(risks) - RISKS_SHOWN} riscos: ad.py kb show {kb_ids[0]})"
+
 
 def render(r: dict) -> str:
     p = r["profile"]
+    if r.get("needs_info"):
+        lines = ["Preciso de mais informações para recomendar canais:", ""]
+        lines += [f"  ? {q}" for q in r["questions"]]
+        return "\n".join(lines)
     L = []
     L.append(f"ONDE PUBLICAR — {p['name'] or 'sua empresa'} · tipo: {p['type'] or '?'} · objetivos: {', '.join(p['goals']) or '?'} · idioma: {p['lang']}")
+    L.append("")
+    L.append("Adequação é inferência da skill (confiança baixa), não probabilidade de sucesso: alta (≥ 70), média (45–69) ou baixa.")
     L.append("")
     shown = [x for x in r["ranked"] if x["tier"] != "evitar"]
     top = r.get("top") or 8
     for x in shown[:top]:
-        L.append(f"[{TIER_LABEL[x['tier']]}] {x['name']} — pontuação {x['score']}/100")
+        L.append(f"[{TIER_LABEL[x['tier']]}] {x['name']} — adequação: {x['adequacy']}")
         for w in x["why"]:
             L.append(f"    • {w}")
         if x["effort"]:
@@ -344,26 +554,42 @@ def render(r: dict) -> str:
             L.append(f"    Cadência: {x['cadence']}")
         if x["blueprints"]:
             L.append(f"    Moldes de texto: {', '.join(x['blueprints'])}  (ad.py blueprint <nome>)")
-        if x["risks"]:
-            L.append(f"    Riscos: {'; '.join(x['risks'][:3])}")
+        if x.get("pros"):
+            L.append(f"    Prós: {'; '.join(x['pros'])}")
+        if x.get("risks"):
+            L.append(f"    Riscos: {_risks_text(x)}")
+        if x.get("avoid_when"):
+            L.append(f"    Evite quando: {'; '.join(x['avoid_when'])}")
+        if x.get("br_notes") and p["geo"] == "BR":
+            L.append(f"    {'; '.join(x['br_notes'])}")
         if x["missing"]:
             L.append(f"    Antes de publicar, falta: {'; '.join(x['missing'])}")
         L.append("")
     if len(shown) > top:
-        L.append("Outros canais ranqueados (use --top N para ver): " + "; ".join(f"{x['name']} ({x['score']})" for x in shown[top:]))
+        L.append("Outros canais ranqueados (use --top N para ver): " + "; ".join(f"{x['name']} (adequação: {x['adequacy']})" for x in shown[top:]))
         L.append("")
-    if r.get("prerequisites"):
+    if r.get("foundations") or r.get("prerequisites"):
         L.append("ANTES DE DIVULGAR (o que falta e o que isso destrava):")
+        for f in r.get("foundations", []):
+            L.append(f"  - {f['name']} — {f['why']}")
         for q in r["prerequisites"]:
             L.append(f"  - {q['asset']}  →  {', '.join(q['unlocks'][:4])}")
         L.append("")
     if r["plan"]:
         L.append("PLANO EM ORDEM")
         for s in r["plan"]:
-            L.append(f"  {s['step']}. {', '.join(s['names'])}" + (f" — {s['when']}" if s["when"] else ""))
+            line = f"  {s['step']}. {', '.join(s['names'])}"
+            if s["when"]:
+                line += f" — {s['when']}"
+            L.append(line)
+        L.append("")
+    if r.get("overflow"):
+        L.append(f"SE SOBRAR TEMPO (canais que pedem mais de {_fmt_hours(p['hours_per_week'])} h/semana):")
+        for x in r["overflow"]:
+            L.append(f"  - {x['name']} — {_fmt_hours(x['weekly_hours'])} h/semana")
         L.append("")
     if r["avoid"]:
-        L.append("NÃO PRIORIZE: " + "; ".join(f"{a['name']}" for a in r["avoid"]))
+        L.append("NÃO PRIORIZE: " + "; ".join(f"{a['name']}" + (f" ({a['why'][0]})" if a.get("why") else "") for a in r["avoid"]))
         L.append("")
     if r["excluded"]:
         L.append("Excluídos pelo perfil: " + "; ".join(f"{e['name']} ({e['reason']})" for e in r["excluded"]))
@@ -380,6 +606,7 @@ def render(r: dict) -> str:
 def run_cli(a: Any) -> int:
     from .cli import emit
 
+    # --answer (repetível) é lido com getattr em load_profile: o cli.py do integrador é quem cria a flag.
     prof = load_profile(a)
     r = recommend(prof)
     r["top"] = getattr(a, "top", None) or 8

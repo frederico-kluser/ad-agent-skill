@@ -17,6 +17,7 @@ import unittest
 from collections import Counter, defaultdict
 from math import gcd
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
@@ -30,7 +31,8 @@ KB_TYPES = {"oficial", "codigo-aberto", "estudo-controlado", "estudo-observacion
 CONFIDENCE = ("muito-baixa", "baixa", "moderada", "alta")
 VERDICTS = {"confirmada", "parcial", "extensao", "corrigida", "refutada", "contexto", "nao-verificavel"}
 VOLATILITY = {"high", "medium", "low"}
-KB_REQUIRED = ("id", "title", "claim", "type", "confidence", "sources", "verified_on", "topic", "platform", "manual_lines", "manual_verdict", "q")
+KB_REQUIRED = ("id", "title", "claim", "type", "confidence", "sources", "verified_on", "topic", "platform", "manual_lines", "manual_verdict", "q",
+               "verification_level", "supersedes", "superseded_by")
 ASSET_KINDS = ("public_repo", "demo_no_signup", "landing_page", "video_demo", "benchmarks", "case_studies", "founder_photo", "screenshots", "newsletter")
 ALT = "Gráfico de latência p99 antes e depois do índice, de 200 ms para 84 ms"
 
@@ -207,6 +209,65 @@ class KbItemTests(unittest.TestCase):
         bad = [(it["id"], s) for it in kb_items() for s in it["sources"] if s not in slugs]
         self.assertFalse(bad, summary(bad))
 
+    def test_verification_level_reflects_the_read_depth_of_every_source(self):
+        """T50: `integral` somente quando o item tem fonte e TODAS foram lidas por inteiro; sem fonte, `trechos`."""
+        srcs = data("sources")["sources"]
+        bad, levels = [], Counter()
+        for it in kb_items():
+            levels[it.get("verification_level")] += 1
+            integral = bool(it["sources"]) and all(srcs.get(s, {}).get("read") == "integral" for s in it["sources"])
+            expected = "integral" if integral else "trechos"
+            if it.get("verification_level") != expected:
+                bad.append((it["id"], it.get("verification_level"), expected))
+        self.assertFalse(bad, summary(bad))
+        self.assertEqual(sorted(levels), ["integral", "trechos"], f"o campo deve assumir os dois valores na base: {dict(levels)}")
+
+    def test_supersession_fields_are_well_formed_and_acyclic(self):
+        """T50: `superseded_by` existe, não aponta para si, não forma ciclo e item substituído não mantém confiança alta."""
+        items = {it["id"]: it for it in kb_items()}
+        bad = []
+        graph = {item_id: set() for item_id in items}
+        for it in items.values():
+            supersedes = it.get("supersedes")
+            if not isinstance(supersedes, list) or not all(isinstance(old, str) and old for old in supersedes):
+                bad.append((it["id"], "supersedes deve ser lista de ids", supersedes))
+                supersedes = []
+            for old in supersedes:
+                if old not in items:
+                    bad.append((it["id"], "supersedes com id inexistente", old))
+                elif old == it["id"]:
+                    bad.append((it["id"], "supersedes aponta para o próprio item"))
+                else:
+                    graph[old].add(it["id"])
+            nxt = it.get("superseded_by")
+            if nxt is None:
+                continue
+            if not isinstance(nxt, str) or nxt not in items:
+                bad.append((it["id"], "superseded_by com id inexistente", nxt))
+            elif nxt == it["id"]:
+                bad.append((it["id"], "superseded_by aponta para o próprio item"))
+            else:
+                graph[it["id"]].add(nxt)
+                if it["confidence"] == "alta":
+                    bad.append((it["id"], "item substituído com confiança alta", it["confidence"]))
+        # Kahn: nó que sobra com grau de entrada > 0 está num ciclo (ou preso a um).
+        indegree = {item_id: 0 for item_id in graph}
+        for targets in graph.values():
+            for target in targets:
+                indegree[target] += 1
+        queue = [item_id for item_id, degree in indegree.items() if degree == 0]
+        visited = 0
+        while queue:
+            node = queue.pop()
+            visited += 1
+            for target in graph[node]:
+                indegree[target] -= 1
+                if indegree[target] == 0:
+                    queue.append(target)
+        if visited != len(graph):
+            bad.append(("grafo", "ciclo em supersedes/superseded_by", sorted(n for n, degree in indegree.items() if degree > 0)))
+        self.assertFalse(bad, summary(bad))
+
     def test_manual_lines_exist_in_coverage(self):
         lines = set(data("coverage")["lines"])
         bad = [(it["id"], ln) for it in kb_items() for ln in it["manual_lines"] if not re.fullmatch(r"L\d{3}|EXT|GRAFICO\d+", ln) or ln not in lines]
@@ -248,6 +309,44 @@ class KbItemTests(unittest.TestCase):
             with self.subTest(item=it["id"]):
                 achados = [r["id"] for r in kb.search(it["title"], limit=20)]
                 self.assertIn(it["id"], achados)
+
+
+class KbSearchSupersessionTests(unittest.TestCase):
+    def test_superseded_items_go_last_with_a_readable_label(self):
+        """T50: item substituído aparece no fim da busca e leva o rótulo 'substituído por <id>' que o CLI renderiza."""
+        base = {"topic": "ranking", "platform": "all", "title": "hashtags linkedin alcance",
+                "claim": "hashtags linkedin alcance orgânico", "value": "", "sources": [], "supersedes": []}
+        antigo = dict(base, id="antigo", superseded_by="vigente")
+        vigente = dict(base, id="vigente", superseded_by=None)
+        outro = dict(base, id="outro", superseded_by=None)
+
+        def fake_load(name):
+            self.assertEqual(name, "kb")
+            return {"items": [antigo, vigente, outro]}
+
+        with mock.patch.object(kb, "load", side_effect=fake_load):
+            found = kb.search("hashtags linkedin", limit=3)
+        self.assertEqual([r["id"] for r in found], ["outro", "vigente", "antigo"])
+        self.assertEqual(found[-1]["superseded_by"], "vigente")
+        self.assertEqual(found[-1]["_label"], "substituído por vigente")
+        self.assertNotIn("_label", found[0])
+
+    def test_superseded_item_survives_a_full_page_of_matches(self):
+        """T50: com muitos resultados, o substituído não pode sumir do ``limit`` — ele fecha a lista."""
+        base = {"topic": "ranking", "platform": "all", "title": "hashtags linkedin alcance",
+                "claim": "hashtags linkedin alcance orgânico", "value": "", "sources": [], "supersedes": []}
+        items = [dict(base, id=f"ativo{i:02d}", superseded_by=None) for i in range(20)]
+        items.append(dict(base, id="antigo", superseded_by="ativo00"))
+
+        def fake_load(name):
+            self.assertEqual(name, "kb")
+            return {"items": items}
+
+        with mock.patch.object(kb, "load", side_effect=fake_load):
+            found = kb.search("hashtags linkedin", limit=8)
+        self.assertEqual(len(found), 8)
+        self.assertEqual(found[-1]["id"], "antigo")
+        self.assertEqual(found[-1]["_label"], "substituído por ativo00")
 
 
 # --------------------------------------------------------------------------- referências cruzadas
@@ -333,7 +432,7 @@ class PlatformsTests(unittest.TestCase):
         bad = []
         for name, p in platforms().items():
             media = p.get("media") or {}
-            desconhecidas = set(media) - {"image", "gif", "document", "video", "alt_text"}
+            desconhecidas = set(media) - {"image", "gif", "document", "video", "alt_text", "text_attachment"}
             if desconhecidas:
                 bad.append((name, "tipo de mídia desconhecido", sorted(desconhecidas)))
             for kind, block in media.items():

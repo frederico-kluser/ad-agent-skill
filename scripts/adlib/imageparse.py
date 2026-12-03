@@ -2,6 +2,7 @@
 
 Não decodifica pixels: percorre cabeçalhos/chunks sempre dentro de len(data), sem laços infinitos e sem
 alocar mais do que a entrada. Entrada truncada ou corrompida vira AdError (mensagens em português).
+HEIC/AVIF aparecem só em `detect_kind` (o contentor BMFF não é decodificado); PNG tem CRC e IDAT conferidos.
 """
 
 from __future__ import annotations
@@ -9,6 +10,7 @@ from __future__ import annotations
 import math
 import re
 import struct
+import zlib
 
 from .errors import AdError
 
@@ -26,6 +28,9 @@ _RATIOS = (("1:1", 1.0), ("4:5", 0.8), ("5:4", 1.25), ("3:4", 0.75), ("4:3", 4 /
            ("9:16", 9 / 16), ("2:3", 2 / 3), ("3:2", 1.5), ("2:1", 2.0), ("1:2", 0.5), ("21:9", 21 / 9),
            ("1.91:1", 1.91))
 _PNG_TEXT = (b"tEXt", b"iTXt", b"zTXt")
+_HEIF_BRANDS = {"heic": "heic", "heix": "heic", "mif1": "heic", "msf1": "heic", "heim": "heic",
+                "avif": "avif", "avis": "avif"}
+_PNG_MAX_DECOMPRESSED = 1 << 30  # 1 GiB: acima disso paramos de conferir o IDAT (evita gastar memória/CPU)
 
 
 class _Corrupt(Exception):
@@ -35,11 +40,11 @@ class _Corrupt(Exception):
 def _new_meta() -> dict:
     return {"exif_present": False, "exif_gps": False, "exif_orientation": None, "device": None, "software": None,
             "xmp_present": False, "xmp_ai": [], "c2pa": False, "png_text_keys": [], "png_text_ai_hint": False,
-            "iptc_present": False}
+            "iptc_present": False, "png_corrupt": None, "trailing_bytes": 0}
 
 
 def detect_kind(data: bytes) -> str | None:
-    """Tipo pelo magic number: png, jpeg, gif, webp, pdf, mp4 (inclui mov/m4v), webm (inclui mkv) ou None."""
+    """Tipo pelo magic number: png, jpeg, gif, webp, heic/avif, pdf, mp4 (inclui mov/m4v), webm (inclui mkv) ou None."""
     h = bytes(data[:12])
     if h.startswith(_PNG_SIG):
         return "png"
@@ -51,8 +56,8 @@ def detect_kind(data: bytes) -> str | None:
         return "webp"
     if h.startswith(b"%PDF"):
         return "pdf"
-    if h[4:8] == b"ftyp":
-        return "mp4"
+    if h[4:8] == b"ftyp":  # marca do ISO-BMFF distingue HEIC/AVIF de vídeo
+        return _HEIF_BRANDS.get(h[8:12].decode("latin-1"), "mp4")
     if h.startswith(b"\x1a\x45\xdf\xa3"):
         return "webm"
     return None
@@ -138,6 +143,39 @@ def _png_text(c: bytes, typ: bytes, meta: dict) -> None:
         _xmp(meta, parts[2] if rest[:1] == b"\x00" and len(parts) == 3 else b"")
 
 
+def _png_idat(parts: list[memoryview], meta: dict) -> None:
+    """Descomprime os IDAT concatenados para provar que o stream zlib fecha (os pixels são descartados)."""
+    if not parts or meta["png_corrupt"]:
+        return
+    dec, total = zlib.decompressobj(), 0
+    try:
+        for part in parts:
+            data = part
+            while len(data):
+                out = dec.decompress(data, 1 << 20)
+                total += len(out)
+                tail = dec.unconsumed_tail
+                if not out and len(tail) == len(data):  # nada consumido e nada produzido: stream travado
+                    raise zlib.error("o stream não avança")
+                data = tail
+                if total > _PNG_MAX_DECOMPRESSED:
+                    return
+        while not dec.eof:  # drena a saída pendente em blocos, sem guardá-la
+            out = dec.decompress(b"", 1 << 20)
+            if not out:
+                break
+            total += len(out)
+            if total > _PNG_MAX_DECOMPRESSED:
+                return
+    except zlib.error as exc:
+        meta["png_corrupt"] = meta["png_corrupt"] or f"os dados IDAT não descomprimem ({exc})"
+        return
+    if not dec.eof:
+        meta["png_corrupt"] = meta["png_corrupt"] or "os dados IDAT terminam antes do fim do stream (arquivo truncado)"
+    elif dec.unused_data.strip(b"\x00"):
+        meta["png_corrupt"] = meta["png_corrupt"] or "há dados além do fim do stream IDAT"
+
+
 def _png(d: bytes, meta: dict) -> tuple[int, int, bool, int]:
     n = len(d)
     if n < 33 or not d.startswith(_PNG_SIG):
@@ -147,14 +185,18 @@ def _png(d: bytes, meta: dict) -> tuple[int, int, bool, int]:
     w, h = struct.unpack_from(">II", d, 16)
     if not (0 < w < 1 << 31 and 0 < h < 1 << 31):
         raise _Corrupt("dimensões inválidas no IHDR")
-    alpha, frames, i, ended = d[25] in (4, 6), 1, 33, False
+    if struct.unpack_from(">I", d, 29)[0] != zlib.crc32(d[12:29]) & 0xFFFFFFFF:
+        meta["png_corrupt"] = "CRC inválido no chunk 'IHDR'"
+    alpha, frames, i, ended, end, idat = d[25] in (4, 6), 1, 33, False, None, []
     while i + 12 <= n:  # cada volta avança >= 12 bytes: nunca trava
         ln, typ = struct.unpack_from(">I4s", d, i)
-        body, nxt = i + 8, i + 12 + ln
+        body, crc_at, nxt = i + 8, i + 8 + ln, i + 12 + ln
         if nxt > n:
             raise _Corrupt(f"chunk PNG {typ.decode('latin-1')!r} passa do fim do arquivo")
+        if struct.unpack_from(">I", d, crc_at)[0] != zlib.crc32(typ + d[body:crc_at]) & 0xFFFFFFFF:
+            meta["png_corrupt"] = meta["png_corrupt"] or f"CRC inválido no chunk {typ.decode('latin-1')!r}"
         if typ == b"IEND":
-            ended = True
+            ended, end = True, nxt
             break
         if typ == b"tRNS":
             alpha = True
@@ -162,14 +204,18 @@ def _png(d: bytes, meta: dict) -> tuple[int, int, bool, int]:
             meta["c2pa"] = True
         elif typ == b"eXIf":
             meta["exif_present"] = True
-            _tiff(d[body:body + ln], meta)
+            _tiff(d[body:crc_at], meta)
         elif typ == b"acTL" and ln >= 8:
             frames = max(1, struct.unpack_from(">I", d, body)[0])
         elif typ in _PNG_TEXT:
-            _png_text(d[body:body + ln], typ, meta)
+            _png_text(d[body:crc_at], typ, meta)
+        elif typ == b"IDAT":
+            idat.append(memoryview(d)[body:crc_at])
         i = nxt
     if not ended:
         raise _Corrupt("PNG sem chunk IEND (arquivo truncado)")
+    meta["trailing_bytes"] = n - end
+    _png_idat(idat, meta)
     return w, h, alpha, frames
 
 
@@ -210,8 +256,10 @@ def _jpeg(d: bytes, meta: dict) -> tuple[int, int, bool, int]:
         elif m == 0xED and seg.startswith(b"Photoshop 3.0"):
             meta["iptc_present"] = True
         elif m == 0xDA:  # SOS: fim dos cabeçalhos; exige EOI depois dos dados (senão, truncado)
-            if size is None or d.find(b"\xff\xd9", i) < 0:
+            eoi = d.find(b"\xff\xd9", i)
+            if size is None or eoi < 0:
                 raise _Corrupt("JPEG sem SOF antes do SOS ou sem EOI (arquivo truncado)")
+            meta["trailing_bytes"] = n - (eoi + 2)  # lixo depois do EOI (ex.: original recortável)
             done = True
             break
     if not done or not size or not size[0] or not size[1]:
