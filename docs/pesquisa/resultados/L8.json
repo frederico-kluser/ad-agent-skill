@@ -1,0 +1,190 @@
+{
+  "id": "L8",
+  "pergunta": "Reenquadrar um lançamento como 'pergunta ou revisão técnica' no r/brdev (ou TabNews) é permitido ou é contornar a regra, com risco de banimento e dano de reputação?",
+  "estado": "respondida",
+  "confianca": "alta",
+  "resposta": "Nos dois sites o que decide é o objetivo da publicação, não o rótulo — e a moderação do r/brdev já nomeia o disfarce. Em 24/03/2026 o sub publicou o comunicado '[Moderação] Pare de usar o sub como lançamento de produto', que rejeita nominalmente o padrão 'me deem feedback no meu SaaS' e fecha: 'quer usuário? idem. quer divulgar? definitivamente não é aqui'. Em 09/09/2026 um moderador reafirmou que 'se para compartilhar conhecimento vc precisa anunciar o seu produto, este não é o local adequado' e que esses posts são 'sempre o mesmo discurso, link do site, sem nenhuma discussão técnica'. Já um projeto pessoal com pergunta/revisão técnica real é permitido (o 'about' do sub chega a dizer que promover conteúdo próprio é 'permitido, e até encorajado' com [OC]); desde 2025 a moderação chama o desvio de 'autopromoção disfarçada' e remove 'sem aviso prévio'. Logo: reenquadrar é legítimo quando a substância muda (pergunta técnica genuína, projeto aberto a contribuição), e é evasão quando a intenção continua sendo captar usuários. No TabNews divulgar o próprio projeto é permitido e o formato preferido é justamente o técnico ('explicando detalhes técnicos do projeto... decisões tomadas'), mas se o objetivo é 'despertar atenção das pessoas para o projeto em si' a publicação é pitch e o título tem de conter 'Pitch' — apresentar um pitch como pergunta para escapar do rótulo contorna a regra. Banimento por esse motivo específico não está documentado em nenhum dos dois; no r/brdev a sanção documentada é remoção sem aviso, e no TabNews o FAQ só documenta banimento permanente para manipulação de qualificações/republicação.",
+  "afirmacoes": [
+    {
+      "texto": "A moderação do r/brdev nomeia explicitamente 'pedir feedback no meu SaaS' como o padrão proibido: reenquadrar o lançamento como pedido de feedback/revisão é o comportamento visado, não uma brecha.",
+      "fontes": ["F1"],
+      "citacao_literal": "não é vitrine, não é lançamento, não é “me deem feedback no meu SaaS revolucionário que faz CRUD com login do Google”",
+      "central": true,
+      "tipo_dado": "declaracao-de-mod"
+    },
+    {
+      "texto": "O critério declarado pela moderação é o objetivo e a existência de discussão técnica real: projeto pessoal pode ser compartilhado; anunciar produto para obter usuários não pode.",
+      "fontes": ["F2"],
+      "citacao_literal": "Você pode compartilhar seus projetos pessoais, o que não pode é divulgar seu produto.  Se para compartilhar conhecimento vc precisa anunciar o seu produto, este não é o local adequado.",
+      "central": true,
+      "tipo_dado": "declaracao-de-mod"
+    },
+    {
+      "texto": "O teste prático que a moderação usa para separar pergunta genuína de disfarce é a presença de discussão técnica: os posts de produto são 'o mesmo discurso, link do site, sem nenhuma discussão técnica'.",
+      "fontes": ["F2"],
+      "citacao_literal": "é sempre o mesmo discurso, link do site, sem nenhuma discussão técnica",
+      "central": true,
+      "tipo_dado": "declaracao-de-mod"
+    },
+    {
+      "texto": "Desde 2025 a moderação do r/brdev trata 'autopromoção disfarçada' como infração e a remove sem aviso prévio.",
+      "fontes": ["F3"],
+      "citacao_literal": "Estamos recebendo muitos posts de **autopromoção** disfarçados de Projetos",
+      "central": true,
+      "tipo_dado": "declaracao-de-mod"
+    },
+    {
+      "texto": "A sanção declarada no r/brdev para quem descumpre as regras de projeto é remoção sem aviso prévio (banimento não é mencionado nesses comunicados).",
+      "fontes": ["F3"],
+      "citacao_literal": "Posts que não seguirem essas regras são removidos sem aviso prévio.",
+      "central": false,
+      "tipo_dado": "declaracao-de-mod"
+    },
+    {
+      "texto": "A proibição de lançamento no r/brdev é regra numerada recente (a '9'), criada por sugestão da comunidade — logo está vigente em 2026 e é a referência operacional, não uma preferência antiga.",
+      "fontes": ["F4"],
+      "citacao_literal": "Permitir é muito complicado, criamos a 9 porque a comunidade sugeriu.",
+      "central": false,
+      "tipo_dado": "declaracao-de-mod"
+    },
+    {
+      "texto": "No TabNews, divulgar projeto próprio é permitido quando a publicação agrega valor com detalhes técnicos, experiências e decisões: o formato técnico é o recomendado, não uma brecha.",
+      "fontes": ["F5"],
+      "citacao_literal": "Sim, você pode criar uma publicação sobre um projeto que está envolvido desde que agregue valor ao leitor, por exemplo explicando detalhes técnicos do projeto, compartilhando suas experiências na criação, dificuldades e decisões tomadas.",
+      "central": true,
+      "tipo_dado": "regra-oficial"
+    },
+    {
+      "texto": "No TabNews, pitch é definido pelo objetivo ('despertar atenção das pessoas para o projeto em si'), não pelo formato, e exige 'Pitch' no título; um pitch apresentado como pergunta/revisão técnica fica sem o rótulo exigido — contorno da regra.",
+      "fontes": ["F5"],
+      "citacao_literal": "Se você pretende fazer um pitch, ou seja, uma apresentação curta e direta com o objetivo despertar atenção das pessoas para o projeto em si, você deve colocar Pitch no título da publicação",
+      "central": true,
+      "tipo_dado": "regra-oficial"
+    },
+    {
+      "texto": "No TabNews a divulgação segue as regras gerais de qualquer publicação e o foco exclusivamente comercial é proibido.",
+      "fontes": ["F5"],
+      "citacao_literal": "Publicações com foco exclusivo comercial são expressamente proibidas.",
+      "central": false,
+      "tipo_dado": "regra-oficial"
+    },
+    {
+      "texto": "A página 'about' do r/brdev (snapshot de 26/11/2026) ainda afirma que promover conteúdo próprio é permitido e encorajado com [OC], em tensão com os comunicados de 2025-2026; quem lê só a sidebar pode concluir o oposto da linha operacional atual.",
+      "fontes": ["F6"],
+      "citacao_literal": "É permitido, e até encorajado, promover seu próprio conteúdo. Por cortesia, pede-se marcar conteúdo próprio com [OC] no título.",
+      "central": true,
+      "tipo_dado": "regra-oficial"
+    },
+    {
+      "texto": "Leitores do r/brdev reconhecem o disfarce e reagem mal ('postam como se fosse discussão técnica mas no final é só um link pro produto'), o que sustenta o risco de dano de reputação, ainda que sem medição.",
+      "fontes": ["F8"],
+      "citacao_literal": "pior é que os caras postam como se fosse \"discussão técnica\" mas no final é só um link pro produto deles kk clássico",
+      "central": false,
+      "tipo_dado": "opiniao"
+    }
+  ],
+  "fontes": [
+    {
+      "ref": "F1",
+      "url": "https://www.reddit.com/r/brdev/comments/1s2n11r/",
+      "titulo": "[Moderação] Pare de usar o sub como lançamento de produto — r/brdev (AutoModerator, 24/03/2026, 351 pontos; lido pelo arquivo Arctic Shift)",
+      "nivel": "A",
+      "tipo": "oficial",
+      "ano": 2026,
+      "lida": "integral",
+      "acesso": "2026-12-03"
+    },
+    {
+      "ref": "F2",
+      "url": "https://www.reddit.com/r/brdev/comments/1wb66i6/comment/p8ufhuu/",
+      "titulo": "Comentário do moderador dgf1986 no '[Moderação] SAC do r/brdev' (09/09/2026) esclarecendo projeto pessoal vs produto",
+      "nivel": "A",
+      "tipo": "oficial",
+      "ano": 2026,
+      "lida": "integral",
+      "acesso": "2026-12-03"
+    },
+    {
+      "ref": "F3",
+      "url": "https://www.reddit.com/r/brdev/comments/1k9wap7/",
+      "titulo": "[Moderação] Sobre o uso da TAG Projetos — r/brdev (AutoModerator, 28/04/2025)",
+      "nivel": "A",
+      "tipo": "oficial",
+      "ano": 2025,
+      "lida": "integral",
+      "acesso": "2026-12-03"
+    },
+    {
+      "ref": "F4",
+      "url": "https://www.reddit.com/r/brdev/comments/1wb66i6/comment/p8rqae9/",
+      "titulo": "Comentário do moderador dgf1986 no SAC do r/brdev sobre a origem da regra 9 e a revisão da regra",
+      "nivel": "A",
+      "tipo": "oficial",
+      "ano": 2026,
+      "lida": "integral",
+      "acesso": "2026-12-03"
+    },
+    {
+      "ref": "F5",
+      "url": "https://tabnews.com.br/faq",
+      "titulo": "FAQ — Perguntas frequentes · TabNews (seções 'Posso criar publicações divulgando projetos em que estou envolvido?' e sobre republicação)",
+      "nivel": "A",
+      "tipo": "oficial",
+      "ano": 2026,
+      "lida": "trechos",
+      "acesso": "2026-12-03"
+    },
+    {
+      "ref": "F6",
+      "url": "https://www.reddit.com/r/brdev/about/",
+      "titulo": "About/sidebar do r/brdev — campo description com a política 'OC: Conteúdo Próprio' (snapshot do arquivo de 26/11/2026)",
+      "nivel": "A",
+      "tipo": "oficial",
+      "ano": 2026,
+      "lida": "trechos",
+      "acesso": "2026-12-03"
+    },
+    {
+      "ref": "F7",
+      "url": "https://arctic-shift.photon-reddit.com/api/posts/ids?ids=1s2n11r",
+      "titulo": "Arctic Shift — arquivo público de posts/comentários do Reddit; rota usada porque o Reddit bloqueia acesso direto (403)",
+      "nivel": "B",
+      "tipo": "arquivo",
+      "ano": 2026,
+      "lida": "trechos",
+      "acesso": "2026-12-03"
+    },
+    {
+      "ref": "F8",
+      "url": "https://www.reddit.com/r/brdev/comments/1s2n11r/comment/oc9zdd4/",
+      "titulo": "Comentário de leitor (Comfortable-Lab-378, 24/03/2026) no comunicado sobre lançamentos do r/brdev",
+      "nivel": "D",
+      "tipo": "opiniao",
+      "ano": 2026,
+      "lida": "integral",
+      "acesso": "2026-12-03"
+    }
+  ],
+  "contradicoes": [
+    {
+      "onde": "r/brdev: about/sidebar (F6) vs comunicados de moderação 2025-2026 (F1, F3) e resposta de mod (F2)",
+      "descricao": "O about do sub ainda diz que 'é permitido, e até encorajado, promover seu próprio conteúdo' com [OC], enquanto a moderação publicou em 24/03/2026 'Pare de usar o sub como lançamento de produto' e já em 28/04/2025 dizia que a TAG Projetos 'não é para divulgar portfólios, produtos próprios, landing pages'. Só se reconciliam lendo 'conteúdo próprio' como conhecimento/conteúdo técnico e 'produto' como lançamento/SaaS; o about não faz essa distinção, então a sidebar sozinha induz ao erro."
+    },
+    {
+      "onde": "r/brdev: exceção 'projeto pessoal' (F2) vs regra transcrita por snippet na base do projeto (proíbe publicar para 'divulgar, testar, lançar, promover ou obter usuários')",
+      "descricao": "A moderação autoriza compartilhar projetos pessoais, mas a regra conhecida por snippet proíbe publicações com objetivo de promoção ou captação de usuários. Sem o texto integral da lista de regras (403), não é possível saber se a exceção é textual ou apenas aplicação prática da moderação — a diferença importa para decidir se uma 'revisão técnica' de produto próprio é permitida ou já infração."
+    }
+  ],
+  "lacunas": [
+    "Texto integral da lista de regras do r/brdev (incluindo a regra '9') não foi lido: /r/brdev/about/rules, old.reddit e o .json devolveram 403 ('You've been blocked by network security'), o proxy r.jina.ai devolveu 403 com o mesmo bloqueio, e o Wayback não tem snapshot de /r/brdev/about/rules. A resposta apoia-se em comunicados oficiais de moderação, em comentários do moderador e num trecho de snippet da base do projeto; os textos do Reddit foram lidos pela rota de arquivo (F7).",
+    "Sanção específica para 'lançamento disfarçado' no r/brdev: documentada apenas como remoção 'sem aviso prévio' (F3); banimento por esse motivo não aparece em fonte lida.",
+    "TabNews: nenhuma fonte lida mostra a moderação tratando 'pitch disfarçado de pergunta'; a conclusão decorre da definição de pitch por objetivo (F5). Também não se verificou sanção para publicação sem o rótulo 'Pitch' — o FAQ só documenta banimento permanente para manipulação de qualificações e republicação.",
+    "Dano de reputação não foi medido: existe apenas um comentário de leitor (nível D) reconhecendo o padrão, sem qualquer métrica."
+  ],
+  "novas_perguntas": [
+    "Qual é o texto numerado e a data de criação da regra 9 do r/brdev, e existe exceção escrita para 'projeto pessoal'?",
+    "A moderação do r/brdev remove automaticamente padrões como 'me deem feedback'/'avaliem meu SaaS' (AutoModerator), e com quais sinais?",
+    "O TabNews aplica remoção ou perda de TabCoins a publicação que é pitch sem 'Pitch' no título na prática, e há registro público disso?"
+  ],
+  "fechada_por": "fontes"
+}

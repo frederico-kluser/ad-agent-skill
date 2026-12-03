@@ -1,0 +1,208 @@
+{
+  "id": "L6",
+  "pergunta": "Existe evidência primária ou metodologicamente aberta sobre penalização de link externo no LinkedIn, no X (mudança de jul/2026) e no Threads, e sobre 'link no primeiro comentário'?",
+  "estado": "contestada",
+  "confianca": "moderada",
+  "resposta": "Por canal, com o que foi lido em 12 chamadas (03/12/2026). (1) X — NEGAR penalização explícita: o código aberto oficial (xai-org/x-algorithm; README e home-mixer/params/param.rs sincronizado em 02/12/2026) não traz filtro nem parâmetro que rebaixe post com URL; as ações previstas de link têm peso positivo (OpenLinkWeight 0,2; ClickWeight 0,274; ShareViaCopyLinkWeight 20,0, o maior peso positivo de ação) e o ranking é a soma de pesos × probabilidades previstas. O X declarou em 29/07/2026 que não penaliza links 'há mais de um ano' (Musk, em reply a Paul Graham; Nikita Bier dissera em 28/07 que 'não é mais preciso pôr os links nas respostas'). Ressalvas: é um reply, não changelog; uma análise secundária da PPC Land (jan/2026) afirma 94% menos views por supressão indireta aprendida e Musk admitiu em 2024 alcance reduzido — não reproduzido aqui. (2) LinkedIn — SEM COMPROVAÇÃO de penalização algorítmica: nenhum documento oficial publicado até 24/10/2026 diz que posts com link são ranqueados abaixo (blog de engenharia de 12/03/2026 e paper de 12/02/2026 descrevem click, skip, long dwell, like, comment e share, sem sinal de URL; Help Center também não, segundo a eksis, que leu os documentos — o blog oficial não foi lido diretamente), e funcionários negam regra explícita (Rishi Jobanputra, produto, 2025; Dan Roth, VP de Conteúdo, out/2026: 'there's nothing in the algo that goes after links explicitly'). Mas quatro bases observacionais de 2026 compiladas pela eksis medem de 16% a 36% menos alcance: van der Blom ~300 mil (-16%), Buffer 58 mil contas (-28% com preview e -16% com URL no texto), LinkPost 358.021 posts (-36%) e Ordinal (-26,5%, concentrado em Páginas de empresa); uma quinta, MyFeedIn (40.785 posts, comparação intra-autor), mede -7%. A skill não pode afirmar 'o LinkedIn penaliza links' nem negar que posts com link alcançam menos: é correlação, sem prova de causa. (3) Threads — SEM COMPROVAÇÃO para 2026: a última posição oficial localizada é de Mosseri (2024-2025, via Engadget): o Threads não rebaixa links de propósito, mas 'não dá muito valor' a eles; em jun/2025 ele disse que os links estavam 'sendo ranqueados corretamente' e 'funcionando muito melhor há mais de um mês'. Nenhum post primário de 2026 localizado; guias de terceiros de 2026 se contradizem (um diz links suprimidos, outro recompensados). (4) 'Link no primeiro comentário' — CONTESTADO: Buffer (58 mil contas) vê +15% de impressões para link no comentário do autor; van der Blom vê comentários com link ocultos em até 80% dos casos na ordenação padrão e conversão 5,2x melhor no corpo; Ordinal diz que ajuda em Página de empresa e custa cliques; nenhum estudo mediu alcance e cliques nos mesmos posts. Veredito para a skill: no X, negar a penalização explícita e aposentar 'link na 1ª resposta' como regra; no LinkedIn e no Threads, declarar 'sem comprovação' de penalização algorítmica e não prescrever onde o link fica; escolher por objetivo (alcance vs clique), deixar o link onde o leitor precisa e testar A/B de 2-3 posts medindo no próprio perfil.",
+  "afirmacoes": [
+    {
+      "texto": "O ranking do X publicado pela própria empresa não tem regra que rebaixe post com URL: as ações previstas incluem clique em link (peso 0,2) e 'share via copy link' (peso 20,0, o maior peso positivo), e os filtros listados no README não incluem filtro por URL.",
+      "fontes": ["F1", "F2"],
+      "citacao_literal": "param!(OpenLinkWeight, f64, \"rust_home_mixer_open_link_weight\", 0.2);",
+      "central": true,
+      "tipo_dado": "codigo-aberto"
+    },
+    {
+      "texto": "O X declarou publicamente em 29/07/2026 que não penaliza posts com link 'há mais de um ano'; no dia anterior o chefe de produto, Nikita Bier, disse a Zuckerberg que não é mais preciso pôr o link nas respostas (relatado pela imprensa; posts originais no X não lidos).",
+      "fontes": ["F3"],
+      "citacao_literal": "We haven't for over a year.",
+      "central": true,
+      "tipo_dado": "oficial"
+    },
+    {
+      "texto": "Contra a declaração do X, uma análise secundária da PPC Land (jan/2026) afirma que posts com link recebiam 94% menos views por supressão indireta aprendida pelo modelo, sem regra explícita; a mesma peça lembra que Musk admitiu em 2024 que posts com link tinham alcance reduzido.",
+      "fontes": ["F3"],
+      "citacao_literal": "The practical effect, as PPC Land's analysis found, was posts with links receiving 94% fewer views than comparable posts without them.",
+      "central": true,
+      "tipo_dado": "inferencia"
+    },
+    {
+      "texto": "Funcionários do LinkedIn negam regra explícita contra links: Rishi Jobanputra (produto) disse em 2025 que posts não são penalizados por links externos, e Dan Roth (VP de Conteúdo) disse em out/2026 que 'não há nada no algoritmo que vá atrás de links explicitamente'; a queda de alcance, segundo ele, vem de as pessoas clicarem e saírem.",
+      "fontes": ["F4", "F7"],
+      "citacao_literal": "As Daniel says himself, there's nothing in the algo that goes after links explicitly.",
+      "central": true,
+      "tipo_dado": "oficial"
+    },
+    {
+      "texto": "Nenhum documento oficial do LinkedIn publicado até 24/10/2026 diz que posts com link são ranqueados abaixo; o blog de engenharia de 12/03/2026 descreve um modelo que prevê click, skip, long dwell, like, comment e share, sem sinal de URL (lido via eksis, não diretamente).",
+      "fontes": ["F4"],
+      "citacao_literal": "Nothing LinkedIn has published says \"links are ranked lower.\"",
+      "central": true,
+      "tipo_dado": "oficial"
+    },
+    {
+      "texto": "Quatro estudos de 2026 compilados pela eksis medem de 16% a 36% menos alcance para posts com link no LinkedIn (van der Blom -16% em ~300 mil; Buffer -28% com preview e -16% com URL no texto em 58 mil contas; LinkPost -36% em 358.021 posts; Ordinal -26,5%); todas são correlacionais e nenhuma prova que o link cause a queda.",
+      "fontes": ["F5"],
+      "citacao_literal": "Four studies published in 2026 put the reach cost of a LinkedIn link between 16% and 36%, and they split on whether the first comment helps.",
+      "central": true,
+      "tipo_dado": "estudo-observacional"
+    },
+    {
+      "texto": "Um quinto conjunto, da MyFeedIn (40.785 posts de 599 pessoas, set/2025-set/2026, comparação intra-autor), mede -7% de impressões para posts com link (0,93) e chama o efeito de 'custo pequeno, não penalidade'; os autores admitem correlação, não experimento controlado.",
+      "fontes": ["F6"],
+      "citacao_literal": "A small cost, not a penalty",
+      "central": false,
+      "tipo_dado": "estudo-observacional"
+    },
+    {
+      "texto": "Ordinal segmenta o custo: quase todo o efeito estaria em Páginas de empresa, com perfis pessoais quase sem efeito — mas é fonte única e os outros três estudos não segmentam por tipo de conta.",
+      "fontes": ["F5"],
+      "citacao_literal": "Ordinal finds the reach cost mostly on Company Pages, with personal profiles showing almost none.",
+      "central": false,
+      "tipo_dado": "estudo-observacional"
+    },
+    {
+      "texto": "Sobre 'link no primeiro comentário' não há regra oficial e os estudos se dividem: Buffer vê +15% de impressões para link no comentário do autor; van der Blom reporta que o LinkedIn oculta comentários com link em até 80% dos casos na ordenação padrão e que o link no corpo converte 5,2x melhor; nenhum estudo mediu alcance e cliques nos mesmos posts.",
+      "fontes": ["F5"],
+      "citacao_literal": "None of the four measured both on the same posts.",
+      "central": true,
+      "tipo_dado": "estudo-observacional"
+    },
+    {
+      "texto": "No Threads, a última posição oficial localizada (Mosseri, 2024-2025) é que a plataforma não rebaixa links de propósito, mas 'não dá muito valor' a eles; em jun/2025 ele disse que os links estavam 'sendo ranqueados corretamente' e 'funcionando muito melhor há mais de um mês'.",
+      "fontes": ["F8"],
+      "citacao_literal": "\"We've been working on making sure links are ranked properly,\" Mosseri said in June. \"Links have been working much better for more than a month now.\"",
+      "central": true,
+      "tipo_dado": "oficial"
+    },
+    {
+      "texto": "A desconfiança de que o Threads rebaixa links é antiga e documentada, mas a posição oficial a nega; não foi localizado post primário de 2026 sobre o tema.",
+      "fontes": ["F8"],
+      "citacao_literal": "Regular Threads users have long suspected that Meta deprioritizes posts with links.",
+      "central": false,
+      "tipo_dado": "pratica"
+    },
+    {
+      "texto": "Veredito para a skill: no X, negar a penalização explícita e não tratar 'link na 1ª resposta' como regra; no LinkedIn e no Threads, declarar 'sem comprovação' de penalização algorítmica e não prescrever onde o link fica; escolher por objetivo (alcance vs clique) e medir A/B no próprio perfil.",
+      "fontes": ["F1", "F2", "F4", "F5", "F6", "F8"],
+      "citacao_literal": "If the click is the point, put the link in the post. If reach is the point, leave it out or test the comment.",
+      "central": true,
+      "tipo_dado": "inferencia"
+    }
+  ],
+  "fontes": [
+    {
+      "ref": "F1",
+      "url": "https://raw.githubusercontent.com/xai-org/x-algorithm/main/README.md",
+      "titulo": "X For You Feed Algorithm — README do repositório oficial xai-org/x-algorithm",
+      "nivel": "A",
+      "tipo": "codigo-aberto",
+      "ano": 2026,
+      "lida": "integral",
+      "acesso": "2026-12-03"
+    },
+    {
+      "ref": "F2",
+      "url": "https://raw.githubusercontent.com/xai-org/x-algorithm/main/home-mixer/params/param.rs",
+      "titulo": "x-algorithm — home-mixer/params/param.rs (pesos das ações; sincronizado em 02/12/2026)",
+      "nivel": "A",
+      "tipo": "codigo-aberto",
+      "ano": 2026,
+      "lida": "integral",
+      "acesso": "2026-12-03"
+    },
+    {
+      "ref": "F3",
+      "url": "https://ppc.land/x-drops-year-old-link-penalty-musk-tells-zuckerberg-on-platform/",
+      "titulo": "X drops year-old link penalty, Musk tells Zuckerberg on platform (PPC Land, 29/07/2026)",
+      "nivel": "C",
+      "tipo": "imprensa",
+      "ano": 2026,
+      "lida": "integral",
+      "acesso": "2026-12-03"
+    },
+    {
+      "ref": "F4",
+      "url": "https://eksis.io/blog/how-linkedin-ranks-posts",
+      "titulo": "How LinkedIn ranks posts in 2026, and what that means for links (eksis, 27/10/2026; dados lidos em 24/10/2026)",
+      "nivel": "C",
+      "tipo": "blogue",
+      "ano": 2026,
+      "lida": "integral",
+      "acesso": "2026-12-03"
+    },
+    {
+      "ref": "F5",
+      "url": "https://eksis.io/blog/linkedin-link-in-post-or-first-comment",
+      "titulo": "Link in the post or in the first comment on LinkedIn? What the 2026 data shows (eksis, out/2026)",
+      "nivel": "C",
+      "tipo": "blogue",
+      "ano": 2026,
+      "lida": "integral",
+      "acesso": "2026-12-03"
+    },
+    {
+      "ref": "F6",
+      "url": "https://myfeedin.co/blog/how-the-linkedin-algorithm-works",
+      "titulo": "How the LinkedIn algorithm works in 2026 (and what 40,000 posts say about it) (MyFeedIn, 21/09/2026)",
+      "nivel": "C",
+      "tipo": "estudo-observacional",
+      "ano": 2026,
+      "lida": "integral",
+      "acesso": "2026-12-03"
+    },
+    {
+      "ref": "F7",
+      "url": "https://www.linkedin.com/posts/mkhan123_putting-a-link-in-your-linkedin-post-doesnt-share-7517555573576421376-C7jT/",
+      "titulo": "Mustafa Khan — 'Putting a link in your LinkedIn post doesn't kill reach' (post de 19/10/2026 citando Daniel Roth)",
+      "nivel": "D",
+      "tipo": "forum",
+      "ano": 2026,
+      "lida": "integral",
+      "acesso": "2026-12-03"
+    },
+    {
+      "ref": "F8",
+      "url": "https://www.engadget.com/social-media/threads-users-still-barely-click-links-170139103.html",
+      "titulo": "Threads users still barely click links (Engadget, 13/07/2025, com declarações de Mosseri)",
+      "nivel": "C",
+      "tipo": "imprensa",
+      "ano": 2025,
+      "lida": "integral",
+      "acesso": "2026-12-03"
+    }
+  ],
+  "contradicoes": [
+    {
+      "entre": "X (Musk, 29/07/2026) vs análise da PPC Land (jan/2026)",
+      "descricao": "Musk diz que o X não penaliza links 'há mais de um ano', enquanto a análise da PPC Land sobre o código de jan/2026 afirma 94% menos views para posts com link por supressão indireta aprendida (sem regra explícita) e lembra que Musk admitiu alcance reduzido em 2024. As duas posições são compatíveis apenas se a supressão for efeito do modelo/treino, não de uma regra — que é exatamente o que o código publicado não permite decidir."
+    },
+    {
+      "entre": "LinkedIn (funcionários) vs quatro estudos observacionais de 2026",
+      "descricao": "Jobanputra (2025) e Roth (out/2026) negam penalização explícita; Buffer (-28%/-16%), van der Blom (-16%), LinkPost (-36%), Ordinal (-26,5%) e MyFeedIn (-7%) medem menos alcance para posts com link. Podem ser verdade simultâneas: a diferença seria comportamento do leitor (sai para clicar) e não regra de ranking, mas nenhum dos estudos isola a causa."
+    },
+    {
+      "entre": "Buffer vs van der Blom sobre 'link no primeiro comentário'",
+      "descricao": "Buffer vê +15% de impressões para link no comentário do autor; van der Blom reporta que comentários com link ficam ocultos em até 80% dos casos na ordenação padrão e que o link no corpo converte 5,2x melhor. Os dois medem desfechos diferentes (impressões vs visibilidade/cliques) e nenhum estudo mediu ambos nos mesmos posts."
+    },
+    {
+      "entre": "Threads (Mosseri, 2025) vs guias de terceiros de 2026",
+      "descricao": "Mosseri nega downrank intencional e diz em jun/2025 que os links passaram a ser ranqueados corretamente; guias de terceiros de 2026 divergem entre si — um afirma que link no post de abertura ainda suprime alcance, outro que o Threads passou a recompensar links. Nenhum dos guias cita post primário de 2026."
+    }
+  ],
+  "lacunas": [
+    "Posts originais de Musk, Bier e Paul Graham (28-29/07/2026) não lidos no X: a declaração vem da imprensa (PPC Land), com timestamp, mas sem URL dos posts.",
+    "Nenhum changelog ou commit do xai-org/x-algorithm foi identificado mostrando a remoção de uma penalização de link; 'há mais de um ano' não é verificável no histórico do repositório.",
+    "Comentário original de Daniel Roth não lido (só o post de Mustafa Khan que o cita); o briefing de imprensa de mar/2026 com Jobanputra e o blog de engenharia de 12/03/2026 foram lidos apenas via eksis.",
+    "Relatórios primários de Buffer, van der Blom, Ordinal e LinkPost não lidos: números e métodos vêm da comparação da eksis; de MyFeedIn leu-se o próprio artigo.",
+    "Nenhum post primário de Mosseri/Meta de 2026 sobre links localizado; a expressão 'Links not downranked' atribuída a documentos da Meta não foi lida em fonte oficial.",
+    "Nenhum estudo mediu alcance e cliques no mesmo conjunto de posts, então não há base para decidir 'link no primeiro comentário' por dados."
+  ],
+  "novas_perguntas": [
+    "Qual commit ou changelog do xai-org/x-algorithm removeu (se removeu) a demotion de links entre 2025 e 2026, e o que o histórico de commits mostra?",
+    "O paper 'An Industrial-Scale Sequential Recommender for LinkedIn Feed Ranking' (fev/2026, revisado em set/2026) usa features de formato ou presença de URL no modelo de ranking?",
+    "A ocultação de comentários com link (até 80%) depende da ordenação 'relevância', do tipo de conta (perfil vs Página) e do dispositivo? Que teste replicável decide isso?",
+    "Existe registro primário (post ou vídeo) da declaração de Musk de 2024 de que posts com link tinham alcance reduzido, para citar diretamente em vez da imprensa?"
+  ],
+  "fechada_por": "fontes"
+}

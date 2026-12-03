@@ -1,0 +1,141 @@
+{
+  "id": "L5",
+  "pergunta": "Os padrões de 'post de alto desempenho' (Postel: 32% com número, 42% com foto/vídeo) e os blueprints de sucesso (Cloudflare, Supabase, Gregg) têm taxa-base em posts não virais, e se transferem para autores sem audiência prévia?",
+  "estado": "respondida",
+  "confianca": "moderada-alta",
+  "resposta": "Não: para o X não existe taxa-base publicada. A Postel mede só a composição dos 61 posts que já passaram no corte de 'viral' em 2–29/nov/2026 (33% abrem com número, 69% têm foto/vídeo, mediana de 277 caracteres) e define viral como ≥3× a mediana de views do próprio criador nos 60 dias anteriores e ≥10 mil views — amostra condicionada ao desfecho, sem a frequência desses traços nos posts não virais dos mesmos criadores; logo, 33% pode estar acima ou abaixo da linha de base. Os 32%/42% do manual vêm de uma edição de out/2026 que a página não mantém (janela móvel de 4 semanas; a edição lida em 03/12/2026 traz 33%/69%) e não devem ser citados. Para os blueprints, o HN tem taxa-base (mediana de 2 pontos; p99 de 263 em 188.085 Show HN) e os casos Supabase (1.120 pontos) e Cloudflare (1.465 pontos), do dossiê, ficam acima do p99 — são outliers selecionados pelo sucesso; Denrell (2003) mostra que amostras de sobreviventes subamostram o fracasso e podem fazer práticas irrelevantes ou arriscadas parecerem ligadas ao desempenho. Transferência para autores sem audiência prévia não foi testada: a Flypost começa em 1.000 seguidores e mede +8% de reações para número na 1ª linha dentro do mesmo criador (1.772 criadores, LinkedIn), e a Postel exige histórico de 60 dias e 10 mil views absolutas.",
+  "afirmacoes": [
+    {
+      "texto": "A Postel publica a composição dos posts já virais, não uma taxa-base: em 2–29/nov/2026, 33% dos 61 posts virais abrem com número e 69% têm foto ou vídeo; a página não traz a composição dos posts não virais dos mesmos criadores.",
+      "fontes": ["F1"],
+      "citacao_literal": "Of the 61 startup posts that went viral on X in the four weeks from November 2 to November 29, 2026 and passed Postel's content check, 33% led with a number and 69% had a photo or video.",
+      "central": true,
+      "tipo_dado": "estudo-observacional"
+    },
+    {
+      "texto": "O corte de 'viral' é ≥3× a mediana de views do próprio criador nos 60 dias anteriores e ≥10 mil views, o que normaliza tamanho de conta, mas exige histórico de posts e condiciona a amostra ao desfecho.",
+      "fontes": ["F1"],
+      "citacao_literal": "A post counts as viral when it gets at least 3 times its creator's usual views and 10,000 views in all.",
+      "central": true,
+      "tipo_dado": "estudo-observacional"
+    },
+    {
+      "texto": "A normalização por criador inclui o post incomum de conta pequena e exclui o post comum de conta grande — a amostra não é só de contas grandes, mas segue condicionada a ≥10 mil views absolutas.",
+      "fontes": ["F1"],
+      "citacao_literal": "Comparing each post with its own creator means a big account's ordinary post doesn't count, and a small account's unusually big post does.",
+      "central": true,
+      "tipo_dado": "estudo-observacional"
+    },
+    {
+      "texto": "Os 32% (número) e 42% (foto/vídeo) atribuídos à Postel são de uma edição de out/2026 que não é mais legível: a página é janela móvel das últimas 4 semanas e, em 03/12/2026, mostra 33% e 69% para 2–29/nov/2026.",
+      "fontes": ["F1"],
+      "citacao_literal": "It covers the last four full weeks (Monday to Sunday), so a topic has enough posts to show what's working.",
+      "central": true,
+      "tipo_dado": "estudo-observacional"
+    },
+    {
+      "texto": "Os blueprints são n=1: Cloudflare e Supabase são casos escolhidos porque deram certo e Gregg é o método de um especialista, sem denominador de quem aplicou e falhou; a teoria mostra que amostras de sobreviventes subamostram o fracasso e podem fazer práticas irrelevantes ou arriscadas parecerem associadas ao desempenho.",
+      "fontes": ["F2"],
+      "citacao_literal": "In particular, risky practices, even if they are unrelated to performance in the full population of organizations, may seem to be positively related to performance in a sample of survivors.",
+      "central": true,
+      "tipo_dado": "estudo-teorico"
+    },
+    {
+      "texto": "O HN tem taxa-base pública: mediana de 2 pontos, p90 de 24 e p99 de 263 em 188.085 Show HN (2012–abr/2026); os casos de HN dos blueprints (Supabase e Cloudflare) ficam acima do p99, isto é, são outliers e não o resultado esperado.",
+      "fontes": ["F4"],
+      "citacao_literal": "The median is 2, the 90th percentile is 24, and the 99th percentile is 263.",
+      "central": true,
+      "tipo_dado": "estudo-observacional"
+    },
+    {
+      "texto": "O único estudo do corpus com comparação dentro do mesmo criador (Flypost, 116 mil posts, 2.400 criadores, LinkedIn) mede +8% de reações para número na 1ª linha, em 1.772 criadores — efeito pequeno, incompatível com tratar 'abre com número' como padrão vencedor.",
+      "fontes": ["F3"],
+      "citacao_literal": "Within the same person, a first line containing a number earned about 8% more reactions, across 1,772 creators.",
+      "central": true,
+      "tipo_dado": "estudo-observacional"
+    },
+    {
+      "texto": "Comparar quem usa uma tática com quem não usa, entre pessoas diferentes, mede a pessoa (audiência, hábito, tema) e não a tática: na Flypost, o efeito de hashtags some na comparação dentro do mesmo criador.",
+      "fontes": ["F3"],
+      "citacao_literal": "Compared across different people, one or two hashtags looked helpful. Compared within the same person, the effect vanished entirely.",
+      "central": false,
+      "tipo_dado": "estudo-observacional"
+    },
+    {
+      "texto": "Nenhuma fonte lida testa autores sem audiência prévia: a amostra da Flypost vai de 1.000 a 500.000 seguidores e a Postel exige mediana de views de 60 dias e ≥10 mil views — a transferência é hipótese, não padrão medido.",
+      "fontes": ["F1", "F3"],
+      "citacao_literal": "follower band (1,000–500,000)",
+      "central": true,
+      "tipo_dado": "inferencia"
+    }
+  ],
+  "fontes": [
+    {
+      "ref": "F1",
+      "url": "https://www.postel.app/viral/founders",
+      "titulo": "Viral Startup Posts on X: What's Working Right Now",
+      "nivel": "B",
+      "tipo": "blogue-de-fornecedor (análise observacional do corpus próprio)",
+      "ano": 2026,
+      "lida": "integral",
+      "acesso": "2026-12-03"
+    },
+    {
+      "ref": "F2",
+      "url": "https://pubsonline.informs.org/doi/abs/10.1287/orsc.14.2.227.15164",
+      "titulo": "Vicarious Learning, Undersampling of Failure, and the Myths of Management (Organization Science 14(3):227–243)",
+      "nivel": "A",
+      "tipo": "artigo-cientifico revisado por pares (resumo lido)",
+      "ano": 2003,
+      "lida": "trechos",
+      "acesso": "2026-12-03"
+    },
+    {
+      "ref": "F3",
+      "url": "https://www.flypost.io/learn/linkedin-algorithm-study-data",
+      "titulo": "How Does the LinkedIn Algorithm Work in 2026? 116,000+ Posts Analysed",
+      "nivel": "B",
+      "tipo": "estudo-observacional de fornecedor (LinkedIn; mede reações e comentários, não impressões)",
+      "ano": 2026,
+      "lida": "integral",
+      "acesso": "2026-12-03"
+    },
+    {
+      "ref": "F4",
+      "url": "https://danfking.github.io/blog/2026/04/23/show-hn-by-the-numbers",
+      "titulo": "Show HN by the Numbers: 188,000 Posts, 14 Years of Data, and What Actually Predicts GitHub Stars",
+      "nivel": "B",
+      "tipo": "análise observacional independente (API Algolia do HN + API do GitHub)",
+      "ano": 2026,
+      "lida": "integral",
+      "acesso": "2026-12-03"
+    }
+  ],
+  "contradicoes": [
+    {
+      "entre": "manual (Postel out/2026: 32% número, 42% foto/vídeo) e Postel lida em 03/12/2026 (2–29/nov/2026: 33% número, 69% foto/vídeo)",
+      "tipo": "janela temporal, não contradição factual",
+      "detalhe": "São edições diferentes de uma janela móvel de 4 semanas; o salto de 42% para 69% em mídia entre meses adjacentes não tem explicação publicada. Nenhuma das duas é taxa-base: ambas são composição de posts já virais.",
+      "resolucao": "Não citar 32%/42% (edição não mais legível); se citar, usar 33%/69% com a janela 2–29/nov/2026 e dizer que é composição de virais, sem denominador."
+    },
+    {
+      "entre": "manual/skill (práticas observadas em casos de sucesso tratadas como causa) e Denrell (2003)",
+      "tipo": "inferência inválida por seleção no desfecho",
+      "detalhe": "A teoria mostra que a associação vista numa amostra de sobreviventes pode ser artefato (inclusive para práticas arriscadas ou irrelevantes); o manual apresenta o padrão como receita.",
+      "resolucao": "Rotular blueprints como 'padrão observado em casos de sucesso, sem denominador' e nunca escrever 'isto faz o post viralizar'."
+    }
+  ],
+  "lacunas": [
+    "Composição de posts não virais dos mesmos criadores no X (fundadores) não é publicada por nenhuma fonte lida: sem ela, 33%/69% não têm linha de base e podem estar abaixo da frequência geral.",
+    "Nenhuma fonte mede autores de 0–1.000 seguidores; 'sem audiência prévia' continua hipótese não testada.",
+    "A edição de out/2026 da Postel (135 posts; 32%; 42%) não é recuperável: janela móvel sem arquivo público localizado; os números ficam como 'do manual, não verificados'.",
+    "Não há estimativa dentro-do-criador para o X: o +8% é de LinkedIn e mede reações, não views (a Flypost declara que não mede impressões).",
+    "Proveniência: os pontos de Supabase (1.120) e Cloudflare (1.465) citados na resposta vêm do dossiê (S118, S126) e não foram relidos nesta tarefa; a taxa-base do HN (F4) foi lida na fonte."
+  ],
+  "novas_perguntas": [
+    "Qual a frequência de 'abre com número' e 'tem foto/vídeo' entre todos os posts dos mesmos 51 criadores, virais e não virais?",
+    "O +8% da Flypost (LinkedIn, reações) se replica no X medindo views, dentro do mesmo criador?",
+    "Existe coorte pública de autores que começaram de 0 seguidores e cruzaram 10 mil views para testar a transferência?"
+  ],
+  "fechada_por": "fontes"
+}

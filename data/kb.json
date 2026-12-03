@@ -535,7 +535,7 @@
    "value": "sem texto gerado/editado por IA",
    "type": "oficial",
    "confidence": "alta",
-   "caveat": "Lida em 03/12/2026. Escopo: posts (submissões) e comentários; a página do Show HN não repete a regra e não há regra própria para títulos. Inclui o comentário do autor no Show HN.",
+   "caveat": "Lida em 03/12/2026. Escopo: posts (submissões) e comentários; a página do Show HN não repete a regra. Não há regra de título específica para IA; as regras gerais de título existem (sem caixa alta/exclamação).",
    "sources": [
     "hn-newsguidelines"
    ],
@@ -4682,7 +4682,7 @@
    "value": "25000 (ajuda cita 4000 nos passos móveis)",
    "type": "oficial",
    "confidence": "moderada",
-   "caveat": "25.000 confirmado por snippet oficial (how-to-post, 03/12/2026): 'Type your post (up to 25,000 characters)'. Página viva: 403 Cloudflare; Wayback tem snapshots, mas web.archive.org está inacessível. O 4.000 móvel não foi relido.",
+   "caveat": "Página viva respondeu 200 em 03/12/2026: 25.000 no desktop e 4.000 em iOS/Android na MESMA página; o 4.000 não é 'passos móveis' de outra página. Falta a página de GIFs (med.x.gif).",
    "sources": [
     "help-x-com-en-using-x-x-premium",
     "help-x-com-en-using-x-how-to-post",
@@ -7577,7 +7577,7 @@
    "value": "Regras 2 e 5",
    "type": "oficial",
    "confidence": "alta",
-   "caveat": "Regras da plataforma, valem junto com as de cada subreddit; o Reddiquette oficial não pôde ser lido (fetch falhou).",
+   "caveat": "Regras da plataforma (8 lidas na íntegra em 03/12/2026); valem junto com as de cada subreddit. O Reddiquette oficial foi lido em support.reddithelp.com. Regras por subreddit não verificadas aqui.",
    "sources": [
     "redditinc-com-policies-reddit-rules"
    ],
@@ -7595,7 +7595,7 @@
    ],
    "manual_verdict": "extensao",
    "q": "Q6",
-   "verification_level": "trechos",
+   "verification_level": "integral",
    "supersedes": [],
    "superseded_by": null
   },
@@ -9292,7 +9292,7 @@
    "value": ">116.000 posts / >2.400 criadores B2B",
    "type": "estudo-observacional",
    "confidence": "moderada",
-   "caveat": "Só criadores B2B (provavelmente em inglês, não verificado): sem dados de devs, open-source ou PT-BR. Empates exatos saem dos percentuais de 'quem se beneficiou'. Dia exato da reexecução de out/2026 não consta no texto lido.",
+   "caveat": "Só criadores B2B que se declaram 'English-speaking' (piso de 1.000 seguidores): sem dados de devs, open-source ou PT-BR. Empates saem dos percentuais de 'quem se beneficiou'.",
    "sources": [
     "flypost-io-learn-linkedin-algorithm-study-data"
    ],
@@ -16377,7 +16377,7 @@
    "value": "Show HN",
    "type": "oficial",
    "confidence": "alta",
-   "caveat": "O manual também mandava usar 'Ask HN:' quando aplicável: não verificado (newsguidelines.html falhou ao ser lida).",
+   "caveat": "O manual também mandava usar 'Ask HN:' quando aplicável: as newsguidelines, lidas na íntegra em 03/12/2026, não trazem regra de 'Ask HN'; a página do Show HN não menciona IA.",
    "sources": [
     "news-ycombinator-com-showhn-html"
    ],
@@ -25884,7 +25884,7 @@
    "value": "só C2PA confirmado",
    "type": "estimativa-de-fornecedor",
    "confidence": "muito-baixa",
-   "caveat": "não verificado: a página oficial de ajuda do LinkedIn não foi recuperada; nenhuma fonte oficial lida confirma além do C2PA.",
+   "caveat": "Ajuda oficial do LinkedIn lida na íntegra em 03/12/2026: confirma ícone C2PA e auto-atestação de IA, não IPTC/XMP/EXIF; essas tags seguem só na SocialNexis (nível D).",
    "sources": [
     "socialnexis-com-guides-ai-images-linkedin-post-reach",
     "linkedin-com-pulse-linkedin-adopts-c2pa-standard-patrick-corrigan-kwldf",
@@ -29825,7 +29825,7 @@
    "value": "convite; 70 dias de restrições",
    "type": "oficial",
    "confidence": "baixa",
-   "caveat": "Relevante para texto gerado por IA: conteúdo 'created without meaningful human authorship' conta como spam (página 'About', lida por trecho).",
+   "caveat": "Página About via Wayback (01/12/2026) e post de moderação sobre 'ai-tooling' (2026): IA/LLM sem autoria humana significativa é spam; discutir IA e usá-la com autoria humana não é proibido.",
    "sources": [
     "lobste-rs-about"
    ],
@@ -30753,11 +30753,11 @@
    "topic": "channels",
    "platform": "reddit",
    "title": "r/brdev: pode compartilhar projeto pessoal, não divulgar produto (TAG Projetos)",
-   "claim": "Comunicados de moderação do r/brdev: é permitido compartilhar projetos pessoais, mas não divulgar produto; a TAG Projetos não é para divulgar portfólios, produtos próprios, landing pages nem qualquer forma de marketing pessoal.",
+   "claim": "Comunicados e comentários de moderação do r/brdev: é permitido compartilhar projetos pessoais, mas não divulgar produto; a TAG Projetos não é para divulgar portfólios, produtos próprios, landing pages nem qualquer forma de marketing pessoal.",
    "value": "projeto pessoal: pode; divulgar produto: não",
    "type": "oficial",
    "confidence": "moderada",
-   "caveat": "Comunicados lidos na íntegra em 03/12/2026 (28/04/2025 e 09/09/2026): 'A TAG Projetos não é para divulgar portfólios, produtos próprios, landing pages ou qualquer forma de marketing'. Regras completas não lidas. Verificação adversarial (rodada 2): parcial — A ",
+   "caveat": "Comunicados de moderação lidos em 03/12/2026: TAG Projetos (28/04/2025) e comentário de mod no SAC (09/09/2026, não é texto de regra). As 8 regras arquivadas (24/01/2025) não têm regra anti-autopromoção; ver ch.r-brdev.rules-archive-q29c.",
    "sources": [
     "reddit-com-r-brdev-comments-1k9wap7-modera-c3-a7-c3-a3o-sobre-o-uso-da-tag-proje",
     "reddit-com-r-brdev-comments-1wb66i6-modera-c3-a7-c3-a3o-sac-do-rbrdev"
@@ -31153,7 +31153,7 @@
    "value": "12:01 AM PT; agendar de amanhã até +30 dias",
    "type": "oficial",
    "confidence": "moderada",
-   "caveat": "O artigo 8 não foi relido em 03/12/2026: HTTP 403 Cloudflare (Cf-Mitigated: challenge); há snapshot no Wayback (02/12/2026), mas web.archive.org está inacessível nesta rede.",
+   "caveat": "O artigo 8 não foi relido em 03/12/2026 (só o artigo 1, integral); o Help Center e o Wayback (snapshot 20261203122545) respondem 200 — o 403 anterior era da ferramenta de fetch.",
    "sources": [
     "help-producthunt-com-en-articles-17734646-8-launch-faq-and-myths"
    ],
@@ -31923,7 +31923,7 @@
    "value": "autopromoção: proibida p/ produto (mesmo gratuito/open source); projeto: só com objetivo técnico; pré-requisitos: não verificados; público: tamanho não verificado; risco: post de lançamento viola a regra (sanção não verificada)",
    "type": "oficial",
    "confidence": "baixa",
-   "caveat": "Regra vista só por snippet de busca em 03/12/2026: /r/brdev/about/rules, old.reddit e a API devolveram 403 (snooserv); o Wayback não tem snapshot do r/brdev. Texto completo não lido.",
+   "caveat": "Regra vista só por snippet de busca em 03/12/2026; /about/rules, old.reddit e a API deram 403. O arquivo de 24/01/2025 tem 8 regras sem regra anti-autopromoção; a restrição datada é a TAG Projetos (28/04/2025).",
    "sources": [
     "reddit-com-r-brdev-new-after-ddnfmxhpn2nmca-3d-3d-sort-new-t-day"
    ],
@@ -32247,7 +32247,7 @@
    "value": "autopromoção: não é anúncio, é palestra técnica avaliada por comitê; pré-requisito: submissão no Call4Papers ligada a uma trilha; público: ver ch.tdc.audience-self-declared-q29c; risco: aceite depende do comitê",
    "type": "oficial",
    "confidence": "moderada",
-   "caveat": "Site oficial lido em trechos (2026-12-03). Prazos, critérios de aceite e regra sobre palestra comercial não verificados; enquadrar o texto como palestra técnica é inferência. Verificação adversarial (rodada 2): parcial — Toda palestra está vinculada a uma tril",
+   "caveat": "Site oficial lido em trechos (03/12/2026). Convidados e patrocinadores também submetem pelo Call4Papers dentro do prazo; prazos, critérios de aceite e regra sobre palestra comercial não verificados.",
    "sources": [
     "thedevconf-com-call4papers",
     "thedevconf-com-en",
@@ -34355,7 +34355,7 @@
    "value": "não verificado",
    "type": "opiniao",
    "confidence": "muito-baixa",
-   "caveat": "não verificado. newsguidelines.html falhou 2x e não foi lida; faltam fonte oficial ou dado de moderadores sobre hashtag → flag. Tratar como heurística, não como regra oficial.",
+   "caveat": "newsguidelines.html foi lida na íntegra em 03/12/2026 e não traz regra sobre hashtags: o 'não verificado' é ausência de fonte, não falha de leitura. Tratar como heurística, não como regra oficial.",
    "sources": [
     "news-ycombinator-com-newsfaq-html"
    ],
@@ -34387,7 +34387,7 @@
    "value": "Show HN: só algo testável; 'apenas Show/Ask HN' incompleto (Tell HN, Launch HN não verificados)",
    "type": "oficial",
    "confidence": "moderada",
-   "caveat": "Páginas oficiais lidas em 2026-12-03 (Show HN integral; FAQ em trechos). Tell HN, Launch HN e as diretrizes gerais (newsguidelines.html, falhou 2x) não verificados. Complementa hn.show-hn.prefixo-e-escopo (Q17).",
+   "caveat": "Páginas oficiais lidas em 03/12/2026 (Show HN e newsguidelines integrais; FAQ em trechos). Newsguidelines não trazem regra de 'Ask HN'. Tell HN e Launch HN não verificados. Complementa hn.show-hn.prefixo-e-escopo (Q17).",
    "sources": [
     "news-ycombinator-com-showhn-html",
     "news-ycombinator-com-newsfaq-html"
@@ -37651,7 +37651,7 @@
    "value": "selo CR: divulgação, não gatilho de redução de alcance (segundo a SocialNexis)",
    "type": "estimativa-de-fornecedor",
    "confidence": "baixa",
-   "caveat": "Fonte única. Escrever 'segundo a SocialNexis'. Tratar o selo como divulgação: a skill não deve orientar remover metadados para ocultar a origem de IA. Declaração do LinkedIn não lida.",
+   "caveat": "Fonte única. Escrever 'segundo a SocialNexis'. A ajuda oficial do LinkedIn (03/12/2026) confirma C2PA e auto-atestação, não IPTC/XMP/EXIF nem a tese de 'sem punição'.",
    "sources": [
     "socialnexis-com-guides-ai-images-linkedin-post-reach"
    ],
@@ -40008,7 +40008,7 @@
    "value": "CR = Content Credentials (C2PA)",
    "type": "estimativa-de-fornecedor",
    "confidence": "baixa",
-   "caveat": "Manual (L140): o LinkedIn lê IPTC, C2PA, XMP e EXIF para o selo CR. Parcial: C2PA só corroborado por fontes D; a página oficial de ajuda do LinkedIn não foi obtida.",
+   "caveat": "Manual (L140): o LinkedIn lê IPTC, C2PA, XMP e EXIF. A ajuda oficial (lida em 03/12/2026) confirma o ícone C2PA em mídia assinada; IPTC/XMP/EXIF seguem só em fontes D.",
    "sources": [
     "linkedin-com-pulse-what-does-cr-icon-linkedin-mean-content-credentials-image-rah",
     "linkedin-com-pulse-linkedin-adopts-c2pa-standard-patrick-corrigan-kwldf"
@@ -40041,7 +40041,7 @@
    "value": "",
    "type": "estimativa-de-fornecedor",
    "confidence": "muito-baixa",
-   "caveat": "Manual (L140): “o selo CR não implica penalização algorítmica direta”. Parcial: alegação de fornecedor; a página oficial de ajuda do LinkedIn não foi obtida.",
+   "caveat": "Manual (L140): “o selo CR não implica penalização algorítmica direta”. A ajuda oficial (03/12/2026) confirma C2PA, não essa tese; IPTC/XMP/EXIF e 'sem punição' seguem só na SocialNexis (D).",
    "sources": [
     "socialnexis-com-guides-ai-images-linkedin-post-reach"
    ],
@@ -40576,7 +40576,7 @@
    "value": "regra 2: respeitar regras da comunidade; participar com autenticidade",
    "type": "oficial",
    "confidence": "alta",
-   "caveat": "Só 3 trechos das Reddit Rules globais foram lidos (03/12/2026); as regras por subreddit não foram verificadas aqui. Não é aconselhamento jurídico.",
+   "caveat": "As 8 Reddit Rules foram lidas na íntegra em 03/12/2026; nenhuma proíbe texto de IA. Regras por subreddit não verificadas aqui. Não é aconselhamento jurídico.",
    "sources": [
     "redditinc-com-policies-reddit-rules"
    ],
@@ -40596,7 +40596,7 @@
    "manual_verdict": "extensao",
    "q": "Q34.2",
    "rule_use": "compliance.checklist",
-   "verification_level": "trechos",
+   "verification_level": "integral",
    "supersedes": [],
    "superseded_by": null
   },
@@ -42575,6 +42575,1005 @@
    "verification_level": "trechos",
    "supersedes": [],
    "superseded_by": null
+  },
+  {
+   "id": "ch.product-hunt.llm-comments-ban",
+   "topic": "channels",
+   "platform": "other",
+   "title": "Product Hunt: comentários gerados por IA são proibidos ('No LLMs')",
+   "claim": "As Commenting Guidelines do Product Hunt proíbem comentários gerados por IA ('No LLMs or Chrome extensions please!'), inclusive o primeiro comentário do lançamento; a moderação remove comentários fora das diretrizes. Regra sobre descrição/tagline não foi lida.",
+   "value": "comentários de IA: proibidos",
+   "type": "oficial",
+   "confidence": "moderada",
+   "caveat": "Trecho: \"Product Hunt is about person-to-person interactions. Our community wants to talk to and hear from real people. No LLMs or Chrome extensions please!\" (Product Hunt Help; acesso 03/12/2026). Cobre comentários; descrição/tagline não verificada.",
+   "sources": [
+    "help-producthunt-com-en-articles-10030102-commenting-guidelines"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "high",
+   "tags": [
+    "product-hunt",
+    "ia",
+    "comentarios",
+    "regra",
+    "risco"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "Q34.2",
+   "supersedes": [],
+   "superseded_by": null,
+   "verification_level": "integral"
+  },
+  {
+   "id": "ch.tabnews.no-ai-text-rule",
+   "topic": "channels",
+   "platform": "other",
+   "title": "TabNews: Termos e FAQ não têm cláusula sobre texto de IA",
+   "claim": "Os Termos de Uso (criado em 11/09/2022) e o FAQ do TabNews não têm cláusula sobre texto gerado ou editado por IA nem exigência de rótulo; 'inteligência artificial' aparece apenas como assunto aceito. 'Tolerada' é inferência da ausência de regra.",
+   "value": "sem cláusula de IA; tolerada é inferência",
+   "type": "inferencia",
+   "confidence": "moderada",
+   "caveat": "Trecho: \"Alguns exemplos de assuntos diretamente relacionados à tecnologia são: desenvolvimento de software, análise de dados, design, inteligência artificial...\" (FAQ do TabNews; acesso 03/12/2026). Ausência de regra não é permissão; texto vivo pode mudar.",
+   "sources": [
+    "tabnews-com-br-faq",
+    "tabnews-com-br-termos-de-uso"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "medium",
+   "tags": [
+    "tabnews",
+    "ia",
+    "regra",
+    "termos",
+    "inferencia"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "Q34.2",
+   "supersedes": [],
+   "superseded_by": null,
+   "verification_level": "trechos"
+  },
+  {
+   "id": "ch.bluesky.no-ai-text-rule",
+   "topic": "channels",
+   "platform": "bluesky",
+   "title": "Bluesky: Guidelines (19/09/2025) sem regra de texto de IA",
+   "claim": "As Community Guidelines do Bluesky (última atualização 19/09/2025), lidas na íntegra, não proíbem texto gerado por IA nem exigem rótulo para texto; valem regras genéricas de autenticidade, spam e fraude. 'Tolerada' é inferência da ausência de regra.",
+   "value": "sem regra de texto de IA",
+   "type": "inferencia",
+   "confidence": "moderada",
+   "caveat": "Trecho: \"Be Authentic: We do not allow content intended to misrepresent, defraud, trick, deceive, or mislead.\" (Community Guidelines do Bluesky; acesso 03/12/2026). Ausência de cláusula específica não autoriza uso enganoso; texto vivo pode mudar.",
+   "sources": [
+    "bsky-social-about-support-community-guidelines"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "medium",
+   "tags": [
+    "bluesky",
+    "ia",
+    "regra",
+    "guidelines",
+    "inferencia"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "Q34.2",
+   "supersedes": [],
+   "superseded_by": null,
+   "verification_level": "integral"
+  },
+  {
+   "id": "ch.threads.ai-text-unverified",
+   "topic": "channels",
+   "platform": "threads",
+   "title": "Threads: regra de texto de IA não verificada (páginas só no cliente)",
+   "claim": "Não foi possível ler uma regra do Threads sobre texto de IA: Termos de Uso e Community Guidelines respondem HTTP 200 mas só renderizam no cliente (9 caracteres de texto visível); a página de rótulo de IA da Meta trata de rotulagem de conteúdo, não de proibição de texto.",
+   "value": "não verificada",
+   "type": "pratica",
+   "confidence": "baixa",
+   "caveat": "Trecho: \"Content created or modified using AI tools may be identified and labelled to help promote transparency across Meta products.\" (Meta Help; acesso 03/12/2026). Nenhuma cláusula de texto pôde ser lida nos Termos e nas Guidelines.",
+   "sources": [
+    "threads-com-terms-of-use",
+    "meta-com-en-gb-help-artificial-intelligence-1783222608822690"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "high",
+   "tags": [
+    "threads",
+    "ia",
+    "regra",
+    "nao-verificado",
+    "risco"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "nao-verificavel",
+   "q": "Q34.2",
+   "supersedes": [],
+   "superseded_by": null,
+   "verification_level": "trechos"
+  },
+  {
+   "id": "ch.r-brdev.rules-archive-q29c",
+   "topic": "channels",
+   "platform": "reddit",
+   "title": "r/brdev (arquivo 24/01/2025): 8 regras, nenhuma anti-autopromoção",
+   "claim": "No snapshot do arquivo Arctic Shift (retrieved_on 24/01/2025), o r/brdev tinha 8 regras — respeito, privacidade, vagas, cursos/faculdade, hardware, política, notícias e humor —, nenhuma sobre autopromoção; o sidebar do mesmo registro permite e encoraja promover o próprio conteúdo, com [OC] no título.",
+   "value": "8 regras; sem regra anti-autopromoção",
+   "type": "pratica",
+   "confidence": "baixa",
+   "caveat": "Trecho: \"É permitido, e até encorajado, promover seu próprio conteúdo. Por cortesia, pede-se marcar conteúdo próprio com [OC] no título.\" (Arquivo Arctic Shift; acesso 03/12/2026). Snapshot de 24/01/2025; texto vivo deu 403 e pode haver regra posterior.",
+   "sources": [
+    "arctic-shift-photon-reddit-com-api-subreddits-rules-subreddits-brdev",
+    "arctic-shift-photon-reddit-com-api-subreddits-search-subreddit-brdev"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "high",
+   "tags": [
+    "r-brdev",
+    "reddit",
+    "canal-br",
+    "regras",
+    "arquivo"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "Q29",
+   "supersedes": [],
+   "superseded_by": null,
+   "verification_level": "integral"
+  },
+  {
+   "id": "ch.r-brdev.size-archive-q29c",
+   "topic": "channels",
+   "platform": "reddit",
+   "title": "r/brdev: 331.398 inscritos e 104.623 posts no arquivo (até 23/11/2026)",
+   "claim": "O registro do r/brdev no arquivo Arctic Shift mostra 331.398 inscritos (data do snapshot não explícita; as regras do mesmo arquivo têm retrieved_on 24/01/2025) e 104.623 posts e 1.535.207 comentários acumulados até 23/11/2026.",
+   "value": "331.398 inscritos; 104.623 posts; 1.535.207 comentários",
+   "type": "pratica",
+   "confidence": "baixa",
+   "caveat": "Trecho: '\"subscribers\":331398' (registro do r/brdev no arquivo Arctic Shift; acesso 03/12/2026). Inscritos sem data explícita e não confirmados no site vivo (403); não é audiência ativa.",
+   "sources": [
+    "arctic-shift-photon-reddit-com-api-subreddits-search-subreddit-brdev"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "high",
+   "tags": [
+    "r-brdev",
+    "reddit",
+    "canal-br",
+    "tamanho",
+    "arquivo"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "Q29",
+   "supersedes": [],
+   "superseded_by": null,
+   "verification_level": "integral"
+  },
+  {
+   "id": "ch.r-brdev.activity-archive-q29c",
+   "topic": "channels",
+   "platform": "reddit",
+   "title": "r/brdev: 24-78 posts/dia (média 50,7) em 19/11-02/12/2026",
+   "claim": "Nas contagens diárias do arquivo Arctic Shift entre 19/11 e 02/12/2026, o r/brdev recebeu de 24 a 78 posts por dia, com média de 50,7 e mediana de 53,5 posts/dia.",
+   "value": "24-78 posts/dia; média 50,7; mediana 53,5",
+   "type": "estudo-observacional",
+   "confidence": "moderada",
+   "caveat": "Trecho: '{\"created_utc\":\"2026-12-02T23:00:00.000Z\",\"count\":\"58\"}' (agregado diário do arquivo Arctic Shift; acesso 03/12/2026). Contagem de posts, não de pessoas; o agregado não substitui métrica da plataforma.",
+   "sources": [
+    "arctic-shift-photon-reddit-com-api-posts-search-aggregate-created-utc-frequency-day-s"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "medium",
+   "tags": [
+    "r-brdev",
+    "reddit",
+    "canal-br",
+    "atividade",
+    "arquivo"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "Q29",
+   "supersedes": [],
+   "superseded_by": null,
+   "verification_level": "integral"
+  },
+  {
+   "id": "ch.tabnews.activity-api-q29c",
+   "topic": "channels",
+   "platform": "other",
+   "title": "TabNews: 45,5 posts/dia, de 80 autores, em 52,3 h (03/12/2026)",
+   "claim": "A API pública do TabNews registrou 100 posts em 52,3 horas (01/12/2026 18:15Z a 03/12/2026 22:32Z) — 45,5 posts/dia — de 80 autores distintos.",
+   "value": "45,5 posts/dia; 80 autores",
+   "type": "estudo-observacional",
+   "confidence": "moderada",
+   "caveat": "Trecho: '\"created_at\":\"2026-12-01T18:15:45.735Z\"' (API do TabNews; acesso 03/12/2026). Amostra das 100 publicações mais recentes; mede atividade, não audiência nem usuários totais.",
+   "sources": [
+    "tabnews-com-br-api-v1-contents-strategy-new-per-page-100"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "medium",
+   "tags": [
+    "tabnews",
+    "canal-br",
+    "atividade",
+    "api"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "Q29",
+   "supersedes": [],
+   "superseded_by": null,
+   "verification_level": "integral"
+  },
+  {
+   "id": "ch.tabnews.pitch-share-api-q29c",
+   "topic": "channels",
+   "platform": "other",
+   "title": "TabNews: 38% dos 100 posts recentes eram 'Pitch'; 82% sem comentário",
+   "claim": "Na amostra de 100 posts mais recentes do TabNews (03/12/2026), 38 tinham 'Pitch' no título; a mediana foi de 1 TabCoin e 82% dos posts não tinham nenhum comentário (76,3% entre os Pitch).",
+   "value": "38% Pitch; mediana 1 TabCoin; 82% sem comentário",
+   "type": "estudo-observacional",
+   "confidence": "moderada",
+   "caveat": "Trecho: '\"title\":\"Pitch: Criei meu primeiro game de resgate com helicóptero! (Deixe seu feedback)\"' (API do TabNews; acesso 03/12/2026). Snapshot de 100 posts; não é série histórica nem taxa de sucesso.",
+   "sources": [
+    "tabnews-com-br-api-v1-contents-strategy-new-per-page-100"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "medium",
+   "tags": [
+    "tabnews",
+    "canal-br",
+    "pitch",
+    "tabcoins",
+    "amostra"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "Q29",
+   "supersedes": [],
+   "superseded_by": null,
+   "verification_level": "integral"
+  },
+  {
+   "id": "ch.newsletter-filipe-deschamps.audience-q29c",
+   "topic": "channels",
+   "platform": "other",
+   "title": "Newsletter Filipe Deschamps: 102.596 leitores ativos (autodeclarado)",
+   "claim": "A página de inscrição da newsletter Filipe Deschamps declara 102.596 leitores ativos (03/12/2026); a página não publica regra de submissão nem de patrocínio.",
+   "value": "102.596 leitores ativos (autodeclarado)",
+   "type": "oficial",
+   "confidence": "baixa",
+   "caveat": "Trecho: \"Junte-se à nossa turma de 102.596 leitores ativos\" (página de inscrição da newsletter; acesso 03/12/2026). Número autodeclarado, sem auditoria; não há regra pública de submissão/patrocínio.",
+   "sources": [
+    "filipedeschamps-com-br-newsletter"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "high",
+   "tags": [
+    "newsletter",
+    "canal-br",
+    "tamanho",
+    "autodeclarado"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "Q29",
+   "supersedes": [],
+   "superseded_by": null,
+   "verification_level": "trechos"
+  },
+  {
+   "id": "ch.tdc.call4papers-guests-q29c",
+   "topic": "channels",
+   "platform": "other",
+   "title": "TDC 2026: convidados e patrocinadores também submetem pelo Call4Papers",
+   "claim": "No TDC 2026, convidados e patrocinadores também precisam submeter suas propostas pelo Call4Papers dentro do prazo, como qualquer palestrante.",
+   "value": "convidados/patrocinadores: também pelo Call4Papers",
+   "type": "oficial",
+   "confidence": "moderada",
+   "caveat": "Trecho: \"convidados e patrocinadores devem submeter suas propostas dentro do prazo do Call4Papers.\" (thedevconf.com/call4papers; acesso 03/12/2026). Convidados e patrocinadores submetem pelo Call4Papers; critérios de aceite não verificados.",
+   "sources": [
+    "thedevconf-com-call4papers"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "medium",
+   "tags": [
+    "tdc",
+    "canal-br",
+    "evento",
+    "call4papers",
+    "regra"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "Q29.3",
+   "supersedes": [],
+   "superseded_by": null,
+   "verification_level": "trechos"
+  },
+  {
+   "id": "meas.x.metrics-public-private-q30",
+   "topic": "measurement",
+   "platform": "x",
+   "title": "X: impressões são públicas; cliques em link são non-public (só o autor)",
+   "claim": "A documentação da API do X classifica impressões como públicas ('visible to anyone', Bearer Token), enquanto cliques em link, cliques no perfil e engajamentos são non-public e exigem OAuth com user context do dono do post, limitados aos últimos 30 dias.",
+   "value": "impressões públicas; cliques em link non-public",
+   "type": "oficial",
+   "confidence": "alta",
+   "caveat": "Trecho: \"Visible to anyone (impressions, likes, reposts, replies)\" (docs.x.com/x-api; acesso 03/12/2026). Vale para a API, não para o painel do usuário; cliques de link exigem o dono do post.",
+   "sources": [
+    "docs-x-com-x-api-fundamentals-metrics"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "medium",
+   "tags": [
+    "x",
+    "metricas",
+    "api",
+    "impressoes",
+    "cliques"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "Q30",
+   "supersedes": [],
+   "superseded_by": null,
+   "verification_level": "trechos"
+  },
+  {
+   "id": "meas.linkedin.org-share-stats-q30",
+   "topic": "measurement",
+   "platform": "linkedin",
+   "title": "LinkedIn: estatísticas de post só ao admin da Página",
+   "claim": "O endpoint Organization Share Statistics da API do LinkedIn devolve apenas estatísticas orgânicas ao admin da organização (rw_organization_admin), com impressionCount, clickCount, engagement e uniqueImpressionsCount; não há endpoint público para posts de terceiros.",
+   "value": "só o admin da Página vê impressões/cliques",
+   "type": "oficial",
+   "confidence": "alta",
+   "caveat": "Trecho: \"This endpoint returns organic statistics only.\" (Microsoft Learn, LinkedIn Marketing API; acesso 03/12/2026). Cobre Páginas de organização; o painel de perfil pessoal não foi documentado nesta rodada.",
+   "sources": [
+    "learn-microsoft-com-en-us-linkedin-marketing-community-management-organizations-share"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "medium",
+   "tags": [
+    "linkedin",
+    "metricas",
+    "api",
+    "pagina",
+    "impressoes"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "Q30",
+   "supersedes": [],
+   "superseded_by": null,
+   "verification_level": "trechos"
+  },
+  {
+   "id": "meas.threads.insights-owner-only-q30",
+   "topic": "measurement",
+   "platform": "threads",
+   "title": "Threads: Insights só do próprio usuário; cliques não são por post",
+   "claim": "O Insights API do Threads lê dados do próprio usuário — views (exibições), curtidas, respostas, reposts, quotes e shares — e os cliques em link são um total da conta, não um contador público por post.",
+   "value": "só o dono vê; cliques não são por post",
+   "type": "oficial",
+   "confidence": "alta",
+   "caveat": "Trecho: \"Threads 成效分析 API 支持您读取用户专属 Threads 帖子和主页的成效分析。\" (Threads Insights API; acesso 03/12/2026). Documentação em chinês na página lida; não há métrica pública de impressões.",
+   "sources": [
+    "developers-facebook-com-docs-threads-insights"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "medium",
+   "tags": [
+    "threads",
+    "metricas",
+    "api",
+    "insights",
+    "impressoes"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "Q30",
+   "supersedes": [],
+   "superseded_by": null,
+   "verification_level": "trechos"
+  },
+  {
+   "id": "meas.bluesky.viewcount-q30",
+   "topic": "measurement",
+   "platform": "bluesky",
+   "title": "Bluesky: viewCount é aproximado, só do autor e omitido abaixo de 100",
+   "claim": "No Bluesky, viewCount é aproximado, só aparece em resposta autenticada ao autor do post e é omitido quando o post tem menos de 100 views; os contadores públicos seguem sendo curtidas, reposts, respostas, quotes (e bookmarks).",
+   "value": "aproximado; autor; omitido <100 views",
+   "type": "pratica",
+   "confidence": "moderada",
+   "caveat": "Trecho: \"Counts less than 100 are omitted.\" (lexicon oficial do Bluesky 2.19.0; acesso 03/12/2026). Não é métrica pública; para conta pequena o número não é observável.",
+   "sources": [
+    "pub-dev-documentation-bluesky-2-19-0-app-bsky-feed-defs-postview-postview-html"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "medium",
+   "tags": [
+    "bluesky",
+    "metricas",
+    "viewcount",
+    "api"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "Q30",
+   "supersedes": [],
+   "superseded_by": null,
+   "verification_level": "trechos"
+  },
+  {
+   "id": "meas.reddit.post-insights-q30",
+   "topic": "measurement",
+   "platform": "reddit",
+   "title": "Reddit: views, upvotes e shares só no Post Insights do autor",
+   "claim": "O Reddit mostra views, upvotes e shares ao autor no Post Insights; não foi localizada métrica pública de impressões ou cliques para posts orgânicos de terceiros.",
+   "value": "só o autor vê views/upvotes/shares",
+   "type": "oficial",
+   "confidence": "moderada",
+   "caveat": "Trecho: \"Post Insights: Redditors can now see how well their posts are doing, including views, upvotes, shares, and more.\" (anúncio oficial do Reddit; acesso 03/12/2026). A página de ajuda deu 403; a ausência de métrica pública é busca, não prova.",
+   "sources": [
+    "redditinc-com-news-making-reddit-easier-new-tools-for-engaging-and-contributing"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "medium",
+   "tags": [
+    "reddit",
+    "metricas",
+    "post-insights",
+    "impressoes"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "Q30",
+   "supersedes": [],
+   "superseded_by": null,
+   "verification_level": "integral"
+  },
+  {
+   "id": "exp.metricool.2026-means-q30",
+   "topic": "expectations",
+   "platform": "all",
+   "title": "Metricool 2026: médias por post (LinkedIn 813; X 2.711; Threads 1.536)",
+   "claim": "Metricool 2026 (39,7 mi de posts, 1,06 mi de contas, 2025): LinkedIn 813 impressões e 14,16 interações/post (1,74%); X 2.711 e 42,71 (1,58%, 7 cliques em link); Threads 1.536 e 24,81; Bluesky 16,38 interações.",
+   "value": "LinkedIn 813/14,16; X 2.711/42,71; Threads 1.536/24,81; Bluesky 16,38",
+   "type": "estudo-observacional",
+   "confidence": "baixa",
+   "caveat": "Trecho: \"39 million posts from over a million real accounts\" (Netinfluencer, cobertura do Metricool; acesso 03/12/2026). PDF do estudo é gated: números lidos em cobertura secundária; médias, não medianas.",
+   "sources": [
+    "metricool-com-social-media-study",
+    "netinfluencer-com-social-media-saturation-reaches-tipping-point-as-content-volume-outp"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "medium",
+   "tags": [
+    "benchmark",
+    "metricool",
+    "impressoes",
+    "engajamento"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "Q30",
+   "supersedes": [],
+   "superseded_by": null,
+   "verification_level": "trechos"
+  },
+  {
+   "id": "exp.metricool.follower-band-q30",
+   "topic": "expectations",
+   "platform": "all",
+   "title": "Metricool: 10,32 interações (Bluesky) vs 7,67 (X) abaixo de 100 mil",
+   "claim": "A única quebra por tamanho de conta lida na Metricool: com menos de 100 mil seguidores, 10,32 interações no Bluesky contra 7,67 no X; na faixa de 100 mil-1 mi, 83.374 impressões no Threads contra 12.031 no X.",
+   "value": "<100 mil: Bluesky 10,32 vs X 7,67; 100 mil-1 mi: Threads 83.374 vs X 12.031",
+   "type": "estudo-observacional",
+   "confidence": "baixa",
+   "caveat": "Trecho: \"Small accounts averaged 10.32 interactions on Bluesky versus 7.67 on X.\" (Netinfluencer; acesso 03/12/2026). Cortes parciais de um PDF gated; não há distribuição completa por faixa.",
+   "sources": [
+    "metricool-com-social-media-study",
+    "netinfluencer-com-social-media-saturation-reaches-tipping-point-as-content-volume-outp"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "medium",
+   "tags": [
+    "benchmark",
+    "metricool",
+    "seguidores",
+    "impressoes"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "Q30",
+   "supersedes": [],
+   "superseded_by": null,
+   "verification_level": "trechos"
+  },
+  {
+   "id": "exp.x.mean-vs-median-q30",
+   "topic": "expectations",
+   "platform": "x",
+   "title": "X: média (2.711) e mediana (<100) descrevem populações diferentes",
+   "claim": "A média e a mediana do X não descrevem a mesma população: Metricool (todas as contas) dá 2.711 impressões/post em 2025, enquanto Buffer (contas sem Premium) dá mediana abaixo de 100; a média é puxada por contas grandes e virais.",
+   "value": "média 2.711 ≠ mediana <100",
+   "type": "inferencia",
+   "confidence": "moderada",
+   "caveat": "Trecho: \"Social performance distributions are heavily skewed\" (Buffer, 2026; acesso 03/12/2026). Nenhuma das duas é distribuição por faixa de seguidores; não usar a média como típico.",
+   "sources": [
+    "buffer-com-resources-state-of-social-media-engagement-2026",
+    "netinfluencer-com-social-media-saturation-reaches-tipping-point-as-content-volume-outp",
+    "buffer-com-resources-x-premium-review"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "medium",
+   "tags": [
+    "x",
+    "benchmark",
+    "media",
+    "mediana",
+    "distorcao"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "Q30",
+   "supersedes": [],
+   "superseded_by": null,
+   "verification_level": "trechos"
+  },
+  {
+   "id": "exp.blueprints.survivorship-denrell-q10",
+   "topic": "blueprint",
+   "platform": "all",
+   "title": "Blueprints: amostra de sobreviventes subestima o fracasso (Denrell 2003)",
+   "claim": "Denrell (Organization Science 14(3):227-243, 2003) mostra que amostras de sobreviventes subamostram o fracasso e podem fazer práticas arriscadas ou irrelevantes parecerem positivamente associadas ao desempenho; casos de sucesso (Cloudflare, Supabase) não têm denominador.",
+   "value": "viés de sobrevivência: casos de sucesso sem denominador",
+   "type": "inferencia",
+   "confidence": "alta",
+   "caveat": "Trecho: \"may seem to be positively related to performance in a sample of survivors.\" (Denrell 2003; acesso 03/12/2026). Só o resumo foi lido; não mede Cloudflare/Supabase.",
+   "sources": [
+    "pubsonline-informs-org-doi-abs-10-1287-orsc-14-2-227-15164"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "low",
+   "tags": [
+    "blueprint",
+    "sobreviventes",
+    "vies",
+    "denrell",
+    "casos"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "Q10",
+   "supersedes": [],
+   "superseded_by": null,
+   "verification_level": "trechos"
+  },
+  {
+   "id": "exp.gaps.no-baseline-nonviral-x-q10",
+   "topic": "expectations",
+   "platform": "x",
+   "title": "X: composição de posts não virais e autores 0-1.000 não medida",
+   "claim": "Nenhuma fonte lida publica a composição dos posts não virais dos mesmos criadores no X nem mede autores de 0-1.000 seguidores: os 33%/69% da Postel são composição de virais e o piso da Flypost é 1.000 seguidores, então a transferência para quem não tem audiência é hipótese.",
+   "value": "sem taxa-base de não virais; sem autores 0-1.000",
+   "type": "inferencia",
+   "confidence": "baixa",
+   "caveat": "Trecho: \"follower band (1,000–500,000)\" (Postel/Flypost; acesso 03/12/2026). Ausência nas fontes lidas, não prova de inexistência; testar com medição própria.",
+   "sources": [
+    "postel-app-viral-founders",
+    "flypost-io-learn-linkedin-algorithm-study-data"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "medium",
+   "tags": [
+    "x",
+    "benchmark",
+    "taxa-base",
+    "audiencia",
+    "nao-verificado"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "nao-verificavel",
+   "q": "Q10",
+   "supersedes": [],
+   "superseded_by": null,
+   "verification_level": "trechos"
+  },
+  {
+   "id": "x.links.code-no-url-filter-q16",
+   "topic": "links",
+   "platform": "x",
+   "title": "X: código aberto não tem filtro que rebaixe post com URL",
+   "claim": "O README e o param.rs do xai-org/x-algorithm (sincronizados em 02/12/2026) não trazem filtro nem parâmetro que rebaixe post com URL; as ações de link têm peso positivo (OpenLink 0,2; Click 0,274; ShareViaCopyLink 20,0, o maior).",
+   "value": "sem filtro de URL; pesos de link positivos",
+   "type": "codigo-aberto",
+   "confidence": "alta",
+   "caveat": "Trecho: 'param!(OpenLinkWeight, f64, \"rust_home_mixer_open_link_weight\", 0.2);' (param.rs do xai-org/x-algorithm; acesso 03/12/2026). Código publicado não prova o modelo treinado nem a produção; defaults podem ser sobrepostos.",
+   "sources": [
+    "raw-githubusercontent-com-xai-org-x-algorithm-main-readme-md",
+    "raw-githubusercontent-com-xai-org-x-algorithm-main-home-mixer-params-param-rs"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "high",
+   "tags": [
+    "x",
+    "links",
+    "codigo-aberto",
+    "ranking",
+    "penalizacao"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "Q16",
+   "supersedes": [],
+   "superseded_by": null,
+   "verification_level": "trechos"
+  },
+  {
+   "id": "li.links.no-official-link-penalty-q16",
+   "topic": "links",
+   "platform": "linkedin",
+   "title": "LinkedIn: nenhum documento oficial diz que links são rebaixados",
+   "claim": "Nenhum documento oficial do LinkedIn publicado até 24/10/2026 diz que posts com link são ranqueados abaixo; o post de engenharia de 12/03/2026 descreve um modelo que prevê click, skip, long dwell, like, comment e share, sem sinal de URL.",
+   "value": "sem regra oficial de rebaixamento",
+   "type": "inferencia",
+   "confidence": "moderada",
+   "caveat": "Trecho: 'Nothing LinkedIn has published says \"links are ranked lower.\"' (eksis, que leu os documentos do LinkedIn; acesso 03/12/2026). A varredura de todos os documentos é da eksis; o blog de engenharia foi lido.",
+   "sources": [
+    "eksis-io-blog-how-linkedin-ranks-posts",
+    "linkedin-com-blog-engineering-feed-engineering-the-next-generation-of-linkedins-"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "medium",
+   "tags": [
+    "linkedin",
+    "links",
+    "penalizacao",
+    "documento-oficial"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "Q16",
+   "supersedes": [],
+   "superseded_by": null,
+   "verification_level": "integral"
+  },
+  {
+   "id": "th.links.mosseri-no-downrank-q16",
+   "topic": "links",
+   "platform": "threads",
+   "title": "Threads: Mosseri nega rebaixamento intencional de links (2024-2025)",
+   "claim": "A última posição oficial localizada do Threads (Mosseri, 2024-2025) nega rebaixamento intencional de links, mas diz que a plataforma 'não dá muito valor' a eles; em jun/2025 ele afirmou que os links estavam 'sendo ranqueados corretamente' e 'funcionando muito melhor há mais de um mês'.",
+   "value": "sem downrank intencional; links valem pouco",
+   "type": "opiniao",
+   "confidence": "baixa",
+   "caveat": "Trecho: '\"We've been working on making sure links are ranked properly,\" Mosseri said in June. \"Links have been working much better for more than a month now.\"' (Engadget; acesso 03/12/2026). Declaração relatada pela imprensa, sem post primário de 2026.",
+   "sources": [
+    "engadget-com-social-media-threads-users-still-barely-click-links-170139103-html"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "medium",
+   "tags": [
+    "threads",
+    "links",
+    "mosseri",
+    "penalizacao"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "Q16",
+   "supersedes": [],
+   "superseded_by": null,
+   "verification_level": "integral"
+  },
+  {
+   "id": "exp.benchmarks.no-br-ptbr-dev-cut-q30",
+   "topic": "expectations",
+   "platform": "all",
+   "title": "Nenhum dos seis fornecedores tem recorte Brasil, PT-BR ou dev",
+   "claim": "Nenhum dos seis fornecedores (Buffer, Flypost, Postel, Metadata, Brand24, Sprout) publica recorte por Brasil, PT-BR ou audiência de programadores; Flypost e Postel declaram posts em inglês e Sprout ouviu EUA/Reino Unido/Austrália, enquanto Buffer, Metadata e Brand24 não declaram idioma nem país.",
+   "value": "sem recorte Brasil/PT-BR/dev",
+   "type": "inferencia",
+   "confidence": "moderada",
+   "caveat": "Trecho: \"2,500 English-speaking B2B creators, spread across region (US, UK/CA/AU, EU, rest of world)\" (Flypost; acesso 03/12/2026). Flypost/Postel/Sprout declaram recorte anglófono; para Buffer/Metadata/Brand24 é inferência.",
+   "sources": [
+    "buffer-com-resources-state-of-social-media-engagement-2026",
+    "flypost-io-learn-linkedin-algorithm-study-data",
+    "postel-app-viral-founders",
+    "metadata-io-linkedin-ads-cost-b2b",
+    "brand24-com-blog-why-people-hate-ai-content-report",
+    "sproutsocial-substack-com-p-less-slop-more-intention-how-2026"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "medium",
+   "tags": [
+    "benchmark",
+    "brasil",
+    "pt-br",
+    "dev",
+    "escopo"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "brief",
+   "supersedes": [],
+   "superseded_by": null,
+   "verification_level": "trechos"
+  },
+  {
+   "id": "exp.flypost.follower-band-q30",
+   "topic": "expectations",
+   "platform": "linkedin",
+   "title": "Flypost: medianas por faixa — 26 reações (5-10 mil), 139 (100-500 mil)",
+   "claim": "A Flypost publica medianas por faixa de seguidores (5-10 mil: 26 reações; 100-500 mil: 139) e declara que reações+comentários ficam em ~0,4% dos seguidores abaixo de 10 mil; o piso da amostra é 1.000 seguidores.",
+   "value": "26 (5-10 mil) / 139 (100-500 mil); piso 1.000",
+   "type": "estudo-observacional",
+   "confidence": "moderada",
+   "caveat": "Trecho: \"and follower band (1,000–500,000), with country caps so no single market could dominate. Individuals only, no company pages.\" (Flypost; acesso 03/12/2026). Só criadores B2B anglófonos; mede reações/comentários, nunca impressões.",
+   "sources": [
+    "flypost-io-learn-linkedin-algorithm-study-data"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "medium",
+   "tags": [
+    "benchmark",
+    "flypost",
+    "seguidores",
+    "reacoes"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "brief",
+   "supersedes": [],
+   "superseded_by": null,
+   "verification_level": "trechos"
+  },
+  {
+   "id": "ch.r-brdev.launch-ban-2026-q29c",
+   "topic": "channels",
+   "platform": "reddit",
+   "title": "r/brdev: moderação proíbe o sub como lançamento (24/03/2026)",
+   "claim": "Em 24/03/2026 a moderação do r/brdev publicou '[Moderação] Pare de usar o sub como lançamento de produto', rejeitando nominalmente o padrão 'me deem feedback no meu SaaS' e fechando: 'quer usuário? idem. quer divulgar? definitivamente não é aqui'.",
+   "value": "lançamento/produto: proibido",
+   "type": "oficial",
+   "confidence": "moderada",
+   "caveat": "Trecho: \"não é vitrine, não é lançamento, não é “me deem feedback no meu SaaS revolucionário que faz CRUD com login do Google”\" (post de moderação de 24/03/2026; acesso 03/12/2026). Post lido via arquivo (Reddit 403); texto vivo pode mudar.",
+   "sources": [
+    "reddit-com-r-brdev-comments-1s2n11r-modera-o-pare-de-usar-o-sub-como-lan-amento-de"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "high",
+   "tags": [
+    "r-brdev",
+    "reddit",
+    "canal-br",
+    "lancamento",
+    "autopromocao",
+    "regra"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "Q29.3",
+   "supersedes": [],
+   "superseded_by": null,
+   "verification_level": "integral"
+  },
+  {
+   "id": "ch.r-brdev.personal-vs-product-criteria-q29c",
+   "topic": "channels",
+   "platform": "reddit",
+   "title": "r/brdev: projeto pessoal pode; divulgar produto não, diz moderador",
+   "claim": "Em 09/09/2026 um moderador do r/brdev reafirmou o critério: compartilhar projetos pessoais é permitido, divulgar produto não; 'se para compartilhar conhecimento vc precisa anunciar o seu produto, este não é o local adequado'.",
+   "value": "projeto pessoal: sim; produto: não",
+   "type": "oficial",
+   "confidence": "moderada",
+   "caveat": "Trecho: \"Você pode compartilhar seus projetos pessoais, o que não pode é divulgar seu produto.\" (comentário de moderação de 09/09/2026; acesso 03/12/2026). É comentário de moderação, não texto numerado de regra.",
+   "sources": [
+    "reddit-com-r-brdev-comments-1wb66i6-comment-p8ufhuu"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "high",
+   "tags": [
+    "r-brdev",
+    "reddit",
+    "canal-br",
+    "autopromocao",
+    "criterio"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "Q29.3",
+   "supersedes": [],
+   "superseded_by": null,
+   "verification_level": "integral"
+  },
+  {
+   "id": "ch.tabnews.pitch-disfarcado-q29c",
+   "topic": "channels",
+   "platform": "other",
+   "title": "TabNews: pitch disfarçado de pergunta fica sem o rótulo exigido",
+   "claim": "No TabNews, pitch é definido pelo objetivo ('despertar atenção das pessoas para o projeto em si'), não pelo formato; apresentar um pitch como pergunta ou revisão técnica para escapar do rótulo 'Pitch' contorna a regra. Divulgar projeto é permitido quando agrega valor técnico.",
+   "value": "pitch = objetivo, não formato; rótulo obrigatório",
+   "type": "inferencia",
+   "confidence": "moderada",
+   "caveat": "Trecho: \"você deve colocar Pitch no título da publicação\" (FAQ do TabNews; acesso 03/12/2026). A conclusão sobre disfarce é inferência; sanção para publicação sem rótulo não documentada.",
+   "sources": [
+    "tabnews-com-br-faq"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "high",
+   "tags": [
+    "tabnews",
+    "canal-br",
+    "pitch",
+    "autopromocao",
+    "inferencia"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "Q29.3",
+   "supersedes": [],
+   "superseded_by": null,
+   "verification_level": "trechos"
+  },
+  {
+   "id": "cmp.reddit.no-global-ai-rule-q34b",
+   "topic": "compliance",
+   "platform": "reddit",
+   "title": "Reddit: 8 regras da plataforma, nenhuma proíbe texto de IA",
+   "claim": "As Reddit Rules da plataforma são 8 e nenhuma proíbe texto gerado por IA; a regra 2 exige participação autêntica e proíbe spam/manipulação, e a regra 5 proíbe enganar — não há 'regra global de IA' no nível da plataforma.",
+   "value": "8 regras; nenhuma sobre IA",
+   "type": "oficial",
+   "confidence": "alta",
+   "caveat": "Trecho: \"Participate authentically in communities where you have a personal interest, and do not spam or engage in disruptive behaviors (including content manipulation)…\" (Reddit Rules; acesso 03/12/2026). Regras por subreddit podem proibir IA.",
+   "sources": [
+    "redditinc-com-policies-reddit-rules"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "medium",
+   "tags": [
+    "reddit",
+    "ia",
+    "regras",
+    "plataforma"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "brief",
+   "supersedes": [],
+   "superseded_by": null,
+   "verification_level": "integral"
+  },
+  {
+   "id": "meas.x.cards-specs-unverified",
+   "topic": "media",
+   "platform": "x",
+   "title": "X Cards: specs oficiais não legíveis (developer.x.com só shell; docs 404)",
+   "claim": "Não foi possível ler as specs oficiais dos Cards do X: developer.x.com serve HTTP 200 mas só um shell JavaScript sem conteúdo, docs.x.com/x-for-websites/cards/overview/abouts-cards devolve 404 e a seção 'Cards' não consta do índice docs.x.com/llms.txt (03/12/2026).",
+   "value": "não verificadas",
+   "type": "pratica",
+   "confidence": "baixa",
+   "caveat": "Sem trecho: developer.x.com serve 200 com shell JS e docs.x.com/.../abouts-cards devolve 404 (tentativas próprias; acesso 03/12/2026). Sem fonte, as specs de card 1600x900/1080x1080 ficam 'não verificadas'.",
+   "sources": [
+    "developer-x-com-en-docs-x-for-websites-cards-overview-abouts-cards",
+    "docs-x-com-llms-txt"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "medium",
+   "tags": [
+    "x",
+    "cards",
+    "imagem",
+    "specs",
+    "nao-verificado"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "nao-verificavel",
+   "q": "brief",
+   "supersedes": [],
+   "superseded_by": null,
+   "verification_level": "trechos"
+  },
+  {
+   "id": "cmp.anpd.guia-pdf-ilegivel",
+   "topic": "compliance",
+   "platform": "all",
+   "title": "ANPD: PDF do guia de cookies devolve só a ficha; texto não extraído",
+   "claim": "O PDF do guia de cookies da ANPD responde HTTP 200 mas o fetch devolve apenas a ficha do arquivo (6,99 MB; criado em 28/11/2024, modificado em 23/01/2025), não o texto; não se sabe qual dos PDFs ('guia-orientativo' ou 'processo-guia-orientativo') é o vigente.",
+   "value": "texto do guia não lido",
+   "type": "oficial",
+   "confidence": "baixa",
+   "caveat": "Trecho: \"Processo - Guia orientativo Cookies e proteção de dados pessoais.pdf\" (ficha do PDF da ANPD; acesso 03/12/2026). Baixar e extrair localmente com pdftotext antes de citar; UTM/pixels seguem sem fonte primária.",
+   "sources": [
+    "gov-br-anpd-pt-br-centrais-de-conteudo-materiais-educativos-e-publicacoes-processo-guia"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "medium",
+   "tags": [
+    "anpd",
+    "cookies",
+    "lgpd",
+    "pdf",
+    "nao-verificado"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "nao-verificavel",
+   "q": "brief",
+   "supersedes": [],
+   "superseded_by": null,
+   "verification_level": "trechos"
   }
  ]
 }
