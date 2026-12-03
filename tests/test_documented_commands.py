@@ -1,6 +1,7 @@
 """Todo comando `python scripts/ad.py ...` documentado no README.md, no SKILL.md e em docs/ deve rodar (exit 0 ou 1) em um diretório com os arquivos de exemplo.
 
-Pega a deriva entre a documentação e o código (ex.: um exemplo que exige um parâmetro que a doc não menciona)."""
+Pega a deriva entre a documentação e o código (ex.: um exemplo que exige um parâmetro que a doc não menciona).
+Confere também o fluxo de instalação descrito no README (cópia para uma raiz temporária, sem sobrescrever)."""
 
 import json
 import os
@@ -97,6 +98,50 @@ class DocumentedCommandsTests(unittest.TestCase):
                 failures.append((doc, line, r.returncode, (r.stderr or r.stdout)[:200]))
             self.assertNotIn("Traceback", r.stderr, line)
         self.assertEqual(failures, [], json.dumps(failures, ensure_ascii=False, indent=1))
+
+
+def _install(root: Path, *extra: str) -> subprocess.CompletedProcess:
+    env = dict(os.environ, PYTHONIOENCODING="utf-8")
+    env.pop("OPENROUTER_API_KEY", None)
+    return subprocess.run([sys.executable, str(ROOT / "scripts" / "install.py"), "--root", str(root), *extra],
+                          capture_output=True, text=True, encoding="utf-8", env=env, timeout=120)
+
+
+class InstallFlowTests(unittest.TestCase):
+    """T83: a instalação por cópia do README funciona numa raiz temporária e nunca sobrescreve o que existe."""
+
+    def test_dry_run_then_copy_install_and_doctor(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "skills"
+            destination = root / "ad-agent-skill"
+
+            dry = _install(root, "--dry-run")
+            self.assertEqual(dry.returncode, 0, dry.stderr)
+            estado = json.loads(dry.stdout)
+            self.assertEqual(estado["state"], "would_install")
+            self.assertEqual(estado["destination"], str(destination))
+            self.assertEqual(estado["file_count"], len(estado["files"]))
+            self.assertIn("SKILL.md", estado["files"])
+            self.assertFalse(destination.exists(), "o --dry-run não pode gravar")
+
+            real = _install(root)
+            self.assertEqual(real.returncode, 0, real.stderr)
+            self.assertEqual(json.loads(real.stdout)["state"], "installed")
+            self.assertTrue((destination / "SKILL.md").is_file())
+            self.assertTrue((destination / "scripts" / "ad.py").is_file())
+            self.assertFalse((destination / "docs").exists(), "docs/ é documentação de desenvolvimento, não vai na cópia")
+            self.assertFalse((destination / "tests").exists(), "tests/ não vai na cópia")
+
+            again = _install(root)
+            self.assertEqual(again.returncode, 0, again.stderr)
+            self.assertEqual(json.loads(again.stdout)["state"], "unchanged")
+
+            env = dict(os.environ, PYTHONIOENCODING="utf-8")
+            env.pop("OPENROUTER_API_KEY", None)
+            doctor = subprocess.run([sys.executable, str(destination / "scripts" / "ad.py"), "doctor"],
+                                    capture_output=True, text=True, encoding="utf-8", env=env, timeout=60)
+            self.assertEqual(doctor.returncode, 0, doctor.stderr)
+            self.assertNotIn("FALHOU", doctor.stdout)
 
 
 if __name__ == "__main__":
