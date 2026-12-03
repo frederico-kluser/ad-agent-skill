@@ -21,12 +21,58 @@ KNOWN_ASSETS = ("public_repo", "demo_no_signup", "landing_page", "video_demo", "
 # canais que entram no plano; os demais tiers são "evitar" e "ainda-nao"
 PLAN_TIERS = ("principal", "secundario", "opcional")
 
+# tipos de empresa em que anúncio só faz sentido depois de medir o orgânico (T47)
+PAID_ORGANIC_TYPES = ("b2b-saas", "agency-consultancy")
+ORGANIC_WAIT = "meça o orgânico antes (informe organic_baseline=true no perfil)"
+
+ANSWER_YES = frozenset({"sim", "s", "true", "1", "yes"})
+ANSWER_NO = frozenset({"nao", "não", "n", "false", "0", "no"})
+
 
 # --------------------------------------------------------------------------- perfil
 
 
 def _split(s: str | None) -> list[str]:
     return [x.strip() for x in (s or "").split(",") if x.strip()]
+
+
+def _answer_bool(value: Any, key: str) -> bool:
+    if isinstance(value, bool):
+        return value
+    if isinstance(value, str):
+        low = value.strip().lower()
+        if low in ANSWER_YES:
+            return True
+        if low in ANSWER_NO:
+            return False
+    raise AdError(f"resposta inválida para '{key}': {value!r}", hint="use sim ou nao, ex.: --answer self_hostable=nao")
+
+
+def _parse_answers(raw: Any) -> dict[str, bool]:
+    """Aceita {"chave": true} (perfil JSON) ou ["chave=sim", ...] (flag --answer repetível)."""
+    if raw is None:
+        return {}
+    if isinstance(raw, dict):
+        answers: dict[str, bool] = {}
+        for key, value in raw.items():
+            name = str(key).strip().lower()
+            if not name:
+                raise AdError("resposta sem chave em 'answers'", hint="use chave=sim|nao, ex.: self_hostable=nao")
+            answers[name] = _answer_bool(value, name)
+        return answers
+    items = [raw] if isinstance(raw, str) else raw
+    if isinstance(items, (list, tuple)):
+        answers = {}
+        for item in items:
+            if not isinstance(item, str) or "=" not in item:
+                raise AdError(f"--answer inválido: {item!r}", hint="use chave=sim|nao, ex.: --answer self_hostable=nao")
+            key, value = item.split("=", 1)
+            name = key.strip().lower()
+            if not name:
+                raise AdError(f"--answer inválido: {item!r}", hint="use chave=sim|nao, ex.: --answer self_hostable=nao")
+            answers[name] = _answer_bool(value.strip(), name)
+        return answers
+    raise AdError("perfil inválido: 'answers' deve ser um objeto {\"chave\": true} ou uma lista 'chave=sim|nao'", hint="ex.: --answer self_hostable=nao")
 
 
 def load_profile(args: Any) -> dict:
@@ -71,6 +117,11 @@ def load_profile(args: Any) -> dict:
             k, v = item.split("=", 1)
             f[k.strip().lower()] = v.strip()
         prof["followers"] = f
+    # A flag --answer (repetível) chega como lista de strings; o cli.py do integrador pode ainda não criá-la.
+    if getattr(args, "answer", None):
+        answers = _parse_answers(prof.get("answers"))
+        answers.update(_parse_answers(list(args.answer)))
+        prof["answers"] = answers
     return normalize_profile(prof, ch)
 
 
@@ -151,6 +202,18 @@ def normalize_profile(p: dict, ch: dict | None = None) -> dict:
     for c in constraints:
         if c not in KNOWN_CONSTRAINTS:
             raise AdError(f"restrição desconhecida: {c}", hint="use: " + ", ".join(KNOWN_CONSTRAINTS))
+    raw_buyer = p.get("buyer")
+    if raw_buyer is not None and not isinstance(raw_buyer, str):
+        raise AdError("perfil inválido: 'buyer' deve ser texto (quem compra: cargo/área)", hint='ex.: "buyer": "CFO e time financeiro"')
+    buyer = (raw_buyer or "").strip() or None
+    organic = p.get("organic_baseline")
+    if organic is not None and not isinstance(organic, bool):
+        raise AdError("perfil inválido: 'organic_baseline' deve ser true ou false", hint='ex.: "organic_baseline": true')
+    answers = _parse_answers(p.get("answers"))
+    ask_keys = sorted({a["key"] for c in ch["channels"].values() for a in c.get("ask", [])})
+    for key in answers:
+        if key not in ask_keys:
+            raise AdError(f"resposta para pergunta desconhecida: {key}", hint="perguntas disponíveis: " + (", ".join(ask_keys) if ask_keys else "nenhuma"))
     geo = p.get("geo")
     lang = p.get("lang") or ("pt-BR" if str(geo or "").upper() == "BR" else "en")
     if not isinstance(lang, str) or not isinstance(geo or "", str):
@@ -167,6 +230,9 @@ def normalize_profile(p: dict, ch: dict | None = None) -> dict:
         "assets": assets,
         "followers": followers,
         "constraints": constraints,
+        "buyer": buyer,
+        "organic_baseline": organic,
+        "answers": answers,
     }
 
 
@@ -295,6 +361,8 @@ def _profile_questions(prof: dict, ch: dict) -> list[str]:
         questions.append("O que já existe? (" + ", ".join(KNOWN_ASSETS) + ")")
     if not prof["followers"]:
         questions.append("Quantos seguidores você tem em cada rede (LinkedIn, X, Bluesky)? Isso muda o alcance esperado.")
+    if prof["type"] in PAID_ORGANIC_TYPES and not prof.get("buyer"):
+        questions.append("Quem compra (cargo/área)?")
     return questions
 
 
@@ -323,6 +391,8 @@ def recommend(prof: dict) -> dict:
     scored = []
     excluded = []
     max_raw = float(sc["fit_weight"] * sc["max_note"] + sc["goal_weight"] * sc["max_note"] + sc["br_geo_bonus"] + sc["followers"]["high_bonus"])
+    pending_questions: list[str] = []
+    asked: set[str] = set()
     for cid, c in sorted(ch["channels"].items()):
         why = _exclusion_reason(c, prof)
         if why:
@@ -331,13 +401,33 @@ def recommend(prof: dict) -> dict:
         s = score_channel(cid, c, prof, sc)
         score = max(0, min(100, round(100 * s["raw"] / max_raw)))
         scored.append((score, cid, c, s))
+        for ask in c.get("ask", []):
+            if ask["key"] in prof["answers"] or ask["key"] in asked:
+                continue
+            asked.add(ask["key"])
+            pending_questions.append(ask["question"])
     scored.sort(key=lambda x: (-x[0], x[1]))
     ranked = []
     principals = 0
     tiers = sc["tiers"]
     effort_hours = sc["effort_hours"]
     for score, cid, c, s in scored:
-        if s["missing"]:
+        avoid_reason = None
+        for ask in c.get("ask", []):
+            key = ask["key"]
+            if key not in prof["answers"]:
+                continue
+            answer = prof["answers"][key]
+            if answer == bool(ask.get("avoid_if", False)):
+                answer_text = "sim" if answer else "não"
+                avoid_reason = f"você respondeu '{answer_text}' para \"{ask['question']}\"; por isso o canal não encaixa"
+        if c.get("paid") and prof["type"] in PAID_ORGANIC_TYPES and prof["organic_baseline"] is not True:
+            if ORGANIC_WAIT not in s["missing"]:
+                s["missing"].append(ORGANIC_WAIT)
+        if avoid_reason:
+            tier = "evitar"
+            s["reasons"].insert(0, avoid_reason)
+        elif s["missing"]:
             tier = "ainda-nao"  # pré-requisito obrigatório ausente: nunca recomendar como principal/secundário
         elif principals < tiers["max_principals"] and score >= tiers["principal_min"]:
             tier = "principal"
@@ -353,11 +443,13 @@ def recommend(prof: dict) -> dict:
             "adequacy": _adequacy(score, sc),
             "why": s["reasons"], "missing": s["missing"], "blueprints": c.get("blueprints", []),
             "effort": c.get("effort"), "cadence": c.get("cadence"), "risks": c.get("risks", []), "avoid_when": c.get("avoid_when", []),
-            "pros": c.get("pros", []), "launch_order": c.get("launch_order", 5), "window": c.get("window"), "kb": c.get("kb", []),
-            "expect": c.get("expect_campaign"), "effort_level": c.get("effort_level", "medio"),
-            "weekly_hours": effort_hours.get(c.get("effort_level", "medio")),
+            "pros": c.get("pros", []), "br_notes": c.get("br_notes", []), "launch_order": c.get("launch_order", 5),
+            "window": c.get("window"), "kb": c.get("kb", []), "expect": c.get("expect_campaign"),
+            "effort_level": c.get("effort_level", "medio"), "weekly_hours": effort_hours.get(c.get("effort_level", "medio")),
+            "ask": c.get("ask", []),
         })
     questions = _profile_questions(prof, ch)
+    questions.extend(pending_questions)
     candidates = [r for r in ranked if r["tier"] in PLAN_TIERS]
     plan, overflow = build_plan(candidates, prof["hours_per_week"], effort_hours)
     prereq: dict[str, list[str]] = {}
@@ -420,11 +512,23 @@ def build_plan(channels: list[dict], hours_per_week: float | None = None, effort
 
 TIER_LABEL = {"principal": "PRINCIPAL", "secundario": "secundário", "opcional": "opcional", "evitar": "evitar", "ainda-nao": "AINDA NÃO (falta pré-requisito)"}
 
+MAX_RISKS_VERBATIM = 5
+RISKS_SHOWN = 3
+
+
 def _fmt_hours(value: Any) -> str:
     n = float(value)
     if n.is_integer():
         return str(int(n))
     return f"{n:g}".replace(".", ",")
+
+
+def _risks_text(x: dict) -> str:
+    risks = x.get("risks", [])
+    if len(risks) <= MAX_RISKS_VERBATIM:
+        return "; ".join(risks)
+    kb_ids = x.get("kb") or ["?"]
+    return "; ".join(risks[:RISKS_SHOWN]) + f" (+{len(risks) - RISKS_SHOWN} riscos: ad.py kb show {kb_ids[0]})"
 
 
 def render(r: dict) -> str:
@@ -450,8 +554,14 @@ def render(r: dict) -> str:
             L.append(f"    Cadência: {x['cadence']}")
         if x["blueprints"]:
             L.append(f"    Moldes de texto: {', '.join(x['blueprints'])}  (ad.py blueprint <nome>)")
-        if x["risks"]:
-            L.append(f"    Riscos: {'; '.join(x['risks'][:3])}")
+        if x.get("pros"):
+            L.append(f"    Prós: {'; '.join(x['pros'])}")
+        if x.get("risks"):
+            L.append(f"    Riscos: {_risks_text(x)}")
+        if x.get("avoid_when"):
+            L.append(f"    Evite quando: {'; '.join(x['avoid_when'])}")
+        if x.get("br_notes") and p["geo"] == "BR":
+            L.append(f"    {'; '.join(x['br_notes'])}")
         if x["missing"]:
             L.append(f"    Antes de publicar, falta: {'; '.join(x['missing'])}")
         L.append("")

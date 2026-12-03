@@ -211,7 +211,14 @@
    "expect_campaign": "show-hn",
    "paid": false,
    "needs_audience": false,
-   "requires_all": []
+   "requires_all": [],
+   "ask": [
+    {
+     "key": "testable_no_signup",
+     "question": "Dá para experimentar sem cadastro?",
+     "avoid_if": false
+    }
+   ]
   },
   "product-hunt": {
    "name": "Product Hunt (e DevHunt)",
@@ -398,7 +405,14 @@
    ],
    "paid": false,
    "needs_audience": false,
-   "requires_any": []
+   "requires_any": [],
+   "ask": [
+    {
+     "key": "self_hostable",
+     "question": "O projeto é auto-hospedável?",
+     "avoid_if": false
+    }
+   ]
   },
   "reddit-tech-subs": {
    "name": "Reddit — r/webdev, r/programming, r/SideProject, r/LocalLLaMA",
@@ -709,8 +723,7 @@
     "show-hn"
    ],
    "pros": [
-    "Maior alcance de decisores B2B",
-    "No Brasil: alcance potencial de anúncios de ~67% da população 18+ (DataReportal, nov/2026)"
+    "Maior alcance de decisores B2B"
    ],
    "risks": [
     "Alcance por post cresce com a audiência (estimativas de fornecedores: <1 mil seguidores ≈ 150–200 impressões)",
@@ -732,7 +745,10 @@
    "expect_campaign": "linkedin-posts",
    "paid": false,
    "requires_all": [],
-   "requires_any": []
+   "requires_any": [],
+   "br_notes": [
+    "No Brasil: alcance potencial de anúncios de ~67% da população 18+ (DataReportal, nov/2026)"
+   ]
   },
   "x-posts": {
    "name": "X (posts e threads)",
