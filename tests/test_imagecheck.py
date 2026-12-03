@@ -2,10 +2,12 @@
 
 import math
 import os
+import struct
 import sys
 import tempfile
 import types
 import unittest
+import zlib
 from unittest import mock
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -44,6 +46,35 @@ def fakes(get):
     ip.inspect_image = lambda data, kind=None, filename="": dict(get(), kind=kind)
     mp.inspect_media = lambda data, kind, filename="": dict(get(), kind=kind)
     return {"adlib.imageparse": ip, "adlib.mediaparse": mp}
+
+
+NOTICE = "Este comando não inspeciona os pixels (segredos, CPF, chave Pix, nomes): confira à mão."
+SPECS_X = {"platform": "x", "image": {"formats": ["jpeg", "png"], "max_bytes": 5242880}}
+
+
+def png_bytes(w=1080, h=1350, crc="ok", trailing=b""):
+    """PNG sintético com CRC válido (ou zerado) e sobra opcional depois do IEND."""
+    def chunk(typ, body):
+        crc32 = zlib.crc32(typ + body) & 0xFFFFFFFF if crc == "ok" else 0
+        return struct.pack(">I", len(body)) + typ + body + struct.pack(">I", crc32)
+    idat = chunk(b"IDAT", zlib.compress(b"\x00" * (1 + 3 * w)))
+    return b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 2, 0, 0, 0)) + idat + chunk(b"IEND", b"") + trailing
+
+
+def jpeg_bytes(w=4032, h=3024, orientation=None, trailing=b""):
+    """JPEG sintético (SOF + SOS + EOI) com APP1 EXIF opcional de Orientation."""
+    def seg(marker, body):
+        return bytes([0xFF, marker]) + struct.pack(">H", len(body) + 2) + body
+    exif = b""
+    if orientation:
+        tiff = b"II*\x00" + struct.pack("<IH", 8, 1) + struct.pack("<HHIHH", 0x0112, 3, 1, orientation, 0) + bytes(4)
+        exif = seg(0xE1, b"Exif\x00\x00" + tiff)
+    sof = seg(0xC0, struct.pack(">BHHB", 8, h, w, 1) + b"\x01\x11\x00")
+    return b"\xff\xd8" + exif + sof + seg(0xDA, b"\x01\x01\x00\x00\x3f\x00") + b"\x12\x34\xff\xd9" + trailing
+
+
+def heif_bytes(brand=b"heic"):
+    return b"\x00\x00\x00\x18ftyp" + brand + b"\x00\x00\x00\x00mif1" + brand + bytes(16)
 
 
 class ImageCheckTests(unittest.TestCase):
@@ -227,6 +258,88 @@ class ImageCheckTests(unittest.TestCase):
         self.info = doc(3, 595.28, 841.89)  # PDF: largura/altura vêm da página, em pontos
         p = imagecheck.inspect_bytes(b"%PDF" + b"\0" * 10)
         self.assertEqual((p["kind"], p["width"], p["height"], p["pages"], p["ratio"]), ("pdf", 595.28, 841.89, 3, "595:842"))
+
+
+class RealFilesTests(unittest.TestCase):
+    """imageparse/mediaparse reais sobre arquivos sintéticos montados em código (sem binários no repositório)."""
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.dir = tmp.name
+
+    def run_check(self, name, data, specs=SPECS, **kw):
+        path = os.path.join(self.dir, name)
+        with open(path, "wb") as fh:
+            fh.write(data)
+        return imagecheck.check_file(path, specs, **kw)
+
+    def test_heic_e_avif_reprovados_com_instrucao_de_exportar(self):
+        for marca, cid in ((b"heic", "format.heic"), (b"avif", "format.avif")):
+            with self.subTest(marca=marca):
+                r = self.run_check("foto." + marca.decode(), heif_bytes(marca))
+                c = chk(r, cid)
+                self.assertEqual((r["kind"], c["severity"], r["verdict"]), (marca.decode(), "error", "reprovado"))
+                self.assertIn("não é aceito para image no LinkedIn", c["message"])
+                self.assertIn("exporte como JPEG", c["hint"])
+        self.assertIn("Mais compatível", chk(self.run_check("a.heic", heif_bytes()), "format.heic")["hint"])
+
+    def test_orientacao_exif_5_a_8_troca_largura_e_altura(self):
+        r = self.run_check("girada.jpg", jpeg_bytes(4032, 3024, orientation=6))  # 6 = girar 90° na exibição
+        self.assertEqual((r["width"], r["height"], r["ratio"]), (3024, 4032, "3:4"))
+        self.assertEqual(sevs(r)["dims.exif_rotated"], "info")
+        for orientation in (5, 7, 8):
+            self.assertEqual(self.run_check("g.jpg", jpeg_bytes(4032, 3024, orientation))["ratio"], "3:4", orientation)
+        for orientation in (None, 1, 2, 3, 4):
+            r = self.run_check("normal.jpg", jpeg_bytes(4032, 3024, orientation))
+            self.assertEqual((r["width"], r["height"], r["ratio"]), (4032, 3024, "4:3"), orientation)
+            self.assertNotIn("dims.exif_rotated", sevs(r))
+
+    def test_pdf_em_rede_sem_spec_de_documento(self):
+        pdf = b"%PDF-1.7\n1 0 obj\n<< /Type /Pages /Count 3 >>\nendobj\ntrailer\n%%EOF\n"
+        for plataforma, nome in (("x", "X"), ("bluesky", "Bluesky"), ("threads", "Threads")):
+            with self.subTest(plataforma=plataforma):
+                specs = {"platform": plataforma, "image": {"formats": ["jpeg", "png"]}}
+                r = self.run_check("doc.pdf", pdf, specs)
+                c = chk(r, "format.accepted")
+                self.assertEqual((c["severity"], r["verdict"]), ("error", "reprovado"))
+                self.assertEqual(c["message"], f"PDF não é aceito no {nome}")
+                self.assertTrue(c["hint"])
+        r = self.run_check("doc.pdf", pdf)  # LinkedIn tem bloco 'document': segue aceito
+        self.assertEqual((chk(r, "format.accepted")["severity"], r["asset"]), ("ok", "document"))
+
+    def test_png_corrompido_e_sobra_sao_checks(self):
+        r = self.run_check("ruim.png", png_bytes(crc=0))
+        c = chk(r, "png.corrupt")
+        self.assertEqual((c["severity"], r["verdict"]), ("error", "reprovado"))
+        self.assertIn("CRC", c["message"])
+        r = self.run_check("sobra.png", png_bytes(trailing=b"x" * 6144))
+        c = chk(r, "png.trailing_data")
+        self.assertEqual((c["severity"], r["verdict"]), ("warn", "ajustar"))
+        self.assertIn("6144 bytes", c["message"])
+        self.assertIn("aCropalypse", c["message"])
+        r = self.run_check("sobra.jpg", jpeg_bytes(trailing=b"x" * 100))
+        self.assertEqual(sevs(r)["jpeg.trailing_data"], "warn")
+        for nome, dados in (("bom.png", png_bytes()), ("bom.jpg", jpeg_bytes())):
+            with self.subTest(nome=nome):
+                sev = sevs(self.run_check(nome, dados))
+                self.assertEqual([k for k, v in sev.items() if ("corrupt" in k or "trailing" in k) and v != "ok"], [])
+
+    def test_notice_do_rodape(self):
+        r = self.run_check("ok.jpg", jpeg_bytes())
+        self.assertEqual(r["notice"], NOTICE)
+        self.assertEqual(imagecheck.NOTICE, NOTICE)
+
+    def test_faixa_sem_corte_cita_a_convencao_so_quando_e_do_linkedin(self):
+        r = self.run_check("ruim.png", png_bytes(2400, 800))  # 3:1, fora da faixa sem corte
+        c = chk(r, "dims.ratio_no_crop")
+        self.assertEqual((c["severity"], r["verdict"]), ("warn", "ajustar"))
+        self.assertIn("convenção da skill, não oficial", c["message"])
+        self.assertIn("kb: med.linkedin.image.nocrop", c["message"])
+        specs = {"platform": "x", "image": {"formats": ["png"], "no_crop_ratio_range": ["3:4", "2:1"]}}
+        c = chk(self.run_check("x.png", png_bytes(2400, 800), specs), "dims.ratio_no_crop")
+        self.assertIn("convenção da skill, não oficial", c["message"])
+        self.assertNotIn("med.linkedin", c["message"])
 
 
 if __name__ == "__main__":

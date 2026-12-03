@@ -15,7 +15,13 @@ from .errors import AdError
 MIB = 1024 * 1024
 MAX_INPUT_BYTES = 2 * 1024 * MIB  # 2 GiB
 IMAGE_KINDS = ("png", "jpeg", "gif", "webp")
+HEIF_KINDS = ("heic", "avif")  # contentor BMFF: só o formato é reconhecido (sem decodificar pixels)
 VIDEO_KINDS = ("mp4", "webm")
+NOTICE = "Este comando não inspeciona os pixels (segredos, CPF, chave Pix, nomes): confira à mão."
+HEIF_HINTS = {
+    "heic": "exporte como JPEG (iPhone: Ajustes › Câmera › Formatos › Mais compatível)",
+    "avif": "exporte como JPEG ou PNG (o AVIF não é aceito nessas redes; o JPEG é o formato universal)",
+}
 PLATFORM_NAMES = {"linkedin": "LinkedIn", "instagram": "Instagram", "facebook": "Facebook", "tiktok": "TikTok",
                   "youtube": "YouTube", "pinterest": "Pinterest", "x": "X", "bluesky": "Bluesky", "threads": "Threads",
                   "hn": "Hacker News", "reddit": "Reddit"}
@@ -23,6 +29,7 @@ FILLER_RE = re.compile(r"(?:imagem de|foto de|print de|captura de|screenshot of|
 META_DEFAULTS: dict[str, Any] = {
     "exif_present": False, "exif_gps": False, "exif_orientation": None, "device": None, "software": None,
     "xmp_present": False, "xmp_ai": [], "c2pa": False, "png_text_keys": [], "png_text_ai_hint": False, "iptc_present": False,
+    "png_corrupt": None, "trailing_bytes": 0,
 }
 
 
@@ -55,6 +62,16 @@ def _em(specs: dict) -> str:
     return f"no {PLATFORM_NAMES.get(str(name).lower(), name)}" if name else "na plataforma"
 
 
+def _strip_hint(kind: str) -> str:
+    """Mesmo conselho do strip-gps para o formato: o comando reescreve JPEG e PNG, não WebP/HEIC/AVIF."""
+    if kind == "png":
+        return ("rode ad.py strip-gps <arquivo> para remover a localização antes de publicar (o comando apaga o "
+                "bloco eXIf e os textos XMP do PNG)")
+    if kind == "jpeg":
+        return "rode ad.py strip-gps <arquivo> para remover a localização antes de publicar (mantém a orientação)"
+    return (f"exporte como JPEG ou PNG e rode ad.py strip-gps <arquivo>: o comando não reescreve {kind.upper()}")
+
+
 def _c(cid: str, severity: str, message: str, hint: str | None = None) -> dict:
     return {"id": cid, "severity": severity, "message": message, "hint": hint}
 
@@ -76,10 +93,12 @@ def _parse_ratio(value: Any) -> float | None:
 
 
 def inspect_bytes(data: bytes, filename: str = "") -> dict:
-    """Detecta o formato e delega a imageparse (imagens) ou mediaparse (PDF/vídeo)."""
+    """Detecta o formato e delega a imageparse (imagens; HEIC/AVIF só como formato) ou mediaparse (PDF/vídeo)."""
     ip = _mod("imageparse")
     kind = ip.detect_kind(data)
-    if kind in IMAGE_KINDS:
+    if kind in HEIF_KINDS:
+        raw = {"kind": kind}  # HEIC/AVIF: reportados como formato, sem dimensões (o BMFF não é decodificado)
+    elif kind in IMAGE_KINDS:
         raw = ip.inspect_image(data, kind=kind, filename=filename)
     elif kind == "pdf" or kind in VIDEO_KINDS:
         raw = _mod("mediaparse").inspect_media(data, kind=kind, filename=filename)
@@ -92,11 +111,15 @@ def inspect_bytes(data: bytes, filename: str = "") -> dict:
             meta[key] = list(default) if isinstance(default, list) else default
     w = raw.get("page_width_pt") if kind == "pdf" else raw.get("width")
     h = raw.get("page_height_pt") if kind == "pdf" else raw.get("height")
+    rotated = bool(meta["exif_orientation"] in (5, 6, 7, 8)) and bool(w and h)  # orientação 5–8 gira a imagem
+    if rotated:
+        w, h = h, w
     known = bool(w and h)
     return {
         "file": filename, "kind": kind, "bytes": len(data), "width": w, "height": h,
         "ratio": ip.ratio_label(int(round(w)), int(round(h))) if known else None,
         "ratio_float": round(w / h, 4) if known else None,
+        "exif_rotated": rotated,
         "pages": raw.get("pages"), "page_width_pt": raw.get("page_width_pt"), "page_height_pt": raw.get("page_height_pt"),
         "duration_s": raw.get("duration_s"), "frames": raw.get("frames"), "animated": bool(raw.get("animated")),
         "has_alpha": bool(raw.get("has_alpha")), "encrypted": bool(raw.get("encrypted")), "metadata": meta,
@@ -125,13 +148,18 @@ def inspect_file(path: str) -> dict:
 
 def _check_format(info: dict, block: dict, asset: str, specs: dict) -> list[dict]:
     formats = ["jpeg" if str(f).lower() == "jpg" else str(f).lower() for f in block.get("formats") or []]
-    if not formats:
-        return []
     kind = info["kind"]
-    return [_flag(kind not in formats, "format.accepted", "error",
-                  f"formato {kind.upper()} não é aceito para {asset} {_em(specs)}",
-                  "converta para um destes formatos: " + ", ".join(f.upper() for f in formats),
-                  f"formato {kind.upper()} aceito para {asset}")]
+    out = []
+    if kind in HEIF_KINDS:  # HEIC/AVIF nunca são aceitos: o celular entrega JPEG se configurado
+        out.append(_c(f"format.{kind}", "error", f"formato {kind.upper()} não é aceito para {asset} {_em(specs)}",
+                      HEIF_HINTS[kind]))
+    if not formats:
+        return out
+    out.append(_flag(kind not in formats, "format.accepted", "error",
+                     f"formato {kind.upper()} não é aceito para {asset} {_em(specs)}",
+                     "converta para um destes formatos: " + ", ".join(f.upper() for f in formats),
+                     f"formato {kind.upper()} aceito para {asset}"))
+    return out
 
 
 def _check_advisory(n: int, block: dict, limit: int | None) -> list[dict]:
@@ -164,7 +192,14 @@ def _check_size(info: dict, block: dict) -> list[dict]:
     return [_c("size.max_bytes", "ok", f"tamanho de {_size(n)} dentro do limite de {_size(limit)}")] + adv
 
 
-def _check_dims(info: dict, block: dict) -> list[dict]:
+def _no_crop_note(specs: dict) -> str:
+    """A faixa sem corte é convenção da skill; o item de kb só existe para o LinkedIn."""
+    if str(specs.get("platform") or "").lower() == "linkedin":
+        return "a faixa sem corte é convenção da skill, não oficial (kb: med.linkedin.image.nocrop)"
+    return "a faixa sem corte é convenção da skill, não oficial"
+
+
+def _check_dims(info: dict, block: dict, specs: dict) -> list[dict]:
     w, h, r = info["width"], info["height"], info["ratio_float"]
     if info["kind"] == "pdf" or not (w and h):
         return []
@@ -173,19 +208,32 @@ def _check_dims(info: dict, block: dict) -> list[dict]:
         out.append(_flag(w < mw, "dims.min_width", "warn", f"largura de {w}px abaixo do mínimo de {mw}px",
                          f"exporte com pelo menos {mw}px de largura; abaixo disso a imagem é ampliada e fica borrada",
                          f"largura de {w}px atende ao mínimo de {mw}px"))
+    mh = block.get("min_height")
+    if mh:
+        out.append(_flag(h < mh, "dims.min_height", "warn", f"altura de {h}px abaixo do mínimo de {mh}px",
+                         f"exporte com pelo menos {mh}px de altura; abaixo disso a imagem é ampliada e fica borrada",
+                         f"altura de {h}px atende ao mínimo de {mh}px"))
     caps = [(k, v, c) for k, v, c in (("largura", w, block.get("max_width")), ("altura", h, block.get("max_height")),
                                       ("total de pixels", w * h, block.get("max_pixels"))) if c]
     if caps:
         bad = [f"{name} {_int(val)} > máximo de {_int(cap)}" for name, val, cap in caps if val > cap]
         out.append(_flag(bool(bad), "dims.max", "error", "dimensões acima do máximo: " + "; ".join(bad),
                          "reduza a resolução da imagem", f"{w}×{h}px dentro dos limites máximos"))
+    hard = block.get("ratio_range") or []
+    hard_bounds = [_parse_ratio(x) for x in hard]
+    if len(hard_bounds) == 2 and all(hard_bounds):  # faixa ACEITA pela plataforma (limite duro, não convenção)
+        lo, hi = sorted(hard_bounds)
+        out.append(_flag(not lo * 0.995 <= r <= hi * 1.005, "dims.ratio_range", "error",
+                         f"proporção {info['ratio']} ({_num(r)}) fora da faixa aceita ({hard[0]} a {hard[1]})",
+                         f"corte ou reexporte para uma proporção entre {hard[0]} e {hard[1]}",
+                         f"proporção {info['ratio']} dentro da faixa aceita ({hard[0]} a {hard[1]})"))
     rng = block.get("no_crop_ratio_range") or []
     bounds = [_parse_ratio(x) for x in rng]
     if len(bounds) == 2 and all(bounds):
         lo, hi = sorted(bounds)
         out.append(_flag(not lo * 0.995 <= r <= hi * 1.005, "dims.ratio_no_crop", "warn",
                          f"proporção {info['ratio']} ({_num(r)}) fora da faixa sem corte ({rng[0]} a {rng[1]}): "
-                         "a plataforma cortará a imagem",
+                         f"a plataforma cortará a imagem; {_no_crop_note(specs)}",
                          f"recorte ou redimensione para uma proporção entre {rng[0]} e {rng[1]}",
                          f"proporção {info['ratio']} dentro da faixa sem corte ({rng[0]} a {rng[1]})"))
     recs = [x for x in block.get("recommended") or [] if x.get("width") and x.get("height")]
@@ -257,11 +305,29 @@ def _check_privacy(info: dict) -> list[dict]:
     m = info["metadata"]
     device = ", ".join(str(v) for v in (m["device"], m["software"]) if v)
     return [_flag(bool(m["exif_gps"]), "privacy.exif_gps", "error", "a foto contém localização GPS",
-                  "rode ad.py strip-gps <arquivo> para remover a localização antes de publicar",
+                  _strip_hint(info["kind"]),
                   "sem localização GPS nos metadados"),
             _flag(bool(device), "privacy.exif_device", "info", f"os metadados identificam aparelho/software: {device}",
                   "se não quiser expor o aparelho, reexporte a imagem sem os metadados EXIF",
                   "sem identificação de aparelho nos metadados")]
+
+
+def _check_integrity(info: dict) -> list[dict]:
+    """Integridade do contêiner: PNG (CRC/IDAT) e sobra de bytes depois do fim da imagem (aCropalypse)."""
+    if info["kind"] not in ("png", "jpeg"):
+        return []
+    m, out = info["metadata"], []
+    if info["kind"] == "png":
+        out.append(_flag(bool(m["png_corrupt"]), "png.corrupt", "error", f"PNG corrompido: {m['png_corrupt']}",
+                         "reexporte a imagem; o arquivo não é um PNG íntegro (CRC dos chunks ou stream IDAT)",
+                         "PNG íntegro (CRC dos chunks e stream IDAT conferem)"))
+    tail = int(m["trailing_bytes"] or 0)
+    out.append(_flag(tail > 0, f"{info['kind']}.trailing_data", "warn",
+                     f"há {tail} bytes depois do fim da imagem; podem conter o conteúdo original recortável "
+                     "(aCropalypse)",
+                     "reexporte recortando a imagem de novo: dados depois do fim não fazem parte da imagem",
+                     f"sem bytes depois do fim do {info['kind'].upper()}"))
+    return out
 
 
 def _check_provenance(info: dict, specs: dict) -> list[dict]:
@@ -315,9 +381,19 @@ def evaluate(info: dict, specs: dict | None, asset: str | None = None, alt: str 
         asset = "image"
     block = dict(specs.get("image") or {}) if asset == "gif" else {}  # GIF herda as regras de imagem
     block.update(specs.get(asset) or {})
-    checks = (_check_format(info, block, asset, specs) + _check_size(info, block) + _check_dims(info, block)
+    checks = (_check_format(info, block, asset, specs) + _check_size(info, block) + _check_dims(info, block, specs)
               + _check_document(info, block) + _check_video(info, block) + _check_privacy(info)
-              + _check_provenance(info, specs))
+              + _check_provenance(info, specs) + _check_integrity(info))
+    if asset == "document" and info["kind"] == "pdf" and "document" not in specs:  # só o LinkedIn aceita documento
+        checks.insert(0, _c("format.accepted", "error", f"PDF não é aceito {_em(specs)}",
+                            "exporte as páginas como imagem (PNG/JPEG) e publique no post; entre as redes cobertas, "
+                            "só o LinkedIn aceita documento"))
+    if info.get("exif_rotated"):
+        checks.append(_c("dims.exif_rotated", "info",
+                         f"o EXIF pede rotação ({info['metadata'].get('exif_orientation')}); largura e altura foram "
+                         f"consideradas como {info['width']}×{info['height']} ao calcular a proporção",
+                         "a proporção já considera a orientação; exporte sem EXIF rotacional para evitar diferença "
+                         "entre visualizadores"))
     if alt is not None:
         checks += check_alt_text(alt, specs)
     if info["kind"] == "gif" and info["bytes"] > MIB and "video" in specs:
@@ -326,9 +402,9 @@ def evaluate(info: dict, specs: dict | None, asset: str | None = None, alt: str 
     counts = {sev: sum(c["severity"] == sev for c in checks) for sev in ("error", "warn", "info", "ok")}
     verdict = "reprovado" if counts["error"] else "ajustar" if counts["warn"] else "aprovado"
     return {**info, "checks": checks, "counts": counts, "verdict": verdict,
-            "platform": specs.get("platform"), "asset": asset}
+            "platform": specs.get("platform"), "asset": asset, "notice": NOTICE}
 
 
 def check_file(path: str, specs: dict, asset: str | None = None, alt: str | None = None) -> dict:
-    """Inspeciona `path` e o confronta com as `specs` da plataforma (ver `evaluate`)."""
+    """Inspeciona `path` e o confronta com as `specs` da plataforma (ver `evaluate`); inclui a chave `notice`."""
     return evaluate(inspect_file(path), specs, asset, alt)
