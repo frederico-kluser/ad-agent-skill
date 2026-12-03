@@ -591,12 +591,13 @@
     "cmp.linkedin.pcp-sorteios",
     "cmp.x.rules-midia-sintetica",
     "cmp.x.rules-manipulacao-spam",
-    "cmp.reddit.regra-2-participacao-autentica"
+    "cmp.reddit.regra-2-participacao-autentica",
+    "hn.promotion.rule"
    ],
    "verdicts": {
     "confirmada": 1,
     "contexto": 2,
-    "extensao": 466,
+    "extensao": 467,
     "nao-verificavel": 10,
     "parcial": 3
    }
@@ -826,7 +827,6 @@
    "items": [
     "hn.title.no-hype",
     "hn.ai.generated-text",
-    "hn.promotion.rule",
     "hn.show.try-it-no-signup",
     "hn.show.title-prefix",
     "hn.hashtags.no-official-mention",
@@ -846,7 +846,6 @@
    "verdicts": {
     "confirmada": 3,
     "corrigida": 2,
-    "extensao": 1,
     "nao-verificavel": 4,
     "parcial": 8
    }
@@ -997,7 +996,6 @@
   },
   "L025": {
    "items": [
-    "hn.promotion.rule",
     "hn.ranking.other-factors",
     "hn.ranking.legacy-formula",
     "hn.ranking.pg-2010-unverified",
@@ -1014,7 +1012,6 @@
    ],
    "verdicts": {
     "confirmada": 3,
-    "extensao": 1,
     "nao-verificavel": 7,
     "parcial": 3
    }
