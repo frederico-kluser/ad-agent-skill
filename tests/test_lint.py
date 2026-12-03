@@ -243,6 +243,68 @@ class NativeCountTests(unittest.TestCase):
         self.assertEqual(native["posts"][0]["post"], 1)
 
 
+class BlueprintTests(unittest.TestCase):
+    """T12: molde `case-cliente`, regexes ancoradas e benchmark com amostra pequena."""
+
+    CASE_OK = (
+        "Reduzimos o tempo de fechamento de 14 dias para 3 dias no cliente X. "
+        "Medimos pelo dashboard financeiro na janela de janeiro a março. "
+        "O cliente autorizou a publicação do número. "
+        "No mesmo período também mudamos o ERP. "
+        "Limitação: outro time pode ter outro resultado."
+    )
+
+    def run_cli(self, argv):
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            code = cli.main(argv)
+        return code, buf.getvalue()
+
+    def test_case_cliente_is_listed(self):
+        code, out = self.run_cli(["blueprint", "case-cliente"])
+        self.assertEqual(code, 0)
+        self.assertIn("Case de cliente", out)
+        self.assertIn("antes/depois", out)
+
+    def test_case_cliente_flags_every_missing_element(self):
+        r = lint.lint_text("Melhoramos o processo e o time comemorou.", platform="linkedin", blueprint="case-cliente")
+        found = {f["id"] for f in r["findings"] if f["id"].startswith("blueprint.case-cliente.")}
+        self.assertEqual(found, {
+            "blueprint.case-cliente.before_after",
+            "blueprint.case-cliente.methodology",
+            "blueprint.case-cliente.client_auth",
+            "blueprint.case-cliente.other_changes",
+            "blueprint.case-cliente.limits",
+        })
+
+    def test_case_cliente_accepts_a_complete_case(self):
+        r = lint.lint_text(self.CASE_OK, platform="linkedin", blueprint="case-cliente")
+        self.assertEqual([f["id"] for f in r["findings"] if f["id"].startswith("blueprint.case-cliente.")], [])
+
+    def test_saveable_decision_rule_needs_a_word_boundary(self):
+        bad = lint.lint_text("Fase 5 da base de classe.", platform="linkedin", blueprint="saveable")
+        self.assertIn("blueprint.saveable.decision_rule", {f["id"] for f in bad["findings"] if f["severity"] == "warn"})
+        good = lint.lint_text("Se o time cresce, escolha o plano B; medimos 3 projetos.", platform="linkedin", blueprint="saveable")
+        self.assertNotIn("blueprint.saveable.decision_rule", {f["id"] for f in good["findings"]})
+
+    def test_benchmark_accepts_min_median_max_for_a_small_sample(self):
+        small = ("Mediana de 3 execuções no M1, versão 2.1 do banco: 84ms. Reprodução em github.com/a/b. "
+                 "Ponto de partida, não vale para produção.")
+        r = lint.lint_text(small, platform="hn", blueprint="benchmark")
+        self.assertNotIn("blueprint.benchmark.percentiles", {f["id"] for f in r["findings"]})
+        big = ("Mediana de 40 execuções no M1, versão 2.1 do banco: 84ms. Script em github.com/a/b. "
+               "Em produção pode variar.")
+        r2 = lint.lint_text(big, platform="hn", blueprint="benchmark")
+        self.assertIn("blueprint.benchmark.percentiles", {f["id"] for f in r2["findings"]})
+
+    def test_benchmark_limits_accept_scope_caveats(self):
+        for phrase in ("ponto de partida", "não vale para", "só nesta máquina"):
+            with self.subTest(phrase=phrase):
+                text = f"Medimos 84ms em 3 rodadas no M1, versão 2.1. {phrase}."
+                r = lint.lint_text(text, platform="hn", blueprint="benchmark")
+                self.assertNotIn("blueprint.benchmark.limits", {f["id"] for f in r["findings"]})
+
+
 class AccumulationTests(unittest.TestCase):
     ONE = "Cortamos o p99 de 200ms para 84ms. Vamos mergulhar nisso: o índice composto em orders(customer_id, created_at) resolveu o seq scan de 3 milhões de linhas."
 

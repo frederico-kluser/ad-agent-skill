@@ -930,6 +930,16 @@ def r_alt(ctx: Ctx) -> list[Finding]:
 # --------------------------------------------------------------------------- 7. blueprints (estrutura)
 
 
+def _small_sample_ok(spec: dict, folded: str) -> bool:
+    """Aceita mín/mediana/máx. quando o texto declara poucas execuções (n < max_n) e não promete percentis."""
+    accept = spec.get("regex")
+    sample = spec.get("sample_regex")
+    if not accept or not sample or not re.search(accept, folded):
+        return False
+    limit = spec.get("max_n", 30)
+    return any(int(n) < limit for n in re.findall(sample, folded) if str(n).isdigit())
+
+
 @rule("blueprint.missing")
 def r_blueprint(ctx: Ctx) -> list[Finding]:
     """Checa os elementos obrigatórios do blueprint pedido (data/blueprints.json)."""
@@ -948,6 +958,8 @@ def r_blueprint(ctx: Ctx) -> list[Finding]:
         hay = kb.fold_text(ctx.text[: el.get("chars", 140)]) if el.get("where") == "first_chars" else ctx.folded
         found = bool(rx.search(hay)) if rx else True
         ok = (not found) if el.get("mode") == "absent" else found
+        if not ok and el.get("small_sample") and _small_sample_ok(el["small_sample"], ctx.folded):
+            ok = True
         if not ok:
             out.append(Finding(f"blueprint.{ctx.blueprint}.{el['id']}", el.get("severity", "warn"), f"[{bp['name']}] falta: {el['label']}.", el.get("hint", ""), src=src))
     return out
