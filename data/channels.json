@@ -132,7 +132,12 @@
    "needs_audience": false,
    "requires_all": [],
    "requires_any": [],
-   "avoid_when": []
+   "avoid_when": [],
+   "ai_text": {
+    "status": "nao-verificada",
+    "checked": "2026-12-03",
+    "note": "sem item de política de texto lido (README/Discussions são seus)"
+   }
   },
   "hn-show": {
    "name": "Hacker News (Show HN)",
@@ -218,7 +223,13 @@
      "question": "Dá para experimentar sem cadastro?",
      "avoid_if": false
     }
-   ]
+   ],
+   "ai_text": {
+    "status": "proibida",
+    "kb": "hn.ai.generated-text",
+    "checked": "2026-12-03",
+    "note": "submissões e comentários: texto gerado ou editado por IA é proibido"
+   }
   },
   "product-hunt": {
    "name": "Product Hunt (e DevHunt)",
@@ -284,7 +295,12 @@
    "paid": false,
    "needs_audience": false,
    "requires_all": [],
-   "blueprints": []
+   "blueprints": [],
+   "ai_text": {
+    "status": "nao-verificada",
+    "checked": "2026-12-03",
+    "note": "a página de ajuda bloqueou a leitura (403 Cloudflare em 03/12/2026)"
+   }
   },
   "lobsters": {
    "name": "Lobsters",
@@ -345,7 +361,12 @@
    "needs_audience": false,
    "requires_all": [],
    "requires_any": [],
-   "pros": []
+   "pros": [],
+   "ai_text": {
+    "status": "nao-verificada",
+    "checked": "2026-12-03",
+    "note": "sem item de política de IA lido"
+   }
   },
   "reddit-selfhosted": {
    "name": "Reddit — r/selfhosted (megathread de projetos novos)",
@@ -412,7 +433,12 @@
      "question": "O projeto é auto-hospedável?",
      "avoid_if": false
     }
-   ]
+   ],
+   "ai_text": {
+    "status": "nao-verificada",
+    "checked": "2026-12-03",
+    "note": "regras do sub sem página oficial lida (Reddit 403 em 03/12/2026)"
+   }
   },
   "reddit-tech-subs": {
    "name": "Reddit — r/webdev, r/programming, r/SideProject, r/LocalLLaMA",
@@ -469,7 +495,13 @@
    "requires_any": [],
    "blueprints": [],
    "avoid_when": [],
-   "pros": []
+   "pros": [],
+   "ai_text": {
+    "status": "tolerada",
+    "kb": "rd.programming.ia-llm-fora-de-topico",
+    "checked": "2026-12-03",
+    "note": "r/programming: IA/LLM fora de tópico, salvo conteúdo profundamente técnico; outros subs variam"
+   }
   },
   "dev-to": {
    "name": "dev.to / Hashnode (artigos)",
@@ -523,7 +555,12 @@
    "requires_all": [],
    "requires_any": [],
    "avoid_when": [],
-   "pros": []
+   "pros": [],
+   "ai_text": {
+    "status": "nao-verificada",
+    "checked": "2026-12-03",
+    "note": "só fontes de terceiros (ch.dev-to.ai-guidelines-secondhand, ch.dev-to.ai-disclosure); página oficial não lida"
+   }
   },
   "changelog-news": {
    "name": "Changelog News (envio de notícia)",
@@ -574,7 +611,12 @@
    "requires_all": [],
    "requires_any": [],
    "blueprints": [],
-   "pros": []
+   "pros": [],
+   "ai_text": {
+    "status": "nao-verificada",
+    "checked": "2026-12-03",
+    "note": "sem item de política de IA lido"
+   }
   },
   "awesome-lists": {
    "name": "Awesome-lists (listas curadas no GitHub)",
@@ -626,7 +668,12 @@
    "requires_any": [],
    "blueprints": [],
    "avoid_when": [],
-   "pros": []
+   "pros": [],
+   "ai_text": {
+    "status": "nao-verificada",
+    "checked": "2026-12-03",
+    "note": "cada lista tem regra própria; sem item de política de IA lido"
+   }
   },
   "youtube": {
    "name": "YouTube (demo e tutoriais)",
@@ -678,7 +725,12 @@
    "requires_all": [],
    "blueprints": [],
    "avoid_when": [],
-   "risks": []
+   "risks": [],
+   "ai_text": {
+    "status": "nao-verificada",
+    "checked": "2026-12-03",
+    "note": "sem item de política de texto/roteiro lido"
+   }
   },
   "linkedin-posts": {
    "name": "LinkedIn (perfil pessoal)",
@@ -749,7 +801,13 @@
    "requires_any": [],
    "br_notes": [
     "No Brasil: alcance potencial de anúncios de ~67% da população 18+ (DataReportal, nov/2026)"
-   ]
+   ],
+   "ai_text": {
+    "status": "tolerada",
+    "kb": "li.policy.ai-assist-ok-voice",
+    "checked": "2026-12-03",
+    "note": "texto assistido por IA é permitido com voz própria; mídia sintética exige rótulo (cmp.linkedin.pcp-midia-sintetica)"
+   }
   },
   "x-posts": {
    "name": "X (posts e threads)",
@@ -809,7 +867,13 @@
    "requires_all": [],
    "requires_any": [],
    "avoid_when": [],
-   "pros": []
+   "pros": [],
+   "ai_text": {
+    "status": "tolerada",
+    "kb": "cmp.x.rules-midia-sintetica",
+    "checked": "2026-12-03",
+    "note": "texto não é proibido; mídia sintética/manipulada precisa ser rotulada"
+   }
   },
   "bluesky": {
    "name": "Bluesky",
@@ -861,7 +925,12 @@
    "requires_any": [],
    "blueprints": [],
    "avoid_when": [],
-   "pros": []
+   "pros": [],
+   "ai_text": {
+    "status": "nao-verificada",
+    "checked": "2026-12-03",
+    "note": "sem item de política de texto de IA lido"
+   }
   },
   "threads": {
    "name": "Threads",
@@ -914,7 +983,12 @@
    "requires_any": [],
    "blueprints": [],
    "avoid_when": [],
-   "pros": []
+   "pros": [],
+   "ai_text": {
+    "status": "nao-verificada",
+    "checked": "2026-12-03",
+    "note": "sem item de política de texto de IA lido"
+   }
   },
   "tabnews": {
    "name": "TabNews (comunidade dev BR)",
@@ -976,7 +1050,12 @@
    "needs_audience": false,
    "requires_all": [],
    "requires_any": [],
-   "pros": []
+   "pros": [],
+   "ai_text": {
+    "status": "nao-verificada",
+    "checked": "2026-12-03",
+    "note": "só opinião de usuários (ch.tabnews.ai-skepticism); opinião não é política"
+   }
   },
   "reddit-brdev": {
    "name": "Reddit — r/brdev",
@@ -1028,7 +1107,12 @@
    "requires_all": [],
    "requires_any": [],
    "blueprints": [],
-   "pros": []
+   "pros": [],
+   "ai_text": {
+    "status": "nao-verificada",
+    "checked": "2026-12-03",
+    "note": "página de regras bloqueada (403/snooserv) e sem snapshot em 03/12/2026"
+   }
   },
   "linkedin-ads": {
    "name": "LinkedIn Ads",
@@ -1088,7 +1172,12 @@
    "requires_any": [],
    "blueprints": [],
    "pros": [],
-   "min_budget_usd_month": 300
+   "min_budget_usd_month": 300,
+   "ai_text": {
+    "status": "nao-verificada",
+    "checked": "2026-12-03",
+    "note": "política de anúncio não lida para texto de IA"
+   }
   },
   "reddit-ads": {
    "name": "Reddit Ads",
@@ -1144,7 +1233,12 @@
    "requires_any": [],
    "blueprints": [],
    "pros": [],
-   "min_budget_usd_month": 3000
+   "min_budget_usd_month": 3000,
+   "ai_text": {
+    "status": "nao-verificada",
+    "checked": "2026-12-03",
+    "note": "política de anúncio não lida para texto de IA"
+   }
   },
   "x-ads": {
    "name": "X Ads",
@@ -1198,7 +1292,12 @@
    "requires_any": [],
    "blueprints": [],
    "pros": [],
-   "min_budget_usd_month": null
+   "min_budget_usd_month": null,
+   "ai_text": {
+    "status": "nao-verificada",
+    "checked": "2026-12-03",
+    "note": "política de anúncio não lida para texto de IA"
+   }
   },
   "this-week-in-rust": {
    "name": "This Week in Rust (newsletter)",

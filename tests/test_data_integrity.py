@@ -713,6 +713,24 @@ class CoverageTests(unittest.TestCase):
 
 
 class ChannelsTests(unittest.TestCase):
+    def test_every_channel_declares_ai_text_policy_honestly(self):
+        """T41: todo canal diz se texto de IA é proibido/tolerado/não verificado; kb só existe quando há política lida."""
+        ch = data("channels")
+        ids = kb_ids()
+        bad = []
+        for cid, c in ch["channels"].items():
+            ai = c.get("ai_text")
+            if not isinstance(ai, dict):
+                bad.append((cid, "ai_text ausente"))
+                continue
+            if ai.get("status") not in ("proibida", "tolerada", "nao-verificada"):
+                bad.append((cid, "status inválido", ai.get("status")))
+            if ai.get("status") != "nao-verificada" and ai.get("kb") not in ids:
+                bad.append((cid, "status exige item de kb que exista", ai.get("kb")))
+            if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(ai.get("checked", ""))):
+                bad.append((cid, "checked deve ser AAAA-MM-DD", ai.get("checked")))
+        self.assertFalse(bad, summary(bad))
+
     def test_every_channel_is_complete_and_consistent(self):
         ch = data("channels")
         tipos, objetivos = set(ch["company_types"]), set(ch["goals"])
