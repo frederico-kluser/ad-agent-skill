@@ -1,4 +1,4 @@
-"""Testes dos utilitários de texto (contagens, sentenças, links, hashtags, idioma, legibilidade)."""
+"""Testes dos utilitários de texto (gate de CI) (contagens, sentenças, links, hashtags, idioma, legibilidade)."""
 
 import sys
 import unittest
