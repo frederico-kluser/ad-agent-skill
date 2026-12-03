@@ -357,5 +357,75 @@ class NoSecretsAnywhereTests(unittest.TestCase):
             self.assertIsNone(re.search(r"sk-or-v1-[0-9a-f]{16,}", out + err), argv)
 
 
+class BrazilianNumberArgsTests(unittest.TestCase):
+    """T04: os argumentos numéricos aceitam o formato brasileiro que a documentação usa."""
+
+    def test_where_followers_with_thousands_separator(self):
+        rc, out, _ = ad("where", "--type", "oss-library", "--goal", "adoption", "--followers", "linkedin=3.200", "--json")
+        self.assertEqual(rc, 0, out)
+        self.assertEqual(json.loads(out)["profile"]["followers"]["linkedin"], 3200)
+
+    def test_where_budget_with_thousands_separator(self):
+        rc, out, _ = ad("where", "--type", "b2b-saas", "--goal", "leads", "--budget", "1.500", "--json")
+        self.assertEqual(rc, 0, out)
+        self.assertEqual(json.loads(out)["profile"]["budget_usd_month"], 1500)
+
+    def test_expect_ctr_percent_comma_and_dot_agree(self):
+        rows = []
+        for ctr in ("1%", "0,01", "0.01"):
+            rc, out, _ = ad("expect", "--channel", "linkedin-posts", "--followers", "900", "--impressions", "20.000", "--ctr", ctr, "--json")
+            self.assertEqual(rc, 0, out)
+            rows.append(json.loads(out)["funnel"]["rows"][0]["ctr"])
+        self.assertEqual(rows, [0.01, 0.01, 0.01])
+
+    def test_ambiguous_int_is_a_clean_error(self):
+        # em taxa o ponto é decimal (1.5 é válido, ainda que fora de 0–1); em inteiro/moeda é ambíguo
+        for argv in (("where", "--followers", "linkedin=1.5"), ("where", "--budget", "1.5"), ("expect", "--impressions", "1.5")):
+            rc, out, err = ad(*argv)
+            self.assertEqual(rc, 2, (argv, out, err))
+            self.assertRegex(err, r"^Erro: .+ — Solução: .+", argv)
+            self.assertNotIn("Traceback", err)
+
+
+class InputEncodingTests(unittest.TestCase):
+    """T05: UTF-16/BOM lido, cp1252 com aviso, binário recusado (antes viravam lixo aprovado)."""
+
+    def test_utf16_file_is_linted_normally(self):
+        text = "Cortei a latência p99 de 200ms para 84ms com um índice composto no Postgres 16."
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d, "post.txt")
+            f.write_bytes(text.encode("utf-16"))
+            rc, out, err = ad("lint", str(f), "--platform", "linkedin")
+            self.assertEqual(rc, 0, out + err)
+            self.assertNotIn("\x00", out)
+            self.assertIn("LINT", out)
+            self.assertIn("VEREDITO: APROVADO", out)
+
+    def test_cp1252_is_read_with_a_warning(self):
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d, "post.txt")
+            f.write_bytes("Cobranças em atraso revisadas pelo financeiro.".encode("cp1252"))
+            rc, out, err = ad("lint", str(f))
+            self.assertEqual(rc, 0, out + err)
+            self.assertIn("cp1252", err)
+            self.assertIn("Cobranças", out)
+
+    def test_binary_file_is_refused(self):
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d, "capa.png")
+            f.write_bytes(png(4, 4))
+            rc, out, err = ad("lint", str(f))
+            self.assertEqual(rc, 2, out + err)
+            self.assertRegex(err, r"^Erro: .+ — Solução: .+")
+            self.assertIn("image-check", err)
+
+    def test_utf16_profile_json_is_accepted(self):
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d, "perfil.json")
+            f.write_bytes(json.dumps({"type": "oss-library", "goals": ["adoption"]}).encode("utf-16"))
+            rc, out, err = ad("where", "--profile", str(f), "--json")
+            self.assertEqual(rc, 0, out + err)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -78,5 +78,62 @@ class LanguageTests(unittest.TestCase):
         self.assertGreater(st["cv"], 0.5)
 
 
+class BrazilianNumberTests(unittest.TestCase):
+    """T04: milhar com ponto, decimal com vírgula e '%' — com erro claro quando ambíguo."""
+
+    def test_thousands_and_decimals(self):
+        self.assertEqual(tu.parse_pt_number("3.200", "int"), 3200)
+        self.assertEqual(tu.parse_pt_number("1.500", "money"), 1500)
+        self.assertEqual(tu.parse_pt_number("1.234.567", "int"), 1234567)
+        self.assertEqual(tu.parse_pt_number("1500", "int"), 1500)
+        self.assertEqual(tu.parse_pt_number("0,01", "rate"), 0.01)
+        self.assertEqual(tu.parse_pt_number("1.234,5", "rate"), 1234.5)
+
+    def test_rate_keeps_point_as_decimal(self):
+        self.assertEqual(tu.parse_pt_number("0.01", "rate"), 0.01)
+        self.assertEqual(tu.parse_pt_number("1%", "rate"), 0.01)
+        self.assertEqual(tu.parse_pt_number("100%", "rate"), 1.0)
+        self.assertEqual(tu.parse_pt_number("-58%", "rate"), -0.58)
+
+    def test_ambiguous_forms_raise_with_hint(self):
+        for text, kind in (("1.5", "int"), ("1.5", "money"), ("3.20", "int"), ("0.001", "int"), ("1,5", "int")):
+            with self.assertRaises(tu.AdError) as ctx:
+                tu.parse_pt_number(text, kind)
+            self.assertTrue(ctx.exception.hint, text)
+        with self.assertRaises(tu.AdError):
+            tu.parse_pt_number("1%", "int")
+        with self.assertRaises(tu.AdError):
+            tu.parse_pt_number("abc", "int")
+
+    def test_unknown_kind_is_a_programming_error(self):
+        with self.assertRaises(ValueError):
+            tu.parse_pt_number("1", "litros")
+
+
+class DecodeBytesTests(unittest.TestCase):
+    """T05: UTF-16/BOM, cp1252 com aviso e binário recusado (em vez de substituto silencioso)."""
+
+    def test_utf8_and_bom_variants(self):
+        # utf-16/utf-32 do Python já gravam o BOM; UTF-16 sem BOM é binário para o detector
+        for enc in ("utf-8", "utf-8-sig", "utf-16", "utf-32"):
+            text = "Cortei a latência p99 em 44%."
+            data = text.encode(enc)
+            got, used, warning = tu.decode_bytes(data)
+            self.assertEqual(got, text, enc)
+            self.assertIn(used, enc)
+            self.assertIsNone(warning)
+
+    def test_cp1252_warns_but_reads(self):
+        got, used, warning = tu.decode_bytes("cobranças".encode("cp1252"))
+        self.assertEqual(got, "cobranças")
+        self.assertEqual(used, "cp1252")
+        self.assertIn("cp1252", warning or "")
+
+    def test_binary_is_refused(self):
+        with self.assertRaises(tu.AdError) as ctx:
+            tu.decode_bytes(b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR")
+        self.assertIn("não parece texto", ctx.exception.message)
+
+
 if __name__ == "__main__":
     unittest.main()

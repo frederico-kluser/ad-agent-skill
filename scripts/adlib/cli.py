@@ -40,8 +40,12 @@ def read_input(path: str | None, text: str | None) -> str:
         return sys.stdin.read()
     if not os.path.isfile(path):
         raise AdError(f"arquivo não encontrado: {path}", hint="confira o caminho; use aspas se houver espaços")
-    with open(path, "r", encoding="utf-8-sig", errors="replace") as fh:
-        return fh.read()
+    with open(path, "rb") as fh:
+        data = fh.read()
+    text, _encoding, warning = tu.decode_bytes(data)
+    if warning:
+        print(warning, file=sys.stderr)
+    return text
 
 
 def emit(obj, as_json: bool, render=None) -> None:
@@ -227,6 +231,10 @@ def render_kb_item(it: dict) -> str:
 
 
 def cmd_kb(a: argparse.Namespace) -> int:
+    if a.kb_cmd == "stats":
+        out = kb_stats()
+        emit(out, a.json, render_stats)
+        return 0
     if a.kb_cmd == "search":
         res = kb.search(a.query, limit=a.limit, platform=a.platform, topic=a.topic)
         emit(res, a.json, lambda rs: "\n\n".join(render_kb_item(x) for x in rs) if rs else "Nenhum item encontrado. Tente outros termos ou rode: ad.py kb topics")
@@ -274,6 +282,54 @@ def cmd_kb(a: argparse.Namespace) -> int:
         emit(topics, a.json, lambda t: "\n".join(f"  {k}: {v}" for k, v in sorted(t.items())))
         return 0
     return 2
+
+
+def _fmt_int(n: int) -> str:
+    return f"{n:,}".replace(",", ".")
+
+
+def kb_stats() -> dict:
+    """Contagens que a documentação cita — a fonte é sempre data/*.json (T02)."""
+    items = kb.load("kb")["items"]
+    srcs = kb.sources()
+    cov = kb.load("coverage")
+
+    def count(field: str, rows) -> dict:
+        acc: dict[str, int] = {}
+        for row in rows:
+            key = str(row.get(field) or "?")
+            acc[key] = acc.get(key, 0) + 1
+        return dict(sorted(acc.items(), key=lambda kv: (-kv[1], kv[0])))
+
+    return {
+        "items": len(items),
+        "items_by_type": count("type", items),
+        "items_by_confidence": count("confidence", items),
+        "items_by_manual_verdict": count("manual_verdict", items),
+        "items_by_verification_level": count("verification_level", items) if any("verification_level" in i for i in items) else {},
+        "sources": {
+            "total": len(srcs),
+            "by_tier": {t: sum(1 for s in srcs.values() if s.get("tier") == t) for t in ("A", "B", "C", "D")},
+            "read": {r: sum(1 for s in srcs.values() if s.get("read") == r) for r in ("trechos", "integral")},
+        },
+        "coverage": {
+            "expected_lines": len(cov.get("expected_lines", [])),
+            "structural": len(cov.get("structural", [])),
+        },
+    }
+
+
+def render_stats(s: dict) -> str:
+    lines = [f"BASE DE CONHECIMENTO · {_fmt_int(s['items'])} itens · {_fmt_int(s['sources']['total'])} fontes", ""]
+    lines.append("Itens por tipo: " + " · ".join(f"{k} {_fmt_int(v)}" for k, v in s["items_by_type"].items()))
+    lines.append("Itens por confiança: " + " · ".join(f"{k} {_fmt_int(v)}" for k, v in s["items_by_confidence"].items()))
+    lines.append("Itens por veredito do manual: " + " · ".join(f"{k} {_fmt_int(v)}" for k, v in s["items_by_manual_verdict"].items()))
+    if s.get("items_by_verification_level"):
+        lines.append("Itens por nível de leitura da fonte: " + " · ".join(f"{k} {_fmt_int(v)}" for k, v in s["items_by_verification_level"].items()))
+    lines.append("Fontes por nível: " + " · ".join(f"{k} {_fmt_int(v)}" for k, v in s["sources"]["by_tier"].items()))
+    lines.append("Fontes por profundidade de leitura: " + " · ".join(f"{k} {_fmt_int(v)}" for k, v in s["sources"]["read"].items()))
+    lines.append(f"Cobertura do manual de origem: {_fmt_int(s['coverage']['expected_lines'])} unidades substantivas · {_fmt_int(s['coverage']['structural'])} estruturais")
+    return "\n".join(lines)
 
 
 COMPLIANCE_AREAS = {
@@ -349,13 +405,29 @@ def cmd_rules(a: argparse.Namespace) -> int:
 def cmd_where(a: argparse.Namespace) -> int:
     from . import planner
 
+    a.hours = _num_arg(a.hours, "hours", "money")
+    a.budget = _num_arg(a.budget, "budget", "money")
     return planner.run_cli(a)
 
 
 def cmd_expect(a: argparse.Namespace) -> int:
     from . import expect
 
+    a.impressions = _num_arg(a.impressions, "impressions", "money")
+    a.ctr = _num_arg(a.ctr, "ctr", "rate")
+    a.signup_rate = _num_arg(a.signup_rate, "signup-rate", "rate")
+    a.paid_rate = _num_arg(a.paid_rate, "paid-rate", "rate")
     return expect.run_cli(a)
+
+
+def _num_arg(value, name: str, kind: str):
+    """Converte número em formato brasileiro (3.200, 0,01, 1%) em valor — com erro claro, exit 2."""
+    if value is None:
+        return None
+    try:
+        return tu.parse_pt_number(value, kind)
+    except AdError as exc:
+        raise AdError(f"--{name}: {exc.message}", hint=exc.hint) from exc
 
 
 def cmd_blueprint(a: argparse.Namespace) -> int:
@@ -498,6 +570,8 @@ def build_parser() -> argparse.ArgumentParser:
     k = ksub.add_parser("show")
     k.add_argument("id")
     k.add_argument("--json", action="store_true")
+    k = ksub.add_parser("stats", help="contagens da base: itens, fontes por nível e leitura, vereditos e cobertura")
+    k.add_argument("--json", action="store_true")
     k = ksub.add_parser("stale")
     k.add_argument("--today")
     k.add_argument("--json", action="store_true")
@@ -537,8 +611,8 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--goal", action="append", help="adoption|stars|signups|leads|hiring|awareness|community|feedback|sales (repetível)")
     s.add_argument("--geo", help="BR|global")
     s.add_argument("--lang", help="pt-BR|en")
-    s.add_argument("--hours", type=float, help="horas por semana disponíveis")
-    s.add_argument("--budget", type=float, help="orçamento mensal em US$ (0 = só orgânico)")
+    s.add_argument("--hours", help="horas por semana disponíveis (aceita 1.500, 1,5 e 1%)")
+    s.add_argument("--budget", help="orçamento mensal em US$ (0 = só orgânico; aceita 3.200 e 0,01)")
     s.add_argument("--has", help="ativos disponíveis, separados por vírgula: public_repo,demo_no_signup,video_demo,benchmarks,case_studies,founder_photo,screenshots,landing_page")
     s.add_argument("--followers", action="append", help="canal=N (ex.: linkedin=500) repetível")
     s.add_argument("--top", type=int, default=8, help="quantos canais detalhar (padrão 8)")
@@ -549,10 +623,10 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--channel", "-c", action="append", help="id do canal (veja: ad.py expect --list)")
     s.add_argument("--list", action="store_true", help="lista os canais/campanhas disponíveis")
     s.add_argument("--followers", type=int, help="seguidores do perfil (para canais por seguidores)")
-    s.add_argument("--impressions", type=float)
-    s.add_argument("--ctr", type=float, help="taxa de clique (0-1)")
-    s.add_argument("--signup-rate", type=float, help="taxa de cadastro por clique (0-1)")
-    s.add_argument("--paid-rate", type=float, help="taxa de pagantes por cadastro (0-1)")
+    s.add_argument("--impressions", help="impressões (aceita 20.000)")
+    s.add_argument("--ctr", help="taxa de clique (0-1; aceita 1%% = 0,01)")
+    s.add_argument("--signup-rate", help="taxa de cadastro por clique (0-1; aceita 5%% = 0,05)")
+    s.add_argument("--paid-rate", help="taxa de pagantes por cadastro (0-1; aceita 2%% = 0,02)")
     s.add_argument("--json", action="store_true")
     s.set_defaults(fn=cmd_expect)
 
@@ -685,4 +759,3 @@ def main(argv: list[str] | None = None) -> int:
             return 2
     finally:
         sys.stdout, sys.stderr = real_out, real_err
-

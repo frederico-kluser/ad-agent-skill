@@ -47,6 +47,100 @@ imagens opcional (`scripts/adlib/openrouter.py`); `check_skill.py` recusa import
 
 `python scripts/ad.py kb stale` lista o que passou do prazo de verificação.
 
+### Fonte de verdade: `data/*.json`
+
+`data/*.json` **é** a fonte de verdade do conhecimento. Os geradores da v0.1 (scripts que montaram a base a
+partir do manual de origem) ficam arquivados **fora** do repositório: não regenere os JSON a partir deles —
+qualquer regeneração apagaria correções feitas à mão e o histórico de verificação. Edite os arquivos
+diretamente e prove que continuam válidos com as validações abaixo.
+
+O que `scripts/check_skill.py` e `tests/test_data_integrity.py` conferem em cada item de `data/kb.json`:
+
+| Regra | Limite/valor |
+|---|---|
+| `title` | ≤ 80 caracteres |
+| `claim` | ≤ 320 caracteres |
+| `caveat` | ≤ 260 caracteres |
+| `type` | `oficial`, `codigo-aberto`, `estudo-controlado`, `estudo-observacional`, `estimativa-de-fornecedor`, `opiniao`, `pratica`, `inferencia` |
+| `confidence` | `alta`, `moderada`, `baixa`, `muito-baixa` |
+| `manual_verdict` | `confirmada`, `parcial`, `corrigida`, `refutada`, `contexto`, `extensao`, `nao-verificavel` |
+| `volatility` | `high`, `medium`, `low` |
+| `sources` | cada slug existe em `data/sources.json`; fonte única de nível D ⇒ confiança `baixa`/`muito-baixa` |
+| `manual_lines` | cada id (`L123`, `EXT`, `GRAFICO1`) existe em `data/coverage.json` |
+| cobertura | toda linha de `coverage.json → expected_lines` tem ao menos um item que a cita |
+
+### Editar um item de `data/kb.json`
+
+Exemplo real (`med.linkedin.image.nocrop`, a ressalva de que "sem corte" não tem fonte oficial):
+
+1. Leia o item e as fontes dele:
+
+   ```bash
+   python scripts/ad.py kb show med.linkedin.image.nocrop
+   ```
+
+2. Edite no `data/kb.json` só o que a fonte sustenta: `claim`, `value`, `caveat`, `type`, `confidence`.
+   Se o texto mudou, atualize também `verified_on` (data em que **você** releu a fonte, `AAAA-MM-DD`).
+   Mudou a confiança? Reveja `volatility` (`high` para limites/políticas que mudam).
+
+3. Citou uma fonte nova? Acrescente-a em `data/sources.json` com a chave sendo o `slug`:
+
+   ```json
+   "linkedin-help-a518909": {
+     "url": "https://www.linkedin.com/help/linkedin/answer/a518909",
+     "title": "LinkedIn Help: ...",
+     "type": "oficial",
+     "tier": "A",
+     "year": 2026,
+     "venue": "LinkedIn Help",
+     "read": "trechos",
+     "accessed": "2026-12-03"
+   }
+   ```
+
+   `tier` é A (oficial/código/artigo revisto), B (documentação de terceiro confiável), C (blog/imprensa) ou
+   D (fornecedor, fórum, opinião); `read` é `trechos` ou `integral`. Prefira `integral` quando leu a página toda.
+
+4. Rode as validações:
+
+   ```bash
+   python scripts/ad.py kb show med.linkedin.image.nocrop   # confira a leitura final
+   python scripts/check_skill.py
+   python -m unittest tests.test_data_integrity
+   ```
+
+### Adicionar um item novo
+
+Copie este esqueleto (é o mínimo que o teste de integridade exige) e ajuste os valores; o `id` segue
+`<área>.<tema>.<slug>` e nunca se repete:
+
+```json
+{
+  "id": "med.linkedin.image.exemplo",
+  "topic": "media",
+  "platform": "linkedin",
+  "title": "Título curto e específico (≤ 80 caracteres)",
+  "claim": "Uma afirmação só, com número, data e escopo, ≤ 320 caracteres.",
+  "value": "+25% de altura (4:5 vs 1:1)",
+  "type": "oficial",
+  "confidence": "moderada",
+  "caveat": "O que a fonte NÃO garante; ≤ 260 caracteres.",
+  "sources": ["linkedin-help-a518909"],
+  "verified_on": "2026-12-03",
+  "volatility": "medium",
+  "tags": ["linkedin", "imagem"],
+  "manual_lines": ["EXT"],
+  "manual_verdict": "extensao",
+  "q": "Q27"
+}
+```
+
+`manual_lines: ["EXT"]` diz que o item **estende** a base (não veio de uma linha do manual de origem);
+`manual_verdict: "extensao"` é o veredito correspondente. Se o item responde a uma linha do manual, use o id
+real (`L164`) e o veredito certo (`confirmada`, `parcial`, `corrigida`, `refutada`, `contexto`). O que não foi
+verificado entra como `nao-verificavel` com o motivo no `caveat`, nunca como fato — e nunca com confiança
+`alta`/`moderada`.
+
 ## Como enviar uma mudança
 
 - **Nunca envie direto para `main`**: rulesets recusam. Tudo entra por pull request.

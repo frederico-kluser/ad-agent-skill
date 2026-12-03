@@ -8,9 +8,11 @@ from __future__ import annotations
 import json
 import os
 import re
+import sys
 from typing import Any
 
 from . import kb
+from . import textutil as tu
 from .errors import AdError
 
 KNOWN_ASSETS = ("public_repo", "demo_no_signup", "landing_page", "video_demo", "benchmarks", "case_studies", "founder_photo", "screenshots", "newsletter")
@@ -31,8 +33,12 @@ def load_profile(args: Any) -> dict:
         if not os.path.isfile(path):
             raise AdError(f"perfil não encontrado: {path}", hint="veja assets/profile.example.json")
         try:
-            with open(path, "r", encoding="utf-8-sig") as fh:
-                prof = json.load(fh)
+            with open(path, "rb") as fh:
+                raw_profile = fh.read()
+            profile_text, _encoding, warning = tu.decode_bytes(raw_profile)
+            if warning:
+                print(warning, file=sys.stderr)
+            prof = json.loads(profile_text)
         except ValueError as exc:
             raise AdError(f"perfil inválido (JSON): {exc}", hint="valide com um parser JSON; veja assets/profile.example.json") from exc
         if not isinstance(prof, dict):
@@ -79,6 +85,14 @@ def _number(v: Any, what: str, as_int: bool = False) -> float | int | None:
         return None
     if isinstance(v, bool):
         raise AdError(f"perfil inválido: '{what}' deve ser um número", hint="ex.: 4 (horas) ou 0 (orçamento)")
+    if isinstance(v, str):
+        try:
+            n = tu.parse_pt_number(v, "int" if as_int else "money")
+        except AdError as exc:
+            raise AdError(f"perfil inválido: '{what}': {exc.message}", hint=exc.hint) from exc
+        if n < 0:
+            raise AdError(f"perfil inválido: '{what}' deve ser um número finito e não negativo (recebi {v!r})", hint="ex.: 4 (horas) ou 0 (orçamento)")
+        return int(n) if as_int else float(n)
     try:
         n = float(v)
     except (TypeError, ValueError) as exc:

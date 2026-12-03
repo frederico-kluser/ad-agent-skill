@@ -97,6 +97,7 @@ do que **ficou não verificado**. O roteiro completo está em [SKILL.md](SKILL.m
 | `fold` / `checklist` | dobra do "ver mais" / os 10 pontos pré-publicação com evidência |
 | `limits` | limites e políticas verificados por rede, com confiança por valor |
 | `kb search/show/list/topics/stale/corrections` | base de conhecimento verificada |
+| `kb stats` | contagens da base (itens, fontes por nível e leitura, vereditos, cobertura) — a fonte dos números deste README |
 | `where` / `expect` / `blueprint` | canais, expectativas honestas e moldes de post |
 | `image-prompt` / `capture` / `generate` | prompt de imagem, guias de captura real, geração opcional (OpenRouter) |
 | `image-check` / `strip-gps` | valida arquivo (formato, bytes, proporção, GPS, C2PA, alt) / remove GPS de JPEG |
@@ -111,6 +112,7 @@ A skill nasceu de um manual técnico de construção de posts para devs (2026). 
 **pesquisou cada afirmação nas fontes originais** (modo de pesquisa profunda com subagentes em paralelo, escudo contra
 injeção de prompts, auditoria de lacunas e revisão adversarial) e guardou só o que se sustenta.
 
+- Os números abaixo saem de `python scripts/ad.py kb stats` (e `tests/test_readme_counts.py` falha se este texto divergir dos dados).
 - **1.242 itens** verificados em `data/kb.json`, ligados a **671 fontes** (213 de nível A: documentação oficial,
   código aberto e artigos revistos; 645 foram lidas por trechos e 26 na íntegra).
 - **Cobertura total do manual de origem:** cada uma das 106 unidades substantivas e os 5 gráficos têm item na base
