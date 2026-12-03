@@ -149,9 +149,11 @@ def check_data(root: Path, errors: list[str]) -> None:
     if len(ids) != len(set(ids)):
         errors.append("kb.json: ids duplicados")
     kb_ids = set(ids)
-    enums = {"confidence": {"alta", "moderada", "baixa", "muito-baixa"}, "volatility": {"high", "medium", "low"}}
+    enums = {"confidence": {"alta", "moderada", "baixa", "muito-baixa"}, "volatility": {"high", "medium", "low"},
+             "verification_level": {"integral", "trechos"}}
     for it in kb:
-        for field in ("id", "title", "claim", "type", "confidence", "sources", "verified_on", "topic", "platform"):
+        for field in ("id", "title", "claim", "type", "confidence", "sources", "verified_on", "topic", "platform",
+                      "verification_level", "supersedes", "superseded_by"):
             if field not in it:
                 errors.append(f"kb {it.get('id')}: campo ausente {field}")
         for k, allowed in enums.items():
@@ -160,6 +162,52 @@ def check_data(root: Path, errors: list[str]) -> None:
         for s in it.get("sources", []):
             if s not in sources:
                 errors.append(f"kb {it['id']}: fonte inexistente {s}")
+        # `integral` só quando TODAS as fontes do item foram lidas por inteiro; sem fonte não há leitura integral.
+        expected_level = "integral" if it.get("sources") and all(sources.get(s, {}).get("read") == "integral" for s in it["sources"]) else "trechos"
+        if "verification_level" in it and it["verification_level"] != expected_level:
+            errors.append(f"kb {it['id']}: verification_level {it['verification_level']} não condiz com a leitura das fontes ({expected_level})")
+        supersedes = it.get("supersedes")
+        if not isinstance(supersedes, list) or not all(isinstance(old, str) for old in supersedes):
+            errors.append(f"kb {it['id']}: supersedes deve ser lista de ids")
+            supersedes = []
+        for old in supersedes:
+            if old not in kb_ids:
+                errors.append(f"kb {it['id']}: supersedes aponta para id inexistente ({old})")
+            elif old == it["id"]:
+                errors.append(f"kb {it['id']}: supersedes aponta para o próprio item")
+        superseded_by = it.get("superseded_by")
+        if superseded_by is not None:
+            if not isinstance(superseded_by, str) or superseded_by not in kb_ids:
+                errors.append(f"kb {it['id']}: superseded_by aponta para id inexistente ({superseded_by})")
+            elif superseded_by == it["id"]:
+                errors.append(f"kb {it['id']}: superseded_by aponta para o próprio item")
+            elif it.get("confidence") == "alta":
+                errors.append(f"kb {it['id']}: item substituído mantém confiança alta")
+    # Ciclo de substituição: a aresta vai do item substituído para o substituto (as duas grafias do campo).
+    graph: dict[str, set[str]] = {item_id: set() for item_id in kb_ids}
+    for it in kb:
+        for old in it.get("supersedes") or []:
+            if isinstance(old, str) and old in kb_ids and old != it["id"]:
+                graph[old].add(it["id"])
+        nxt = it.get("superseded_by")
+        if isinstance(nxt, str) and nxt in kb_ids and nxt != it["id"]:
+            graph[it["id"]].add(nxt)
+    indegree = {item_id: 0 for item_id in graph}
+    for targets in graph.values():
+        for target in targets:
+            indegree[target] += 1
+    queue = [item_id for item_id, degree in indegree.items() if degree == 0]
+    visited = 0
+    while queue:
+        node = queue.pop()
+        visited += 1
+        for target in graph[node]:
+            indegree[target] -= 1
+            if indegree[target] == 0:
+                queue.append(target)
+    if visited != len(graph):
+        cyclic = sorted(item_id for item_id, degree in indegree.items() if degree > 0)
+        errors.append(f"kb: ciclo em supersedes/superseded_by envolvendo {', '.join(cyclic[:5])}")
     for name, p in plats.items():
         for s in p.get("sources", []):
             if s not in sources:
