@@ -257,8 +257,13 @@ def cmd_limits(a: argparse.Namespace) -> int:
 
 
 def render_kb_item(it: dict) -> str:
-    L = [f"[{it['id']}] {it['title']}  ({it.get('type', '?')}, confiança {it.get('confidence', '?')}, verificado {it.get('verified_on', '?')}, volatilidade {it.get('volatility', '?')})",
+    extra = f", leitura da fonte {it['verification_level']}" if it.get("verification_level") else ""
+    L = [f"[{it['id']}] {it['title']}  ({it.get('type', '?')}, confiança {it.get('confidence', '?')}, verificado {it.get('verified_on', '?')}, volatilidade {it.get('volatility', '?')}{extra})",
          f"    {it['claim']}"]
+    if it.get("superseded_by"):
+        L.append(f"    SUBSTITUÍDO por {it['superseded_by']}")
+    if it.get("supersedes"):
+        L.append("    Substitui: " + ", ".join(it["supersedes"]))
     if it.get("value") not in (None, ""):
         L.append(f"    Valor: {it['value']}")
     if it.get("caveat"):
@@ -455,6 +460,7 @@ def cmd_expect(a: argparse.Namespace) -> int:
     a.ctr = _num_arg(a.ctr, "ctr", "rate")
     a.signup_rate = _num_arg(a.signup_rate, "signup-rate", "rate")
     a.paid_rate = _num_arg(a.paid_rate, "paid-rate", "rate")
+    a.budget = _num_arg(a.budget, "budget", "money")
     return expect.run_cli(a)
 
 
@@ -674,7 +680,9 @@ def build_parser() -> argparse.ArgumentParser:
     s = sub.add_parser("expect", help="o que esperar de uma campanha: faixas honestas, funil e como medir")
     s.add_argument("--channel", "-c", action="append", help="id do canal (veja: ad.py expect --list)")
     s.add_argument("--list", action="store_true", help="lista os canais/campanhas disponíveis")
-    s.add_argument("--followers", type=int, help="seguidores do perfil (para canais por seguidores)")
+    s.add_argument("--followers", action="append", help="canal=N repetível (ex.: linkedin=900); usa o valor da rede do canal")
+    s.add_argument("--budget", help="orçamento mensal em US$ para campanhas pagas (aceita 5.000,50)")
+    s.add_argument("--principles", action="store_true", help="imprime também os princípios gerais")
     s.add_argument("--impressions", help="impressões (aceita 20.000)")
     s.add_argument("--ctr", help="taxa de clique (0-1; aceita 1%% = 0,01)")
     s.add_argument("--signup-rate", help="taxa de cadastro por clique (0-1; aceita 5%% = 0,05)")
@@ -689,20 +697,24 @@ def build_parser() -> argparse.ArgumentParser:
     s.set_defaults(fn=cmd_blueprint)
 
     s = sub.add_parser("image-prompt", help="monta o prompt de geração de imagem (não fotorrealista) + especificações + alt text")
-    s.add_argument("--type", "-t", required=True, help="diagram|code-card|cover|carousel-slide|stat-card|quote-card|thumbnail")
+    s.add_argument("--type", "-t", required=True, help="diagram|code-card|cover|carousel-slide|stat-card")
     s.add_argument("--platform", "-p", default="linkedin")
     s.add_argument("--title", help="título/mensagem principal")
     s.add_argument("--text", action="append", help="textos curtos que devem aparecer na imagem (repetível)")
     s.add_argument("--palette", help="cores em hex separadas por vírgula (ex.: '#0B1220,#2F6BFF,#FFFFFF')")
     s.add_argument("--style", default="dark", choices=["dark", "light"])
     s.add_argument("--model-family", default="generic", help="generic|gpt-image|gemini|flux|recraft|seedream")
+    s.add_argument("--allow-photoreal", action="store_true", help="ignora a trava contra pessoas/produtos fotorrealistas gerados por IA (não recomendado)")
     s.add_argument("--json", action="store_true")
     s.set_defaults(fn=cmd_image_prompt)
 
     s = sub.add_parser("capture", help="como obter o ativo REAL: print do produto, terminal, código, foto da pessoa...")
     s.add_argument("kind", nargs="?", help="product-screenshot|ui-recording|terminal-demo|code-screenshot|diagram|person-photo|whiteboard-photo|chart|carousel (vazio = lista)")
     s.add_argument("--platform", "-p", default="linkedin")
-    s.add_argument("--commands", help="(terminal-demo) comandos separados por ';' para gerar o arquivo .tape do VHS")
+    s.add_argument("--commands", help="(terminal-demo) comandos separados por ';' para gerar o arquivo .tape do VHS; use cmd@5s para esperar 5 s depois do comando")
+    s.add_argument("--setup", help="(terminal-demo) comandos de preparação (ex.: 'cargo install pgcrate'), executados entre Hide e Show")
+    s.add_argument("--pause", help="(terminal-demo) pausa depois de cada comando (padrão do data/assets.json, ex.: 3s)")
+    s.add_argument("--size", help="(terminal-demo) tamanho do terminal (ex.: 1920x1080); padrão: o da rede")
     s.add_argument("--title")
     s.add_argument("--out", help="grava o arquivo gerado (ex.: demo.tape)")
     s.add_argument("--json", action="store_true")
