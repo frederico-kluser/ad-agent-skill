@@ -91,8 +91,12 @@ def search(query: str, limit: int = 8, platform: str | None = None, topic: str |
             score += min(2, hay_claim.count(t)) * 1.0
         if score > 0:
             scored.append((score, it))
-    # Itens substituídos vão para o fim e levam o rótulo legível que o CLI renderiza.
-    scored.sort(key=lambda x: (1 if x[1].get("superseded_by") else 0, -x[0], x[1]["id"]))
+    # Itens substituídos vão para o fim e levam o rótulo legível que o CLI renderiza. Quando há muitos
+    # resultados, reserva-se a última vaga para o substituído mais bem pontuado — senão o `limit` o esconderia.
+    actives = sorted((x for x in scored if not x[1].get("superseded_by")), key=lambda x: (-x[0], x[1]["id"]))
+    olds = sorted((x for x in scored if x[1].get("superseded_by")), key=lambda x: (-x[0], x[1]["id"]))
+    reserve = 1 if olds and limit > 1 else 0
+    scored = actives[: max(0, limit - reserve)] + olds[:reserve]
     results = []
     for score, it in scored[:limit]:
         row = dict(it, _score=round(score, 1))

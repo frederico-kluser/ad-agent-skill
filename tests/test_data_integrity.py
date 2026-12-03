@@ -331,6 +331,23 @@ class KbSearchSupersessionTests(unittest.TestCase):
         self.assertEqual(found[-1]["_label"], "substituído por vigente")
         self.assertNotIn("_label", found[0])
 
+    def test_superseded_item_survives_a_full_page_of_matches(self):
+        """T50: com muitos resultados, o substituído não pode sumir do ``limit`` — ele fecha a lista."""
+        base = {"topic": "ranking", "platform": "all", "title": "hashtags linkedin alcance",
+                "claim": "hashtags linkedin alcance orgânico", "value": "", "sources": [], "supersedes": []}
+        items = [dict(base, id=f"ativo{i:02d}", superseded_by=None) for i in range(20)]
+        items.append(dict(base, id="antigo", superseded_by="ativo00"))
+
+        def fake_load(name):
+            self.assertEqual(name, "kb")
+            return {"items": items}
+
+        with mock.patch.object(kb, "load", side_effect=fake_load):
+            found = kb.search("hashtags linkedin", limit=8)
+        self.assertEqual(len(found), 8)
+        self.assertEqual(found[-1]["id"], "antigo")
+        self.assertEqual(found[-1]["_label"], "substituído por ativo00")
+
 
 # --------------------------------------------------------------------------- referências cruzadas
 
