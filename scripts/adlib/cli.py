@@ -86,8 +86,9 @@ def render_lint(r: dict, show_sources: bool = True, max_evidence: int = 3) -> st
     c = r["counts"]
     st = r["stats"]
     hidden = int(r.get("hidden") or 0)
+    verdict = VERDICT_LABEL[r["verdict"]] + (" (sem achados de forma)" if r["verdict"] == "aprovado" else "")
     lines = []
-    lines.append(f"LINT · {r['platform']} · {r['kind']} · idioma {r['lang']}  →  VEREDITO: {VERDICT_LABEL[r['verdict']]}  "
+    lines.append(f"LINT · {r['platform']} · {r['kind']} · idioma {r['lang']}  →  VEREDITO: {verdict}  "
                  f"({c['error']} erros · {c['warn']} avisos · {c['info']} infos)")
     if hidden:
         lines.append(f"({hidden} achado(s) de severidade menor oculto(s) por --min-severity)")
@@ -186,6 +187,29 @@ def _fmt_bytes(n: int) -> str:
     return f"{n} bytes ({n / 1_000_000:.2f} MB decimais; {n / 1048576:.2f} MiB)"
 
 
+def _fmt_limit_bytes(spec: dict) -> str:
+    """Tamanho máximo com honestidade sobre a unidade (T43): '5 MB' sem unidade não vira 5.000.000 exatos."""
+    adv = spec.get("advisory_max_bytes")
+    mx = spec.get("max_bytes")
+    note = str(spec.get("advisory_note") or "")
+    unidade_indefinida = adv and any(w in note.lower() for w in ("unidade", "sem definir", "não tem fonte oficial", "nao tem fonte oficial"))
+    if unidade_indefinida:
+        mib = adv / 1_048_576
+        if abs(mib - round(mib)) < 1e-9:  # '5 MB' de quem escreveu pensava em 5 MiB
+            return f"até ~{int(round(mib))} MiB (unidade indefinida; mire < {_fmt_int(int(round(mib)) * 1_000_000)} B)"
+        return f"até ~{adv / 1_000_000:g} MB (unidade indefinida; mire < {_fmt_int(int(adv))} B)"
+    if mx:
+        out = "até " + _fmt_bytes(int(mx))
+        if adv and int(adv) != int(mx):
+            out += f" (aviso: {_fmt_int(int(adv))} B — {note})"
+        elif note:
+            out += f" — {note}"
+        return out
+    if adv:
+        return f"até ~{adv / 1_000_000:g} MB — {note}"
+    return ""
+
+
 def render_platform(name: str, p: dict) -> str:
     L = [f"{p['name']} — limites e políticas (verificado em {p.get('verified_on', kb.load('platforms').get('verified_on'))}; confiança: {p.get('confidence', '?')})"]
     t = p.get("text", {})
@@ -201,21 +225,41 @@ def render_platform(name: str, p: dict) -> str:
     if lk and lk.get("message"):
         L.append(f"  Links: {lk['message']}")
     m = p.get("media", {})
-    for kind in ("image", "gif", "document", "video", "alt_text"):
+    for kind in ("image", "gif", "document", "video", "alt_text", "text_attachment"):
         spec = m.get(kind)
         if not spec:
             continue
         parts = []
         if spec.get("formats"):
             parts.append("formatos " + "/".join(spec["formats"]))
-        if spec.get("max_bytes"):
-            parts.append("até " + _fmt_bytes(spec["max_bytes"]))
+        if spec.get("formats_note"):
+            parts.append(spec["formats_note"])
+        tamanho = _fmt_limit_bytes(spec)
+        if tamanho:
+            parts.append(tamanho)
         if spec.get("max_pages"):
             parts.append(f"até {spec['max_pages']} páginas")
         if spec.get("ideal_pages"):
             parts.append(f"ideal {spec['ideal_pages'][0]}–{spec['ideal_pages'][1]} páginas")
-        if spec.get("max_seconds"):
+        if spec.get("min_seconds") and spec.get("max_seconds"):
+            parts.append(f"{spec['min_seconds']}–{spec['max_seconds']} s")
+        elif spec.get("max_seconds"):
             parts.append(f"até {spec['max_seconds']} s")
+        minw, minh, maxw, maxh = spec.get("min_width"), spec.get("min_height"), spec.get("max_width"), spec.get("max_height")
+        lo = f"{minw}×{minh}" if minw is not None and minh is not None else ""
+        hi = f"{maxw}×{maxh}" if maxw is not None and maxh is not None else ""
+        if lo and hi:
+            parts.append(f"{lo}–{hi} px")
+        elif lo:
+            parts.append(f"mín. {lo} px")
+        elif hi:
+            parts.append(f"máx. {hi} px")
+        elif minw is not None:
+            parts.append(f"largura ≥{minw} px")
+        if spec.get("ratio_range"):
+            parts.append("razão " + "–".join(spec["ratio_range"]))
+        if spec.get("fps_range"):
+            parts.append(f"{spec['fps_range'][0]}–{spec['fps_range'][1]} fps")
         if spec.get("max_pixels"):
             parts.append(f"até {spec['max_pixels']:,} pixels".replace(",", "."))
         if spec.get("max_frames"):
@@ -224,10 +268,16 @@ def render_platform(name: str, p: dict) -> str:
             parts.append(f"até {spec['max_chars']} caracteres")
         if spec.get("recommended_max_chars"):
             parts.append(f"recomendado até {spec['recommended_max_chars']} caracteres")
+        if spec.get("format"):
+            parts.append(str(spec["format"]))
         for r in spec.get("recommended", []) if isinstance(spec.get("recommended"), list) else []:
             parts.append(f"{r['name']} {r['width']}×{r['height']}")
         if spec.get("no_crop_ratio_range"):
             parts.append("sem corte entre " + " e ".join(spec["no_crop_ratio_range"]))
+        if spec.get("recommended_note"):
+            parts.append(str(spec["recommended_note"]))
+        if spec.get("kb"):
+            parts.append(f"(kb: {spec['kb']})")
         if parts:
             L.append(f"  {kind}: " + "; ".join(parts))
     ev = p.get("evidence") or []
@@ -235,7 +285,8 @@ def render_platform(name: str, p: dict) -> str:
         L.append("  Evidência (valor · confiança · tipo · item da base):")
         for e in ev:
             note = f" — {e['note']}" if e.get("note") else ""
-            L.append(f"    - {e['field']}: {e['value']} · {e['confidence']} · {e['type']} · {e['kb']}{note}")
+            inferido = " (inferido pela skill)" if e.get("type") == "inferencia" else ""
+            L.append(f"    - {e['field']}: {e['value']} · {e['confidence']} · {e['type']}{inferido} · {e['kb']}{note}")
     if p.get("notes"):
         for n in p["notes"]:
             L.append(f"  Nota: {n}")

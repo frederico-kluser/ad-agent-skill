@@ -415,7 +415,7 @@ class PlatformsTests(unittest.TestCase):
         bad = []
         for name, p in platforms().items():
             media = p.get("media") or {}
-            desconhecidas = set(media) - {"image", "gif", "document", "video", "alt_text"}
+            desconhecidas = set(media) - {"image", "gif", "document", "video", "alt_text", "text_attachment"}
             if desconhecidas:
                 bad.append((name, "tipo de mídia desconhecido", sorted(desconhecidas)))
             for kind, block in media.items():

@@ -516,7 +516,7 @@ class BlueprintCliTests(unittest.TestCase):
         code, out = self.run_cli(["blueprint", "--json"])
         self.assertEqual(code, 0)
         names = [r["id"] for r in json.loads(out)]
-        self.assertEqual(sorted(names), ["benchmark", "humor", "post-mortem", "saveable", "show-hn", "workflow-in-public"])
+        self.assertEqual(sorted(names), ["benchmark", "case-cliente", "humor", "post-mortem", "saveable", "show-hn", "workflow-in-public"])
         for n in names:
             code, out = self.run_cli(["blueprint", n, "--json"])
             bp = json.loads(out)

@@ -1,5 +1,8 @@
 """Ponta a ponta: executa `python scripts/ad.py ...` como processo real (UTF-8, códigos de saída, erros claros, sem segredos)."""
 
+import argparse
+import contextlib
+import io
 import json
 import os
 import re
@@ -372,6 +375,84 @@ class NoSecretsAnywhereTests(unittest.TestCase):
         for argv in (("doctor",), ("limits", "all"), ("kb", "corrections"), ("compliance",), ("checklist",)):
             code, out, err = ad(*argv, env_extra={"OPENROUTER_API_KEY": FAKEKEY})
             self.assertIsNone(re.search(r"sk-or-v1-[0-9a-f]{16,}", out + err), argv)
+
+    def test_secret_matrix_every_subcommand_and_text_option(self):
+        """T31: matriz comando × argumento — nenhum subcomando ecoa uma chave passada em texto."""
+        from adlib import cli  # noqa: PLC0415
+
+        value = "ab12" * 12  # 48 caracteres, montados em tempo de execução
+        key = "sk-or-" + "v1-" + value
+        parser = cli.build_parser()
+        subs = {name: sp for name, sp in next(a for a in parser._actions if isinstance(a, argparse._SubParsersAction)).choices.items()}
+        sentinel = object()
+        old_key = os.environ.pop("OPENROUTER_API_KEY", sentinel)
+        job = tempfile.TemporaryDirectory()
+        combos = 0
+        leaks = []
+        written = []
+
+        def run(argv):
+            out, err = io.StringIO(), io.StringIO()
+            with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+                try:
+                    cli.main(argv)
+                except SystemExit:  # argparse pode encerrar antes de o comando rodar
+                    pass
+            return out.getvalue() + err.getvalue()
+
+        try:
+            for name, sub in sorted(subs.items()):
+                positionals = [a.dest for a in sub._actions if not a.option_strings and a.nargs in (None, "?")]
+                base = [os.path.join(job.name, "nao-existe-" + key) if d in ("file", "src", "dst") else "x" for d in positionals]
+                options = [a.option_strings[0] for a in sub._actions if a.option_strings and isinstance(a, argparse._StoreAction)]
+                for opt in options:
+                    val = os.path.join(job.name, key + ".txt") if opt in ("--out", "--profile", "--prompt-file") else key
+                    text = run([name, *base, opt, val])
+                    combos += 1
+                    if key in text or value in text or "ab12ab12ab12" in text:
+                        leaks.append((name, opt, text[:120]))
+                for i, dest in enumerate(positionals):
+                    argv = [name, *base]
+                    argv[1 + i] = os.path.join(job.name, "nao-existe-" + key) if dest in ("file", "src", "dst") else key
+                    text = run(argv)
+                    combos += 1
+                    if key in text or value in text or "ab12ab12ab12" in text:
+                        leaks.append((name, dest, text[:120]))
+            # `kb` tem um segundo nível de subcomandos (search/show/stale/...): cada um é uma combinação
+            kb_subs = {n: p for n, p in next(a for a in subs["kb"]._actions if isinstance(a, argparse._SubParsersAction)).choices.items()}
+            for kb_name, kb_sub in sorted(kb_subs.items()):
+                kb_pos = [a.dest for a in kb_sub._actions if not a.option_strings and a.nargs in (None, "?")]
+                for opt in [a.option_strings[0] for a in kb_sub._actions if a.option_strings and isinstance(a, argparse._StoreAction)]:
+                    text = run(["kb", kb_name, *kb_pos, opt, key])
+                    combos += 1
+                    if key in text or value in text or "ab12ab12ab12" in text:
+                        leaks.append(("kb " + kb_name, opt, text[:120]))
+                for i, dest in enumerate(kb_pos):
+                    argv = ["kb", kb_name, *kb_pos]
+                    argv[2 + i] = key
+                    text = run(argv)
+                    combos += 1
+                    if key in text or value in text or "ab12ab12ab12" in text:
+                        leaks.append(("kb " + kb_name, dest, text[:120]))
+            # o segredo também pode vir no meio de um texto maior
+            for name, opt in (("lint", "--text"), ("lint", "--alt"), ("image-prompt", "--title"), ("image-prompt", "--palette"), ("capture", "--commands"),
+                              ("capture", "--setup"), ("where", "--has"), ("image-check", "--alt"), ("strip-gps", "--dst"), ("generate", "--model")):
+                text = run([name, opt, "prefixo " + key + " sufixo"])
+                combos += 1
+                if key in text or value in text or "ab12ab12ab12" in text:
+                    leaks.append((name, opt + " (embutido)", text[:120]))
+            for path in Path(job.name).rglob("*"):
+                if path.is_file():
+                    body = path.read_text(encoding="utf-8", errors="replace")
+                    if key in body or value in body:
+                        written.append(path.name)
+        finally:
+            job.cleanup()
+            if old_key is not sentinel:
+                os.environ["OPENROUTER_API_KEY"] = old_key  # type: ignore[assignment]
+        self.assertGreaterEqual(combos, 80, f"a matriz precisa de ≥80 combinações (tem {combos})")
+        self.assertEqual(leaks, [], json.dumps(leaks, ensure_ascii=False, indent=1))
+        self.assertEqual(written, [], "segredo vazou para arquivo gerado")
 
 
 class BrazilianNumberArgsTests(unittest.TestCase):

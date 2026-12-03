@@ -8031,6 +8031,17 @@
    "tier": "D",
    "read": "trechos",
    "accessed": "2026-12-03"
+  },
+  "developers-facebook-com-threads-text-attachments": {
+   "url": "https://developers.facebook.com/documentation/threads/create-posts/text-attachments",
+   "title": "Meta for Developers — Threads API: Text attachments",
+   "type": "oficial",
+   "tier": "A",
+   "year": 2026,
+   "venue": "Meta for Developers",
+   "read": "integral",
+   "accessed": "2026-12-03",
+   "slug": "developers-facebook-com-threads-text-attachments"
   }
  }
 }

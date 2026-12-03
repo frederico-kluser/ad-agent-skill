@@ -40604,6 +40604,37 @@
    "verification_level": "trechos",
    "supersedes": [],
    "superseded_by": null
+  },
+  {
+   "id": "th.limit.text-attachment-10k",
+   "topic": "limits",
+   "platform": "threads",
+   "title": "Threads: texto anexo (text attachment) de até 10.000 caracteres",
+   "claim": "O Threads aceita um text_attachment de até 10.000 caracteres em posts ou respostas, só em posts só de texto; não vale com enquete e o link do próprio anexo conta no limite de 5 links.",
+   "value": "10.000 caracteres (so posts de texto)",
+   "type": "oficial",
+   "confidence": "alta",
+   "caveat": "Doc oficial (atualizada 13/10/2026, acesso 2026-12-03): \"up to 10,000 characters and a link\". Só em posts só de texto; não com enquete; o link do anexo conta no teto de 5 links.",
+   "sources": [
+    "developers-facebook-com-threads-text-attachments"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "high",
+   "tags": [
+    "threads",
+    "anexo",
+    "texto",
+    "limite",
+    "10000"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "Q29.9",
+   "verification_level": "integral",
+   "supersedes": [],
+   "superseded_by": null
   }
  ]
 }
