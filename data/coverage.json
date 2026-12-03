@@ -864,9 +864,9 @@
     "rd.link-drop-depende-da-comunidade"
    ],
    "verdicts": {
-    "confirmada": 1,
+    "confirmada": 2,
     "nao-verificavel": 3,
-    "parcial": 6
+    "parcial": 5
    }
   },
   "L018": {
@@ -1132,11 +1132,11 @@
     "ch.hn-show.title-body-format-unverified"
    ],
    "verdicts": {
-    "confirmada": 3,
+    "confirmada": 5,
     "contexto": 3,
     "corrigida": 4,
     "nao-verificavel": 8,
-    "parcial": 10
+    "parcial": 8
    }
   },
   "L043": {
@@ -2175,10 +2175,10 @@
     "exp.sound-off.69pct-public"
    ],
    "verdicts": {
-    "confirmada": 1,
+    "confirmada": 2,
     "corrigida": 2,
     "nao-verificavel": 2,
-    "parcial": 3
+    "parcial": 2
    }
   },
   "L155": {
@@ -2211,9 +2211,9 @@
     "med.linkedin.image.count-help"
    ],
    "verdicts": {
-    "confirmada": 3,
+    "confirmada": 4,
     "nao-verificavel": 2,
-    "parcial": 4
+    "parcial": 3
    }
   },
   "L165": {

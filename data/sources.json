@@ -2253,6 +2253,18 @@
    "read": "trechos",
    "accessed": "2026-12-03"
   },
+  "docs-x-com-x-api-media-quickstart-best-practices": {
+   "slug": "docs-x-com-x-api-media-quickstart-best-practices",
+   "url": "https://docs.x.com/x-api/media/quickstart/best-practices.md",
+   "title": "X API — Media best practices: size, duration and format limits",
+   "authors": "X Developer Platform",
+   "year": "2026",
+   "venue": "docs.x.com",
+   "type": "documentacao",
+   "tier": "A",
+   "read": "integral",
+   "accessed": "2026-12-03"
+  },
   "economictimes-indiatimes-com-magazines-panache-elon-musks-hashtag-ban-on-x-adver": {
    "slug": "economictimes-indiatimes-com-magazines-panache-elon-musks-hashtag-ban-on-x-adver",
    "url": "https://economictimes.indiatimes.com/magazines/panache/elon-musks-hashtag-ban-on-x-advertisements-sparks-online-frenzy-netizens-divided-over-aesthetic-nightmare/articleshow/122089345.cms",
@@ -3827,7 +3839,7 @@
    "venue": "LinkedIn Engineering Blog",
    "type": "oficial",
    "tier": "A",
-   "read": "trechos",
+   "read": "integral",
    "accessed": "2026-12-03"
   },
   "linkedin-com-blog-engineering-feed-profile-relevance-boosting-feed-relevance-wit": {
@@ -3863,7 +3875,7 @@
    "venue": "LinkedIn Help",
    "type": "oficial",
    "tier": "A",
-   "read": "trechos",
+   "read": "integral",
    "accessed": "2026-12-03"
   },
   "linkedin-com-help-linkedin-answer-a521719": {
@@ -3875,7 +3887,7 @@
    "venue": "LinkedIn Help",
    "type": "oficial",
    "tier": "A",
-   "read": "trechos",
+   "read": "integral",
    "accessed": "2026-12-03"
   },
   "linkedin-com-help-linkedin-answer-a523054": {
@@ -3887,7 +3899,7 @@
    "venue": "LinkedIn Help",
    "type": "oficial",
    "tier": "A",
-   "read": "trechos",
+   "read": "integral",
    "accessed": "2026-12-03"
   },
   "linkedin-com-help-linkedin-answer-a527229": {
@@ -3899,7 +3911,7 @@
    "venue": "linkedin.com/help",
    "type": "oficial",
    "tier": "A",
-   "read": "trechos",
+   "read": "integral",
    "accessed": "2026-12-03"
   },
   "linkedin-com-help-linkedin-answer-a528176": {
@@ -3911,7 +3923,7 @@
    "venue": "LinkedIn Help Center",
    "type": "oficial",
    "tier": "A",
-   "read": "trechos",
+   "read": "integral",
    "accessed": "2026-12-03"
   },
   "linkedin-com-help-linkedin-answer-a564109": {
@@ -3923,7 +3935,7 @@
    "venue": "LinkedIn Help",
    "type": "oficial",
    "tier": "A",
-   "read": "trechos",
+   "read": "integral",
    "accessed": "2026-12-03"
   },
   "linkedin-com-help-linkedin-answer-a6282984": {
@@ -3935,7 +3947,7 @@
    "venue": "LinkedIn Help Center",
    "type": "documentacao",
    "tier": "A",
-   "read": "trechos",
+   "read": "integral",
    "accessed": "2026-12-03"
   },
   "linkedin-com-help-lms-answer-a1502134": {
@@ -5146,7 +5158,7 @@
    "venue": "Hacker News",
    "type": "oficial",
    "tier": "A",
-   "read": "trechos",
+   "read": "integral",
    "accessed": "2026-12-03"
   },
   "nextwaveservices-com-post-social-media-image-sizes-2026-cheat-sheet": {
@@ -6059,7 +6071,7 @@
    "venue": "Reddit (r/brdev)",
    "type": "forum",
    "tier": "D",
-   "read": "trechos",
+   "read": "integral",
    "accessed": "2026-12-03"
   },
   "reddit-com-r-brdev-comments-1wb66i6-modera-c3-a7-c3-a3o-sac-do-rbrdev": {
@@ -6071,7 +6083,7 @@
    "venue": "Reddit (r/brdev)",
    "type": "forum",
    "tier": "D",
-   "read": "trechos",
+   "read": "integral",
    "accessed": "2026-12-03"
   },
   "reddit-com-r-brdev-new-after-ddnfmxhpn2nmca-3d-3d-sort-new-t-day": {
@@ -6107,7 +6119,7 @@
    "venue": "Reddit (r/LocalLLaMA)",
    "type": "oficial",
    "tier": "A",
-   "read": "trechos",
+   "read": "integral",
    "accessed": "2026-12-03"
   },
   "reddit-com-r-localllama-new": {
@@ -6131,7 +6143,7 @@
    "venue": "Reddit (r/programming)",
    "type": "oficial",
    "tier": "A",
-   "read": "trechos",
+   "read": "integral",
    "accessed": "2026-12-03"
   },
   "reddit-com-r-programming-comments-1t4odyl-looking-for-feedback-on-ai-content-in": {
@@ -6143,7 +6155,7 @@
    "venue": "Reddit (r/programming)",
    "type": "oficial",
    "tier": "A",
-   "read": "trechos",
+   "read": "integral",
    "accessed": "2026-12-03"
   },
   "reddit-com-r-programming-comments-1tlh5aj-announcement-weve-updated-the-rules-an": {
@@ -6155,7 +6167,7 @@
    "venue": "Reddit (r/programming)",
    "type": "oficial",
    "tier": "A",
-   "read": "trechos",
+   "read": "integral",
    "accessed": "2026-12-03"
   },
   "reddit-com-r-saas-comments-1s5twuh-build-in-public-almost-killed-my-startup-nobo": {
@@ -6179,7 +6191,7 @@
    "venue": "Reddit (r/selfhosted)",
    "type": "oficial",
    "tier": "A",
-   "read": "trechos",
+   "read": "integral",
    "accessed": "2026-12-03"
   },
   "reddit-com-r-selfhosted-comments-1rmt39o-rules-update-new-project-friday-here-to": {
@@ -6191,7 +6203,7 @@
    "venue": "Reddit (r/selfhosted)",
    "type": "oficial",
    "tier": "A",
-   "read": "trechos",
+   "read": "integral",
    "accessed": "2026-12-03"
   },
   "reddit-com-r-selfhosted-comments-1tdcr03-new-project-megathread-week-of-14-may-2": {
@@ -6203,7 +6215,7 @@
    "venue": "Reddit",
    "type": "oficial",
    "tier": "B",
-   "read": "trechos",
+   "read": "integral",
    "accessed": "2026-12-03"
   },
   "reddit-com-r-selfhosted-comments-1vb7psc-new-project-megathread-week-of-30-jul-2": {
@@ -6215,7 +6227,7 @@
    "venue": "Reddit",
    "type": "oficial",
    "tier": "B",
-   "read": "trechos",
+   "read": "integral",
    "accessed": "2026-12-03"
   },
   "reddit-com-r-selfhosted-comments-1x6ywou-new-project-megathread-week-of-15-oct-2": {
@@ -6227,7 +6239,7 @@
    "venue": "Reddit (r/selfhosted)",
    "type": "oficial",
    "tier": "A",
-   "read": "trechos",
+   "read": "integral",
    "accessed": "2026-12-03"
   },
   "reddit-com-r-selfhosted-comments-1y6e3xm-new-project-megathread-week-of-26-nov-2": {
@@ -6239,7 +6251,7 @@
    "venue": "Reddit (r/selfhosted)",
    "type": "oficial",
    "tier": "A",
-   "read": "trechos",
+   "read": "integral",
    "accessed": "2026-12-03"
   },
   "reddit-com-r-sideproject": {
@@ -6287,7 +6299,7 @@
    "venue": "Reddit (r/webdev)",
    "type": "oficial",
    "tier": "A",
-   "read": "trechos",
+   "read": "integral",
    "accessed": "2026-12-03"
   },
   "redditgrow-ai-blog-reddit-ads-statistics-2026": {
