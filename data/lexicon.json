@@ -1,0 +1,2013 @@
+{
+ "version": 1,
+ "verified_on": "2026-12-03",
+ "note": "Regex em texto minúsculo e SEM acentos (o motor dobra o texto 1:1). Categorias e pesos vêm do manual + pesquisa; ajuste com cuidado e rode os testes.",
+ "patterns": [
+  {
+   "id": "ai.negative_parallelism.pt.1",
+   "rule": "ai.negative_parallelism",
+   "lang": "pt",
+   "regex": "\\bnao\\s+(?:e|foi|sao|era|eram|sera)\\s+(?:apenas|so|somente|meramente|simplesmente|unicamente)\\s+[^.!?\\n]{1,90}?[,;:]?\\s+(?:e|foi|sao|era|mas|como|trata-se)\\b",
+   "example": "Não é apenas uma biblioteca, é uma mudança de paradigma",
+   "grade": "documented"
+  },
+  {
+   "id": "ai.negative_parallelism.pt.2",
+   "rule": "ai.negative_parallelism",
+   "lang": "pt",
+   "regex": "\\bnao\\s+se\\s+trata\\s+(?:apenas\\s+|so\\s+|somente\\s+)?de\\s+[^.!?\\n]{1,80}?[,;:.]?\\s+(?:e|trata-se|mas|e sim)\\b",
+   "example": "Não se trata de código, é sobre pessoas",
+   "grade": "documented"
+  },
+  {
+   "id": "ai.negative_parallelism.pt.3",
+   "rule": "ai.negative_parallelism",
+   "lang": "pt",
+   "regex": "\\b(?:isto|isso|esse|este|aquilo)\\s+nao\\s+significa\\s+[^.!?\\n]{1,80}[.!]\\s*significa\\b",
+   "example": "Isto não significa X. Significa Y.",
+   "grade": "documented"
+  },
+  {
+   "id": "ai.negative_parallelism.pt.4",
+   "rule": "ai.negative_parallelism",
+   "lang": "pt",
+   "regex": "\\bnao\\s+(\\w{3,})\\s+[^.!?\\n]{1,50}[.!]\\s+\\1\\b",
+   "example": "Não construo software. Construo legado.",
+   "grade": "heuristic"
+  },
+  {
+   "id": "ai.negative_parallelism.pt.5",
+   "rule": "ai.negative_parallelism",
+   "lang": "pt",
+   "regex": "\\bnao\\s+(?:e|era|foi)\\s+(?:um|uma)\\s+[^.!?\\n,]{1,40},\\s+(?:mas|e sim)\\s+(?:um|uma)\\b",
+   "example": "Não é um produto, mas uma revolução",
+   "grade": "documented"
+  },
+  {
+   "id": "ai.negative_parallelism.en.1",
+   "rule": "ai.negative_parallelism",
+   "lang": "en",
+   "regex": "\\bnot\\s+(?:just|only|merely|simply)\\s+(?:a|an|the)?\\s*[^.!?\\n]{1,80}?[,;:\\u2014-]+\\s*(?:but|it'?s|it is|this is|they'?re)\\b",
+   "example": "Not just a library, but a paradigm shift",
+   "grade": "documented"
+  },
+  {
+   "id": "ai.negative_parallelism.en.2",
+   "rule": "ai.negative_parallelism",
+   "lang": "en",
+   "regex": "\\bit'?s\\s+not\\s+(?:just|only|about|a|an)\\b[^.!?\\n]{1,80}?[,;:.\\u2014-]+\\s*(?:it'?s|but|it is|its)\\b",
+   "example": "It's not just code, it's a mindset",
+   "grade": "documented"
+  },
+  {
+   "id": "ai.negative_parallelism.en.3",
+   "rule": "ai.negative_parallelism",
+   "lang": "en",
+   "regex": "\\b(?:this|that|it)\\s+(?:isn'?t|is not|wasn'?t)\\s+(?:just\\s+|only\\s+)?[^.!?\\n]{1,60}[.!]\\s+(?:it'?s|this is|that'?s|it is)\\b",
+   "example": "This isn't a tool. It's a movement.",
+   "grade": "documented"
+  },
+  {
+   "id": "ai.negative_parallelism.en.4",
+   "rule": "ai.negative_parallelism",
+   "lang": "en",
+   "regex": "\\bnot\\s+(?:a|an)\\s+[^.!?\\n,]{1,40},\\s+(?:but\\s+)?(?:a|an)\\b",
+   "example": "Not a library, but a paradigm shift",
+   "grade": "documented"
+  },
+  {
+   "id": "ai.negative_parallelism.en.5",
+   "rule": "ai.negative_parallelism",
+   "lang": "en",
+   "regex": "\\bi\\s+(?:don'?t|do not)\\s+(\\w{3,})\\s+[^.!?\\n]{1,50}[.!]\\s+i\\s+\\1\\b",
+   "example": "I don't build software. I build legacy.",
+   "grade": "heuristic"
+  },
+  {
+   "id": "ai.dramatic_closer.pt.1",
+   "rule": "ai.dramatic_closer",
+   "lang": "pt",
+   "regex": "\\bdeixe\\s+isso\\s+(?:assentar|sentar|marinar)\\b",
+   "example": "Deixe isso assentar.",
+   "grade": "documented"
+  },
+  {
+   "id": "ai.dramatic_closer.pt.2",
+   "rule": "ai.dramatic_closer",
+   "lang": "pt",
+   "regex": "\\bessa\\s+e\\s+(?:a\\s+)?verdadeira\\s+(?:vitoria|licao|magica)\\b",
+   "example": "Essa é a verdadeira vitória.",
+   "grade": "heuristic"
+  },
+  {
+   "id": "ai.dramatic_closer.pt.3",
+   "rule": "ai.dramatic_closer",
+   "lang": "pt",
+   "regex": "\\bsem\\s+atalhos[.,]?\\s+sem\\s+\\w+",
+   "example": "Sem atalhos. Sem nostalgia.",
+   "grade": "heuristic"
+  },
+  {
+   "id": "ai.dramatic_closer.pt.4",
+   "rule": "ai.dramatic_closer",
+   "lang": "pt",
+   "regex": "(?m)^\\s*(?:ponto final|fim de papo|simples assim|e isso|so isso|sem desculpas|sem enrolacao)[.!]?\\s*$",
+   "example": "Ponto final.",
+   "grade": "heuristic"
+  },
+  {
+   "id": "ai.dramatic_closer.pt.5",
+   "rule": "ai.dramatic_closer",
+   "lang": "pt",
+   "regex": "(?m),\\s+sem\\s+(?:adivinhac\\w+|enrolac\\w+|rodeios|firula|desculpas|magica)[.!]?\\s*$",
+   "example": "…, sem adivinhações.",
+   "grade": "heuristic"
+  },
+  {
+   "id": "ai.dramatic_closer.en.1",
+   "rule": "ai.dramatic_closer",
+   "lang": "en",
+   "regex": "\\blet\\s+that\\s+sink\\s+in\\b",
+   "example": "Let that sink in.",
+   "grade": "documented"
+  },
+  {
+   "id": "ai.dramatic_closer.en.2",
+   "rule": "ai.dramatic_closer",
+   "lang": "en",
+   "regex": "(?m)^\\s*(?:full stop|period|that'?s it|no shortcuts|no excuses|simple as that|end of story)[.!]?\\s*$",
+   "example": "Full stop.",
+   "grade": "heuristic"
+  },
+  {
+   "id": "ai.dramatic_closer.en.3",
+   "rule": "ai.dramatic_closer",
+   "lang": "en",
+   "regex": "\\bno\\s+shortcuts[.,]?\\s+no\\s+\\w+",
+   "example": "No shortcuts. No excuses.",
+   "grade": "heuristic"
+  },
+  {
+   "id": "ai.dramatic_closer.en.4",
+   "rule": "ai.dramatic_closer",
+   "lang": "en",
+   "regex": "(?m),\\s+no\\s+(?:guesswork|fluff|nonsense|bs|excuses)[.!]?\\s*$",
+   "example": "…, no guesswork.",
+   "grade": "heuristic"
+  },
+  {
+   "id": "ai.dramatic_closer.en.5",
+   "rule": "ai.dramatic_closer",
+   "lang": "en",
+   "regex": "\\band\\s+that'?s\\s+(?:the|a)\\s+(?:real|true)\\s+(?:win|victory|lesson)\\b",
+   "example": "And that's the real win.",
+   "grade": "heuristic"
+  },
+  {
+   "id": "ai.aphorism.pt.1",
+   "rule": "ai.aphorism",
+   "lang": "pt",
+   "regex": "\\bno\\s+fundo,?\\s+o\\s+que\\s+(?:realmente\\s+|de fato\\s+)?importa\\s+e\\b",
+   "example": "No fundo, o que realmente importa é…",
+   "grade": "documented"
+  },
+  {
+   "id": "ai.aphorism.pt.2",
+   "rule": "ai.aphorism",
+   "lang": "pt",
+   "regex": "\\b\\w+\\s+e\\s+a\\s+linguagem\\s+d[aeo]s?\\s+\\w+",
+   "example": "Simetria é a linguagem da confiança",
+   "grade": "documented"
+  },
+  {
+   "id": "ai.aphorism.pt.3",
+   "rule": "ai.aphorism",
+   "lang": "pt",
+   "regex": "\\bno\\s+final\\s+do\\s+dia\\b",
+   "example": "No final do dia…",
+   "grade": "documented"
+  },
+  {
+   "id": "ai.aphorism.pt.4",
+   "rule": "ai.aphorism",
+   "lang": "pt",
+   "regex": "\\btudo\\s+se\\s+resume\\s+a\\b",
+   "example": "Tudo se resume a…",
+   "grade": "heuristic"
+  },
+  {
+   "id": "ai.aphorism.pt.5",
+   "rule": "ai.aphorism",
+   "lang": "pt",
+   "regex": "\\bo\\s+segredo\\s+esta\\s+em\\b",
+   "example": "O segredo está em…",
+   "grade": "heuristic"
+  },
+  {
+   "id": "ai.aphorism.en.1",
+   "rule": "ai.aphorism",
+   "lang": "en",
+   "regex": "\\bat\\s+the\\s+end\\s+of\\s+the\\s+day\\b",
+   "example": "At the end of the day",
+   "grade": "documented"
+  },
+  {
+   "id": "ai.aphorism.en.2",
+   "rule": "ai.aphorism",
+   "lang": "en",
+   "regex": "\\bthe\\s+real\\s+\\w+\\s+is\\b",
+   "example": "The real challenge is…",
+   "grade": "documented"
+  },
+  {
+   "id": "ai.aphorism.en.3",
+   "rule": "ai.aphorism",
+   "lang": "en",
+   "regex": "\\bat\\s+(?:its|the)\\s+core,?\\b",
+   "example": "At its core",
+   "grade": "documented"
+  },
+  {
+   "id": "ai.aphorism.en.4",
+   "rule": "ai.aphorism",
+   "lang": "en",
+   "regex": "\\bwhat\\s+really\\s+matters\\s+is\\b",
+   "example": "What really matters is",
+   "grade": "documented"
+  },
+  {
+   "id": "ai.aphorism.en.5",
+   "rule": "ai.aphorism",
+   "lang": "en",
+   "regex": "\\b\\w+\\s+is\\s+the\\s+language\\s+of\\s+\\w+",
+   "example": "Symmetry is the language of trust",
+   "grade": "documented"
+  },
+  {
+   "id": "ai.aphorism.en.6",
+   "rule": "ai.aphorism",
+   "lang": "en",
+   "regex": "\\beverything\\s+comes\\s+down\\s+to\\b",
+   "example": "Everything comes down to",
+   "grade": "documented"
+  },
+  {
+   "id": "ai.staged_opener.pt.1",
+   "rule": "ai.staged_opener",
+   "lang": "pt",
+   "regex": "\\bvamos\\s+(?:mergulhar|desvendar)\\b",
+   "example": "Vamos mergulhar nisso",
+   "grade": "documented"
+  },
+  {
+   "id": "ai.staged_opener.pt.2",
+   "rule": "ai.staged_opener",
+   "lang": "pt",
+   "regex": "(?m)(?:^|[.!?]\\s+)(?:aqui vai a verdade|honestamente\\?|a parte (?:dificil|chata|boa) e|e se eu te dissesse|a verdade e que|prepare-se|respire fundo|segura essa|sabe o que)\\b",
+   "example": "Aqui vai a verdade:",
+   "grade": "heuristic"
+  },
+  {
+   "id": "ai.staged_opener.en.1",
+   "rule": "ai.staged_opener",
+   "lang": "en",
+   "regex": "\\blet'?s\\s+(?:dive|delve)\\s+(?:in|into|deeper)\\b",
+   "example": "Let's dive in",
+   "grade": "documented"
+  },
+  {
+   "id": "ai.staged_opener.en.2",
+   "rule": "ai.staged_opener",
+   "lang": "en",
+   "regex": "(?m)(?:^|[.!?]\\s+)(?:let'?s (?:unpack|break (?:this|it) down|get into it)|here'?s (?:the (?:thing|truth|kicker|catch)|what)|honestly\\?|the (?:hard|best|funny) part is|buckle up|what if i told you)\\b",
+   "example": "Here's the thing:",
+   "grade": "documented"
+  },
+  {
+   "id": "ai.strawman.pt.1",
+   "rule": "ai.strawman",
+   "lang": "pt",
+   "regex": "\\bnao\\s+estou\\s+(?:a\\s+)?(?:dizendo|afirmando|sugerindo)\\s+que\\b",
+   "example": "Não estou dizendo que X, mas…",
+   "grade": "documented"
+  },
+  {
+   "id": "ai.strawman.pt.2",
+   "rule": "ai.strawman",
+   "lang": "pt",
+   "regex": "\\buma\\s+abordagem\\s+tentadora\\s+(?:seria|e)\\b",
+   "example": "Uma abordagem tentadora seria…",
+   "grade": "documented"
+  },
+  {
+   "id": "ai.strawman.pt.3",
+   "rule": "ai.strawman",
+   "lang": "pt",
+   "regex": "\\b(?:isto|isso)\\s+nao\\s+se\\s+trata\\s+principalmente\\s+de\\b",
+   "example": "Isto não se trata principalmente de…",
+   "grade": "documented"
+  },
+  {
+   "id": "ai.strawman.pt.4",
+   "rule": "ai.strawman",
+   "lang": "pt",
+   "regex": "\\bpode\\s+parecer\\s+tentador\\b",
+   "example": "Pode parecer tentador",
+   "grade": "heuristic"
+  },
+  {
+   "id": "ai.strawman.pt.5",
+   "rule": "ai.strawman",
+   "lang": "pt",
+   "regex": "\\bmuitos\\s+(?:acham|pensam|acreditam)\\s+que\\b[^.]{0,80}\\bmas\\b",
+   "example": "Muitos acham que X, mas…",
+   "grade": "heuristic"
+  },
+  {
+   "id": "ai.strawman.en.1",
+   "rule": "ai.strawman",
+   "lang": "en",
+   "regex": "\\bi'?m\\s+not\\s+saying\\s+(?:that\\s+)?\\w+",
+   "example": "I'm not saying X, but…",
+   "grade": "documented"
+  },
+  {
+   "id": "ai.strawman.en.2",
+   "rule": "ai.strawman",
+   "lang": "en",
+   "regex": "\\bit'?s\\s+tempting\\s+to\\b",
+   "example": "It's tempting to…",
+   "grade": "documented"
+  },
+  {
+   "id": "ai.strawman.en.3",
+   "rule": "ai.strawman",
+   "lang": "en",
+   "regex": "\\ba\\s+tempting\\s+approach\\b",
+   "example": "A tempting approach would be…",
+   "grade": "documented"
+  },
+  {
+   "id": "ai.strawman.en.4",
+   "rule": "ai.strawman",
+   "lang": "en",
+   "regex": "\\bthis\\s+isn'?t\\s+primarily\\s+about\\b",
+   "example": "This isn't primarily about…",
+   "grade": "documented"
+  },
+  {
+   "id": "ai.strawman.en.5",
+   "rule": "ai.strawman",
+   "lang": "en",
+   "regex": "\\bmany\\s+(?:people\\s+)?(?:think|believe|assume)\\s+that\\b[^.]{0,80}\\bbut\\b",
+   "example": "Many think X, but…",
+   "grade": "heuristic"
+  }
+ ],
+ "provenance": {
+  "en-documentado": {
+   "short": "documentado em EN",
+   "text": "palavra catalogada em estudos/guias em inglês (ex.: Wikipédia, README do humanizer); o vocabulário de LLM muda por geração"
+  },
+  "en-sem-fonte": {
+   "short": "sem fonte",
+   "text": "termo sem fonte primária lida; julgamento do pesquisador"
+  },
+  "traducao-en": {
+   "short": "tradução do inglês",
+   "text": "tradução de uma lista em inglês; sem corpus em português"
+  },
+  "blog": {
+   "short": "blog sem método",
+   "text": "lista de blog em português sem método nem amostra divulgados (nível D)"
+  },
+  "estilo": {
+   "short": "clichê de estilo",
+   "text": "clichê de redação: pessoas usam tanto quanto IA na única medição em português (Sounday, nov/2026; amostra pequena)"
+  },
+  "marketing": {
+   "short": "buzzword de marketing",
+   "text": "buzzword de marketing; não há evidência de que indique autoria por IA (evite por clareza)"
+  },
+  "pt-medido": {
+   "short": "medido em PT-BR",
+   "text": "medido em português (Sounday, nov/2026; 120 textos de IA x 720 páginas humanas; nível C; fonte única) e específico do modelo indicado"
+  },
+  "wikipedia-pt": {
+   "short": "Wikipédia PT",
+   "text": "sinal listado pela Wikipédia em português (nível C); frequência em português não validada"
+  }
+ },
+ "vocab": [
+  {
+   "id": "pt.conectivo.1",
+   "lang": "pt",
+   "category": "cliche-estilo",
+   "regex": "no\\s+cenario\\s+(?:atual|tecnologico|digital|competitivo)",
+   "weight": 0.25,
+   "suggest": "corte e comece pelo fato",
+   "variant": "both",
+   "grade": "translated-documented",
+   "provenance": "estilo"
+  },
+  {
+   "id": "pt.conectivo.2",
+   "lang": "pt",
+   "category": "cliche-estilo",
+   "regex": "no\\s+mundo\\s+(?:em\\s+constante\\s+evolucao|cada\\s+vez\\s+mais\\s+\\w+|moderno|de\\s+hoje|digital)",
+   "weight": 0.25,
+   "suggest": "corte e comece pelo fato",
+   "variant": "both",
+   "grade": "translated",
+   "provenance": "estilo"
+  },
+  {
+   "id": "pt.conectivo.3",
+   "lang": "pt",
+   "category": "cliche-estilo",
+   "regex": "em\\s+um\\s+mundo\\s+(?:em\\s+constante|cada\\s+vez\\s+mais)",
+   "weight": 0.25,
+   "suggest": "corte e comece pelo fato",
+   "variant": "both",
+   "grade": "translated",
+   "provenance": "estilo"
+  },
+  {
+   "id": "pt.conectivo.4",
+   "lang": "pt",
+   "category": "cliche-estilo",
+   "regex": "vale\\s+(?:a\\s+pena\\s+)?(?:ressaltar|destacar|mencionar|lembrar|notar)(?:\\s+que)?",
+   "weight": 0.25,
+   "suggest": "diga o fato direto",
+   "variant": "both",
+   "grade": "translated",
+   "provenance": "estilo"
+  },
+  {
+   "id": "pt.conectivo.6",
+   "lang": "pt",
+   "category": "conectivo",
+   "regex": "adicionalmente",
+   "weight": 0.5,
+   "suggest": "use 'também' ou um novo período",
+   "variant": "both",
+   "grade": "translated",
+   "provenance": "traducao-en"
+  },
+  {
+   "id": "pt.conectivo.7",
+   "lang": "pt",
+   "category": "conectivo",
+   "regex": "outrossim",
+   "weight": 0.4,
+   "suggest": "corte (PT-PT arcaico)",
+   "variant": "pt-pt",
+   "grade": "translated",
+   "provenance": "blog"
+  },
+  {
+   "id": "pt.conectivo.8",
+   "lang": "pt",
+   "category": "conectivo",
+   "regex": "ademais",
+   "weight": 0.4,
+   "suggest": "corte ou use 'além disso' com parcimônia",
+   "variant": "pt-pt",
+   "grade": "translated",
+   "provenance": "blog"
+  },
+  {
+   "id": "pt.conectivo.10",
+   "lang": "pt",
+   "category": "cliche-estilo",
+   "regex": "em\\s+suma",
+   "weight": 0.25,
+   "suggest": "corte e termine no último fato",
+   "variant": "both",
+   "grade": "translated",
+   "provenance": "estilo"
+  },
+  {
+   "id": "pt.conectivo.11",
+   "lang": "pt",
+   "category": "cliche-estilo",
+   "regex": "em\\s+conclusao",
+   "weight": 0.25,
+   "suggest": "corte e termine no último fato",
+   "variant": "both",
+   "grade": "translated",
+   "provenance": "estilo"
+  },
+  {
+   "id": "pt.conectivo.12",
+   "lang": "pt",
+   "category": "cliche-estilo",
+   "regex": "em\\s+resumo",
+   "weight": 0.25,
+   "suggest": "corte e termine no último fato",
+   "variant": "both",
+   "grade": "translated",
+   "provenance": "estilo"
+  },
+  {
+   "id": "pt.conectivo.13",
+   "lang": "pt",
+   "category": "conectivo",
+   "regex": "nesse\\s+sentido|neste\\s+sentido",
+   "weight": 0.4,
+   "suggest": "corte",
+   "variant": "both",
+   "grade": "translated",
+   "provenance": "traducao-en"
+  },
+  {
+   "id": "pt.adjetivo-hype.18",
+   "lang": "pt",
+   "category": "adjetivo-hype",
+   "regex": "robust[oa]s?",
+   "weight": 0.4,
+   "suggest": "troque por medição",
+   "variant": "both",
+   "grade": "translated",
+   "provenance": "blog"
+  },
+  {
+   "id": "pt.adjetivo-hype.19",
+   "lang": "pt",
+   "category": "adjetivo-hype",
+   "regex": "crucia(?:l|is)",
+   "weight": 0.5,
+   "suggest": "troque por medição",
+   "variant": "both",
+   "grade": "translated",
+   "provenance": "traducao-en"
+  },
+  {
+   "id": "pt.adjetivo-hype.21",
+   "lang": "pt",
+   "category": "adjetivo-hype",
+   "regex": "vibrantes?",
+   "weight": 0.5,
+   "suggest": "troque por fato",
+   "variant": "both",
+   "grade": "translated",
+   "provenance": "traducao-en"
+  },
+  {
+   "id": "pt.adjetivo-hype.22",
+   "lang": "pt",
+   "category": "adjetivo-hype",
+   "regex": "transformador(?:a|es|as)?",
+   "weight": 0.4,
+   "suggest": "troque por fato",
+   "variant": "both",
+   "grade": "translated",
+   "provenance": "blog"
+  },
+  {
+   "id": "pt.adjetivo-hype.23",
+   "lang": "pt",
+   "category": "adjetivo-hype",
+   "regex": "inovador(?:a|es|as)?",
+   "weight": 0.4,
+   "suggest": "diga o que há de novo, com dados",
+   "variant": "both",
+   "grade": "translated",
+   "provenance": "blog"
+  },
+  {
+   "id": "pt.adjetivo-hype.24",
+   "lang": "pt",
+   "category": "adjetivo-hype",
+   "regex": "inestimave(?:l|is)",
+   "weight": 0.4,
+   "suggest": "troque por medição",
+   "variant": "both",
+   "grade": "translated",
+   "provenance": "blog"
+  },
+  {
+   "id": "pt.adjetivo-hype.25",
+   "lang": "pt",
+   "category": "buzzword-marketing",
+   "regex": "sinergi(?:a|as|co|ca|cos|cas)",
+   "weight": 0.4,
+   "suggest": "corte",
+   "variant": "both",
+   "grade": "translated",
+   "provenance": "blog"
+  },
+  {
+   "id": "pt.adjetivo-hype.26",
+   "lang": "pt",
+   "category": "adjetivo-hype",
+   "regex": "meticulos[oa]s?",
+   "weight": 0.5,
+   "suggest": "corte",
+   "variant": "both",
+   "grade": "translated",
+   "provenance": "traducao-en"
+  },
+  {
+   "id": "pt.adjetivo-hype.27",
+   "lang": "pt",
+   "category": "adjetivo-hype",
+   "regex": "intrincad[oa]s?",
+   "weight": 0.5,
+   "suggest": "corte",
+   "variant": "both",
+   "grade": "translated",
+   "provenance": "traducao-en"
+  },
+  {
+   "id": "pt.adjetivo-hype.30",
+   "lang": "pt",
+   "category": "buzzword-marketing",
+   "regex": "disruptiv[oa]s?|disrupcao",
+   "weight": 0.3,
+   "suggest": "corte",
+   "variant": "both",
+   "grade": "translated",
+   "provenance": "marketing"
+  },
+  {
+   "id": "pt.adjetivo-hype.31",
+   "lang": "pt",
+   "category": "buzzword-marketing",
+   "regex": "de\\s+ponta(?!\\s+a\\s+ponta)",
+   "weight": 0.3,
+   "suggest": "troque por fato",
+   "variant": "both",
+   "grade": "translated",
+   "provenance": "marketing"
+  },
+  {
+   "id": "pt.adjetivo-hype.32",
+   "lang": "pt",
+   "category": "buzzword-marketing",
+   "regex": "revolucionari[oa]s?",
+   "weight": 0.3,
+   "suggest": "troque por medição",
+   "variant": "both",
+   "grade": "translated",
+   "provenance": "marketing"
+  },
+  {
+   "id": "pt.adjetivo-hype.33",
+   "lang": "pt",
+   "category": "buzzword-marketing",
+   "regex": "game[- ]?chang(?:er|ing)",
+   "weight": 0.3,
+   "suggest": "corte",
+   "variant": "both",
+   "grade": "translated",
+   "provenance": "marketing"
+  },
+  {
+   "id": "pt.adjetivo-hype.34",
+   "lang": "pt",
+   "category": "buzzword-marketing",
+   "regex": "poderos[oa]s?",
+   "weight": 0.3,
+   "suggest": "troque por medição",
+   "variant": "both",
+   "grade": "translated",
+   "provenance": "marketing"
+  },
+  {
+   "id": "pt.adjetivo-hype.35",
+   "lang": "pt",
+   "category": "buzzword-marketing",
+   "regex": "incrivel|incriveis|fantastic[oa]s?|extraordinari[oa]s?",
+   "weight": 0.3,
+   "suggest": "troque por fato",
+   "variant": "both",
+   "grade": "translated",
+   "provenance": "marketing"
+  },
+  {
+   "id": "pt.verbo-consultoria.36",
+   "lang": "pt",
+   "category": "verbo-consultoria",
+   "regex": "mergulh(?:ar|e|emos|amos|ando|o)(?:\\s+fundo)?",
+   "weight": 0.5,
+   "suggest": "use 'ver', 'abrir', 'olhar'",
+   "variant": "both",
+   "grade": "translated-documented",
+   "provenance": "traducao-en"
+  },
+  {
+   "id": "pt.verbo-consultoria.38",
+   "lang": "pt",
+   "category": "buzzword-marketing",
+   "regex": "alavanc(?:ar|a|ando|amos|e|ou)",
+   "weight": 0.4,
+   "suggest": "use 'usar'",
+   "variant": "both",
+   "grade": "translated",
+   "provenance": "blog"
+  },
+  {
+   "id": "pt.verbo-consultoria.39",
+   "lang": "pt",
+   "category": "buzzword-marketing",
+   "regex": "potencializ(?:ar|a|ando|amos|e|ou)",
+   "weight": 0.4,
+   "suggest": "use 'aumentar' com número",
+   "variant": "both",
+   "grade": "translated",
+   "provenance": "blog"
+  },
+  {
+   "id": "pt.verbo-consultoria.40",
+   "lang": "pt",
+   "category": "verbo-consultoria",
+   "regex": "foment(?:ar|a|ando|amos|e|ou)",
+   "weight": 0.5,
+   "suggest": "use 'incentivar' ou corte",
+   "variant": "both",
+   "grade": "translated",
+   "provenance": "traducao-en"
+  },
+  {
+   "id": "pt.verbo-consultoria.41",
+   "lang": "pt",
+   "category": "verbo-consultoria",
+   "regex": "viabiliz(?:ar|a|ando|amos|e|ou)",
+   "weight": 0.4,
+   "suggest": "use 'permitir'",
+   "variant": "both",
+   "grade": "translated",
+   "provenance": "blog"
+  },
+  {
+   "id": "pt.verbo-consultoria.42",
+   "lang": "pt",
+   "category": "verbo-consultoria",
+   "regex": "sublinh(?:ar|a|ando|amos|e|ou)",
+   "weight": 0.5,
+   "suggest": "use 'mostrar'",
+   "variant": "both",
+   "grade": "translated",
+   "provenance": "traducao-en"
+  },
+  {
+   "id": "pt.verbo-consultoria.44",
+   "lang": "pt",
+   "category": "verbo-consultoria",
+   "regex": "serv(?:e|indo)\\s+como",
+   "weight": 0.5,
+   "suggest": "use 'é'",
+   "variant": "both",
+   "grade": "translated-documented",
+   "provenance": "traducao-en"
+  },
+  {
+   "id": "pt.verbo-consultoria.46",
+   "lang": "pt",
+   "category": "verbo-consultoria",
+   "regex": "ostent(?:a|am|ando|ou)\\b",
+   "weight": 0.5,
+   "suggest": "use 'tem'",
+   "variant": "both",
+   "grade": "translated-documented",
+   "provenance": "traducao-en"
+  },
+  {
+   "id": "pt.verbo-consultoria.47",
+   "lang": "pt",
+   "category": "verbo-consultoria",
+   "regex": "apresenta\\s+(?:um|uma)\\b",
+   "weight": 0.5,
+   "suggest": "use 'tem' ou 'é'",
+   "variant": "both",
+   "grade": "translated",
+   "provenance": "traducao-en"
+  },
+  {
+   "id": "pt.verbo-consultoria.48",
+   "lang": "pt",
+   "category": "buzzword-marketing",
+   "regex": "impulsion(?:ar|a|ando|amos|e|ou)",
+   "weight": 0.3,
+   "suggest": "use 'aumentar' com número",
+   "variant": "both",
+   "grade": "translated",
+   "provenance": "marketing"
+  },
+  {
+   "id": "pt.substantivo-vazio.49",
+   "lang": "pt",
+   "category": "substantivo-vazio",
+   "regex": "cenario(?!s?\\s+(?:de\\s+teste|de\\s+uso))",
+   "weight": 0.5,
+   "suggest": "nomeie o objeto concreto",
+   "variant": "both",
+   "exclude": "cenario de (?:teste|uso)|test|bdd|gherkin",
+   "grade": "translated-documented",
+   "provenance": "traducao-en"
+  },
+  {
+   "id": "pt.substantivo-vazio.50",
+   "lang": "pt",
+   "category": "substantivo-vazio",
+   "regex": "panorama",
+   "weight": 0.4,
+   "suggest": "nomeie o objeto concreto",
+   "variant": "both",
+   "grade": "translated",
+   "provenance": "blog"
+  },
+  {
+   "id": "pt.substantivo-vazio.51",
+   "lang": "pt",
+   "category": "substantivo-vazio",
+   "regex": "jornada",
+   "weight": 0.4,
+   "suggest": "nomeie os meses/etapas reais",
+   "variant": "both",
+   "grade": "translated-documented",
+   "provenance": "blog"
+  },
+  {
+   "id": "pt.substantivo-vazio.52",
+   "lang": "pt",
+   "category": "substantivo-vazio",
+   "regex": "ecossistema\\s+vibrante",
+   "weight": 0.5,
+   "suggest": "nomeie o objeto concreto",
+   "variant": "both",
+   "grade": "translated",
+   "provenance": "traducao-en"
+  },
+  {
+   "id": "pt.substantivo-vazio.53",
+   "lang": "pt",
+   "category": "substantivo-vazio",
+   "regex": "tapecaria",
+   "weight": 0.5,
+   "suggest": "corte",
+   "variant": "both",
+   "grade": "translated",
+   "provenance": "traducao-en"
+  },
+  {
+   "id": "pt.substantivo-vazio.54",
+   "lang": "pt",
+   "category": "substantivo-vazio",
+   "regex": "arcabouco",
+   "weight": 0.4,
+   "suggest": "use 'estrutura' ou nomeie",
+   "variant": "both",
+   "grade": "translated",
+   "provenance": "blog"
+  },
+  {
+   "id": "pt.substantivo-vazio.55",
+   "lang": "pt",
+   "category": "substantivo-vazio",
+   "regex": "testemunho\\s+(?:de|do|da)",
+   "weight": 0.5,
+   "suggest": "corte",
+   "variant": "both",
+   "grade": "translated",
+   "provenance": "traducao-en"
+  },
+  {
+   "id": "en.conectivo.65",
+   "lang": "en",
+   "category": "conectivo",
+   "regex": "in\\s+today'?s\\s+(?:fast[- ]paced|ever[- ]changing|digital|rapidly\\s+evolving)\\s+(?:world|landscape|era)",
+   "weight": 0.5,
+   "suggest": "start with the fact",
+   "variant": "both",
+   "grade": "documented",
+   "provenance": "en-documentado"
+  },
+  {
+   "id": "en.conectivo.66",
+   "lang": "en",
+   "category": "conectivo",
+   "regex": "in\\s+the\\s+(?:ever[- ]evolving|ever[- ]changing|rapidly\\s+evolving)\\s+(?:world|landscape)\\s+of",
+   "weight": 0.5,
+   "suggest": "start with the fact",
+   "variant": "both",
+   "grade": "documented",
+   "provenance": "en-documentado"
+  },
+  {
+   "id": "en.conectivo.67",
+   "lang": "en",
+   "category": "conectivo",
+   "regex": "it'?s\\s+worth\\s+(?:noting|mentioning|highlighting)(?:\\s+that)?",
+   "weight": 0.5,
+   "suggest": "state the fact",
+   "variant": "both",
+   "grade": "unsourced",
+   "provenance": "en-sem-fonte"
+  },
+  {
+   "id": "en.conectivo.68",
+   "lang": "en",
+   "category": "conectivo",
+   "regex": "it\\s+is\\s+(?:important|crucial|essential)\\s+to\\s+(?:note|remember|understand|recognize)",
+   "weight": 1.0,
+   "suggest": "state the fact",
+   "variant": "both",
+   "grade": "documented",
+   "provenance": "en-documentado"
+  },
+  {
+   "id": "en.conectivo.69",
+   "lang": "en",
+   "category": "conectivo",
+   "regex": "(?:^|(?<=[.!?]\\s))additionally,",
+   "weight": 0.5,
+   "suggest": "use 'also' or a new sentence",
+   "variant": "both",
+   "grade": "documented",
+   "provenance": "en-documentado"
+  },
+  {
+   "id": "en.conectivo.70",
+   "lang": "en",
+   "category": "conectivo",
+   "regex": "moreover,|furthermore,",
+   "weight": 0.5,
+   "suggest": "cut it or use 'and'",
+   "variant": "both",
+   "grade": "unsourced",
+   "provenance": "en-sem-fonte"
+  },
+  {
+   "id": "en.conectivo.71",
+   "lang": "en",
+   "category": "conectivo",
+   "regex": "in\\s+summary,|in\\s+conclusion,",
+   "weight": 0.5,
+   "suggest": "end on the last concrete fact",
+   "variant": "both",
+   "grade": "unsourced",
+   "provenance": "en-sem-fonte"
+  },
+  {
+   "id": "en.conectivo.72",
+   "lang": "en",
+   "category": "conectivo",
+   "regex": "in\\s+essence,",
+   "weight": 0.5,
+   "suggest": "cut",
+   "variant": "both",
+   "grade": "unsourced",
+   "provenance": "en-sem-fonte"
+  },
+  {
+   "id": "en.conectivo.73",
+   "lang": "en",
+   "category": "conectivo",
+   "regex": "unlock(?:s|ed|ing)?\\s+(?:the\\s+)?(?:power|potential)",
+   "weight": 0.5,
+   "suggest": "state the concrete result",
+   "variant": "both",
+   "grade": "unsourced",
+   "provenance": "en-sem-fonte"
+  },
+  {
+   "id": "en.conectivo.74",
+   "lang": "en",
+   "category": "conectivo",
+   "regex": "navigat(?:e|es|ed|ing)\\s+(?:the\\s+)?(?:complex\\w*|landscape|maze)",
+   "weight": 0.5,
+   "suggest": "name the concrete object",
+   "variant": "both",
+   "grade": "documented",
+   "provenance": "en-documentado"
+  },
+  {
+   "id": "en.conectivo.75",
+   "lang": "en",
+   "category": "conectivo",
+   "regex": "take[sn]?\\s+(?:\\w+\\s+)?to\\s+the\\s+next\\s+level",
+   "weight": 0.5,
+   "suggest": "say what changed, with a number",
+   "variant": "both",
+   "grade": "unsourced",
+   "provenance": "en-sem-fonte"
+  },
+  {
+   "id": "en.adjetivo-hype.76",
+   "lang": "en",
+   "category": "adjetivo-hype",
+   "regex": "robust",
+   "weight": 0.5,
+   "suggest": "replace with a measurement",
+   "variant": "both",
+   "grade": "unsourced",
+   "provenance": "en-sem-fonte"
+  },
+  {
+   "id": "en.adjetivo-hype.77",
+   "lang": "en",
+   "category": "adjetivo-hype",
+   "regex": "crucial",
+   "weight": 1.0,
+   "suggest": "replace with a measurement",
+   "variant": "both",
+   "grade": "documented",
+   "provenance": "en-documentado"
+  },
+  {
+   "id": "en.adjetivo-hype.78",
+   "lang": "en",
+   "category": "adjetivo-hype",
+   "regex": "pivotal",
+   "weight": 1.0,
+   "suggest": "replace with a measurement",
+   "variant": "both",
+   "grade": "documented",
+   "provenance": "en-documentado"
+  },
+  {
+   "id": "en.adjetivo-hype.79",
+   "lang": "en",
+   "category": "adjetivo-hype",
+   "regex": "vibrant",
+   "weight": 1.0,
+   "suggest": "replace with a fact",
+   "variant": "both",
+   "grade": "documented",
+   "provenance": "en-documentado"
+  },
+  {
+   "id": "en.adjetivo-hype.80",
+   "lang": "en",
+   "category": "buzzword-marketing",
+   "regex": "seamless(?:ly)?",
+   "weight": 0.5,
+   "suggest": "say what the user does, step by step",
+   "variant": "both",
+   "grade": "unsourced",
+   "provenance": "en-sem-fonte"
+  },
+  {
+   "id": "en.adjetivo-hype.81",
+   "lang": "en",
+   "category": "adjetivo-hype",
+   "regex": "intricate",
+   "weight": 1.0,
+   "suggest": "cut",
+   "variant": "both",
+   "grade": "documented",
+   "provenance": "en-documentado"
+  },
+  {
+   "id": "en.adjetivo-hype.82",
+   "lang": "en",
+   "category": "adjetivo-hype",
+   "regex": "meticulous(?:ly)?",
+   "weight": 1.0,
+   "suggest": "cut",
+   "variant": "both",
+   "grade": "documented",
+   "provenance": "en-documentado"
+  },
+  {
+   "id": "en.adjetivo-hype.83",
+   "lang": "en",
+   "category": "buzzword-marketing",
+   "regex": "game[- ]chang(?:er|ing)",
+   "weight": 0.5,
+   "suggest": "cut",
+   "variant": "both",
+   "grade": "unsourced",
+   "provenance": "en-sem-fonte"
+  },
+  {
+   "id": "en.adjetivo-hype.84",
+   "lang": "en",
+   "category": "buzzword-marketing",
+   "regex": "revolutionary|revolutioniz(?:e|es|ed|ing)",
+   "weight": 0.5,
+   "suggest": "replace with a measurement",
+   "variant": "both",
+   "grade": "unsourced",
+   "provenance": "en-sem-fonte"
+  },
+  {
+   "id": "en.adjetivo-hype.85",
+   "lang": "en",
+   "category": "buzzword-marketing",
+   "regex": "cutting[- ]edge",
+   "weight": 0.5,
+   "suggest": "replace with a fact",
+   "variant": "both",
+   "grade": "unsourced",
+   "provenance": "en-sem-fonte"
+  },
+  {
+   "id": "en.adjetivo-hype.86",
+   "lang": "en",
+   "category": "buzzword-marketing",
+   "regex": "blazing(?:ly)?[- ]fast",
+   "weight": 0.5,
+   "suggest": "give the number",
+   "variant": "both",
+   "grade": "unsourced",
+   "provenance": "en-sem-fonte"
+  },
+  {
+   "id": "en.adjetivo-hype.87",
+   "lang": "en",
+   "category": "buzzword-marketing",
+   "regex": "disruptive|disrupt(?:s|ed|ing)?",
+   "weight": 0.5,
+   "suggest": "cut",
+   "variant": "both",
+   "grade": "unsourced",
+   "provenance": "en-sem-fonte"
+  },
+  {
+   "id": "en.adjetivo-hype.88",
+   "lang": "en",
+   "category": "buzzword-marketing",
+   "regex": "powerful",
+   "weight": 0.5,
+   "suggest": "replace with a measurement",
+   "variant": "both",
+   "grade": "unsourced",
+   "provenance": "en-sem-fonte"
+  },
+  {
+   "id": "en.adjetivo-hype.89",
+   "lang": "en",
+   "category": "adjetivo-hype",
+   "regex": "comprehensive",
+   "weight": 0.5,
+   "suggest": "list what it covers",
+   "variant": "both",
+   "grade": "unsourced",
+   "provenance": "en-sem-fonte"
+  },
+  {
+   "id": "en.adjetivo-hype.90",
+   "lang": "en",
+   "category": "buzzword-marketing",
+   "regex": "holistic",
+   "weight": 0.5,
+   "suggest": "cut",
+   "variant": "both",
+   "grade": "unsourced",
+   "provenance": "en-sem-fonte"
+  },
+  {
+   "id": "en.adjetivo-hype.91",
+   "lang": "en",
+   "category": "buzzword-marketing",
+   "regex": "streamlin(?:e|ed|es|ing)",
+   "weight": 0.5,
+   "suggest": "say what got shorter, with a number",
+   "variant": "both",
+   "grade": "unsourced",
+   "provenance": "en-sem-fonte"
+  },
+  {
+   "id": "en.adjetivo-hype.92",
+   "lang": "en",
+   "category": "buzzword-marketing",
+   "regex": "empower(?:s|ed|ing)?",
+   "weight": 0.5,
+   "suggest": "say what users can now do",
+   "variant": "both",
+   "grade": "unsourced",
+   "provenance": "en-sem-fonte"
+  },
+  {
+   "id": "en.adjetivo-hype.93",
+   "lang": "en",
+   "category": "adjetivo-hype",
+   "regex": "multifaceted",
+   "weight": 1.0,
+   "suggest": "cut",
+   "variant": "both",
+   "grade": "documented",
+   "provenance": "en-documentado"
+  },
+  {
+   "id": "en.verbo-consultoria.94",
+   "lang": "en",
+   "category": "verbo-consultoria",
+   "regex": "delv(?:e|es|ed|ing)(?:\\s+(?:into|deeper))?",
+   "weight": 1.0,
+   "suggest": "use 'look at', 'open', 'read'",
+   "variant": "both",
+   "grade": "documented",
+   "provenance": "en-documentado"
+  },
+  {
+   "id": "en.verbo-consultoria.95",
+   "lang": "en",
+   "category": "verbo-consultoria",
+   "regex": "deep\\s+dive",
+   "weight": 0.5,
+   "suggest": "use 'a closer look' or just show it",
+   "variant": "both",
+   "grade": "unsourced",
+   "provenance": "en-sem-fonte"
+  },
+  {
+   "id": "en.verbo-consultoria.96",
+   "lang": "en",
+   "category": "verbo-consultoria",
+   "regex": "dive\\s+into",
+   "weight": 0.5,
+   "suggest": "use 'look at'",
+   "variant": "both",
+   "grade": "unsourced",
+   "provenance": "en-sem-fonte"
+  },
+  {
+   "id": "en.verbo-consultoria.97",
+   "lang": "en",
+   "category": "buzzword-marketing",
+   "regex": "leverag(?:e|es|ed|ing)\\b",
+   "weight": 0.5,
+   "suggest": "use 'use'",
+   "variant": "both",
+   "grade": "unsourced",
+   "provenance": "en-sem-fonte"
+  },
+  {
+   "id": "en.verbo-consultoria.98",
+   "lang": "en",
+   "category": "verbo-consultoria",
+   "regex": "foster(?:s|ed|ing)?",
+   "weight": 1.0,
+   "suggest": "use 'encourage' or cut",
+   "variant": "both",
+   "grade": "documented",
+   "provenance": "en-documentado"
+  },
+  {
+   "id": "en.verbo-consultoria.99",
+   "lang": "en",
+   "category": "verbo-consultoria",
+   "regex": "underscor(?:e|es|ed|ing)",
+   "weight": 1.0,
+   "suggest": "use 'show'",
+   "variant": "both",
+   "grade": "documented",
+   "provenance": "en-documentado"
+  },
+  {
+   "id": "en.verbo-consultoria.100",
+   "lang": "en",
+   "category": "verbo-consultoria",
+   "regex": "showcas(?:e|es|ed|ing)",
+   "weight": 1.0,
+   "suggest": "use 'show'",
+   "variant": "both",
+   "grade": "documented",
+   "provenance": "en-documentado"
+  },
+  {
+   "id": "en.verbo-consultoria.101",
+   "lang": "en",
+   "category": "verbo-consultoria",
+   "regex": "boasts?\\s+(?:a|an|the)\\b",
+   "weight": 1.0,
+   "suggest": "use 'has'",
+   "variant": "both",
+   "grade": "documented",
+   "provenance": "en-documentado"
+  },
+  {
+   "id": "en.verbo-consultoria.102",
+   "lang": "en",
+   "category": "verbo-consultoria",
+   "regex": "serves\\s+as|stands\\s+as",
+   "weight": 1.0,
+   "suggest": "use 'is'",
+   "variant": "both",
+   "grade": "documented",
+   "provenance": "en-documentado"
+  },
+  {
+   "id": "en.verbo-consultoria.103",
+   "lang": "en",
+   "category": "verbo-consultoria",
+   "regex": "(?:project|tool|library|framework|platform|app|it)\\s+features\\s+(?:a|an|the)\\b",
+   "weight": 0.5,
+   "suggest": "use 'has'",
+   "variant": "both",
+   "grade": "unsourced",
+   "provenance": "en-sem-fonte"
+  },
+  {
+   "id": "en.verbo-consultoria.104",
+   "lang": "en",
+   "category": "verbo-consultoria",
+   "regex": "emphasiz(?:e|es|ed|ing)",
+   "weight": 1.5,
+   "suggest": "use 'show' or state it",
+   "variant": "both",
+   "grade": "documented",
+   "provenance": "en-documentado"
+  },
+  {
+   "id": "en.verbo-consultoria.105",
+   "lang": "en",
+   "category": "verbo-consultoria",
+   "regex": "enhanc(?:e|es|ed|ing)",
+   "weight": 1.0,
+   "suggest": "say what improved, with a number",
+   "variant": "both",
+   "grade": "documented",
+   "provenance": "en-documentado"
+  },
+  {
+   "id": "en.substantivo-vazio.106",
+   "lang": "en",
+   "category": "substantivo-vazio",
+   "regex": "tapestry",
+   "weight": 1.0,
+   "suggest": "cut",
+   "variant": "both",
+   "grade": "documented",
+   "provenance": "en-documentado"
+  },
+  {
+   "id": "en.substantivo-vazio.107",
+   "lang": "en",
+   "category": "substantivo-vazio",
+   "regex": "realm",
+   "weight": 1.0,
+   "suggest": "name the concrete thing",
+   "variant": "both",
+   "grade": "documented",
+   "provenance": "en-documentado"
+  },
+  {
+   "id": "en.substantivo-vazio.108",
+   "lang": "en",
+   "category": "substantivo-vazio",
+   "regex": "testament",
+   "weight": 1.0,
+   "suggest": "cut",
+   "variant": "both",
+   "grade": "documented",
+   "provenance": "en-documentado"
+  },
+  {
+   "id": "en.substantivo-vazio.109",
+   "lang": "en",
+   "category": "substantivo-vazio",
+   "regex": "interplay",
+   "weight": 1.0,
+   "suggest": "name the concrete interaction",
+   "variant": "both",
+   "grade": "documented",
+   "provenance": "en-documentado"
+  },
+  {
+   "id": "en.substantivo-vazio.110",
+   "lang": "en",
+   "category": "substantivo-vazio",
+   "regex": "milestone",
+   "weight": 0.5,
+   "suggest": "name the release or date",
+   "variant": "both",
+   "exclude": "github|jira|roadmap|linear|asana|v\\d",
+   "grade": "unsourced",
+   "provenance": "en-sem-fonte"
+  },
+  {
+   "id": "en.substantivo-vazio.111",
+   "lang": "en",
+   "category": "substantivo-vazio",
+   "regex": "journey",
+   "weight": 0.5,
+   "suggest": "name the real months/steps",
+   "variant": "both",
+   "grade": "unsourced",
+   "provenance": "en-sem-fonte"
+  },
+  {
+   "id": "en.substantivo-vazio.112",
+   "lang": "en",
+   "category": "substantivo-vazio",
+   "regex": "enduring\\s+legacy",
+   "weight": 0.5,
+   "suggest": "cut",
+   "variant": "both",
+   "grade": "unsourced",
+   "provenance": "en-sem-fonte"
+  },
+  {
+   "id": "en.substantivo-vazio.113",
+   "lang": "en",
+   "category": "substantivo-vazio",
+   "regex": "landscape",
+   "weight": 0.5,
+   "suggest": "name the concrete market/tool",
+   "variant": "both",
+   "exclude": "landscape\\s+(?:mode|orientation|layout)|\\blandscape\\s+\\d",
+   "grade": "documented",
+   "provenance": "en-documentado"
+  },
+  {
+   "id": "en.cliche.114",
+   "lang": "en",
+   "category": "cliche",
+   "regex": "let'?s\\s+build\\s+the\\s+future\\s+together",
+   "weight": 0.5,
+   "suggest": "cut",
+   "variant": "both",
+   "grade": "unsourced",
+   "provenance": "en-sem-fonte"
+  },
+  {
+   "id": "en.cliche.115",
+   "lang": "en",
+   "category": "cliche",
+   "regex": "hope\\s+this\\s+helps",
+   "weight": 0.5,
+   "suggest": "cut",
+   "variant": "both",
+   "grade": "unsourced",
+   "provenance": "en-sem-fonte"
+  },
+  {
+   "id": "en.cliche.116",
+   "lang": "en",
+   "category": "cliche",
+   "regex": "what\\s+are\\s+your\\s+thoughts(?:\\s+below)?",
+   "weight": 0.5,
+   "suggest": "ask one specific technical question or cut",
+   "variant": "both",
+   "grade": "unsourced",
+   "provenance": "en-sem-fonte"
+  },
+  {
+   "id": "pt.wikipedia.117",
+   "lang": "pt",
+   "category": "wikipedia-pt",
+   "regex": "no\\s+coracao\\s+d[aoe]s?",
+   "weight": 0.4,
+   "suggest": "diga onde fica, concretamente",
+   "variant": "both",
+   "grade": "translated-documented",
+   "provenance": "wikipedia-pt"
+  },
+  {
+   "id": "pt.wikipedia.118",
+   "lang": "pt",
+   "category": "wikipedia-pt",
+   "regex": "renomad[oa]s?",
+   "weight": 0.4,
+   "suggest": "cite o fato que torna conhecido",
+   "variant": "both",
+   "grade": "translated-documented",
+   "provenance": "wikipedia-pt"
+  },
+  {
+   "id": "pt.wikipedia.119",
+   "lang": "pt",
+   "category": "wikipedia-pt",
+   "regex": "(?:destacando|garantindo|refletindo|simbolizando|ressaltando)\\s+(?:a|o|as|os|que)\\b",
+   "weight": 0.4,
+   "suggest": "troque o gerúndio por uma frase com ponto",
+   "variant": "both",
+   "grade": "translated-documented",
+   "provenance": "wikipedia-pt"
+  },
+  {
+   "id": "pt.wikipedia.120",
+   "lang": "pt",
+   "category": "wikipedia-pt",
+   "regex": "desempenh(?:a|ar|ando)\\s+um\\s+papel\\s+(?:crucial|fundamental|importante|essencial)",
+   "weight": 0.4,
+   "suggest": "diga o que faz, com número",
+   "variant": "both",
+   "grade": "translated-documented",
+   "provenance": "wikipedia-pt"
+  },
+  {
+   "id": "pt.sounday.100",
+   "lang": "pt",
+   "category": "muleta-de-modelo",
+   "regex": "por\\s+fim|por\\s+ultimo",
+   "weight": 0.3,
+   "variant": "both",
+   "provenance": "pt-medido",
+   "model": "Claude",
+   "measured": "45% x 2,8% em páginas humanas",
+   "suggest": "numere ou use 'depois'; evite fechar toda lista com 'por fim'",
+   "grade": "measured-single-source"
+  },
+  {
+   "id": "pt.sounday.101",
+   "lang": "pt",
+   "category": "muleta-de-modelo",
+   "regex": "o\\s+primeiro\\s+passo",
+   "weight": 0.3,
+   "variant": "both",
+   "provenance": "pt-medido",
+   "model": "Claude",
+   "measured": "20% x 0,3%",
+   "suggest": "diga o passo concreto",
+   "grade": "measured-single-source"
+  },
+  {
+   "id": "pt.sounday.102",
+   "lang": "pt",
+   "category": "muleta-de-modelo",
+   "regex": "faz\\s+toda\\s+a\\s+diferenca",
+   "weight": 0.3,
+   "variant": "both",
+   "provenance": "pt-medido",
+   "model": "Claude",
+   "measured": "8%",
+   "suggest": "mostre a diferença com um número",
+   "grade": "measured-single-source"
+  },
+  {
+   "id": "pt.sounday.103",
+   "lang": "pt",
+   "category": "muleta-de-modelo",
+   "regex": "o\\s+segredo\\s+esta|a\\s+chave\\s+e\\b",
+   "weight": 0.3,
+   "variant": "both",
+   "provenance": "pt-medido",
+   "model": "Claude",
+   "measured": "8%",
+   "suggest": "afirme a causa sem a metáfora",
+   "grade": "measured-single-source"
+  },
+  {
+   "id": "pt.sounday.104",
+   "lang": "pt",
+   "category": "muleta-de-modelo",
+   "regex": "a\\s+boa\\s+noticia\\s+e\\s+que",
+   "weight": 0.3,
+   "variant": "both",
+   "provenance": "pt-medido",
+   "model": "Claude",
+   "measured": "8%",
+   "suggest": "dê a notícia direto",
+   "grade": "measured-single-source"
+  },
+  {
+   "id": "pt.sounday.105",
+   "lang": "pt",
+   "category": "muleta-de-modelo",
+   "regex": "a\\s+partir\\s+dai",
+   "weight": 0.3,
+   "variant": "both",
+   "provenance": "pt-medido",
+   "model": "GPT-6.2",
+   "measured": "8% x 1,0%",
+   "suggest": "corte a muleta de transição",
+   "grade": "measured-single-source"
+  }
+ ],
+ "closers_generic": [
+  {
+   "lang": "pt",
+   "regex": "o\\s+que\\s+(?:voce\\s+)?acha\\??"
+  },
+  {
+   "lang": "pt",
+   "regex": "concorda\\??"
+  },
+  {
+   "lang": "pt",
+   "regex": "vamos\\s+juntos"
+  },
+  {
+   "lang": "pt",
+   "regex": "\\bbora\\b[^.?!]*\\?"
+  },
+  {
+   "lang": "pt",
+   "regex": "\\btopa\\b[^.?!]*\\?"
+  },
+  {
+   "lang": "pt",
+   "regex": "\\be\\s+voce\\?"
+  },
+  {
+   "lang": "pt",
+   "regex": "alguem\\s+mais\\b[^.?!]*\\?"
+  },
+  {
+   "lang": "pt",
+   "regex": "qual\\s+(?:e\\s+)?a\\s+sua\\s+opiniao\\??"
+  },
+  {
+   "lang": "pt",
+   "regex": "me\\s+conta\\s+(?:nos\\s+comentarios|ai)"
+  },
+  {
+   "lang": "pt",
+   "regex": "deixe\\s+(?:seu|um)\\s+comentario"
+  },
+  {
+   "lang": "pt",
+   "regex": "espero\\s+(?:ter\\s+contribuido|que\\s+(?:isso\\s+)?ajude)"
+  },
+  {
+   "lang": "en",
+   "regex": "\\bthoughts\\?$"
+  },
+  {
+   "lang": "en",
+   "regex": "what\\s+do\\s+you\\s+think\\??"
+  },
+  {
+   "lang": "en",
+   "regex": "what\\s+are\\s+your\\s+thoughts"
+  },
+  {
+   "lang": "en",
+   "regex": "\\bagree\\?$"
+  },
+  {
+   "lang": "en",
+   "regex": "hope\\s+this\\s+helps"
+  },
+  {
+   "lang": "en",
+   "regex": "let\\s+me\\s+know\\s+(?:in\\s+the\\s+comments|your\\s+thoughts|what\\s+you\\s+think)"
+  },
+  {
+   "lang": "en",
+   "regex": "who'?s\\s+with\\s+me\\??"
+  }
+ ],
+ "engagement_bait": [
+  {
+   "id": "bait.comment_word.pt",
+   "lang": "pt",
+   "platforms": [
+    "linkedin"
+   ],
+   "severity": "warn",
+   "regex": "coment[ae]\\s+[\\\"“'«]?\\w+[\\\"”'»]?\\s+(?:que\\s+eu|e\\s+eu|para\\s+(?:receber|ganhar|baixar|ter)|pra\\s+(?:receber|ganhar|baixar)|abaixo)",
+   "msg": "'Comente PALAVRA para receber…': a fórmula rendia ≈+13% de reações e passou a ≈−24% desde jul/2026 (Flypost, n=120, observacional); a reversão é medida, o motivo não está comprovado.",
+   "src": [
+    "flypost-linkedin-study"
+   ]
+  },
+  {
+   "id": "bait.comment_word.pt2",
+   "lang": "pt",
+   "platforms": [
+    "linkedin"
+   ],
+   "severity": "warn",
+   "regex": "coment[ae]\\s+[\\\"“'«]\\w+[\\\"”'»]",
+   "msg": "'Comente \"PALAVRA\"': a fórmula rendia ≈+13% de reações e passou a ≈−24% desde jul/2026 (Flypost, n=120, observacional).",
+   "src": [
+    "flypost-linkedin-study"
+   ]
+  },
+  {
+   "id": "bait.comment_word.en",
+   "lang": "en",
+   "platforms": [
+    "linkedin"
+   ],
+   "severity": "warn",
+   "regex": "comment\\s+[\\\"“']?\\w+[\\\"”']?\\s+(?:below\\s+)?(?:and\\s+i|to\\s+(?:get|receive|download|access)|for\\s+(?:the|a|my))",
+   "msg": "'Comment WORD to get…': the formula went from ≈+13% to ≈−24% reactions after July 2026 (Flypost, n=120, observational).",
+   "src": [
+    "flypost-linkedin-study"
+   ]
+  },
+  {
+   "id": "bait.tag",
+   "lang": "pt",
+   "severity": "warn",
+   "regex": "marque\\s+(?:um|uma|alguem|seu|sua)\\b",
+   "msg": "Pedido de marcação ('marque alguém'): isca de engajamento que a audiência técnica rejeita.",
+   "fix": "Entregue valor; deixe a marcação acontecer sozinha."
+  },
+  {
+   "id": "bait.tag.en",
+   "lang": "en",
+   "severity": "warn",
+   "regex": "tag\\s+(?:a|someone|your|that)\\s+\\w+",
+   "msg": "Request to tag someone: engagement bait that technical audiences reject.",
+   "fix": "Deliver value; let sharing happen on its own."
+  },
+  {
+   "id": "bait.like",
+   "lang": "pt",
+   "severity": "warn",
+   "regex": "curta\\s+se|compartilhe\\s+se|me\\s+siga\\s+para\\s+mais|segue\\s+para\\s+mais",
+   "msg": "Pedido de curtida/compartilhamento/follow: isca de engajamento.",
+   "fix": "Remova."
+  },
+  {
+   "id": "bait.like.en",
+   "lang": "en",
+   "severity": "warn",
+   "regex": "like\\s+(?:if|this\\s+post)|repost\\s+if|follow\\s+for\\s+more|retweet\\s+if",
+   "msg": "Like/repost/follow request: engagement bait.",
+   "fix": "Remove."
+  }
+ ],
+ "chatbot_artifacts": [
+  {
+   "lang": "pt",
+   "regex": "^\\s*(?:claro|certamente|com certeza|otima pergunta|excelente pergunta)[!,.:]",
+   "msg": "Abertura típica de chatbot ('Claro!', 'Ótima pergunta!')."
+  },
+  {
+   "lang": "pt",
+   "regex": "^\\s*aqui\\s+(?:esta|vai|estao)\\s+(?:o|um|uma|seu|sua|a)\\s+(?:post|texto|rascunho|versao|sugestao)",
+   "msg": "Frase de entrega de chatbot ('Aqui está o seu post')."
+  },
+  {
+   "lang": "pt",
+   "regex": "^\\s*segue(?:\\s+abaixo)?\\s+(?:o|um|uma)\\s+(?:post|texto|rascunho)",
+   "msg": "Frase de entrega de chatbot ('Segue o post')."
+  },
+  {
+   "lang": "pt",
+   "regex": "como\\s+(?:um\\s+)?(?:modelo\\s+de\\s+linguagem|assistente\\s+de\\s+ia)",
+   "msg": "'Como modelo de linguagem…' no texto."
+  },
+  {
+   "lang": "pt",
+   "regex": "espero\\s+que\\s+(?:isso\\s+)?(?:ajude|tenha\\s+ajudado)",
+   "msg": "Fecho de chatbot ('Espero que isso ajude')."
+  },
+  {
+   "lang": "pt",
+   "regex": "(?:se|caso)\\s+(?:precisar|quiser|desejar)\\s+(?:de\\s+)?(?:mais\\s+)?(?:alguma\\s+)?(?:ajuda|ajustes|alteracoes|outra\\s+versao)",
+   "msg": "Fecho de chatbot oferecendo ajustes."
+  },
+  {
+   "lang": "en",
+   "regex": "^\\s*(?:certainly|sure|absolutely|of course|great question)[!,.:]",
+   "msg": "Chatbot opening ('Certainly!', 'Great question!')."
+  },
+  {
+   "lang": "en",
+   "regex": "here(?:'s|\\s+is)\\s+(?:a|an|the|your)\\s+(?:post|draft|version|rewrite|revised|linkedin)",
+   "msg": "Chatbot delivery phrase ('Here's your post')."
+  },
+  {
+   "lang": "en",
+   "regex": "as\\s+an?\\s+(?:ai|large\\s+language\\s+model|language\\s+model)\\b",
+   "msg": "'As an AI…' in the text."
+  },
+  {
+   "lang": "en",
+   "regex": "i\\s+hope\\s+this\\s+helps",
+   "msg": "Chatbot closing ('I hope this helps')."
+  },
+  {
+   "lang": "en",
+   "regex": "let\\s+me\\s+know\\s+if\\s+you(?:'d|\\s+would)?\\s+like\\s+(?:me\\s+)?to",
+   "msg": "Chatbot closing offering edits."
+  },
+  {
+   "lang": "en",
+   "regex": "feel\\s+free\\s+to\\s+(?:adjust|tweak|modify)",
+   "msg": "Chatbot closing ('feel free to adjust')."
+  },
+  {
+   "lang": "both",
+   "regex": ":?contentreference\\[oaicite",
+   "msg": "Marcador de citação de ferramenta (contentReference/oaicite) colado."
+  },
+  {
+   "lang": "both",
+   "regex": "oaicite:\\d+",
+   "msg": "Marcador de citação de ferramenta (oaicite) colado."
+  },
+  {
+   "lang": "both",
+   "regex": "turn\\d+(?:search|view|news)\\d+",
+   "msg": "Marcador de citação de ferramenta (turnNsearchN) colado."
+  },
+  {
+   "lang": "both",
+   "regex": "\\u3010\\d+\\u2020[^\\u3011]*\\u3011",
+   "msg": "Marcador de citação de fonte (【n†source】) colado."
+  }
+ ],
+ "superlatives": [
+  {
+   "regex": "o\\s+mais\\s+(?:rapido|leve|simples|poderoso|completo)"
+  },
+  {
+   "regex": "o\\s+melhor\\b"
+  },
+  {
+   "regex": "the\\s+(?:best|fastest|easiest|ultimate|most\\s+\\w+)\\b"
+  },
+  {
+   "regex": "blazing(?:ly)?"
+  },
+  {
+   "regex": "revolucionari\\w+|revolutionary"
+  },
+  {
+   "regex": "world'?s\\s+(?:first|fastest|best)"
+  },
+  {
+   "regex": "\\bultimate\\b"
+  },
+  {
+   "regex": "game[- ]?chang\\w+"
+  },
+  {
+   "regex": "next[- ]gen(?:eration)?"
+  },
+  {
+   "regex": "\\b10x\\b"
+  },
+  {
+   "regex": "\\b(?:killer|awesome|amazing|incredible|insane|incrivel)\\b"
+  }
+ ],
+ "allowed_caps": [
+  "HTTPS",
+  "ASCII",
+  "OAUTH",
+  "REGEX",
+  "LINUX",
+  "POSIX",
+  "OPENAI",
+  "GITHUB"
+ ],
+ "first_person": {
+  "pt": "\\b(?:eu|nós|nosso|nossa|nossos|nossas|meu|minha|meus|minhas|comigo|fiz|fizemos|perdi|descobri|aprendi|decidi|percebi|construí|abri|medi|reduzi|escrevi|desenvolvi|tentei|usei|[a-zà-ú]{3,}(?:ei|amos|emos|imos))\\b",
+  "en": "\\b(?:i|we|my|our|me|us|i'm|i've|we've|i'd|we'd|i'll|we'll|we're|mine|ours)\\b"
+ },
+ "second_person_prescriptive": {
+  "pt": "\\b(?:voce|vc)\\s+(?:deve|deveria|precisa|tem\\s+que|tem\\s+de|nao\\s+pode)\\b",
+  "en": "\\byou\\s+(?:should|must|need\\s+to|have\\s+to|ought\\s+to|can'?t)\\b"
+ },
+ "first_comment_link": {
+  "pt": "link\\s+(?:nos|no)\\s+comentarios?|primeiro\\s+comentario|1o\\s+comentario|link\\s+na\\s+bio",
+  "en": "link\\s+in\\s+(?:the\\s+)?comments?|first\\s+comment|link\\s+in\\s+bio"
+ },
+ "hype_adjectives": {
+  "pt": [
+   "robusto",
+   "rapido",
+   "seguro",
+   "escalavel",
+   "simples",
+   "flexivel",
+   "poderoso",
+   "intuitivo",
+   "moderno",
+   "eficiente",
+   "confiavel",
+   "inovador",
+   "completo",
+   "leve",
+   "elegante"
+  ],
+  "en": [
+   "fast",
+   "secure",
+   "scalable",
+   "simple",
+   "flexible",
+   "powerful",
+   "intuitive",
+   "modern",
+   "efficient",
+   "reliable",
+   "robust",
+   "lightweight",
+   "elegant",
+   "seamless",
+   "fault-tolerant"
+  ]
+ },
+ "adjective_suffixes": "(vel|ivo|iva|oso|osa|ico|ica|ente|ante|ado|ada|able|ible|ive|ous|ful|ic|al|ent|ant|ed)$",
+ "proof_patterns": [
+  "\\d[\\d.,]*\\s?(?:ms|µs|ns|seg|min|hrs?|kb|mb|gb|tb|mil|usd|brl|eur|req/s|rps|qps|fps|loc|linhas|lines|commits|estrelas|stars|usuarios|usuários|users|clientes|customers|dias|days|semanas|weeks|meses|months|anos|years|cpu|cores|vcpus?|ram)\\b",
+  "\\d[\\d.,]*\\s?(?:%|x|×|s|h|k)(?![A-Za-z0-9])",
+  "(?:R\\$|US\\$|\\$|€)\\s?\\d",
+  "\\bv?\\d+\\.\\d+(?:\\.\\d+)?\\b",
+  "`[^`\\n]{2,}`",
+  "\\b[\\w./-]+\\.(?:py|js|ts|tsx|jsx|rs|go|java|md|json|ya?ml|toml|sh|sql|tf|cpp|rb|php|cs|kt|swift|lock)\\b",
+  "\\b(?=[0-9a-f]*\\d)(?=[0-9a-f]*[a-f])[0-9a-f]{7,40}\\b",
+  "\\bp(?:50|75|90|95|99|999)\\b",
+  "\\b[345]\\d\\d\\b",
+  "\\b\\d{1,2}:\\d{2}\\b",
+  "\\b(?:antes|depois|before|after)\\b[^.\\n]{0,40}\\d"
+ ],
+ "secrets": [
+  {
+   "name": "OpenAI/OpenRouter key",
+   "regex": "\\bsk-(?:or-v1-|proj-)?[A-Za-z0-9_-]{20,}"
+  },
+  {
+   "name": "GitHub token",
+   "regex": "\\bgh[pousr]_[A-Za-z0-9]{30,}"
+  },
+  {
+   "name": "GitHub fine-grained token",
+   "regex": "\\bgithub_pat_[A-Za-z0-9_]{30,}"
+  },
+  {
+   "name": "AWS access key",
+   "regex": "\\bAKIA[0-9A-Z]{16}\\b"
+  },
+  {
+   "name": "Slack token",
+   "regex": "\\bxox[baprs]-[A-Za-z0-9-]{10,}"
+  },
+  {
+   "name": "Google API key",
+   "regex": "\\bAIza[0-9A-Za-z_-]{35}\\b"
+  },
+  {
+   "name": "Tavily key",
+   "regex": "\\btvly-[A-Za-z0-9]{20,}"
+  },
+  {
+   "name": "Private key block",
+   "regex": "-----BEGIN (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----"
+  },
+  {
+   "name": "JWT",
+   "regex": "\\beyJ[A-Za-z0-9_-]{10,}\\.eyJ[A-Za-z0-9_-]{10,}\\.[A-Za-z0-9_-]{10,}"
+  },
+  {
+   "name": "Bearer token",
+   "regex": "\\bBearer\\s+[A-Za-z0-9._~+/-]{24,}"
+  },
+  {
+   "name": "password literal",
+   "regex": "(?i)\\b(?:password|senha|passwd|secret)\\s*[:=]\\s*\\S{6,}"
+  },
+  {
+   "name": "senha em URL de conexão",
+   "regex": "\\b[a-z][a-z0-9+.-]{2,20}://[^\\s:/@]{1,64}:[^\\s@/]{3,128}@[^\\s/]+"
+  },
+  {
+   "name": "GitLab token",
+   "regex": "\\bglpat-[A-Za-z0-9_-]{16,}"
+  },
+  {
+   "name": "Hugging Face token",
+   "regex": "\\bhf_[A-Za-z0-9]{30,}"
+  },
+  {
+   "name": "Stripe key",
+   "regex": "\\b[sr]k_(?:live|test)_[A-Za-z0-9]{16,}"
+  },
+  {
+   "name": "npm token",
+   "regex": "\\bnpm_[A-Za-z0-9]{30,}"
+  },
+  {
+   "name": "AWS temporary key",
+   "regex": "\\bASIA[0-9A-Z]{16}\\b"
+  },
+  {
+   "name": "SendGrid key",
+   "regex": "\\bSG\\.[A-Za-z0-9_-]{16,}\\.[A-Za-z0-9_-]{16,}"
+  },
+  {
+   "name": "chave/segredo em atribuição",
+   "regex": "(?i)\\b(?:api[_-]?key|access[_-]?token|auth[_-]?token|client[_-]?secret|secret[_-]?key|private[_-]?key)\\s*[:=]\\s*[\\\"']?(?![.xX*<{$%\\-]{4,})[A-Za-z0-9_\\-/+=]{20,}"
+  }
+ ],
+ "pii": [
+  {
+   "name": "e-mail",
+   "regex": "\\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}\\b"
+  },
+  {
+   "name": "CPF",
+   "regex": "\\b\\d{3}\\.\\d{3}\\.\\d{3}-\\d{2}\\b"
+  },
+  {
+   "name": "CNPJ",
+   "regex": "\\b\\d{2}\\.\\d{3}\\.\\d{3}/\\d{4}-\\d{2}\\b"
+  },
+  {
+   "name": "telefone BR",
+   "regex": "(?:\\+55\\s?\\d{2}\\s?9?\\d{4}-?\\d{4}|\\(\\d{2}\\)\\s?9?\\d{4}-?\\d{4})"
+  },
+  {
+   "name": "IP privado",
+   "regex": "\\b(?:10\\.\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}|192\\.168\\.\\d{1,3}\\.\\d{1,3}|172\\.(?:1[6-9]|2\\d|3[01])\\.\\d{1,3}\\.\\d{1,3})\\b"
+  },
+  {
+   "name": "host interno",
+   "regex": "\\b[\\w-]+(?:\\.[\\w-]+)*\\.(?:internal|corp|lan)\\b"
+  }
+ ]
+}

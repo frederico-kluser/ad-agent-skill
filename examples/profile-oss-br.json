@@ -1,0 +1,13 @@
+{
+  "name": "pgcrate",
+  "one_liner": "Migrações de Postgres como arquivos SQL puros, escritas em Rust",
+  "type": "oss-library",
+  "goals": ["adoption", "feedback"],
+  "geo": "BR",
+  "lang": "pt-BR",
+  "hours_per_week": 4,
+  "budget_usd_month": 0,
+  "assets": { "public_repo": true, "demo_no_signup": true, "benchmarks": true, "screenshots": true, "founder_photo": true },
+  "followers": { "linkedin": 800, "x": 150, "bluesky": 40 },
+  "constraints": []
+}

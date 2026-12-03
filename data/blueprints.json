@@ -1,0 +1,440 @@
+{
+ "version": 1,
+ "verified_on": "2026-12-03",
+ "note": "Estrutura vem do manual; cada molde foi reconferido na pesquisa. 'caveats' diz o que NÃO tem evidência: não apresente o molde como garantia de resultado.",
+ "blueprints": {
+  "show-hn": {
+   "name": "Lançamento open-source (Show HN)",
+   "when": "Você tem algo que a pessoa pode rodar/experimentar agora (repo, demo sem cadastro) e quer feedback técnico, não cliques.",
+   "platforms": [
+    "hn",
+    "reddit",
+    "linkedin",
+    "x"
+   ],
+   "structure": [
+    {
+     "label": "Título",
+     "guidance": "'Show HN: [Nome] – [o que faz em termos de programador] ([detalhe técnico])'. Sem MAIÚSCULAS, '!', elogios ou nome do site; o limite de 80 caracteres é imposto pelo formulário. Link direto para o repositório ou demo (sem landing page nem cadastro)."
+    },
+    {
+     "label": "1º comentário do autor (publique em até minutos)",
+     "guidance": "Prosa corrida, 2–4 parágrafos curtos, escrita por você (o HN proíbe texto gerado ou editado por IA): o que é, a dor que você viveu, UMA decisão de arquitetura e o trade-off, limitações honestas e licença."
+    },
+    {
+     "label": "Convite específico",
+     "guidance": "Termine com uma pergunta técnica real (ex.: 'como vocês resolveriam X?'), não 'o que acham?'."
+    },
+    {
+     "label": "Disponibilidade",
+     "guidance": "Reserve as primeiras horas para responder rápido, com humildade e dados; aceite crítica sem se defender."
+    }
+   ],
+   "do": [
+    "Experimentável em 1 clique/comando; README com instalação em <3 comandos",
+    "Números medidos e limitações próprias no comentário",
+    "Responder a cada comentário técnico com substância"
+   ],
+   "dont": [
+    "Pedir votos ou combinar upvotes (as diretrizes proíbem)",
+    "Escrever título ou comentário com IA",
+    "Landing page, formulário de e-mail ou 'waitlist' como destino",
+    "Superlativos ('o mais rápido', 'revolucionário')"
+   ],
+   "verified_examples": [
+    "Supabase foi postado por um terceiro como «Supabase (YC S20) – An open source Firebase alternative (supabase.io)»: 1.120 pontos, 366 comentários, 27/05/2020 — NÃO era um 'Show HN'.",
+    "Plausible: «Show HN: Plausible – Self-Hosted Google Analytics alternative» — 351 pontos, 139 comentários, 06/10/2020.",
+    "Excalidraw: «Show HN: Excalidraw – Sketch Hand-Drawn Like Diagrams» — 30 pontos, 6 comentários, 25/01/2020, postado pelo próprio criador (vjeux); as threads de 20/01/2020 (79 pts) e 15/06/2020 (241 pts) saíram sem o prefixo."
+   ],
+   "caveats": [
+    "O manual citava 3 títulos de Show HN que não conferem com o HN real (o Supabase não era um Show HN; os de Excalidraw e Plausible têm títulos diferentes dos citados): use apenas os exemplos acima.",
+    "A estrutura (a)–(d) do 1º comentário, '2–4 parágrafos' e a fórmula do título são prática recomendada de comunidade, sem estudo.",
+    "Resultado típico: a maioria dos Show HN fica em poucos pontos (mediana 2); só os que passam de ~50–258 pontos chegam a dezenas ou centenas de estrelas em 48 h (média de 121/189/289 em 24h/48h/7d em 138 lançamentos de IA, mediana menor); não prometa estrelas nem visitas."
+   ],
+   "checks": [
+    {
+     "id": "title_prefix",
+     "label": "título começa com 'Show HN:'",
+     "regex": "^show hn:",
+     "where": "first_chars",
+     "chars": 10,
+     "severity": "error",
+     "kinds": [
+      "title"
+     ],
+     "hint": "Use 'Show HN: Nome – o que faz (detalhe)'."
+    },
+    {
+     "id": "first_comment_limits",
+     "label": "limitações ou trade-off assumidos",
+     "regex": "(limita|nao (faz|suporta|cobre)|ainda nao|trade-?off|tradeoff|caveat|limitation|doesn'?t (support|handle)|not (yet|supported)|known issue|falta)",
+     "severity": "warn",
+     "kinds": [
+      "post",
+      "comment"
+     ],
+     "hint": "Assuma uma limitação real: é o que dá credibilidade no HN."
+    },
+    {
+     "id": "first_comment_license",
+     "label": "licença ou como rodar",
+     "regex": "(licen[cs]|mit\\b|apache|gpl|bsd|docker|npm |pip |cargo |go install|brew |git clone)",
+     "severity": "info",
+     "kinds": [
+      "post",
+      "comment"
+     ],
+     "hint": "Diga a licença e o comando para rodar."
+    }
+   ],
+   "kb": []
+  },
+  "post-mortem": {
+   "name": "Post-mortem de incidente (war story)",
+   "when": "Você resolveu uma falha real (queda, bug difícil) e pode mostrar o erro, a prova e a salvaguarda.",
+   "platforms": [
+    "linkedin",
+    "hn",
+    "x",
+    "bluesky"
+   ],
+   "structure": [
+    {
+     "label": "Resumo",
+     "guidance": "Impacto e duração em 1–2 frases com número (usuários, minutos, erros 5xx)."
+    },
+    {
+     "label": "Linha do tempo e causa raiz",
+     "guidance": "O que aconteceu, o que parecia ser a causa e a causa real; mostre a mensagem de erro, o trecho que falhou e um gráfico — não só texto."
+    },
+    {
+     "label": "Correção",
+     "guidance": "O que mudou (commit/PR/configuração) e como você mediu que funcionou."
+    },
+    {
+     "label": "Salvaguardas",
+     "guidance": "O que impede a repetição (teste, alerta, limite, processo)."
+    }
+   ],
+   "do": [
+    "Sujeito = sistema ou equipe; pergunte 'o quê' e 'como', nunca 'quem errou'",
+    "Declare qual definição de duração usou",
+    "Publique rápido, mas só com fatos confirmados"
+   ],
+   "dont": [
+    "Culpar pessoas",
+    "Prometer a tração do caso Cloudflare",
+    "Inventar horário dramático ('03:47') para dar tom de filme"
+   ],
+   "verified_examples": [
+    "Cloudflare, 18/11/2025: causa = mudança de permissões de banco que gerou arquivo de features duplicado; HN: 1.465 pontos e 916 comentários. É um caso fora da curva."
+   ],
+   "caveats": [
+    "A 'pirâmide invertida' e a 'voz ativa' do manual não têm fonte lida: a estrutura acima segue a prática de SRE/blameless (Google SRE, PagerDuty).",
+    "'Publicado em <24 h' só se confirma ao nível de data; '500 artigos técnicos virais' (Dev Genius) não foi verificado."
+   ],
+   "checks": [
+    {
+     "id": "impact_number",
+     "label": "impacto com número (duração, usuários, erros)",
+     "regex": "\\d",
+     "where": "first_chars",
+     "chars": 220,
+     "severity": "warn",
+     "kinds": [
+      "post",
+      "thread"
+     ],
+     "hint": "Abra com o impacto medido."
+    },
+    {
+     "id": "blameless",
+     "label": "sem culpar pessoas (sujeito = sistema/equipe)",
+     "regex": "(foi culpa d|a culpa foi|fulano errou|o estagiario|it was (his|her|their) fault|blame the|someone (screwed|messed))",
+     "mode": "absent",
+     "severity": "warn",
+     "kinds": [
+      "post",
+      "thread"
+     ],
+     "hint": "Troque 'quem errou' por 'o que permitiu o erro'."
+    },
+    {
+     "id": "safeguards",
+     "label": "salvaguardas contra repetição",
+     "regex": "(alerta|teste|limite|guarda|runbook|processo|monitor|safeguard|alert|guardrail|rollback|canary|circuit)",
+     "severity": "warn",
+     "kinds": [
+      "post",
+      "thread"
+     ],
+     "hint": "Diga o que impede a repetição."
+    }
+   ],
+   "kb": []
+  },
+  "workflow-in-public": {
+   "name": "Build in public: processo, não vaidade",
+   "when": "Você quer mostrar como decide e trabalha (custos, trade-offs, retrospectivas), sem expor o que é sensível.",
+   "platforms": [
+    "x",
+    "linkedin",
+    "bluesky",
+    "threads"
+   ],
+   "structure": [
+    {
+     "label": "Decisão",
+     "guidance": "O problema e a opção escolhida em uma frase."
+    },
+    {
+     "label": "Por quê",
+     "guidance": "As alternativas descartadas e o critério (custo, prazo, risco) com números reais."
+    },
+    {
+     "label": "Resultado ou dúvida",
+     "guidance": "O que mediu, o que deu errado e o que ainda não sabe."
+    }
+   ],
+   "do": [
+    "Retrospectiva mensal curta com números reais",
+    "Mostrar custo e decisões, não só vitórias",
+    "Limpar prints e prompts de segredos antes de postar"
+   ],
+   "dont": [
+    "MRR diário e gratidão teatral ('performance in public')",
+    "Expor clientes identificáveis, salários/contratações, assuntos jurídicos em andamento, vulnerabilidades não corrigidas ou negociações de aquisição"
+   ],
+   "verified_examples": [],
+   "caveats": [
+    "A distinção 'performance vs workflow in public' é opinião de fornecedor (nível D), sem estudo.",
+    "O limiar de ~US$ 10 mil/mês para divulgar receita é uma heurística de um único tuíte (06/02/2025), não regra: o guia se contradiz entre US$ 10 mil e US$ 30 mil. B2C pode divulgar mais; B2B pode parar antes."
+   ],
+   "checks": [
+    {
+     "id": "numbers",
+     "label": "números reais de custo/prazo/resultado",
+     "regex": "\\d",
+     "severity": "warn",
+     "kinds": [
+      "post",
+      "thread"
+     ],
+     "hint": "Mostre pelo menos um número real."
+    },
+    {
+     "id": "tradeoff",
+     "label": "trade-off ou alternativa descartada",
+     "regex": "(em vez de|ao inves|descart|alternativa|troca|trade-?off|instead of|rather than|chose|escolhi|optamos)",
+     "severity": "info",
+     "kinds": [
+      "post",
+      "thread"
+     ],
+     "hint": "Conte o que ficou de fora e por quê."
+    }
+   ],
+   "kb": []
+  },
+  "benchmark": {
+   "name": "Benchmark à prova de crítica",
+   "when": "Você mediu desempenho e quer que especialistas confiem no número.",
+   "platforms": [
+    "hn",
+    "linkedin",
+    "reddit",
+    "x"
+   ],
+   "structure": [
+    {
+     "label": "O número e o cenário",
+     "guidance": "O resultado (com unidade e comparação) e as condições: hardware, versões, flags, carga."
+    },
+    {
+     "label": "Método",
+     "guidance": "Como mediu: execuções frias e quentes reportadas separadamente, número de repetições, percentis (p50/p99/p99.9/máx.), nunca só média."
+    },
+    {
+     "label": "Reprodução",
+     "guidance": "Link para o script e os dados; qualquer pessoa precisa rodar e obter o mesmo."
+    },
+    {
+     "label": "Limites",
+     "guidance": "O que o teste NÃO prova (outra carga, outro hardware, produção)."
+    }
+   ],
+   "do": [
+    "Responder as 7 perguntas de Gregg antes de postar (abaixo)",
+    "Reportar p99/p99.9/máximo e mitigar 'coordinated omission' (Gil Tene)",
+    "Publicar o script"
+   ],
+   "dont": [
+    "Média sem distribuição",
+    "Comparar versões/flags diferentes",
+    "Esconder erros ou timeouts do teste"
+   ],
+   "verified_examples": [],
+   "caveats": [
+    "As perguntas de Gregg (post de 30/06/2018) são SETE: Por que não o dobro? Atingiu um limite? Deu erros? Reproduz? Importa em produção? Aconteceu mesmo? e 'Was it tuned?' — o manual listava seis.",
+    "A frase 'todos os benchmarks estão errados até prova em contrário' abre 'The Case of the Clumsy Kernel' (USENIX): cite como presunção, não como fato.",
+    "p99, máximo e coordinated omission vêm de Gil Tene; 'aquecimento' = reportar frio e quente separados (Raasveldt et al., DBTest 2018)."
+   ],
+   "checks": [
+    {
+     "id": "environment",
+     "label": "hardware/versão/ambiente declarados",
+     "regex": "(cpu|core|vcpu|ram|gb|ssd|nvme|versao|version|v\\d|kernel|linux|ubuntu|macos|windows|aws|gcp|m1|m2|ryzen|xeon|node|python|rust|go\\d)",
+     "severity": "warn",
+     "kinds": [
+      "post",
+      "thread",
+      "comment"
+     ],
+     "hint": "Diga hardware, versões e flags."
+    },
+    {
+     "id": "percentiles",
+     "label": "percentis (p50/p99/máx.), não só média",
+     "regex": "(\\bp(50|75|90|95|99|999)\\b|percentil|percentile|\\bmax\\b|maximo|maximum|\\bp99\\.9)",
+     "severity": "warn",
+     "kinds": [
+      "post",
+      "thread",
+      "comment"
+     ],
+     "hint": "Reporte p99 e máximo."
+    },
+    {
+     "id": "repro",
+     "label": "script/reprodução disponível",
+     "regex": "(github\\.com|gist|script|reproduz|reproduc|repo|repositorio|bench\\.sh|makefile|docker)",
+     "severity": "warn",
+     "kinds": [
+      "post",
+      "thread",
+      "comment"
+     ],
+     "hint": "Linke o script que reproduz o resultado."
+    },
+    {
+     "id": "limits",
+     "label": "limites do teste assumidos",
+     "regex": "(nao (prova|mede|cobre|testei)|limita|apenas (em|nesse)|so (em|nesse)|em producao|does not|doesn'?t (prove|measure)|only (on|in|for)|caveat)",
+     "severity": "info",
+     "kinds": [
+      "post",
+      "thread",
+      "comment"
+     ],
+     "hint": "Diga o que o teste não prova."
+    }
+   ],
+   "kb": []
+  },
+  "saveable": {
+   "name": "Post 'salvável' B2B (matriz, comparação, decisão)",
+   "when": "Você tem um critério de decisão ou uma comparação de custo que alguém quer guardar para depois.",
+   "platforms": [
+    "linkedin"
+   ],
+   "structure": [
+    {
+     "label": "Pergunta ou decisão",
+     "guidance": "Em uma linha: qual escolha o leitor enfrenta."
+    },
+    {
+     "label": "Matriz ou comparação",
+     "guidance": "Poucos critérios, números reais e a regra de decisão ('se X, escolha A')."
+    },
+    {
+     "label": "Fonte do dado",
+     "guidance": "De onde vêm os valores; atribua ao autor quando for alegação (ex.: o exemplo de preços do Gokul Rajaram nomeia a Anthropic)."
+    }
+   ],
+   "do": [
+    "Nível de leitura simples e frases curtas",
+    "Tabela/lista que caiba no celular (ou carrossel PDF 4:5)",
+    "Marcar claramente o que é seu dado e o que é de terceiros"
+   ],
+   "dont": [
+    "Prometer que o post vai 'viralizar' ou ser salvo",
+    "Jargão para impressionar"
+   ],
+   "verified_examples": [
+    "Post de Gokul Rajaram (28/11/2026) sobre preços da Anthropic: Team US$ 60 mil/ano para 150 pessoas vs Enterprise US$ 1,36 mi/ano a partir do 151º usuário — valores são alegação do autor."
+   ],
+   "caveats": [
+    "'>10º ano de leitura = -35% de alcance' é estimativa de fornecedor (AuthoredUp) sem método, citada via Foundera; o Flesch PT da skill é um proxy não validado.",
+    "Salvamentos pesam mais no LinkedIn segundo fornecedores, mas o peso '4×–5×' não é dado oficial."
+   ],
+   "checks": [
+    {
+     "id": "decision_rule",
+     "label": "regra de decisão explícita",
+     "regex": "(se |quando |if |when |escolha|choose|use .* quando|vale a pena|nao vale)",
+     "severity": "warn",
+     "kinds": [
+      "post"
+     ],
+     "hint": "Escreva a regra: 'se X, escolha A'."
+    },
+    {
+     "id": "numbers",
+     "label": "números concretos",
+     "regex": "\\d",
+     "severity": "warn",
+     "kinds": [
+      "post"
+     ],
+     "hint": "Traga custos ou limites reais."
+    }
+   ],
+   "kb": []
+  },
+  "humor": {
+   "name": "Humor técnico de nicho",
+   "when": "Você quer humanizar a marca com uma piada que só quem do ofício entende (opcional).",
+   "platforms": [
+    "x",
+    "bluesky",
+    "threads"
+   ],
+   "structure": [
+    {
+     "label": "Situação reconhecível",
+     "guidance": "Um problema real do ofício (fluxo quebrado, erro absurdo, regra de linter)."
+    },
+    {
+     "label": "Virada",
+     "guidance": "Uma frase curta que nomeia a verdade desconfortável."
+    }
+   ],
+   "do": [
+    "Revisar fatos e o alvo antes de postar (o alvo é um fluxo quebrado, nunca pessoas)",
+    "Medir ações de produto, não só curtidas",
+    "Definir regras de pausa se a piada rodar mal"
+   ],
+   "dont": [
+    "Reciclar meme genérico (o daily.dev Ads alerta contra 'cringe')",
+    "Piada às custas de pessoas ou de clientes"
+   ],
+   "verified_examples": [],
+   "caveats": [
+    "A análise da conta da Supabase no X é qualitativa, sem dados de alcance; humor não tem evidência quantitativa nesta pesquisa."
+   ],
+   "checks": [
+    {
+     "id": "short",
+     "label": "curto (cabe numa tela)",
+     "regex": "^[\\s\\S]{0,280}$",
+     "severity": "info",
+     "kinds": [
+      "post"
+     ],
+     "hint": "Piada boa é curta."
+    }
+   ],
+   "kb": []
+  }
+ }
+}

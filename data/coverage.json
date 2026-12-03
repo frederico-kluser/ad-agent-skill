@@ -1,0 +1,2566 @@
+{
+ "expected_lines": [
+  "L003",
+  "L004",
+  "L005",
+  "L009",
+  "L010",
+  "L014",
+  "L015",
+  "L016",
+  "L017",
+  "L018",
+  "L019",
+  "L021",
+  "L023",
+  "L024",
+  "L025",
+  "L029",
+  "L033",
+  "L034",
+  "L036",
+  "L037",
+  "L041",
+  "L042",
+  "L043",
+  "L045",
+  "L046",
+  "L047",
+  "L048",
+  "L050",
+  "L051",
+  "L052",
+  "L053",
+  "L057",
+  "L058",
+  "L060",
+  "L061",
+  "L062",
+  "L063",
+  "L065",
+  "L069",
+  "L071",
+  "L073",
+  "L074",
+  "L075",
+  "L076",
+  "L077",
+  "L078",
+  "L080",
+  "L084",
+  "L088",
+  "L090",
+  "L091",
+  "L095",
+  "L097",
+  "L098",
+  "L099",
+  "L100",
+  "L101",
+  "L105",
+  "L107",
+  "L109",
+  "L110",
+  "L111",
+  "L112",
+  "L113",
+  "L115",
+  "L119",
+  "L120",
+  "L124",
+  "L125",
+  "L129",
+  "L133",
+  "L135",
+  "L139",
+  "L140",
+  "L141",
+  "L145",
+  "L149",
+  "L150",
+  "L151",
+  "L152",
+  "L154",
+  "L155",
+  "L160",
+  "L164",
+  "L165",
+  "L166",
+  "L167",
+  "L168",
+  "L170",
+  "L171",
+  "L175",
+  "L177",
+  "L178",
+  "L179",
+  "L180",
+  "L181",
+  "L182",
+  "L183",
+  "L184",
+  "L185",
+  "L186",
+  "GRAFICO1",
+  "GRAFICO2",
+  "GRAFICO3",
+  "GRAFICO4",
+  "GRAFICO5"
+ ],
+ "lines": {
+  "EXT": {
+   "items": [
+    "hn.title.site-and-media",
+    "li.rank.late-engagement-24-72h",
+    "li.length.vdb-34pct-under-600",
+    "li.compliance.pods-comment-automation",
+    "li.feed.mecanismo-oficial-12mar2026-q01a",
+    "li.feed.explicador-oficial-mai2026-q01a",
+    "li.feed.profile-relevance-limiar-viral-q01a",
+    "li.compliance.pods-automacao-12mar2026-q01a",
+    "li.c2pa.ajuda-oficial-q01a",
+    "li.limit.count-what-counts",
+    "li.limit.count-utf16-prudence",
+    "li.limit.link-full-length",
+    "li.limit.unofficial-comment-header-article",
+    "hook.flypost-five-archetypes",
+    "li.length.authoredup-avoid-short-and-max",
+    "li.length.guides-disagree",
+    "li.style.short-sentences-20pct",
+    "x.w26.defaults-sync-volatility",
+    "x.w26.bidirectional-boost-history",
+    "x.code.comments-home-timeline-only",
+    "x.readme.predicted-actions",
+    "x.readme.author-diversity",
+    "x.w23.heavy-ranker-weight-list",
+    "x.div23.discount-formula",
+    "x.repo26.param-history-f6",
+    "x.decay.age-filter-48h-thirdparty",
+    "x.limit.weighted-count",
+    "x.premium.plans-and-price",
+    "x.reach.official-reply-priority",
+    "x.exp.buffer-baseline",
+    "x.links.opentweet-2026",
+    "x.links.api-link-cost",
+    "hn.show.definition",
+    "hn.show.off-topic",
+    "hn.show.own-work-present",
+    "hn.show.non-trivial",
+    "hn.show.shownew-threshold",
+    "hn.show.updates",
+    "hn.show.no-friend-upvotes",
+    "hn.format.urls-in-submission-text",
+    "hn.ranking.karma-no-effect",
+    "hn.thread.closes-two-weeks",
+    "hn.ranking.legacy-penalties",
+    "exp.hn.show-hn-base-rate-median-2",
+    "exp.hn.show-hn-threshold-rates",
+    "exp.hn.show-hn-volume-dilution",
+    "exp.hn.stars-per-point-king",
+    "exp.hn.stars-half-life-24h",
+    "exp.hn.timing-myriade-utc",
+    "exp.hn.timing-king-monday-0000-utc",
+    "exp.hn.timing-syften-replies",
+    "exp.hn.timing-princedewani-100pts",
+    "exp.hn.timing-no-consensus",
+    "exp.hn.case-agentset-26h",
+    "exp.hn.visits-self-reported-d",
+    "hn.claims.d-level-unverified",
+    "rd.rank.hot-na-busca-inclui-comentarios",
+    "rd.mod.requisitos-configuraveis",
+    "rd.regras-plataforma-2-e-5",
+    "th.limit.bytes-accents",
+    "th.links.count-unique",
+    "th.links.link-attachment-text-only",
+    "th.rank.feed-ai-system",
+    "th.exp.buffer-median-decline",
+    "th.measurement.buffer-engagement-definition",
+    "th.exp.reply-to-comments-42",
+    "th.api.rate-250",
+    "bsky.limits.volatility-2026",
+    "exp.flypost-corroboration-map",
+    "hook.flypost-number-first-line-8pct",
+    "fmt.authoredup-3m-format-multipliers",
+    "x.postel.janela-movel-coorte",
+    "hook.postel.coorte-ia-nov2026",
+    "x.postel.nov2026-link-externo-10pct",
+    "x.rank.replies-in-network-075",
+    "x.rank.repo-commits-nov2026",
+    "x.ordinal.100-200-caracteres",
+    "x.ordinal.primeira-hora-sinal-vence-volume",
+    "fmt.supabase.2022-sem-threads-com-imagem",
+    "hn.show.excalidraw.upvote-ask-example",
+    "exp.hn.show-hn-badge-no-advantage",
+    "exp.hn.timing-utc-window-and-weekend",
+    "ch.github.trending-threshold-estimate",
+    "exp.hn.vendor-ranges-stars-visitors",
+    "exp.hn.scout7-secondary-stats",
+    "hn.show.new-accounts-limit-2026-claim",
+    "bp.postmortem.code-orange-dated-safeguards",
+    "bp.postmortem.hn-comments-root-cause-critique",
+    "bp.bip.workflow-extras-prompts-transcripts-leak-gap",
+    "bp.bip.keep-out-acquisition-discussions",
+    "bp.bip.revenue-disclosure-optional",
+    "bp.bip.screenshot-hygiene",
+    "bp.bip.roadmap-directionally-vs-detail",
+    "bp.bip.prefer-learnings-over-metrics",
+    "bp.bip.mrr-disclosure-pitfalls-cost-alternative",
+    "bp.bip.counter-evidence-small-mrr-enterprise",
+    "bp.bip.founders-pulling-back-secondhand",
+    "bp.bip.vendor-time-estimate-30min-vs-2-3h",
+    "bp.bip.audience-rarely-buyer-opinion",
+    "bp.bench.co-correction-send-time",
+    "bp.bench.no-stddev-for-latency",
+    "bp.bench.co-mean-vs-tail-2026",
+    "bp.bench.tail-probability-200-requests",
+    "bp.bench.underspecified-workload-ibm-2026",
+    "bp.saveable.gokul-post-structure",
+    "li.reach.avg-down-34pct-2025",
+    "li.fmt.paragraph-max-4-lines",
+    "bp.humor.supabase-thumbnails-launch-week",
+    "bp.humor.memes-lead-magnet-icp",
+    "bp.humor.niche-humor-specialist-review",
+    "bp.humor.check-facts-and-target",
+    "bp.humor.measure-product-actions",
+    "bp.humor.pause-rules-before-launch",
+    "bp.humor.explain-joke-test-payoff-first",
+    "lex.buzzwords-vs-dev-jargon",
+    "fmt.paste-bold-conflicting-reports",
+    "li.links.roth-no-algorithm-link-rule",
+    "li.links.roth-leans-first-comment",
+    "li.links.vdb-launch-links-ok-441pct-conflict",
+    "li.links.vdb-2026-link-reach-by-count",
+    "li.links.comment-link-hidden-80pct-converts-5-2x",
+    "li.links.ordinal-company-page-vs-personal",
+    "li.links.postiv-62820-lift-0-93",
+    "x.rank.readme-desconto-fora-da-rede",
+    "hn.show-hn.nao-trivial-sem-pedir-votos",
+    "ai.detect.acl2025-nonexperts-near-chance",
+    "ai.detect.acl2025-humanized-robust",
+    "ai.detect.acl2025-individual-experts",
+    "ai.detect.acl2025-corpus",
+    "ai.detect.acl2025-annotators-cost",
+    "ai.detect.acl2025-stories-pilot",
+    "ai.detect.acl2025-expert-cues",
+    "ai.detect.liang2023-flagged-by-any",
+    "ai.detect.liang2023-vocab-sensitivity",
+    "ai.detect.liang2023-authors-caution",
+    "ai.detect.commercial-no-fpr-guarantees-2025",
+    "li.slop.button-mechanics",
+    "li.slop.views-minus-40",
+    "all.sentiment.brand24-dev-complaint",
+    "ai.vendor.originality-threads-reddit",
+    "ai.label.cbs-timing",
+    "li.policy.ai-assist-ok-voice",
+    "ai.cbs.momento-do-rotulo-q19a",
+    "ai.originality.81pct-jul2026-q19a",
+    "ai.brand24.codigo-gerado-por-ia-q19a",
+    "ai.pangram.linkedin-40pct-posts-longos-q19a",
+    "ai.pangram.outras-plataformas-q19a",
+    "ai.editlens.paper-iclr2026-q19a",
+    "ai.deteccao.humanos-adotam-vocabulario-ia-q19a",
+    "ai.humanizer.catalog-names",
+    "ai.humanizer.weak-alone-gating",
+    "ai.humanizer.not-for-detectors",
+    "ai.wikipedia.advice-page-scope",
+    "ai.wikipedia.signs-not-proof-dont-just-fix",
+    "ai.wikipedia.pt-translation-not-frequency",
+    "ai.pattern.negative-parallelism-subtypes",
+    "ai.pattern.rule-of-three",
+    "ai.pattern.em-dash-weak-dated",
+    "ai.pattern.shallow-analysis-gerund",
+    "ai.lexicon.pt-inflated-significance",
+    "ai.lexicon.pt-promotional-language",
+    "lex.era.gpt4-list",
+    "lex.era.gpt4o-list",
+    "lex.era.use-literally-and-version",
+    "ai.model-dependence.gpt6-fewer-tells",
+    "ai.maxplanck.humanos-imitam-llm",
+    "lex.guarda-sinonimos-contexto",
+    "lex.en.era-gpt",
+    "lex.pt.humanizartextos-falsos-positivos",
+    "lex.pt.termos-extras-fonte-fraca",
+    "lex.pt.sounday-unica-medicao-metodo-q21a",
+    "lex.pt.sounday-marcadores-atuais-por-modelo-q21a",
+    "lex.pt.marcadores-mudam-com-o-modelo-q21a",
+    "lex.pt.regra-de-tres-paralelismo-negativo-q21a",
+    "lex.pt.wikipedia-pt-lista-em-ingles-por-fase-q21a",
+    "lex.pt.listas-da-web-sao-traducoes-q21a",
+    "lex.pt.variedade-ptbr-vs-ptpt-q21a",
+    "style.burst.cv-values-preprint-llm-only",
+    "style.burst.no-threshold-calibrate-ptbr",
+    "style.burst.short-text-instability",
+    "style.burst.linter-use-guidance",
+    "style.burst.fp-mechanism-vocab-prompt",
+    "style.burst.humans-cant-distinguish",
+    "fmt.emdash.prompt-ban-not-enough",
+    "fmt.emdash.human-baseline-3-23",
+    "fmt.emdash.slopdetector-human-corpus",
+    "fmt.emdash.naive-threshold-convicts-novels",
+    "fmt.emdash.no-validated-threshold",
+    "fmt.linter.severity-guidance",
+    "fmt.emdash.spaces-around-heuristic",
+    "fmt.blader.policy-weak-alone",
+    "fmt.citation-residue.oaicite",
+    "links.utm-other-chatbots-not-authorship",
+    "ai.sinais-humanidade.outra-lista-video",
+    "ai.suspeita-ia-menos-colaborativo",
+    "med.buffer.platform-metrics",
+    "med.ordinal.x-method",
+    "med.cross-study.compare-order-only",
+    "fmt.buffer.bluesky-interactions",
+    "exp.buffer.platform-medians-2025",
+    "fmt.socialinsider.linkedin-q2-2026",
+    "fmt.linkedin.default-image-carousel-sequence",
+    "len.x.ordinal-100-200",
+    "fmt.x.ordinal-threads-top",
+    "ai.brand24.label-ai-honesty",
+    "ai.brand24.real-product-photo",
+    "ai.sprout.unlabeled-ai-top-gripe",
+    "ai.klaviyo.32-generic-ai-trust-less",
+    "ai.klaviyo.58-ai-holdouts-only",
+    "ai.socialnexis.carousel-exception",
+    "ai.socialnexis.alternatives-data-rich-bts",
+    "ai.flypost.reactions-not-impressions",
+    "ai.flypost.types-vs-text",
+    "ai.policy.prefer-real-capture-label-ai",
+    "tool.vhs.install",
+    "tool.vhs.tape-minimal",
+    "tool.vhs.tape-mp4-gif-adapted",
+    "tool.vhs.tape-structure",
+    "tool.vhs.set-size",
+    "tool.vhs.set-appearance",
+    "tool.vhs.set-timing",
+    "exp.carousel.median-engagement-magicpost",
+    "exp.carousel.vs-image-metricool",
+    "exp.carousel.metricool-slide7-unconfirmed",
+    "cap.code.lines-5-20",
+    "cap.code.ratio-and-text-companion",
+    "cap.terminal.80-columns",
+    "cap.export-2x",
+    "cap.terminal.no-secrets",
+    "cap.scale.label-24px-to-7p5px",
+    "med.linkedin.video.pages",
+    "med.linkedin.article.cover",
+    "med.reddit.premium.body",
+    "alt.x.sucinto",
+    "alt.bluesky.adocao.independente",
+    "alt.bluesky.adocao.por-formato",
+    "alt.bluesky.qualidade.agentsky",
+    "ch.lobsters.self-promo",
+    "ch.lobsters.invite-spam",
+    "ch.lobsters.repos-ban-2026",
+    "ch.tabnews.no-commercial",
+    "ch.tabnews.ai-skepticism",
+    "ch.hn-show.self-promo-guideline",
+    "ch.hn-show.requirement-testable",
+    "ch.hn-show.restriction-2026",
+    "ch.devhunt.wasp-test-launch",
+    "ch.github-readme.audience",
+    "ch.youtube.audience",
+    "ch.docs.audience-so2026",
+    "ch.audience.so2024-evaluate-tools",
+    "ch.audience.so2026-purchase-influence",
+    "ch.audience.so2026-recommend-drivers",
+    "ch.matrix.oss-lib",
+    "ch.matrix.devtool-saas",
+    "ch.matrix.consultoria-marca-br",
+    "ch.tabnews",
+    "ch.tabnews.faq-commercial-ban",
+    "ch.tabnews.own-project-and-pitch",
+    "ch.tabnews.repost-and-vote-manipulation",
+    "ch.tabnews.tabcoins",
+    "ch.tabnews.home-snapshot-pitch-vs-tutorial",
+    "ch.tabnews.scale-community-dataset",
+    "ch.tabnews.top-posts-old-list",
+    "ch.tabnews.relevantes-age-factor",
+    "ch.tabnews.opinion-superficiality-2026",
+    "ch.r-brdev",
+    "ch.linkedin-br.ad-reach-2026",
+    "ch.linkedin-br.ad-reach-110m-derived",
+    "ch.x-br.ad-reach-2026",
+    "ch.bluesky-br.clue-agency-2026",
+    "ch.product-hunt.account-prerequisites",
+    "ch.product-hunt.text-limits",
+    "ch.product-hunt.upvote-rules",
+    "ch.product-hunt.schedule-1201-pt",
+    "ch.product-hunt.ranking-featuring",
+    "ch.product-hunt.pre-launch-engagement",
+    "ch.lobsters.new-user-limits",
+    "ch.lobsters.tracking-params",
+    "ch.lobsters.invite-accountability",
+    "ch.lobsters.ranking-user-activity",
+    "ch.dev-to.ai-disclosure",
+    "ch.dev-to.ai-guidelines-secondhand",
+    "ch.changelog-news.submission-rules",
+    "ch.changelog-news.audience-counter",
+    "ch.newsletters.audience-vendor-claims",
+    "exp.newsletters.console-dev-tool-signup-claim",
+    "exp.newsletters.tldr-advertiser-roi-claim",
+    "exp.newsletters.tldr-dev-open-rate-claim",
+    "ch.awesome-lists.prs-disabled",
+    "ch.awesome-lists.pr-template",
+    "ch.awesome-lists.age-30-days",
+    "ch.github.fake-stars-measurement",
+    "ch.compare.self-promo-tolerance",
+    "ch.r-brdev.self-promo-rule-q29c",
+    "ch.r-brdev.framing-technical-inference-q29c",
+    "ch.rustdevbr.vagas-issues-q29c",
+    "ch.phpdevbr.vagas-issues-q29c",
+    "ch.nodejsdevbr.vagas-issues-q29c",
+    "ch.hipsters-ponto-tech.podcast-q29c",
+    "ch.hipsters-ponto-tech.episode-count-conflict-q29c",
+    "ch.alura.podcast-network-q29c",
+    "ch.hipsters-builders.newsletter-q29c",
+    "ch.data-hackers.audience-2023-q29c",
+    "ch.tdc.call4papers-q29c",
+    "ch.tdc.audience-self-declared-q29c",
+    "ch.tdc.2026-editions-sp-floripa-brasilia-q29c",
+    "ch.bluesky-br.growth-date-conflict-q29c",
+    "ch.bluesky.global-users-mar-2026-q29c",
+    "ch.br.discord-telegram-rules-unverified-q29c",
+    "ch.br.events-other-than-tdc-unverified-q29c",
+    "ch.br.devto-hashnode-newsletters-unverified-q29c",
+    "exp.hn.show-hn-baseline-median-2pts",
+    "exp.hn.vendor-visit-ranges-by-position",
+    "exp.hn.show-hn-tag-weekend-null-effects",
+    "exp.hn.show-hn-project-mortality",
+    "exp.product-hunt.dev-tools-day-results",
+    "exp.product-hunt.aggregator-ranges",
+    "exp.product-hunt.upvotes-dont-predict-customers",
+    "exp.product-hunt.vendor-rules-of-thumb",
+    "exp.linkedin.impressions-per-post-by-followers",
+    "exp.linkedin.company-page-impressions-socialinsider",
+    "exp.linkedin.organic-reach-decline",
+    "exp.engagement.medians-linkedin-x-threads-2025",
+    "meas.linkedin.impressions-not-audience",
+    "meas.github.referrers-14-days",
+    "meas.launch-checkpoints-and-self-reported",
+    "exp.gaps.no-benchmark-without-method",
+    "paid.all.benchmarks-are-vendor-estimates",
+    "paid.linkedin.min-budget",
+    "paid.linkedin.min-audience",
+    "paid.linkedin.cpc-benchmarks-2026",
+    "paid.linkedin.ctr-median-zenabm",
+    "paid.linkedin.cpm-benchmarks-2026",
+    "paid.linkedin.cpl-benchmarks-2026",
+    "paid.linkedin.277pct-not-ad-benchmark",
+    "paid.reddit.cpc-cpm-broad-interest",
+    "paid.reddit.cpc-cpm-tech-saas",
+    "paid.reddit.cpm-by-format-wordstream",
+    "paid.reddit.budget-recommendation-100-per-day",
+    "paid.reddit.min-daily-budget-5usd-agency-only",
+    "paid.reddit.image-specs",
+    "paid.reddit.image-file-size-3mb-vs-20mb",
+    "paid.reddit.text-specs",
+    "paid.reddit.conversation-placement",
+    "paid.reddit.image-ads-table-limits-objectives",
+    "paid.x.cpm-cpc-vendor-estimates",
+    "paid.x.min-budget-help-center-unstated",
+    "paid.x.test-budget-and-promoted-trends",
+    "paid.all.expectation-calc-10-usd-day",
+    "hn.show-hn.rules-detail-q31b",
+    "paid.all.only-ethicalads-publishes-rate-q31b",
+    "paid.ethicalads.cpm-min-1000-q31b",
+    "paid.ethicalads.examples-q4-2026-q31b",
+    "paid.ethicalads.implied-ctr-cpc-inference-q31b",
+    "paid.ethicalads.discounts-terms-takeover-q31b",
+    "paid.ethicalads.cpm-range-per-carbon-q31b",
+    "paid.carbon.pricing-quoted-q31b",
+    "paid.carbon.format-targeting-q31b",
+    "paid.carbon.audience-self-declared-q31b",
+    "paid.carbon.practical-floor-inference-q31b",
+    "paid.dailydev.managed-plan-no-public-rate-q31b",
+    "paid.dailydev.small-budget-guidance-q31b",
+    "paid.dailydev.budget-bands-seasonality-q31b",
+    "paid.google-search.cpc-dev-terms-dailydev-q31b",
+    "paid.google-search.cpc-trend-2026-q31b",
+    "paid.google-search.localiq-no-saas-category-q31b",
+    "paid.google-search.avg-wordstream-sep2025-q31b",
+    "paid.tldr.pricing-custom-and-placements-q31b",
+    "paid.tldr.audience-self-declared-q31b",
+    "paid.tldr.roi-claims-cases-vendor-q31b",
+    "paid.console-dev.slots-no-public-price-q31b",
+    "paid.console-dev.audience-self-declared-q31b",
+    "paid.changelog.sponsor-audience-self-declared-q31b",
+    "paid.newsletters.vendor-estimates-no-method-q31b",
+    "style.devs-low-tolerance-marketing-vendor-guidance-q31b",
+    "paid.all.no-independent-roi-evidence-q31b",
+    "hn.show-hn.official-rules-q31c",
+    "paid.linkedin.cpc-no-single-number-q31c",
+    "paid.linkedin.ctr-benchmarks-q31c",
+    "paid.linkedin.cpl-benchmarks-q31c",
+    "paid.linkedin.cpm-benchmarks-q31c",
+    "paid.linkedin.metadata-format-cpl-q31c",
+    "paid.linkedin.technology-slice-second-hand-q31c",
+    "paid.linkedin.metadata-method-conflict-q31c",
+    "paid.all.metadata-cpl-by-platform-q31c",
+    "paid.linkedin.no-official-avg-cpc-ctr-q31c",
+    "paid.google-search.wordstream-2026-all-industries-q31c",
+    "paid.google-search.metadata-b2b-2025-q31c",
+    "paid.reddit.adbacklog-shno-ranges-no-sample-q31c",
+    "paid.reddit.redditgrow-benly-ranges-no-sample-q31c",
+    "paid.x.aggregator-ranges-chain-citations-q31c",
+    "paid.all.no-independent-benchmark-reddit-x-brazil-q31c",
+    "img.prompt.core-anatomy",
+    "img.prompt.openai-exact-text",
+    "img.prompt.gemini-template",
+    "img.prompt.flux2-text-hex-json",
+    "img.prompt.negatives-diverge",
+    "img.prompt.negative-space-background",
+    "img.rule.deterministic-tools",
+    "img.check.diagram-labels-facts",
+    "img.text.reliability-test",
+    "img.text.vendor-claims",
+    "img.openrouter.endpoints-discovery",
+    "img.openrouter.aspect-resolution",
+    "img.openrouter.output-params",
+    "img.openrouter.top-models-slugs",
+    "img.openai.sizes-and-limits",
+    "img.gemini.sizes-table",
+    "img.sizes.vendor-guides-feed",
+    "img.sizes.bluesky-multi-image",
+    "cmp.provenance.generated-images",
+    "img.openai.quality-cost",
+    "img.openrouter.prices",
+    "img.openrouter.seed-n-support",
+    "img.openrouter.cost-spread-20-models-q32a",
+    "img.openrouter.gpt-image-2-cost-q32a",
+    "img.openrouter.gemini-image-costs-q32a",
+    "img.openrouter.flux2-family-cost-q32a",
+    "img.openrouter.recraft-v4-1-cost-q32a",
+    "img.openrouter.seedream-5-cost-q32a",
+    "img.openrouter.billing-units-usage-cost-q32a",
+    "img.openrouter.text-test-5-of-6-correct-q32a",
+    "img.openrouter.text-test-gpt-image-2-vs-riverflow-q32a",
+    "img.openrouter.text-test-method-limits-q32a",
+    "img.openrouter.benchmarks-text-scores-not-extracted-q32a",
+    "img.openrouter.catalog-newer-models-outdated-q32a",
+    "img.openrouter.vendor-text-claims-flex-grok-q32a",
+    "img.cr-badge.metadata-fragile-and-separate-from-360brew-q32a",
+    "img.360brew.socialnexis-self-contradiction-q32a",
+    "priv.lgpd.photo-personal-data",
+    "priv.lgpd.consent-definition",
+    "priv.lgpd.consent-form-proof",
+    "priv.lgpd.sensitive-biometric",
+    "priv.lgpd.children-art14",
+    "priv.lgpd.public-data-art7",
+    "priv.cf.art5-x-image",
+    "priv.cc.art20-image-use",
+    "priv.exif.gps-location-risk",
+    "priv.exif.location-off-howto",
+    "priv.exif.exiftool-not-guaranteed",
+    "priv.crop.acropalypse",
+    "cap.portrait.window-light-eye-level",
+    "cap.portrait.light-direction-unverified",
+    "cmp.conar.art28-identificacao",
+    "cmp.conar.terceiros-ostensiva",
+    "cmp.conar.guia-2026-vigencia",
+    "cmp.conar.guia-como-identificar",
+    "cmp.conar.guia-video-live",
+    "cmp.conar.guia-definicao-contrapartida",
+    "cmp.conar.guia-autopromocao-conexao-material",
+    "cmp.conar.guia-virtual-e-criancas-nao-lido",
+    "cmp.cdc.art36-identificacao",
+    "cmp.cdc.art36-pu-sustentacao",
+    "cmp.cdc.art37-enganosa-abusiva",
+    "cmp.cdc.art38-onus-da-prova",
+    "cmp.cdc.art30-oferta-vincula",
+    "cmp.cdc.aplicabilidade-oss-b2b-nao-verificada",
+    "cmp.lgpd.art7-base-legal",
+    "cmp.lgpd.art8-consentimento-forma-prova",
+    "cmp.lgpd.art8-4-finalidade-determinada",
+    "cmp.lgpd.art8-5-revogacao",
+    "cmp.lgpd.art18-direitos-titular",
+    "cmp.lgpd.art10-3-ripd-interesse-legitimo",
+    "cmp.lgpd.cookies-utm-guia-anpd-nao-lido",
+    "cmp.imagem.cf88-art5-x",
+    "cmp.imagem.cc-art20",
+    "cmp.aiact.art50-aplicacao-carencia",
+    "cmp.aiact.omnibus-cronograma",
+    "cmp.aiact.art50-2-marcacao-provedores",
+    "cmp.aiact.art50-4-deepfake-divulgacao",
+    "cmp.aiact.deepfake-definicao-excecao-artistica",
+    "cmp.aiact.art50-4-texto-interesse-publico",
+    "cmp.aiact.codigo-pratica-voluntario",
+    "cmp.aiact.escopo-sem-retroatividade-open-source",
+    "cmp.pl2338.status-camara-2026-12",
+    "cmp.linkedin.pcp-midia-sintetica",
+    "cmp.linkedin.pcp-spam-promocional",
+    "cmp.linkedin.pcp-engajamento-artificial",
+    "cmp.linkedin.pcp-sorteios",
+    "cmp.x.rules-midia-sintetica",
+    "cmp.x.rules-manipulacao-spam",
+    "cmp.reddit.regra-2-participacao-autentica"
+   ],
+   "verdicts": {
+    "confirmada": 1,
+    "contexto": 2,
+    "extensao": 466,
+    "nao-verificavel": 10,
+    "parcial": 3
+   }
+  },
+  "GRAFICO1": {
+   "items": [
+    "x.weights.2026.defaults",
+    "x.weights.2023-vs-2026",
+    "x.w26.positive-weights",
+    "x.w26.negative-weights",
+    "x.w26.reply-author-75-refuted",
+    "x.w26.reply-quote-5",
+    "x.w26.dwell-not-2min-10",
+    "x.w26.bookmark-absent",
+    "x.w26.asymmetry-ratios",
+    "x.w26.open-source-vs-chart1",
+    "x.rank.report-468-vs-738",
+    "x.w23.chart1-is-heavy-ranker-2023",
+    "x.w23.reply-engaged-by-author-75",
+    "x.w23.reply-13-5-vs-27",
+    "x.w23.quote-tweet-absent",
+    "x.w23.good-click-v2-not-dwell",
+    "x.w23.bookmark-absent",
+    "x.w23.negative-feedback-v2-74",
+    "x.w23.report-369-vs-738",
+    "x.w23.asymmetry-27x-150x-vs-2026"
+   ],
+   "verdicts": {
+    "corrigida": 8,
+    "parcial": 8,
+    "refutada": 4
+   }
+  },
+  "GRAFICO2": {
+   "items": [
+    "exp.flypost-chart-reading",
+    "hook.flypost-first-person-19pct",
+    "hook.flypost-opening-question-and-you",
+    "li.style.flypost-concrete-detail-15pct",
+    "li.cta.flypost-end-question-minus7",
+    "li.cta.comment-keyword-minus24",
+    "li.links.flypost-link-minus13",
+    "li.hashtags.flypost-count-effect",
+    "fmt.flypost-image-and-carousel",
+    "fmt.flypost-video-15pct-divergence",
+    "ai.flypost-ai-posts-minus24-minus32",
+    "ai.flypost-no-claim-linkedin-penalises"
+   ],
+   "verdicts": {
+    "confirmada": 8,
+    "parcial": 4
+   }
+  },
+  "GRAFICO3": {
+   "items": [
+    "li.slop.button-1m-uses",
+    "li.slop.detector-94",
+    "ai.study.acl2025-92-7-not-rechecked",
+    "all.sentiment.brand24-48pct",
+    "ai.vendor.originality-sector-unverified",
+    "ai.vendor.originality-linkedin-share",
+    "ai.label.cbs-effect-sizes"
+   ],
+   "verdicts": {
+    "confirmada": 2,
+    "nao-verificavel": 2,
+    "parcial": 3
+   }
+  },
+  "GRAFICO4": {
+   "items": [
+    "fmt.buffer.year-label",
+    "fmt.buffer.linkedin-ranking",
+    "fmt.buffer.threads-ranking",
+    "fmt.buffer.x-ranking",
+    "fmt.x.free-accounts-links-near-zero"
+   ],
+   "verdicts": {
+    "confirmada": 3,
+    "parcial": 2
+   }
+  },
+  "GRAFICO5": {
+   "items": [
+    "fmt.carousel.size-convention",
+    "fmt.carousel.fold-3-lines"
+   ],
+   "verdicts": {
+    "parcial": 2
+   }
+  },
+  "L003": {
+   "items": [
+    "frame.two-filters",
+    "frame.2024-formulas"
+   ],
+   "verdicts": {
+    "parcial": 2
+   }
+  },
+  "L004": {
+   "items": [
+    "frame.scope"
+   ],
+   "verdicts": {
+    "contexto": 1
+   }
+  },
+  "L005": {
+   "items": [
+    "exp.hn.stars-launch-effect-ai-tools",
+    "exp.hn.stars-order-of-magnitude",
+    "ch.github.trending-algorithm-unpublished",
+    "ch.github.trending-burst-vs-trickle",
+    "exp.github.stars-not-adoption-illustrative",
+    "li.exp.foundera-430k-impressions-claim",
+    "exp.linkedin.impression-to-follower-0-1pct",
+    "exp.hn.stars-pulse",
+    "exp.hn.show-hn-successful-day-curve",
+    "exp.hn.front-page-zero-paying-cases",
+    "exp.hn.positive-cases-paying-customers",
+    "rank.github-trending.burst-vendor-only",
+    "exp.github.stars-vs-active-users-hypothetical"
+   ],
+   "verdicts": {
+    "confirmada": 1,
+    "nao-verificavel": 1,
+    "parcial": 11
+   }
+  },
+  "L009": {
+   "items": [
+    "rank.l009-transformers-decay-unverified",
+    "rank.l009-q29-1-feeds-decay-unverified",
+    "rank.l009-transformers-unverified-q29b",
+    "rank.l009-decay-analog-channels",
+    "rank.l009-feeds-transformer-bluesky-pista-q29c",
+    "rank.l009-decay-clarity-velocity-unverified-q29c"
+   ],
+   "verdicts": {
+    "nao-verificavel": 6
+   }
+  },
+  "L010": {
+   "items": [
+    "frame.scope"
+   ],
+   "verdicts": {
+    "contexto": 1
+   }
+  },
+  "L014": {
+   "items": [
+    "li.rank.360brew-not-feed-fact",
+    "li.rank.jurka-360brew-discontinued",
+    "li.rank.no-official-weights",
+    "li.rank.save-5x-like",
+    "li.rank.comment-2x-like",
+    "li.rank.dwell-time-signal",
+    "li.rank.test-window-no-official",
+    "li.rank.circulation-2-3-weeks",
+    "li.rank.recalibration-h2-6",
+    "li.360brew.status-2026-q01a",
+    "li.ranking.pesos-nao-publicados-q01a",
+    "li.hashtags.paginas-out2024-q01a",
+    "li.hashtags.0-2-regra-nao-verificada-q01a",
+    "li.limites.3000-nao-verificado-q01a",
+    "li.fornecedores.dobra-janelas-flypost-q01a"
+   ],
+   "verdicts": {
+    "confirmada": 1,
+    "corrigida": 2,
+    "nao-verificavel": 4,
+    "parcial": 6,
+    "refutada": 2
+   }
+  },
+  "L015": {
+   "items": [
+    "x.weights.2026.defaults",
+    "x.w26.positive-weights",
+    "x.w26.negative-weights",
+    "x.w26.reply-author-75-refuted",
+    "x.w26.reply-quote-5",
+    "x.w26.dwell-not-2min-10",
+    "x.w26.bookmark-absent",
+    "x.readme.phoenix-and-update-dates",
+    "x.hashtags.no-weight-in-param",
+    "x.nv.q31.decay-6h",
+    "x.nv.q31.buffer-premium-link",
+    "x.nv.q31.char-limit",
+    "x.w23.chart1-is-heavy-ranker-2023",
+    "x.w23.reply-engaged-by-author-75",
+    "x.w23.reply-13-5-vs-27",
+    "x.w23.quote-tweet-absent",
+    "x.w23.good-click-v2-not-dwell",
+    "x.w23.bookmark-absent",
+    "x.repo26.jan-may-releases-thirdparty",
+    "x.decay.6h-vendor-folklore",
+    "x.testaudience.30-60min-vendor-folklore",
+    "x.hashtags.no-weight-in-2023-list",
+    "x.nv.q32.limit-280-25000",
+    "x.nv.q32.buffer-studies",
+    "x.nv.q32.leadership-link-first-reply",
+    "x.limit.free-280",
+    "x.limit.premium-long",
+    "x.fold.show-more-280",
+    "x.rank.manual-claims-unverified",
+    "x.rank.decay-6h-unverified",
+    "x.links.buffer-link-engagement",
+    "x.links.bier-musk-2026",
+    "x.links.first-reply-rule",
+    "x.hashtags.max-2-official",
+    "x.hashtags.spam-threshold",
+    "x.hashtags.no-ranker-weight",
+    "x.hashtags.grok-semantic-claim"
+   ],
+   "verdicts": {
+    "confirmada": 2,
+    "corrigida": 7,
+    "nao-verificavel": 8,
+    "parcial": 16,
+    "refutada": 4
+   }
+  },
+  "L016": {
+   "items": [
+    "hn.title.no-hype",
+    "hn.ai.generated-text",
+    "hn.promotion.rule",
+    "hn.show.try-it-no-signup",
+    "hn.show.title-prefix",
+    "hn.hashtags.no-official-mention",
+    "hn.title.limit-80",
+    "hn.format.formatdoc",
+    "hn.author-comment.2-4-paragraphs-unverified",
+    "hn.ranking.points-over-time-power",
+    "hn.ranking.power-law-not-exponential",
+    "hn.ranking.no-technical-quality-factor",
+    "hn.ranking.manual-thresholds-unverified",
+    "hn.link.github-not-requirement",
+    "hn.author-comment.post-within-minutes",
+    "hn.ranking.comments-not-quality-signal",
+    "hn.ranking.formula-secondary-sources",
+    "hn.ranking.100pts-6h-origin-anygen"
+   ],
+   "verdicts": {
+    "confirmada": 3,
+    "corrigida": 2,
+    "extensao": 1,
+    "nao-verificavel": 4,
+    "parcial": 8
+   }
+  },
+  "L017": {
+   "items": [
+    "rd.rank.hot-vigencia-2026-best-padrao",
+    "rd.rank.hot-aberto-so-votos-liquidos-e-idade",
+    "rd.rank.sinais-oficiais-de-recomendacao",
+    "rd.hot.numeros-mediafast-nao-verificados",
+    "rd.limit.titulo-300",
+    "rd.limit.corpo-40000-nao-confirmado",
+    "rd.flair.obrigatoria-varia-por-sub",
+    "rd.titulo.ideia-central-80-100-nao-verificado",
+    "rd.hashtags-zero-nao-verificado",
+    "rd.link-drop-depende-da-comunidade"
+   ],
+   "verdicts": {
+    "confirmada": 1,
+    "nao-verificavel": 3,
+    "parcial": 6
+   }
+  },
+  "L018": {
+   "items": [
+    "th.limit.500",
+    "th.thread.each-500",
+    "th.links.max-5",
+    "th.links.penalty-2024-unverified",
+    "th.topic.max-1-optional",
+    "th.topic.forbidden-chars",
+    "th.topic.spaces-allowed",
+    "th.hashtags.stacking",
+    "th.rank.recent-signals",
+    "th.rank.socialync-claims-unverified",
+    "th.fmt.buffer-engagement-by-format"
+   ],
+   "verdicts": {
+    "confirmada": 5,
+    "corrigida": 1,
+    "nao-verificavel": 2,
+    "parcial": 3
+   }
+  },
+  "L019": {
+   "items": [
+    "bsky.limit.text-300",
+    "bsky.thread.reply-ref",
+    "bsky.links.client-shortening",
+    "bsky.links.no-penalty-unverified",
+    "bsky.hashtags.max-64",
+    "bsky.hashtags.counts-unverified",
+    "bsky.feeds.custom-feed-rules",
+    "bsky.feeds.reach-model-unverified"
+   ],
+   "verdicts": {
+    "confirmada": 4,
+    "nao-verificavel": 2,
+    "parcial": 2
+   }
+  },
+  "L021": {
+   "items": [
+    "x.weights.2026.defaults",
+    "x.w26.positive-weights",
+    "x.w26.asymmetry-ratios",
+    "x.w26.open-source-vs-chart1",
+    "x.nv.q31.buffer-52m-replies",
+    "x.w23.documented-in-readme-not-hardcoded",
+    "x.w23.asymmetry-27x-150x-vs-2026",
+    "x.nv.q32.buffer-studies"
+   ],
+   "verdicts": {
+    "corrigida": 2,
+    "nao-verificavel": 2,
+    "parcial": 4
+   }
+  },
+  "L023": {
+   "items": [
+    "x.weights.2026.defaults",
+    "x.w26.negative-weights",
+    "x.rank.score-prob-times-weight",
+    "x.rank.report-468-vs-738",
+    "x.rank.tone-effect-inference",
+    "x.readme.phoenix-oct2026",
+    "x.nv.q31.buffer-18m-premium-10x",
+    "x.w23.negative-feedback-v2-74",
+    "x.w23.report-369-vs-738",
+    "x.w23.score-weight-times-probability",
+    "x.repo26.oct-update-not-in-weight-history",
+    "x.nv.q32.buffer-studies",
+    "x.reach.premium-10x",
+    "x.reach.tier-medians",
+    "x.rank.score-formula-468x",
+    "x.rank.manual-claims-unverified"
+   ],
+   "verdicts": {
+    "confirmada": 5,
+    "corrigida": 3,
+    "nao-verificavel": 3,
+    "parcial": 5
+   }
+  },
+  "L024": {
+   "items": [
+    "li.rank.360brew-not-feed-fact",
+    "li.rank.jurka-360brew-discontinued",
+    "li.rank.feed-2026-03-llm-gr",
+    "li.rank.360brew-paper-150b",
+    "li.rank.360brew-base-mixtral",
+    "li.rank.360brew-30tasks-offline",
+    "li.rank.save-5x-like",
+    "li.rank.comment-2x-like",
+    "li.rank.comment-weight-vendor-range",
+    "li.rank.reply-threads-2-4x",
+    "li.rank.save-follow-130",
+    "li.rank.saves-under-3pct",
+    "li.rank.suggested-feeds-60pct",
+    "li.rank.dwell-61s-15-6pct",
+    "li.exp.vdb-2026-sample",
+    "li.ch.profile-vs-page-5x-refine-labs",
+    "li.exp.company-page-2pct-of-feed",
+    "li.360brew.implantado-mar2026-refutada-q01a",
+    "li.360brew.paper-150b-retirado-q01a",
+    "li.360brew.base-llama3-nao-verificado-q01a",
+    "li.360brew.origem-erro-fornecedores-q01a",
+    "li.ranking.insumos-perfil-autor-q01a",
+    "li.fornecedores.dwell-saves-pessoal-pagina-q01a",
+    "li.fornecedores.save-comentario-multiplicadores-q01a",
+    "rank.linkedin-360brew.150b-confirmed",
+    "rank.linkedin-360brew.paper-vs-deployment",
+    "rank.linkedin-360brew.signals-secondhand",
+    "rank.linkedin.save-follow-comment-weights",
+    "rank.linkedin.van-der-blom-1-8m-secondhand",
+    "exp.linkedin.personal-vs-page-2-5x",
+    "exp.linkedin.page-organic-2pct-feed-share",
+    "rank.linkedin.l024-unverified-numbers"
+   ],
+   "verdicts": {
+    "confirmada": 5,
+    "contexto": 1,
+    "corrigida": 7,
+    "nao-verificavel": 5,
+    "parcial": 10,
+    "refutada": 4
+   }
+  },
+  "L025": {
+   "items": [
+    "hn.promotion.rule",
+    "hn.ranking.other-factors",
+    "hn.ranking.legacy-formula",
+    "hn.ranking.pg-2010-unverified",
+    "hn.ranking.manual-thresholds-unverified",
+    "hn.ranking.formula-secondary-sources",
+    "hn.data.algolia-final-scores-only",
+    "rd.rank.hot-formula-log10-45000",
+    "rd.rank.hot-vigencia-2026-best-padrao",
+    "rd.rank.primeiros-10-votos-correcao",
+    "rd.hot.numeros-mediafast-nao-verificados",
+    "rd.comentario-autor-x2-3-e-update-set2025-nao-verificados",
+    "rank.l025-hn-formula-faq-unverified",
+    "rank.l025-reddit-hot-new-queue-unverified"
+   ],
+   "verdicts": {
+    "confirmada": 3,
+    "extensao": 1,
+    "nao-verificavel": 7,
+    "parcial": 3
+   }
+  },
+  "L029": {
+   "items": [
+    "frame.fold-or-rhythm"
+   ],
+   "verdicts": {
+    "nao-verificavel": 1
+   }
+  },
+  "L033": {
+   "items": [
+    "li.limit.post-3000",
+    "li.fold.vendor-210-140",
+    "li.fold.hootsuite-inverts",
+    "li.fold.dual-budget-lines",
+    "li.fold.safe-zone-140",
+    "li.fold.mobile-share",
+    "hook.lead-number-tension-verdict"
+   ],
+   "verdicts": {
+    "confirmada": 1,
+    "parcial": 6
+   }
+  },
+  "L034": {
+   "items": [
+    "exp.flypost-study-design",
+    "exp.flypost-not-controlled-experiment"
+   ],
+   "verdicts": {
+    "confirmada": 1,
+    "parcial": 1
+   }
+  },
+  "L036": {
+   "items": [
+    "hook.flypost-first-person-19pct",
+    "hook.flypost-opening-question-and-you",
+    "hook.flypost-unpopular-opinion-no-effect",
+    "li.style.flypost-personal-story-33pct",
+    "li.style.flypost-generic-advice-minus13",
+    "hook.postel-number-opening-unverified",
+    "x.postel.viral-criterio",
+    "x.postel.out2026-nao-verificavel",
+    "hook.postel.nov2026-aberturas",
+    "hook.postel.numero-definicao",
+    "hook.postel.pergunta-3pct",
+    "hook.postel.convergencia-sem-controle"
+   ],
+   "verdicts": {
+    "confirmada": 6,
+    "nao-verificavel": 2,
+    "parcial": 4
+   }
+  },
+  "L037": {
+   "items": [
+    "li.cta.flypost-end-question-minus7",
+    "li.cta.comment-keyword-minus24",
+    "fmt.poll-flypost-minus58-n47",
+    "fmt.poll-reach-claim-origin",
+    "li.rank.authoredup-indirect-comments-up-to-2-4x",
+    "li.cta.generic-vs-specific-question-unverified",
+    "li.exp.socialinsider-poll-4-20-unverified"
+   ],
+   "verdicts": {
+    "confirmada": 2,
+    "nao-verificavel": 2,
+    "parcial": 3
+   }
+  },
+  "L041": {
+   "items": [
+    "ch.coverage.beyond-six-networks",
+    "ch.br.l041-adaptar-por-canal-sem-fixar-seis",
+    "ch.coverage.five-more-global-channels",
+    "ch.l041.six-text-structures-unverified-q29c",
+    "ch.l041.channel-culture-adaptation-q29c"
+   ],
+   "verdicts": {
+    "confirmada": 1,
+    "nao-verificavel": 1,
+    "parcial": 3
+   }
+  },
+  "L042": {
+   "items": [
+    "rd.titulo.ideia-central-80-100-nao-verificado",
+    "rd.spam-filter.karma-historico",
+    "rd.regra-9-1-diretriz-de-comunidade",
+    "rd.webdev.showoff-saturday",
+    "rd.programming.ia-llm-fora-de-topico",
+    "rd.selfhosted.new-project-megathread",
+    "rd.localllama.texto-llm-afiliacao",
+    "rd.sideproject.descricao-sem-regras-lidas",
+    "hn.show.supabase.real-title",
+    "hn.show.plausible.real-title",
+    "hn.show.excalidraw.show-hn-exists",
+    "hn.show.front-page-only-supabase-confirmed",
+    "hn.show.supabase.repositioning-firebase-anchor",
+    "hn.show.title-pattern-observed",
+    "hn.show.first-comment.manual-structure",
+    "hn.show.supabase.founder-replies",
+    "hn.show.plausible.first-comment-and-license",
+    "hn.show.supabase.beta-opening-comment",
+    "hn.show.opinions-clarity-and-2-4-paragraphs",
+    "hn.show.title-limit-80-and-reddit-80-100",
+    "rd.show.rules-9-1-and-truncated-tail",
+    "ch.reddit.account-history",
+    "ch.reddit.webdev-showoff-saturday",
+    "ch.selfhosted.megathread",
+    "ch.reddit.subs-rules-unverified",
+    "ch.reddit.ratio-9-1-unverified",
+    "ch.hn-show.case-studies-unverified",
+    "ch.hn-show.title-body-format-unverified"
+   ],
+   "verdicts": {
+    "confirmada": 3,
+    "contexto": 3,
+    "corrigida": 4,
+    "nao-verificavel": 8,
+    "parcial": 10
+   }
+  },
+  "L043": {
+   "items": [
+    "bp.postmortem.cloudflare.trigger-no-euphemism",
+    "bp.postmortem.cloudflare.mechanism-and-no-attack",
+    "exp.hn.cloudflare-postmortem-1465-916",
+    "exp.hn.postmortem-traction-is-outlier",
+    "bp.postmortem.cloudflare.published-same-day",
+    "bp.postmortem.devgenius-500-articles-unverified",
+    "hook.postmortem.critical-moment-opening-unverified",
+    "bp.postmortem.reference-structures-vs-inverted-pyramid"
+   ],
+   "verdicts": {
+    "confirmada": 3,
+    "contexto": 1,
+    "nao-verificavel": 2,
+    "parcial": 2
+   }
+  },
+  "L044": {
+   "items": [
+    "bp.postmortem.l044-placeholder"
+   ],
+   "verdicts": {
+    "nao-verificavel": 1
+   }
+  },
+  "L045": {
+   "items": [
+    "bp.postmortem.cloudflare.mechanism-and-no-attack",
+    "bp.postmortem.summary-one-sentence-unsourced",
+    "bp.postmortem.duration-two-definitions"
+   ],
+   "verdicts": {
+    "contexto": 2,
+    "parcial": 1
+   }
+  },
+  "L046": {
+   "items": [
+    "bp.postmortem.wrong-hypothesis-ddos-status-page",
+    "bp.postmortem.luck-section-unverified"
+   ],
+   "verdicts": {
+    "confirmada": 1,
+    "nao-verificavel": 1
+   }
+  },
+  "L047": {
+   "items": [
+    "bp.postmortem.proof-real-error-message",
+    "bp.postmortem.fix-operational-no-diff",
+    "bp.postmortem.measurement-5xx-baseline"
+   ],
+   "verdicts": {
+    "confirmada": 1,
+    "parcial": 2
+   }
+  },
+  "L048": {
+   "items": [
+    "bp.postmortem.blameless-definition",
+    "bp.postmortem.blameless-active-voice-unverified",
+    "bp.postmortem.blameless-what-how-nonspecific-respondent",
+    "bp.postmortem.blameless-not-without-accountability",
+    "bp.postmortem.cloudflare.tone-apology-systems",
+    "bp.postmortem.safeguards-cloudflare-four"
+   ],
+   "verdicts": {
+    "confirmada": 2,
+    "contexto": 3,
+    "nao-verificavel": 1
+   }
+  },
+  "L050": {
+   "items": [
+    "bp.bip.fork-performance-vs-workflow-framing",
+    "bp.bip.performance-in-public-definition",
+    "bp.bip.performance-decline-claim-no-data",
+    "bp.bip.workflow-confirmed-costs-decisions-retros",
+    "bp.bip.commit-driven-posts-partial",
+    "bp.bip.workflow-compounds-claim-no-data",
+    "bp.bip.guide-vendor-conflict-of-interest",
+    "bp.bip.mrr-threshold-single-tweet-not-consensus",
+    "bp.bip.mrr-threshold-10k-vs-30k-inconsistent",
+    "bp.bip.thresholds-heuristics-b2c-b2b-ghost-mode",
+    "bp.bip.keep-out-customer-and-employee-data",
+    "bp.bip.keep-out-legal-matters-in-progress",
+    "bp.bip.keep-out-security-vulnerabilities",
+    "bp.bip.vercel-queues-example-unverified"
+   ],
+   "verdicts": {
+    "confirmada": 4,
+    "contexto": 2,
+    "corrigida": 1,
+    "nao-verificavel": 1,
+    "parcial": 6
+   }
+  },
+  "L051": {
+   "items": [
+    "exp.bench.viral-credibility-unverified",
+    "bp.bench.six-elements-editorial",
+    "bp.bench.gregg-quote-presumption",
+    "bp.bench.representative-workload",
+    "bp.bench.sampling-frame-ai-term",
+    "bp.bench.no-artificial-microbenchmarks",
+    "bp.bench.disclose-config-and-code",
+    "bp.bench.cold-hot-runs",
+    "bp.bench.repeat-runs-consistency",
+    "bp.bench.seeds-or-repeats",
+    "bp.bench.report-max-latency",
+    "bp.bench.report-p99-p999",
+    "bp.bench.coordinated-omission-def",
+    "bp.bench.gregg-checklist-seven",
+    "bp.bench.gregg-was-it-tuned",
+    "bp.bench.gregg-why-not-double",
+    "bp.bench.gregg-did-it-break-limits",
+    "bp.bench.gregg-did-it-error",
+    "bp.bench.gregg-does-it-matter-translation",
+    "bp.bench.cite-primary-sources"
+   ],
+   "verdicts": {
+    "confirmada": 6,
+    "corrigida": 3,
+    "extensao": 2,
+    "nao-verificavel": 3,
+    "parcial": 6
+   }
+  },
+  "L052": {
+   "items": [
+    "bp.saveable.gokul-post-is-anthropic",
+    "bp.saveable.gokul-post-pricing-claims",
+    "bp.saveable.reopen-resource-unverified",
+    "li.read.grade10-over-35pct-less-reach",
+    "li.read.aim-4th-grade-not-max-completion",
+    "li.read.authoredup-method-gap",
+    "li.read.us-grade-no-pt-br-metric"
+   ],
+   "verdicts": {
+    "confirmada": 2,
+    "contexto": 2,
+    "nao-verificavel": 1,
+    "parcial": 2
+   }
+  },
+  "L053": {
+   "items": [
+    "bp.humor.supabase-evidence-qualitative",
+    "bp.humor.supabase-content-mix",
+    "bp.humor.niche-memes-tribe-belonging",
+    "bp.humor.link-plus-meme-launch",
+    "bp.humor.optional-clarity-not",
+    "bp.humor.overused-memes-fall-flat"
+   ],
+   "verdicts": {
+    "confirmada": 2,
+    "contexto": 1,
+    "parcial": 3
+   }
+  },
+  "L057": {
+   "items": [
+    "li.length.authoredup-372k-study",
+    "li.length.authoredup-bands-table",
+    "li.length.authoredup-27pct-best-band",
+    "li.length.flypost-intra-creator",
+    "li.length.comfort-band-not-target",
+    "li.length.write-to-depth",
+    "hn.style.cut-30pct-anecdote",
+    "li.style.broetry-paragraphs-unverified",
+    "x.postel.out2026-nao-verificavel",
+    "x.postel.nov2026-mediana-277",
+    "x.rank.diversity-formula",
+    "x.rank.threads-isencao-nao-estabelecida",
+    "x.rank.thread-derank-inferencia",
+    "fmt.thread.primeiros-2-3-autonomos",
+    "x.rank.diversity-scorer-atenua"
+   ],
+   "verdicts": {
+    "confirmada": 4,
+    "contexto": 1,
+    "nao-verificavel": 2,
+    "parcial": 8
+   }
+  },
+  "L058": {
+   "items": [
+    "fmt.unicode-bold-math-alphanumeric",
+    "fmt.linkedin-no-native-bold-in-posts",
+    "fmt.linkedin-native-bold-button-test"
+   ],
+   "verdicts": {
+    "confirmada": 3
+   }
+  },
+  "L059": {
+   "items": [
+    "fmt.manual-l059-empty-unit"
+   ],
+   "verdicts": {
+    "nao-verificavel": 1
+   }
+  },
+  "L060": {
+   "items": [
+    "fmt.unicode-bold-search-unknown"
+   ],
+   "verdicts": {
+    "parcial": 1
+   }
+  },
+  "L061": {
+   "items": [
+    "fmt.unicode-bold-screen-readers"
+   ],
+   "verdicts": {
+    "parcial": 1
+   }
+  },
+  "L062": {
+   "items": [
+    "fmt.unicode-bold-count-2-units-utf16"
+   ],
+   "verdicts": {
+    "parcial": 1
+   }
+  },
+  "L063": {
+   "items": [
+    "fmt.unicode-bold-tofu-old-devices",
+    "fmt.unicode-bold-use-sparingly"
+   ],
+   "verdicts": {
+    "confirmada": 1,
+    "parcial": 1
+   }
+  },
+  "L065": {
+   "items": [
+    "x.links.buffer-link-engagement",
+    "x.links.225-not-global",
+    "x.links.bier-musk-2026",
+    "x.links.first-reply-rule",
+    "x.links.has-link-code-unverified",
+    "li.links.claims-unverified",
+    "bsky.links.no-demotion-unverified",
+    "hn.showhn.github-387-unverified",
+    "exp.hn.github-share-387-vs-354",
+    "exp.hn.github-share-all-show-hn-27pct",
+    "hn.link.github-not-requirement",
+    "li.links.flypost-13pct-observational",
+    "li.links.reach-loss-16-36pct-not-60",
+    "li.links.first-comment-penalized-unproven",
+    "li.links.vdb-oct-2025-5pct-secondary",
+    "li.links.goal-based-link-placement",
+    "li.links.l065-other-platforms-out-of-scope"
+   ],
+   "verdicts": {
+    "confirmada": 1,
+    "contexto": 1,
+    "corrigida": 1,
+    "nao-verificavel": 5,
+    "parcial": 9
+   }
+  },
+  "L069": {
+   "items": [
+    "li.hashtags.paginas-out2024-q01a",
+    "li.hashtags.3-5-contraproducente-q01a",
+    "li.hashtags.llm-le-texto-sem-hashtag-q01a",
+    "li.hashtags.x-threads-bluesky-nao-verificado-q01a",
+    "x.hashtags.grok-semantic-claim",
+    "x.hashtags.obsolete-claim",
+    "x.hashtags.musk-stop-2024-12",
+    "x.hashtags.ads-ban-2025-06",
+    "x.hashtags.still-searchable",
+    "li.hashtags.pages-disabled-unverified",
+    "li.hashtags.metricool-contra-evidencia",
+    "li.hashtags.algorithm-insights-authoredup",
+    "li.hashtags.obsoleta-bloco-generico",
+    "li.360brew.inferencia-texto-sem-hashtags",
+    "li.hashtags.remocao-seguir-fim-2024",
+    "x.hashtags.musk-pedido-dez2024-e-anuncios-jun2025",
+    "x.phoenix.le-texto-nao-verificado",
+    "exp.hashtags.estrutural-threads-bluesky-exagero"
+   ],
+   "verdicts": {
+    "confirmada": 3,
+    "nao-verificavel": 3,
+    "parcial": 12
+   }
+  },
+  "L071": {
+   "items": [
+    "exp.hashtags.quantidade-otima-regra-pratica"
+   ],
+   "verdicts": {
+    "nao-verificavel": 1
+   }
+  },
+  "L073": {
+   "items": [
+    "li.hashtags.regra-0-2",
+    "li.hashtags.flypost-faixas-reacoes",
+    "li.hashtags.3-5-menos8-nao-menos7",
+    "li.hashtags.flypost-observacional-reacoes",
+    "li.hashtags.metricool-contra-evidencia",
+    "li.hashtags.algorithm-insights-authoredup",
+    "li.360brew.inferencia-texto-sem-hashtags"
+   ],
+   "verdicts": {
+    "confirmada": 1,
+    "corrigida": 2,
+    "parcial": 4
+   }
+  },
+  "L074": {
+   "items": [
+    "x.hashtags.max-2-official",
+    "x.hashtags.spam-threshold",
+    "x.hashtags.no-ranker-weight",
+    "x.hashtags.zero-regra-pratica",
+    "x.hashtags.readme-sem-fator-hashtag",
+    "x.phoenix.le-texto-nao-verificado",
+    "exp.hashtags.spam-fora-linkedin-nao-verificado"
+   ],
+   "verdicts": {
+    "nao-verificavel": 2,
+    "parcial": 5
+   }
+  },
+  "L075": {
+   "items": [
+    "th.topic.max-1-optional",
+    "th.topic.forbidden-chars",
+    "th.topic.spaces-allowed",
+    "th.topic.feeds-for-you-unverified",
+    "th.hashtags.stacking",
+    "th.topic-tag.alcance-oficial-for-you-so-fonte-d",
+    "th.topic-tag.espacos-aceitos",
+    "th.topic-tag.regras-so-fonte-d",
+    "exp.hashtags.spam-fora-linkedin-nao-verificado"
+   ],
+   "verdicts": {
+    "confirmada": 1,
+    "corrigida": 1,
+    "nao-verificavel": 2,
+    "parcial": 4,
+    "refutada": 1
+   }
+  },
+  "L076": {
+   "items": [
+    "bsky.hashtags.counts-unverified",
+    "bsky.feeds.custom-feed-rules",
+    "bsky.feeds.bskygrowth-claims-unverified",
+    "bsky.custom-feeds.motor-de-descoberta",
+    "bsky.custom-feeds.descricao-palavra-chave",
+    "bsky.hashtags.numeros-nao-verificados",
+    "exp.hashtags.spam-fora-linkedin-nao-verificado"
+   ],
+   "verdicts": {
+    "confirmada": 2,
+    "nao-verificavel": 4,
+    "parcial": 1
+   }
+  },
+  "L077": {
+   "items": [
+    "hn.show-hn.prefixo-e-escopo",
+    "exp.hashtags.spam-fora-linkedin-nao-verificado",
+    "hn.l077-hashtags-and-show-ask-unverified",
+    "hn.l077-hashtags-flags-unverified-q31b",
+    "hn.l077-show-ask-prefix-partial-q31b",
+    "hn.l077-hashtags-flags-unverified-q31c",
+    "hn.l077-show-hn-confirmed-ask-hn-unverified-q31c"
+   ],
+   "verdicts": {
+    "nao-verificavel": 4,
+    "parcial": 3
+   }
+  },
+  "L078": {
+   "items": [
+    "rd.hashtags-flair-nao-verificados"
+   ],
+   "verdicts": {
+    "nao-verificavel": 1
+   }
+  },
+  "L080": {
+   "items": [
+    "li.hashtags.obsoleta-bloco-generico"
+   ],
+   "verdicts": {
+    "parcial": 1
+   }
+  },
+  "L084": {
+   "items": [
+    "ai.detect.acl2025-citation",
+    "ai.detect.acl2025-expert-tpr-fpr",
+    "ai.detect.acl2025-majority-vote-1-in-300",
+    "ai.detect.acl2025-detector-table",
+    "ai.detect.acl2025-paraphrase-robust",
+    "ai.detect.acl2025-ties-pangram",
+    "ai.detect.acl2025-expert-criterion",
+    "ai.detect.acl2025-scope-limits",
+    "ai.detect.recruiters-engineers-unverified",
+    "ai.detect.editorial-risk-2026-opinion",
+    "ai.detect.liang2023-fpr-61-22",
+    "ai.detect.liang2023-secondary-humanizeai",
+    "ai.detect.fpr-61-vs-3-not-comparable",
+    "ai.detect.manual-sources-87-88-unread"
+   ],
+   "verdicts": {
+    "confirmada": 6,
+    "contexto": 2,
+    "nao-verificavel": 3,
+    "parcial": 3
+   }
+  },
+  "L088": {
+   "items": [
+    "hn.ai.generated-text",
+    "li.slop.penalizacao-so-linkedin-q01a",
+    "li.slop.opcao-seems-like-ai-slop-q01a",
+    "li.slop.1-milhao-3-semanas-q01a",
+    "li.slop.classificadores-comentarios-20pct-q01a",
+    "li.slop.hn-reddit-proibicoes-nao-verificado-q01a",
+    "li.slop.definition",
+    "li.slop.policy-2026-05-20",
+    "li.slop.button-launch",
+    "li.slop.first-major-network-unverified",
+    "li.slop.button-1m-uses",
+    "li.slop.comments-20pct",
+    "hn.ai-comments-banned",
+    "reddit.ai-rules-unverified",
+    "li.slop.opcao-denunciar-jun-jul2026-q19a",
+    "li.slop.1-milhao-classificadores-hn-reddit-nao-verificados-q19a",
+    "cmp.q34a.l088-ai-slop-nao-verificado",
+    "cmp.linkedin.slop-button-30-07-2026",
+    "cmp.linkedin.slop-classifiers-private-flag",
+    "cmp.linkedin.slop-button-1m-clicks",
+    "cmp.linkedin.slop-comments-20pct-in-testing",
+    "cmp.reddit.subreddit-ai-bans-unverified"
+   ],
+   "verdicts": {
+    "confirmada": 4,
+    "corrigida": 1,
+    "nao-verificavel": 6,
+    "parcial": 11
+   }
+  },
+  "L090": {
+   "items": [
+    "li.slop.detector-94",
+    "ai.study.acl2025-92-7-not-rechecked",
+    "all.sentiment.brand24-48pct",
+    "ai.vendor.originality-sector-unverified",
+    "ai.label.cbs-design",
+    "ai.label.cbs-effect-sizes",
+    "ai.label.cbs-date-unverified",
+    "ai.cbs.rotulo-queda-engajamento-q19a",
+    "ai.cbs.desenho-2-experimentos-q19a",
+    "ai.l090.acl-e-cbs-data-nao-verificados-q19a",
+    "ai.originality.99-perfis-53-7pct-q19a",
+    "ai.originality.contrastes-setoriais-q19a",
+    "ai.originality.menos80pct-inovacao-nao-achado-q19a",
+    "ai.brand24.228mil-48pct-negativo-q19a",
+    "li.slop.cpo-94pct-maio2026-nao-achado-q19a"
+   ],
+   "verdicts": {
+    "confirmada": 6,
+    "nao-verificavel": 6,
+    "parcial": 3
+   }
+  },
+  "L091": {
+   "items": [
+    "ai.study.cmu-engagement-plus-5-6",
+    "ai.study.cmu-attribution-date",
+    "ai.study.cmu-confounders",
+    "ai.study.cmu-273-words",
+    "ai.study.editlens-50-words-unverified",
+    "ai.vendor.pangram-30pct-comments",
+    "ai.audience.tolerance-thesis-interpretation",
+    "ai.label-vs-usage-engagement",
+    "ai.cbs-vs-observacional-interpretacao-q19a",
+    "ai.pangram.30pct-comentarios-q19a",
+    "ai.cmu-linkedin.amostra-e-status-so-imprensa-q19a",
+    "ai.cmu-linkedin.5-6pct-44936-autores-q19a",
+    "ai.cmu-linkedin.273-palavras-nao-verificado-q19a",
+    "ai.cmu-linkedin.menos-links-sem-cta-q19a",
+    "ai.cmu-linkedin.bots-e-50-palavras-q19a"
+   ],
+   "verdicts": {
+    "confirmada": 3,
+    "contexto": 1,
+    "nao-verificavel": 2,
+    "parcial": 9
+   }
+  },
+  "L093": {
+   "items": [
+    "ai.humanizer.label-not-in-readme"
+   ],
+   "verdicts": {
+    "parcial": 1
+   }
+  },
+  "L095": {
+   "items": [
+    "ai.humanizer.stars",
+    "ai.humanizer.catalog-26-top5-on-sight",
+    "ai.humanizer.open-source-and-sources",
+    "ai.humanizer.repo-stars-forks"
+   ],
+   "verdicts": {
+    "confirmada": 3,
+    "parcial": 1
+   }
+  },
+  "L097": {
+   "items": [
+    "ai.pattern.not-x-but-y",
+    "ai.pattern.not-x-but-y.pt-adaptation",
+    "ai.pattern.not-x-but-y.manual-examples-unverified"
+   ],
+   "verdicts": {
+    "confirmada": 1,
+    "nao-verificavel": 1,
+    "parcial": 1
+   }
+  },
+  "L098": {
+   "items": [
+    "ai.pattern.dramatic-closers",
+    "ai.pattern.dramatic-closers.sem-atalhos",
+    "ai.pattern.tailing-negation-unverified",
+    "ai.pattern.closer-rule-last-concrete-fact"
+   ],
+   "verdicts": {
+    "confirmada": 1,
+    "nao-verificavel": 1,
+    "parcial": 2
+   }
+  },
+  "L099": {
+   "items": [
+    "ai.pattern.aphorisms"
+   ],
+   "verdicts": {
+    "confirmada": 1
+   }
+  },
+  "L100": {
+   "items": [
+    "ai.pattern.staged-openers",
+    "ai.pattern.staged-openers.aqui-vai-a-verdade"
+   ],
+   "verdicts": {
+    "confirmada": 1,
+    "parcial": 1
+   }
+  },
+  "L101": {
+   "items": [
+    "ai.pattern.strawman"
+   ],
+   "verdicts": {
+    "confirmada": 1
+   }
+  },
+  "L103": {
+   "items": [
+    "lex.pt.sem-corpus-ptbr",
+    "lex.pt.sem-corpus-ptbr-revisto-q21a"
+   ],
+   "verdicts": {
+    "parcial": 2
+   }
+  },
+  "L105": {
+   "items": [
+    "ai.maxplanck.v1.adept-51",
+    "ai.maxplanck.v1.metodo",
+    "ai.maxplanck.corpus-versoes",
+    "lex.regressao-media-conteudo",
+    "lex.densidade-nao-presenca",
+    "lex.en.buzzwords-marketing-daily-dev",
+    "lex.en.vocabulario-em-cachos-so-ingles-q21a",
+    "lex.en.regressao-a-media-lexical-q21a",
+    "lex.densidade-nao-presenca-q21a",
+    "lex.l105.maxplanck-e-chavoes-nao-verificados-q21a"
+   ],
+   "verdicts": {
+    "confirmada": 1,
+    "contexto": 1,
+    "corrigida": 2,
+    "nao-verificavel": 1,
+    "parcial": 5
+   }
+  },
+  "L107": {
+   "items": [
+    "lex.tabela-cabecalho",
+    "lex.l107.premissa-coluna-pt-q21a"
+   ],
+   "verdicts": {
+    "nao-verificavel": 2
+   }
+  },
+  "L109": {
+   "items": [
+    "lex.pt.aberturas-conectivos-com-fonte",
+    "lex.pt.ademais-outrossim-formal-br",
+    "lex.pt.telemovel-celular-pt-pt",
+    "lex.pt.conectivos-fechos-sem-fonte",
+    "lex.en.conectivos-com-fonte",
+    "lex.en.frases-fechos-sem-fonte",
+    "lex.pt.conectivos-l109-proveniencia-q21a",
+    "lex.pt.sounday-classicos-nao-distinguem-q21a",
+    "lex.pt.tocante-a-e-napratica-sem-fonte-q21a",
+    "lex.en.termos-do-manual-nas-listas-por-fase-q21a",
+    "lex.en.termos-do-manual-fora-das-listas-q21a"
+   ],
+   "verdicts": {
+    "contexto": 1,
+    "corrigida": 1,
+    "nao-verificavel": 3,
+    "parcial": 6
+   }
+  },
+  "L110": {
+   "items": [
+    "lex.pt.adjetivos-com-fonte",
+    "lex.en.adjetivos-com-fonte",
+    "lex.en.buzzwords-marketing-daily-dev",
+    "style.promessa-vaga-por-metrica",
+    "lex.en.termos-do-manual-nas-listas-por-fase-q21a",
+    "lex.en.termos-do-manual-fora-das-listas-q21a",
+    "lex.pt.adjetivos-l110-proveniencia-q21a",
+    "lex.pt.troque-adjetivos-por-medicoes-q21a"
+   ],
+   "verdicts": {
+    "parcial": 8
+   }
+  },
+  "L111": {
+   "items": [
+    "ai.maxplanck.v4.delve-reverteu",
+    "lex.pt.verbos-com-fonte",
+    "lex.copulas-desatualizadas",
+    "lex.en.foster-underscore-showcase",
+    "lex.en.leverage-deep-dive",
+    "lex.en.termos-do-manual-nas-listas-por-fase-q21a",
+    "lex.en.termos-do-manual-fora-das-listas-q21a",
+    "lex.pt.verbos-l111-proveniencia-q21a",
+    "lex.pt.copula-e-tem-vs-serve-como-q21a"
+   ],
+   "verdicts": {
+    "confirmada": 1,
+    "corrigida": 1,
+    "parcial": 7
+   }
+  },
+  "L112": {
+   "items": [
+    "lex.pt.substantivos-com-fonte",
+    "lex.en.substantivos-com-fonte",
+    "lex.en.termos-do-manual-nas-listas-por-fase-q21a",
+    "lex.en.termos-do-manual-fora-das-listas-q21a",
+    "lex.pt.substantivos-l112-proveniencia-q21a"
+   ],
+   "verdicts": {
+    "parcial": 5
+   }
+  },
+  "L113": {
+   "items": [
+    "lex.pt.conectivos-fechos-sem-fonte",
+    "lex.en.frases-fechos-sem-fonte",
+    "lex.pt.fechos-ia-prepara",
+    "lex.pt.anglicismos-decorativos",
+    "style.fecho-pergunta-tecnica",
+    "lex.pt.anglicismos-e-fechos-sem-fonte-q21a"
+   ],
+   "verdicts": {
+    "confirmada": 2,
+    "nao-verificavel": 3,
+    "parcial": 1
+   }
+  },
+  "L115": {
+   "items": [
+    "lex.era.delve-drop",
+    "lex.era.gpt5-persistent-words",
+    "lex.era.gpt6-weak-evidence",
+    "lex.era.grok-causal-empirical-correlate",
+    "ai.rhythm.sentence-length-gpt6"
+   ],
+   "verdicts": {
+    "parcial": 5
+   }
+  },
+  "L119": {
+   "items": [
+    "style.burst.def-perplexity",
+    "style.burst.gptzero-definition",
+    "style.burst.no-single-definition",
+    "style.burst.weak-heuristics-not-separators",
+    "style.burst.news-study-6llms",
+    "style.burst.wikipedia-summaries-between-text-sd",
+    "style.burst.sentence-length-language-dependent",
+    "style.burst.larger-llms-closer-to-humans",
+    "style.burst.stylometric-14-features-2026",
+    "style.burst.fp-toefl-61",
+    "style.burst.wiki97-regress-to-mean",
+    "style.burst.ref109-not-verified"
+   ],
+   "verdicts": {
+    "confirmada": 1,
+    "corrigida": 1,
+    "nao-verificavel": 1,
+    "parcial": 9
+   }
+  },
+  "L120": {
+   "items": [
+    "fmt.emdash.preprint-exists",
+    "fmt.emdash.rates-by-model",
+    "fmt.emdash.twain-10-13-origin",
+    "fmt.emdash.wikipedia-section-combined-signal",
+    "fmt.emdash.short-post-perception",
+    "fmt.triads.forced-triads",
+    "fmt.dash.alternatives-blader-8",
+    "fmt.emoji.bullets-decorative-headings",
+    "fmt.title-case.sentence-case",
+    "fmt.curly-quotes.weak-alone",
+    "fmt.markdown.residue-asterisks-hash",
+    "fmt.chatbot-residue.great-question",
+    "links.utm-chatgpt-openai",
+    "style.cadence.4-vs-25-words-nv",
+    "style.imperfect-tradeoff-human-marker-nv"
+   ],
+   "verdicts": {
+    "confirmada": 10,
+    "corrigida": 1,
+    "nao-verificavel": 2,
+    "parcial": 2
+   }
+  },
+  "L122": {
+   "items": [
+    "proof.secao-4-5-nao-verificado",
+    "proof.evidencia-positiva-video-2026"
+   ],
+   "verdicts": {
+    "contexto": 1,
+    "nao-verificavel": 1
+   }
+  },
+  "L124": {
+   "items": [
+    "proof.secao-4-5-nao-verificado",
+    "ai.naaman.afiliacao-pnas",
+    "ai.naaman.tres-sinais-napratica",
+    "ai.naaman.autenticidade-perda-sinais",
+    "ai.naaman.esforco-habilidade-nao-verificado",
+    "ai.pnas2023.deteccao-acaso"
+   ],
+   "verdicts": {
+    "confirmada": 1,
+    "contexto": 1,
+    "nao-verificavel": 2,
+    "parcial": 2
+   }
+  },
+  "L125": {
+   "items": [
+    "ai.pnas2023.deteccao-acaso",
+    "ai.pnas2023.mais-humano-que-humano",
+    "proof.primeira-mao.nao-inimitavel",
+    "style.exemplos-concretos-lumenwrites",
+    "style.duas-perguntas-revisao",
+    "style.exemplo-modsecurity-nao-verificado"
+   ],
+   "verdicts": {
+    "contexto": 2,
+    "corrigida": 1,
+    "nao-verificavel": 1,
+    "parcial": 2
+   }
+  },
+  "L129": {
+   "items": [
+    "img.photoreal.generic-vendor-only",
+    "img.media-choice.unverified",
+    "img.l129-media-choice-retention-linkedin-only-q32a",
+    "img.l129-format-dominance-across-networks-unverified-q32a",
+    "img.l129-costliest-error-generic-ai-images-linkedin-only-q32a"
+   ],
+   "verdicts": {
+    "nao-verificavel": 2,
+    "parcial": 3
+   }
+  },
+  "L133": {
+   "items": [
+    "med.buffer.denominator-ambiguous",
+    "fmt.buffer.sample-52m",
+    "fmt.buffer.dominant-format-flips",
+    "fmt.buffer.link-not-always-last"
+   ],
+   "verdicts": {
+    "confirmada": 2,
+    "parcial": 2
+   }
+  },
+  "L135": {
+   "items": [
+    "x.postel.out2026-nao-verificavel",
+    "med.postel.nov2026-midia-69pct",
+    "med.ordinal.impressoes-texto-vs-midia",
+    "med.ordinal.engajamento-por-formato",
+    "med.decisivo-sem-evidencia",
+    "med.buffer.texto-imagem-nao-verificado",
+    "fmt.buffer.linkedin-ranking",
+    "fmt.buffer.x-ranking",
+    "fmt.socialinsider.linkedin-2025",
+    "fmt.linkedin.carousel-lead-unstable",
+    "fmt.linkedin.660-not-independent",
+    "fmt.linkedin.flypost-image-35",
+    "fmt.linkedin.flypost-intra-creator",
+    "media.linkedin.flypost-image-content-unknown",
+    "fmt.linkedin.flypost-carousel-video",
+    "fmt.x.ordinal-image-not-media",
+    "fmt.x.ordinal-text-reach",
+    "fmt.x.text-vs-image-tradeoff",
+    "fmt.x.video-launch-claim-opinion",
+    "fmt.x.postel-69-photo-video",
+    "fmt.x.postel-42-unverifiable"
+   ],
+   "verdicts": {
+    "confirmada": 8,
+    "corrigida": 1,
+    "nao-verificavel": 3,
+    "parcial": 9
+   }
+  },
+  "L137": {
+   "items": [
+    "ai.risk.reputational-documented",
+    "ai.risk.algorithmic-unproven"
+   ],
+   "verdicts": {
+    "parcial": 2
+   }
+  },
+  "L139": {
+   "items": [
+    "ai.risk.reputational-documented",
+    "ai.risk.algorithmic-unproven"
+   ],
+   "verdicts": {
+    "parcial": 2
+   }
+  },
+  "L140": {
+   "items": [
+    "ai.socialnexis.window-hours-2-6",
+    "ai.socialnexis.hour-3-unverified",
+    "ai.socialnexis.single-image-minus-30",
+    "ai.socialnexis.photoreal-near-zero-saves",
+    "ai.socialnexis.originality-score",
+    "ai.flypost.image-35-any-image",
+    "ai.linkedin.cr-label-c2pa",
+    "ai.linkedin.cr-metadata-iptc-xmp-exif",
+    "ai.linkedin.cr-label-no-direct-penalty",
+    "img.reach.socialnexis-mechanism",
+    "img.reach.manual-claims-not-found",
+    "img.360brew.unverified-source",
+    "img.reach.single-image-30pct",
+    "img.evidence.photoreal-vs-data-rich",
+    "cmp.c2pa.linkedin-icon",
+    "cmp.c2pa.socialnexis-claims-unconfirmed",
+    "img.l140-socialnexis-june-2026-analysis-exists-q32a",
+    "img.l140-hours-2-6-recalibration-attribution-q32a",
+    "img.l140-photoreal-near-zero-dwell-hour3-q32a",
+    "img.l140-single-image-30pct-less-reach-q32a",
+    "img.l140-cr-badge-metadata-disclosure-q32a",
+    "img.l140-unverified-hour1-flypost-saves-originality-q32a",
+    "cmp.q34a.l140-360brew-c2pa-nao-verificado",
+    "cmp.socialnexis.qualitative-claims",
+    "cmp.socialnexis.numbers-unverified",
+    "cmp.linkedin.cr-icon-c2pa-d-level",
+    "cmp.linkedin.cr-socialnexis-only-claims"
+   ],
+   "verdicts": {
+    "confirmada": 2,
+    "corrigida": 1,
+    "nao-verificavel": 7,
+    "parcial": 17
+   }
+  },
+  "L141": {
+   "items": [
+    "ai.brand24.product-images-trigger",
+    "ai.sprout.unfollow-ai-slop",
+    "ai.klaviyo.31-vs-7-secondary",
+    "ai.klaviyo.sample-countries-unverified",
+    "ai.socialnexis.photoreal-near-zero-saves"
+   ],
+   "verdicts": {
+    "confirmada": 2,
+    "nao-verificavel": 1,
+    "parcial": 2
+   }
+  },
+  "L143": {
+   "items": [
+    "vis.l143-section-title-unverified",
+    "visual.l143-section-title-no-claim-q31c",
+    "cap.matrix.section-heading"
+   ],
+   "verdicts": {
+    "nao-verificavel": 3
+   }
+  },
+  "L145": {
+   "items": [
+    "vis.real-photo-vs-stock-unverified",
+    "img.evidence.photoreal-vs-data-rich",
+    "img.evidence.real-over-render",
+    "visual.nng.relevant-real-images",
+    "visual.ai-render.never-unverified"
+   ],
+   "verdicts": {
+    "nao-verificavel": 2,
+    "parcial": 3
+   }
+  },
+  "L149": {
+   "items": [
+    "tool.excalidraw",
+    "tool.bytediagram",
+    "vis.diagram-rules-unverified",
+    "cap.diagram.one-question-legible",
+    "cap.diagram.excalidraw-bytediagram",
+    "cap.diagram.style-conventions-unverified"
+   ],
+   "verdicts": {
+    "confirmada": 1,
+    "nao-verificavel": 2,
+    "parcial": 3
+   }
+  },
+  "L150": {
+   "items": [
+    "tool.rayso",
+    "tool.carbon",
+    "tool.snappify",
+    "tool.savvyshot",
+    "cap.code-image.layout-unverified",
+    "cap.code-image.avoid-and-alt-unverified",
+    "cap.secrets.crop-sample-data",
+    "cap.code.lines-width-font",
+    "cap.code.theme-contrast-format",
+    "cap.code.export-2x-ratio",
+    "cap.code.text-alongside-alt",
+    "cap.code.tools-annotations-unverified"
+   ],
+   "verdicts": {
+    "confirmada": 2,
+    "nao-verificavel": 3,
+    "parcial": 7
+   }
+  },
+  "L151": {
+   "items": [
+    "tool.vhs.overview",
+    "tool.vhs.output-formats",
+    "tool.vhs.fontsize-46-example",
+    "tool.agg",
+    "tool.screen-studio",
+    "tool.cleanshot",
+    "cap.recording-tips-unverified",
+    "cap.fullscreen-1920-scale",
+    "cap.secrets.crop-sample-data",
+    "cap.test.display-size-scale",
+    "cap.vhs.tape-outputs-install",
+    "cap.video.mp4-webm-gif-readme",
+    "cap.vhs.hide-show-fontsize",
+    "cap.demo.one-action-no-dead-time",
+    "cap.recorders.macos-only-no-live-blur",
+    "cap.video.unverified-claims"
+   ],
+   "verdicts": {
+    "confirmada": 4,
+    "nao-verificavel": 2,
+    "parcial": 10
+   }
+  },
+  "L152": {
+   "items": [
+    "med.linkedin.doc.limits",
+    "fmt.carousel.size-convention",
+    "fmt.carousel.pdf-color-fonts",
+    "fmt.carousel.slide-count",
+    "exp.carousel.magicpost-likes-by-slides",
+    "fmt.carousel.words-per-slide",
+    "fmt.carousel.font-size",
+    "fmt.carousel.margins",
+    "fmt.carousel.title-58",
+    "fmt.carousel.common-errors",
+    "fmt.carousel.no-official-layout-spec"
+   ],
+   "verdicts": {
+    "confirmada": 1,
+    "parcial": 10
+   }
+  },
+  "L154": {
+   "items": [
+    "med.gif.webdev-size-example",
+    "med.gif.sharpness-unverified",
+    "med.gif.heavy-gif-in-feeds",
+    "med.linkedin.media-limits",
+    "med.github.readme-gif-specs",
+    "exp.sound-off.x-60pct-unverified",
+    "exp.sound-off.85pct-origin",
+    "exp.sound-off.69pct-public"
+   ],
+   "verdicts": {
+    "confirmada": 1,
+    "corrigida": 2,
+    "nao-verificavel": 2,
+    "parcial": 3
+   }
+  },
+  "L155": {
+   "items": [
+    "fmt.carousel.fold-3-lines"
+   ],
+   "verdicts": {
+    "parcial": 1
+   }
+  },
+  "L160": {
+   "items": [
+    "med.all.crop-recompress",
+    "med.all.table-status"
+   ],
+   "verdicts": {
+    "parcial": 2
+   }
+  },
+  "L164": {
+   "items": [
+    "med.linkedin.video",
+    "med.linkedin.document",
+    "med.linkedin.image",
+    "med.linkedin.image.unverified",
+    "med.linkedin.image.nocrop",
+    "alt.linkedin.limit",
+    "med.all.ideals.unverified",
+    "alt.linkedin.botao-alt",
+    "med.linkedin.image.count-help"
+   ],
+   "verdicts": {
+    "confirmada": 3,
+    "nao-verificavel": 2,
+    "parcial": 4
+   }
+  },
+  "L165": {
+   "items": [
+    "med.x.image",
+    "med.x.gif",
+    "med.x.video",
+    "alt.x.limit",
+    "med.x.specs.unverified",
+    "med.all.ideals.unverified",
+    "alt.x.limite-ajuda"
+   ],
+   "verdicts": {
+    "confirmada": 3,
+    "corrigida": 1,
+    "nao-verificavel": 2,
+    "parcial": 1
+   }
+  },
+  "L166": {
+   "items": [
+    "th.media.carousel-2-20",
+    "th.media.video-specs",
+    "th.alt.alt-text-1000",
+    "th.media.image-specs-unverified",
+    "med.threads.image",
+    "med.threads.carousel",
+    "med.threads.video",
+    "alt.threads.limit",
+    "med.all.ideals.unverified",
+    "alt.threads.recomendado",
+    "alt.threads.transcricao"
+   ],
+   "verdicts": {
+    "confirmada": 2,
+    "corrigida": 2,
+    "nao-verificavel": 3,
+    "parcial": 4
+   }
+  },
+  "L167": {
+   "items": [
+    "bsky.img.max-2000000",
+    "bsky.img.max-dimension-4000",
+    "bsky.img.max-4-embed-images",
+    "bsky.img.gallery-embed",
+    "bsky.img.size-api-reject-unconfirmed",
+    "bsky.img.advice-unverified",
+    "bsky.video.limits",
+    "bsky.video.vtt-20-unverified",
+    "bsky.alt.max-2000",
+    "bsky.alt.indexed-by-feeds",
+    "med.bluesky.image",
+    "med.bluesky.image.compat",
+    "med.bluesky.image.count",
+    "med.bluesky.video",
+    "alt.bluesky.limit",
+    "med.bluesky.unverified",
+    "med.all.ideals.unverified",
+    "alt.bluesky.limite-historico",
+    "alt.bluesky.cultura",
+    "alt.bluesky.feeds.busca",
+    "med.bluesky.galeria.observada"
+   ],
+   "verdicts": {
+    "confirmada": 8,
+    "corrigida": 1,
+    "nao-verificavel": 4,
+    "parcial": 8
+   }
+  },
+  "L168": {
+   "items": [
+    "med.reddit.gallery",
+    "med.reddit.video",
+    "med.reddit.video.format",
+    "med.reddit.unverified",
+    "med.all.ideals.unverified",
+    "alt.reddit.nao-verificado"
+   ],
+   "verdicts": {
+    "confirmada": 2,
+    "nao-verificavel": 3,
+    "parcial": 1
+   }
+  },
+  "L170": {
+   "items": [
+    "bsky.img.max-2000000",
+    "bsky.img.size-api-reject-unconfirmed",
+    "bsky.img.advice-unverified",
+    "bsky.alt.fits-x-1000"
+   ],
+   "verdicts": {
+    "confirmada": 1,
+    "nao-verificavel": 1,
+    "parcial": 2
+   }
+  },
+  "L171": {
+   "items": [
+    "alt.bluesky.adocao.agentsky",
+    "alt.bluesky.valorizacao",
+    "alt.bluesky.feeds.excluir",
+    "alt.bluesky.feeds.busca",
+    "alt.bluesky.trava",
+    "alt.bluesky.sem-edicao",
+    "alt.pratica.grafico",
+    "alt.pratica.captura-texto",
+    "alt.pratica.sem-imagem-de",
+    "alt.pratica.nao-repetir-post",
+    "alt.pratica.hashtags"
+   ],
+   "verdicts": {
+    "confirmada": 7,
+    "parcial": 4
+   }
+  },
+  "L175": {
+   "items": [
+    "chk.intro"
+   ],
+   "verdicts": {
+    "contexto": 1
+   }
+  },
+  "L177": {
+   "items": [
+    "chk.1.fold"
+   ],
+   "verdicts": {
+    "parcial": 1
+   }
+  },
+  "L178": {
+   "items": [
+    "chk.2.zero-click"
+   ],
+   "verdicts": {
+    "contexto": 1
+   }
+  },
+  "L179": {
+   "items": [
+    "chk.3.five-killers"
+   ],
+   "verdicts": {
+    "confirmada": 1
+   }
+  },
+  "L180": {
+   "items": [
+    "chk.4.lexical-burstiness"
+   ],
+   "verdicts": {
+    "parcial": 1
+   }
+  },
+  "L181": {
+   "items": [
+    "chk.5.first-hand"
+   ],
+   "verdicts": {
+    "parcial": 1
+   }
+  },
+  "L182": {
+   "items": [
+    "chk.6.formatting"
+   ],
+   "verdicts": {
+    "parcial": 1
+   }
+  },
+  "L183": {
+   "items": [
+    "chk.7.hashtags-links"
+   ],
+   "verdicts": {
+    "parcial": 1
+   }
+  },
+  "L184": {
+   "items": [
+    "chk.8.visual-safety",
+    "cap.redaction.opaque-overlay",
+    "cap.test.display-size-scale",
+    "cap.checklist.technical-or-real"
+   ],
+   "verdicts": {
+    "confirmada": 2,
+    "parcial": 2
+   }
+  },
+  "L185": {
+   "items": [
+    "chk.9.dimensions-alt"
+   ],
+   "verdicts": {
+    "confirmada": 1
+   }
+  },
+  "L186": {
+   "items": [
+    "chk.10.critical-window"
+   ],
+   "verdicts": {
+    "parcial": 1
+   }
+  }
+ },
+ "structural": [
+  {
+   "id": "L001",
+   "kind": "heading",
+   "text": "# **Manual Técnico de Construção de Posts Virais para Programadores, Projetos Open-Source ",
+   "where": "SKILL.md (descrição e princípios)"
+  },
+  {
+   "id": "L007",
+   "kind": "heading",
+   "text": "## **1. A Mecânica de Distribuição do Post em 2026: O Que os Algoritmos Avaliam**",
+   "where": "data/platforms.json (limites e políticas) + kb (topics ranking, limits)"
+  },
+  {
+   "id": "L012",
+   "kind": "table_header",
+   "text": "| Plataforma | Limite do Texto e Dobra Visível | Sinais Dominantes no Post | Janela e Deca",
+   "where": "data/platforms.json (limites e políticas) + kb (topics ranking, limits)"
+  },
+  {
+   "id": "L022",
+   "kind": "image_ref",
+   "text": "![][image1]",
+   "where": "kb (itens GRAFICO1–GRAFICO5: dados do gráfico transcritos e verificados)"
+  },
+  {
+   "id": "L027",
+   "kind": "heading",
+   "text": "## **2. Arquitetura do Texto: Dobra, Ganchos, Blueprints e Formatação**",
+   "where": "data/blueprints.json + lint (fold.*, hook.*, close.*) + references/escrita.md"
+  },
+  {
+   "id": "L031",
+   "kind": "heading",
+   "text": "### **2.1 A Engenharia da Dobra e o Que os Dados Controlados Revelam Sobre Ganchos**",
+   "where": "data/blueprints.json + lint (fold.*, hook.*, close.*) + references/escrita.md"
+  },
+  {
+   "id": "L035",
+   "kind": "image_ref",
+   "text": "![][image2]",
+   "where": "kb (itens GRAFICO1–GRAFICO5: dados do gráfico transcritos e verificados)"
+  },
+  {
+   "id": "L039",
+   "kind": "heading",
+   "text": "### **2.2 Seis Blueprints de Post para Programadores (Open-Source e Empresas)**",
+   "where": "data/blueprints.json + lint (fold.*, hook.*, close.*) + references/escrita.md"
+  },
+  {
+   "id": "L055",
+   "kind": "heading",
+   "text": "### **2.3 Extensão, Formatação, Negrito Unicode e Links Dentro do Post**",
+   "where": "data/blueprints.json + lint (fold.*, hook.*, close.*) + references/escrita.md"
+  },
+  {
+   "id": "L067",
+   "kind": "heading",
+   "text": "## **3. A Verdade Sobre Hashtags e Tags por Plataforma em 2026**",
+   "where": "data/platforms.json (hashtags) + lint (hashtags.*)"
+  },
+  {
+   "id": "L082",
+   "kind": "heading",
+   "text": "## **4. Protocolo Anti-IA: As Regras Obrigatórias Para Não Parecer Escrito por LLM**",
+   "where": "data/lexicon.json + lint (ai.*, lex.*, style.*, proof.*) + kb (topics ai-writing, lexicon, style)"
+  },
+  {
+   "id": "L086",
+   "kind": "heading",
+   "text": "### **4.1 O Custo Empírico de Parecer IA em 2026**",
+   "where": "data/lexicon.json + lint (ai.*, lex.*, style.*, proof.*) + kb (topics ai-writing, lexicon, style)"
+  },
+  {
+   "id": "L089",
+   "kind": "image_ref",
+   "text": "![][image3]",
+   "where": "kb (itens GRAFICO1–GRAFICO5: dados do gráfico transcritos e verificados)"
+  },
+  {
+   "id": "L117",
+   "kind": "heading",
+   "text": "### **4.4 Ritmo, Pontuação, Perplexidade e *Burstiness***",
+   "where": "data/lexicon.json + lint (ai.*, lex.*, style.*, proof.*) + kb (topics ai-writing, lexicon, style)"
+  },
+  {
+   "id": "L127",
+   "kind": "heading",
+   "text": "## **5. Engenharia Visual: Como Definir, Produzir e Formatar a Imagem do Post**",
+   "where": "data/assets.json + imagecheck/imageprompt + kb (topics media, visual, alt, capture, image-prompts)"
+  },
+  {
+   "id": "L131",
+   "kind": "heading",
+   "text": "### **5.1 Qual Formato Visual Vence em Cada Rede**",
+   "where": "data/assets.json + imagecheck/imageprompt + kb (topics media, visual, alt, capture, image-prompts)"
+  },
+  {
+   "id": "L134",
+   "kind": "image_ref",
+   "text": "![][image4]",
+   "where": "kb (itens GRAFICO1–GRAFICO5: dados do gráfico transcritos e verificados)"
+  },
+  {
+   "id": "L147",
+   "kind": "table_header",
+   "text": "| Tipo de Post | Ativo Visual Ideal | Ferramentas Recomendadas | Regras Críticas de Constr",
+   "where": "data/assets.json + imagecheck/imageprompt + kb (topics media, visual, alt, capture, image-prompts)"
+  },
+  {
+   "id": "L156",
+   "kind": "image_ref",
+   "text": "![][image5]",
+   "where": "kb (itens GRAFICO1–GRAFICO5: dados do gráfico transcritos e verificados)"
+  },
+  {
+   "id": "L158",
+   "kind": "heading",
+   "text": "### **5.4 Especificações Técnicas de Mídia, Cortagem e *Alt Text* (2026)**",
+   "where": "data/assets.json + imagecheck/imageprompt + kb (topics media, visual, alt, capture, image-prompts)"
+  },
+  {
+   "id": "L162",
+   "kind": "table_header",
+   "text": "| Plataforma | Dimensões Recomendadas (Feed) | Limite de Ficheiro e Quantidade | Regras de",
+   "where": "data/assets.json + imagecheck/imageprompt + kb (topics media, visual, alt, capture, image-prompts)"
+  },
+  {
+   "id": "L173",
+   "kind": "heading",
+   "text": "## **6. Checklist Pré-Publicação (Lint de Produção Para Cada Post)**",
+   "where": "data/checklist.json + ad.py checklist e ad.py lint"
+  }
+ ],
+ "version": 1
+}

@@ -1,0 +1,1691 @@
+{
+ "versao": "1.0.0",
+ "gerado_em": "2026-12-03",
+ "tiers": {
+  "S": "modelo pequeno/barato: tarefa mecânica, critérios objetivos, nenhuma decisão de evidência",
+  "M": "modelo médio: julgamento moderado, mudança em vários arquivos, testes novos",
+  "L": "modelo forte: decisão de evidência, arquitetura ou texto sensível (legal, reputacional)",
+  "H": "humano: chaves, contas, decisões jurídicas/éticas ou de produto"
+ },
+ "tarefas": [
+  {
+   "id": "T01",
+   "area": "Fundação",
+   "title": "Declarar `data/*.json` como fonte de verdade e documentar o fluxo de edição de dados",
+   "tier": "M",
+   "effort": "P",
+   "wave": 0,
+   "depends_on": [],
+   "scope": [
+    "CONTRIBUTING.md",
+    "AGENTS.md",
+    "docs/pesquisa/README.md"
+   ],
+   "accept": [
+    "CONTRIBUTING.md explica o passo a passo com um exemplo real (corrigir 1 item)",
+    "`docs/pesquisa/README.md` descreve cada arquivo (dossiê, críticos, verificação) e onde está o arquivo local",
+    "`python scripts/check_skill.py` PASS"
+   ],
+   "verify": [
+    "python scripts/check_skill.py",
+    "python -m unittest tests.test_data_integrity"
+   ],
+   "debt": [
+    "TD-KB-10"
+   ]
+  },
+  {
+   "id": "T02",
+   "area": "Fundação",
+   "title": "Teste de deriva README ↔ dados (contagens geradas, não digitadas)",
+   "tier": "S",
+   "effort": "P",
+   "wave": 0,
+   "depends_on": [],
+   "scope": [
+    "tests/test_documented_commands.py",
+    "scripts/adlib/cli.py (doctor)",
+    "README.md"
+   ],
+   "accept": [
+    "`ad.py kb stats --json` devolve itens, fontes por nível, vereditos e verificações",
+    "teste falha se o README divergir dos dados",
+    "README atualizado"
+   ],
+   "verify": [
+    "python -m unittest tests.test_documented_commands",
+    "python scripts/ad.py kb stats"
+   ],
+   "debt": [
+    "TD-DOC-01"
+   ]
+  },
+  {
+   "id": "T03",
+   "area": "Fundação",
+   "title": "Cosméticos de CLI e mensagens (um PR único, sem mudar comportamento)",
+   "tier": "S",
+   "effort": "P",
+   "wave": 0,
+   "depends_on": [],
+   "scope": [
+    "scripts/adlib/cli.py",
+    "scripts/adlib/planner.py",
+    "scripts/adlib/imagecheck.py",
+    "data/*.json (textos)"
+   ],
+   "accept": [
+    "cada item acima tem um teste de regressão de 1 linha",
+    "nenhuma saída muda além do texto citado"
+   ],
+   "verify": [
+    "python -m unittest discover -s tests"
+   ],
+   "debt": [
+    "TD-CLI-07"
+   ]
+  },
+  {
+   "id": "T04",
+   "area": "Fundação",
+   "title": "Números no formato brasileiro nos argumentos (3.200, 0,01, 1%)",
+   "tier": "S",
+   "effort": "P",
+   "wave": 0,
+   "depends_on": [],
+   "scope": [
+    "scripts/adlib/cli.py",
+    "scripts/adlib/planner.py",
+    "scripts/adlib/expect.py",
+    "tests/test_cli_e2e.py"
+   ],
+   "accept": [
+    "`where --followers linkedin=3.200` usa 3200",
+    "`expect --ctr 1%` equivale a 0.01 e `--ctr 0,01` também",
+    "entrada ambígua (`1.5`) gera erro com a sugestão"
+   ],
+   "verify": [
+    "python -m unittest tests.test_planner tests.test_expect tests.test_cli_e2e"
+   ],
+   "debt": [
+    "TD-CLI-01"
+   ]
+  },
+  {
+   "id": "T05",
+   "area": "Fundação",
+   "title": "Detectar encoding da entrada (UTF-16/BOM, cp1252) em vez de `errors=\"replace\"`",
+   "tier": "S",
+   "effort": "P",
+   "wave": 0,
+   "depends_on": [],
+   "scope": [
+    "scripts/adlib/cli.py (read_input)",
+    "scripts/adlib/imageprompt.py",
+    "scripts/adlib/planner.py"
+   ],
+   "accept": [
+    "arquivo UTF-16 com BOM é lido corretamente",
+    "arquivo inválido → `Erro:` claro (exit 2)",
+    "`generate --prompt-file` e `where --profile` usam a mesma função"
+   ],
+   "verify": [
+    "python -m unittest tests.test_cli_e2e"
+   ],
+   "debt": [
+    "TD-CLI-06"
+   ]
+  },
+  {
+   "id": "T10",
+   "area": "Linter",
+   "title": "Regras derivadas do estudo do LinkedIn só valem onde foram medidas",
+   "tier": "M",
+   "effort": "M",
+   "wave": 0,
+   "depends_on": [],
+   "scope": [
+    "scripts/adlib/lint.py",
+    "data/checklist.json",
+    "data/lint_config.json",
+    "tests/test_lint.py"
+   ],
+   "accept": [
+    "o tweet \"I'm after feedback, not applause: … what should…?\" não gera `hook.question`",
+    "item 1 do checklist vira `n/a` fora do LinkedIn",
+    "testes dourados PT e EN para as 6 plataformas"
+   ],
+   "verify": [
+    "python -m unittest tests.test_lint"
+   ],
+   "debt": [
+    "TD-LINT-03",
+    "TD-LINT-04"
+   ]
+  },
+  {
+   "id": "T11",
+   "area": "Linter",
+   "title": "`--kind thread`: contagem nativa por post e documentação dos separadores",
+   "tier": "S",
+   "effort": "P",
+   "wave": 0,
+   "depends_on": [],
+   "scope": [
+    "scripts/adlib/lint.py",
+    "scripts/adlib/cli.py",
+    "SKILL.md",
+    "tests/test_lint.py"
+   ],
+   "accept": [
+    "`lint --kind thread` imprime `post 1: 193/280 (peso do X)` etc.",
+    "SKILL.md lista os separadores aceitos",
+    "teste com thread de 5 posts em X, Threads e Bluesky"
+   ],
+   "verify": [
+    "python -m unittest tests.test_lint tests.test_documented_commands"
+   ],
+   "debt": [
+    "TD-LINT-02"
+   ]
+  },
+  {
+   "id": "T12",
+   "area": "Linter",
+   "title": "Blueprints v2: regex com `\\b`, benchmark com n pequeno e novo molde `case-cliente`",
+   "tier": "M",
+   "effort": "M",
+   "wave": 1,
+   "depends_on": [
+    "T01"
+   ],
+   "scope": [
+    "data/blueprints.json",
+    "scripts/adlib/lint.py",
+    "tests/test_lint.py"
+   ],
+   "accept": [
+    "novo molde aparece em `ad.py blueprint`",
+    "`lint --text \"Fase 5 da base de classe.\" --blueprint saveable` deixa de aprovar",
+    "teste dourado com benchmark n=3"
+   ],
+   "verify": [
+    "python scripts/ad.py blueprint case-cliente",
+    "python -m unittest tests.test_lint tests.test_planner"
+   ],
+   "debt": [
+    "TD-LINT-05"
+   ]
+  },
+  {
+   "id": "T13",
+   "area": "Linter",
+   "title": "Semântica do veredito e ressalvas de idioma",
+   "tier": "M",
+   "effort": "P",
+   "wave": 1,
+   "depends_on": [
+    "T10"
+   ],
+   "scope": [
+    "scripts/adlib/cli.py",
+    "scripts/adlib/lint.py",
+    "data/checklist.json",
+    "data/lexicon.json"
+   ],
+   "accept": [
+    "rodapé presente em texto e em `--json` (`footer`)",
+    "nenhuma mensagem sugere detecção de IA",
+    "teste de HN com 🚀"
+   ],
+   "verify": [
+    "python -m unittest tests.test_lint tests.test_cli_e2e"
+   ],
+   "debt": [
+    "TD-LINT-06",
+    "TD-LINT-08",
+    "TD-LINT-10"
+   ]
+  },
+  {
+   "id": "T20",
+   "area": "Imagens",
+   "title": "`image-check` v2: HEIC/AVIF, orientação EXIF, PDF fora de spec e integridade de PNG",
+   "tier": "M",
+   "effort": "M",
+   "wave": 0,
+   "depends_on": [],
+   "scope": [
+    "scripts/adlib/imageparse.py",
+    "scripts/adlib/imagecheck.py",
+    "tests/test_imageparse.py",
+    "tests/test_imagecheck.py"
+   ],
+   "accept": [
+    "5 arquivos sintéticos (HEIC, JPEG girado, PDF, PNG com CRC ruim, PNG com sobra) têm veredito correto",
+    "nenhuma dependência nova",
+    "testes dos parsers continuam verdes"
+   ],
+   "verify": [
+    "python -m unittest tests.test_imageparse tests.test_imagecheck tests.test_mediaparse"
+   ],
+   "debt": [
+    "TD-IMG-01"
+   ]
+  },
+  {
+   "id": "T21",
+   "area": "Imagens",
+   "title": "Specs oficiais de vídeo e imagem do LinkedIn em `platforms.json`, `limits` e `image-check`",
+   "tier": "S",
+   "effort": "P",
+   "wave": 1,
+   "depends_on": [
+    "T01"
+   ],
+   "scope": [
+    "data/platforms.json",
+    "scripts/adlib/imagecheck.py",
+    "scripts/adlib/cli.py"
+   ],
+   "accept": [
+    "`image-check demo-bad.mp4 --platform linkedin --asset video` (4200×400, 5 fps, 2 s) reprova com 4 erros",
+    "`limits linkedin` mostra a faixa de resolução e de razão",
+    "testes"
+   ],
+   "verify": [
+    "python -m unittest tests.test_imagecheck tests.test_data_integrity"
+   ],
+   "debt": [
+    "TD-IMG-01"
+   ]
+  },
+  {
+   "id": "T22",
+   "area": "Imagens",
+   "title": "`strip-gps` v2: PNG/WebP, HEIC com orientação e política C2PA",
+   "tier": "M",
+   "effort": "M",
+   "wave": 1,
+   "depends_on": [
+    "T20"
+   ],
+   "scope": [
+    "scripts/adlib/imagestrip.py",
+    "scripts/adlib/imagecheck.py",
+    "tests/test_imagestrip.py",
+    "references/imagens.md"
+   ],
+   "accept": [
+    "`image-check` e `strip-gps` dão o mesmo conselho",
+    "teste com PNG contendo eXIf com GPS",
+    "decisão sobre C2PA documentada em `references/imagens.md` com fonte"
+   ],
+   "verify": [
+    "python -m unittest tests.test_imagestrip"
+   ],
+   "debt": [
+    "TD-SEC-05",
+    "TD-IMG-01"
+   ]
+  },
+  {
+   "id": "T23",
+   "area": "Imagens",
+   "title": "Trava anti-fotorrealismo v2 (pessoas, equipe, retrato, \"foto minha\") em PT e EN",
+   "tier": "M",
+   "effort": "M",
+   "wave": 0,
+   "depends_on": [],
+   "scope": [
+    "data/assets.json (photoreal_guard)",
+    "scripts/adlib/imageprompt.py",
+    "tests/test_imageprompt.py"
+   ],
+   "accept": [
+    "os 7 prompts acima são bloqueados por `generate` e geram aviso em `image-prompt`",
+    "prompts de card/diagrama estilizado continuam passando (golden tests dos dois lados)",
+    "`--allow-photoreal` continua sendo o único bypass"
+   ],
+   "verify": [
+    "python -m unittest tests.test_imageprompt tests.test_cli_e2e"
+   ],
+   "debt": [
+    "TD-IMG-02"
+   ]
+  },
+  {
+   "id": "T24",
+   "area": "Imagens",
+   "title": "`image-prompt` v2: casos incoerentes e paleta da marca",
+   "tier": "M",
+   "effort": "P",
+   "wave": 1,
+   "depends_on": [
+    "T23"
+   ],
+   "scope": [
+    "scripts/adlib/imageprompt.py",
+    "data/assets.json",
+    "tests/test_imageprompt.py"
+   ],
+   "accept": [
+    "cada caso acima tem teste",
+    "alt do rascunho ≤ 120",
+    "prompt de cover sem texto é coerente"
+   ],
+   "verify": [
+    "python -m unittest tests.test_imageprompt"
+   ],
+   "debt": [
+    "TD-IMG-02"
+   ]
+  },
+  {
+   "id": "T25",
+   "area": "Imagens",
+   "title": "Gerador de `.tape` (VHS) v2",
+   "tier": "M",
+   "effort": "M",
+   "wave": 0,
+   "depends_on": [],
+   "scope": [
+    "scripts/adlib/imageprompt.py (_tape)",
+    "data/assets.json (tape)",
+    "tests/test_imageprompt.py"
+   ],
+   "accept": [
+    "`capture terminal-demo --commands 'cargo install x; x demo'` gera `.tape` com Hide/Show e pausas configuráveis",
+    "sintaxe validada contra o README do VHS (citar versão)",
+    "testes"
+   ],
+   "verify": [
+    "python -m unittest tests.test_imageprompt"
+   ],
+   "debt": [
+    "TD-IMG-03"
+   ]
+  },
+  {
+   "id": "T26",
+   "area": "Imagens",
+   "title": "Guias de captura por setor, HEIC e autoria da foto",
+   "tier": "S",
+   "effort": "P",
+   "wave": 1,
+   "depends_on": [
+    "T01"
+   ],
+   "scope": [
+    "data/assets.json (capture)",
+    "references/imagens.md",
+    "tests/test_imageprompt.py"
+   ],
+   "accept": [
+    "`capture product-screenshot` lista os campos de Pix e DSN",
+    "`capture person-photo` separa autora × terceiros e cita HEIC"
+   ],
+   "verify": [
+    "python scripts/ad.py capture product-screenshot",
+    "python -m unittest tests.test_imageprompt"
+   ],
+   "debt": [
+    "TD-IMG-04"
+   ]
+  },
+  {
+   "id": "T27",
+   "area": "Imagens",
+   "title": "Teste real de `generate` com chave válida (custo mínimo)",
+   "tier": "H",
+   "effort": "P",
+   "wave": 2,
+   "depends_on": [
+    "T24"
+   ],
+   "scope": [
+    "(nenhum arquivo; registrar resultado em docs/DEBITO_TECNICO.md)"
+   ],
+   "accept": [
+    "`--account` mostra saldo mascarado",
+    "arquivo gerado passa em `image-check --platform linkedin`",
+    "custo registrado em `usage.cost`"
+   ],
+   "verify": [
+    "python scripts/ad.py generate --account",
+    "python scripts/ad.py generate --prompt-file p.txt --platform linkedin --out out/capa.png"
+   ],
+   "debt": [
+    "TD-IMG-05"
+   ]
+  },
+  {
+   "id": "T30",
+   "area": "Segurança",
+   "title": "Detecção e máscara de segredos v3",
+   "tier": "M",
+   "effort": "M",
+   "wave": 0,
+   "depends_on": [],
+   "scope": [
+    "data/lexicon.json (secrets)",
+    "scripts/adlib/lint.py",
+    "scripts/adlib/cli.py",
+    "tests/test_lint.py"
+   ],
+   "accept": [
+    "os 6 casos acima têm teste (positivo e negativo)",
+    "a máscara nunca imprime mais de 4 caracteres do valor"
+   ],
+   "verify": [
+    "python -m unittest tests.test_lint tests.test_cli_e2e"
+   ],
+   "debt": [
+    "TD-SEC-01"
+   ]
+  },
+  {
+   "id": "T31",
+   "area": "Segurança",
+   "title": "Matriz \"nenhum comando imprime segredo\" (comando × argumento) no CI",
+   "tier": "S",
+   "effort": "P",
+   "wave": 1,
+   "depends_on": [
+    "T30"
+   ],
+   "scope": [
+    "tests/test_cli_e2e.py"
+   ],
+   "accept": [
+    "≥ 80 combinações",
+    "falha se um subcomando novo ecoar o valor"
+   ],
+   "verify": [
+    "python -m unittest tests.test_cli_e2e"
+   ],
+   "debt": [
+    "TD-SEC-01"
+   ]
+  },
+  {
+   "id": "T40",
+   "area": "Planner",
+   "title": "`where` v2: plano completo, pesos documentados e perfil que pergunta",
+   "tier": "L",
+   "effort": "G",
+   "wave": 1,
+   "depends_on": [
+    "T01"
+   ],
+   "scope": [
+    "scripts/adlib/planner.py",
+    "data/channels.json",
+    "tests/test_planner.py",
+    "SKILL.md"
+   ],
+   "accept": [
+    "os 11 itens têm teste",
+    "persona Marina (OSS BR), Carlos (SaaS B2B) e Paulo (EN global) produzem planos sem os defeitos relatados",
+    "nenhum \"/100\" sem rótulo de inferência"
+   ],
+   "verify": [
+    "python -m unittest tests.test_planner tests.test_examples",
+    "python scripts/ad.py where --profile examples/profile-b2b-saas.json"
+   ],
+   "debt": [
+    "TD-PLAN-01"
+   ]
+  },
+  {
+   "id": "T41",
+   "area": "Planner",
+   "title": "Matriz \"IA no texto\" por canal (proibida / tolerada / não verificada, com fonte e data)",
+   "tier": "M",
+   "effort": "M",
+   "wave": 3,
+   "depends_on": [
+    "T40",
+    "T54"
+   ],
+   "scope": [
+    "data/channels.json",
+    "scripts/adlib/planner.py",
+    "SKILL.md"
+   ],
+   "accept": [
+    "cada canal tem `ai_text` ∈ {proibida, tolerada, nao-verificada} com `kb` e data",
+    "`where` imprime a coluna",
+    "SKILL.md remete à coluna"
+   ],
+   "verify": [
+    "python -m unittest tests.test_planner tests.test_data_integrity"
+   ],
+   "debt": [
+    "TD-PLAN-03",
+    "TD-RES-02"
+   ]
+  },
+  {
+   "id": "T42",
+   "area": "Planner",
+   "title": "`expect` v2: orçamento, seguidores por rede e cenários de verdade",
+   "tier": "M",
+   "effort": "M",
+   "wave": 1,
+   "depends_on": [
+    "T04"
+   ],
+   "scope": [
+    "scripts/adlib/expect.py",
+    "data/benchmarks.json",
+    "tests/test_expect.py",
+    "SKILL.md"
+   ],
+   "accept": [
+    "`expect --channel linkedin-ads --budget 500` imprime cliques/leads por percentil com a fonte",
+    "cenários só quando há 3 valores distintos",
+    "rótulo de base em toda faixa"
+   ],
+   "verify": [
+    "python -m unittest tests.test_expect"
+   ],
+   "debt": [
+    "TD-EXP-01",
+    "TD-RES-05"
+   ]
+  },
+  {
+   "id": "T43",
+   "area": "Planner",
+   "title": "`limits` v2: unidades ambíguas, valores inferidos e itens faltantes",
+   "tier": "S",
+   "effort": "P",
+   "wave": 2,
+   "depends_on": [
+    "T01",
+    "T21"
+   ],
+   "scope": [
+    "scripts/adlib/cli.py",
+    "data/platforms.json"
+   ],
+   "accept": [
+    "`limits x`/`threads`/`bluesky` mostram os itens acima",
+    "`kb show med.bluesky.image` e `limits` concordam"
+   ],
+   "verify": [
+    "python scripts/ad.py limits bluesky",
+    "python -m unittest tests.test_data_integrity"
+   ],
+   "debt": [
+    "TD-IMG-01",
+    "TD-CLI-08"
+   ]
+  },
+  {
+   "id": "T44",
+   "area": "Canais",
+   "title": "Catálogo de canais v2: ecossistemas, B2B não dev, agentes de IA e Brasil",
+   "tier": "L",
+   "effort": "G",
+   "wave": 2,
+   "depends_on": [
+    "T01",
+    "T50"
+   ],
+   "scope": [
+    "data/channels.json",
+    "data/kb.json",
+    "data/sources.json",
+    "tests/test_planner.py"
+   ],
+   "accept": [
+    "≥ 12 canais novos, cada um com ≥ 1 item de kb de fonte A/B",
+    "`where` para as 3 personas inclui canais do seu ecossistema",
+    "`expect --channel google-ads` existe"
+   ],
+   "verify": [
+    "python -m unittest tests.test_data_integrity tests.test_planner"
+   ],
+   "debt": [
+    "TD-PLAN-02",
+    "TD-RES-03"
+   ]
+  },
+  {
+   "id": "T45",
+   "area": "Canais",
+   "title": "Backlog de conformidade (LGPD art. 9, legítimo interesse, ANPD/UTM, #publi, FTC/GDPR)",
+   "tier": "L",
+   "effort": "G",
+   "wave": 2,
+   "depends_on": [
+    "T01",
+    "T50"
+   ],
+   "scope": [
+    "data/kb.json",
+    "scripts/adlib/cli.py (compliance)",
+    "tests/test_cli_e2e.py"
+   ],
+   "accept": [
+    "cada tema tem item com artigo, status, fonte oficial e ressalva \"não é aconselhamento jurídico\"",
+    "`compliance --query privacidade|FTC|GDPR` devolve itens",
+    "`li.compliance.pods-automacao` aparece em `--area plataformas`"
+   ],
+   "verify": [
+    "python scripts/ad.py compliance --query privacidade",
+    "python -m unittest tests.test_cli_e2e"
+   ],
+   "debt": [
+    "TD-CLI-03",
+    "TD-RES-04"
+   ]
+  },
+  {
+   "id": "T46",
+   "area": "Canais",
+   "title": "Revisão jurídica humana dos textos de conformidade",
+   "tier": "H",
+   "effort": "M",
+   "wave": 3,
+   "depends_on": [
+    "T45"
+   ],
+   "scope": [
+    "(parecer; registrar em docs/)"
+   ],
+   "accept": [
+    "parecer anexado ou resumo em `docs/`",
+    "ajustes aplicados em kb.json"
+   ],
+   "verify": [
+    "python scripts/ad.py compliance"
+   ],
+   "debt": [
+    "TD-RES-04"
+   ]
+  },
+  {
+   "id": "T50",
+   "area": "Base de conhecimento",
+   "title": "Esquema: `supersedes`/`superseded_by`, `verification_level` e `verified_on` por item",
+   "tier": "M",
+   "effort": "M",
+   "wave": 1,
+   "depends_on": [
+    "T01"
+   ],
+   "scope": [
+    "data/kb.json",
+    "scripts/adlib/kb.py",
+    "scripts/adlib/cli.py",
+    "scripts/check_skill.py",
+    "tests/test_data_integrity.py"
+   ],
+   "accept": [
+    "campos presentes e validados",
+    "`kb stale --today 2027-06-01` lista itens por volatilidade real",
+    "itens substituídos não aparecem no topo da busca"
+   ],
+   "verify": [
+    "python -m unittest tests.test_data_integrity",
+    "python scripts/ad.py kb stale --today 2027-06-01"
+   ],
+   "debt": [
+    "TD-KB-04",
+    "TD-KB-03"
+   ]
+  },
+  {
+   "id": "T51",
+   "area": "Base de conhecimento",
+   "title": "Invariantes de evidência no `check_skill` e saneamento dos itens que as violam",
+   "tier": "S",
+   "effort": "M",
+   "wave": 2,
+   "depends_on": [
+    "T50"
+   ],
+   "scope": [
+    "scripts/check_skill.py",
+    "tests/test_data_integrity.py",
+    "data/kb.json"
+   ],
+   "accept": [
+    "`check_skill.py` falha com cada violação (teste com item sintético)",
+    "0 violações nos dados",
+    "diff dos dados listado no PR"
+   ],
+   "verify": [
+    "python scripts/check_skill.py",
+    "python -m unittest tests.test_data_integrity"
+   ],
+   "debt": [
+    "TD-KB-02"
+   ]
+  },
+  {
+   "id": "T52",
+   "area": "Base de conhecimento",
+   "title": "Resolver as contradições entre itens (com `superseded_by`)",
+   "tier": "M",
+   "effort": "M",
+   "wave": 2,
+   "depends_on": [
+    "T50"
+   ],
+   "scope": [
+    "data/kb.json",
+    "data/blueprints.json",
+    "data/channels.json"
+   ],
+   "accept": [
+    "cada par resolvido: um item `superseded_by` o outro ou ambos reescritos com a ressalva",
+    "citação do r/webdev vira item de kb",
+    "`kb search 360Brew` não devolve itens obsoletos no topo"
+   ],
+   "verify": [
+    "python -m unittest tests.test_data_integrity",
+    "python scripts/ad.py kb search 360brew"
+   ],
+   "debt": [
+    "TD-KB-03"
+   ]
+  },
+  {
+   "id": "T53",
+   "area": "Base de conhecimento",
+   "title": "Verificação adversarial, rodada 2: itens `oficial`/`codigo-aberto`/`estudo-*` ainda não verificados",
+   "tier": "S",
+   "effort": "G",
+   "wave": 3,
+   "depends_on": [
+    "T50",
+    "T51"
+   ],
+   "scope": [
+    "docs/pesquisa/verificacao-adversarial.json",
+    "data/kb.json"
+   ],
+   "accept": [
+    "≥ 300 itens novos com ≥ 3 verificações cada, registrados no JSON consolidado",
+    "todas as parciais/refutadas corrigidas em kb.json com `verified_on` novo",
+    "relatório de saldo (confirmadas/parciais/refutadas)"
+   ],
+   "verify": [
+    "python scripts/check_skill.py",
+    "python -m unittest tests.test_data_integrity"
+   ],
+   "debt": [
+    "TD-KB-05"
+   ]
+  },
+  {
+   "id": "T54",
+   "area": "Base de conhecimento",
+   "title": "Fontes críticas lidas por rotas alternativas (HN, Reddit, LinkedIn 12/03/2026, X Help, Product Hunt)",
+   "tier": "M",
+   "effort": "M",
+   "wave": 2,
+   "depends_on": [
+    "T50"
+   ],
+   "scope": [
+    "data/kb.json",
+    "data/sources.json"
+   ],
+   "accept": [
+    "≥ 8 itens saem de `nao-verificavel`/`parcial` ou ganham o motivo exato",
+    "citações literais ≤ 200 caracteres no campo `caveat`"
+   ],
+   "verify": [
+    "python -m unittest tests.test_data_integrity"
+   ],
+   "debt": [
+    "TD-KB-01",
+    "TD-KB-07",
+    "TD-RES-02"
+   ]
+  },
+  {
+   "id": "T55",
+   "area": "Base de conhecimento",
+   "title": "Amostragem de cobertura do manual de origem",
+   "tier": "S",
+   "effort": "M",
+   "wave": 1,
+   "depends_on": [
+    "T01"
+   ],
+   "scope": [
+    "data/coverage.json",
+    "docs/pesquisa/"
+   ],
+   "accept": [
+    "relatório com as 11 linhas, veredito e correção",
+    "0 falsas coberturas restantes na amostra"
+   ],
+   "verify": [
+    "python scripts/check_skill.py"
+   ],
+   "debt": [
+    "TD-KB-08"
+   ]
+  },
+  {
+   "id": "T60",
+   "area": "Pesquisa",
+   "title": "Reconciliar o dossiê com a base e a matriz de verificação",
+   "tier": "M",
+   "effort": "M",
+   "wave": 3,
+   "depends_on": [
+    "T52",
+    "T54"
+   ],
+   "scope": [
+    "docs/pesquisa/dossie.md"
+   ],
+   "accept": [
+    "`tavily.py research lint --deep-research` sem erros",
+    "nenhuma afirmação do nó contradiz `kb show`",
+    "critérios do brief marcados só quando satisfeitos"
+   ],
+   "verify": [
+    "python 'C:\\Users\\kluse\\.dsh\\skills\\tavily-agent-skill\\scripts\\tavily.py' research lint --deep-research docs/pesquisa/dossie.md"
+   ],
+   "debt": [
+    "TD-RES-01"
+   ]
+  },
+  {
+   "id": "T61",
+   "area": "Pesquisa",
+   "title": "Rodada 5 da pesquisa: lacunas de prioridade alta do crítico",
+   "tier": "L",
+   "effort": "G",
+   "wave": 3,
+   "depends_on": [
+    "T54",
+    "T44"
+   ],
+   "scope": [
+    "docs/pesquisa/",
+    "data/kb.json"
+   ],
+   "accept": [
+    "cada lacuna alta fechada, ou marcada `inatingivel` com onde se procurou",
+    "kb.json atualizado e verificado (≥ 2 verificadores)",
+    "novo estado do dossiê"
+   ],
+   "verify": [
+    "python scripts/check_skill.py"
+   ],
+   "debt": [
+    "TD-RES-02",
+    "TD-RES-03",
+    "TD-RES-05"
+   ]
+  },
+  {
+   "id": "T62",
+   "area": "Pesquisa",
+   "title": "Crítico independente completo e fechamento do dossiê",
+   "tier": "M",
+   "effort": "M",
+   "wave": 4,
+   "depends_on": [
+    "T60",
+    "T61"
+   ],
+   "scope": [
+    "docs/pesquisa/"
+   ],
+   "accept": [
+    "`critico-a.json` e `critico-b.json` completos",
+    "veredito `pronto` ou lacunas registradas como `inatingivel` com justificativa"
+   ],
+   "verify": [
+    "python 'C:\\Users\\kluse\\.dsh\\skills\\tavily-agent-skill\\scripts\\tavily.py' research lint --deep-research docs/pesquisa/dossie.md"
+   ],
+   "debt": [
+    "TD-RES-01"
+   ]
+  },
+  {
+   "id": "T70",
+   "area": "Docs",
+   "title": "Exemplos independentes das personas de teste",
+   "tier": "S",
+   "effort": "P",
+   "wave": 0,
+   "depends_on": [],
+   "scope": [
+    "examples/",
+    "tests/test_examples.py",
+    "assets/profile.example.json"
+   ],
+   "accept": [
+    "perfis novos com plano sensato nos testes",
+    "`show-hn-title.txt` removido ou marcado como exemplo de formato"
+   ],
+   "verify": [
+    "python -m unittest tests.test_examples"
+   ],
+   "debt": [
+    "TD-DOC-03"
+   ]
+  },
+  {
+   "id": "T71",
+   "area": "Docs",
+   "title": "Saída e regras em inglês (`--output-lang en`)",
+   "tier": "M",
+   "effort": "G",
+   "wave": 1,
+   "depends_on": [
+    "T10"
+   ],
+   "scope": [
+    "scripts/adlib/*.py",
+    "data/lexicon.json",
+    "SKILL.md"
+   ],
+   "accept": [
+    "`lint --output-lang en` imprime mensagens em inglês",
+    "nenhuma regra de léxico PT é aplicada a texto EN",
+    "testes PT e EN"
+   ],
+   "verify": [
+    "python -m unittest tests.test_lint tests.test_cli_e2e"
+   ],
+   "debt": [
+    "TD-I18N-01"
+   ]
+  },
+  {
+   "id": "T72",
+   "area": "Docs",
+   "title": "`docs/ARQUITETURA.md` e `docs/COMO-VERIFICAR.md`",
+   "tier": "S",
+   "effort": "M",
+   "wave": 1,
+   "depends_on": [
+    "T01"
+   ],
+   "scope": [
+    "docs/"
+   ],
+   "accept": [
+    "um colaborador novo adiciona uma regra de lint seguindo só o documento",
+    "o protocolo de verificação é executável sem contexto adicional"
+   ],
+   "verify": [
+    "python scripts/check_skill.py"
+   ],
+   "debt": [
+    "TD-DOC-02"
+   ]
+  },
+  {
+   "id": "T73",
+   "area": "Docs",
+   "title": "SKILL.md: manutenção contínua e leitura de chaves",
+   "tier": "S",
+   "effort": "P",
+   "wave": 1,
+   "depends_on": [
+    "T11"
+   ],
+   "scope": [
+    "SKILL.md",
+    "references/*.md"
+   ],
+   "accept": [
+    "`check_skill.py` PASS",
+    "lista de limitações coerente com o código"
+   ],
+   "verify": [
+    "python scripts/check_skill.py"
+   ],
+   "debt": [
+    "TD-DOC-04"
+   ]
+  },
+  {
+   "id": "T80",
+   "area": "CI e release",
+   "title": "Confirmar CI verde no GitHub e corrigir compatibilidade com Python 3.10",
+   "tier": "S",
+   "effort": "P",
+   "wave": 0,
+   "depends_on": [],
+   "scope": [
+    ".github/workflows/ci.yml",
+    "scripts/",
+    "tests/"
+   ],
+   "accept": [
+    "4/4 combinações verdes",
+    "`build` e `CodeQL` passam em um PR de teste"
+   ],
+   "verify": [
+    "gh run list --repo frederico-kluser/ad-agent-skill --limit 5"
+   ],
+   "debt": [
+    "TD-CI-01"
+   ]
+  },
+  {
+   "id": "T81",
+   "area": "CI e release",
+   "title": "Matriz de versões e tempo da suíte",
+   "tier": "S",
+   "effort": "P",
+   "wave": 1,
+   "depends_on": [
+    "T80"
+   ],
+   "scope": [
+    ".github/workflows/ci.yml",
+    "tests/"
+   ],
+   "accept": [
+    "suíte < 30 s em cada job",
+    "matriz estável por 3 execuções seguidas"
+   ],
+   "verify": [
+    "python -m unittest discover -s tests"
+   ],
+   "debt": [
+    "TD-CI-02"
+   ]
+  },
+  {
+   "id": "T82",
+   "area": "CI e release",
+   "title": "Validar release-please, rulesets, push protection e Scorecard",
+   "tier": "S",
+   "effort": "M",
+   "wave": 1,
+   "depends_on": [
+    "T80"
+   ],
+   "scope": [
+    ".github/",
+    "release-please-config.json",
+    ".release-please-manifest.json"
+   ],
+   "accept": [
+    "`oss-doctor.sh` sem `[FALTA]`",
+    "PR de release criado e integrável",
+    "pontuação do Scorecard registrada"
+   ],
+   "verify": [
+    "bash ~/.dsh/skills/opensource-project/scripts/oss-doctor.sh"
+   ],
+   "debt": [
+    "TD-CI-03",
+    "TD-CI-04"
+   ]
+  },
+  {
+   "id": "T83",
+   "area": "CI e release",
+   "title": "Instalação nas raízes de skills (Claude Code, Codex, DSH, OpenCode)",
+   "tier": "S",
+   "effort": "P",
+   "wave": 1,
+   "depends_on": [
+    "T80"
+   ],
+   "scope": [
+    "scripts/install.py",
+    "README.md"
+   ],
+   "accept": [
+    "4 raízes testadas (ou simuladas)",
+    "instruções de atualização no README"
+   ],
+   "verify": [
+    "python scripts/install.py --root <raiz> --dry-run"
+   ],
+   "debt": [
+    "TD-DOC-05"
+   ]
+  },
+  {
+   "id": "T84",
+   "area": "CI e release",
+   "title": "Repositório: Discussions, tópicos, About, homepage e política de idioma",
+   "tier": "H",
+   "effort": "P",
+   "wave": 2,
+   "depends_on": [
+    "T82"
+   ],
+   "scope": [
+    "(configurações do GitHub)"
+   ],
+   "accept": [
+    "itens configurados",
+    "decisão registrada no CONTRIBUTING"
+   ],
+   "verify": [
+    "gh repo view frederico-kluser/ad-agent-skill --json repositoryTopics,hasDiscussionsEnabled"
+   ],
+   "debt": [
+    "TD-GOV-01"
+   ]
+  }
+ ],
+ "divida": [
+  {
+   "id": "TD-SEC-01",
+   "area": "Segurança",
+   "severidade": "alta",
+   "titulo": "Detecção/máscara de segredos incompleta (v1 cobre os formatos comuns, não os exóticos)",
+   "evidencia": "dividido em 2 linhas, zero-width, `%2D`, prefixo colado, hex de 48 sem prefixo, placeholder `sk-or-v1-xxxx` marcado como segredo (sim-paulo)",
+   "tarefas": [
+    "T30",
+    "T31"
+   ]
+  },
+  {
+   "id": "TD-SEC-04",
+   "area": "Segurança",
+   "severidade": "alta",
+   "titulo": "`image-check` não inspeciona pixels: CPF, chave Pix, DSN e nomes desenhados no print passam como APROVADO",
+   "evidencia": "print com CPF/chave Pix → `APROVADO (0 erros · 0 avisos)` (sim-carlos)",
+   "tarefas": [
+    "T20",
+    "T26"
+   ]
+  },
+  {
+   "id": "TD-SEC-05",
+   "area": "Segurança",
+   "severidade": "media",
+   "titulo": "Limpeza de EXIF pode apagar credenciais de conteúdo (C2PA); `strip-gps` só aceita JPEG",
+   "evidencia": "`image-check x.png` manda rodar `strip-gps`; `strip-gps x.png` → `Erro: o arquivo não é um JPEG`",
+   "tarefas": [
+    "T22"
+   ]
+  },
+  {
+   "id": "TD-LINT-02",
+   "area": "Linter",
+   "severidade": "media",
+   "titulo": "`--kind thread`: sem contagem nativa por post na saída; separadores não documentados",
+   "evidencia": "`lint x.txt --platform x --kind thread` (SKILL promete contagem em cada uma)",
+   "tarefas": [
+    "T11"
+   ]
+  },
+  {
+   "id": "TD-LINT-03",
+   "area": "Linter",
+   "severidade": "media",
+   "titulo": "Regras medidas no LinkedIn (Flypost/AuthoredUp) aplicadas a todas as redes",
+   "evidencia": "tweet de fecho em pergunta → `hook.question` \"caíram ~17% no LinkedIn\"; checklist #1 `[ok]` em X/Bluesky/Threads",
+   "tarefas": [
+    "T10"
+   ]
+  },
+  {
+   "id": "TD-LINT-04",
+   "area": "Linter",
+   "severidade": "media",
+   "titulo": "`hook.question` dispara em comentário de HN que termina em pergunta (fecho recomendado pelo próprio molde)",
+   "evidencia": "sim-marina M9",
+   "tarefas": [
+    "T10"
+   ]
+  },
+  {
+   "id": "TD-LINT-05",
+   "area": "Linter",
+   "severidade": "media",
+   "titulo": "Blueprints: regex sem `\\b`, benchmark exige p50/p99 com n=3, falta molde de case de cliente",
+   "evidencia": "`lint --text \"Fase 5 da base de classe.\" --blueprint saveable` → APROVADO",
+   "tarefas": [
+    "T12"
+   ]
+  },
+  {
+   "id": "TD-LINT-06",
+   "area": "Linter",
+   "severidade": "media",
+   "titulo": "\"APROVADO\" sugere promessa de passar detector; checklist #3 \"Filtro anti-IA\"",
+   "evidencia": "texto da Dani parafraseado → APROVADO 0/0/0 (sim-dani P3)",
+   "tarefas": [
+    "T13"
+   ]
+  },
+  {
+   "id": "TD-LINT-08",
+   "area": "Linter",
+   "severidade": "baixa",
+   "titulo": "`ai.accumulation` cita estudos em inglês sem ressalva; `ai.negative_parallelism`/`ai.dramatic_closer` sem a nota \"adaptado do EN\"",
+   "evidencia": "sim-dani P3",
+   "tarefas": [
+    "T13"
+   ]
+  },
+  {
+   "id": "TD-LINT-10",
+   "area": "Linter",
+   "severidade": "baixa",
+   "titulo": "HN: 🚀, \"Check it out!\" e \"paradigm shift\" não sinalizados; limite de 80 caracteres rotulado oficial no lint e \"baixa\" na base",
+   "evidencia": "sim-marina M2, sim-paulo",
+   "tarefas": [
+    "T13"
+   ]
+  },
+  {
+   "id": "TD-PLAN-01",
+   "area": "Planner",
+   "severidade": "alta",
+   "titulo": "`where` v2: plano corta em 5, ordem e `launch_order` discordam, `docs-site` vira PRINCIPAL, limiares sem fonte, `avoid_when`/`pros` ocultos, orçamento só zero × não zero, \"/100\" parece medição",
+   "evidencia": "sim-marina M3, sim-carlos 5–6, sim-paulo",
+   "tarefas": [
+    "T40"
+   ]
+  },
+  {
+   "id": "TD-PLAN-02",
+   "area": "Planner",
+   "severidade": "alta",
+   "titulo": "Catálogo voltado a devs: faltam r/rust, This Week in Rust, Postgres Weekly, crates.io, comunidades de agentes de IA, Google Ads/newsletters/parcerias para B2B não dev, canais BR",
+   "evidencia": "`grep crates.io|cargo install` → 0 ocorrências; `expect --channel google-ads` → \"campanha desconhecida\"",
+   "tarefas": [
+    "T44"
+   ]
+  },
+  {
+   "id": "TD-PLAN-03",
+   "area": "Planner",
+   "severidade": "media",
+   "titulo": "Sem matriz de \"IA no texto\" por canal (crítico, lacuna alta)",
+   "evidencia": "docs/pesquisa/critico-b.json",
+   "tarefas": [
+    "T41"
+   ]
+  },
+  {
+   "id": "TD-EXP-01",
+   "area": "Expect",
+   "severidade": "alta",
+   "titulo": "`expect` v2: sem `--budget`, `--followers` global, cenários prometidos pela SKILL não impressos, CPL do LinkedIn mais otimista que a base",
+   "evidencia": "`expect --channel linkedin-ads --budget 500` → \"unrecognized arguments\"; imprime \"US$ 75–300\" × kb mediana 376",
+   "tarefas": [
+    "T42"
+   ]
+  },
+  {
+   "id": "TD-IMG-01",
+   "area": "Imagens",
+   "severidade": "alta",
+   "titulo": "`image-check`: HEIC aprovado como MP4, EXIF Orientation ignorada, PDF aprovado em redes sem spec, PNG corrompido/aCropalypse aprovado, vídeo fora da spec aprovado, `limits` omite specs que o kb tem",
+   "evidencia": "sim-carlos 3/11, sim-paulo, sim-marina M5–M6",
+   "tarefas": [
+    "T20",
+    "T21",
+    "T22",
+    "T43"
+   ]
+  },
+  {
+   "id": "TD-IMG-02",
+   "area": "Imagens",
+   "severidade": "alta",
+   "titulo": "Trava anti-fotorrealismo é regex; `image-prompt` ecoa o pedido como headline/alt e não avisa; casos incoerentes de prompt",
+   "evidencia": "7 prompts de \"foto minha/equipe feliz\" passam com exit 0 (sim-dani P1)",
+   "tarefas": [
+    "T23",
+    "T24"
+   ]
+  },
+  {
+   "id": "TD-IMG-03",
+   "area": "Imagens",
+   "severidade": "media",
+   "titulo": "`.tape` com `Sleep 2s` fixo, sem Hide/Wait; tamanho incompatível com a saída",
+   "evidencia": "`capture terminal-demo --commands 'cargo install pgcrate; pgcrate demo'` (sim-marina M5)",
+   "tarefas": [
+    "T25"
+   ]
+  },
+  {
+   "id": "TD-IMG-04",
+   "area": "Imagens",
+   "severidade": "media",
+   "titulo": "Guias de captura sem Pix/DSN, HEIC, autoria da foto",
+   "evidencia": "sim-carlos 14",
+   "tarefas": [
+    "T26"
+   ]
+  },
+  {
+   "id": "TD-IMG-05",
+   "area": "Imagens",
+   "severidade": "media",
+   "titulo": "`generate` real nunca exercitado (chave de teste devolveu 401)",
+   "evidencia": "`ad.py generate --account` → \"chave OpenRouter inválida ou ausente\"",
+   "tarefas": [
+    "T27"
+   ]
+  },
+  {
+   "id": "TD-CLI-01",
+   "area": "CLI",
+   "severidade": "media",
+   "titulo": "Números em formato brasileiro",
+   "evidencia": "`--followers linkedin=3.200` → 3; `--ctr 1%` → argparse cru",
+   "tarefas": [
+    "T04"
+   ]
+  },
+  {
+   "id": "TD-CLI-02",
+   "area": "CLI",
+   "severidade": "alta",
+   "titulo": "`kb search`: tokens de 1 letra descartados, sem sinônimos PT/EN, empate por id, limite 6 sem \"N de M\", `manual_verdict` só em JSON",
+   "evidencia": "`kb search \"X\"` → \"consulta vazia\"; \"salvar vale 5 vezes curtida\" não acha `li.rank.save-5x-like` (sim-dani P6)",
+   "tarefas": [
+    "T10",
+    "T50"
+   ]
+  },
+  {
+   "id": "TD-CLI-03",
+   "area": "CLI",
+   "severidade": "media",
+   "titulo": "`compliance --query` sem resultado imprime só o cabeçalho; temas não cobertos sem aviso",
+   "evidencia": "`compliance --query privacidade|FTC|GDPR`",
+   "tarefas": [
+    "T45"
+   ]
+  },
+  {
+   "id": "TD-CLI-06",
+   "area": "CLI",
+   "severidade": "media",
+   "titulo": "Entrada UTF-16/cp1252 vira lixo e passa",
+   "evidencia": "arquivo do PowerShell 5.1 (`>`)",
+   "tarefas": [
+    "T05"
+   ]
+  },
+  {
+   "id": "TD-CLI-07",
+   "area": "CLI",
+   "severidade": "baixa",
+   "titulo": "Cosméticos de mensagem e checklist",
+   "evidencia": "ver T03",
+   "tarefas": [
+    "T03"
+   ]
+  },
+  {
+   "id": "TD-CLI-08",
+   "area": "CLI",
+   "severidade": "baixa",
+   "titulo": "`limits` transforma unidade ambígua em exata e omite itens do kb",
+   "evidencia": "X \"5 MB\" → 5242880 B",
+   "tarefas": [
+    "T43"
+   ]
+  },
+  {
+   "id": "TD-KB-01",
+   "area": "Base de conhecimento",
+   "severidade": "alta",
+   "titulo": "162 itens `nao-verificavel`, 351 `parcial`; leitura bloqueada (HN, Reddit, X, LinkedIn, Product Hunt)",
+   "evidencia": "`ad.py kb list --confidence muito-baixa`",
+   "tarefas": [
+    "T54",
+    "T61"
+   ]
+  },
+  {
+   "id": "TD-KB-02",
+   "area": "Base de conhecimento",
+   "severidade": "alta",
+   "titulo": "Rótulos inflam a evidência: 74 itens oficial/código-aberto sem fonte A, 27 `alta` sem fonte A, 11 só com fonte D, 122 sem fonte",
+   "evidencia": "sim-dani P8, sim-paulo",
+   "tarefas": [
+    "T51"
+   ]
+  },
+  {
+   "id": "TD-KB-03",
+   "area": "Base de conhecimento",
+   "severidade": "alta",
+   "titulo": "Itens que se contradizem, sem `superseded_by`",
+   "evidencia": "ver T52",
+   "tarefas": [
+    "T50",
+    "T52"
+   ]
+  },
+  {
+   "id": "TD-KB-04",
+   "area": "Base de conhecimento",
+   "severidade": "media",
+   "titulo": "`verified_on` idêntico (2026-12-03) em todos os itens; 645/671 fontes lidas só por trechos",
+   "evidencia": "`kb stale` e `doctor` nunca disparam",
+   "tarefas": [
+    "T50"
+   ]
+  },
+  {
+   "id": "TD-KB-05",
+   "area": "Base de conhecimento",
+   "severidade": "media",
+   "titulo": "~1.050 itens sem verificação adversarial (opinião, estimativa, extensão e itens fora das 184 centrais)",
+   "evidencia": "docs/pesquisa/verificacao-adversarial.json",
+   "tarefas": [
+    "T53"
+   ]
+  },
+  {
+   "id": "TD-KB-07",
+   "area": "Base de conhecimento",
+   "severidade": "media",
+   "titulo": "Reddit/X/Product Hunt bloqueiam leitura automática (403/JS)",
+   "evidencia": "verificadores V07, V13, V22 usaram Tavily/snapshots",
+   "tarefas": [
+    "T54"
+   ]
+  },
+  {
+   "id": "TD-KB-08",
+   "area": "Base de conhecimento",
+   "severidade": "baixa",
+   "titulo": "Cobertura do manual ligada por curadores, sem amostragem independente",
+   "evidencia": "`coverage.json`",
+   "tarefas": [
+    "T55"
+   ]
+  },
+  {
+   "id": "TD-KB-10",
+   "area": "Base de conhecimento",
+   "severidade": "media",
+   "titulo": "Geradores da base fora do repositório (caminhos absolutos)",
+   "evidencia": "`C:\\Users\\kluse\\Agent-Skills\\.research\\ad-agent-skill\\gen`",
+   "tarefas": [
+    "T01"
+   ]
+  },
+  {
+   "id": "TD-RES-01",
+   "area": "Pesquisa",
+   "severidade": "media",
+   "titulo": "Dossiê `em-curso`: crítico incompleto (2 tentativas estouraram contexto), nós anteriores às correções, critérios do brief reabertos",
+   "evidencia": "docs/pesquisa/dossie.md",
+   "tarefas": [
+    "T60",
+    "T62"
+   ]
+  },
+  {
+   "id": "TD-RES-02",
+   "area": "Pesquisa",
+   "severidade": "alta",
+   "titulo": "Texto exato/datado e escopo da regra do HN sobre IA não lido integralmente na página viva",
+   "evidencia": "critico-b lacuna 1",
+   "tarefas": [
+    "T41",
+    "T54",
+    "T61"
+   ]
+  },
+  {
+   "id": "TD-RES-03",
+   "area": "Pesquisa",
+   "severidade": "alta",
+   "titulo": "Brasil: regras completas de r/brdev/TabNews, comunidades, newsletters e eventos; números globais/US$",
+   "evidencia": "critico-b lacuna 3",
+   "tarefas": [
+    "T44",
+    "T61"
+   ]
+  },
+  {
+   "id": "TD-RES-04",
+   "area": "Pesquisa",
+   "severidade": "media",
+   "titulo": "Conformidade: LGPD art. 9, legítimo interesse, ANPD/UTM, #publi do próprio projeto, FTC/GDPR, direito autoral de foto",
+   "evidencia": "`compliance` (itens \"não lido\")",
+   "tarefas": [
+    "T45",
+    "T46"
+   ]
+  },
+  {
+   "id": "TD-RES-05",
+   "area": "Pesquisa",
+   "severidade": "alta",
+   "titulo": "Expectativas só para HN e Product Hunt; sem taxa-base/viés de sobrevivência; números de fornecedores não validados para PT-BR",
+   "evidencia": "critico-b lacunas 4, 5, 7",
+   "tarefas": [
+    "T42",
+    "T61"
+   ]
+  },
+  {
+   "id": "TD-DOC-01",
+   "area": "Docs",
+   "severidade": "baixa",
+   "titulo": "Números digitados no README podem divergir dos dados",
+   "evidencia": "já divergiu uma vez (1.175 × 1.242)",
+   "tarefas": [
+    "T02"
+   ]
+  },
+  {
+   "id": "TD-DOC-02",
+   "area": "Docs",
+   "severidade": "media",
+   "titulo": "Falta arquitetura e protocolo de verificação documentados",
+   "evidencia": "—",
+   "tarefas": [
+    "T72"
+   ]
+  },
+  {
+   "id": "TD-DOC-03",
+   "area": "Docs",
+   "severidade": "baixa",
+   "titulo": "Exemplos idênticos às personas de teste; `show-hn-title.txt` é um título pronto",
+   "evidencia": "sim-marina M10",
+   "tarefas": [
+    "T70"
+   ]
+  },
+  {
+   "id": "TD-DOC-04",
+   "area": "Docs",
+   "severidade": "baixa",
+   "titulo": "SKILL.md não menciona `./.env` e `~/.secrets`",
+   "evidencia": "sim-marina B5",
+   "tarefas": [
+    "T73"
+   ]
+  },
+  {
+   "id": "TD-DOC-05",
+   "area": "Docs",
+   "severidade": "baixa",
+   "titulo": "Instalação em outras raízes de skills não testada",
+   "evidencia": "—",
+   "tarefas": [
+    "T83"
+   ]
+  },
+  {
+   "id": "TD-I18N-01",
+   "area": "Idioma",
+   "severidade": "media",
+   "titulo": "Saída e léxico só em português; `lint` assume LinkedIn",
+   "evidencia": "sim-paulo",
+   "tarefas": [
+    "T71"
+   ]
+  },
+  {
+   "id": "TD-CI-01",
+   "area": "CI e release",
+   "severidade": "alta",
+   "titulo": "CI nunca rodou no GitHub antes da publicação; Python 3.10 não testado localmente",
+   "evidencia": "—",
+   "tarefas": [
+    "T80"
+   ]
+  },
+  {
+   "id": "TD-CI-02",
+   "area": "CI e release",
+   "severidade": "baixa",
+   "titulo": "Suíte de ~20 s; sem matriz 3.11/3.13/macOS",
+   "evidencia": "—",
+   "tarefas": [
+    "T81"
+   ]
+  },
+  {
+   "id": "TD-CI-03",
+   "area": "CI e release",
+   "severidade": "media",
+   "titulo": "release-please: GITHUB_TOKEN não dispara CI no PR de release",
+   "evidencia": "comentário do workflow",
+   "tarefas": [
+    "T82"
+   ]
+  },
+  {
+   "id": "TD-CI-04",
+   "area": "CI e release",
+   "severidade": "baixa",
+   "titulo": "Pontuação do Scorecard desconhecida; checks obrigatórios `build`/`CodeQL`",
+   "evidencia": "—",
+   "tarefas": [
+    "T82"
+   ]
+  },
+  {
+   "id": "TD-GOV-01",
+   "area": "CI e release",
+   "severidade": "baixa",
+   "titulo": "Discussions/tópicos/About/idioma dos issues",
+   "evidencia": "—",
+   "tarefas": [
+    "T84"
+   ]
+  }
+ ]
+}

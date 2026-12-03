@@ -1,0 +1,217 @@
+#!/usr/bin/env python3
+"""Verificações offline do pacote da skill (não é um validador YAML/spec genérico).
+
+Confere: arquivos obrigatórios, frontmatter do SKILL.md, JSON/Python válidos, links internos, formato (BOM, espaços no fim),
+workflows (permissions + actions fixadas por SHA), integridade dos dados (fontes citadas existem; cobertura do manual de origem),
+ausência de segredos e de imports de rede fora do módulo permitido. Uso: python scripts/check_skill.py"""
+
+from __future__ import annotations
+
+import ast
+import json
+import re
+import sys
+from pathlib import Path
+from urllib.parse import unquote, urlsplit
+
+ROOT = Path(__file__).resolve().parent.parent
+NAME = "ad-agent-skill"
+
+REQUIRED = (
+    "SKILL.md", "README.md", "LICENSE", "CHANGELOG.md", "CONTRIBUTING.md", "SECURITY.md",
+    "scripts/ad.py", "scripts/install.py", "scripts/check_skill.py",
+    "scripts/adlib/cli.py", "scripts/adlib/lint.py", "scripts/adlib/textutil.py", "scripts/adlib/kb.py", "scripts/adlib/planner.py",
+    "scripts/adlib/expect.py", "scripts/adlib/imageprompt.py", "scripts/adlib/imagecheck.py", "scripts/adlib/imageparse.py",
+    "scripts/adlib/mediaparse.py", "scripts/adlib/imagestrip.py", "scripts/adlib/openrouter.py",
+    "data/platforms.json", "data/lexicon.json", "data/lint_config.json", "data/kb.json", "data/sources.json", "data/coverage.json",
+    "data/blueprints.json", "data/channels.json", "data/benchmarks.json", "data/assets.json", "data/checklist.json",
+    "assets/profile.example.json",
+)
+ALLOWED_FRONTMATTER = {"name", "description", "license", "compatibility"}
+NETWORK_MODULES = {"socket", "http", "requests", "ftplib", "smtplib", "ssl", "urllib.request", "urllib.error"}
+NETWORK_ALLOWED_IN = {"scripts/adlib/openrouter.py"}
+EXEC_MODULES = {"subprocess", "ctypes", "pty"}
+SECRET_PATTERNS = (
+    re.compile(r"sk-or-v1-[0-9a-f]{24,}"),
+    re.compile(r"tvly-[A-Za-z0-9]{20,}"),
+    re.compile(r"gh[pousr]_[A-Za-z0-9]{30,}"),
+    re.compile(r"github_pat_[A-Za-z0-9_]{30,}"),
+    re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----"),
+)
+TEXT_SUFFIXES = {".md", ".py", ".json", ".yml", ".yaml", ".txt", ".tape", ".toml"}
+
+
+def check_frontmatter(root: Path, errors: list[str]) -> None:
+    skill = (root / "SKILL.md").read_text(encoding="utf-8")
+    lines = skill.splitlines()
+    if not lines or lines[0] != "---" or "---" not in lines[1:]:
+        errors.append("SKILL.md precisa de frontmatter YAML delimitado")
+        return
+    end = lines.index("---", 1)
+    fields: dict[str, str] = {}
+    for line in lines[1:end]:
+        key, sep, value = line.partition(":")
+        if not sep or key in fields:
+            errors.append("frontmatter deve usar chaves únicas e valores escalares em uma linha")
+            continue
+        fields[key] = value.strip()
+    if fields.get("name") != NAME or root.name != NAME:
+        errors.append(f"name/pasta devem ser '{NAME}' (name={fields.get('name')!r}, pasta={root.name!r})")
+    if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", fields.get("name", "")) or len(fields.get("name", "")) > 64:
+        errors.append("name fora do padrão (minúsculas, números e hífens; até 64)")
+    if not 1 <= len(fields.get("description", "")) <= 1024:
+        errors.append("description deve conter de 1 a 1024 caracteres")
+    if len(fields.get("compatibility", "")) > 500:
+        errors.append("compatibility ultrapassa 500 caracteres")
+    if set(fields) - ALLOWED_FRONTMATTER:
+        errors.append(f"frontmatter com campo não previsto: {sorted(set(fields) - ALLOWED_FRONTMATTER)}")
+    if len(lines[end + 1:]) >= 500:
+        errors.append("corpo da skill excede o orçamento de 499 linhas (mova detalhes para references/)")
+
+
+def check_files(root: Path, errors: list[str]) -> None:
+    for path in sorted(root.rglob("*")):
+        if not path.is_file() or ".git" in path.parts or "__pycache__" in path.parts or "out" in path.parts[:1]:
+            continue
+        if path.suffix not in TEXT_SUFFIXES:
+            continue
+        relative = path.relative_to(root).as_posix()
+        text = path.read_text(encoding="utf-8")
+        if text.startswith("\ufeff"):
+            errors.append(f"UTF-8 BOM não permitido: {relative}")
+        if path.suffix in {".md", ".py", ".yml", ".yaml", ".tape"}:
+            for index, line in enumerate(text.splitlines(), 1):
+                if line.rstrip() != line:
+                    errors.append(f"espaço no fim da linha: {relative}:{index}")
+                    break
+        for pat in SECRET_PATTERNS:
+            if pat.search(text):
+                errors.append(f"possível segredo em {relative}")
+        if path.suffix == ".json":
+            try:
+                json.loads(text)
+            except ValueError as exc:
+                errors.append(f"JSON inválido: {relative}: {exc}")
+        if path.suffix == ".py":
+            try:
+                tree = ast.parse(text, filename=relative)
+            except SyntaxError as exc:
+                errors.append(f"Python inválido: {relative}: {exc}")
+                continue
+            if relative.startswith("scripts/"):
+                for node in ast.walk(tree):
+                    if isinstance(node, ast.Import):
+                        mods = [a.name for a in node.names]
+                    elif isinstance(node, ast.ImportFrom):
+                        base = node.module or ""
+                        mods = [base] + [f"{base}.{a.name}" for a in node.names] if not node.level else []
+                    else:
+                        continue
+                    tops = {m.split(".")[0] for m in mods}
+                    if EXEC_MODULES.intersection(tops):
+                        errors.append(f"import de execução proibido em {relative}: {sorted(EXEC_MODULES.intersection(tops))}")
+                    bad_net = sorted(m for m in mods if m in NETWORK_MODULES or m.split(".")[0] in NETWORK_MODULES)
+                    if bad_net and relative not in NETWORK_ALLOWED_IN:
+                        errors.append(f"import de rede fora de openrouter.py: {relative}: {bad_net}")
+        if path.suffix == ".md":
+            for match in re.finditer(r"\[[^\]\n]*\]\((?:<([^>]+)>|([^)\s]+))\)", text):
+                target = match.group(1) or match.group(2)
+                if urlsplit(target).scheme or target.startswith("#"):
+                    continue
+                local = unquote(target.split("#", 1)[0])
+                if local and not (path.parent / local).exists():
+                    errors.append(f"link interno inexistente: {relative} -> {local}")
+        if relative.startswith(".github/workflows/"):
+            if not re.search(r"^permissions:", text, re.M):
+                errors.append(f"workflow sem permissions: {relative}")
+            for match in re.finditer(r"uses:\s*([^\s#]+)", text):
+                if not re.fullmatch(r"[\w.-]+/[\w./-]+@[a-f0-9]{40}", match.group(1)):
+                    errors.append(f"action sem SHA: {relative}: {match.group(1)}")
+
+
+def check_data(root: Path, errors: list[str]) -> None:
+    def load(name: str):
+        return json.loads((root / "data" / f"{name}.json").read_text(encoding="utf-8"))
+
+    try:
+        sources = load("sources")["sources"]
+        kb = load("kb")["items"]
+        cov = load("coverage")
+        plats = load("platforms")["platforms"]
+        lex = load("lexicon")
+        chan = load("channels")
+        bench = load("benchmarks")
+        bps = load("blueprints")["blueprints"]
+    except (OSError, ValueError, KeyError) as exc:
+        errors.append(f"dados ilegíveis: {exc}")
+        return
+    ids = [i["id"] for i in kb]
+    if len(ids) != len(set(ids)):
+        errors.append("kb.json: ids duplicados")
+    kb_ids = set(ids)
+    enums = {"confidence": {"alta", "moderada", "baixa", "muito-baixa"}, "volatility": {"high", "medium", "low"}}
+    for it in kb:
+        for field in ("id", "title", "claim", "type", "confidence", "sources", "verified_on", "topic", "platform"):
+            if field not in it:
+                errors.append(f"kb {it.get('id')}: campo ausente {field}")
+        for k, allowed in enums.items():
+            if it.get(k) not in allowed:
+                errors.append(f"kb {it['id']}: {k} inválido ({it.get(k)})")
+        for s in it.get("sources", []):
+            if s not in sources:
+                errors.append(f"kb {it['id']}: fonte inexistente {s}")
+    for name, p in plats.items():
+        for s in p.get("sources", []):
+            if s not in sources:
+                errors.append(f"platforms.{name}: fonte inexistente {s}")
+    # fontes citadas pelo código do linter
+    lint_src = (root / "scripts/adlib/lint.py").read_text(encoding="utf-8")
+    for slug in set(re.findall(r'"([a-z0-9][a-z0-9-]{4,})"', "".join(re.findall(r"src=\[([^\]]*)\]", lint_src)))):
+        if slug not in sources:
+            errors.append(f"lint.py cita fonte inexistente: {slug}")
+    for blob_name, blob in (("lexicon", lex), ("blueprints", bps), ("channels", chan), ("benchmarks", bench)):
+        text = json.dumps(blob)
+        for ref in set(re.findall(r'"kb": \[([^\]]*)\]', text)):
+            for kid in re.findall(r'"([^"]+)"', ref):
+                if kid not in kb_ids:
+                    errors.append(f"{blob_name}: referência a item de kb inexistente: {kid}")
+    expected = set(cov.get("expected_lines", []))
+    covered = set(cov.get("lines", {}))
+    if not expected:
+        errors.append("coverage.json sem expected_lines")
+    for ln in sorted(expected - covered):
+        errors.append(f"cobertura: a linha {ln} do manual de origem não está assimilada em nenhum item da base")
+    if (root / "ads-search.md").exists():
+        errors.append("o manual de origem (ads-search.md) não deve permanecer no repositório")
+
+
+def check(root: Path = ROOT) -> list[str]:
+    errors: list[str] = []
+    for name in REQUIRED:
+        if not (root / name).is_file():
+            errors.append(f"recurso obrigatório ausente: {name}")
+    if errors:
+        return errors
+    check_frontmatter(root, errors)
+    check_files(root, errors)
+    check_data(root, errors)
+    contracts = [root / "AGENTS.md", root / "CLAUDE.md"]
+    if all(p.exists() for p in contracts) and contracts[0].read_bytes() != contracts[1].read_bytes():
+        errors.append("AGENTS.md e CLAUDE.md divergiram")
+    return errors
+
+
+def main() -> int:
+    errors = check()
+    for error in errors:
+        print(f"FAIL: {error}")
+    if errors:
+        print(f"Erro: {len(errors)} falha(s) no pacote — Solução: corrigir e repetir scripts/check_skill.py")
+        return 1
+    print("PASS: pacote, frontmatter, links, JSON, Python, formato, fontes, cobertura e pins")
+    print("Nota: verificação offline local; não substitui revisão semântica nem os testes (python -m unittest discover -s tests).")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,11 @@
+We cut our API's p99 latency from 200ms to 84ms without adding a cache.
+
+Every request opened a fresh Postgres connection. At peak the pool ran dry and p99 hit 1.4s. I lost two weeks blaming the ORM.
+
+The real cause was a missing composite index on orders(customer_id, created_at). EXPLAIN showed a sequential scan over 3 million rows.
+
+I added the index (migration 0042), raised the pool from 10 to 40 and measured for 48 hours. p50 did not move. p99 dropped 58%.
+
+What still bothers me: the index costs 600MB of disk and slows INSERT by about 7%. I do not know whether it pays off on write-only tables.
+
+Code and the before/after EXPLAIN: https://github.com/example/pgcrate

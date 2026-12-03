@@ -1,0 +1,13 @@
+{
+  "name": "Estúdio Kluser",
+  "one_liner": "Consultoria de performance e migração de bancos de dados para startups",
+  "type": "agency-consultancy",
+  "goals": ["leads", "hiring"],
+  "geo": "BR",
+  "lang": "pt-BR",
+  "hours_per_week": 3,
+  "budget_usd_month": 0,
+  "assets": { "case_studies": true, "founder_photo": true, "benchmarks": true },
+  "followers": { "linkedin": 1500, "x": 400 },
+  "constraints": ["no_paid"]
+}

@@ -1,0 +1,32 @@
+{
+ "version": 2,
+ "thresholds": {
+  "hook_number_chars": 140,
+  "unicode_bold_warn_ratio": 0.2,
+  "emoji_bullet_lines": 3,
+  "em_dash_many": 3,
+  "curly_quotes_info": 2,
+  "broetry_words": 14,
+  "broetry_min_paragraphs": 6,
+  "broetry_ratio": 0.75,
+  "wall_chars": 700,
+  "dramatic_closer_words": 5,
+  "lex_info_total": 2.0,
+  "lex_warn_total": 4.0,
+  "lex_cluster_info": 2,
+  "lex_cluster_warn": 3,
+  "ai_accumulation_warn": 2,
+  "ai_accumulation_error": 3,
+  "burstiness_min_sentences": 6,
+  "burstiness_cv_min": 0.3,
+  "triplet_warn": 2,
+  "reading_min_chars": 400,
+  "long_sentence_words": 35,
+  "proof_min_chars": 280,
+  "fold_min_first_para_chars": 60,
+  "hn_body_paragraphs": [
+   2,
+   4
+  ]
+ }
+}

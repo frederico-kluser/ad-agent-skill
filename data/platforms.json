@@ -1,0 +1,840 @@
+{
+ "version": 2,
+ "verified_on": "2026-12-03",
+ "note": "Limites de plataformas mudam (X Premium e Bluesky mudaram 4 vezes em 2026): reconfirme antes de publicar. 'evidence' diz o que é oficial e o que é estimativa.",
+ "aliases": {
+  "twitter": "x",
+  "li": "linkedin",
+  "ln": "linkedin",
+  "hackernews": "hn",
+  "hacker-news": "hn",
+  "show-hn": "hn",
+  "bsky": "bluesky",
+  "tt": "threads"
+ },
+ "platforms": {
+  "linkedin": {
+   "name": "LinkedIn",
+   "text": {
+    "max_chars": 3000,
+    "count_method": "utf16",
+    "ideal_chars": [
+     1300,
+     2500
+    ]
+   },
+   "fold": {
+    "mobile_chars": 140,
+    "desktop_chars": 210,
+    "lines": 3,
+    "blank_line_consumes_line": true
+   },
+   "hashtags": {
+    "recommended": "0–2",
+    "info_at": 1,
+    "warn_at": 3,
+    "error_at": 99,
+    "block_end_severity": "warn",
+    "message": "No LinkedIn, 1–2 hashtags não mudaram as reações; 3–5 custaram ~8% e 6+ ~6% (Flypost, intra-criador, observacional). AuthoredUp/Algorithm Insights veem 5–10% a favor de nenhuma hashtag (métrica não confirmada). Não há anúncio oficial da data em que as páginas de hashtag acabaram (fontes situam no fim de 2024).",
+    "fix": "Escreva os nomes técnicos exatos (PostgreSQL, Rust, Kubernetes) no texto e elimine o bloco de # no rodapé; no máximo 1–2 se forem muito específicas.",
+    "sources": [
+     "flypost-linkedin-study"
+    ]
+   },
+   "links": {
+    "in_body": "info",
+    "message": "Link no corpo: a evidência é CONFLITANTE. Flypost: ~13% menos reações (intra-criador); outros estudos de 2026 apontam 16–36% menos alcance; o VP de Conteúdo do LinkedIn disse (out/2026, segundo a Flypost) que o algoritmo não tem nada sobre links; a perda parece concentrada em Páginas de empresa. A alegação de que o link no 1º comentário foi 'corrigido' vem de fornecedores, sem método.",
+    "fix": "Torne o post 100% útil sem clicar. Se o clique é o objetivo, use URL limpa no fim do post (custo estimado de ~13–36%); se o alcance é o objetivo, evite o link ou teste no seu perfil. Não prometa 'o 1º comentário é penalizado'.",
+    "sources": [
+     "flypost-linkedin-study"
+    ]
+   },
+   "media": {
+    "image": {
+     "formats": [
+      "jpeg",
+      "png",
+      "gif"
+     ],
+     "max_pixels": 36000000,
+     "advisory_max_bytes": 5242880,
+     "advisory_note": "o '5 MB por imagem' do manual não tem fonte oficial (convenção da skill)",
+     "recommended": [
+      {
+       "name": "Retrato 4:5",
+       "width": 1080,
+       "height": 1350
+      },
+      {
+       "name": "Quadrado 1:1",
+       "width": 1080,
+       "height": 1080
+      },
+      {
+       "name": "Paisagem 1,91:1",
+       "width": 1200,
+       "height": 627
+      }
+     ],
+     "no_crop_ratio_range": [
+      "4:5",
+      "1.91:1"
+     ],
+     "max_images": 20
+    },
+    "gif": {
+     "max_pixels": 36152320,
+     "max_frames": 500
+    },
+    "document": {
+     "formats": [
+      "pdf",
+      "ppt",
+      "pptx",
+      "doc",
+      "docx"
+     ],
+     "max_bytes": 104857600,
+     "advisory_max_bytes": 100000000,
+     "advisory_note": "o Help diz '100 MB' sem definir a unidade",
+     "max_pages": 300,
+     "ideal_pages": [
+      8,
+      12
+     ],
+     "recommended_page": {
+      "width": 1080,
+      "height": 1350,
+      "ratio": "4:5"
+     }
+    },
+    "video": {
+     "formats": [
+      "mp4"
+     ],
+     "max_seconds": 600,
+     "ideal_seconds": [
+      0,
+      180
+     ],
+     "min_width": 256,
+     "max_bytes": 5368709120
+    },
+    "alt_text": {
+     "max_chars": 4086,
+     "recommended_max_chars": 120,
+     "required_by_culture": false
+    }
+   },
+   "evidence": [
+    {
+     "field": "text.max_chars",
+     "value": 3000,
+     "confidence": "alta",
+     "type": "oficial",
+     "kb": "li.limit.post-3000"
+    },
+    {
+     "field": "text.count_method",
+     "value": "utf16 + folga",
+     "confidence": "baixa",
+     "type": "inferencia",
+     "kb": "li.limit.count-utf16-prudence",
+     "note": "o LinkedIn não documenta a unidade de contagem"
+    },
+    {
+     "field": "fold.mobile_chars",
+     "value": "~140 (piso seguro)",
+     "confidence": "moderada",
+     "type": "pratica",
+     "kb": "li.fold.safe-zone-140",
+     "note": "corte do 'ver mais' = medição de fornecedores; a Hootsuite inverte os aparelhos"
+    },
+    {
+     "field": "text.ideal_chars",
+     "value": "1.300–2.500 (conforto, não meta)",
+     "confidence": "moderada",
+     "type": "estudo-observacional",
+     "kb": "li.length.comfort-band-not-target"
+    },
+    {
+     "field": "media.document",
+     "value": "100 MB; 300 páginas; PDF/PPT/PPTX/DOC/DOCX",
+     "confidence": "alta",
+     "type": "oficial",
+     "kb": "med.linkedin.doc.limits"
+    },
+    {
+     "field": "media.video",
+     "value": "75 KB–5 GB; 3 s–15 min (desktop) / 10 min (app)",
+     "confidence": "alta",
+     "type": "oficial",
+     "kb": "med.linkedin.video"
+    },
+    {
+     "field": "media.gif",
+     "value": "500 quadros ou 36.152.320 px",
+     "confidence": "alta",
+     "type": "oficial",
+     "kb": "med.linkedin.media-limits"
+    },
+    {
+     "field": "media.image.max_images",
+     "value": 20,
+     "confidence": "alta",
+     "type": "oficial",
+     "kb": "med.linkedin.image.count-help"
+    },
+    {
+     "field": "media.image.recommended",
+     "value": "4:5 1080×1350; 1:1; 1,91:1",
+     "confidence": "baixa",
+     "type": "opiniao",
+     "kb": "med.linkedin.image.nocrop",
+     "note": "pixels recomendados e 'sem corte' sem fonte oficial"
+    },
+    {
+     "field": "media.alt_text",
+     "value": "máx. 4.086 (API); recomendado <120",
+     "confidence": "moderada",
+     "type": "oficial",
+     "kb": "alt.linkedin.limit",
+     "note": "o limite na interface do app não foi lido"
+    },
+    {
+     "field": "hashtags",
+     "value": "0–2; 3+ = −6% a −8% das reações",
+     "confidence": "moderada",
+     "type": "estudo-observacional",
+     "kb": "li.hashtags.regra-0-2"
+    }
+   ],
+   "notes": [
+    "Carrossel PDF: título do documento é obrigatório e o documento não pode ser trocado depois de postado; 8–12 páginas, 1080×1350, ≤30 palavras por slide, fonte ≥60 px (título) e margens de 80/140 px são CONVENÇÃO de blogs (nível D, sem estudo); o limite oficial é 300 páginas e 1 milhão de palavras. No dataset MagicPost (67.765 carrosséis) a mediana é de 8 slides e as curtidas medianas sobem de 22 (2–5 slides) a 60 (21+).",
+    "Formatos (Flypost, reações vs posts do mesmo criador): imagem +35%, carrossel +11%; enquete −58% (47 criadores)."
+   ],
+   "sources": [
+    "flypost-linkedin-study",
+    "authoredup-linkedin-algorithm"
+   ],
+   "confidence": "moderada"
+  },
+  "x": {
+   "name": "X",
+   "text": {
+    "max_chars": 280,
+    "premium_max_chars": 25000,
+    "premium_note": "a ajuda do X é inconsistente (25.000 na web; 4.000 nos passos de iOS/Android): confirme no seu plano",
+    "count_method": "x_weighted"
+   },
+   "hashtags": {
+    "recommended": "≤2",
+    "info_at": 1,
+    "warn_at": 3,
+    "error_at": 99,
+    "block_end_severity": "warn",
+    "message": "A Central de Ajuda do X recomenda no máximo 2 hashtags (permite mais). Musk pediu para parar de usá-las (17/12/2024) e o X as baniu só dos anúncios (27/06/2025). Não há limiar oficial de 'spam' por número de hashtags nem peso positivo publicado no código; 'zero' é regra prática da skill.",
+    "fix": "Use no máximo 2; prefira os nomes reais das tecnologias no texto e menções (@) pertinentes.",
+    "sources": [
+     "xai-x-algorithm-repo"
+    ]
+   },
+   "links": {
+    "in_body": "info",
+    "message": "Links no X: Buffer (até ago/2025) viu engajamento mediano de 0% em contas gratuitas com link; a liderança do X disse em jul/2026 que links não são penalizados há mais de um ano. Evidência conflitante.",
+    "fix": "Se o clique importa, faça um teste A/B no seu perfil: link no corpo vs link na primeira resposta. Não é regra oficial.",
+    "sources": [
+     "buffer-x-timeline-study"
+    ]
+   },
+   "media": {
+    "image": {
+     "formats": [
+      "gif",
+      "jpeg",
+      "png"
+     ],
+     "max_bytes": 5242880,
+     "advisory_max_bytes": 5000000,
+     "advisory_note": "a ajuda diz '5MB' sem definir a unidade",
+     "no_crop_ratio_range": [
+      "3:4",
+      "2:1"
+     ],
+     "max_images": 4,
+     "recommended": [
+      {
+       "name": "Paisagem 16:9",
+       "width": 1600,
+       "height": 900
+      },
+      {
+       "name": "Quadrado 1:1",
+       "width": 1080,
+       "height": 1080
+      },
+      {
+       "name": "Retrato 4:5",
+       "width": 1080,
+       "height": 1350
+      }
+     ]
+    },
+    "gif": {
+     "formats": [
+      "gif"
+     ],
+     "max_bytes": 15728640,
+     "advisory_max_bytes": 5242880,
+     "advisory_note": "o teto de 15 MB vale só na web; no mobile o limite é 5 MB"
+    },
+    "video": {
+     "formats": [
+      "mp4",
+      "mov"
+     ],
+     "max_seconds": 140,
+     "max_bytes": 536870912,
+     "advisory_max_bytes": 512000000,
+     "advisory_note": "contas sem assinatura; assinantes vão até 16 GB e menos de 4 h",
+     "min_width": 32,
+     "ideal_seconds": [
+      0,
+      45
+     ]
+    },
+    "alt_text": {
+     "max_chars": 1000,
+     "recommended_max_chars": 250
+    }
+   },
+   "evidence": [
+    {
+     "field": "text.max_chars",
+     "value": 280,
+     "confidence": "alta",
+     "type": "oficial",
+     "kb": "x.limit.free-280",
+     "note": "peso: latino/pontuação 1; emoji e CJK 2; URL = 23 (docs.x.com)"
+    },
+    {
+     "field": "text.premium_max_chars",
+     "value": 25000,
+     "confidence": "moderada",
+     "type": "oficial",
+     "kb": "x.limit.premium-long",
+     "note": "a ajuda diverge (4.000 móvel)"
+    },
+    {
+     "field": "hashtags",
+     "value": "≤2 (recomendação oficial)",
+     "confidence": "alta",
+     "type": "oficial",
+     "kb": "x.hashtags.max-2-official"
+    },
+    {
+     "field": "media.image",
+     "value": "1–4 fotos; ≤5 MB; GIF/JPEG/PNG; sem corte 3:4 a 2:1",
+     "confidence": "alta",
+     "type": "oficial",
+     "kb": "med.x.image",
+     "note": "a unidade de '5 MB' não é definida"
+    },
+    {
+     "field": "media.gif",
+     "value": "15 MB web; 5 MB mobile; 1 GIF por post",
+     "confidence": "alta",
+     "type": "oficial",
+     "kb": "med.x.gif",
+     "note": "a doc conflita sobre combinar GIF com fotos/vídeo: teste no compositor"
+    },
+    {
+     "field": "media.video",
+     "value": "140 s e 512 MB (sem assinatura); 16 GB e <4 h (assinantes)",
+     "confidence": "alta",
+     "type": "oficial",
+     "kb": "med.x.video"
+    },
+    {
+     "field": "media.alt_text",
+     "value": 1000,
+     "confidence": "alta",
+     "type": "oficial",
+     "kb": "alt.x.limit",
+     "note": "não é possível descrever vídeos"
+    }
+   ],
+   "notes": [
+    "Formato (Buffer, medianas de 2025): texto 3,56% > imagem 3,40% > vídeo 2,96% > link 2,25%; (Ordinal) texto rende ~2× as impressões e imagem a maior taxa por impressão.",
+    "Threads encadeadas: deixe os 2–3 primeiros tweets autônomos; não há fonte oficial para 'isenção' de penalidade de diversidade."
+   ],
+   "sources": [
+    "xai-x-algorithm-repo",
+    "buffer-x-timeline-study"
+   ],
+   "confidence": "alta"
+  },
+  "hn": {
+   "name": "Hacker News",
+   "text": {
+    "max_chars": 40000,
+    "count_method": "chars",
+    "title_max_chars": 80
+   },
+   "hashtags": {
+    "recommended": 0,
+    "info_at": 99,
+    "warn_at": 1,
+    "error_at": 99,
+    "block_end_severity": "warn",
+    "message": "O HN não usa hashtags (prática da comunidade; não há evidência oficial nem de flags por hashtag).",
+    "fix": "Use só o prefixo 'Show HN:' no título.",
+    "sources": [
+     "hn-newsguidelines"
+    ]
+   },
+   "links": {
+    "in_body": null
+   },
+   "media": {},
+   "evidence": [
+    {
+     "field": "title",
+     "value": "sem MAIÚSCULAS/!/elogio; título original; sem o nome do site; [video]/[pdf]",
+     "confidence": "alta",
+     "type": "oficial",
+     "kb": "hn.title.no-hype"
+    },
+    {
+     "field": "title_max_chars",
+     "value": 80,
+     "confidence": "baixa",
+     "type": "estimativa-de-fornecedor",
+     "kb": "hn.title.no-hype",
+     "note": "o limite de 80 caracteres só aparece em fóruns e comentário de moderação (nível D): não consta nas páginas oficiais lidas"
+    },
+    {
+     "field": "ai",
+     "value": "proibido texto gerado ou editado por IA em posts e comentários",
+     "confidence": "alta",
+     "type": "oficial",
+     "kb": "hn.ai.generated-text"
+    },
+    {
+     "field": "promotion",
+     "value": "promoção só de vez em quando; não pedir votos",
+     "confidence": "alta",
+     "type": "oficial",
+     "kb": "hn.promotion.rule"
+    }
+   ],
+   "notes": [
+    "O limite de 80 caracteres do título é imposto pelo formulário (não consta na página de diretrizes).",
+    "Show HN: o projeto precisa ser algo que se possa rodar/experimentar (veja ad.py blueprint show-hn)."
+   ],
+   "sources": [
+    "hn-newsguidelines"
+   ],
+   "confidence": "alta"
+  },
+  "reddit": {
+   "name": "Reddit",
+   "text": {
+    "max_chars": 40000,
+    "premium_max_chars": 80000,
+    "count_method": "chars",
+    "title_max_chars": 300
+   },
+   "hashtags": {
+    "recommended": 0,
+    "info_at": 99,
+    "warn_at": 1,
+    "error_at": 99,
+    "block_end_severity": "warn",
+    "message": "Hashtags não são prática do Reddit (sem fonte oficial); a flair e o subreddit certos fazem o papel de classificação.",
+    "fix": "Escolha o subreddit e a flair corretos; leia as regras do sub.",
+    "sources": []
+   },
+   "links": {
+    "in_body": null
+   },
+   "media": {
+    "image": {
+     "formats": [
+      "jpeg",
+      "png",
+      "gif"
+     ],
+     "max_images": 20,
+     "recommended": [
+      {
+       "name": "4:3",
+       "width": 1440,
+       "height": 1080
+      },
+      {
+       "name": "16:9",
+       "width": 1920,
+       "height": 1080
+      }
+     ]
+    },
+    "video": {
+     "formats": [
+      "mp4",
+      "mov"
+     ],
+     "max_seconds": 900
+    },
+    "alt_text": {
+     "recommended_max_chars": 150
+    }
+   },
+   "evidence": [
+    {
+     "field": "text.title_max_chars",
+     "value": 300,
+     "confidence": "alta",
+     "type": "oficial",
+     "kb": "rd.limit.titulo-300",
+     "note": "moderadores podem impor mín./máx. por subreddit"
+    },
+    {
+     "field": "text.max_chars",
+     "value": "40.000 (80.000 no Premium)",
+     "confidence": "moderada",
+     "type": "oficial",
+     "kb": "med.reddit.premium.body",
+     "note": "confirmado no Help do Premium; a API oficial não lista o limite"
+    },
+    {
+     "field": "media.image.max_images",
+     "value": "20 por galeria; legenda de 180 caracteres",
+     "confidence": "moderada",
+     "type": "oficial",
+     "kb": "med.reddit.gallery",
+     "note": "anúncio de 2020; moderadores ativam galerias"
+    },
+    {
+     "field": "media.video",
+     "value": "15 min (30 min no Premium)",
+     "confidence": "alta",
+     "type": "oficial",
+     "kb": "med.reddit.video"
+    }
+   ],
+   "notes": [
+    "Regras de autopromoção são DO SUBREDDIT: leia as regras (r/webdev, r/programming, r/selfhosted, r/LocalLLaMA, r/SideProject têm regras próprias).",
+    "'9:1' é diretriz de comunidades, não regra numérica do Reddit; os números de Hot/janela de votos do manual não foram verificados."
+   ],
+   "sources": [],
+   "confidence": "moderada"
+  },
+  "threads": {
+   "name": "Threads",
+   "text": {
+    "max_chars": 500,
+    "count_method": "threads",
+    "count_note": "emoji conta pelos bytes em UTF-8 (Meta); letras acentuadas: não confirmado, deixe folga"
+   },
+   "hashtags": {
+    "recommended": "≤1 Topic Tag",
+    "info_at": 99,
+    "warn_at": 2,
+    "error_at": 99,
+    "block_end_severity": "info",
+    "max_tag_len": 50,
+    "message": "O Threads aceita no máximo 1 Topic Tag por post (opcional; 1–50 caracteres; sem '.' nem '&'; ESPAÇOS são permitidos); a primeira tag válida do texto vira o tópico. Não há regra oficial contra hashtags extras.",
+    "fix": "Deixe uma única tag de tópico relevante (ex.: 'Open Source').",
+    "sources": [
+     "buffer-state-of-engagement-2026"
+    ]
+   },
+   "links": {
+    "in_body": "info",
+    "max_links": 5,
+    "message": "Até 5 links (URLs únicas; a API rejeita mais desde 22/12/2025). No Buffer (2025), post com link teve a menor mediana de engajamento no Threads (2,34%).",
+    "fix": "",
+    "sources": [
+     "buffer-state-of-engagement-2026"
+    ]
+   },
+   "media": {
+    "image": {
+     "formats": [
+      "jpeg",
+      "png"
+     ],
+     "max_bytes": 8388608,
+     "advisory_max_bytes": 8000000,
+     "advisory_note": "a doc diz '8 MB' sem definir a unidade",
+     "min_width": 320,
+     "max_width": 4096,
+     "max_height": 4096,
+     "max_images": 20,
+     "recommended": [
+      {
+       "name": "Retrato 4:5",
+       "width": 1080,
+       "height": 1350
+      },
+      {
+       "name": "Quadrado 1:1",
+       "width": 1080,
+       "height": 1080
+      }
+     ]
+    },
+    "video": {
+     "formats": [
+      "mp4",
+      "mov"
+     ],
+     "max_seconds": 300,
+     "max_bytes": 1073741824
+    },
+    "alt_text": {
+     "max_chars": 1000
+    }
+   },
+   "evidence": [
+    {
+     "field": "text.max_chars",
+     "value": 500,
+     "confidence": "alta",
+     "type": "oficial",
+     "kb": "th.limit.500"
+    },
+    {
+     "field": "text.count_method",
+     "value": "emoji = bytes UTF-8; acentos não confirmados",
+     "confidence": "baixa",
+     "type": "estimativa-de-fornecedor",
+     "kb": "th.limit.bytes-accents"
+    },
+    {
+     "field": "hashtags",
+     "value": "≤1 Topic Tag; 1–50 caracteres; espaços permitidos; sem '.' e '&'",
+     "confidence": "alta",
+     "type": "oficial",
+     "kb": "th.topic.max-1-optional"
+    },
+    {
+     "field": "links.max_links",
+     "value": 5,
+     "confidence": "alta",
+     "type": "oficial",
+     "kb": "th.links.max-5"
+    },
+    {
+     "field": "media.image",
+     "value": "JPEG/PNG; ≤8 MB; razão ≤10:1; largura ≥320 px; sRGB",
+     "confidence": "alta",
+     "type": "oficial",
+     "kb": "med.threads.image"
+    },
+    {
+     "field": "media.carousel",
+     "value": "2–20 itens",
+     "confidence": "alta",
+     "type": "oficial",
+     "kb": "med.threads.carousel",
+     "note": "o manual dizia 10"
+    },
+    {
+     "field": "media.video",
+     "value": "MOV/MP4; ≤300 s; ≤1 GB; 9:16 recomendado",
+     "confidence": "alta",
+     "type": "oficial",
+     "kb": "med.threads.video"
+    },
+    {
+     "field": "media.alt_text",
+     "value": 1000,
+     "confidence": "alta",
+     "type": "oficial",
+     "kb": "alt.threads.limit",
+     "note": "só a API foi lida, não o app"
+    }
+   ],
+   "notes": [
+    "Só a documentação da API da Meta foi lida; confirme limites do app antes de publicar."
+   ],
+   "sources": [
+    "buffer-state-of-engagement-2026"
+   ],
+   "confidence": "alta"
+  },
+  "bluesky": {
+   "name": "Bluesky",
+   "text": {
+    "max_chars": 300,
+    "max_bytes": 3000,
+    "count_method": "graphemes"
+   },
+   "hashtags": {
+    "recommended": "a do Custom Feed do nicho",
+    "info_at": 99,
+    "warn_at": 99,
+    "error_at": 99,
+    "block_end_severity": "info",
+    "max_tag_len": 64,
+    "message": "No Bluesky cada Custom Feed define a sua regra de inclusão (palavra-chave, hashtag, lista); a hashtag tem no máximo 64 graphemes. Os números do manual ('1–3 hashtags', '5+ tags removem do feed') não foram verificados.",
+    "fix": "Leia a descrição do feed do seu nicho e use exatamente a palavra-chave ou hashtag que ele exige.",
+    "sources": []
+   },
+   "links": {
+    "in_body": null
+   },
+   "media": {
+    "image": {
+     "formats": [
+      "jpeg",
+      "png",
+      "webp"
+     ],
+     "max_bytes": 2000000,
+     "advisory_max_bytes": 1000000,
+     "advisory_note": "clientes, PDS ou agendadores antigos ainda validam 1.000.000 bytes",
+     "max_width": 4000,
+     "max_height": 4000,
+     "max_images": 10,
+     "legacy_max_images": 4,
+     "recommended": [
+      {
+       "name": "Retrato 4:5",
+       "width": 1080,
+       "height": 1350
+      },
+      {
+       "name": "Quadrado",
+       "width": 1080,
+       "height": 1080
+      },
+      {
+       "name": "16:9",
+       "width": 1200,
+       "height": 675
+      }
+     ],
+     "no_crop_ratio_range": [
+      "1:2",
+      "2:1"
+     ]
+    },
+    "gif": {
+     "formats": [
+      "gif"
+     ],
+     "max_bytes": 300000000,
+     "advisory_note": "no Bluesky o GIF sobe como vídeo (image/gif está entre os MIME de vídeo aceitos: 300 MB e 10 min); o teto de 2.000.000 bytes vale só para imagens"
+    },
+    "video": {
+     "formats": [
+      "mp4",
+      "webm",
+      "mov"
+     ],
+     "max_bytes": 300000000,
+     "max_seconds": 600
+    },
+    "alt_text": {
+     "max_chars": 2000,
+     "required_by_culture": false,
+     "recommended_max_chars": 1000
+    }
+   },
+   "evidence": [
+    {
+     "field": "text.max_chars",
+     "value": "300 graphemes (≤3.000 bytes)",
+     "confidence": "alta",
+     "type": "oficial",
+     "kb": "bsky.limit.text-300"
+    },
+    {
+     "field": "media.image.max_bytes",
+     "value": "2.000.000 bytes decimais (abr/2026)",
+     "confidence": "alta",
+     "type": "oficial",
+     "kb": "med.bluesky.image",
+     "note": "o cliente oficial mantém também uma config de 1.000.000"
+    },
+    {
+     "field": "media.image.advisory",
+     "value": "≤1.000.000 com cliente/agendador antigo",
+     "confidence": "moderada",
+     "type": "inferencia",
+     "kb": "med.bluesky.image.compat"
+    },
+    {
+     "field": "media.image.max_images",
+     "value": "10 no app oficial (Gallery, v1.123, 08/06/2026); 4 no embed legado; schema até 20",
+     "confidence": "moderada",
+     "type": "oficial",
+     "kb": "med.bluesky.image.count",
+     "note": "APIs e agendadores antigos podem limitar a 4"
+    },
+    {
+     "field": "media.video",
+     "value": "10 min; 300 MB decimais",
+     "confidence": "alta",
+     "type": "codigo-aberto",
+     "kb": "med.bluesky.video"
+    },
+    {
+     "field": "media.gif",
+     "value": "GIF sobe como vídeo (image/gif entre os MIME de vídeo)",
+     "confidence": "alta",
+     "type": "codigo-aberto",
+     "kb": "med.bluesky.video"
+    },
+    {
+     "field": "media.alt_text",
+     "value": 2000,
+     "confidence": "alta",
+     "type": "codigo-aberto",
+     "kb": "alt.bluesky.limit",
+     "note": "'exigido culturalmente' foi corrigido para 'incentivado' (74–80% dos posts com imagem estão sem alt)"
+    },
+    {
+     "field": "hashtags",
+     "value": "≤64 graphemes; regra de inclusão por feed",
+     "confidence": "alta",
+     "type": "oficial",
+     "kb": "bsky.hashtags.max-64"
+    }
+   ],
+   "notes": [
+    "Os limites do Bluesky mudaram várias vezes em 2026: reverifique a cada release do app.",
+    "O mesmo arquivo <2.000.000 bytes com alt text ≤1.000 caracteres serve em X e Bluesky."
+   ],
+   "sources": [],
+   "confidence": "alta"
+  },
+  "generic": {
+   "name": "Genérico",
+   "text": {
+    "max_chars": 100000,
+    "count_method": "chars"
+   },
+   "hashtags": {
+    "recommended": "0–2",
+    "info_at": 1,
+    "warn_at": 3,
+    "error_at": 99,
+    "message": "Hashtags em excesso soam a texto automatizado.",
+    "fix": "Reduza ao mínimo.",
+    "sources": []
+   },
+   "links": {
+    "in_body": null
+   },
+   "media": {},
+   "evidence": [],
+   "notes": [],
+   "sources": [],
+   "confidence": "n/a"
+  }
+ }
+}

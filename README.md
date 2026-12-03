@@ -1,0 +1,171 @@
+# ad-agent-skill
+
+[![CI](https://github.com/frederico-kluser/ad-agent-skill/actions/workflows/ci.yml/badge.svg)](https://github.com/frederico-kluser/ad-agent-skill/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/frederico-kluser/ad-agent-skill/actions/workflows/codeql.yml/badge.svg)](https://github.com/frederico-kluser/ad-agent-skill/actions/workflows/codeql.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)
+![Dependencies: none](https://img.shields.io/badge/dependencies-none-brightgreen)
+
+**Consultor de divulgação para programadores, projetos open-source e empresas tech — com números verificados, não folclore.**
+
+> **TL;DR (English):** an agent skill that helps developers and founders promote a project. It answers questions,
+> drafts and **lints** posts (LinkedIn, X, Hacker News/Show HN, Reddit, Threads, Bluesky), recommends **where to
+> publish** from a company profile (Brazilian channels included), explains **what to expect** from each campaign
+> without promising results, and coordinates the **image**: a non-photorealistic prompt (optional generation via
+> OpenRouter) or step-by-step capture of the product screenshot, terminal demo or the person's photo, plus file
+> checks (bytes, ratio, GPS, alt text). Pure Python stdlib. Every fact in `data/` carries a source, a type
+> (official / open-source / study / vendor estimate / heuristic), a confidence grade and a verification date.
+
+## O que a skill faz
+
+| Você pede | A skill entrega |
+|---|---|
+| "Escreve o post de lançamento do meu projeto" | rascunhos a partir de **fatos seus** (nunca inventa número), moldes verificados (Show HN, post-mortem, benchmark…) e validação por `lint` |
+| "Esse texto parece escrito por IA?" | achados com **evidência, grau de evidência e como corrigir**; sinais fracos só reprovam em **acúmulo**; resíduos objetivos (`Claro! Aqui está…`, `utm_source=chatgpt.com`, segredos) reprovam sempre |
+| "Onde publico minha empresa?" | ranking explicável de canais (GitHub, Show HN, LinkedIn, X, TabNews, r/selfhosted, Product Hunt, newsletters, anúncios…) a partir do **seu perfil**, com pré-requisitos, riscos e ordem de lançamento |
+| "O que posso esperar dessa campanha?" | faixas pessimista/base/otimista **com a base de cada número**, funil, como medir (UTM, referrers do GitHub) e o que **não prometer** |
+| "Que imagem uso? Como pego o print/foto?" | árvore de decisão, **prompt não fotorrealista** por família de modelo, `.tape` do VHS, guia de captura, remoção de GPS, checagem de peso/proporção/alt |
+| "Qual é o limite de X no LinkedIn/Bluesky…?" | o valor, o **tipo** (oficial ou estimativa), a **confiança** e a **data** |
+| "Preciso identificar como publicidade? E a LGPD?" | `ad.py compliance`: CONAR/CDC, LGPD, direito de imagem, rótulo de IA (AI Act art. 50), políticas das plataformas — **não é aconselhamento jurídico** |
+
+## Início rápido
+
+```bash
+git clone https://github.com/frederico-kluser/ad-agent-skill.git
+cd ad-agent-skill
+python scripts/ad.py doctor                                    # diagnóstico (Python, dados, fontes, prazo de verificação)
+
+# 1) validar um texto
+python scripts/ad.py lint rascunho.txt --platform linkedin
+python scripts/ad.py fold rascunho.txt                         # o que aparece antes do "ver mais"
+
+# 2) onde publicar (perfil em JSON; modelo em assets/profile.example.json)
+python scripts/ad.py where --profile perfil.json
+python scripts/ad.py where --type oss-library --goal adoption --geo BR --has public_repo,demo_no_signup --hours 4 --budget 0
+
+# 3) o que esperar
+python scripts/ad.py expect --channel show-hn
+python scripts/ad.py expect --impressions 20000 --ctr 0.01 --signup-rate 0.05 --paid-rate 0.02
+
+# 4) imagem
+python scripts/ad.py capture terminal-demo --commands 'git clone https://github.com/a/b; ./run --bench' --out demo.tape
+python scripts/ad.py image-prompt --type diagram --platform linkedin --title "Pool de conexões" --text "API" --text "PgBouncer" --text "Postgres"
+python scripts/ad.py image-check capa.png --platform linkedin --alt "Gráfico: p99 caiu de 200 ms para 84 ms"
+python scripts/ad.py strip-gps foto.jpg foto-limpa.jpg
+
+# 5) dúvidas e correções ao manual de origem
+python scripts/ad.py limits bluesky
+python scripts/ad.py kb search "hashtags linkedin"
+python scripts/ad.py kb corrections
+```
+
+Exemplo de saída do `lint` (post com sinais de IA, em português):
+
+```text
+LINT · linkedin · post · idioma pt  →  VEREDITO: REPROVADO  (2 erros · 13 avisos · 3 infos)
+[ERRO ] ai.accumulation ×6 — Acúmulo de sinais de texto de IA: 6 famílias independentes (paralelismo negativo, fecho dramático, arranque encenado, espantalho, léxico de IA, emojis como marcadores). Cada sinal é fraco sozinho; juntos pesam: leitores frequentes de LLM detectaram texto de IA com 92,7% de verdadeiros positivos e 3,3% de falsos positivos em artigos longos (ACL 2025)…
+[ERRO ] format.chatbot_residue — Markdown residual de chatbot ('**negrito**') em LinkedIn: aparece como asteriscos literais.  (evidência: resíduo objetivo)
+[AVISO] cta.engagement_bait — 'Comente PALAVRA para receber…': a fórmula rendia ≈+13% de reações e passou a ≈−24% desde jul/2026 (Flypost, n=120, observacional); a reversão é medida, o motivo não está comprovado.
+[AVISO] hashtags.count ×5 — 5 hashtag(s) em LinkedIn. No LinkedIn, 1–2 hashtags não mudaram as reações; 3–5 custaram ~8% e 6+ ~6% (Flypost, intra-criador, observacional)…
+```
+
+## Instalação como skill de agente
+
+Funciona com qualquer cliente que leia `SKILL.md` (Claude Code, Codex, DSH, OpenCode…). Escolha **explicitamente** a raiz de skills:
+
+```bash
+python scripts/install.py --root ~/.claude/skills --dry-run     # mostra o que será copiado
+python scripts/install.py --root ~/.claude/skills               # exemplos de raiz: ~/.agents/skills, ~/.codex/skills, ~/.dsh/skills
+```
+
+O instalador copia só o necessário, **não sobrescreve** uma instalação diferente e não altera a configuração do agente.
+Para desenvolver, prefira um link simbólico da pasta do repositório para a raiz de skills.
+
+## Como o agente usa a skill
+
+O agente conduz uma conversa: entende a empresa (tipo, objetivo, público, ativos, horas, orçamento, seguidores),
+recomenda canais, explica expectativas, escreve a partir dos fatos do usuário, valida com o linter até aprovar,
+resolve a imagem (captura real antes de IA) e fecha com um pacote: plano de canais, texto por rede com contagem,
+1º comentário, ativo visual validado, checklist de 10 pontos, expectativa com base, avisos de compliance e a lista
+do que **ficou não verificado**. O roteiro completo está em [SKILL.md](SKILL.md) e em `references/`.
+
+## Comandos
+
+| Comando | Faz |
+|---|---|
+| `lint` | valida texto (post, título, comentário, thread, alt) por plataforma e molde (`--blueprint`) |
+| `fold` / `checklist` | dobra do "ver mais" / os 10 pontos pré-publicação com evidência |
+| `limits` | limites e políticas verificados por rede, com confiança por valor |
+| `kb search/show/list/topics/stale/corrections` | base de conhecimento verificada |
+| `where` / `expect` / `blueprint` | canais, expectativas honestas e moldes de post |
+| `image-prompt` / `capture` / `generate` | prompt de imagem, guias de captura real, geração opcional (OpenRouter) |
+| `image-check` / `strip-gps` | valida arquivo (formato, bytes, proporção, GPS, C2PA, alt) / remove GPS de JPEG |
+| `compliance` | obrigações ao divulgar (Brasil e global) |
+| `rules` / `doctor` | regras do linter / diagnóstico |
+
+Erros seguem `Erro: <o quê> — Solução: <o que fazer>`; códigos de saída: 0 ok, 1 reprovado, 2 uso inválido, 3 rede, 4 chave.
+
+## De onde vêm os números
+
+A skill nasceu de um manual técnico de construção de posts para devs (2026). Em vez de copiá-lo, o projeto
+**pesquisou cada afirmação nas fontes originais** (modo de pesquisa profunda com subagentes em paralelo, escudo contra
+injeção de prompts, auditoria de lacunas e revisão adversarial) e guardou só o que se sustenta.
+
+- **1.242 itens** verificados em `data/kb.json`, ligados a **671 fontes** (213 de nível A: documentação oficial,
+  código aberto e artigos revistos; 645 foram lidas por trechos e 26 na íntegra).
+- **Cobertura total do manual de origem:** cada uma das 106 unidades substantivas e os 5 gráficos têm item na base
+  (`data/coverage.json`; o `check_skill.py` falha se alguma ficar sem cobertura).
+- **Verificação adversarial independente:** 184 afirmações centrais (limites, políticas, correções, canais, expectativas,
+  conformidade) foram relidas na fonte primária por 3 ou mais verificadores cada: 495 confirmações, 77 parciais e 3 refutações,
+  todas corrigidas na base (ex.: existe um Show HN do Excalidraw; o Bluesky aceita até 10 imagens por post desde jun/2026).
+- **A pesquisa corrigiu o manual:** 46 afirmações corrigidas, 9 refutadas, 351 parcialmente confirmadas e 162 que **não
+  foi possível verificar** (marcadas como tal). Veja `python scripts/ad.py kb corrections`. Exemplos:
+  - o **360Brew** é um modelo de pesquisa de jan/2025 (base Mixtral 8x22), não o feed de 2026, e o VP de Engenharia do
+    LinkedIn respondeu em 14/04/2026 que ele não é usado no ranking (foi um teste encerrado);
+  - os pesos "+75/+13,5/−74/−369" do X são de **2023**; o `param.rs` de 2026 usa Favorite 0,708, Reply 5,0, Report −234,0;
+  - o carrossel do Threads vai até **20** itens (não 10), o vídeo do X sem assinatura tem **140 s e 512 MB** (não 1 GB);
+  - o checklist de benchmarks de Gregg tem **sete** perguntas (não seis);
+  - os títulos de Show HN do manual **não conferem** com o Hacker News real;
+  - o estudo da Flypost é **observacional, intra-criador** (não "controlado").
+- **Cada fato diz o que é:** `oficial`, `codigo-aberto`, `estudo-controlado`, `estudo-observacional`,
+  `estimativa-de-fornecedor`, `opiniao`, `pratica` ou `inferencia`, com confiança (`alta` a `muito-baixa`),
+  `verified_on` (03/12/2026) e `volatility`. `python scripts/ad.py kb stale` lista o que venceu.
+
+> **Limites honestos.** Esta é a v1: o que ainda falta (linter, imagens, planejador, pesquisa) está em [docs/DEBITO_TECNICO.md](docs/DEBITO_TECNICO.md). Regras de rede mudam (X Premium e Bluesky mudaram 4 vezes em 2026): reconfirme antes de publicar.
+> Faixas de resultado de fornecedores e agências são estimativas, não benchmarks oficiais. O linter mede **forma**, não
+> verdade nem autoria. A conformidade legal é orientação, **não aconselhamento jurídico**.
+
+## Privacidade e segurança
+
+- **Sem dependências e sem rede**, exceto `generate` (opcional), que fala só com `openrouter.ai`.
+- A chave `OPENROUTER_API_KEY` vem do ambiente, de `./.env` ou de `~/.secrets`, e **nunca é impressa** (só máscara). A Image API exige saldo acima de US$ 1.
+- O linter procura **segredos e dados pessoais** no texto e os mascara na saída; `image-check` sinaliza GPS, C2PA e prompt embutido.
+- `strip-gps` reescreve JPEG sem EXIF/GPS/XMP/IPTC, preservando a orientação.
+- Imagens fotorrealistas de pessoas/produto por IA são **bloqueadas por padrão** (risco reputacional documentado; efeito algorítmico não comprovado).
+
+## Estrutura
+
+```text
+SKILL.md              instruções para o agente (fluxo, princípios, afirmações a evitar)
+references/           consultoria, escrita e imagens (leia sob demanda)
+scripts/ad.py         CLI;  scripts/adlib/  motor (lint, planner, expect, imagens, OpenRouter, parsers)
+data/                 conhecimento verificado (kb, sources, platforms, lexicon, blueprints, channels, benchmarks, assets…)
+assets/               perfil de exemplo
+tests/                testes offline;  scripts/check_skill.py  integridade do pacote e dos dados
+examples/             posts e perfis de exemplo
+docs/                 dossiê da pesquisa e débito técnico (tarefas em DAG)
+```
+
+## Desenvolvimento
+
+```bash
+python scripts/check_skill.py                 # pacote, frontmatter, links, JSON, segredos, fontes e cobertura
+python -m unittest discover -s tests          # testes offline (sem rede, sem chaves)
+```
+
+Contribuições são bem-vindas, principalmente **correções de números com a fonte primária**: veja [CONTRIBUTING.md](CONTRIBUTING.md).
+Vulnerabilidades: [SECURITY.md](SECURITY.md).
+
+## Licença
+
+[MIT](LICENSE) © frederico-kluser

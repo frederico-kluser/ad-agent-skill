@@ -1,0 +1,688 @@
+"""CLI da ad-agent-skill: lint, fold, limits, kb, rules, where, expect, blueprint, image-prompt, capture, image-check, strip-gps, generate, doctor."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sys
+from datetime import date
+
+from . import __version__, kb
+from . import textutil as tu
+from .errors import AdError
+
+SEV_LABEL = {"error": "ERRO ", "warn": "AVISO", "info": "INFO "}
+VERDICT_LABEL = {"reprovado": "REPROVADO", "ajustar": "AJUSTAR", "aprovado": "APROVADO"}
+
+
+# --------------------------------------------------------------------------- E/S
+
+
+def _utf8() -> None:
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")  # type: ignore[attr-defined]
+        except Exception:  # noqa: BLE001
+            pass
+    try:
+        sys.stdin.reconfigure(encoding="utf-8", errors="replace")  # type: ignore[attr-defined]
+    except Exception:  # noqa: BLE001
+        pass
+
+
+def read_input(path: str | None, text: str | None) -> str:
+    if text is not None:
+        return text
+    if path in (None, "-"):
+        if sys.stdin is None or sys.stdin.isatty():
+            raise AdError("nenhum texto recebido", hint="passe um arquivo (ad.py lint post.txt), --text '...' ou envie por stdin (ad.py lint -)")
+        return sys.stdin.read()
+    if not os.path.isfile(path):
+        raise AdError(f"arquivo não encontrado: {path}", hint="confira o caminho; use aspas se houver espaços")
+    with open(path, "r", encoding="utf-8-sig", errors="replace") as fh:
+        return fh.read()
+
+
+def emit(obj, as_json: bool, render=None) -> None:
+    if as_json:
+        print(json.dumps(obj, ensure_ascii=False, indent=2))
+    elif render:
+        print(render(obj))
+    else:
+        print(obj)
+
+
+# --------------------------------------------------------------------------- lint
+
+
+def _src_titles(slugs: list[str]) -> list[str]:
+    try:
+        srcs = kb.sources()
+    except AdError:
+        return slugs
+    out = []
+    for s in slugs:
+        e = srcs.get(s)
+        out.append(f"[{e.get('tier', '?')}|{e.get('type', '?')}] {e['title']} — {e.get('url', '')}" if e else s)
+    return out
+
+
+def render_lint(r: dict, show_sources: bool = True, max_evidence: int = 3) -> str:
+    c = r["counts"]
+    st = r["stats"]
+    lines = []
+    lines.append(f"LINT · {r['platform']} · {r['kind']} · idioma {r['lang']}  →  VEREDITO: {VERDICT_LABEL[r['verdict']]}  "
+                 f"({c['error']} erros · {c['warn']} avisos · {c['info']} infos)")
+    lines.append(f"Texto: {st['chars']} caracteres (UTF-16: {st['utf16']}; grafemas: {st['graphemes']}) · {st['words']} palavras · {st['paragraphs']} parágrafos · "
+                 f"{st['sentences']['count']} frases (média {st['sentences']['mean']} palavras, CV {st['sentences']['cv']}) · {st['hashtags']} hashtags · {st['links']} links")
+    if "fold" in r:
+        f = r["fold"]
+        lines.append("Dobra (o leitor vê antes do 'ver mais'):")
+        lines.append(f"  celular  : {f['mobile']!r}")
+        lines.append(f"  desktop  : {f['desktop']!r}")
+    lines.append("")
+    used: list[str] = []
+    for f in r["findings"]:
+        lines.append(f"[{SEV_LABEL[f['severity']]}] {f['id']}" + (f" ×{f['count']}" if f["count"] > 1 else "") + f" — {f['message']}" + (f"  (evidência: {f['grade']})" if f.get("grade") else ""))
+        if f["fix"]:
+            lines.append(f"        Como corrigir: {f['fix']}")
+        for ev in f["evidence"][:max_evidence]:
+            lines.append(f"        Evidência: {ev}")
+        used.extend(f["src"])
+    if not r["findings"]:
+        lines.append("Nenhum achado.")
+    lines.append("")
+    lines.append("Checklist pré-publicação (10 pontos):")
+    mark = {"ok": "[ok]", "falhou": "[x] ", "manual": "[?] "}
+    for it in r["checklist"]:
+        m = mark.get(it["status"], "[~] ")
+        extra = f"  → {', '.join(it['rules'])}" if it["rules"] else ""
+        note = "  (julgamento humano/agente)" if it["status"] == "manual" else ("  (confirme manualmente / use image-check)" if it["status"].startswith("ok-parcial") else "")
+        lines.append(f"  {it['n']:>2}. {m} {it['title']}{extra}{note}")
+    if show_sources and used:
+        uniq = sorted(set(used))
+        lines.append("")
+        lines.append("Fontes das regras acionadas:")
+        for s in _src_titles(uniq):
+            lines.append(f"  - {s}")
+    return "\n".join(lines)
+
+
+def cmd_lint(a: argparse.Namespace) -> int:
+    from . import lint
+
+    text = read_input(a.file, a.text)
+    r = lint.lint_text(text, platform=a.platform, kind=a.kind, lang=a.lang, premium=a.premium, blueprint=a.blueprint)
+    if a.min_severity != "info":
+        keep = {"error": ("error",), "warn": ("error", "warn")}[a.min_severity]
+        r["findings"] = [f for f in r["findings"] if f["severity"] in keep]
+    emit(r, a.json, lambda x: render_lint(x, max_evidence=a.max_evidence))
+    if r["counts"]["error"]:
+        return 1
+    if a.strict and r["counts"]["warn"]:
+        return 1
+    return 0
+
+
+def cmd_fold(a: argparse.Namespace) -> int:
+    p = kb.platform(a.platform)
+    fold = p.get("fold")
+    if not fold:
+        raise AdError(f"{p['name']} não tem dobra configurada", hint="a regra de dobra existe para o LinkedIn (ad.py fold --platform linkedin)")
+    text = read_input(a.file, a.text)
+    pv = tu.fold_preview(text, fold["mobile_chars"], fold["desktop_chars"], fold["lines"])
+    out = {"platform": a.platform, **pv}
+    def render(o):
+        lines = [f"Dobra · {p['name']} (~{fold['mobile_chars']} caracteres no celular / ~{fold['desktop_chars']} no desktop / {fold['lines']} linhas; linha em branco conta)",
+                 f"  celular  : {o['mobile_text']!r}{'  ← corte' if o['cut_by_chars_mobile'] else ''}",
+                 f"  desktop  : {o['desktop_text']!r}",
+                 f"  1ª frase : {o['first_sentence_len']} caracteres → cabe no celular? {'sim' if o['first_sentence_fits_mobile'] else 'NÃO'} · no desktop? {'sim' if o['first_sentence_fits_desktop'] else 'NÃO'}",
+                 f"  linha em branco nas {fold['lines']} primeiras linhas: {'sim' if o['blank_in_visible_lines'] else 'não'}"]
+        return "\n".join(lines)
+    emit(out, a.json, render)
+    return 0
+
+
+# --------------------------------------------------------------------------- limites e base de conhecimento
+
+
+def _fmt_bytes(n: int) -> str:
+    return f"{n} bytes ({n / 1_000_000:.2f} MB decimais; {n / 1048576:.2f} MiB)"
+
+
+def render_platform(name: str, p: dict) -> str:
+    L = [f"{p['name']} — limites e políticas (verificado em {p.get('verified_on', kb.load('platforms').get('verified_on'))}; confiança: {p.get('confidence', '?')})"]
+    t = p.get("text", {})
+    L.append(f"  Texto: até {t.get('max_chars')} ({t.get('count_method')})" + (f"; premium {t['premium_max_chars']}" if t.get("premium_max_chars") else "")
+             + (f"; título até {t['title_max_chars']}" if t.get("title_max_chars") else "") + (f"; {t['max_bytes']} bytes" if t.get("max_bytes") else ""))
+    if p.get("fold"):
+        f = p["fold"]
+        L.append(f"  Dobra: ~{f['mobile_chars']} (celular) / ~{f['desktop_chars']} (desktop) / {f['lines']} linhas; linha em branco conta")
+    h = p.get("hashtags", {})
+    if h:
+        L.append(f"  Hashtags: recomendado {h.get('recommended')} — {h.get('message', '')}")
+    lk = p.get("links", {})
+    if lk and lk.get("message"):
+        L.append(f"  Links: {lk['message']}")
+    m = p.get("media", {})
+    for kind in ("image", "gif", "document", "video", "alt_text"):
+        spec = m.get(kind)
+        if not spec:
+            continue
+        parts = []
+        if spec.get("formats"):
+            parts.append("formatos " + "/".join(spec["formats"]))
+        if spec.get("max_bytes"):
+            parts.append("até " + _fmt_bytes(spec["max_bytes"]))
+        if spec.get("max_pages"):
+            parts.append(f"até {spec['max_pages']} páginas")
+        if spec.get("ideal_pages"):
+            parts.append(f"ideal {spec['ideal_pages'][0]}–{spec['ideal_pages'][1]} páginas")
+        if spec.get("max_seconds"):
+            parts.append(f"até {spec['max_seconds']} s")
+        if spec.get("max_chars"):
+            parts.append(f"até {spec['max_chars']} caracteres")
+        for r in spec.get("recommended", []) if isinstance(spec.get("recommended"), list) else []:
+            parts.append(f"{r['name']} {r['width']}×{r['height']}")
+        if spec.get("no_crop_ratio_range"):
+            parts.append("sem corte entre " + " e ".join(spec["no_crop_ratio_range"]))
+        L.append(f"  {kind}: " + "; ".join(parts))
+    ev = p.get("evidence") or []
+    if ev:
+        L.append("  Evidência (valor · confiança · tipo · item da base):")
+        for e in ev:
+            note = f" — {e['note']}" if e.get("note") else ""
+            L.append(f"    - {e['field']}: {e['value']} · {e['confidence']} · {e['type']} · {e['kb']}{note}")
+    if p.get("notes"):
+        for n in p["notes"]:
+            L.append(f"  Nota: {n}")
+    srcs = p.get("sources", [])
+    if srcs:
+        L.append("  Fontes: " + "; ".join(_src_titles(srcs)))
+    return "\n".join(L)
+
+
+def cmd_limits(a: argparse.Namespace) -> int:
+    if a.platform == "all":
+        names = [n for n in kb.platform_names() if n != "generic"]
+        data = {n: kb.platform(n) for n in names}
+        emit(data, a.json, lambda d: "\n\n".join(render_platform(n, p) for n, p in d.items()))
+        return 0
+    p = kb.platform(a.platform)
+    emit(p, a.json, lambda d: render_platform(a.platform, d))
+    return 0
+
+
+def render_kb_item(it: dict) -> str:
+    L = [f"[{it['id']}] {it['title']}  ({it.get('type', '?')}, confiança {it.get('confidence', '?')}, verificado {it.get('verified_on', '?')}, volatilidade {it.get('volatility', '?')})",
+         f"    {it['claim']}"]
+    if it.get("value") not in (None, ""):
+        L.append(f"    Valor: {it['value']}")
+    if it.get("caveat"):
+        L.append(f"    Ressalva: {it['caveat']}")
+    if it.get("sources"):
+        L.append("    Fontes: " + "; ".join(_src_titles(it["sources"])))
+    return "\n".join(L)
+
+
+def cmd_kb(a: argparse.Namespace) -> int:
+    if a.kb_cmd == "search":
+        res = kb.search(a.query, limit=a.limit, platform=a.platform, topic=a.topic)
+        emit(res, a.json, lambda rs: "\n\n".join(render_kb_item(x) for x in rs) if rs else "Nenhum item encontrado. Tente outros termos ou rode: ad.py kb topics")
+        return 0
+    if a.kb_cmd == "show":
+        it = kb.get_item(a.id)
+        if not it:
+            raise AdError(f"item não encontrado: {a.id}", hint="use ad.py kb search '<termos>' para achar o id")
+        emit(it, a.json, render_kb_item)
+        return 0
+    if a.kb_cmd == "stale":
+        today = a.today or date.today().isoformat()
+        res = kb.stale_items(today)
+        emit(res, a.json, lambda rs: ("Itens a reverificar (passaram do prazo da volatilidade):\n" + "\n".join(f"  - {x['id']} ({x.get('volatility')}, {x.get('_age_days')} dias): {x['title']}" for x in rs)) if rs else f"Nenhum item vencido em {today}.")
+        return 0
+    if a.kb_cmd == "corrections":
+        items = [i for i in kb.load("kb")["items"] if i.get("manual_verdict") in (("corrigida", "refutada") if not a.all else ("corrigida", "refutada", "parcial"))]
+        if a.platform:
+            items = [i for i in items if i.get("platform") in (a.platform, "all")]
+        items.sort(key=lambda i: (i.get("manual_verdict"), i.get("platform"), i["id"]))
+
+        def render_corr(rows):
+            L = [f"{len(rows)} correção(ões) ao manual de origem (veredito da pesquisa de {kb.load('kb')['verified_on']}):"]
+            for i in rows:
+                L.append(f"\n[{i['manual_verdict'].upper()}] {i['id']} ({i['platform']}, {i['confidence']}) — {i['title']}")
+                L.append(f"    Afirme: {i['claim']}")
+                if i.get("caveat"):
+                    L.append(f"    O manual dizia/ressalva: {i['caveat']}")
+            return "\n".join(L)
+
+        emit(items, a.json, render_corr)
+        return 0
+    if a.kb_cmd == "list":
+        items = kb.load("kb")["items"]
+        for field, val in (("topic", a.topic), ("platform", a.platform), ("type", a.type), ("confidence", a.confidence)):
+            if val:
+                items = [i for i in items if i.get(field) == val]
+        emit(items[: a.limit], a.json, lambda rows: f"{len(items)} item(ns) (mostrando {len(rows)}):\n" + "\n".join(f"  {i['id']:48} {i['platform']:9} {i['confidence']:12} {i['title'][:70]}" for i in rows))
+        return 0
+    if a.kb_cmd == "topics":
+        items = kb.load("kb")["items"]
+        topics: dict[str, int] = {}
+        for it in items:
+            topics[it.get("topic", "?")] = topics.get(it.get("topic", "?"), 0) + 1
+        emit(topics, a.json, lambda t: "\n".join(f"  {k}: {v}" for k, v in sorted(t.items())))
+        return 0
+    return 2
+
+
+COMPLIANCE_AREAS = {
+    "publicidade": ("cmp.conar.", "cmp.cdc."),
+    "lgpd": ("cmp.lgpd.",),
+    "imagem": ("cmp.imagem.",),
+    "ia": ("cmp.aiact.", "cmp.pl2338."),
+    "plataformas": ("cmp.linkedin.", "cmp.x.", "cmp.reddit."),
+}
+
+
+def cmd_compliance(a: argparse.Namespace) -> int:
+    items = [i for i in kb.load("kb")["items"] if i["id"].startswith("cmp.")]
+    if a.area:
+        if a.area not in COMPLIANCE_AREAS:
+            raise AdError(f"área desconhecida: {a.area}", hint="use: " + ", ".join(sorted(COMPLIANCE_AREAS)))
+        items = [i for i in items if i["id"].startswith(COMPLIANCE_AREAS[a.area])]
+    if a.query:
+        q = kb.fold_text(a.query)
+        items = [i for i in items if q in kb.fold_text(i["title"] + " " + i["claim"] + " " + " ".join(i.get("tags", [])))]
+
+    def render(rows):
+        L = ["CONFORMIDADE AO DIVULGAR (Brasil e global) — NÃO é aconselhamento jurídico; reconfirme a norma vigente e consulte um advogado em caso de dúvida.", ""]
+        groups = {name: [r for r in rows if r["id"].startswith(pref)] for name, pref in COMPLIANCE_AREAS.items()}
+        for name, rs in groups.items():
+            if not rs:
+                continue
+            L.append(f"## {name.upper()} ({len(rs)})")
+            for r in rs:
+                L.append(f"- [{r['confidence']}] {r['title']}  ({r['id']})")
+                L.append(f"    {r['claim']}")
+                if r.get("caveat"):
+                    L.append(f"    Ressalva: {r['caveat']}")
+            L.append("")
+        return "\n".join(L)
+
+    emit(items, a.json, render)
+    return 0
+
+
+def cmd_checklist(a: argparse.Namespace) -> int:
+    items = kb.load("checklist")["items"]
+    if a.n is not None:
+        items = [i for i in items if i["n"] == a.n]
+        if not items:
+            raise AdError(f"item inexistente: {a.n}", hint="use 1 a 10")
+
+    def render(rows):
+        L = ["CHECKLIST PRÉ-PUBLICAÇÃO (lint de produção; ~2 minutos antes de publicar)"]
+        for i in rows:
+            mode = {"auto": "automático", "manual": "manual", "auto+manual": "automático + conferência", "image-check": "image-check", "manual+image-check": "manual + image-check"}.get(i["mode"], i["mode"])
+            L.append(f"\n{i['n']:>2}. {i['title']}  [{mode}]")
+            L.append(f"    Pergunta: {i['check']}")
+            L.append(f"    Evidência: {i['evidence']}")
+            L.append(f"    Como: {i['how']}")
+        return "\n".join(L)
+
+    emit(items, a.json, render)
+    return 0
+
+
+def cmd_rules(a: argparse.Namespace) -> int:
+    from . import lint
+
+    rows = [{"id": k, "grade": lint.GRADES.get(k, ""), "doc": v["doc"].splitlines()[0] if v["doc"] else ""} for k, v in sorted(lint.RULE_META.items())]
+    emit(rows, a.json, lambda rs: "\n".join(f"  {r['id']:26} {r['doc']}" + (f"  [{r['grade']}]" if r["grade"] else "") for r in rs))
+    return 0
+
+
+# --------------------------------------------------------------------------- planejamento e imagens (módulos tardios)
+
+
+def cmd_where(a: argparse.Namespace) -> int:
+    from . import planner
+
+    return planner.run_cli(a)
+
+
+def cmd_expect(a: argparse.Namespace) -> int:
+    from . import expect
+
+    return expect.run_cli(a)
+
+
+def cmd_blueprint(a: argparse.Namespace) -> int:
+    from . import planner
+
+    return planner.run_blueprint_cli(a)
+
+
+def cmd_image_prompt(a: argparse.Namespace) -> int:
+    from . import imageprompt
+
+    return imageprompt.run_cli(a)
+
+
+def cmd_capture(a: argparse.Namespace) -> int:
+    from . import imageprompt
+
+    return imageprompt.run_capture_cli(a)
+
+
+def cmd_image_check(a: argparse.Namespace) -> int:
+    from . import imagecheck
+
+    p = kb.platform(a.platform)
+    specs = dict(p.get("media", {}))
+    specs["platform"] = a.platform
+    r = imagecheck.check_file(a.file, specs, asset=a.asset, alt=a.alt)
+    def render(x):
+        L = [f"IMAGE-CHECK · {x['file']} · {x['kind']} {x.get('width')}×{x.get('height')} (razão {x.get('ratio')}) · {x['bytes']} bytes · plataforma {x.get('platform')} → {VERDICT_LABEL[x['verdict']]} "
+             f"({x['counts']['error']} erros · {x['counts']['warn']} avisos)"]
+        for c in x["checks"]:
+            if c["severity"] == "ok" and not a.verbose:
+                continue
+            L.append(f"  [{SEV_LABEL.get(c['severity'], c['severity'].upper())}] {c['id']} — {c['message']}" + (f"\n          Como corrigir: {c['hint']}" if c.get("hint") else ""))
+        return "\n".join(L)
+    emit(r, a.json, render)
+    return 1 if r["counts"]["error"] else 0
+
+
+def cmd_strip_gps(a: argparse.Namespace) -> int:
+    from . import imagestrip
+
+    r = imagestrip.strip_gps_jpeg(a.src, a.dst, overwrite=a.overwrite)
+    emit(r, a.json, lambda x: f"OK · removido: {', '.join(x['removed']) or 'nada'} · tinha GPS: {'sim' if x.get('had_gps') else 'não'} · orientação mantida: {x['kept_orientation']} · {x['bytes_before']} → {x['bytes_after']} bytes · {x['dst']}")
+    return 0
+
+
+def cmd_generate(a: argparse.Namespace) -> int:
+    from . import imageprompt
+
+    return imageprompt.run_generate_cli(a)
+
+
+# --------------------------------------------------------------------------- doctor
+
+
+def cmd_doctor(a: argparse.Namespace) -> int:
+    checks = []
+
+    def add(name, ok, detail="", level="ok"):
+        checks.append({"check": name, "ok": ok, "detail": detail, "level": level if ok else "falhou"})
+
+    v = sys.version_info
+    add("Python >= 3.10", v >= (3, 10), f"{v.major}.{v.minor}.{v.micro}")
+    for name in ("platforms", "lexicon", "lint_config", "sources", "kb", "blueprints", "channels", "benchmarks", "assets", "checklist"):
+        try:
+            data = kb.load(name)
+            n = len(data.get("items", data.get("sources", data.get("platforms", data.get("channels", data.get("blueprints", data.get("vocab", data)))))))
+            add(f"data/{name}.json", True, f"{n} entradas")
+        except AdError as e:
+            add(f"data/{name}.json", False, e.message)
+    try:
+        srcs = kb.sources()
+        missing = set()
+        for pl in kb.load("platforms")["platforms"].values():
+            missing |= {s for s in pl.get("sources", []) if s not in srcs}
+        for it in kb.load("kb")["items"]:
+            missing |= {s for s in it.get("sources", []) if s not in srcs}
+        add("referências de fontes resolvem", not missing, ", ".join(sorted(missing)[:6]))
+    except AdError as e:
+        add("referências de fontes resolvem", False, e.message)
+    try:
+        stale = kb.stale_items(date.today().isoformat())
+        add("base de conhecimento dentro do prazo", not stale, f"{len(stale)} item(ns) a reverificar" if stale else "ok", level="ok" if not stale else "aviso")
+    except Exception as e:  # noqa: BLE001
+        add("base de conhecimento dentro do prazo", False, str(e))
+    try:
+        from . import openrouter
+
+        key, origin = openrouter.load_api_key()
+        add("OPENROUTER_API_KEY (opcional, só para gerar imagem)", True, f"{'presente' if key else 'ausente'} (origem: {origin})", level="ok" if key else "aviso")
+    except Exception as e:  # noqa: BLE001
+        add("OPENROUTER_API_KEY (opcional)", True, f"módulo indisponível: {e.__class__.__name__}", level="aviso")
+    emit(checks, a.json, lambda cs: "\n".join(f"  [{'ok' if c['ok'] and c['level'] == 'ok' else 'aviso' if c['ok'] else 'FALHOU'}] {c['check']}" + (f" — {c['detail']}" if c["detail"] else "") for c in cs))
+    return 0 if all(c["ok"] for c in checks) else 1
+
+
+# --------------------------------------------------------------------------- parser
+
+
+def build_parser() -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(prog="ad.py", description="ad-agent-skill: validar textos, planejar canais, estimar expectativas e preparar imagens de campanhas de divulgação.")
+    p.add_argument("--version", action="version", version=f"ad-agent-skill {__version__}")
+    sub = p.add_subparsers(dest="cmd", required=True)
+
+    s = sub.add_parser("lint", help="valida um texto (post, título, comentário, thread, alt) contra as regras verificadas")
+    s.add_argument("file", nargs="?", help="arquivo de texto ou '-' para stdin")
+    s.add_argument("--text", help="texto inline (alternativa ao arquivo)")
+    s.add_argument("--platform", "-p", default="linkedin", help="linkedin|x|hn|reddit|threads|bluesky|generic")
+    s.add_argument("--kind", "-k", default="post", choices=["post", "title", "comment", "thread", "alt"])
+    s.add_argument("--lang", default="auto", choices=["auto", "pt", "en"])
+    s.add_argument("--premium", action="store_true", help="X Premium (post longo)")
+    s.add_argument("--blueprint", "-b", help="checa a estrutura de um blueprint (ex.: show-hn, post-mortem, benchmark)")
+    s.add_argument("--min-severity", default="info", choices=["info", "warn", "error"])
+    s.add_argument("--max-evidence", type=int, default=3)
+    s.add_argument("--strict", action="store_true", help="avisos também retornam exit 1")
+    s.add_argument("--json", action="store_true")
+    s.set_defaults(fn=cmd_lint)
+
+    s = sub.add_parser("fold", help="mostra o que aparece antes do 'ver mais' (LinkedIn)")
+    s.add_argument("file", nargs="?")
+    s.add_argument("--text")
+    s.add_argument("--platform", "-p", default="linkedin")
+    s.add_argument("--json", action="store_true")
+    s.set_defaults(fn=cmd_fold)
+
+    s = sub.add_parser("limits", help="limites e políticas verificados de uma plataforma (ou 'all')")
+    s.add_argument("platform")
+    s.add_argument("--json", action="store_true")
+    s.set_defaults(fn=cmd_limits)
+
+    s = sub.add_parser("kb", help="base de conhecimento verificada (afirmações com fonte, data e confiança)")
+    ksub = s.add_subparsers(dest="kb_cmd", required=True)
+    k = ksub.add_parser("search")
+    k.add_argument("query")
+    k.add_argument("--platform")
+    k.add_argument("--topic")
+    k.add_argument("--limit", type=int, default=6)
+    k.add_argument("--json", action="store_true")
+    k = ksub.add_parser("show")
+    k.add_argument("id")
+    k.add_argument("--json", action="store_true")
+    k = ksub.add_parser("stale")
+    k.add_argument("--today")
+    k.add_argument("--json", action="store_true")
+    k = ksub.add_parser("topics")
+    k.add_argument("--json", action="store_true")
+    k = ksub.add_parser("corrections", help="o que a pesquisa corrigiu/refutou no manual de origem")
+    k.add_argument("--platform")
+    k.add_argument("--all", action="store_true", help="inclui as parcialmente confirmadas")
+    k.add_argument("--json", action="store_true")
+    k = ksub.add_parser("list", help="lista itens com filtros")
+    k.add_argument("--topic")
+    k.add_argument("--platform")
+    k.add_argument("--type")
+    k.add_argument("--confidence")
+    k.add_argument("--limit", type=int, default=40)
+    k.add_argument("--json", action="store_true")
+    s.set_defaults(fn=cmd_kb)
+
+    s = sub.add_parser("checklist", help="os 10 pontos pré-publicação (com evidência e como automatizar cada um)")
+    s.add_argument("n", nargs="?", type=int, help="número do item (1-10); vazio = todos")
+    s.add_argument("--json", action="store_true")
+    s.set_defaults(fn=cmd_checklist)
+
+    s = sub.add_parser("compliance", help="obrigações ao divulgar: publicidade (CONAR/CDC), LGPD, imagem, rótulo de IA e políticas das plataformas")
+    s.add_argument("--area", help="publicidade|lgpd|imagem|ia|plataformas")
+    s.add_argument("--query", help="filtra por palavra")
+    s.add_argument("--json", action="store_true")
+    s.set_defaults(fn=cmd_compliance)
+
+    s = sub.add_parser("rules", help="lista as regras do linter")
+    s.add_argument("--json", action="store_true")
+    s.set_defaults(fn=cmd_rules)
+
+    s = sub.add_parser("where", help="recomenda onde publicar a partir do perfil da empresa")
+    s.add_argument("--profile", help="JSON do perfil (veja assets/profile.example.json)")
+    s.add_argument("--type", help="oss-library|devtool-saas|b2b-saas|b2c-app|agency-consultancy|personal-brand")
+    s.add_argument("--goal", action="append", help="adoption|stars|signups|leads|hiring|awareness|community|feedback|sales (repetível)")
+    s.add_argument("--geo", help="BR|global")
+    s.add_argument("--lang", help="pt-BR|en")
+    s.add_argument("--hours", type=float, help="horas por semana disponíveis")
+    s.add_argument("--budget", type=float, help="orçamento mensal em US$ (0 = só orgânico)")
+    s.add_argument("--has", help="ativos disponíveis, separados por vírgula: public_repo,demo_no_signup,video_demo,benchmarks,case_studies,founder_photo,screenshots,landing_page")
+    s.add_argument("--followers", action="append", help="canal=N (ex.: linkedin=500) repetível")
+    s.add_argument("--top", type=int, default=8, help="quantos canais detalhar (padrão 8)")
+    s.add_argument("--json", action="store_true")
+    s.set_defaults(fn=cmd_where)
+
+    s = sub.add_parser("expect", help="o que esperar de uma campanha: faixas honestas, funil e como medir")
+    s.add_argument("--channel", "-c", action="append", help="id do canal (veja: ad.py expect --list)")
+    s.add_argument("--list", action="store_true", help="lista os canais/campanhas disponíveis")
+    s.add_argument("--followers", type=int, help="seguidores do perfil (para canais por seguidores)")
+    s.add_argument("--impressions", type=float)
+    s.add_argument("--ctr", type=float, help="taxa de clique (0-1)")
+    s.add_argument("--signup-rate", type=float, help="taxa de cadastro por clique (0-1)")
+    s.add_argument("--paid-rate", type=float, help="taxa de pagantes por cadastro (0-1)")
+    s.add_argument("--json", action="store_true")
+    s.set_defaults(fn=cmd_expect)
+
+    s = sub.add_parser("blueprint", help="esqueleto e regras de um dos blueprints de post")
+    s.add_argument("name", nargs="?", help="show-hn|post-mortem|workflow-in-public|benchmark|saveable|humor (vazio = lista)")
+    s.add_argument("--platform", "-p")
+    s.add_argument("--json", action="store_true")
+    s.set_defaults(fn=cmd_blueprint)
+
+    s = sub.add_parser("image-prompt", help="monta o prompt de geração de imagem (não fotorrealista) + especificações + alt text")
+    s.add_argument("--type", "-t", required=True, help="diagram|code-card|cover|carousel-slide|stat-card|quote-card|thumbnail")
+    s.add_argument("--platform", "-p", default="linkedin")
+    s.add_argument("--title", help="título/mensagem principal")
+    s.add_argument("--text", action="append", help="textos curtos que devem aparecer na imagem (repetível)")
+    s.add_argument("--palette", help="cores em hex separadas por vírgula (ex.: '#0B1220,#2F6BFF,#FFFFFF')")
+    s.add_argument("--style", default="dark", choices=["dark", "light"])
+    s.add_argument("--model-family", default="generic", help="generic|gpt-image|gemini|flux|recraft|seedream")
+    s.add_argument("--json", action="store_true")
+    s.set_defaults(fn=cmd_image_prompt)
+
+    s = sub.add_parser("capture", help="como obter o ativo REAL: print do produto, terminal, código, foto da pessoa...")
+    s.add_argument("kind", nargs="?", help="product-screenshot|ui-recording|terminal-demo|code-screenshot|diagram|person-photo|whiteboard-photo|chart|carousel (vazio = lista)")
+    s.add_argument("--platform", "-p", default="linkedin")
+    s.add_argument("--commands", help="(terminal-demo) comandos separados por ';' para gerar o arquivo .tape do VHS")
+    s.add_argument("--title")
+    s.add_argument("--out", help="grava o arquivo gerado (ex.: demo.tape)")
+    s.add_argument("--json", action="store_true")
+    s.set_defaults(fn=cmd_capture)
+
+    s = sub.add_parser("image-check", help="valida arquivo de imagem/PDF/vídeo contra as specs da plataforma (dimensão, peso, GPS, C2PA, alt)")
+    s.add_argument("file")
+    s.add_argument("--platform", "-p", default="linkedin")
+    s.add_argument("--asset", choices=["image", "gif", "document", "video"])
+    s.add_argument("--alt")
+    s.add_argument("--verbose", "-v", action="store_true")
+    s.add_argument("--json", action="store_true")
+    s.set_defaults(fn=cmd_image_check)
+
+    s = sub.add_parser("strip-gps", help="reescreve um JPEG sem GPS/EXIF identificador (preserva a orientação)")
+    s.add_argument("src")
+    s.add_argument("dst")
+    s.add_argument("--overwrite", action="store_true")
+    s.add_argument("--json", action="store_true")
+    s.set_defaults(fn=cmd_strip_gps)
+
+    s = sub.add_parser("generate", help="(opcional) gera a imagem via OpenRouter /api/v1/images (precisa de OPENROUTER_API_KEY e saldo > US$ 1)")
+    s.add_argument("--prompt")
+    s.add_argument("--prompt-file")
+    s.add_argument("--model", default=None, help="id do modelo (ex.: google/gemini-3.1-flash-image); veja --list-models")
+    s.add_argument("--platform", "-p", help="define a proporção recomendada da plataforma")
+    s.add_argument("--aspect-ratio")
+    s.add_argument("--resolution")
+    s.add_argument("--quality")
+    s.add_argument("--n", type=int, default=1)
+    s.add_argument("--out", default="out/imagem.png")
+    s.add_argument("--dry-run", action="store_true", help="mostra a requisição sem gastar nada")
+    s.add_argument("--allow-photoreal", action="store_true", help="ignora a trava contra pessoas/produtos fotorrealistas gerados por IA (não recomendado)")
+    s.add_argument("--overwrite", action="store_true")
+    s.add_argument("--list-models", action="store_true")
+    s.add_argument("--account", action="store_true", help="mostra limite/saldo da chave (mascarada)")
+    s.add_argument("--json", action="store_true")
+    s.set_defaults(fn=cmd_generate)
+
+    s = sub.add_parser("doctor", help="diagnóstico: Python, dados, fontes, prazo de verificação, chave OpenRouter (opcional)")
+    s.add_argument("--json", action="store_true")
+    s.set_defaults(fn=cmd_doctor)
+    return p
+
+
+TEXT_OPTIONS = {"--text", "--title", "--alt", "--prompt", "--commands", "--palette", "--query"}
+
+
+def _merge_dash_values(argv: list[str]) -> list[str]:
+    """Permite valores que começam com '-' (ex.: --text "-58%") em opções de texto: vira --text=-58%."""
+    out: list[str] = []
+    i = 0
+    while i < len(argv):
+        a = argv[i]
+        if a in TEXT_OPTIONS and i + 1 < len(argv) and argv[i + 1].startswith("-") and argv[i + 1] != "--" and not argv[i + 1].startswith("--"):
+            out.append(f"{a}={argv[i + 1]}")
+            i += 2
+            continue
+        out.append(a)
+        i += 1
+    return out
+
+
+class _RedactingStream:
+    """Envolve stdout/stderr e mascara qualquer segredo conhecido antes de escrever (nenhum comando ecoa credenciais)."""
+
+    def __init__(self, inner) -> None:
+        self._inner = inner
+
+    def write(self, s):
+        if isinstance(s, str) and len(s) > 8:
+            try:
+                from . import lint
+
+                s = lint.redact_text(s)
+            except Exception:  # noqa: BLE001 - a máscara nunca pode derrubar a saída
+                pass
+        return self._inner.write(s)
+
+    def __getattr__(self, name):
+        return getattr(self._inner, name)
+
+
+def main(argv: list[str] | None = None) -> int:
+    _utf8()
+    real_out, real_err = sys.stdout, sys.stderr
+    sys.stdout, sys.stderr = _RedactingStream(real_out), _RedactingStream(real_err)
+    try:
+        parser = build_parser()
+        try:
+            args = parser.parse_args(_merge_dash_values(list(sys.argv[1:] if argv is None else argv)))
+        except SystemExit as exc:  # argparse: o aviso de uso também passa pela máscara
+            return int(exc.code or 0) if isinstance(exc.code, int) else 2
+        try:
+            return int(args.fn(args) or 0)
+        except AdError as e:
+            print(e.format(), file=sys.stderr)
+            return e.code
+        except BrokenPipeError:
+            return 141
+        except KeyboardInterrupt:
+            print("Interrompido.", file=sys.stderr)
+            return 130
+        except (OSError, UnicodeError, RecursionError, ValueError) as e:
+            print(f"Erro: não foi possível concluir ({e.__class__.__name__}) — Solução: confira o arquivo/entrada (UTF-8, permissão de leitura, caminho existente) e tente de novo", file=sys.stderr)
+            return 2
+    finally:
+        sys.stdout, sys.stderr = real_out, real_err
+

@@ -1,0 +1,529 @@
+{
+ "version": 1,
+ "verified_on": "2026-12-03",
+ "principles": [
+  {
+   "text": "Alcance não é cliente: no caso documentado, 430 mil impressões geraram ~400 seguidores (0,1%); impressão mede visibilidade, não audiência."
+  },
+  {
+   "text": "Estrela não é usuário: o efeito do Hacker News em estrelas é um pulso curto (~92% em 48 h) e a maioria dos Show HN fica em poucos pontos (mediana 2); nenhum dado mede conversão de estrela em uso."
+  },
+  {
+   "text": "Média ≠ típico: casos de sucesso têm viés de sobrevivência; a mediana de um Show HN é 2 pontos."
+  },
+  {
+   "text": "Faixas de fornecedores e agências são estimativas, não benchmarks oficiais (o LinkedIn não publica impressões por post; nenhuma rede publica CPC médio)."
+  },
+  {
+   "text": "Não há horizonte verificado para efeitos compostos (3–6 meses não tem fonte com método): planeje séries, meça e ajuste."
+  },
+  {
+   "text": "Meça tudo com UTM, referrers do GitHub (janela de 14 dias) e 'Onde nos conheceu?' no cadastro."
+  }
+ ],
+ "funnel_defaults": {
+  "signup_rate": {
+   "low": 0.01,
+   "base": 0.02,
+   "high": 0.05,
+   "basis": "faixas de fornecedores: Show HN/Product Hunt 1–5% das visitas (muito-baixa; ilustrativo)"
+  }
+ },
+ "campaigns": {
+  "show-hn": {
+   "label": "Show HN (Hacker News)",
+   "paid": false,
+   "metrics": [
+    {
+     "label": "Pontos que um Show HN costuma receber",
+     "text": "mediana 2 pontos; 61,6% nunca recebem comentário; 10+ pontos: 9,5%; 50+: 2,9%; 100+: 1,6–2,2%",
+     "confidence": "moderada",
+     "basis": "70.893 posts (out/2024–out/2026) e 52 semanas até nov/2026; observacional",
+     "kb": [
+      "exp.hn.show-hn-base-rate-median-2",
+      "exp.hn.show-hn-threshold-rates"
+     ]
+    },
+    {
+     "label": "Estrelas no GitHub (média de lançamentos de IA)",
+     "text": "121 em 24 h, 189 em 48 h e 289 em 7 dias (média; a mediana é bem menor)",
+     "confidence": "baixa",
+     "basis": "138 repositórios de IA/LLM lançados em 2024–2025 (preprint); poucos casos virais puxam a média",
+     "kb": [
+      "exp.hn.stars-pulse"
+     ]
+    },
+    {
+     "label": "Show HN que chega longe (≥258 pontos)",
+     "text": "mediana de 509 estrelas no dia 1, ~40 no dia 2, ~9/dia nos dias 3–7 e ~0 nos dias 8–30; ~92% do ganho em 48 h",
+     "confidence": "baixa",
+     "basis": "análise de blog (abr/2026) só dos ~500 mais bem pontuados: viés de seleção",
+     "kb": [
+      "exp.hn.show-hn-successful-day-curve",
+      "exp.hn.stars-per-point-king"
+     ]
+    },
+    {
+     "label": "Selo 'Show HN'",
+     "text": "sem vantagem estatisticamente significativa sobre um post comum (−119 estrelas em 48 h; p = 0,39)",
+     "confidence": "baixa",
+     "basis": "138 lançamentos de ferramentas de IA; ausência de evidência, não prova de ausência",
+     "kb": [
+      "exp.hn.show-hn-badge-no-advantage"
+     ]
+    },
+    {
+     "label": "Clientes pagantes",
+     "text": "só casos: 0 pagantes (Cronitor, ~25 cadastros) a ~30–49 (Simple Analytics, UpVPN); não existe taxa de conversão publicada",
+     "confidence": "muito-baixa",
+     "basis": "autorrelatos de blogs, com viés de sobrevivência",
+     "kb": [
+      "exp.hn.front-page-zero-paying-cases",
+      "exp.hn.positive-cases-paying-customers"
+     ]
+    }
+   ],
+   "timeline": "Pico de estrelas e visitas em 24–48 h; a thread fecha para comentários em ~2 semanas. Resultado composto em 3–6 meses não tem fonte com método.",
+   "caveats": [
+    "Todos os números são observacionais; casos de sucesso têm viés de sobrevivência e a mediana de um Show HN é 2 pontos.",
+    "Estrela mede atenção, não adoção: o exemplo '5.000 estrelas e 12 usuários ativos' é ilustrativo (hipotético), não medido.",
+    "Dos repositórios de 2025 que foram ao Show HN, 24,2% não tiveram commits depois (13,4% em 2021): só publique com capacidade de manter.",
+    "Faixas de visitas por posição (20–100 mil no top 1–5) vêm de fornecedores, sem método: não use."
+   ],
+   "measure": [
+    "Use um link com UTM por canal (utm_source/utm_medium/utm_campaign); no Lobsters o link deve ser limpo (UTM é removido).",
+    "GitHub: Insights › Traffic › Referring sites guarda só os 14 últimos dias — registre os números durante e logo após o lançamento.",
+    "Anote estrelas e forks antes e em 24 h, 48 h e 7 dias (star history) e pergunte 'Onde nos conheceu?' no cadastro (atribuição autodeclarada)."
+   ],
+   "do_not_promise": [
+    "Primeira página ou qualquer posição",
+    "Milhares de estrelas ou dezenas de milhares de visitas",
+    "Clientes pagantes",
+    "Que o selo Show HN dê vantagem"
+   ],
+   "kb": [
+    "exp.hn.show-hn-base-rate-median-2",
+    "exp.hn.stars-pulse",
+    "exp.hn.show-hn-successful-day-curve",
+    "exp.hn.show-hn-project-mortality"
+   ]
+  },
+  "product-hunt": {
+   "label": "Product Hunt (lançamento de dev tool)",
+   "paid": false,
+   "metrics": [
+    {
+     "label": "Visitas e cadastros no dia (dev tools)",
+     "text": "~0,7–2,5 mil visitas e ~10–660 cadastros no dia (4 casos autorrelatados; OpenStatus #2: 687 visitas e ~10 usuários)",
+     "confidence": "baixa",
+     "basis": "casos autorrelatados (guia Every Debut e gist), com viés de sobrevivência",
+     "kb": [
+      "exp.product-hunt.dev-tools-day-results"
+     ]
+    },
+    {
+     "label": "Upvotes e clientes",
+     "text": "upvotes não preveem clientes: o nº 1 de 2024 (612 upvotes) teve 1 pagante; um projeto de 2023 (300 upvotes) teve 91",
+     "confidence": "muito-baixa",
+     "basis": "dois casos de um mesmo guia",
+     "kb": [
+      "exp.product-hunt.upvotes-dont-predict-customers"
+     ]
+    },
+    {
+     "label": "Faixas de agregadores (use só como ordem de grandeza)",
+     "text": "featured: 1–5 mil visitantes e 10–150 cadastros; não featured: 100–500 visitantes e 1–15 cadastros",
+     "confidence": "muito-baixa",
+     "basis": "agregadores sem amostra nem método",
+     "kb": [
+      "exp.product-hunt.aggregator-ranges"
+     ]
+    }
+   ],
+   "timeline": "Pico de ~1 dia; o dia 2 vale ~20–36% do dia 1 e os dias 3–7 <10% (estimativa de fornecedor).",
+   "caveats": [
+    "O lançamento multiplica a audiência que você já tem: o Dub (#1 do dia, semana e mês) já tinha >15 mil estrelas e >25 mil e-mails.",
+    "Pedir upvote é proibido; comprar upvotes ou usar contas falsas pode remover o lançamento e banir a conta.",
+    "O destaque na homepage é decisão editorial; a fórmula do ranking não é pública."
+   ],
+   "measure": [
+    "Use um link com UTM por canal (utm_source/utm_medium/utm_campaign); no Lobsters o link deve ser limpo (UTM é removido).",
+    "GitHub: Insights › Traffic › Referring sites guarda só os 14 últimos dias — registre os números durante e logo após o lançamento.",
+    "Anote estrelas e forks antes e em 24 h, 48 h e 7 dias (star history) e pergunte 'Onde nos conheceu?' no cadastro (atribuição autodeclarada)."
+   ],
+   "do_not_promise": [
+    "Topo do dia",
+    "Destaque na homepage",
+    "Cadastros ou clientes",
+    "Resultado sem preparo de semanas"
+   ],
+   "kb": [
+    "exp.product-hunt.dev-tools-day-results",
+    "exp.product-hunt.upvotes-dont-predict-customers",
+    "ch.product-hunt.upvote-rules"
+   ]
+  },
+  "linkedin-posts": {
+   "label": "LinkedIn (posts de perfil pessoal)",
+   "paid": false,
+   "by_followers": [
+    {
+     "min": 0,
+     "max": 999,
+     "text": "~148–200 impressões por post (estimativa de fornecedores, nível D)"
+    },
+    {
+     "min": 1000,
+     "max": 4999,
+     "text": "~479–500 impressões por post"
+    },
+    {
+     "min": 5000,
+     "max": 9999,
+     "text": "~750–774 impressões por post"
+    },
+    {
+     "min": 10000,
+     "max": 24999,
+     "text": "~1.216–1.250 impressões por post"
+    },
+    {
+     "min": 25000,
+     "max": 49999,
+     "text": "~2.143–2.450 impressões por post"
+    },
+    {
+     "min": 50000,
+     "max": 99999,
+     "text": "~5,1 mil impressões por post"
+    },
+    {
+     "min": 100000,
+     "max": 100000000,
+     "text": "~12,5 mil impressões por post"
+    }
+   ],
+   "metrics": [
+    {
+     "label": "Impressões por post",
+     "text": "o LinkedIn não publica benchmarks: use as faixas por seguidores acima como ordem de grandeza",
+     "confidence": "baixa",
+     "basis": "posts de LinkedIn com dados (nível D); método e amostra não informados",
+     "kb": [
+      "exp.linkedin.impressions-per-post-by-followers"
+     ]
+    },
+    {
+     "label": "Engajamento mediano por post (Buffer, 2025)",
+     "text": "~6,1% no LinkedIn (inclui cliques; carrossel 21,77% > vídeo 7,35% > imagem 6,52% > link 3,81% > texto 3,18%)",
+     "confidence": "moderada",
+     "basis": "52 milhões+ de posts; as taxas de plataformas diferentes não são comparáveis",
+     "kb": [
+      "exp.engagement.medians-linkedin-x-threads-2025",
+      "fmt.buffer.linkedin-ranking"
+     ]
+    },
+    {
+     "label": "De impressão a seguidor",
+     "text": "~0,1% (um caso: 430 mil impressões → ~400 seguidores; ~1 milhão de impressões para 1.000 seguidores)",
+     "confidence": "baixa",
+     "basis": "caso único autodeclarado (Foundera)",
+     "kb": [
+      "exp.linkedin.impression-to-follower-0-1pct"
+     ]
+    },
+    {
+     "label": "Perfil pessoal vs. página da empresa",
+     "text": "perfis pessoais rendem várias vezes mais (2–5×, nível D); páginas aparecem em ~2% do feed (não dos seguidores)",
+     "confidence": "muito-baixa",
+     "basis": "estudo da Refine Labs com 7 perfis e fornecedores",
+     "kb": [
+      "exp.linkedin.personal-vs-page-2-5x",
+      "li.ch.profile-vs-page-5x-refine-labs"
+     ]
+    },
+    {
+     "label": "O que mexe nas reações (Flypost, intra-criador)",
+     "text": "imagem +35%, história pessoal +33%, 1ª pessoa +19%, detalhes concretos +15%; pergunta de abertura −17%, 'Comente PALAVRA' −24%, enquete −58%, link −13%, 3–5 hashtags −8%",
+     "confidence": "moderada",
+     "basis": "116 mil+ posts de 2.400+ criadores B2B; observacional; mede reações, não alcance",
+     "kb": [
+      "li.hashtags.flypost-count-effect",
+      "exp.flypost-not-controlled-experiment"
+     ]
+    }
+   ],
+   "timeline": "Resultado composto em 3–6 meses não tem fonte com método; planeje uma série de posts (não um post isolado).",
+   "caveats": [
+    "Alcance não é cliente. Impressão mede visibilidade, não audiência.",
+    "O alcance orgânico médio caiu em 2025 (−34% a −65% segundo estudos diferentes; amostras e métodos divergem).",
+    "O Flypost é observacional e fonte única para história, 1ª pessoa e IA: trate como correlação."
+   ],
+   "measure": [
+    "Use um link com UTM por canal (utm_source/utm_medium/utm_campaign); no Lobsters o link deve ser limpo (UTM é removido).",
+    "GitHub: Insights › Traffic › Referring sites guarda só os 14 últimos dias — registre os números durante e logo após o lançamento.",
+    "Anote estrelas e forks antes e em 24 h, 48 h e 7 dias (star history) e pergunte 'Onde nos conheceu?' no cadastro (atribuição autodeclarada).",
+    "Meça alcance e ações (cliques, salvamentos, respostas), não só impressões."
+   ],
+   "do_not_promise": [
+    "Viralização",
+    "Seguidores ou leads por post",
+    "Efeito do 'salvamento' como multiplicador (é estimativa de fornecedor)"
+   ],
+   "kb": [
+    "exp.linkedin.impressions-per-post-by-followers",
+    "exp.linkedin.impression-to-follower-0-1pct",
+    "exp.engagement.medians-linkedin-x-threads-2025"
+   ]
+  },
+  "x-posts": {
+   "label": "X (posts e threads)",
+   "paid": false,
+   "metrics": [
+    {
+     "label": "Impressões medianas por post (Buffer, até ago/2025)",
+     "text": "contas gratuitas < 100; Premium ~600; Premium+ > 1.550",
+     "confidence": "moderada",
+     "basis": "análise de 18,8 mi de posts de 71 mil contas; observacional",
+     "kb": [
+      "x.reach.tier-medians"
+     ]
+    },
+    {
+     "label": "Engajamento mediano (Buffer)",
+     "text": "contas gratuitas 0% (metade sem interação visível num post típico); assinantes ~0,49–0,55%",
+     "confidence": "moderada",
+     "basis": "fonte única (Buffer)",
+     "kb": [
+      "x.exp.buffer-baseline"
+     ]
+    },
+    {
+     "label": "Premium vs. gratuita",
+     "text": "~10× o alcance mediano (observacional; quem assina pode já ter mais audiência)",
+     "confidence": "moderada",
+     "basis": "fonte única, sem controle de seleção",
+     "kb": [
+      "x.reach.premium-10x"
+     ]
+    },
+    {
+     "label": "Engajamento mediano (Buffer)",
+     "text": "~2,5–2,8% no X em 2025 (a página é inconsistente); por formato (estudo de mar/2026, período não informado): texto 3,56% > imagem 3,40% > vídeo 2,96% > link 2,25%",
+     "confidence": "moderada",
+     "basis": "taxa = engajamentos ÷ alcance; conceito de engajamento varia por rede",
+     "kb": [
+      "exp.engagement.medians-linkedin-x-threads-2025",
+      "fmt.buffer.x-ranking"
+     ]
+    }
+   ],
+   "timeline": "Sem horizonte verificado; a atenção a um post dura horas.",
+   "caveats": [
+    "Links: evidência conflitante (0% em contas gratuitas até ago/2025; a liderança do X disse em jul/2026 que links não são penalizados).",
+    "Não há impressões por tamanho de conta no X nas fontes lidas."
+   ],
+   "measure": [
+    "Use um link com UTM por canal (utm_source/utm_medium/utm_campaign); no Lobsters o link deve ser limpo (UTM é removido).",
+    "GitHub: Insights › Traffic › Referring sites guarda só os 14 últimos dias — registre os números durante e logo após o lançamento.",
+    "Anote estrelas e forks antes e em 24 h, 48 h e 7 dias (star history) e pergunte 'Onde nos conheceu?' no cadastro (atribuição autodeclarada)."
+   ],
+   "do_not_promise": [
+    "Alcance de conta paga em conta gratuita",
+    "Viralização",
+    "Que 'link na 1ª resposta' seja regra"
+   ],
+   "kb": [
+    "x.reach.tier-medians",
+    "x.exp.buffer-baseline",
+    "x.reach.premium-10x"
+   ]
+  },
+  "threads": {
+   "label": "Threads",
+   "paid": false,
+   "metrics": [
+    {
+     "label": "Engajamento mediano por post (Buffer)",
+     "text": "~3,6% em 2025, queda de ~18% sobre ~4,4% em 2024; vídeo 5,55% > imagem 4,55% > texto 2,79% > link 2,34%",
+     "confidence": "moderada",
+     "basis": "fonte única (Buffer); engajamento sobre o alcance",
+     "kb": [
+      "th.exp.buffer-median-decline",
+      "fmt.buffer.threads-ranking"
+     ]
+    },
+    {
+     "label": "Responder aos comentários",
+     "text": "+42% de engajamento quando o autor responde no próprio post (observacional)",
+     "confidence": "moderada",
+     "basis": "Buffer, 2026",
+     "kb": [
+      "th.exp.reply-to-comments-42"
+     ]
+    }
+   ],
+   "timeline": "Sem horizonte verificado.",
+   "caveats": [
+    "Só a documentação da API foi lida para os limites; engajamento é correlação."
+   ],
+   "measure": [
+    "Use um link com UTM por canal (utm_source/utm_medium/utm_campaign); no Lobsters o link deve ser limpo (UTM é removido).",
+    "GitHub: Insights › Traffic › Referring sites guarda só os 14 últimos dias — registre os números durante e logo após o lançamento.",
+    "Anote estrelas e forks antes e em 24 h, 48 h e 7 dias (star history) e pergunte 'Onde nos conheceu?' no cadastro (atribuição autodeclarada)."
+   ],
+   "do_not_promise": [
+    "Alcance ou seguidores"
+   ],
+   "kb": [
+    "th.exp.buffer-median-decline",
+    "th.exp.reply-to-comments-42"
+   ]
+  },
+  "linkedin-ads": {
+   "label": "LinkedIn Ads (campanha paga)",
+   "paid": true,
+   "metrics": [
+    {
+     "label": "Mínimos oficiais",
+     "text": "US$ 10/dia (qualquer formato), US$ 30/dia (Dynamic Group Budget), US$ 100 de orçamento total; público ≥ 300 membros",
+     "confidence": "alta",
+     "basis": "documentação oficial do LinkedIn",
+     "kb": [
+      "paid.linkedin.min-budget",
+      "paid.linkedin.min-audience"
+     ]
+    },
+    {
+     "label": "CPC B2B",
+     "text": "US$ 5,59 (média DemandSense), 9,39 (Metadata.io), 13,23 (mediana ZenABM), 21,68 (mediana Kiin Labs, alvo EUA)",
+     "confidence": "baixa",
+     "basis": "métodos e amostras diferentes; fornecedores",
+     "kb": [
+      "paid.linkedin.cpc-benchmarks-2026"
+     ]
+    },
+    {
+     "label": "CPM e CPL",
+     "text": "CPM US$ 30–91; CPL US$ 75–300 (mediana 292); CTR 0,42% (fonte única, nível D)",
+     "confidence": "baixa",
+     "basis": "fornecedores/agências",
+     "kb": [
+      "paid.linkedin.cpm-benchmarks-2026",
+      "paid.linkedin.cpl-benchmarks-2026",
+      "paid.linkedin.ctr-median-zenabm"
+     ]
+    },
+    {
+     "label": "Conta de padaria",
+     "text": "US$ 10/dia ≈ US$ 300 em 30 dias ≈ 14–54 cliques e ~1 lead (cálculo da pesquisa a partir de CPC e CPL de fornecedores)",
+     "confidence": "baixa",
+     "basis": "inferência, não dado de fonte",
+     "kb": [
+      "paid.all.expectation-calc-10-usd-day"
+     ]
+    }
+   ],
+   "timeline": "Teste de 2–4 semanas com UTM antes de escalar.",
+   "caveats": [
+    "Não existe média oficial de CPC/CPM/CTR: toda faixa é estimativa de fornecedor/agência.",
+    "Devs têm 'cegueira' a anúncios: avalie o orgânico antes."
+   ],
+   "measure": [
+    "Use um link com UTM por canal (utm_source/utm_medium/utm_campaign); no Lobsters o link deve ser limpo (UTM é removido).",
+    "GitHub: Insights › Traffic › Referring sites guarda só os 14 últimos dias — registre os números durante e logo após o lançamento.",
+    "Anote estrelas e forks antes e em 24 h, 48 h e 7 dias (star history) e pergunte 'Onde nos conheceu?' no cadastro (atribuição autodeclarada)."
+   ],
+   "do_not_promise": [
+    "Leads por real investido",
+    "Que anúncio supere o orgânico"
+   ],
+   "kb": [
+    "paid.linkedin.min-budget",
+    "paid.linkedin.cpc-benchmarks-2026",
+    "paid.all.benchmarks-are-vendor-estimates"
+   ]
+  },
+  "reddit-ads": {
+   "label": "Reddit Ads (campanha paga)",
+   "paid": true,
+   "metrics": [
+    {
+     "label": "Orçamento recomendado pelo Reddit",
+     "text": "≥ US$ 100/dia (~US$ 50/dia para tráfego; 7–14 dias de aprendizado)",
+     "confidence": "alta",
+     "basis": "documentação oficial",
+     "kb": [
+      "paid.reddit.budget-recommendation-100-per-day"
+     ]
+    },
+    {
+     "label": "CPC e CPM (fornecedores)",
+     "text": "CPC US$ 0,50–2,50 e CPM US$ 3–9 (interesse amplo); tech/SaaS: CPC US$ 1,50–4,00 e CPM US$ 6–12",
+     "confidence": "baixa",
+     "basis": "faixas de agências sem amostra",
+     "kb": [
+      "paid.reddit.cpc-cpm-broad-interest",
+      "paid.reddit.cpc-cpm-tech-saas"
+     ]
+    }
+   ],
+   "timeline": "Teste de 2–4 semanas.",
+   "caveats": [
+    "O mínimo de US$ 5/dia por ad group só aparece em agência (não oficial).",
+    "Imagem: 1:1 1080×1080, 4:5 1080×1350, 4:3 1440×1080, 16:9 1920×1080; título ≤300 (mirar <100)."
+   ],
+   "measure": [
+    "Use um link com UTM por canal (utm_source/utm_medium/utm_campaign); no Lobsters o link deve ser limpo (UTM é removido).",
+    "GitHub: Insights › Traffic › Referring sites guarda só os 14 últimos dias — registre os números durante e logo após o lançamento.",
+    "Anote estrelas e forks antes e em 24 h, 48 h e 7 dias (star history) e pergunte 'Onde nos conheceu?' no cadastro (atribuição autodeclarada)."
+   ],
+   "do_not_promise": [
+    "Resultado sem teste"
+   ],
+   "kb": [
+    "paid.reddit.budget-recommendation-100-per-day",
+    "paid.reddit.cpc-cpm-tech-saas"
+   ]
+  },
+  "x-ads": {
+   "label": "X Ads (campanha paga)",
+   "paid": true,
+   "metrics": [
+    {
+     "label": "CPM e CPC (fornecedores)",
+     "text": "CPM US$ 5–9; CPC US$ 0,30–2,50 (WebFX: 0,74)",
+     "confidence": "muito-baixa",
+     "basis": "estimativas de fornecedores (nível D)",
+     "kb": [
+      "paid.x.cpm-cpc-vendor-estimates"
+     ]
+    },
+    {
+     "label": "Mínimo",
+     "text": "a Central de Ajuda do X não declara mínimo numérico",
+     "confidence": "moderada",
+     "basis": "documentação oficial (ausência de valor)",
+     "kb": [
+      "paid.x.min-budget-help-center-unstated"
+     ]
+    }
+   ],
+   "timeline": "Teste curto.",
+   "caveats": [
+    "Sem dado independente."
+   ],
+   "measure": [
+    "Use um link com UTM por canal (utm_source/utm_medium/utm_campaign); no Lobsters o link deve ser limpo (UTM é removido).",
+    "GitHub: Insights › Traffic › Referring sites guarda só os 14 últimos dias — registre os números durante e logo após o lançamento.",
+    "Anote estrelas e forks antes e em 24 h, 48 h e 7 dias (star history) e pergunte 'Onde nos conheceu?' no cadastro (atribuição autodeclarada)."
+   ],
+   "do_not_promise": [
+    "Resultado sem teste"
+   ],
+   "kb": [
+    "paid.x.cpm-cpc-vendor-estimates"
+   ]
+  }
+ }
+}

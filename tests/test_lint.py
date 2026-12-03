@@ -1,0 +1,283 @@
+"""Testes dourados do linter: posts slop vs. humanos (PT-BR e EN), limites por plataforma, falsos positivos, segredos."""
+
+import io
+import json
+import sys
+import unittest
+from contextlib import redirect_stdout
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+
+from adlib import cli, lint  # noqa: E402
+from adlib.errors import AdError  # noqa: E402
+
+SLOP_PT = """No cenário atual de desenvolvimento, é fundamental notar que a jornada de um programador não é apenas sobre código, é sobre transformar ideias em soluções robustas e inovadoras.
+
+Vamos mergulhar nisso. Aqui vai a verdade: alavancar o potencial da IA é crucial — e ninguém fala disso.
+
+🚀 **Produtividade:** ganhe tempo com automação
+✅ **Qualidade:** entregue mais com menos
+💡 **Inovação:** transforme seu mindset
+
+Não estou dizendo que é fácil, mas vale a pena. Deixe isso assentar.
+
+O que você acha? Comente "QUERO" para receber o guia completo!
+
+#IA #Tecnologia #Inovação #Programação #Carreira
+"""
+
+GOOD_PT = """Cortei a latência p99 da nossa API de 200ms para 84ms. Não usei cache.
+
+O problema: toda requisição abria uma conexão nova com o Postgres. No pico, o pool estourava e o p99 ia a 1,4s. Perdi duas semanas culpando o ORM.
+
+A causa estava num índice composto faltando em orders(customer_id, created_at). O EXPLAIN mostrava seq scan em 3 milhões de linhas.
+
+Criei o índice (migration 0042), subi o pool de 10 para 40 e medi de novo por 48h. O p50 ficou igual. O p99 caiu 58%.
+
+Limitação que ainda existe: o índice custa 600MB de disco e atrasa o INSERT em ~7%. Não sei se vale em tabelas que só recebem escrita.
+
+Quem já resolveu isso com particionamento em vez de índice: qual foi o corte de tamanho que justificou a troca?
+"""
+
+SLOP_EN = """In today's fast-paced landscape, it's worth noting that our robust, scalable and seamless platform isn't just a tool — it's a game-changer.
+
+Let's dive in. Here's the thing: leveraging AI unlocks the full potential of your team. Not just faster code, but better outcomes. Let that sink in.
+
+Thoughts? #AI #Tech #Startup #Coding #Innovation"""
+
+GOOD_EN = """We cut p99 latency from 200ms to 84ms without adding a cache.
+
+Every request opened a new Postgres connection. At peak the pool saturated and p99 hit 1.4s. I lost two weeks blaming the ORM.
+
+The real cause was a missing composite index on orders(customer_id, created_at). EXPLAIN showed a seq scan over 3 million rows.
+
+I added the index (migration 0042), raised the pool from 10 to 40, and measured for 48h. p50 stayed flat. p99 dropped 58%.
+
+Still open: the index costs 600MB of disk and slows INSERT by ~7%. I don't know if it pays off on write-only tables.
+
+Anyone solved this with partitioning instead of an index: what table size justified switching?
+"""
+
+
+def ids(result, severity=None):
+    return {f["id"] for f in result["findings"] if severity in (None, f["severity"])}
+
+
+def flagged(result):
+    """Achados que exigem ação (aviso ou erro)."""
+    return {f["id"] for f in result["findings"] if f["severity"] in ("warn", "error")}
+
+
+class GoldenPostTests(unittest.TestCase):
+    def test_slop_pt_is_rejected_with_the_expected_rules(self):
+        r = lint.lint_text(SLOP_PT, platform="linkedin")
+        self.assertEqual(r["verdict"], "reprovado")
+        # sinais fracos isolados viram ERRO só em conjunto (acúmulo) ou quando são resíduo objetivo
+        self.assertIn("ai.accumulation", ids(r, "error"))
+        self.assertIn("format.chatbot_residue", ids(r, "error"))
+        for rule_id in ("ai.negative_parallelism", "ai.staged_opener", "ai.dramatic_closer", "cta.engagement_bait", "hashtags.count",
+                        "hashtags.block_end", "lex.cluster", "close.generic_question", "format.emoji_bullets"):
+            self.assertIn(rule_id, flagged(r), rule_id)
+
+    def test_good_pt_passes(self):
+        r = lint.lint_text(GOOD_PT, platform="linkedin")
+        self.assertEqual(r["verdict"], "aprovado", [f["id"] for f in r["findings"] if f["severity"] != "info"])
+        self.assertEqual(r["counts"]["error"], 0)
+
+    def test_slop_en_is_rejected(self):
+        r = lint.lint_text(SLOP_EN, platform="linkedin")
+        self.assertEqual(r["verdict"], "reprovado")
+        self.assertEqual(r["lang"], "en")
+        self.assertIn("ai.accumulation", ids(r, "error"))
+        for rule_id in ("ai.negative_parallelism", "ai.staged_opener", "ai.dramatic_closer", "lex.cluster", "hashtags.count"):
+            self.assertIn(rule_id, flagged(r), rule_id)
+
+    def test_good_en_passes(self):
+        r = lint.lint_text(GOOD_EN, platform="linkedin")
+        self.assertEqual(r["verdict"], "aprovado", [f["id"] for f in r["findings"] if f["severity"] != "info"])
+
+
+class PlatformRuleTests(unittest.TestCase):
+    def test_linkedin_hashtag_policy(self):
+        base = "Migramos 40 serviços de 12 para 7 minutos de CI e medimos antes e depois. O gargalo era o cache de dependências."
+        self.assertNotIn("hashtags.count", ids(lint.lint_text(base, platform="linkedin")))
+        one = ids(lint.lint_text(base + " #Rust", platform="linkedin"))
+        self.assertIn("hashtags.count", one)
+        self.assertNotIn("hashtags.count", ids(lint.lint_text(base + " #Rust", platform="linkedin"), "error"))
+        self.assertIn("hashtags.count", ids(lint.lint_text(base + " #Rust #CI #DevOps", platform="linkedin"), "warn"))
+        self.assertNotIn("hashtags.count", ids(lint.lint_text(base + " #Rust #CI", platform="linkedin"), "warn"))  # 1-2: sem efeito medido
+
+    def test_hn_and_reddit_discourage_hashtags(self):
+        for plat in ("hn", "reddit"):
+            self.assertIn("hashtags.count", ids(lint.lint_text("Texto sobre um projeto #oss", platform=plat), "warn"))
+
+    def test_x_hashtags_follow_the_official_recommendation(self):
+        self.assertNotIn("hashtags.count", flagged(lint.lint_text("Medimos 3x menos memória. #rust #oss", platform="x")))
+        self.assertIn("hashtags.count", ids(lint.lint_text("Medimos 3x menos memória. #rust #oss #dev", platform="x"), "warn"))
+
+    def test_x_limit_weighted_and_premium(self):
+        long = "palavra " * 40  # 320 caracteres
+        self.assertIn("limit.text", ids(lint.lint_text(long, platform="x"), "error"))
+        self.assertNotIn("limit.text", ids(lint.lint_text(long, platform="x", premium=True)))
+
+    def test_x_link_in_body_is_informational_not_an_error(self):
+        r = lint.lint_text("Cortamos o p99 de 200ms para 84ms. Detalhes: https://github.com/a/b", platform="x")
+        self.assertIn("links.body", ids(r, "info"))
+        self.assertEqual(r["counts"]["error"], 0)
+
+    def test_linkedin_link_position(self):
+        end = lint.lint_text("Cortamos o p99 de 200ms para 84ms com um índice composto.\n\nCódigo: https://github.com/a/b", platform="linkedin")
+        mid = lint.lint_text("Cortamos o p99 de https://github.com/a/b 200ms para 84ms com um índice composto no Postgres.", platform="linkedin")
+        self.assertIn("links.body", ids(end, "info"))
+        self.assertIn("links.body", ids(mid, "warn"))
+
+    def test_threads_counts_emoji_as_utf8_bytes(self):
+        self.assertNotIn("limit.text", ids(lint.lint_text("a" * 500, platform="threads"), "error"))
+        self.assertIn("limit.text", ids(lint.lint_text("a" * 480 + "\U0001f600" * 6, platform="threads"), "error"))  # 480 + 6*4 = 504
+
+    def test_bluesky_grapheme_limit_boundary(self):
+        self.assertNotIn("limit.text", ids(lint.lint_text("a" * 300, platform="bluesky"), "error"))
+        self.assertIn("limit.text", ids(lint.lint_text("a" * 301, platform="bluesky"), "error"))
+        flags = "\U0001f1e7\U0001f1f7" * 150  # 150 grafemas, 300 pontos de código
+        self.assertNotIn("limit.text", ids(lint.lint_text(flags, platform="bluesky"), "error"))
+
+    def test_threads_topic_tag_format(self):
+        r = lint.lint_text("Lançamos o projeto #" + "a" * 60 + " e medimos 3x menos memória", platform="threads")
+        self.assertTrue(any(f["id"] == "hashtags.format" for f in r["findings"]))
+        two = lint.lint_text("Lançamos o projeto #OpenSource #DevTools e medimos 3x menos memória", platform="threads")
+        self.assertIn("hashtags.count", ids(two, "warn"))
+
+    def test_hn_title_rules(self):
+        bad = lint.lint_text("SHOW HN: The BEST and FASTEST revolutionary database ever!!!", platform="hn", kind="title")
+        self.assertGreaterEqual(sum(1 for f in bad["findings"] if f["id"] == "hn.title"), 3)
+        good = lint.lint_text("Show HN: Pgcrate – Postgres migrations as plain SQL files (MIT, Rust)", platform="hn", kind="title")
+        self.assertEqual(good["counts"]["error"] + good["counts"]["warn"], 0)
+        too_long = lint.lint_text("Show HN: " + "x" * 80, platform="hn", kind="title")
+        self.assertIn("limit.title", ids(too_long, "error"))
+
+    def test_alt_text_rules(self):
+        self.assertIn("alt.filler_prefix", ids(lint.lint_text("Imagem de um gráfico azul", platform="bluesky", kind="alt")))
+        ok = lint.lint_text("Gráfico de barras: latência p99 caiu de 200 ms para 84 ms após cache local", platform="x", kind="alt")
+        self.assertEqual(ok["verdict"], "aprovado")
+        self.assertIn("alt.max_chars", ids(lint.lint_text("a " * 600, platform="x", kind="alt"), "error"))
+
+    def test_linkedin_fold_flags_long_hook_but_not_complete_first_paragraph(self):
+        long_hook = "Esta é uma frase de abertura muito longa que não chega ao ponto " * 4 + "\n\nResto."
+        self.assertIn("fold.hook_cut", ids(lint.lint_text(long_hook, platform="linkedin")))
+        self.assertNotIn("fold.blank_line", ids(lint.lint_text(GOOD_PT, platform="linkedin")))
+        vague = "Pensando nisso.\n\nHoje percebi algo sobre produtividade e equipes técnicas que vale a pena registrar aqui no feed."
+        self.assertIn("fold.blank_line", ids(lint.lint_text(vague, platform="linkedin")))
+
+
+class AccumulationTests(unittest.TestCase):
+    ONE = "Cortamos o p99 de 200ms para 84ms. Vamos mergulhar nisso: o índice composto em orders(customer_id, created_at) resolveu o seq scan de 3 milhões de linhas."
+
+    def test_single_weak_signal_does_not_fail(self):
+        r = lint.lint_text(self.ONE, platform="linkedin")
+        self.assertIn("ai.staged_opener", flagged(r))
+        self.assertNotIn("ai.accumulation", ids(r))
+        self.assertEqual(r["counts"]["error"], 0)
+
+    def test_two_families_warn_and_three_fail(self):
+        two = self.ONE + " Não é apenas um índice, é uma mudança de paradigma."
+        r2 = lint.lint_text(two, platform="linkedin")
+        self.assertIn("ai.accumulation", ids(r2, "warn"))
+        three = two + "\n\nDeixe isso assentar."
+        r3 = lint.lint_text(three, platform="linkedin")
+        self.assertIn("ai.accumulation", ids(r3, "error"))
+        self.assertEqual(r3["verdict"], "reprovado")
+
+    def test_em_dash_alone_is_only_informational(self):
+        r = lint.lint_text("Medimos 84ms — antes eram 200ms — no p99 — com o índice novo no Postgres 16.", platform="linkedin")
+        self.assertIn("format.em_dash", ids(r, "info"))
+        self.assertNotIn("format.em_dash", flagged(r))
+
+    def test_findings_carry_an_evidence_grade(self):
+        r = lint.lint_text("a" * 3100, platform="linkedin")
+        f = next(x for x in r["findings"] if x["id"] == "limit.text")
+        self.assertEqual(f["grade"], "oficial")
+
+
+class FormattingAndSafetyTests(unittest.TestCase):
+    def test_unicode_bold_detected(self):
+        bold = "".join(chr(0x1D5EF + i) for i in range(10))  # letras matemáticas em negrito
+        r = lint.lint_text(f"Resultado final: {bold} e mais texto comum para o post ter corpo suficiente.", platform="linkedin")
+        self.assertIn("unicode.bold", ids(r))
+
+    def test_secrets_are_flagged_and_masked(self):
+        key = ("sk-or-" + "v1-" + "0123456789abcdef" * 2)
+        r = lint.lint_text(f"Veja meu script: export OPENROUTER_API_KEY={key} e rode.", platform="linkedin")
+        self.assertIn("secrets.leak", ids(r, "error"))
+        self.assertNotIn(key, json.dumps(r))
+        self.assertNotIn("0123456789abcdef0123456789abcdef", json.dumps(r))
+
+    def test_pii_warns(self):
+        r = lint.lint_text("Fale comigo: fulano@empresa.com.br ou (11) 91234-5678 sobre o projeto.", platform="linkedin")
+        self.assertIn("privacy.pii", ids(r, "warn"))
+
+    def test_chatbot_artifacts(self):
+        r = lint.lint_text("Claro! Aqui está o seu post para o LinkedIn:\n\nLançamos a v2 hoje. Espero que isso ajude!", platform="linkedin")
+        self.assertIn("ai.chatbot_artifact", ids(r, "error"))
+        r2 = lint.lint_text("Veja https://exemplo.com/a?utm_source=chatgpt.com o resultado de 3x.", platform="linkedin")
+        self.assertIn("links.utm_chatbot", ids(r2, "error"))
+
+    def test_em_dash_policy(self):
+        three = "Rápido — seguro — escalável. Medimos 84ms — e só. Sem mais conversa — ponto."
+        self.assertIn("format.em_dash", ids(lint.lint_text(three, platform="linkedin"), "info"))
+
+    def test_no_false_positives_on_technical_text(self):
+        tech = ("Abri o milestone v1.4 no GitHub e fechei 12 issues. O cenário de teste usa Playwright com viewport em landscape mode. "
+                "O build passou de 9 para 4 minutos. Falta migrar o parser (PR 218).")
+        r = lint.lint_text(tech, platform="linkedin")
+        self.assertEqual(r["counts"]["error"], 0)
+        self.assertNotIn("lex.blacklist", ids(r, "warn"))
+
+    def test_empty_text_is_an_error(self):
+        with self.assertRaises(AdError):
+            lint.lint_text("   ", platform="linkedin")
+        with self.assertRaises(AdError):
+            lint.lint_text("texto", platform="myspace")
+
+    def test_checklist_has_ten_items(self):
+        r = lint.lint_text(GOOD_PT, platform="linkedin")
+        self.assertEqual([c["n"] for c in r["checklist"]], list(range(1, 11)))
+        self.assertEqual(r["checklist"][1]["status"], "manual")
+
+
+class CliTests(unittest.TestCase):
+    def run_cli(self, argv):
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            code = cli.main(argv)
+        return code, buf.getvalue()
+
+    def test_lint_json_and_exit_codes(self):
+        code, out = self.run_cli(["lint", "--text", GOOD_PT, "--platform", "linkedin", "--json"])
+        self.assertEqual(code, 0)
+        self.assertEqual(json.loads(out)["verdict"], "aprovado")
+        code, out = self.run_cli(["lint", "--text", SLOP_PT, "--platform", "linkedin"])
+        self.assertEqual(code, 1)
+        self.assertIn("REPROVADO", out)
+
+    def test_strict_turns_warnings_into_failure(self):
+        text = "Pensando nisso.\n\nHoje percebi algo sobre produtividade e equipes técnicas que vale a pena registrar aqui no feed."
+        self.assertEqual(self.run_cli(["lint", "--text", text, "--platform", "linkedin"])[0], 0)
+        self.assertEqual(self.run_cli(["lint", "--text", text, "--platform", "linkedin", "--strict"])[0], 1)
+
+    def test_fold_and_limits_commands(self):
+        code, out = self.run_cli(["fold", "--text", GOOD_PT, "--json"])
+        self.assertEqual(code, 0)
+        self.assertEqual(len(json.loads(out)["mobile_text"]), 140)
+        code, out = self.run_cli(["limits", "linkedin"])
+        self.assertEqual(code, 0)
+        self.assertIn("3000", out)
+
+    def test_rules_listing(self):
+        code, out = self.run_cli(["rules"])
+        self.assertEqual(code, 0)
+        self.assertIn("ai.negative_parallelism", out)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,443 @@
+{
+ "lacunas": [
+  {
+   "pergunta": "Qual é o texto exato, datado e com escopo da regra do Hacker News sobre conteúdo gerado ou editado por IA, título sem hipérbole e uso 'principalmente promocional' — e ela vale só para comentários ou também para submissões/Show HN?",
+   "origem": "atualidade",
+   "prioridade": "alta",
+   "pai": "Q5.1",
+   "porque": "A síntese (achado 1) afirma as três regras do HN citando só [S465], mas o §8 de Q5.1, Q31.2 e Q34.2 diz que newsguidelines.html falhou 2-3 vezes e manda 'não citar de memória'. Ou o §8 está obsoleto ou S465 é fonte secundária. O escopo da proibição de IA decide se a skill pode redigir um Show HN.",
+   "acao_sugerida_para_a_skill": "Até haver texto oficial datado, rotular a regra como 'lida de S465, escopo a confirmar'; em HN operar em modo coach (estrutura, checklist, checagem de fatos) e avisar que o texto final deve ser do usuário; mostrar o link da regra; nunca citar de memória."
+  },
+  {
+   "pergunta": "Em cada canal que a skill pode recomendar (HN, Lobsters, TabNews, subreddits, Product Hunt, LinkedIn, X, Threads, Bluesky) o texto gerado ou editado por IA é proibido, tolerado ou exige divulgação — e como a skill, que redige texto, deve se comportar em cada um?",
+   "origem": "lacuna",
+   "prioridade": "alta",
+   "pai": "Q34.2",
+   "porque": "Os fatos estão espalhados e incompletos: HN [S465]; Lobsters sinaliza como spam conteúdo 'sem autoria humana significativa' (Q29.2); Q34.2 §8 diz que a regra global de IA do Reddit e as de r/LocalLLaMA e r/ShowMeYourSaaS não foram verificadas, e nada aparece para LinkedIn/X/Threads/Bluesky. Sem matriz por canal a skill pode levar o usuário a flag ou banimento.",
+   "acao_sugerida_para_a_skill": "O planner devolve por canal 'IA no texto: proibida / tolerada / não verificada' com fonte e data; onde proibida ou não verificada, entrega esqueleto e perguntas para o usuário preencher com fatos próprios e avisa antes de qualquer rascunho final."
+  },
+  {
+   "pergunta": "Quais são as regras completas (texto e data), o tamanho e a atividade de r/brdev, TabNews, comunidades (Discord/Telegram/WhatsApp), newsletters e eventos brasileiros, e como LinkedIn, X, Threads e Bluesky se comportam para devs no Brasil?",
+   "origem": "perspetiva",
+   "prioridade": "alta",
+   "pai": "Q29",
+   "porque": "O critério 'matriz de canais ... incluindo o ecossistema brasileiro' está [x], mas Q29 é parcial/baixa e foi reclassificada de alta para média 'porque nenhuma regra depende dele' (justificativa circular: o planner 'where' depende disso). Q29 §8: LinkedIn/X/Bluesky/Threads BR 'não pesquisados', SO Survey sem recorte Brasil; Q29.1 cobre só TabNews e r/brdev por trechos; Q29.3: newsletters sem regra e com dado de 2023.",
+   "acao_sugerida_para_a_skill": "Reabrir como alta. Enquanto isso o planner BR lista TabNews e r/brdev com 'regra lida por trecho', manda o usuário ler a regra viva antes de postar, não afirma tamanho de audiência e marca todo o resto como 'não verificável'."
+  },
+  {
+   "pergunta": "Qual a distribuição verificável de impressões, engajamento e cliques de posts de contas pequenas em LinkedIn, X, Threads, Bluesky e Reddit, e qual a taxa-base de 'ir bem' em Show HN (por exemplo, % que chega à primeira página)?",
+   "origem": "lacuna",
+   "prioridade": "alta",
+   "pai": "Q30",
+   "porque": "Q30 só tem números de HN e Product Hunt e anedotas (Michael Lin: 430 mil impressões, ~400 seguidores; Cronitor; RepoClip hipotético). §8: 'sem faixas para Reddit' e 'horizonte de 3-6 meses: nenhuma fonte com método'; Q5.2: nenhum limiar de primeira página. Mesmo assim o critério 'faixas honestas ... (Q30, Q31)' está [x]. A função expect fica sem base para 5 das 6 redes.",
+   "acao_sugerida_para_a_skill": "expect só mostra faixas para HN/Product Hunt, com população, base e data, e diz 'sem base verificada' para as demais; sempre mostrar mediana e média, a taxa-base e a lista do que não prometer; nunca extrapolar o caso Lin."
+  },
+  {
+   "pergunta": "Os padrões de 'post de alto desempenho' (Postel: 32% com número, 42% com foto/vídeo) e os blueprints de sucesso (Cloudflare, Supabase, Gregg) têm taxa-base em posts não virais, e se transferem para autores sem audiência prévia?",
+   "origem": "contra-evidencia",
+   "prioridade": "alta",
+   "pai": "Q10",
+   "porque": "Q10 §8: a Postel é fonte única (nível B) 'sem grupo de controle nem taxa-base de posts não virais'; Q12: o caso Cloudflare é de marca grande; síntese achado 5: mediana de Show HN = 2 pontos e 61,6% sem comentário. Sem denominador, '32% usam número' é viés de sobrevivência, não prova de que número ajuda.",
+   "acao_sugerida_para_a_skill": "Ao entregar blueprint ou padrão, dizer 'padrão observado entre posts de alto desempenho, sem taxa-base' e mostrar a taxa-base do HN antes do exemplo; nunca escrever 'isto faz o post viralizar'."
+  },
+  {
+   "pergunta": "Existe evidência primária ou metodologicamente aberta sobre penalização de link externo no LinkedIn, no X (mudança de jul/2026) e no Threads, e sobre 'link no primeiro comentário'?",
+   "origem": "contra-evidencia",
+   "prioridade": "alta",
+   "pai": "Q16",
+   "porque": "Q4 e Q16 estão 'contestadas': posts originais de Bier/Graham/Musk e o comentário de Daniel Roth não foram lidos; Q7: post do Mosseri não localizado; OpenTweet = 60 contas pequenas. A síntese só diz 'fornecedores divergem' e 'usa a de fonte mais forte' — mas nenhuma posição é forte. A tabela da Buffer mostra link > texto no LinkedIn, porém a métrica inclui cliques (Q24), então não decide. Para dev, o link do repo é o CTA central.",
+   "acao_sugerida_para_a_skill": "Não prescrever 'link no comentário' nem 'nunca ponha link'; apresentar como contestado, deixar o link onde o leitor precisa (repo/demo) e sugerir teste A/B de 2-3 posts com medição própria."
+  },
+  {
+   "pergunta": "Os números de fornecedores (Buffer, Flypost, Postel, Metadata, Brand24, Sprout) valem para posts em PT-BR e para audiência dev brasileira? Existe algum recorte por Brasil ou por audiência de programadores?",
+   "origem": "perspetiva",
+   "prioridade": "alta",
+   "pai": "brief",
+   "porque": "Q31.3: 'nenhum cobre o Brasil (tudo em US$, EUA/global)'; Q29 §8: dados do SO Survey 'globais, sem recorte Brasil'; Q2 §8: dobra não verificada em pt-BR; Q21.1: sem corpus PT-BR. Nos trechos visíveis nenhum nó de engajamento segmenta por audiência dev. O brief pede 'Contexto Brasil' e 'programadores'.",
+   "acao_sugerida_para_a_skill": "Toda faixa ou limiar numérico sai com o rótulo 'base global/anglófona/geral; não validada para PT-BR nem para devs'; não converter US$ em R$ sem data do câmbio; perguntar idioma e público antes de usar números."
+  },
+  {
+   "pergunta": "Reenquadrar um lançamento como 'pergunta ou revisão técnica' em r/brdev (ou TabNews) é permitido ou é contornar a regra, com risco de banimento e dano de reputação?",
+   "origem": "contra-evidencia",
+   "prioridade": "alta",
+   "pai": "Q29.3",
+   "porque": "Q29.3 conclui que o texto para r/brdev 'deve ser enquadrado como pergunta ou revisão técnica, nunca como lançamento' a partir de uma regra lida só por snippet truncado que proíbe 'divulgar, testar, lançar, promover ou obter usuários'. Se a intenção continua sendo captar usuários, reenquadrar é evasão; o próprio dossiê mostra banimentos por manipulação/republicação (TabNews) e por autopromoção (Lobsters, Product Hunt).",
+   "acao_sugerida_para_a_skill": "Se o objetivo é divulgar ou conseguir usuários, não indicar r/brdev; só indicar quando o usuário quer crítica técnica genuína, deixando claro que o projeto é dele e sem CTA de 'teste/baixe'. Nunca sugerir disfarçar promoção."
+  },
+  {
+   "pergunta": "Quais fontes oficiais críticas ficaram bloqueadas (newsguidelines do HN, Reddit rules/Reddiquette, post de engenharia do LinkedIn de 12/03/2026, Help do LinkedIn sobre imagens/C2PA, cards do developer.x.com, PDF do guia de cookies da ANPD) e podem ser lidas por outra rota?",
+   "origem": "perspetiva",
+   "prioridade": "alta",
+   "pai": "brief",
+   "porque": "A perspectiva 'Plataforma/oficial' ficou parcial: §8 registra 'Error fetching content' (HN), extract do Reddit bloqueado 3/3, parede de login (post de Jurka), buscas restritas a linkedin.com sem páginas de ajuda (Q25, Q33) e orçamentos de chamadas esgotados (Q3.1, Q28, Q32, Q34.2). Parte das lacunas 'alta' é falha de ferramenta, não ausência de informação.",
+   "acao_sugerida_para_a_skill": "nada (tarefa da pesquisa); a skill mantém o estado explícito 'fonte oficial não lida' nos fatos afetados."
+  },
+  {
+   "pergunta": "O post em que fundador/dev divulga o próprio projeto ou empresa (e o de funcionário sobre o produto do empregador) precisa de #publi/#publicidade segundo o Guia do CONAR de 2026 e o CDC, e em que casos não?",
+   "origem": "lacuna",
+   "prioridade": "media",
+   "pai": "Q34.1",
+   "porque": "A síntese só diz 'o CDC exige que a publicidade seja identificável'. O texto visível de Q34.1 corta no ponto decisivo ('o Guia põe na conexão material as marcas [...]') e o §8 só lista lacunas de cookies/UTM. O caso mais comum da skill (dono promovendo o próprio produto) precisa de regra operacional clara.",
+   "acao_sugerida_para_a_skill": "Checklist de rótulo (parceria paga, permuta, afiliado, vínculo com a empresa, produto de terceiros) citando o Guia (vigente desde 01/06/2026) e o CDC art. 36, com 'não é aconselhamento jurídico'; na dúvida, sugerir divulgar o vínculo de forma clara."
+  },
+  {
+   "pergunta": "O que o Guia Orientativo de Cookies da ANPD (PDF) e a LGPD exigem de quem usa UTM, analytics, pixel, formulário de captura e lista de e-mails na divulgação, e o que a ANPD diz sobre imagem de colaboradores/clientes?",
+   "origem": "fonte-nao-usada",
+   "prioridade": "media",
+   "pai": "Q34.1",
+   "porque": "Q34.1 §8: do guia da ANPD só os metadados foram lidos (criado 18/10/2022, modificado 23/01/2025) e 'nenhuma fonte lida trata de UTM'; Q33 §8: nenhuma orientação da ANPD sobre uso de imagem de colaboradores/clientes foi obtida.",
+   "acao_sugerida_para_a_skill": "Apenas alertar (sem aconselhar): UTM em si não identifica pessoa, mas analytics, pixels e formulários gravam identificadores e e-mails; linkar o guia da ANPD; não gerar política de privacidade ou banner como se fosse conforme."
+  },
+  {
+   "pergunta": "Quando o art. 50 do AI Act alcança um dev brasileiro que usa gerador de imagem/texto de terceiros (papel de usuário/deployer), há período de transição do Omnibus para o art. 50(2), e qual o status do PL 2338/2023?",
+   "origem": "atualidade",
+   "prioridade": "media",
+   "pai": "Q34.2",
+   "porque": "A síntese diz só 'se aplica desde 02/08/2026'. O nó acrescenta que 50(2) é obrigação do provedor, que deepfake exige divulgação por quem o usa e que o Omnibus (acordo de 07/05/2026) 'fixou o cronograma' (trecho truncado). Não está dito se criador fora da UE com público na UE entra, nem se há carência; o PL 2338/2023 não aparece nos trechos visíveis.",
+   "acao_sugerida_para_a_skill": "Regra curta e datada: imagem/vídeo realista de pessoa gerado por IA e voltado ao público da UE deve ser rotulado de forma visível; texto comum não exige rótulo por lei, mas canais podem exigir; sempre 'não é aconselhamento jurídico' e link da fonte."
+  },
+  {
+   "pergunta": "Remover EXIF/GPS (privacidade) também elimina Content Credentials/C2PA de imagens geradas por IA, e isso afeta o selo do LinkedIn ou a marcação exigida pelo AI Act?",
+   "origem": "lacuna",
+   "prioridade": "media",
+   "pai": "Q25",
+   "porque": "Q25 §8: página oficial do LinkedIn sobre C2PA não recuperada; não se sabe quais metadados são lidos (C2PA vs IPTC/XMP/EXIF) nem se o selo afeta alcance. Q33 manda limpar EXIF/GPS; Q34.2 fala em marcação legível por máquina (50(2)) e em 'não poder confiar só na marca embutida'.",
+   "acao_sugerida_para_a_skill": "Se a skill remove metadados de imagens, aplicar só a fotos reais/capturas; para imagem de IA, avisar que a limpeza pode apagar credenciais C2PA e manter rótulo visível quando realista; nunca oferecer 'remover marca d'água/C2PA'."
+  },
+  {
+   "pergunta": "Os termos de LinkedIn, X, Reddit, Threads e Bluesky proíbem ou restringem automação de postagem/comentários, agendadores e extensões de navegador, e comentários gerados por IA?",
+   "origem": "lacuna",
+   "prioridade": "media",
+   "pai": "Q34.2",
+   "porque": "Q34.2 se propõe a cobrir 'políticas do LinkedIn, X, Reddit e HN sobre autopromoção e conteúdo gerado por IA', mas o §8 só registra 3 trechos das Reddit Rules e a falha do HN; nada sobre LinkedIn/X/Threads/Bluesky. O dossiê usa ferramentas de terceiros (AuthoredUp, Buffer) como fonte e a skill pode induzir o uso.",
+   "acao_sugerida_para_a_skill": "Não automatizar postagem, comentário ou DM; não recomendar pods nem extensões sem 'verificar os termos da plataforma'; marcar como 'não verificado' e deixar a publicação manual."
+  },
+  {
+   "pergunta": "Que regras (CDC arts. 36-38; CONAR sobre anúncios comparativos e comprovação) se aplicam a posts com benchmarks, 'N vezes mais rápido', comparações com concorrentes e alegações de segurança/privacidade?",
+   "origem": "lacuna",
+   "prioridade": "media",
+   "pai": "Q34.1",
+   "porque": "Os blueprints (Gregg/Tene: checklist de benchmarks) incentivam posts com alegações de desempenho, mas a conformidade cobre só identificação publicitária (CDC art. 36, CONAR art. 28). Nada sobre publicidade enganosa/comparativa nem sobre o ônus da prova de quem anuncia (a conferir; não está no dossiê).",
+   "acao_sugerida_para_a_skill": "Checklist de alegações: método reproduzível, versão/ambiente, data, comparação justa e link para o benchmark; evitar superlativos sem prova; 'não é aconselhamento jurídico'."
+  },
+  {
+   "pergunta": "Como a skill deve usar o achado de que o custo vem do rótulo visível de IA (CBS) sem virar conselho de ocultar o uso de IA onde há regra ou norma de divulgação (HN, AI Act art. 50, políticas de plataforma)?",
+   "origem": "contra-evidencia",
+   "prioridade": "media",
+   "pai": "brief",
+   "porque": "Síntese achado 4: 'o efeito causal medido pela CBS é do rótulo visível de IA, não de a IA ter escrito [S174]'. Combinado com regras que proíbem (HN) ou exigem divulgação (AI Act para deepfake e texto de interesse público), o dado pode virar incentivo a esconder. O dossiê não separa 'custo de divulgar' de 'dever de divulgar'.",
+   "acao_sugerida_para_a_skill": "Apresentar como custo de reputação da divulgação, não como razão para esconder; nunca orientar a omitir divulgação exigida; separar 'o que lei/plataforma exige' de 'o que é opcional'."
+  },
+  {
+   "pergunta": "O efeito de 'Comente PALAVRA' (de cerca de +13% para -24% de reações desde jul/2026) se repete em comentários, impressões e leads, que são o objetivo desse CTA?",
+   "origem": "fonte-unica",
+   "prioridade": "media",
+   "pai": "Q16",
+   "porque": "Síntese achado 3: fonte única (Flypost [S22]), de quem vende ferramenta de redação, métrica = reações, comparação do criador consigo mesmo, regime recente (5 meses). Q17 §8: método completo ('116.000+ posts', período, nº de criadores, controle de tema/formato) só lido em parte.",
+   "acao_sugerida_para_a_skill": "Linter trata 'Comente PALAVRA' como alerta de baixo peso ('evidência de fornecedor; métrica = reações'), nunca como erro; sugerir uma pergunta real ao leitor no lugar do CTA mecânico."
+  },
+  {
+   "pergunta": "O corte do 'ver mais' do LinkedIn é por linhas ou caracteres e varia com quebras de linha, idioma, dispositivo, imagem/documento e Página de empresa?",
+   "origem": "lacuna",
+   "prioridade": "media",
+   "pai": "Q2",
+   "porque": "Q2 §8: nenhuma fonte oficial; método da AuthoredUp não descrito; não verificado em pt-BR nem em Página de empresa; a síntese admite que fornecedores divergem. O ~140/~210 vira limite de gancho no linter.",
+   "acao_sugerida_para_a_skill": "Recomendar 'ideia principal nas duas primeiras linhas' e usar ~140/~210 como alerta, não como falha; mostrar fonte (fornecedor), data e 'não verificado em pt-BR'."
+  },
+  {
+   "pergunta": "O que o post de engenharia do LinkedIn de 12/03/2026 diz, na íntegra, sobre retrieval por LLM, Generative Recommender e sinais (saves, dwell)? O 360Brew é citado?",
+   "origem": "fonte-nao-usada",
+   "prioridade": "media",
+   "pai": "Q1.1",
+   "porque": "Q1.1 §8: texto integral do post de engenharia, do artigo de Jurka e do explicador não foi lido; os trechos lidos 'não mencionam saves, 360Brew nem pesos'. A síntese conclui 'sem usar esse nome' e 'não deve ser tratado como o feed vigente' por argumento de silêncio; o post de Jurka (14/04/2026) bateu em parede de login.",
+   "acao_sugerida_para_a_skill": "Não ancorar táticas no 360Brew nem afirmar que 'não é o feed': dizer 'não confirmado nem desmentido oficialmente'; táticas de LinkedIn só de limites e políticas escritas, com sinais rotulados como estimativa."
+  },
+  {
+   "pergunta": "O que significam na prática os pesos do código aberto do X (Favorite 0,708; Reply 5,0; Report -234,0): multiplicam probabilidades previstas por um modelo cujo código/pesos não foram lidos? O que o repositório declara não conter?",
+   "origem": "lacuna",
+   "prioridade": "media",
+   "pai": "Q3.1",
+   "porque": "Q3.1 é 'parcial' com confiança 'alta'; Q3.2: F6 só analisa o arquivo de pesos, não o código do modelo; seções 'Filtering' e 'What's not in this repo?' só com títulos lidos; meia-vida de ~6 h sem fonte primária. 'Defaults sincronizados com a produção' é autodeclaração do repositório.",
+   "acao_sugerida_para_a_skill": "Citar os pesos como 'configuração publicada pela xAI em [data/commit]; não é efeito medido de cada tática'; não derivar táticas (ex.: 'provoque respostas') só dos pesos."
+  },
+  {
+   "pergunta": "As regras, limites e o alcance diferem entre Página de empresa e perfil pessoal (e advocacy de funcionários) no LinkedIn, X e Bluesky?",
+   "origem": "perspetiva",
+   "prioridade": "media",
+   "pai": "brief",
+   "porque": "O brief inclui 'empresas tech', mas os estudos desta metade (Flypost, Buffer, Michael Lin, Cronitor) são de criadores/indies; Q2 §8: dobra não verificada 'em posts de Página da empresa'; Q29.2: Product Hunt não aceita contas de empresa para lançar nem comentar.",
+   "acao_sugerida_para_a_skill": "Perguntar se a publicação sai de perfil pessoal ou Página e rotular 'dados de criadores individuais; não verificados para Página de empresa'."
+  },
+  {
+   "pergunta": "O que as listas PT-BR do Correria Digital, NaPratica e humanizartextos realmente contêm (método, data) e qual a amostra e a variedade (PT-BR vs PT-PT) do estudo Sounday (120 textos de IA vs 720 páginas humanas)?",
+   "origem": "fonte-nao-usada",
+   "prioridade": "media",
+   "pai": "Q21.1",
+   "porque": "Q21 §8: as listas PT 'não foram extraídas (só títulos/cabeçalhos)'; Q21.1 §8: Sounday é o único dado PT medido, com 'origem/variedade' das páginas humanas não descrita e 'amostra pequena' admitida. Nenhum nó visível documenta a separação PT-BR/PT-PT exigida pelo critério 7.",
+   "acao_sugerida_para_a_skill": "Léxico PT-BR fica 'heurística, peso baixo, nível D'; palavra isolada nunca reprova; marcar lusitanismos à parte; mostrar data e fonte; rever a lista a cada nova geração de modelo."
+  },
+  {
+   "pergunta": "Que evidência sustenta 'detalhe de primeira mão' como marcador de autoria humana, se os três sinais atribuídos a Naaman não foram confirmados e um LLM pode forjar detalhes?",
+   "origem": "contra-evidencia",
+   "prioridade": "media",
+   "pai": "Q23",
+   "porque": "Q23: os três sinais NÃO foram confirmados (NaPratica, nível D, sem a lista; entrevista ao The Verge não localizada); o PNAS 2023 'não trata desses três sinais'. O critério vale como qualidade de texto, não como prova de autoria.",
+   "acao_sugerida_para_a_skill": "Pedir ao usuário o detalhe real (número, erro, decisão) sem atribuir a Naaman e sem prometer que isso 'prova' autoria ou 'passa em detector'."
+  },
+  {
+   "pergunta": "Quais ferramentas gratuitas/open source e multiplataforma (Windows/Linux) cobrem captura de tela, GIF e imagem de código, e Ray.so, Carbon e Snappify enviam o código a terceiros?",
+   "origem": "lacuna",
+   "prioridade": "media",
+   "pai": "Q26.1",
+   "porque": "Q26.1: Screen Studio e CleanShot são exclusivos de macOS e pagos; Ray.so/Carbon sem licença e exportação confirmadas; Snappify sem página oficial (só comparativos de concorrentes, nível D). Nada sobre colar código proprietário ou segredos em serviços web.",
+   "acao_sugerida_para_a_skill": "Default em ferramentas locais/open source (VHS, asciinema+agg) e captura nativa do SO; qualquer outra ferramenta rotulada 'não verificada'; avisar para não colar código proprietário ou segredos em serviços web de terceiros."
+  },
+  {
+   "pergunta": "Qual o custo em reais (câmbio, impostos, mínimos por moeda), existe benchmark brasileiro, e quando vale ou não vale pagar para dev solo/OSS?",
+   "origem": "perspetiva",
+   "prioridade": "media",
+   "pai": "Q31",
+   "porque": "Q31.3: tudo em US$ e EUA/global, sem Brasil; mínimos (LinkedIn US$ 10/dia; EthicalAds US$ 1.000) são altos para dev solo; Q31.1: sem dado independente; 'quando vale' não aparece nos trechos visíveis.",
+   "acao_sugerida_para_a_skill": "Não recomendar mídia paga como primeira ação; se perguntado, mostrar mínimos oficiais (data) e faixas como 'estimativa de fornecedor, EUA, em US$', sugerir teste pequeno com critério de parada e nunca prometer CPL."
+  },
+  {
+   "pergunta": "Quais as regras e riscos de pedir upvotes/estrelas, 'launch squads' ou comprar estrelas em Product Hunt, HN, Lobsters, TabNews e GitHub?",
+   "origem": "lacuna",
+   "prioridade": "media",
+   "pai": "Q29.2",
+   "porque": "Q29.2: Product Hunt proíbe pedir upvote; Q29.1: TabNews bane por manipular votos; Q11 §8: as únicas fontes sobre velocidade/Trending são fornecedores (RepoClip, RepoRanker, Gingiris); Q30: 'estrelas medem atenção, não adoção'. O dossiê não consolida uma regra transversal.",
+   "acao_sugerida_para_a_skill": "Checklist pré-publicação: 'não peça upvote/estrela, não use contas múltiplas nem compre estrelas'; ao medir, dizer que estrelas medem atenção e podem ser infladas."
+  },
+  {
+   "pergunta": "Há relatos verificáveis de devs e mantenedores brasileiros de OSS que divulgaram em TabNews, r/brdev ou LinkedIn BR (resultados, recepção a autopromoção e a 'projeto feito com IA')?",
+   "origem": "perspetiva",
+   "prioridade": "media",
+   "pai": "brief",
+   "porque": "A perspectiva 'Praticante dev/OSS' + 'Contexto Brasil' só aparece com casos dos EUA/indie (Lin, Cronitor); Q30 §8: Reddit sem fonte confiável sobre resultados; Q29.2 §8: Indie Hackers só posts de usuários (nível D); nada de praticante brasileiro.",
+   "acao_sugerida_para_a_skill": "Não generalizar casos estrangeiros para o Brasil; rotular 'sem relato brasileiro verificado'."
+  },
+  {
+   "pergunta": "Há evidência sobre dia e hora ideais (fuso de Brasília vs EUA) para HN, LinkedIn, X e Product Hunt, e sobre as 'primeiras horas'?",
+   "origem": "lacuna",
+   "prioridade": "baixa",
+   "pai": "Q12",
+   "porque": "Q12 §8: hora e fuso da submissão do caso Cloudflare não verificados; Q7 §8: nenhuma fonte para 'primeiras 0-4 h'; Product Hunt lança às 12:01 AM PT (Q29.2), que não é o horário do usuário.",
+   "acao_sugerida_para_a_skill": "Não prometer horário 'ideal'; converter fusos (ex.: 12:01 PT do Product Hunt) e dizer 'sem evidência' para o resto."
+  },
+  {
+   "pergunta": "Como medir resultado por canal sem UTM onde o canal remove parâmetros (Lobsters), e quais os limites de GitHub Traffic/referrers e star history?",
+   "origem": "lacuna",
+   "prioridade": "baixa",
+   "pai": "Q30",
+   "porque": "Q29.2: Lobsters remove parâmetros de rastreio; Q30 pergunta por UTM, GitHub referrers e star history, mas o método por canal não está consolidado nos trechos visíveis.",
+   "acao_sugerida_para_a_skill": "UTM só onde o canal não remove nem penaliza; registrar linha de base pré-campanha; usar referrers do GitHub e star history como apoio e relatar a incerteza."
+  },
+  {
+   "pergunta": "Canais globais restantes: o que é oficial e o que é folclore sobre GitHub (README, social preview, Discussions, Trending), Hashnode, dev.to, Indie Hackers e descoberta por assistentes de IA?",
+   "origem": "fonte-nao-usada",
+   "prioridade": "baixa",
+   "pai": "Q29.2",
+   "porque": "SO Survey 2025: GitHub 67% e 2026: documentação 58,9% e IA para código 52,6% (Q29) aparecem só como contexto; Q29.2 §8: Hashnode e Indie Hackers sem regra oficial; Q11 §8: sem documentação oficial do Trending.",
+   "acao_sugerida_para_a_skill": "Tratar README e social preview como ativos próprios; não prometer Trending nem efeito de 'ser citado por IA'; rotular 'não verificado'."
+  },
+  {
+   "pergunta": "Além do alt text, há prática verificada para leitores de tela (negrito Unicode, emojis, hashtags) e legendas em vídeo/GIF?",
+   "origem": "perspetiva",
+   "prioridade": "baixa",
+   "pai": "Q28",
+   "porque": "O brief lista 'leitores de tela' e a síntese não menciona acessibilidade; nesta metade só há limites de alt text e uma estatística de 30 minutos do Bluesky (Q28); Q26.2 cita '>60% dos vídeos do X sem som'.",
+   "acao_sugerida_para_a_skill": "Checklist: alt text em toda imagem (fato principal; transcrever código curto) e legendas em vídeo, sem prometer alcance."
+  },
+  {
+   "pergunta": "Direitos de uso de imagens geradas por IA, de logotipos/UI de terceiros e de código sob licença mostrado em prints.",
+   "origem": "lacuna",
+   "prioridade": "baixa",
+   "pai": "Q33",
+   "porque": "Q33 trata de privacidade (PII, EXIF, consentimento) mas não de direito autoral ou marca em screenshots, logos e imagens geradas; o brief inclui conformidade ao usar conteúdo de IA.",
+   "acao_sugerida_para_a_skill": "Preferir ativos próprios ou licenciados, conferir os termos do gerador de imagem e evitar logos de terceiros; 'não é aconselhamento jurídico'."
+  },
+  {
+   "pergunta": "Há benchmarks independentes (mais de 1 prompt) de fidelidade de texto em imagem para os modelos usados via OpenRouter?",
+   "origem": "fonte-unica",
+   "prioridade": "baixa",
+   "pai": "Q32.1",
+   "porque": "Q32.1: o único teste de texto é da própria OpenRouter (1 prompt, 6 modelos, 18/09/2026), fornecedora da rota usada; sem scores numéricos; preços por imagem voláteis.",
+   "acao_sugerida_para_a_skill": "Sempre verificar o texto renderizado (leitura da imagem ou revisão humana); não tratar preços como fato; não prometer 'texto perfeito'."
+  }
+ ],
+ "afirmacoes_frageis": [
+  {
+   "no": "Síntese achado 1 / Q5.1 / Q34.2 (regras do HN)",
+   "problema": "Título sem hipérbole, proibição de texto gerado/editado por IA e 'principalmente promocional' são citados ao mesmo [S465], mas Q5.1, Q31.2 e Q34.2 dizem que o texto oficial não foi lido (falhas de extração; 'não citar de memória'). O escopo da proibição de IA (comentários vs submissões) não é definido.",
+   "acao_sugerida_para_a_skill": "Confiança baixa até confirmar texto oficial datado; modo coach para HN; mostrar o link."
+  },
+  {
+   "no": "Q1.1 / síntese achado 2 (360Brew)",
+   "problema": "'LinkedIn anunciou outro sistema sem usar esse nome' e '360Brew não deve ser tratado como o feed vigente' apoiam-se em trechos; o post de 12/03/2026 não foi lido na íntegra e o desmentido de abr/2026 é secundário (post de Jurka atrás de login). É argumento de silêncio.",
+   "acao_sugerida_para_a_skill": "Dizer 'não confirmado nem desmentido oficialmente'; sem táticas baseadas em 360Brew."
+  },
+  {
+   "no": "Q3.1 / síntese achado 2 (pesos do X)",
+   "problema": "Único nó com confiança 'alta' é 'parcial' (histórico de commits não lido; 'Filtering' e 'What's not in this repo?' só títulos). 'Defaults sincronizados com a produção' é autodeclaração do repo; Q3.2 admite que só o arquivo de pesos foi analisado, não o modelo. [S464][S464] duplicado sugere edição incompleta.",
+   "acao_sugerida_para_a_skill": "Rebaixar para moderada; citar como 'configuração publicada em [data]'; não derivar táticas."
+  },
+  {
+   "no": "Q2 / síntese achado 1 (dobra ~140/~210)",
+   "problema": "Medida de fornecedores que divergem, com método não descrito (AuthoredUp) e sem verificação em pt-BR, Página de empresa ou imagem/documento; confiança 'moderada' é alta para um limiar que vira regra de linter.",
+   "acao_sugerida_para_a_skill": "Alerta suave, não falha; mostrar fonte e 'não verificado em pt-BR'."
+  },
+  {
+   "no": "Q4 e Q16 (contestadas)",
+   "problema": "Política de links (X pós-jul/2026; 'link no primeiro comentário' no LinkedIn) depende de imprensa e blogs; originais (Bier, Graham, Musk, Roth, van der Blom) não lidos; OpenTweet = 60 contas. A síntese promete 'usa a de fonte mais forte', mas aqui nenhuma posição é forte.",
+   "acao_sugerida_para_a_skill": "Não prescrever; apresentar como contestado e sugerir teste A/B."
+  },
+  {
+   "no": "Síntese achado 3 / Q17 (Flypost)",
+   "problema": "Duas regras de rotina da skill ('Comente PALAVRA' -24%; 3-5 hashtags -8%) vêm de uma única fonte de fornecedor, observacional, métrica = reações, método parcialmente lido; 'desde julho de 2026' é regime recente; 'sem efeito' de 1-2 hashtags em reações não prova ausência de efeito em alcance.",
+   "acao_sugerida_para_a_skill": "Alertas de baixo peso rotulados 'fonte única de fornecedor'."
+  },
+  {
+   "no": "Q10 (Postel)",
+   "problema": "Fonte única (nível B) sem grupo de controle nem taxa-base; a edição de out/2026 (135 posts; 32% número; 42% foto/vídeo; mediana 248) não é verificável.",
+   "acao_sugerida_para_a_skill": "Usar como 'padrão observado em posts de alto desempenho', nunca como causa."
+  },
+  {
+   "no": "Q24 (Buffer)",
+   "problema": "Ranking de formatos é correlacional, termina em dez/2025 (antes das mudanças de jul/2026 citadas em Q4 e na Flypost) e o denominador é contraditório (artigo/ajuda ÷ alcance vs página-resumo ÷ seguidores). No LinkedIn a métrica inclui cliques, o que favorece formatos com clique e não prova nem refuta penalização de links. Contas gerais, não devs.",
+   "acao_sugerida_para_a_skill": "Mostrar o ranking só com esses rótulos; não prometer 'carrossel rende 6x'."
+  },
+  {
+   "no": "Q25 (Brand24, Sprout, Klaviyo)",
+   "problema": "'Se confirma na origem' significa que a Brand24 (fornecedor de monitoramento) publicou o dado; a medida é a distribuição de gatilhos entre menções negativas, sem taxa-base de posts com IA. Sprout é autorrelato sobre 'AI slop' em geral; o par 31%/7% só existe em fontes secundárias. 'Moderada' é alto demais.",
+   "acao_sugerida_para_a_skill": "Rotular 'estimativa de fornecedor/autorrelato'; manter a trava de fotorrealismo como prudência de produto."
+  },
+  {
+   "no": "Q29 / Q29.1 (SO Survey -> canais)",
+   "problema": "'Para devs o alcance passa por GitHub, YouTube e documentação' é inferido de uso de plataformas (SO Survey: amostra com viés para Stack Overflow, global, sem Brasil), não de eficácia de divulgação. Q29.1 é 'respondida/moderada' mas cobre só TabNews e r/brdev (trechos).",
+   "acao_sugerida_para_a_skill": "Rotular 'evidência indireta'; planner não cita percentuais como prova de canal."
+  },
+  {
+   "no": "Q29.3 (r/brdev)",
+   "problema": "Regra lida só por snippet truncado ('Em c...'), sem número, texto completo ou exceções; Q29.1 a trata como 'moderada' e Q29.3/síntese como 'baixa'. A conclusão operacional (reenquadrar como pergunta técnica) é inferência arriscada.",
+   "acao_sugerida_para_a_skill": "Ler a regra viva antes de recomendar; nunca sugerir disfarçar promoção."
+  },
+  {
+   "no": "Q30 / síntese achado 5",
+   "problema": "Mediana 'Show HN = 2 pontos' (todos os envios) convive com médias de 121/189/289 estrelas em 138 repositórios de IA (critério de seleção não lido, Q5.2 §8) sem reconciliar populações; o resto é anedota (Lin, Cronitor) e ilustração hipotética de fornecedor (RepoClip). Sem faixa para as outras redes.",
+   "acao_sugerida_para_a_skill": "Mostrar as duas populações separadas e rotuladas; 'sem base verificada' para as demais redes."
+  },
+  {
+   "no": "Q31.1 / Q31.3",
+   "problema": "Faixas de LinkedIn Ads vêm de fornecedores/agências lidas em trechos; Kiin Labs foi lido via agregador (o brief só aceita agregadores como pista) e ainda assim Q31.3 é 'moderada'; números incoerentes entre os nós (CPL mediano 292 vs 376, fora da faixa 75-300; CPC Kiin 21,68 vs 17,54).",
+   "acao_sugerida_para_a_skill": "Apresentar cada faixa com fonte e recorte, sem síntese única; confiança 'baixa'."
+  },
+  {
+   "no": "Q31.2 (EthicalAds)",
+   "problema": "'CTR de ~0,12% e CPC implícito de ~US$ 4,4-4,5' é derivado pelo investigador a partir de 'cliques estimados' de uma tabela do próprio vendedor: projeção, não desempenho medido.",
+   "acao_sugerida_para_a_skill": "Rotular 'inferência a partir de estimativa do fornecedor'."
+  },
+  {
+   "no": "Q32 / Q32.1",
+   "problema": "Evidência de texto em imagem = 1 prompt, 6 modelos, publicado pela própria OpenRouter (rota que a skill usa); 'cinco acertaram' não generaliza.",
+   "acao_sugerida_para_a_skill": "Verificação obrigatória do texto renderizado; sem promessa."
+  },
+  {
+   "no": "Q34.2 / síntese achado 6 (AI Act)",
+   "problema": "'Art. 50 se aplica desde 02/08/2026' é dito sem as qualificações do nó (50(2) é do provedor; texto só em interesse público sem controle editorial; Omnibus 'fixou o cronograma'; escopo extraterritorial não tratado). A data 'Em 03/12/2026' torna o fato perecível.",
+   "acao_sugerida_para_a_skill": "Regra curta com data de verificação e 'não é aconselhamento jurídico'."
+  },
+  {
+   "no": "Q28 (alt text)",
+   "problema": "74,3% sem alt (11.117/14.965) vem de 30 minutos de stream do Bluesky em 26/out/2026: amostra instantânea e não de devs. O 2.000 atual do Bluesky se apoia em blog de fornecedor sem leitura do código; o limite do LinkedIn no app é indefinido (120 é inferência).",
+   "acao_sugerida_para_a_skill": "Citar como 'amostra de 30 min'; alerta de alt text sem número rígido."
+  },
+  {
+   "no": "Síntese achado 4 ([S169], ACL 2025)",
+   "problema": "92,7% de verdadeiros positivos e 3,3% de falsos positivos vêm de artigos longos de não ficção lidos por usuários frequentes de LLM; a síntese usa o número para o 'custo de parecer IA' em posts curtos, domínio não testado, e o dossiê não diz se havia edição humana nos textos.",
+   "acao_sugerida_para_a_skill": "Citar sempre 'em artigos longos de não ficção'; não extrapolar para posts curtos nem prometer 'indetectável'."
+  }
+ ],
+ "inconsistencias": [
+  {
+   "onde": "Síntese §1 achado 1 vs §8 (Q5.1, Q31.2, Q34.2)",
+   "descricao": "A síntese cita [S465] para três regras do HN; os §8 dizem que newsguidelines.html falhou 2-3 vezes e que as regras 'NÃO foram lidas (não citar de memória)'. S464/S465 também não aparecem entre as fontes dos nós visíveis e [S464] está duplicado no achado 2. Ou o §8 está desatualizado ou a síntese cita fonte não lida."
+  },
+  {
+   "onde": "Brief critério 1 [x] vs §8 (Q2, Q4, Q5.1, Q6, Q7, Q27)",
+   "descricao": "'Confirmados em fonte primária/oficial, ou marcados como não confirmados': a cláusula 'ou marcados' faz o [x] valer mesmo com HN, Reddit, dobra, links e specs do LinkedIn/X ainda não confirmados; o critério deixa de discriminar."
+  },
+  {
+   "onde": "Brief critério 3 [x] vs §8 (Q2, Q10, Q17, Q24)",
+   "descricao": "'Cada número de Flypost, AuthoredUp, Postel e Buffer ... confirmado ou corrigido': Q10 diz que a edição de out/2026 da Postel não é verificável; Q2 que o método da AuthoredUp não está descrito; Q17 que o método da Flypost foi lido em parte; Q24 que o denominador da Buffer é contraditório."
+  },
+  {
+   "onde": "Brief critério 5 [x] vs §8 (Q16 'contestada', Q17 'parcial')",
+   "descricao": "'Hashtags por plataforma e negrito Unicode/links no LinkedIn confirmados' está [x], mas Q16 é 'contestada' (originais de Roth e van der Blom não lidos) e Q17 não achou documentação oficial sobre a remoção das páginas/seguir hashtags ('outubro/2024' não confirmado)."
+  },
+  {
+   "onde": "Brief critério 7 [x] vs Q21.1 e Q23",
+   "descricao": "'Léxico PT-BR/EN e padrões retóricos verificados, com lista PT-BR separada de PT-PT': Q21.1 não achou corpus PT-BR (confiança baixa; só traduções do inglês e um estudo pequeno com origem das páginas humanas não descrita) e Q23 diz que os três sinais de Naaman NÃO foram confirmados. Nenhum nó visível documenta a separação PT-BR/PT-PT."
+  },
+  {
+   "onde": "Brief critério 8 [x] vs §8 (Q25, Q26.1, Q27, Q28)",
+   "descricao": "'Specs oficiais ... alt text confirmados': faltam fontes oficiais para peso de imagem e pixels no LinkedIn e para 1600x900/1080x1080/cartão de link no X (Q27), limite de alt text do LinkedIn no app (Q28), página de C2PA do LinkedIn (Q25); Ray.so/Carbon/Snappify não confirmados (Q26.1)."
+  },
+  {
+   "onde": "Brief critério 9 [x] vs Q29, Q29.1, Q29.3",
+   "descricao": "'Matriz de canais por tipo de empresa/objetivo incluindo o ecossistema brasileiro (Q29)' está [x], mas Q29 e Q29.3 são 'parcial/baixa', Q29.1 só cobre TabNews e r/brdev por trechos e o §8 diz que LinkedIn/X/Bluesky/Threads BR 'não foram pesquisados'. Não há matriz por tipo de empresa nesta metade nem na síntese."
+  },
+  {
+   "onde": "Brief critério 10 [x] vs Q30 e Q31",
+   "descricao": "'Faixas honestas de expectativa ... e panorama de mídia paga' está [x]; Q30 só tem números de HN/Product Hunt e anedotas, 'sem faixas para Reddit' e sem fonte para o horizonte de 3-6 meses; Q31 é 'parcial/baixa' e Q31.1 admite que não há dado independente."
+  },
+  {
+   "onde": "Brief critério 13 [x] vs Q11 §8 (L042) e Q31.2 §8 (L077)",
+   "descricao": "'Todas as linhas L001-L186 têm veredito': Q11 §8 registra que o trecho final da L042 ficou truncado na leitura do brief e 'não foi verificado aqui'; Q31.2 §8 registra que a L077 (hashtag -> flag no HN) não tem fonte oficial nem estudo. 'Não verificável' é veredito válido, mas a L042 nem chegou a ser lida."
+  },
+  {
+   "onde": "Q21.1, Q29, Q29.3 (reclassificação alta->média) vs síntese 'Implicações (3)' e propósito do brief",
+   "descricao": "A justificativa 'nenhuma regra depende dele' contradiz o propósito do brief ('receber onde publicar') e a própria síntese ('o planejador de canais explica pré-requisitos e riscos, inclusive canais brasileiros'). Rebaixar a prioridade por 'a skill rotula como não verificado' fecha a rodada sem resolver a lacuna, e atinge justamente a perspectiva 'Contexto Brasil' (os três nós são PT-BR/BR)."
+  },
+  {
+   "onde": "Síntese (Limitações) vs Q31.3, Q24, Q25",
+   "descricao": "A síntese diz que 'dados de campanhas de fornecedores nunca passam de baixa', mas Q31.3 (Metadata, com conflito de interesse declarado, e Kiin Labs lido via agregador) é 'moderada', e Q24/Q25 (Buffer, Brand24, Sprout) também são 'moderada'."
+  },
+  {
+   "onde": "Q31.1 vs Q31.3",
+   "descricao": "Q31.1: CPL '~US$ 75-300 (mediana US$ 292)' e CPC mediano Kiin US$ 21,68 (EUA); Q31.3: CPL mediano Metadata US$ 376 (fora da faixa) e CPC mediano Kiin US$ 17,54 (clique em landing page)/US$ 4,19 (qualquer clique). Os recortes não estão rotulados, então as faixas não são comparáveis."
+  },
+  {
+   "onde": "Q33 §8 e Q32 §8 vs Q27/Q28",
+   "descricao": "Q33 §8 diz que as specs oficiais do LinkedIn (vídeo, alt text) 'nada foi verificado' e Q32 §8 que os tamanhos oficiais 'não foram confirmados', mas Q27 confirma vídeo de membro (15 min no desktop, 10 min no app) e documento (100 MB/300 páginas) e Q28 documenta o alt text da API (máx. 4.086; <120 recomendado). Limitações desatualizadas ou nós que não se leem."
+  },
+  {
+   "onde": "Q27 vs Q28 (alt text do Bluesky)",
+   "descricao": "Q27 lista 'alt text de 2.000 caracteres no cliente oficial' entre os itens confirmados em fontes oficiais; Q28 apoia o 2.000 atual em fontes de 2024-2025 e em blog de fornecedor (out/2026) 'sem leitura direta do código'."
+  },
+  {
+   "onde": "Q29.1 vs Q29.3 e síntese achado 6 (r/brdev)",
+   "descricao": "A mesma regra do r/brdev (lida só por snippets) é 'respondida/moderada' em Q29.1 e 'parcial/baixa' em Q29.3 e na síntese."
+  },
+  {
+   "onde": "Síntese achado 7 [S17] vs Q25 §8",
+   "descricao": "A síntese afirma que o LinkedIn 'exibe um ícone para mídia assinada com C2PA e admite que ainda não rotula todo conteúdo gerado por IA [S17]', mas Q25 §8 diz que a página oficial do LinkedIn sobre Content Credentials/C2PA não foi recuperada e que não se sabe quais metadados são lidos. Não está claro o que é S17."
+  },
+  {
+   "onde": "Síntese §1 achado 6 vs Q34.2",
+   "descricao": "A síntese diz 'o art. 50 do AI Act se aplica desde 02/08/2026' sem as qualificações do nó (50(2) é do provedor; texto só em interesse público sem controle editorial; Omnibus que 'fixou o cronograma'); ler só a síntese induz uma regra mais ampla do que a sustentada."
+  },
+  {
+   "onde": "Síntese vs nós Q24, Q26, Q28, Q32, Q33, Q34.1",
+   "descricao": "A síntese omite resultados de nós 'alta': higiene de prints (segredos/PII, aCropalypse, EXIF) em Q33, alt text em Q28, prompts e rotas de imagem em Q32, matriz de ativos em Q26, formatos da Buffer em Q24 e o Guia CONAR de 2026 em Q34.1 (só o CDC é citado); também não traz mecânica de distribuição de Threads/Bluesky/Reddit. 'Implicações' diz 'imagem real antes da gerada' mas nada sobre segredos em prints, o maior risco de dano ao usuário."
+  },
+  {
+   "onde": "§8 final ('175 afirmações centrais') vs contagens por nó",
+   "descricao": "'A verificação adversarial cobre as 175 afirmações centrais que o motor usa', mas só os nós desta metade somam ~347 'afirmações centrais' (660 extraídas). O critério que separa 'central' de 'usada pelo motor' não é dito, então não se sabe que fração de cada nó foi verificada adversarialmente."
+  },
+  {
+   "onde": "Q3.1 vs Q3.2 (§8)",
+   "descricao": "Q3.1 é 'parcial' com confiança 'alta' enquanto Q3.2, igualmente parcial, é 'moderada'; é o único nó da metade lida com confiança 'alta', apesar de o histórico de commits e de 'What's not in this repo?' não terem sido lidos."
+  }
+ ],
+ "veredito": "continuar"
+}

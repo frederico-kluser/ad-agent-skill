@@ -1,0 +1,153 @@
+{
+ "version": 1,
+ "verified_on": "2026-12-03",
+ "source": "manual de origem (seção 6), corrigido pela pesquisa",
+ "items": [
+  {
+   "n": 1,
+   "id": "fold",
+   "title": "Teste da dobra (140 caracteres / 3 linhas)",
+   "mode": "auto",
+   "rules": [
+    "fold.blank_line",
+    "fold.hook_cut",
+    "hook.question",
+    "hook.unpopular_opinion",
+    "hook.prescriptive"
+   ],
+   "check": "A ideia central, o número medido ou o conflito técnico fica completo nos primeiros ~140 caracteres (celular), sem linha em branco vazia no topo.",
+   "evidence": "O corte do 'ver mais' NÃO é oficial: fornecedores medem ~140 (celular) e ~210 (desktop) e ~3 linhas (a Hootsuite inverte os aparelhos). Use 140 como piso seguro.",
+   "how": "ad.py fold rascunho.txt  |  ad.py lint rascunho.txt --platform linkedin"
+  },
+  {
+   "n": 2,
+   "id": "zero-click",
+   "title": "Valor autônomo (zero-click)",
+   "mode": "manual",
+   "rules": [],
+   "check": "Se o leitor nunca clicar num link, o post ainda entrega uma arquitetura, métrica, código ou lição que valha guardar?",
+   "evidence": "Princípio de prática. Os dados apontam na mesma direção: links externos ficam entre os formatos de menor engajamento (Buffer, medianas de 2025) e custaram ~13% das reações no LinkedIn (Flypost, intra-criador, observacional).",
+   "how": "Julgamento do agente/autor: apague mentalmente o link e releia."
+  },
+  {
+   "n": 3,
+   "id": "anti-ai-five",
+   "title": "Filtro anti-IA: os 5 matadores",
+   "mode": "auto",
+   "rules": [
+    "ai.negative_parallelism",
+    "ai.dramatic_closer",
+    "ai.aphorism",
+    "ai.staged_opener",
+    "ai.strawman",
+    "ai.chatbot_artifact",
+    "format.em_dash"
+   ],
+   "check": "Sem 'Não é apenas X, é Y', fechos teatrais de uma linha, aforismos vagos, 'Vamos mergulhar', espantalhos inventados nem travessões dramáticos repetidos.",
+   "evidence": "Padrões catalogados pelo blader/humanizer e pela Wikipédia ('Signs of AI writing'). Leitores frequentes de LLM detectam texto de IA com 92,7% de verdadeiros positivos (ACL 2025); sinal ≠ prova.",
+   "how": "ad.py lint rascunho.txt"
+  },
+  {
+   "n": 4,
+   "id": "lexical",
+   "title": "Expurgo lexical e burstiness",
+   "mode": "auto",
+   "rules": [
+    "lex.blacklist",
+    "lex.cluster",
+    "style.burstiness",
+    "style.rule_of_three"
+   ],
+   "check": "Sem chavões de IA/marketing; verbos diretos (é, tem, faz); frases curtas alternadas com explicações mais longas.",
+   "evidence": "As listas de vocabulário são INDÍCIOS (o léxico de LLM muda por geração: 'delve' reverteu em jul/2026) e as listas em português vêm em boa parte de tradução do inglês. 'Burstiness' não tem limiar validado: use só como pista.",
+   "how": "ad.py lint rascunho.txt  (leia as evidências; reescreva à mão)"
+  },
+  {
+   "n": 5,
+   "id": "first-hand",
+   "title": "Prova de primeira mão",
+   "mode": "auto+manual",
+   "rules": [
+    "proof.first_hand"
+   ],
+   "check": "Há pelo menos um detalhe concreto que só quem executou o trabalho teria (erro real, latência p99, custo exato, limitação assumida)?",
+   "evidence": "Detalhes concretos (+15%) e história pessoal (+33%) correlacionam com mais reações (Flypost; fonte única, observacional). Modelos conseguem simular marcas de autenticidade (PNAS 2023): valorize detalhe verificável (commit, link, número).",
+   "how": "ad.py lint detecta números/versões/código; confirmar que são REAIS é do autor."
+  },
+  {
+   "n": 6,
+   "id": "formatting",
+   "title": "Auditoria de formatação",
+   "mode": "auto",
+   "rules": [
+    "format.chatbot_residue",
+    "format.emoji_bullets",
+    "format.markdown",
+    "format.broetry",
+    "unicode.bold",
+    "format.curly_quotes",
+    "format.title_case"
+   ],
+   "check": "Cortou ~30% das palavras supérfluas, evitou negrito Unicode em palavras-chave e removeu listas de emojis e resíduos de Markdown.",
+   "evidence": "Negrito Unicode: o bloco matemático do Unicode não se destina a texto; efeitos em busca e leitores de tela são pouco provados; o botão B nativo do LinkedIn está só em teste restrito (out/nov 2026).",
+   "how": "ad.py lint rascunho.txt"
+  },
+  {
+   "n": 7,
+   "id": "hashtags-links",
+   "title": "Higiene de hashtags e links",
+   "mode": "auto",
+   "rules": [
+    "hashtags.count",
+    "hashtags.block_end",
+    "hashtags.format",
+    "links.body",
+    "links.utm_chatbot",
+    "links.count",
+    "links.first_comment",
+    "cta.engagement_bait"
+   ],
+   "check": "Hashtags dentro da política da rede (LinkedIn 0–2, X ≤2, HN/Reddit 0, Threads ≤1 Topic Tag); sem isca 'Comente PALAVRA'; link sem parâmetros utm de chatbot e com a estratégia de link decidida.",
+   "evidence": "LinkedIn (Flypost): 1–2 hashtags sem efeito, 3–5 = −8%, 6+ = −6%; 'Comente PALAVRA' = −24%. X: a ajuda oficial recomenda ≤2 e não há limiar oficial de spam. Links: evidência conflitante (−13% de reações na Flypost; 16–36% de alcance em outros estudos; o VP do LinkedIn nega penalidade).",
+   "how": "ad.py lint rascunho.txt --platform <rede>  |  ad.py limits <rede>"
+  },
+  {
+   "n": 8,
+   "id": "visual-safety",
+   "title": "Qualidade e segurança do ativo visual",
+   "mode": "manual+image-check",
+   "rules": [
+    "secrets.leak",
+    "privacy.pii"
+   ],
+   "check": "A imagem é técnica ou real (diagrama, código de 5–20 linhas a 2×, vídeo MP4 com legendas, PDF 4:5 ou foto autêntica), lê-se no celular sem zoom e passou na auditoria de segredos, tokens e dados de clientes.",
+   "evidence": "Evite render fotorrealista de IA para post técnico (risco reputacional documentado; efeito algorítmico não comprovado). Capturas: cubra dados com retângulo 100% opaco (blur é reversível). Remova GPS/EXIF antes de publicar.",
+   "how": "ad.py capture <tipo>  |  ad.py image-prompt ...  |  ad.py image-check arquivo --platform <rede>  |  ad.py strip-gps"
+  },
+  {
+   "n": 9,
+   "id": "dimensions-alt",
+   "title": "Conformidade de dimensões e alt text",
+   "mode": "image-check",
+   "rules": [
+    "alt.max_chars",
+    "alt.filler_prefix",
+    "alt.too_short",
+    "alt.hashtags"
+   ],
+   "check": "O arquivo respeita a proporção e o peso da rede (ex.: 4:5 no LinkedIn/Threads, 16:9 ou 1:1 no X, ≤ 2.000.000 bytes no Bluesky) e leva alt text descritivo, começando pelo fato principal.",
+   "evidence": "Bluesky: 2.000.000 bytes decimais por imagem confirmado no código do app (abr/2026); o app mantém também uma configuração de 1.000.000. Alt: X 1.000, Bluesky 2.000 caracteres.",
+   "how": "ad.py image-check arquivo --platform <rede> --alt 'texto'  |  ad.py lint 'texto' --kind alt --platform <rede>"
+  },
+  {
+   "n": 10,
+   "id": "critical-window",
+   "title": "Prontidão da janela crítica (15 a 90 minutos)",
+   "mode": "manual",
+   "rules": [],
+   "check": "Preparou o comentário inicial de contexto técnico (Show HN, Reddit, Threads) e reservou tempo para responder de forma humana e substantiva aos primeiros comentários?",
+   "evidence": "'Teste inicial nos primeiros 30–90 min' no LinkedIn é estimativa de fornecedor, sem fonte oficial; a regra prática (responder rápido) tem efeito observado: responder comentários no próprio post correlaciona com +30% no LinkedIn e +42% no Threads (Buffer 2026, observacional).",
+   "how": "Planejar a agenda: ad.py blueprint show-hn | ad.py where"
+  }
+ ]
+}

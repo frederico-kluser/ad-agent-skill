@@ -1,0 +1,1182 @@
+{
+ "version": 1,
+ "verified_on": "2026-12-03",
+ "fit_basis": "As notas 1–5 de encaixe (tipo de empresa e objetivo) são INFERÊNCIA da skill a partir das regras e do público de cada canal (confiança baixa). Os fatos (regras, pré-requisitos, riscos) vêm dos itens de kb listados em cada canal.",
+ "company_types": {
+  "oss-library": "Biblioteca/ferramenta open-source",
+  "devtool-saas": "Ferramenta ou SaaS para desenvolvedores",
+  "b2b-saas": "SaaS B2B (decisores de empresa)",
+  "b2c-app": "App ou produto para consumidor",
+  "agency-consultancy": "Consultoria, agência ou contratação de serviços",
+  "personal-brand": "Marca pessoal do desenvolvedor/fundador"
+ },
+ "goals": {
+  "adoption": "Adoção/uso",
+  "stars": "Estrelas e visibilidade no GitHub",
+  "signups": "Cadastros e testes",
+  "leads": "Leads/contatos comerciais",
+  "hiring": "Contratar ou ser contratado",
+  "awareness": "Reconhecimento",
+  "community": "Comunidade",
+  "feedback": "Feedback técnico",
+  "sales": "Vendas"
+ },
+ "channels": {
+  "github-readme": {
+   "name": "GitHub (README, releases, Discussions)",
+   "kind": "owned",
+   "platform": null,
+   "languages": [
+    "any"
+   ],
+   "geo": [
+    "global",
+    "BR"
+   ],
+   "fit": {
+    "oss-library": 5,
+    "devtool-saas": 4,
+    "b2b-saas": 2,
+    "b2c-app": 2,
+    "agency-consultancy": 2,
+    "personal-brand": 3
+   },
+   "goal_fit": {
+    "adoption": 5,
+    "stars": 5,
+    "signups": 2,
+    "leads": 1,
+    "hiring": 2,
+    "awareness": 3,
+    "community": 4,
+    "feedback": 4,
+    "sales": 1
+   },
+   "effort_level": "medio",
+   "effort": "README claro (o que é, instalação em poucos comandos, GIF/captura, licença), releases com notas e Discussions abertas.",
+   "cadence": "Contínuo: um release com notas a cada marco; responda issues em dias.",
+   "launch_order": 1,
+   "window": "Antes de qualquer lançamento: README e docs prontos.",
+   "blueprints": [],
+   "pros": [
+    "GitHub é a 2ª plataforma comunitária mais usada por devs (67%, Stack Overflow 2025)",
+    "Todo outro canal aponta para cá"
+   ],
+   "risks": [
+    "Estrela mede atenção, não adoção",
+    "Estrelas falsas existem e são medidas (preprint)"
+   ],
+   "kb": [
+    "ch.github-readme.audience",
+    "ch.github.fake-stars-measurement",
+    "meas.github.referrers-14-days"
+   ],
+   "expect_campaign": "show-hn",
+   "paid": false,
+   "needs_audience": false,
+   "requires_all": [],
+   "requires_any": [],
+   "avoid_when": []
+  },
+  "docs-site": {
+   "name": "Documentação e teste grátis sem fricção",
+   "kind": "owned",
+   "platform": null,
+   "languages": [
+    "any"
+   ],
+   "geo": [
+    "global",
+    "BR"
+   ],
+   "fit": {
+    "oss-library": 4,
+    "devtool-saas": 5,
+    "b2b-saas": 3,
+    "b2c-app": 1,
+    "agency-consultancy": 2,
+    "personal-brand": 1
+   },
+   "goal_fit": {
+    "adoption": 5,
+    "stars": 1,
+    "signups": 4,
+    "leads": 1,
+    "hiring": 1,
+    "awareness": 2,
+    "community": 1,
+    "feedback": 1,
+    "sales": 3
+   },
+   "effort_level": "medio",
+   "effort": "Guia de início em 5 minutos, exemplos copiáveis, página de preços/limites e teste grátis sem cartão.",
+   "cadence": "Atualize a cada release.",
+   "launch_order": 1,
+   "window": "Antes do lançamento; é o destino de todos os links.",
+   "pros": [
+    "Documentação técnica é o método nº 1 de aprendizado de devs (58,9%, SO 2026)",
+    "Teste grátis é a forma mais comum de avaliar ferramentas (75%, SO 2024)"
+   ],
+   "risks": [
+    "Só 17,7% dos devs decidem a compra: falta um canal para decisores"
+   ],
+   "kb": [
+    "ch.docs.audience-so2026",
+    "ch.audience.so2024-evaluate-tools",
+    "ch.audience.so2026-purchase-influence",
+    "ch.matrix.devtool-saas"
+   ],
+   "paid": false,
+   "needs_audience": false,
+   "requires_all": [],
+   "requires_any": [],
+   "blueprints": [],
+   "avoid_when": []
+  },
+  "hn-show": {
+   "name": "Hacker News (Show HN)",
+   "kind": "community",
+   "platform": "hn",
+   "languages": [
+    "en"
+   ],
+   "geo": [
+    "global"
+   ],
+   "fit": {
+    "oss-library": 5,
+    "devtool-saas": 4,
+    "b2b-saas": 1,
+    "b2c-app": 2,
+    "agency-consultancy": 1,
+    "personal-brand": 2
+   },
+   "goal_fit": {
+    "adoption": 3,
+    "stars": 4,
+    "signups": 2,
+    "leads": 1,
+    "hiring": 2,
+    "awareness": 3,
+    "community": 3,
+    "feedback": 5,
+    "sales": 1
+   },
+   "requires_any": [
+    "public_repo",
+    "demo_no_signup"
+   ],
+   "effort_level": "alto",
+   "effort": "Título e 1º comentário escritos por você (o HN proíbe texto gerado por IA); fique disponível por horas para responder com substância.",
+   "cadence": "Um lançamento por marco relevante; atualização pequena não conta como Show HN.",
+   "launch_order": 3,
+   "window": "Dia de semana, com README e demo prontos; reserve o dia para responder.",
+   "blueprints": [
+    "show-hn",
+    "benchmark",
+    "post-mortem"
+   ],
+   "pros": [
+    "Feedback técnico sério",
+    "Pico de atenção e estrelas em 24–48 h"
+   ],
+   "risks": [
+    "Mediana de um Show HN é 2 pontos; 61,6% não recebem comentário",
+    "Pulso curto de estrelas (~92% em 48 h), não clientes",
+    "Texto gerado ou editado por IA é proibido",
+    "Pedir votos (inclusive a amigos) é proibido",
+    "Em 2026 há sinal de restrição a Show HN (detalhes não lidos)"
+   ],
+   "avoid_when": [
+    "O destino é uma landing page, cadastro ou newsletter (não vale como Show HN)",
+    "Não dá para experimentar sem barreiras",
+    "Você não estará por perto para responder"
+   ],
+   "kb": [
+    "hn.show.definition",
+    "hn.show.off-topic",
+    "hn.show.try-it-no-signup",
+    "hn.show.own-work-present",
+    "hn.show.non-trivial",
+    "hn.show.updates",
+    "hn.show.no-friend-upvotes",
+    "hn.title.no-hype",
+    "hn.ai.generated-text",
+    "hn.promotion.rule",
+    "exp.hn.show-hn-base-rate-median-2",
+    "exp.hn.stars-pulse",
+    "ch.hn-show.restriction-2026"
+   ],
+   "expect_campaign": "show-hn",
+   "paid": false,
+   "needs_audience": false,
+   "requires_all": []
+  },
+  "product-hunt": {
+   "name": "Product Hunt (e DevHunt)",
+   "kind": "launch",
+   "platform": null,
+   "languages": [
+    "en"
+   ],
+   "geo": [
+    "global"
+   ],
+   "fit": {
+    "oss-library": 2,
+    "devtool-saas": 4,
+    "b2b-saas": 3,
+    "b2c-app": 5,
+    "agency-consultancy": 1,
+    "personal-brand": 2
+   },
+   "goal_fit": {
+    "adoption": 3,
+    "stars": 1,
+    "signups": 4,
+    "leads": 1,
+    "hiring": 1,
+    "awareness": 4,
+    "community": 1,
+    "feedback": 3,
+    "sales": 3
+   },
+   "requires_any": [
+    "landing_page",
+    "public_repo"
+   ],
+   "effort_level": "alto",
+   "effort": "Perfil completo, engajamento na comunidade semanas antes, ficha (nome, tagline, descrição, galeria) e 1º comentário; o lançamento vai ao ar às 12:01 AM PT.",
+   "cadence": "Um lançamento por produto/marco; agendável até 30 dias.",
+   "launch_order": 4,
+   "window": "Prepare semanas antes; o pico dura ~1 dia (dia 2 ≈ 20–36% do dia 1, estimativa de fornecedor).",
+   "pros": [
+    "Audiência orientada a lançamentos e feedback"
+   ],
+   "risks": [
+    "Conta pessoal com e-mail verificado (empresa/marca não lança)",
+    "Pedir ou comprar upvote = remoção e banimento",
+    "Upvotes não preveem clientes (casos isolados: 612 upvotes → 1 pagante)",
+    "O lançamento multiplica a audiência que você já tem"
+   ],
+   "avoid_when": [
+    "Você não tem audiência nem tempo para engajar antes"
+   ],
+   "kb": [
+    "ch.product-hunt.account-prerequisites",
+    "ch.product-hunt.upvote-rules",
+    "ch.product-hunt.schedule-1201-pt",
+    "ch.product-hunt.ranking-featuring",
+    "ch.product-hunt.pre-launch-engagement",
+    "exp.product-hunt.dev-tools-day-results",
+    "exp.product-hunt.upvotes-dont-predict-customers",
+    "ch.devhunt.wasp-test-launch"
+   ],
+   "expect_campaign": "product-hunt",
+   "paid": false,
+   "needs_audience": false,
+   "requires_all": [],
+   "blueprints": []
+  },
+  "lobsters": {
+   "name": "Lobsters",
+   "kind": "community",
+   "platform": null,
+   "languages": [
+    "en"
+   ],
+   "geo": [
+    "global"
+   ],
+   "fit": {
+    "oss-library": 2,
+    "devtool-saas": 2,
+    "b2b-saas": 1,
+    "b2c-app": 1,
+    "agency-consultancy": 1,
+    "personal-brand": 3
+   },
+   "goal_fit": {
+    "adoption": 2,
+    "stars": 2,
+    "signups": 1,
+    "leads": 1,
+    "hiring": 1,
+    "awareness": 2,
+    "community": 3,
+    "feedback": 3,
+    "sales": 1
+   },
+   "effort_level": "medio",
+   "effort": "Conta por convite e participação antes de divulgar; conteúdo sobre o porquê e o como (repositórios puros deixaram de ser aceitos).",
+   "cadence": "Ocasional; autopromoção abaixo de 1/4 da sua atividade.",
+   "launch_order": 5,
+   "window": "Só depois de meses de participação.",
+   "blueprints": [
+    "post-mortem",
+    "benchmark"
+   ],
+   "risks": [
+    "Por convite; primeiros 70 dias sem tag 'show' nem domínios inéditos",
+    "Em out/2026 deixou de aceitar submissões que sejam repositórios de código",
+    "Parâmetros UTM são removidos; o link deve ser limpo",
+    "Texto sem autoria humana conta como spam"
+   ],
+   "avoid_when": [
+    "Você não tem convite nem histórico",
+    "O que você tem é só um repositório"
+   ],
+   "kb": [
+    "ch.lobsters.self-promo",
+    "ch.lobsters.new-user-limits",
+    "ch.lobsters.repos-ban-2026",
+    "ch.lobsters.invite-spam",
+    "ch.lobsters.tracking-params"
+   ],
+   "paid": false,
+   "needs_audience": false,
+   "requires_all": [],
+   "requires_any": [],
+   "pros": []
+  },
+  "reddit-selfhosted": {
+   "name": "Reddit — r/selfhosted (megathread de projetos novos)",
+   "kind": "community",
+   "platform": "reddit",
+   "languages": [
+    "en"
+   ],
+   "geo": [
+    "global"
+   ],
+   "fit": {
+    "oss-library": 5,
+    "devtool-saas": 2,
+    "b2b-saas": 1,
+    "b2c-app": 1,
+    "agency-consultancy": 1,
+    "personal-brand": 1
+   },
+   "goal_fit": {
+    "adoption": 4,
+    "stars": 3,
+    "signups": 1,
+    "leads": 1,
+    "hiring": 1,
+    "awareness": 2,
+    "community": 3,
+    "feedback": 4,
+    "sales": 1
+   },
+   "requires_all": [
+    "public_repo"
+   ],
+   "effort_level": "medio",
+   "effort": "Use o New Project Megathread semanal: nome, link do repositório, descrição e como fazer deploy.",
+   "cadence": "Uma vez por marco; só projetos com menos de 3 meses vão ao megathread.",
+   "launch_order": 4,
+   "window": "Megathread semanal; leia as regras do sub antes.",
+   "blueprints": [
+    "show-hn"
+   ],
+   "pros": [
+    "Público que realmente instala o que é auto-hospedável"
+   ],
+   "risks": [
+    "Só software pronto e documentado",
+    "Contas novas podem ser filtradas (relatos, nível D)",
+    "As regras são do subreddit: reconfirme"
+   ],
+   "avoid_when": [
+    "O projeto não é auto-hospedável ou não tem documentação de deploy"
+   ],
+   "kb": [
+    "rd.selfhosted.new-project-megathread",
+    "ch.selfhosted.megathread",
+    "ch.reddit.account-history"
+   ],
+   "paid": false,
+   "needs_audience": false,
+   "requires_any": []
+  },
+  "reddit-tech-subs": {
+   "name": "Reddit — r/webdev, r/programming, r/SideProject, r/LocalLLaMA",
+   "kind": "community",
+   "platform": "reddit",
+   "languages": [
+    "en"
+   ],
+   "geo": [
+    "global"
+   ],
+   "fit": {
+    "oss-library": 3,
+    "devtool-saas": 3,
+    "b2b-saas": 1,
+    "b2c-app": 2,
+    "agency-consultancy": 1,
+    "personal-brand": 2
+   },
+   "goal_fit": {
+    "adoption": 2,
+    "stars": 2,
+    "signups": 1,
+    "leads": 1,
+    "hiring": 1,
+    "awareness": 2,
+    "community": 3,
+    "feedback": 4,
+    "sales": 1
+   },
+   "effort_level": "medio",
+   "effort": "Cada subreddit tem regras próprias: r/webdev só no Showoff Saturday (relato de 2024), r/programming prefere a lição técnica, r/LocalLLaMA veda texto majoritariamente gerado por LLM e exige declarar afiliação.",
+   "cadence": "Um subreddit por vez, depois de ler as regras e participar.",
+   "launch_order": 5,
+   "window": "Siga a janela do sub (ex.: Showoff Saturday).",
+   "risks": [
+    "'9:1' é regra de bolso (Reddiquette) e diretriz de comunidades, não regra numérica do Reddit",
+    "r/webdev: 'We do not allow any commercial promotion or solicitation' (sidebar de 24/08/2026)",
+    "Os números de Hot/janela do manual não foram verificados",
+    "Regras de autopromoção mudam por subreddit"
+   ],
+   "kb": [
+    "rd.webdev.showoff-saturday",
+    "ch.reddit.webdev-showoff-saturday",
+    "rd.programming.ia-llm-fora-de-topico",
+    "rd.localllama.texto-llm-afiliacao",
+    "rd.regra-9-1-diretriz-de-comunidade",
+    "rd.limit.titulo-300"
+   ],
+   "paid": false,
+   "needs_audience": false,
+   "requires_all": [],
+   "requires_any": [],
+   "blueprints": [],
+   "avoid_when": [],
+   "pros": []
+  },
+  "dev-to": {
+   "name": "dev.to / Hashnode (artigos)",
+   "kind": "community",
+   "platform": null,
+   "languages": [
+    "en"
+   ],
+   "geo": [
+    "global"
+   ],
+   "fit": {
+    "oss-library": 3,
+    "devtool-saas": 4,
+    "b2b-saas": 2,
+    "b2c-app": 1,
+    "agency-consultancy": 3,
+    "personal-brand": 4
+   },
+   "goal_fit": {
+    "adoption": 2,
+    "stars": 1,
+    "signups": 1,
+    "leads": 2,
+    "hiring": 2,
+    "awareness": 3,
+    "community": 3,
+    "feedback": 2,
+    "sales": 1
+   },
+   "effort_level": "alto",
+   "effort": "Artigo técnico completo (tutorial, post-mortem, comparação); o dev.to exige divulgar o uso de IA.",
+   "cadence": "Quinzenal ou mensal.",
+   "launch_order": 5,
+   "window": "Depois do lançamento, com um artigo de profundidade.",
+   "blueprints": [
+    "post-mortem",
+    "benchmark",
+    "workflow-in-public"
+   ],
+   "risks": [
+    "Código de Conduta manda seguir as AI Guidelines e divulgar a assistência de IA",
+    "Artigo promocional é malvisto"
+   ],
+   "kb": [
+    "ch.dev-to.ai-disclosure",
+    "ch.dev-to.ai-guidelines-secondhand"
+   ],
+   "paid": false,
+   "needs_audience": false,
+   "requires_all": [],
+   "requires_any": [],
+   "avoid_when": [],
+   "pros": []
+  },
+  "changelog-news": {
+   "name": "Changelog News (envio de notícia)",
+   "kind": "newsletter",
+   "platform": null,
+   "languages": [
+    "en"
+   ],
+   "geo": [
+    "global"
+   ],
+   "fit": {
+    "oss-library": 3,
+    "devtool-saas": 1,
+    "b2b-saas": 1,
+    "b2c-app": 1,
+    "agency-consultancy": 1,
+    "personal-brand": 2
+   },
+   "goal_fit": {
+    "adoption": 2,
+    "stars": 2,
+    "signups": 1,
+    "leads": 1,
+    "hiring": 1,
+    "awareness": 3,
+    "community": 1,
+    "feedback": 1,
+    "sales": 1
+   },
+   "effort_level": "baixo",
+   "effort": "Envie o seu trabalho como notícia (o que mudou e por quê); ~27 mil assinantes (contador do veículo).",
+   "cadence": "Por release relevante.",
+   "launch_order": 5,
+   "window": "No dia do release.",
+   "risks": [
+    "Recusa tutoriais e produtos/serviços comerciais ('Sponsorship is your path')"
+   ],
+   "avoid_when": [
+    "O que você tem é produto comercial ou tutorial"
+   ],
+   "kb": [
+    "ch.changelog-news.submission-rules",
+    "ch.changelog-news.audience-counter"
+   ],
+   "paid": false,
+   "needs_audience": false,
+   "requires_all": [],
+   "requires_any": [],
+   "blueprints": [],
+   "pros": []
+  },
+  "awesome-lists": {
+   "name": "Awesome-lists (listas curadas no GitHub)",
+   "kind": "owned",
+   "platform": null,
+   "languages": [
+    "en"
+   ],
+   "geo": [
+    "global"
+   ],
+   "fit": {
+    "oss-library": 4,
+    "devtool-saas": 2,
+    "b2b-saas": 1,
+    "b2c-app": 1,
+    "agency-consultancy": 1,
+    "personal-brand": 1
+   },
+   "goal_fit": {
+    "adoption": 3,
+    "stars": 2,
+    "signups": 1,
+    "leads": 1,
+    "hiring": 1,
+    "awareness": 2,
+    "community": 1,
+    "feedback": 1,
+    "sales": 1
+   },
+   "requires_all": [
+    "public_repo"
+   ],
+   "effort_level": "baixo",
+   "effort": "Abra PR na lista do seu nicho seguindo o template; algumas exigem 30+ dias de projeto.",
+   "cadence": "Uma vez por lista.",
+   "launch_order": 5,
+   "window": "Depois do primeiro release estável.",
+   "risks": [
+    "A lista principal (sindresorhus/awesome) está com PRs desativados"
+   ],
+   "kb": [
+    "ch.awesome-lists.prs-disabled",
+    "ch.awesome-lists.pr-template",
+    "ch.awesome-lists.age-30-days"
+   ],
+   "paid": false,
+   "needs_audience": false,
+   "requires_any": [],
+   "blueprints": [],
+   "avoid_when": [],
+   "pros": []
+  },
+  "youtube": {
+   "name": "YouTube (demo e tutoriais)",
+   "kind": "owned",
+   "platform": null,
+   "languages": [
+    "any"
+   ],
+   "geo": [
+    "global",
+    "BR"
+   ],
+   "fit": {
+    "oss-library": 3,
+    "devtool-saas": 4,
+    "b2b-saas": 2,
+    "b2c-app": 3,
+    "agency-consultancy": 3,
+    "personal-brand": 4
+   },
+   "goal_fit": {
+    "adoption": 3,
+    "stars": 1,
+    "signups": 3,
+    "leads": 2,
+    "hiring": 1,
+    "awareness": 3,
+    "community": 3,
+    "feedback": 1,
+    "sales": 1
+   },
+   "requires_any": [
+    "video_demo",
+    "screenshots"
+   ],
+   "effort_level": "alto",
+   "effort": "Demo curta e tutorial; roteiro, gravação e edição.",
+   "cadence": "Mensal.",
+   "launch_order": 5,
+   "window": "Depois do lançamento.",
+   "pros": [
+    "YouTube é a 3ª plataforma comunitária de devs (61%, SO 2025); 41,1% aprendem com vídeos (SO 2026)"
+   ],
+   "kb": [
+    "ch.youtube.audience"
+   ],
+   "paid": false,
+   "needs_audience": false,
+   "requires_all": [],
+   "blueprints": [],
+   "avoid_when": [],
+   "risks": []
+  },
+  "linkedin-posts": {
+   "name": "LinkedIn (perfil pessoal)",
+   "kind": "social",
+   "platform": "linkedin",
+   "languages": [
+    "any"
+   ],
+   "geo": [
+    "global",
+    "BR"
+   ],
+   "fit": {
+    "oss-library": 3,
+    "devtool-saas": 4,
+    "b2b-saas": 5,
+    "b2c-app": 2,
+    "agency-consultancy": 5,
+    "personal-brand": 5
+   },
+   "goal_fit": {
+    "adoption": 2,
+    "stars": 2,
+    "signups": 3,
+    "leads": 5,
+    "hiring": 5,
+    "awareness": 4,
+    "community": 3,
+    "feedback": 3,
+    "sales": 3
+   },
+   "needs_audience": true,
+   "effort_level": "medio",
+   "effort": "2–3 posts por semana com fato, número e limitação; responda aos comentários nos primeiros 90 minutos.",
+   "cadence": "Semanal, por meses (resultado composto: sem prazo verificado).",
+   "launch_order": 3,
+   "window": "Mesmo dia do lançamento, depois do README pronto.",
+   "blueprints": [
+    "post-mortem",
+    "benchmark",
+    "saveable",
+    "workflow-in-public",
+    "show-hn"
+   ],
+   "pros": [
+    "Maior alcance de decisores B2B",
+    "No Brasil: alcance potencial de anúncios de ~67% da população 18+ (DataReportal, nov/2026)"
+   ],
+   "risks": [
+    "Alcance por post cresce com a audiência (estimativas de fornecedores: <1 mil seguidores ≈ 150–200 impressões)",
+    "Alcance não é cliente (caso documentado: 430 mil impressões → ~400 seguidores)",
+    "Texto com cara de IA (−25% de reações, observacional)"
+   ],
+   "avoid_when": [
+    "Você só tem uma página de empresa sem perfil pessoal que fale em primeira pessoa"
+   ],
+   "kb": [
+    "li.hashtags.regra-0-2",
+    "li.limit.post-3000",
+    "li.fold.safe-zone-140",
+    "exp.linkedin.impressions-per-post-by-followers",
+    "exp.linkedin.impression-to-follower-0-1pct",
+    "ch.linkedin-br.ad-reach-2026"
+   ],
+   "expect_campaign": "linkedin-posts",
+   "paid": false,
+   "requires_all": [],
+   "requires_any": []
+  },
+  "x-posts": {
+   "name": "X (posts e threads)",
+   "kind": "social",
+   "platform": "x",
+   "languages": [
+    "any"
+   ],
+   "geo": [
+    "global",
+    "BR"
+   ],
+   "fit": {
+    "oss-library": 3,
+    "devtool-saas": 4,
+    "b2b-saas": 2,
+    "b2c-app": 3,
+    "agency-consultancy": 3,
+    "personal-brand": 4
+   },
+   "goal_fit": {
+    "adoption": 3,
+    "stars": 3,
+    "signups": 2,
+    "leads": 2,
+    "hiring": 3,
+    "awareness": 4,
+    "community": 4,
+    "feedback": 4,
+    "sales": 1
+   },
+   "needs_audience": true,
+   "effort_level": "medio",
+   "effort": "Posts curtos com número e imagem; threads com os 2–3 primeiros tweets autônomos.",
+   "cadence": "Várias vezes por semana.",
+   "launch_order": 3,
+   "window": "Mesmo dia do lançamento.",
+   "blueprints": [
+    "workflow-in-public",
+    "benchmark",
+    "humor"
+   ],
+   "risks": [
+    "Contas gratuitas: mediana de impressões < 100 e engajamento mediano 0% (Buffer, até ago/2025)",
+    "Premium rendeu ~10× o alcance mediano (observacional, fonte única)",
+    "Links: evidência conflitante"
+   ],
+   "kb": [
+    "x.limit.free-280",
+    "x.hashtags.max-2-official",
+    "x.reach.tier-medians",
+    "x.exp.buffer-baseline",
+    "ch.x-br.ad-reach-2026"
+   ],
+   "expect_campaign": "x-posts",
+   "paid": false,
+   "requires_all": [],
+   "requires_any": [],
+   "avoid_when": [],
+   "pros": []
+  },
+  "bluesky": {
+   "name": "Bluesky",
+   "kind": "social",
+   "platform": "bluesky",
+   "languages": [
+    "any"
+   ],
+   "geo": [
+    "global",
+    "BR"
+   ],
+   "fit": {
+    "oss-library": 3,
+    "devtool-saas": 3,
+    "b2b-saas": 1,
+    "b2c-app": 2,
+    "agency-consultancy": 2,
+    "personal-brand": 3
+   },
+   "goal_fit": {
+    "adoption": 1,
+    "stars": 2,
+    "signups": 1,
+    "leads": 1,
+    "hiring": 1,
+    "awareness": 2,
+    "community": 4,
+    "feedback": 3,
+    "sales": 1
+   },
+   "needs_audience": true,
+   "effort_level": "baixo",
+   "effort": "Posts até 300 graphemes; sempre com alt text; use a hashtag/palavra do Custom Feed do nicho.",
+   "cadence": "Várias vezes por semana.",
+   "launch_order": 3,
+   "window": "Mesmo dia do lançamento.",
+   "risks": [
+    "Número atual de devs brasileiros não verificado",
+    "Limites mudaram várias vezes em 2026"
+   ],
+   "kb": [
+    "bsky.limit.text-300",
+    "bsky.feeds.custom-feed-rules",
+    "ch.bluesky-br.clue-agency-2026"
+   ],
+   "paid": false,
+   "requires_all": [],
+   "requires_any": [],
+   "blueprints": [],
+   "avoid_when": [],
+   "pros": []
+  },
+  "threads": {
+   "name": "Threads",
+   "kind": "social",
+   "platform": "threads",
+   "languages": [
+    "any"
+   ],
+   "geo": [
+    "global",
+    "BR"
+   ],
+   "fit": {
+    "oss-library": 2,
+    "devtool-saas": 2,
+    "b2b-saas": 2,
+    "b2c-app": 3,
+    "agency-consultancy": 2,
+    "personal-brand": 3
+   },
+   "goal_fit": {
+    "adoption": 1,
+    "stars": 1,
+    "signups": 1,
+    "leads": 1,
+    "hiring": 1,
+    "awareness": 3,
+    "community": 3,
+    "feedback": 2,
+    "sales": 1
+   },
+   "needs_audience": true,
+   "effort_level": "baixo",
+   "effort": "Posts até 500 caracteres; ≤1 Topic Tag; responder comentários rende +42% de engajamento (observacional).",
+   "cadence": "Algumas vezes por semana.",
+   "launch_order": 3,
+   "window": "Mesmo dia do lançamento.",
+   "risks": [
+    "Mediana de engajamento caiu de ~4,4% (2024) para ~3,6% (2025)"
+   ],
+   "kb": [
+    "th.limit.500",
+    "th.topic.max-1-optional",
+    "th.exp.reply-to-comments-42",
+    "th.exp.buffer-median-decline"
+   ],
+   "expect_campaign": "threads",
+   "paid": false,
+   "requires_all": [],
+   "requires_any": [],
+   "blueprints": [],
+   "avoid_when": [],
+   "pros": []
+  },
+  "tabnews": {
+   "name": "TabNews (comunidade dev BR)",
+   "kind": "community",
+   "platform": null,
+   "languages": [
+    "pt"
+   ],
+   "geo": [
+    "BR"
+   ],
+   "fit": {
+    "oss-library": 3,
+    "devtool-saas": 3,
+    "b2b-saas": 2,
+    "b2c-app": 2,
+    "agency-consultancy": 4,
+    "personal-brand": 4
+   },
+   "goal_fit": {
+    "adoption": 2,
+    "stars": 1,
+    "signups": 1,
+    "leads": 2,
+    "hiring": 3,
+    "awareness": 3,
+    "community": 4,
+    "feedback": 3,
+    "sales": 1
+   },
+   "effort_level": "medio",
+   "effort": "Conteúdo técnico em português; projeto próprio só com valor ao leitor (detalhes técnicos, dificuldades, decisões); pitch leva 'Pitch' no título.",
+   "cadence": "Quinzenal.",
+   "launch_order": 4,
+   "window": "Depois de ter README em PT e um post técnico.",
+   "blueprints": [
+    "post-mortem",
+    "benchmark",
+    "workflow-in-public"
+   ],
+   "risks": [
+    "Foco exclusivamente comercial é proibido (Termos de Uso, item 5)",
+    "Apagar e republicar ou manipular votos pode banir",
+    "Voto negativo custa 1 TabCoin ao autor",
+    "Um usuário critica o feed como 'newsletter ou texto de IA' (opinião)"
+   ],
+   "avoid_when": [
+    "O texto é um anúncio sem valor técnico"
+   ],
+   "kb": [
+    "ch.tabnews",
+    "ch.tabnews.faq-commercial-ban",
+    "ch.tabnews.own-project-and-pitch",
+    "ch.tabnews.repost-and-vote-manipulation",
+    "ch.tabnews.tabcoins",
+    "ch.matrix.consultoria-marca-br"
+   ],
+   "paid": false,
+   "needs_audience": false,
+   "requires_all": [],
+   "requires_any": [],
+   "pros": []
+  },
+  "reddit-brdev": {
+   "name": "Reddit — r/brdev",
+   "kind": "community",
+   "platform": "reddit",
+   "languages": [
+    "pt"
+   ],
+   "geo": [
+    "BR"
+   ],
+   "fit": {
+    "oss-library": 2,
+    "devtool-saas": 1,
+    "b2b-saas": 1,
+    "b2c-app": 1,
+    "agency-consultancy": 1,
+    "personal-brand": 2
+   },
+   "goal_fit": {
+    "adoption": 1,
+    "stars": 1,
+    "signups": 1,
+    "leads": 1,
+    "hiring": 1,
+    "awareness": 1,
+    "community": 3,
+    "feedback": 3,
+    "sales": 1
+   },
+   "effort_level": "baixo",
+   "effort": "Discussão técnica e projeto pessoal; NÃO divulga produto (a TAG Projetos não é para portfólio, produto próprio, landing page nem marketing pessoal).",
+   "cadence": "Participe antes de postar.",
+   "launch_order": 5,
+   "window": "Depois de participar da comunidade.",
+   "risks": [
+    "Só dois comunicados de moderação foram lidos (nível D); regras completas não extraídas",
+    "Divulgar produto é proibido, mesmo open source"
+   ],
+   "avoid_when": [
+    "O objetivo é divulgar produto, SaaS ou consultoria"
+   ],
+   "kb": [
+    "ch.r-brdev",
+    "ch.br.l041-adaptar-por-canal-sem-fixar-seis"
+   ],
+   "paid": false,
+   "needs_audience": false,
+   "requires_all": [],
+   "requires_any": [],
+   "blueprints": [],
+   "pros": []
+  },
+  "linkedin-ads": {
+   "name": "LinkedIn Ads",
+   "kind": "paid",
+   "paid": true,
+   "platform": "linkedin",
+   "languages": [
+    "any"
+   ],
+   "geo": [
+    "global",
+    "BR"
+   ],
+   "fit": {
+    "oss-library": 1,
+    "devtool-saas": 2,
+    "b2b-saas": 4,
+    "b2c-app": 2,
+    "agency-consultancy": 3,
+    "personal-brand": 2
+   },
+   "goal_fit": {
+    "adoption": 1,
+    "stars": 1,
+    "signups": 2,
+    "leads": 4,
+    "hiring": 2,
+    "awareness": 3,
+    "community": 1,
+    "feedback": 1,
+    "sales": 3
+   },
+   "effort_level": "medio",
+   "effort": "Orçamento mínimo oficial de US$ 10/dia (US$ 30/dia no Dynamic Group Budget; US$ 100 total) e público ≥ 300 membros.",
+   "cadence": "Teste de 2–4 semanas com UTM.",
+   "launch_order": 6,
+   "window": "Só depois de medir o orgânico.",
+   "risks": [
+    "Não há média oficial: CPC US$ 5,59–21,68 e CPL US$ 75–300 são estimativas de fornecedores",
+    "Devs têm 'cegueira' a anúncios"
+   ],
+   "avoid_when": [
+    "O orçamento é zero",
+    "Você ainda não mediu o que funciona no orgânico"
+   ],
+   "kb": [
+    "paid.linkedin.min-budget",
+    "paid.linkedin.min-audience",
+    "paid.linkedin.cpc-benchmarks-2026",
+    "paid.linkedin.cpl-benchmarks-2026",
+    "paid.all.benchmarks-are-vendor-estimates",
+    "paid.all.expectation-calc-10-usd-day"
+   ],
+   "expect_campaign": "linkedin-ads",
+   "needs_audience": false,
+   "requires_all": [],
+   "requires_any": [],
+   "blueprints": [],
+   "pros": []
+  },
+  "reddit-ads": {
+   "name": "Reddit Ads",
+   "kind": "paid",
+   "paid": true,
+   "platform": "reddit",
+   "languages": [
+    "en"
+   ],
+   "geo": [
+    "global"
+   ],
+   "fit": {
+    "oss-library": 2,
+    "devtool-saas": 3,
+    "b2b-saas": 2,
+    "b2c-app": 2,
+    "agency-consultancy": 1,
+    "personal-brand": 1
+   },
+   "goal_fit": {
+    "adoption": 2,
+    "stars": 1,
+    "signups": 3,
+    "leads": 1,
+    "hiring": 1,
+    "awareness": 3,
+    "community": 1,
+    "feedback": 1,
+    "sales": 1
+   },
+   "effort_level": "medio",
+   "effort": "O Reddit recomenda ≥ US$ 100/dia (~US$ 50/dia para tráfego; 7–14 dias de aprendizado); imagem 1:1 1080×1080, 4:5 1080×1350, 4:3 1440×1080, 16:9 1920×1080.",
+   "cadence": "Teste de 2–4 semanas.",
+   "launch_order": 6,
+   "window": "Só depois de medir o orgânico.",
+   "risks": [
+    "CPC/CPM são faixas de fornecedores (CPC US$ 0,50–2,50; tech/SaaS US$ 1,50–4,00)",
+    "O mínimo de US$ 5/dia por ad group só aparece em agência"
+   ],
+   "avoid_when": [
+    "O orçamento é zero"
+   ],
+   "kb": [
+    "paid.reddit.budget-recommendation-100-per-day",
+    "paid.reddit.cpc-cpm-tech-saas",
+    "paid.reddit.image-specs",
+    "paid.reddit.min-daily-budget-5usd-agency-only"
+   ],
+   "expect_campaign": "reddit-ads",
+   "needs_audience": false,
+   "requires_all": [],
+   "requires_any": [],
+   "blueprints": [],
+   "pros": []
+  },
+  "x-ads": {
+   "name": "X Ads",
+   "kind": "paid",
+   "paid": true,
+   "platform": "x",
+   "languages": [
+    "any"
+   ],
+   "geo": [
+    "global",
+    "BR"
+   ],
+   "fit": {
+    "oss-library": 1,
+    "devtool-saas": 2,
+    "b2b-saas": 1,
+    "b2c-app": 3,
+    "agency-consultancy": 1,
+    "personal-brand": 1
+   },
+   "goal_fit": {
+    "adoption": 1,
+    "stars": 1,
+    "signups": 2,
+    "leads": 1,
+    "hiring": 1,
+    "awareness": 3,
+    "community": 1,
+    "feedback": 1,
+    "sales": 1
+   },
+   "effort_level": "medio",
+   "effort": "A Central de Ajuda do X não declara mínimo numérico.",
+   "cadence": "Teste curto.",
+   "launch_order": 6,
+   "window": "Só depois de medir o orgânico.",
+   "risks": [
+    "CPM US$ 5–9 e CPC US$ 0,30–2,50 são estimativas de fornecedores (nível D)"
+   ],
+   "avoid_when": [
+    "O orçamento é zero"
+   ],
+   "kb": [
+    "paid.x.cpm-cpc-vendor-estimates",
+    "paid.x.min-budget-help-center-unstated"
+   ],
+   "expect_campaign": "x-ads",
+   "needs_audience": false,
+   "requires_all": [],
+   "requires_any": [],
+   "blueprints": [],
+   "pros": []
+  }
+ }
+}

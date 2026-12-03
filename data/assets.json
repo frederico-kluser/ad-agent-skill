@@ -1,0 +1,426 @@
+{
+ "version": 1,
+ "verified_on": "2026-12-03",
+ "default_model": "google/gemini-3.1-flash-image",
+ "default_resolution": "1K",
+ "platform_ratios": {
+  "linkedin": {
+   "ratio": "4:5",
+   "size": "1080x1350"
+  },
+  "x": {
+   "ratio": "16:9",
+   "size": "1600x900"
+  },
+  "threads": {
+   "ratio": "4:5",
+   "size": "1080x1350"
+  },
+  "bluesky": {
+   "ratio": "4:5",
+   "size": "1080x1350"
+  },
+  "reddit": {
+   "ratio": "4:3",
+   "size": "1440x1080"
+  },
+  "hn": null
+ },
+ "styles": {
+  "dark": {
+   "background": "a solid, flat near-black navy (#0B1220)",
+   "default_palette_desc": "#0B1220 (background), #2F6BFF (primary accent), #8AA4FF (secondary), #F5F7FA (text)"
+  },
+  "light": {
+   "background": "a solid, flat off-white (#F7F8FA)",
+   "default_palette_desc": "#F7F8FA (background), #1F4FD8 (primary accent), #5B6B8C (secondary), #0B1220 (text)"
+  }
+ },
+ "safe_zone": {
+  "margin_pct": 7,
+  "bottom_pct": 10,
+  "note": "equivale a margens de ~80 px laterais e >=140 px no fundo em 1080x1350 (heurística de fornecedores para PDF de carrossel; seta e contador de páginas tapam o rodapé)"
+ },
+ "tails": {
+  "explicit": "Composition: {ratio} frame ({size} px), about {margin}% margin on every side, nothing important in the bottom {bottom}%; large readable type, no tiny text. Flat vector illustration, crisp edges, solid fills, no gradients, no shadows, no 3D.",
+  "positive-only": "Composition: {ratio} frame ({size} px), about {margin}% margin on every side, the bottom {bottom}% kept clear; large readable type, every line of text at least 5% of the image height. Flat vector illustration with crisp edges, solid fills and uniform flat colors."
+ },
+ "text_limits": {
+  "max_items": 5,
+  "max_words_each": 6,
+  "note": "heurística: textos curtos erram menos; modelos ainda erram texto em imagem (teste OpenRouter de 18/09/2026: 5 de 6 modelos acertaram; um escreveu 'SINGLE ORISION')"
+ },
+ "global_exclusions": [
+  "photorealistic people, faces, hands or robots",
+  "stock-photo look, glossy 3D renders, neon cyberpunk or futuristic-office scenes",
+  "fake UI screenshots or fake code that could be mistaken for a real product",
+  "extra text, lorem ipsum, watermarks, real company logos",
+  "tiny text (anything smaller than about 5% of the image height)",
+  "decorative icons without meaning"
+ ],
+ "asset_types": {
+  "diagram": {
+   "label": "Diagrama de arquitetura/pipeline (estilizado)",
+   "default_subject": "how data flows through the system",
+   "prefer_real": "Para um diagrama com nomes reais, desenhe no Excalidraw (traço manual) ou Mermaid e exporte em 2x; use a IA só para o fundo/estilo e sobreponha os rótulos reais.",
+   "text_policy": "Rótulos curtos (<=6 palavras), no máximo 5; confira cada letra e a direção das setas depois de gerar.",
+   "template": "A clean, flat technical architecture diagram for a social post on {platform_name} about: {subject}. Boxes connected by clear arrows: solid arrows for the main left-to-right flow, dashed arrows for secondary relations. Exactly one accent-colored element marks the key component or bottleneck. Labels, written exactly as quoted and each appearing once, in a bold geometric sans-serif with high contrast: {texts}. Color palette: {palette}. Background: {background}. {tail}",
+   "exclusions": [
+    "more than one accent color",
+    "crossing arrows where avoidable",
+    "boxes with microscopic text"
+   ],
+   "alt_template": "Diagrama de arquitetura: {subject}. Componentes: {texts}."
+  },
+  "code-card": {
+   "label": "Fundo/moldura para captura de código (sem código gerado)",
+   "default_subject": "a code snippet that shows the fix",
+   "prefer_real": "NÃO peça ao modelo para escrever código. Gere o código real no Ray.so/Carbon (5-20 linhas, ~80 colunas, 2x) ou capture do seu editor; use a IA, no máximo, para a moldura/fundo.",
+   "text_policy": "Sem código no prompt. Só um título curto opcional; o código real entra por captura determinística.",
+   "template": "A minimal editor-window backdrop for a social post on {platform_name} about: {subject}. A rounded dark panel with a soft window frame and three small window-control dots, centered, leaving the panel empty for a real code screenshot to be placed on top. Optional short title above the panel, written exactly as quoted: {texts}. Color palette: {palette}. Background: {background}. {tail}",
+   "exclusions": [
+    "any visible code, characters or syntax",
+    "reflections or glossy glass"
+   ],
+   "alt_template": "Captura de código: {subject}. Cole o código completo no alt text ou no texto do post."
+  },
+  "cover": {
+   "label": "Capa tipográfica (headline + motivo geométrico)",
+   "default_subject": "the headline of the post",
+   "prefer_real": "Se o post é sobre um produto, prefira um print real e limpo da tela; use capa tipográfica para ideias sem tela (posts de opinião/lições).",
+   "text_policy": "Um headline de até 6 palavras, uma vez, exatamente como entre aspas.",
+   "template": "A bold typographic cover card for a social post on {platform_name} about: {subject}. The headline, written exactly as quoted and appearing once, set large and left-aligned in the upper-left in a bold geometric sans-serif: {texts}. On the right, one simple abstract geometric motif that echoes the idea (lines, blocks or nodes). Generous negative space. Color palette: {palette}. Background: {background}. {tail}",
+   "exclusions": [
+    "people",
+    "literal depictions of computers or brains",
+    "more than one headline"
+   ],
+   "alt_template": "Capa com o texto: {texts}."
+  },
+  "carousel-slide": {
+   "label": "Slide de carrossel PDF (um slide)",
+   "default_subject": "one step of the framework",
+   "prefer_real": "Monte o carrossel inteiro no Figma/Canva/Slides com fontes reais e exporte em PDF; use a IA, no máximo, para o fundo de cada slide.",
+   "text_policy": "<=30 palavras por slide (heurística de fornecedores); título grande, uma ideia por slide.",
+   "template": "One slide of a swipeable carousel for {platform_name} about: {subject}. A short title at the top, large and bold, then at most three short lines of body text, all written exactly as quoted: {texts}. A small single-color shape or number marker for visual rhythm. Color palette: {palette}. Background: {background}. Keep the left and right margins wide and the bottom area clear (room for the page counter or interface controls). {tail}",
+   "exclusions": [
+    "paragraphs of text",
+    "footers or page numbers drawn into the image"
+   ],
+   "alt_template": "Slide do carrossel: {texts}."
+  },
+  "stat-card": {
+   "label": "Cartão de número/resultado (uma métrica real)",
+   "default_subject": "one measured result",
+   "prefer_real": "Use SOMENTE números reais medidos por você. Para um gráfico com dados, gere no seu notebook (matplotlib/Observable) e exporte em 2x; a IA não deve inventar barras ou eixos.",
+   "text_policy": "Um número grande + uma legenda curta; nunca invente valores.",
+   "template": "A minimal data card for a social post on {platform_name} about: {subject}. One very large number, written exactly as quoted, with a short caption underneath, both set in a bold geometric sans-serif: {texts}. A thin, purely decorative abstract line motif. Color palette: {palette}. Background: {background}. {tail}",
+   "exclusions": [
+    "fake chart axes, gridlines or data points",
+    "extra numbers other than the quoted one"
+   ],
+   "alt_template": "Cartão com a métrica: {texts}. Contexto: {subject}."
+  }
+ },
+ "model_families": {
+  "generic": {
+   "negative": "explicit",
+   "negative_note": "Declare as exclusões numa linha curta 'Exclude: ...' (orientação da OpenAI). Para Gemini/FLUX.2 use a família correspondente: elas não usam negativas.",
+   "tips": [
+    "Refine em turnos curtos: inspecione a saída e mude UMA coisa por vez (OpenAI e Google).",
+    "A proporção vai no parâmetro aspect_ratio da API e também no prompt; confira os valores aceitos com `ad.py generate --list-models` — não assuma 4:5 em todo modelo."
+   ],
+   "openrouter_models": [
+    "google/gemini-3.1-flash-image",
+    "openai/gpt-image-2"
+   ]
+  },
+  "gpt-image": {
+   "negative": "explicit",
+   "negative_note": "A OpenAI manda declarar as exclusões explicitamente.",
+   "tips": [
+    "Ponha o texto exato entre aspas, com posição e tipografia; soletre palavras incomuns/nome de marca letra a letra se preciso; peça 'sem texto extra' e confira a ortografia (cookbook da OpenAI).",
+    "O parâmetro quality domina custo e latência (a doc da OpenAI define o padrão como 'auto'); no gpt-image-2 (1024x1024) o OpenRouter mediu US$ 0,0060 (low) a US$ 0,2108 (high), 12 s vs 123 s (1 prompt).",
+    "Imagens geradas pela OpenAI trazem Content Credentials (C2PA) e marca d'água SynthID-equivalente declarada pela empresa; veja a nota de metadados."
+   ],
+   "openrouter_models": [
+    "openai/gpt-image-2"
+   ]
+  },
+  "gemini": {
+   "negative": "positive-only",
+   "negative_note": "O guia do Google pede enquadramento positivo ('rua vazia' em vez de 'sem carros'); por isso o prompt não leva linha 'Exclude'.",
+   "tips": [
+    "Template do Google: Create a [image type] for [brand/concept] with the text \"[text]\" in a [font style]. The design should be [style], with a [color scheme].",
+    "Descreva a fonte de modo descritivo (não pelo nome); use composição minimalista com espaço negativo para sobrepor texto depois.",
+    "Todas as imagens do Gemini levam marca d'água SynthID (documentação do Google)."
+   ],
+   "openrouter_models": [
+    "google/gemini-3.1-flash-image",
+    "google/gemini-3-pro-image"
+   ]
+  },
+  "flux": {
+   "negative": "positive-only",
+   "negative_note": "A BFL diz que o FLUX.2 não tem prompt negativo: descreva o que quer, não o que evitar.",
+   "tips": [
+    "Use aspas, posição, estilo da fonte e tamanho (título/corpo) para o texto; o FLUX.2 casa cores por hex ('The car is #FF0000'): associe cada hex a um objeto.",
+    "Texto ainda erra em modelos menores (no teste do OpenRouter, o FLUX.2 Klein 4B escreveu uma palavra errada)."
+   ],
+   "openrouter_models": [
+    "black-forest-labs/flux.2-pro",
+    "black-forest-labs/flux.2-max"
+   ]
+  },
+  "recraft": {
+   "negative": "positive-only",
+   "negative_note": "Não verificado: tratado como 'só positivo' por prudência.",
+   "tips": [
+    "Para saída vetorial editável (SVG) use os modelos vetoriais da Recraft; o OpenRouter devolve SVG como base64 de UTF-8 em output_format svg."
+   ],
+   "openrouter_models": [
+    "recraft/recraft-v4.1-vector",
+    "recraft/recraft-v4.1"
+   ]
+  }
+ },
+ "post_generation_checklist": [
+  "Ortografia de TODOS os textos, letra por letra (modelos ainda erram texto em imagem).",
+  "Rótulos e relações do diagrama factualmente corretos (nomes reais, setas na direção certa).",
+  "Legível em 600 px de largura: de 1920 para 600 px um rótulo de 24 px vira ~7,5 px; abra no celular.",
+  "Nenhum número/dado inventado; todos batem com o texto do post.",
+  "Cores batem com a paleta de marca (hex).",
+  "Proporção e peso do arquivo cabem na rede: ad.py image-check <arquivo> --platform <rede>.",
+  "Sem segredos, e-mails, tokens ou dados de clientes na imagem.",
+  "Alt text escrito (fato principal primeiro) e revisado.",
+  "Decida divulgar que a imagem foi gerada por IA (boa prática; o LinkedIn pode exibir o selo CR quando há C2PA)."
+ ],
+ "metadata_note": "Metadados: o LinkedIn exibe o ícone 'CR' em imagem ou vídeo assinado com C2PA/Content Credentials (ajuda oficial); a OpenAI anexa Content Credentials às suas imagens e o Google marca as imagens do Gemini com SynthID. O C2PA pode se perder com captura de tela ou conversão. Não foi testado se o OpenRouter ou o LinkedIn preservam esses metadados. Não remova metadados para esconder a origem da imagem.",
+ "image_api_notes": [
+  "A proporção vai em aspect_ratio (aceita 4:5 e 'auto'); o tamanho em pixels da plataforma é ALVO de redimensionamento depois: o gpt-image-2 gera 16:9 em 1536×864, por exemplo. Recorte/redimensione para o size_px indicado.",
+  "resolution aceita 512, 768, 1K, 1.5K, 2K, 2.5K, 3.5K, 4K e 8K (cada modelo, um subconjunto); output_format: png, jpeg, webp (svg/gif só em modelos específicos); fundo transparente exige png ou webp; response_format=url expira em 24 h.",
+  "OpenAI: a doc define quality padrão como 'auto'; no gpt-image-2 a 1024² a tabela histórica lista US$ 0,006 (low), 0,053 (medium) e 0,211 (high). Não há seed em Gemini, OpenAI, Grok, Riverflow, Recraft e MAI.",
+  "Os slugs de modelos mudam: resolva-os com ad.py generate --list-models (GET /api/v1/images/models)."
+ ],
+ "photoreal_guard": {
+  "patterns": [
+   "fotorrealis\\w+|photo-?realis\\w+|hiper-?realis\\w+|hyper-?realis\\w+|realistic photo|foto realista|stock photo|banco de imagens",
+   "headshot|portrait of (?:a|an)\\b|retrato de",
+   "\\b(?:a|an|one) (?:man|woman|person|developer|programmer|engineer|coder|hacker)\\b[^.]{0,30}(?:sitting|working|typing|coding|at (?:a )?desk)",
+   "\\b(?:robot|android|cyborg)\\b[^.]{0,20}(?:coding|programming|typing|working)",
+   "hacker in (?:a )?hood(?:ie|y)",
+   "futuristic (?:office|city|lab)|cyberpunk (?:office|city)",
+   "glowing (?:ai )?brain|\\bai brain\\b",
+   "product (?:photo|shot|mockup) of (?:a|an|the)\\b"
+  ],
+  "message": "Imagens fotorrealistas geradas por IA (pessoas, produto, escritórios 'futuristas') são a armadilha mais citada para posts técnicos: pesquisas recentes (Brand24, Sprout) mostram rejeição ao 'AI slop' e um fornecedor (SocialNexis, nível D, sem método aberto) relata saves quase nulos para render genérico, enquanto gráficos, diagramas e capturas anotadas ficam próximos dos feitos por humanos. O efeito algorítmico NÃO está comprovado; a regra da skill é prudência de produto: prefira o ativo real (print do produto, foto autêntica) — veja `ad.py capture`."
+ },
+ "tape": {
+  "font_at_1200": 46,
+  "padding": 24,
+  "typing_speed": "60ms",
+  "theme": "Dracula",
+  "prep": "clear",
+  "pause_after_command": "2s",
+  "hold_result": "3s"
+ },
+ "capture": {
+  "product-screenshot": {
+   "label": "Print do produto (tela real)",
+   "steps": [
+    "Defina a pergunta que a captura responde (uma captura = uma pergunta; se precisar de duas, faça duas imagens).",
+    "Prepare dados de demonstração: contas e clientes fictícios; nunca use dados reais de clientes.",
+    "Ajuste a janela: recorte só o painel relevante (não a janela inteira), amplie o texto da interface, feche notificações e abas pessoais.",
+    "Capture/exporte em escala 2x (tela de alta densidade) para sobreviver à recompressão da rede.",
+    "Cubra qualquer dado pessoal ou segredo com RETÂNGULO 100% OPACO: blur e mosaico podem ser revertidos; ao exportar PDF/TIFF, achate as camadas.",
+    "Teste no tamanho de exibição: abra no celular ou reduza a janela a ~400-600 px; se precisar de zoom, refaça (de 1920 para 600 px um rótulo de 24 px vira ~7,5 px).",
+    "Escreva o alt text (fato principal primeiro) e, se fizer sentido, ofereça o texto/código também como texto."
+   ],
+   "tools": {
+    "Windows": "Snipping Tool (Win+Shift+S) — mantenha atualizado (veja a checagem sobre aCropalypse)",
+    "macOS": "Shift+Cmd+5 ou CleanShot X (só macOS)",
+    "Linux": "a ferramenta de captura do seu ambiente (não verificado nesta pesquisa)"
+   },
+   "checks": [
+    "Sem chaves/tokens, e-mails, URLs internas nem dados de clientes na imagem",
+    "Recorte não é apagamento: o bug aCropalypse (CVE-2023-28303, corrigido em março/2023) deixava recuperar o trecho cortado em capturas do Snipping Tool/Snip & Sketch antigos",
+    "Proporção e peso conforme a rede: ad.py image-check",
+    "Alt text escrito"
+   ],
+   "caveats": [
+    "Ferramentas de captura por sistema: documentação oficial não foi verificada nesta pesquisa."
+   ]
+  },
+  "ui-recording": {
+   "label": "Gravação de tela da interface (demo curta)",
+   "steps": [
+    "Grave UMA ação em 3 tempos: estado inicial → comando/clique → resultado; segure o resultado tempo suficiente para ler.",
+    "Amplie o texto da aplicação e recorte a área de captura ao painel relevante; feche notificações.",
+    "Use dados de exemplo: nenhuma ferramenta borra dados sensíveis ao vivo, então mascare depois no editor, se precisar.",
+    "Assuma reprodução SEM som: ponha legendas/texto na tela e conte a história pelo visual.",
+    "Exporte MP4 ou WebM para as redes; GIF leve (600-640 px, 10 fps) só para README."
+   ],
+   "tools": {
+    "Screen Studio": "só macOS (13.1+), pago",
+    "CleanShot X": "só macOS, pago",
+    "OBS Studio": "multiplataforma, gratuito (não verificado nesta pesquisa)",
+    "VHS": "para terminal, veja `ad.py capture terminal-demo`"
+   },
+   "checks": [
+    "Sem tempos mortos de login",
+    "Sem segredos na tela",
+    "Arquivo cabe nos limites da rede (ad.py image-check)"
+   ],
+   "caveats": [
+    "Duração ideal (30-45 s no X), gancho nos 2-3 s iniciais e fonte de 18-20 px NÃO têm fonte verificada: trate como heurística."
+   ]
+  },
+  "terminal-demo": {
+   "label": "Demo de terminal com VHS (.tape versionado)",
+   "steps": [
+    "Instale o VHS (brew/pacman/nix/scoop/Docker).",
+    "Gere o arquivo .tape: ad.py capture terminal-demo --commands 'cmd1; cmd2' --out demo.tape",
+    "Os comandos entre Hide e Show não entram no vídeo (use para preparar o ambiente).",
+    "Fonte grande: o exemplo oficial usa Set FontSize 46 num terminal de 1200x600; o gerador escala pela largura da rede.",
+    "Renderize: vhs demo.tape (gera MP4 e GIF) e versione o .tape no Git."
+   ],
+   "tools": {
+    "VHS": "github.com/charmbracelet/vhs — .tape → GIF/MP4/WebM/PNG; macOS/Linux/Windows"
+   },
+   "checks": [
+    "Sem segredos nos comandos nem no prompt do shell",
+    "Resultado visível por tempo suficiente para ler"
+   ],
+   "caveats": [
+    "O tema, a velocidade de digitação e as pausas do arquivo gerado são padrões da skill; ajuste."
+   ]
+  },
+  "code-screenshot": {
+   "label": "Captura de código (Ray.so, Carbon, Snappify ou do seu editor)",
+   "steps": [
+    "Mostre 5-20 linhas, até ~80 colunas (heurística de dois fornecedores; acima de ~25 linhas o texto fica pequeno no celular).",
+    "Tema de alto contraste e fonte grande; destaque a linha da correção (comentário curto ou diff vermelho/verde).",
+    "Exporte em 2x.",
+    "Publique o código TAMBÉM como texto (alt text, Gist ou primeiro comentário): a imagem atrai, o texto permite copiar e leitores de tela.",
+    "Remova chaves, tokens e URLs internas antes de exportar."
+   ],
+   "tools": {
+    "Ray.so": "gerador de imagem de código",
+    "Carbon": "gerador de imagem de código",
+    "Snappify": "gerador/slides de código"
+   },
+   "checks": [
+    "Nenhum segredo no trecho",
+    "Legível no celular sem zoom",
+    "Alt text com o código ou a conclusão"
+   ],
+   "caveats": [
+    "O guia de estilo do Google contraindica imagens de código na DOCUMENTAÇÃO técnica; em post social a imagem é aceitável, desde que o texto também esteja disponível.",
+    "Nome do arquivo na barra e ponteiro de destaque são heurísticas de design (sem estudo)."
+   ]
+  },
+  "diagram": {
+   "label": "Diagrama (Excalidraw ou editor equivalente)",
+   "steps": [
+    "Uma pergunta por diagrama; fundo limpo.",
+    "Setas contínuas para o fluxo principal e tracejadas para relações auxiliares; UMA cor de destaque no gargalo ou componente novo (heurística de design).",
+    "Rótulos legíveis no celular: não mapeie o sistema inteiro numa tela.",
+    "Exporte PNG em 2x (ou SVG) e escreva o alt text com o fato principal."
+   ],
+   "tools": {
+    "Excalidraw": "traço manual, open-source",
+    "ByteDiagram": "diagramas animados; GIF no plano gratuito (limite de 30 nós) e MP4 só em planos pagos, segundo o fornecedor"
+   },
+   "checks": [
+    "Rótulos e relações factualmente corretos",
+    "Sem segredos/nomes internos"
+   ],
+   "caveats": [
+    "Convenções de seta/cor/fundo são opinião de design, sem fonte empírica."
+   ]
+  },
+  "person-photo": {
+   "label": "Foto da pessoa (fundador/dev) para o post",
+   "steps": [
+    "Obtenha ANTES o consentimento escrito da pessoa, com a finalidade (posts e anúncios da empresa) — veja os avisos legais abaixo.",
+    "Luz natural suave de janela (de frente para a janela, luzes do ambiente apagadas), fundo liso e limpo a ~1-1,2 m atrás, câmera traseira do celular (orientação de blogs de retrato, nível D).",
+    "Câmera na altura dos olhos ou levemente acima; evite ângulo de baixo para cima; inclinar para baixo no máximo ~15°.",
+    "Prefira enquadramento vertical 4:5 para o feed e uma foto real, levemente imperfeita, a uma imagem de banco ou gerada por IA.",
+    "Remova GPS/EXIF antes de publicar: ad.py strip-gps foto.jpg foto-limpa.jpg (no iPhone: Ajustes > Privacidade e Segurança > Serviços de Localização > Câmera > Nunca).",
+    "Confira: ad.py image-check foto-limpa.jpg --platform linkedin"
+   ],
+   "tools": {
+    "ad.py strip-gps": "remove EXIF/GPS/XMP/IPTC de JPEG preservando a orientação",
+    "ExifTool": "remoção completa de metadados (a própria documentação ressalva que não é garantida para todos os formatos)"
+   },
+   "checks": [
+    "Consentimento registrado por escrito",
+    "Sem GPS/EXIF",
+    "Sem crianças sem consentimento específico dos pais/responsável",
+    "Fundo sem dados sensíveis (telas, quadros, crachás)"
+   ],
+   "legal": [
+    "LGPD: foto que identifica pessoa é dado pessoal; consentimento deve ser livre, informado, inequívoco e para finalidade determinada (art. 5, 7 I e 8; por escrito deve constar em cláusula destacada, art. 8 §1) e cabe ao controlador provar (art. 8 §2).",
+    "Imagem de criança exige consentimento específico e em destaque de pelo menos um dos pais/responsável (art. 14).",
+    "Direito de imagem: Constituição art. 5 X e Código Civil art. 20. Isto não é aconselhamento jurídico; consulte um advogado em caso de dúvida."
+   ],
+   "caveats": [
+    "Luz frontal vs lateral diverge entre fontes; o enquadramento 4:5 e a superioridade da foto real sobre imagem de IA NÃO têm estudo em feeds (só NN/g 2010, em sites)."
+   ]
+  },
+  "whiteboard-photo": {
+   "label": "Foto de quadro branco/bancada (bastidor real)",
+   "steps": [
+    "Fotografe de frente e plano, com boa luz e sem reflexo; recorte ao desenho relevante.",
+    "Letra grande e poucas ideias; confirme que não há nomes de clientes, segredos ou dados internos no quadro.",
+    "Remova GPS/EXIF (ad.py strip-gps) e confira com image-check."
+   ],
+   "tools": {},
+   "checks": [
+    "Sem dados sensíveis no quadro",
+    "Sem GPS/EXIF"
+   ],
+   "caveats": [
+    "Passos são heurísticas; a ideia de que uma foto real imperfeita supera um render de IA não tem estudo em feeds."
+   ]
+  },
+  "chart": {
+   "label": "Gráfico de dados limpo (do seu notebook)",
+   "steps": [
+    "Gere o gráfico no seu ambiente (matplotlib/Observable/planilha) a partir dos dados reais; nunca peça ao modelo de imagem para 'desenhar' dados.",
+    "Eixos honestos, rótulos grandes, uma cor de destaque; cite a fonte/amostra na legenda.",
+    "Exporte em 2x e confira a legibilidade em 600 px.",
+    "Alt text: comece pela conclusão ('latência p99 caiu de 200 ms para 84 ms')."
+   ],
+   "tools": {},
+   "checks": [
+    "Dados reais e reproduzíveis",
+    "Legível no celular"
+   ],
+   "caveats": [
+    "Gráficos/diagramas como exceção funcional às imagens de IA: apoio só de fornecedor (SocialNexis, nível D)."
+   ]
+  },
+  "carousel": {
+   "label": "Carrossel PDF (LinkedIn)",
+   "steps": [
+    "Monte no Figma/Canva/Slides; exporte em PDF 4:5 (1080x1350), sRGB, fontes embutidas.",
+    "8-12 slides, uma ideia por slide, <=30 palavras por slide; título grande e corpo legível no celular.",
+    "Margens laterais largas e rodapé livre (seta e contador de páginas tapam o canto).",
+    "Capa que entregue o valor (não só logotipo) e fecho com o resultado.",
+    "Confira: ad.py image-check carrossel.pdf --platform linkedin"
+   ],
+   "tools": {
+    "Figma/Canva/Slides": "exportam PDF"
+   },
+   "checks": [
+    "Páginas dentro do ideal",
+    "Proporção 4:5",
+    "Sem segredos"
+   ],
+   "caveats": [
+    "Números de slides/palavras/margens vêm de blogs e fornecedores (sem estudo): use como ponto de partida."
+   ]
+  }
+ }
+}

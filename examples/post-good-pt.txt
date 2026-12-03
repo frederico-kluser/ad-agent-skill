@@ -1,0 +1,11 @@
+Cortei a latência p99 da nossa API de 200ms para 84ms. Não usei cache.
+
+O problema: toda requisição abria uma conexão nova com o Postgres. No pico, o pool estourava e o p99 ia a 1,4s. Perdi duas semanas culpando o ORM.
+
+A causa estava num índice composto que faltava em orders(customer_id, created_at). O EXPLAIN mostrava seq scan em 3 milhões de linhas.
+
+Criei o índice (migration 0042), subi o pool de 10 para 40 e medi de novo por 48h. O p50 ficou igual. O p99 caiu 58%.
+
+Limitação que ainda existe: o índice custa 600MB de disco e atrasa o INSERT em ~7%. Não sei se vale em tabelas que só recebem escrita.
+
+Código e o EXPLAIN antes/depois: https://github.com/exemplo/pgcrate
