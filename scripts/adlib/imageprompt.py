@@ -14,6 +14,10 @@ from . import textutil as tu
 from .errors import AdError
 
 ASSETS = "assets"
+ALT_LIMIT = 120  # rascunho de alt text: recomendação do LinkedIn e limite duro da skill
+
+# número/valor com unidade curta (a legenda de um stat-card não conta como segundo número)
+_NUMBER_LIKE = re.compile(r"^[+-]?\s*(?:r\$|us\$|\$)?\s*\d[\d.,]*\s*(?:%|x|×|s|ms|min|h|k|mil|mi|m|gb|mb|kb|tb|px)?$", re.IGNORECASE)
 
 
 # --------------------------------------------------------------------------- trava anti-fotorrealismo
@@ -33,6 +37,37 @@ def photoreal_hits(*texts: str | None) -> list[str]:
 
 def _guard_message() -> str:
     return kb.load(ASSETS).get("photoreal_guard", {}).get("message", "")
+
+
+# --------------------------------------------------------------------------- alt text
+
+
+def _looks_numeric(text: str) -> bool:
+    """Valor com unidade curta ('-58%', '1,8 s', '200ms'); legenda como 'p99 caiu 58%' não é."""
+    return bool(_NUMBER_LIKE.fullmatch(text.strip()))
+
+
+def _truncate_words(text: str, limit: int) -> str:
+    """Corta em fronteira de palavra e fecha com '…': nunca no meio de uma palavra."""
+    if len(text) <= limit:
+        return text
+    out = ""
+    for word in text.split(" "):
+        candidate = word if not out else out + " " + word
+        if len(candidate) + 1 > limit:
+            break
+        out = candidate
+    return (out.rstrip(" ,;:-") if out else "") + "…"
+
+
+def _alt_text(at: dict, subject: str, texts: list[str], limit: int = ALT_LIMIT) -> str:
+    """Rascunho de alt text ≤ limit: primeiro encurta a lista de textos, depois trunca em palavra."""
+    for n in range(len(texts), -1, -1):
+        kept = texts[:n]
+        alt = at["alt_template"].format(subject=subject, texts=", ".join(kept) if kept else subject)
+        if len(alt) <= limit:
+            return alt
+    return _truncate_words(alt, limit)
 
 
 # --------------------------------------------------------------------------- prompt
@@ -87,6 +122,11 @@ def build_prompt(asset: str, platform: str, title: str | None, texts: list[str] 
     for t in texts:
         if len(t.split()) > limits["max_words_each"]:
             warnings.append(f"o texto '{t[:40]}…' passa de {limits['max_words_each']} palavras; frases longas costumam sair com erro.")
+    if asset == "stat-card" and sum(1 for t in texts if _looks_numeric(t)) >= 2:
+        raise AdError("stat-card aceita um número: use --text uma vez para o número e --title para a legenda",
+                      hint="ponha o segundo valor no texto do post; o card exclui números extras")
+    if not palette:
+        warnings.append("paleta padrão da skill; informe a da marca com --palette '#hex1,#hex2,…'")
     palette_desc, _bg = _palette_desc(palette, style)
     style_cfg = data["styles"][style]
     quoted = "; ".join(f'"{t}"' for t in texts) if texts else "(a text-free image with clear negative space reserved for an overlay)"
@@ -96,13 +136,14 @@ def build_prompt(asset: str, platform: str, title: str | None, texts: list[str] 
         platform_name=kb.platform(platform)["name"], subject=subject, texts=quoted, palette=palette_desc, background=style_cfg["background"],
         ratio=ratio["ratio"], size=ratio["size"], margin=data["safe_zone"]["margin_pct"], bottom=data["safe_zone"]["bottom_pct"],
     )
-    body = at["template"].format(tail=data["tails"][mode].format(**vals), **vals)
+    template = at["template"] if texts else at.get("template_no_text", at["template"])
+    body = template.format(tail=data["tails"][mode].format(**vals), **vals)
     exclusions = list(at.get("exclusions", [])) + list(data.get("global_exclusions", []))
     if mode == "explicit":
         prompt = body + "\nExclude: " + "; ".join(exclusions) + "."
     else:
         prompt = body
-    alt = at["alt_template"].format(subject=subject, texts=", ".join(texts) if texts else subject)
+    alt = _alt_text(at, subject, texts)
     return {
         "asset": asset,
         "label": at["label"],

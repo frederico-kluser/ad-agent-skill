@@ -125,6 +125,64 @@ class PhotorealGuardTests(unittest.TestCase):
         self.assertEqual(r["negative_mode"], "positive-only")
 
 
+class CoherenceTests(unittest.TestCase):
+    """T24: casos em que o prompt saía incoerente (capa sem texto, stat-card com 2 números, paleta e alt)."""
+
+    LONG_TITLE = "Um título bem longo para forçar o limite do alt text e ver como a truncagem se comporta no rascunho"
+
+    def test_every_type_has_a_no_text_template_without_placeholders(self):
+        types = kb.load("assets")["asset_types"]
+        for t, at in types.items():
+            with self.subTest(type=t):
+                self.assertIn("template_no_text", at)
+                self.assertNotIn("{texts}", at["template_no_text"])
+                r = imageprompt.build_prompt(t, "linkedin", "Latência p99", [], None, "dark", "generic")
+                self.assertNotIn("(a text-free image", r["prompt"])
+                self.assertNotIn("exactly as quoted", r["prompt"])
+
+    def test_cover_without_text_reserves_space_for_the_overlay(self):
+        r = imageprompt.build_prompt("cover", "linkedin", "Latência p99", [], None, "dark", "generic")
+        self.assertIn("negative space", r["prompt"])
+        self.assertIn("overlay", r["prompt"])
+
+    def test_stat_card_rejects_a_second_number(self):
+        with self.assertRaises(AdError) as cm:
+            imageprompt.build_prompt("stat-card", "linkedin", "Latência", ["-58%", "1,8 s"], None, "dark", "generic")
+        self.assertEqual(cm.exception.message, "stat-card aceita um número: use --text uma vez para o número e --title para a legenda")
+        # um número + uma legenda (mesmo com dígitos) continua válido
+        r = imageprompt.build_prompt("stat-card", "linkedin", "Latência", ["-58%", "latência p99"], None, "dark", "generic")
+        self.assertIn('"-58%"', r["prompt"])
+        self.assertTrue(imageprompt._looks_numeric("200ms"))
+        self.assertFalse(imageprompt._looks_numeric("5 pessoas"))
+
+    def test_missing_palette_warns_to_use_the_brand_palette(self):
+        r = imageprompt.build_prompt("cover", "linkedin", "t", ["a"], None, "dark", "generic")
+        self.assertTrue(any("paleta padrão" in w and "--palette" in w for w in r["warnings"]))
+        with_palette = imageprompt.build_prompt("cover", "linkedin", "t", ["a"], "#0B1220,#2F6BFF", "dark", "generic")
+        self.assertFalse(any("--palette" in w for w in with_palette["warnings"]))
+
+    def test_truncate_words_never_splits_a_word(self):
+        text = "alpha beta gammadelta epsilon"
+        for limit in range(1, len(text)):
+            with self.subTest(limit=limit):
+                out = imageprompt._truncate_words(text, limit)
+                self.assertLessEqual(len(out), limit)
+                self.assertTrue(out.endswith("…"))
+                core = out[:-1]
+                self.assertTrue(text.startswith(core))
+                if core:
+                    self.assertEqual(text[len(core)], " ")
+        self.assertEqual(imageprompt._truncate_words(text, len(text)), text)
+
+    def test_alt_text_draft_is_at_most_120_in_every_type_and_family(self):
+        for t in TYPES:
+            for f in FAMILIES:
+                for texts in ([], ["p99 caiu 58%"], [f"rótulo {i} com várias palavras aqui" for i in range(5)]):
+                    with self.subTest(type=t, family=f, n=len(texts)):
+                        r = imageprompt.build_prompt(t, "linkedin", self.LONG_TITLE, texts, "#0B1220,#2F6BFF", "dark", f)
+                        self.assertLessEqual(len(r["alt_text_draft"]), 120, r["alt_text_draft"])
+
+
 class CaptureTests(unittest.TestCase):
     def test_every_capture_guide_is_complete(self):
         guides = kb.load("assets")["capture"]

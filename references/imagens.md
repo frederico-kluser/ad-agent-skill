@@ -48,6 +48,8 @@ A estrutura vem das orientações da OpenAI, do Google e da BFL: tipo da peça e
 - **recraft:** modelos vetoriais devolvem SVG (base64 de UTF-8).
 - **seedream (ByteDance):** tratado como "só positivo" por prudência (não verificado); o teste do OpenRouter devolveu 2048×2048, então redimensione para o `size_px` da rede.
 
+Casos que a skill trata explicitamente: `--type cover` sem `--text` usa um molde **sem headline**, com espaço reservado para sobrepor o texto depois; `--type stat-card` aceita **um** número em `--text` (dois valores numéricos dão erro; a legenda pode ir em `--title` ou como segundo texto não numérico); sem `--palette` o prompt usa a paleta padrão da skill e avisa para informar a da marca; o rascunho de alt text é encurtado para **≤120 caracteres**, sem cortar palavra.
+
 Texto dentro de imagem melhorou mas **não é garantido** (teste do OpenRouter, 18/09/2026, 1 prompt, 6 modelos: 5 acertaram; um escreveu "SINGLE ORISION"). Revise letra por letra e, quando o texto for essencial, sobreponha-o com uma ferramenta determinística (Excalidraw, Figma, Canva).
 
 Checklist depois de gerar: ortografia; rótulos e setas corretos; legível em 600 px; nenhum dado inventado; cores da marca; proporção/peso (`image-check`); sem segredos; alt text; decisão de divulgar o uso de IA.

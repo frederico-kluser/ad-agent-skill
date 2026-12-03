@@ -65,6 +65,7 @@
    "prefer_real": "Para um diagrama com nomes reais, desenhe no Excalidraw (traço manual) ou Mermaid e exporte em 2x; use a IA só para o fundo/estilo e sobreponha os rótulos reais.",
    "text_policy": "Rótulos curtos (<=6 palavras), no máximo 5; confira cada letra e a direção das setas depois de gerar.",
    "template": "A clean, flat technical architecture diagram for a social post on {platform_name} about: {subject}. Boxes connected by clear arrows: solid arrows for the main left-to-right flow, dashed arrows for secondary relations. Exactly one accent-colored element marks the key component or bottleneck. Labels, written exactly as quoted and each appearing once, in a bold geometric sans-serif with high contrast: {texts}. Color palette: {palette}. Background: {background}. {tail}",
+   "template_no_text": "A clean, flat technical architecture diagram for a social post on {platform_name} about: {subject}. Unlabeled boxes connected by clear arrows: solid arrows for the main left-to-right flow, dashed arrows for secondary relations. Exactly one accent-colored element marks the key component or bottleneck, and the space beside each box is left clear for an overlay label. Color palette: {palette}. Background: {background}. {tail}",
    "exclusions": [
     "more than one accent color",
     "crossing arrows where avoidable",
@@ -78,6 +79,7 @@
    "prefer_real": "NÃO peça ao modelo para escrever código. Gere o código real no Ray.so/Carbon (5-20 linhas, ~80 colunas, 2x) ou capture do seu editor; use a IA, no máximo, para a moldura/fundo.",
    "text_policy": "Sem código no prompt. Só um título curto opcional; o código real entra por captura determinística.",
    "template": "A minimal editor-window backdrop for a social post on {platform_name} about: {subject}. A rounded dark panel with a soft window frame and three small window-control dots, centered, leaving the panel empty for a real code screenshot to be placed on top. Optional short title above the panel, written exactly as quoted: {texts}. Color palette: {palette}. Background: {background}. {tail}",
+   "template_no_text": "A minimal editor-window backdrop for a social post on {platform_name} about: {subject}. A rounded dark panel with a soft window frame and three small window-control dots, centered, leaving the panel empty for a real code screenshot to be placed on top. The area above the panel is left clear for an overlay title. Color palette: {palette}. Background: {background}. {tail}",
    "exclusions": [
     "any visible code, characters or syntax",
     "reflections or glossy glass"
@@ -90,6 +92,7 @@
    "prefer_real": "Se o post é sobre um produto, prefira um print real e limpo da tela; use capa tipográfica para ideias sem tela (posts de opinião/lições).",
    "text_policy": "Um headline de até 6 palavras, uma vez, exatamente como entre aspas.",
    "template": "A bold typographic cover card for a social post on {platform_name} about: {subject}. The headline, written exactly as quoted and appearing once, set large and left-aligned in the upper-left in a bold geometric sans-serif: {texts}. On the right, one simple abstract geometric motif that echoes the idea (lines, blocks or nodes). Generous negative space. Color palette: {palette}. Background: {background}. {tail}",
+   "template_no_text": "A bold typographic cover card for a social post on {platform_name} about: {subject}. Generous negative space in the upper-left, kept clear for the headline overlay to be applied by a deterministic tool. On the right, one simple abstract geometric motif that echoes the idea (lines, blocks or nodes). Color palette: {palette}. Background: {background}. {tail}",
    "exclusions": [
     "people",
     "literal depictions of computers or brains",
@@ -103,6 +106,7 @@
    "prefer_real": "Monte o carrossel inteiro no Figma/Canva/Slides com fontes reais e exporte em PDF; use a IA, no máximo, para o fundo de cada slide.",
    "text_policy": "<=30 palavras por slide (heurística de fornecedores); título grande, uma ideia por slide.",
    "template": "One slide of a swipeable carousel for {platform_name} about: {subject}. A short title at the top, large and bold, then at most three short lines of body text, all written exactly as quoted: {texts}. A small single-color shape or number marker for visual rhythm. Color palette: {palette}. Background: {background}. Keep the left and right margins wide and the bottom area clear (room for the page counter or interface controls). {tail}",
+   "template_no_text": "One slide of a swipeable carousel for {platform_name} about: {subject}. A large clear area at the top for an overlay title, then room for at most three short lines of body text to be applied later by a deterministic tool. A small single-color shape or number marker for visual rhythm. Color palette: {palette}. Background: {background}. Keep the left and right margins wide and the bottom area clear (room for the page counter or interface controls). {tail}",
    "exclusions": [
     "paragraphs of text",
     "footers or page numbers drawn into the image"
@@ -115,6 +119,7 @@
    "prefer_real": "Use SOMENTE números reais medidos por você. Para um gráfico com dados, gere no seu notebook (matplotlib/Observable) e exporte em 2x; a IA não deve inventar barras ou eixos.",
    "text_policy": "Um número grande + uma legenda curta; nunca invente valores.",
    "template": "A minimal data card for a social post on {platform_name} about: {subject}. One very large number, written exactly as quoted, with a short caption underneath, both set in a bold geometric sans-serif: {texts}. A thin, purely decorative abstract line motif. Color palette: {palette}. Background: {background}. {tail}",
+   "template_no_text": "A minimal data card for a social post on {platform_name} about: {subject}. A large clear area in the center for the measured number to be overlaid by a deterministic tool, with room for a short caption underneath. A thin, purely decorative abstract line motif. Color palette: {palette}. Background: {background}. {tail}",
    "exclusions": [
     "fake chart axes, gridlines or data points",
     "extra numbers other than the quoted one"
