@@ -26,7 +26,8 @@
    "low": 0.01,
    "base": 0.02,
    "high": 0.05,
-   "basis": "faixas de fornecedores: Show HN/Product Hunt 1–5% das visitas (muito-baixa; ilustrativo)"
+   "basis": "faixas de fornecedores: Show HN/Product Hunt 1–5% das visitas (muito-baixa; ilustrativo)",
+   "basis_scope": "base global/anglófona; não validada para PT-BR"
   }
  },
  "campaigns": {
@@ -39,6 +40,7 @@
      "text": "mediana 2 pontos; 61,6% nunca recebem comentário; 10+ pontos: 9,5%; 50+: 2,9%; 100+: 1,6–2,2%",
      "confidence": "moderada",
      "basis": "70.893 posts (out/2024–out/2026) e 52 semanas até nov/2026; observacional",
+     "basis_scope": "base global/anglófona; não validada para PT-BR",
      "kb": [
       "exp.hn.show-hn-base-rate-median-2",
       "exp.hn.show-hn-threshold-rates"
@@ -49,6 +51,7 @@
      "text": "121 em 24 h, 189 em 48 h e 289 em 7 dias (média; a mediana é bem menor)",
      "confidence": "baixa",
      "basis": "138 repositórios de IA/LLM lançados em 2024–2025 (preprint); poucos casos virais puxam a média",
+     "basis_scope": "base global/anglófona; não validada para PT-BR",
      "kb": [
       "exp.hn.stars-pulse"
      ]
@@ -58,6 +61,7 @@
      "text": "mediana de 509 estrelas no dia 1, ~40 no dia 2, ~9/dia nos dias 3–7 e ~0 nos dias 8–30; ~92% do ganho em 48 h",
      "confidence": "baixa",
      "basis": "análise de blog (abr/2026) só dos ~500 mais bem pontuados: viés de seleção",
+     "basis_scope": "base global/anglófona; não validada para PT-BR",
      "kb": [
       "exp.hn.show-hn-successful-day-curve",
       "exp.hn.stars-per-point-king"
@@ -68,6 +72,7 @@
      "text": "sem vantagem estatisticamente significativa sobre um post comum (−119 estrelas em 48 h; p = 0,39)",
      "confidence": "baixa",
      "basis": "138 lançamentos de ferramentas de IA; ausência de evidência, não prova de ausência",
+     "basis_scope": "base global/anglófona; não validada para PT-BR",
      "kb": [
       "exp.hn.show-hn-badge-no-advantage"
      ]
@@ -77,6 +82,7 @@
      "text": "só casos: 0 pagantes (Cronitor, ~25 cadastros) a ~30–49 (Simple Analytics, UpVPN); não existe taxa de conversão publicada",
      "confidence": "muito-baixa",
      "basis": "autorrelatos de blogs, com viés de sobrevivência",
+     "basis_scope": "base global/anglófona; não validada para PT-BR",
      "kb": [
       "exp.hn.front-page-zero-paying-cases",
       "exp.hn.positive-cases-paying-customers"
@@ -117,6 +123,7 @@
      "text": "~0,7–2,5 mil visitas e ~10–660 cadastros no dia (4 casos autorrelatados; OpenStatus #2: 687 visitas e ~10 usuários)",
      "confidence": "baixa",
      "basis": "casos autorrelatados (guia Every Debut e gist), com viés de sobrevivência",
+     "basis_scope": "base global/anglófona; não validada para PT-BR",
      "kb": [
       "exp.product-hunt.dev-tools-day-results"
      ]
@@ -126,6 +133,7 @@
      "text": "upvotes não preveem clientes: o nº 1 de 2024 (612 upvotes) teve 1 pagante; um projeto de 2023 (300 upvotes) teve 91",
      "confidence": "muito-baixa",
      "basis": "dois casos de um mesmo guia",
+     "basis_scope": "base global/anglófona; não validada para PT-BR",
      "kb": [
       "exp.product-hunt.upvotes-dont-predict-customers"
      ]
@@ -135,6 +143,7 @@
      "text": "featured: 1–5 mil visitantes e 10–150 cadastros; não featured: 100–500 visitantes e 1–15 cadastros",
      "confidence": "muito-baixa",
      "basis": "agregadores sem amostra nem método",
+     "basis_scope": "base global/anglófona; não validada para PT-BR",
      "kb": [
       "exp.product-hunt.aggregator-ranges"
      ]
@@ -166,41 +175,49 @@
   "linkedin-posts": {
    "label": "LinkedIn (posts de perfil pessoal)",
    "paid": false,
+   "network": "linkedin",
    "by_followers": [
     {
      "min": 0,
      "max": 999,
-     "text": "~148–200 impressões por post (estimativa de fornecedores, nível D)"
+     "text": "~148–200 impressões por post (estimativa de fornecedores, nível D)",
+     "basis_scope": "sem base verificada"
     },
     {
      "min": 1000,
      "max": 4999,
-     "text": "~479–500 impressões por post"
+     "text": "~479–500 impressões por post",
+     "basis_scope": "base global/anglófona; não validada para PT-BR"
     },
     {
      "min": 5000,
      "max": 9999,
-     "text": "~750–774 impressões por post"
+     "text": "~750–774 impressões por post",
+     "basis_scope": "base global/anglófona; não validada para PT-BR"
     },
     {
      "min": 10000,
      "max": 24999,
-     "text": "~1.216–1.250 impressões por post"
+     "text": "~1.216–1.250 impressões por post",
+     "basis_scope": "base global/anglófona; não validada para PT-BR"
     },
     {
      "min": 25000,
      "max": 49999,
-     "text": "~2.143–2.450 impressões por post"
+     "text": "~2.143–2.450 impressões por post",
+     "basis_scope": "base global/anglófona; não validada para PT-BR"
     },
     {
      "min": 50000,
      "max": 99999,
-     "text": "~5,1 mil impressões por post"
+     "text": "~5,1 mil impressões por post",
+     "basis_scope": "base global/anglófona; não validada para PT-BR"
     },
     {
      "min": 100000,
      "max": 100000000,
-     "text": "~12,5 mil impressões por post"
+     "text": "~12,5 mil impressões por post",
+     "basis_scope": "base global/anglófona; não validada para PT-BR"
     }
    ],
    "metrics": [
@@ -209,6 +226,7 @@
      "text": "o LinkedIn não publica benchmarks: use as faixas por seguidores acima como ordem de grandeza",
      "confidence": "baixa",
      "basis": "posts de LinkedIn com dados (nível D); método e amostra não informados",
+     "basis_scope": "base global/anglófona; não validada para PT-BR",
      "kb": [
       "exp.linkedin.impressions-per-post-by-followers"
      ]
@@ -218,6 +236,7 @@
      "text": "~6,1% no LinkedIn (inclui cliques; carrossel 21,77% > vídeo 7,35% > imagem 6,52% > link 3,81% > texto 3,18%)",
      "confidence": "moderada",
      "basis": "52 milhões+ de posts; as taxas de plataformas diferentes não são comparáveis",
+     "basis_scope": "base global/anglófona; não validada para PT-BR",
      "kb": [
       "exp.engagement.medians-linkedin-x-threads-2025",
       "fmt.buffer.linkedin-ranking"
@@ -228,6 +247,7 @@
      "text": "~0,1% (um caso: 430 mil impressões → ~400 seguidores; ~1 milhão de impressões para 1.000 seguidores)",
      "confidence": "baixa",
      "basis": "caso único autodeclarado (Foundera)",
+     "basis_scope": "base global/anglófona; não validada para PT-BR",
      "kb": [
       "exp.linkedin.impression-to-follower-0-1pct"
      ]
@@ -237,6 +257,7 @@
      "text": "perfis pessoais rendem várias vezes mais (2–5×, nível D); páginas aparecem em ~2% do feed (não dos seguidores)",
      "confidence": "muito-baixa",
      "basis": "estudo da Refine Labs com 7 perfis e fornecedores",
+     "basis_scope": "base global/anglófona; não validada para PT-BR",
      "kb": [
       "exp.linkedin.personal-vs-page-2-5x",
       "li.ch.profile-vs-page-5x-refine-labs"
@@ -247,6 +268,7 @@
      "text": "imagem +35%, história pessoal +33%, 1ª pessoa +19%, detalhes concretos +15%; pergunta de abertura −17%, 'Comente PALAVRA' −24%, enquete −58%, link −13%, 3–5 hashtags −8%",
      "confidence": "moderada",
      "basis": "116 mil+ posts de 2.400+ criadores B2B; observacional; mede reações, não alcance",
+     "basis_scope": "base global/anglófona; não validada para PT-BR",
      "kb": [
       "li.hashtags.flypost-count-effect",
       "exp.flypost-not-controlled-experiment"
@@ -279,12 +301,14 @@
   "x-posts": {
    "label": "X (posts e threads)",
    "paid": false,
+   "network": "x",
    "metrics": [
     {
      "label": "Impressões medianas por post (Buffer, até ago/2025)",
      "text": "contas gratuitas < 100; Premium ~600; Premium+ > 1.550",
      "confidence": "moderada",
      "basis": "análise de 18,8 mi de posts de 71 mil contas; observacional",
+     "basis_scope": "sem base verificada",
      "kb": [
       "x.reach.tier-medians"
      ]
@@ -294,6 +318,7 @@
      "text": "contas gratuitas 0% (metade sem interação visível num post típico); assinantes ~0,49–0,55%",
      "confidence": "moderada",
      "basis": "fonte única (Buffer)",
+     "basis_scope": "sem base verificada",
      "kb": [
       "x.exp.buffer-baseline"
      ]
@@ -303,6 +328,7 @@
      "text": "~10× o alcance mediano (observacional; quem assina pode já ter mais audiência)",
      "confidence": "moderada",
      "basis": "fonte única, sem controle de seleção",
+     "basis_scope": "sem base verificada",
      "kb": [
       "x.reach.premium-10x"
      ]
@@ -312,6 +338,7 @@
      "text": "~2,5–2,8% no X em 2025 (a página é inconsistente); por formato (estudo de mar/2026, período não informado): texto 3,56% > imagem 3,40% > vídeo 2,96% > link 2,25%",
      "confidence": "moderada",
      "basis": "taxa = engajamentos ÷ alcance; conceito de engajamento varia por rede",
+     "basis_scope": "sem base verificada",
      "kb": [
       "exp.engagement.medians-linkedin-x-threads-2025",
       "fmt.buffer.x-ranking"
@@ -342,12 +369,14 @@
   "threads": {
    "label": "Threads",
    "paid": false,
+   "network": "threads",
    "metrics": [
     {
      "label": "Engajamento mediano por post (Buffer)",
      "text": "~3,6% em 2025, queda de ~18% sobre ~4,4% em 2024; vídeo 5,55% > imagem 4,55% > texto 2,79% > link 2,34%",
      "confidence": "moderada",
      "basis": "fonte única (Buffer); engajamento sobre o alcance",
+     "basis_scope": "sem base verificada",
      "kb": [
       "th.exp.buffer-median-decline",
       "fmt.buffer.threads-ranking"
@@ -358,6 +387,7 @@
      "text": "+42% de engajamento quando o autor responde no próprio post (observacional)",
      "confidence": "moderada",
      "basis": "Buffer, 2026",
+     "basis_scope": "sem base verificada",
      "kb": [
       "th.exp.reply-to-comments-42"
      ]
@@ -383,12 +413,57 @@
   "linkedin-ads": {
    "label": "LinkedIn Ads (campanha paga)",
    "paid": true,
+   "network": "linkedin",
+   "calc": {
+    "period": "mês",
+    "currency": "US$",
+    "cpc": [
+     5.59,
+     9.39,
+     13.23,
+     21.68
+    ],
+    "cpc_labels": [
+     "DemandSense, média (B2B SaaS/TI/serviços)",
+     "Metadata.io, ponderado por gasto (todos os formatos)",
+     "ZenABM, mediana (single image; 7 empresas)",
+     "Kiin Labs, mediana (clique em landing page; alvo EUA)"
+    ],
+    "cpl": {
+     "p10": 109,
+     "p25": 196,
+     "p50": 376,
+     "p75": 658,
+     "p90": 1340,
+     "demo": 343
+    },
+    "cpl_labels": {
+     "p10": "p10 — Metadata (88 anunciantes)",
+     "p25": "p25 — Metadata (88 anunciantes)",
+     "p50": "p50 — Metadata (88 anunciantes)",
+     "p75": "p75 — Metadata (88 anunciantes)",
+     "p90": "p90 — Metadata (88 anunciantes)",
+     "demo": "pedido de demo — Kiin Labs (definição diferente)"
+    },
+    "cpc_source": "paid.linkedin.cpc-benchmarks-2026",
+    "cpl_source": "paid.linkedin.cpl-benchmarks-q31c",
+    "cpc_type": "estimativa-de-fornecedor",
+    "cpl_type": "estudo-observacional",
+    "basis_scope": "base global/anglófona; não validada para PT-BR",
+    "minimum_usd": 100,
+    "minimum_note": "mínimo oficial do LinkedIn: US$ 100 de orçamento total e US$ 10/dia; um mês com este orçamento fica abaixo do total (item paid.linkedin.min-budget)",
+    "kb": [
+     "paid.linkedin.cpc-benchmarks-2026",
+     "paid.linkedin.cpl-benchmarks-q31c"
+    ]
+   },
    "metrics": [
     {
      "label": "Mínimos oficiais",
      "text": "US$ 10/dia (qualquer formato), US$ 30/dia (Dynamic Group Budget), US$ 100 de orçamento total; público ≥ 300 membros",
      "confidence": "alta",
      "basis": "documentação oficial do LinkedIn",
+     "basis_scope": "base global/anglófona; não validada para PT-BR",
      "kb": [
       "paid.linkedin.min-budget",
       "paid.linkedin.min-audience"
@@ -399,17 +474,32 @@
      "text": "US$ 5,59 (média DemandSense), 9,39 (Metadata.io), 13,23 (mediana ZenABM), 21,68 (mediana Kiin Labs, alvo EUA)",
      "confidence": "baixa",
      "basis": "métodos e amostras diferentes; fornecedores",
+     "basis_scope": "base global/anglófona; não validada para PT-BR",
+     "scenarios": {
+      "pessimista": 21.68,
+      "base": 13.23,
+      "otimista": 5.59,
+      "unit": "US$ por clique"
+     },
      "kb": [
       "paid.linkedin.cpc-benchmarks-2026"
      ]
     },
     {
      "label": "CPM e CPL",
-     "text": "CPM US$ 30–91; CPL US$ 75–300 (mediana 292); CTR 0,42% (fonte única, nível D)",
+     "text": "CPM US$ 30–91; CPL mediana US$ 376 (p10 109, p75 658, p90 1.340; Metadata, 88 anunciantes) — a faixa antiga de US$ 75–300 (mediana 292, só EUA) é a fonte mais fraca; CTR 0,42% (fonte única, nível D)",
      "confidence": "baixa",
-     "basis": "fornecedores/agências",
+     "basis": "CPL: estudo observacional (Metadata; conflito de interesse: vende mídia paga); CPM/CTR: fornecedores/agências",
+     "basis_scope": "base global/anglófona; não validada para PT-BR",
+     "scenarios": {
+      "pessimista": 1340,
+      "base": 376,
+      "otimista": 109,
+      "unit": "US$ por lead"
+     },
      "kb": [
       "paid.linkedin.cpm-benchmarks-2026",
+      "paid.linkedin.cpl-benchmarks-q31c",
       "paid.linkedin.cpl-benchmarks-2026",
       "paid.linkedin.ctr-median-zenabm"
      ]
@@ -419,6 +509,7 @@
      "text": "US$ 10/dia ≈ US$ 300 em 30 dias ≈ 14–54 cliques e ~1 lead (cálculo da pesquisa a partir de CPC e CPL de fornecedores)",
      "confidence": "baixa",
      "basis": "inferência, não dado de fonte",
+     "basis_scope": "base global/anglófona; não validada para PT-BR",
      "kb": [
       "paid.all.expectation-calc-10-usd-day"
      ]
@@ -447,12 +538,14 @@
   "reddit-ads": {
    "label": "Reddit Ads (campanha paga)",
    "paid": true,
+   "network": "reddit",
    "metrics": [
     {
      "label": "Orçamento recomendado pelo Reddit",
      "text": "≥ US$ 100/dia (~US$ 50/dia para tráfego; 7–14 dias de aprendizado)",
      "confidence": "alta",
      "basis": "documentação oficial",
+     "basis_scope": "sem base verificada",
      "kb": [
       "paid.reddit.budget-recommendation-100-per-day"
      ]
@@ -462,6 +555,7 @@
      "text": "CPC US$ 0,50–2,50 e CPM US$ 3–9 (interesse amplo); tech/SaaS: CPC US$ 1,50–4,00 e CPM US$ 6–12",
      "confidence": "baixa",
      "basis": "faixas de agências sem amostra",
+     "basis_scope": "sem base verificada",
      "kb": [
       "paid.reddit.cpc-cpm-broad-interest",
       "paid.reddit.cpc-cpm-tech-saas"
@@ -489,12 +583,14 @@
   "x-ads": {
    "label": "X Ads (campanha paga)",
    "paid": true,
+   "network": "x",
    "metrics": [
     {
      "label": "CPM e CPC (fornecedores)",
      "text": "CPM US$ 5–9; CPC US$ 0,30–2,50 (WebFX: 0,74)",
      "confidence": "muito-baixa",
      "basis": "estimativas de fornecedores (nível D)",
+     "basis_scope": "sem base verificada",
      "kb": [
       "paid.x.cpm-cpc-vendor-estimates"
      ]
@@ -504,6 +600,7 @@
      "text": "a Central de Ajuda do X não declara mínimo numérico",
      "confidence": "moderada",
      "basis": "documentação oficial (ausência de valor)",
+     "basis_scope": "sem base verificada",
      "kb": [
       "paid.x.min-budget-help-center-unstated"
      ]
