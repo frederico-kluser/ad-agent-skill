@@ -724,6 +724,7 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--budget", help="orçamento mensal em US$ (0 = só orgânico; aceita 3.200 e 0,01)")
     s.add_argument("--has", help="ativos disponíveis, separados por vírgula: public_repo,demo_no_signup,video_demo,benchmarks,case_studies,founder_photo,screenshots,landing_page")
     s.add_argument("--followers", action="append", help="canal=N (ex.: linkedin=500) repetível")
+    s.add_argument("--answer", action="append", help="responde uma pergunta de avoid_when: chave=sim|nao (repetível)")
     s.add_argument("--top", type=int, default=8, help="quantos canais detalhar (padrão 8)")
     s.add_argument("--json", action="store_true")
     s.set_defaults(fn=cmd_where)
