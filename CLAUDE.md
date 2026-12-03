@@ -30,6 +30,9 @@ imagens opcional (`scripts/adlib/openrouter.py`); `check_skill.py` recusa import
 3. Mudou um limiar ou regra do linter? Atualize o teste dourado e declare a evidência no PR.
 4. **Zero segredos** no código, nos dados e nos testes (monte chaves falsas em tempo de execução). Nunca imprima chaves.
 5. O linter mede **forma**, não verdade nem autoria: nada de promessa de "passar em detector de IA".
+6. **`data/*.json` é a fonte de verdade**: os geradores da v0.1 ficam arquivados fora do repositório; não regenere
+   os JSON a partir deles (a regeneração apagaria correções à mão e o histórico de verificação). Edite os arquivos
+   e prove a integridade com `check_skill.py` e `tests/test_data_integrity.py`.
 
 <!-- oss:merge-policy:begin -->
 ## Política de integração: merge, nunca rebase

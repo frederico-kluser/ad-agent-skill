@@ -10,6 +10,7 @@ import re
 from typing import Any
 
 from . import kb
+from . import textutil as tu
 from .errors import AdError
 
 ASSETS = "assets"
@@ -287,8 +288,13 @@ def run_generate_cli(a: Any) -> int:
     if a.prompt_file:
         if not os.path.isfile(a.prompt_file):
             raise AdError(f"arquivo de prompt não encontrado: {a.prompt_file}", hint="gere um com: ad.py image-prompt --type cover --json > prompt.json e extraia o campo prompt")
-        with open(a.prompt_file, "r", encoding="utf-8-sig") as fh:
-            prompt = fh.read()
+        with open(a.prompt_file, "rb") as fh:
+            _data = fh.read()
+        prompt, _encoding, _warning = tu.decode_bytes(_data)
+        if _warning:
+            import sys
+
+            print(_warning, file=sys.stderr)
     if not prompt or not prompt.strip():
         raise AdError("prompt vazio", hint="use --prompt '...' ou --prompt-file arquivo.txt (veja: ad.py image-prompt)")
     from . import lint as _lint
@@ -357,4 +363,3 @@ def run_generate_cli(a: Any) -> int:
 
     emit(res_out, a.json, render)
     return 0
-

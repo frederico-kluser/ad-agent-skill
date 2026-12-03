@@ -3,10 +3,14 @@ links, hashtags, dobra e detecção de idioma. Somente biblioteca padrão."""
 
 from __future__ import annotations
 
+import codecs
+import math
 import re
 import statistics
 import unicodedata
 from typing import Iterable
+
+from .errors import AdError
 
 # --------------------------------------------------------------------------- contagens
 
@@ -351,3 +355,127 @@ def snippet(s: str, start: int, end: int, pad: int = 28) -> str:
     b = min(len(s), end + pad)
     t = s[a:b].replace("\n", " ⏎ ")
     return ("…" if a else "") + t + ("…" if b < len(s) else "")
+
+
+# --------------------------------------------------------------------------- números (formato brasileiro)
+
+NUM_KINDS = ("int", "money", "rate")
+
+
+def _ambiguous(raw: str, kind: str) -> AdError:
+    if kind == "int":
+        hint = "use ponto só como milhar (3.200 = três mil e duzentos); para mil e quinhentos escreva 1.500"
+    else:
+        hint = "use ponto só como milhar (3.200 = três mil e duzentos) e vírgula como decimal (0,01 = um centésimo)"
+    return AdError(f"número ambíguo: {raw!r}", hint=hint)
+
+
+def _parse_plain(raw: str, kind: str, original: str) -> int | float:
+    """Recebe só dígitos, '.' e ',' já sem sinal e sem '%'."""
+    has_comma = "," in raw
+    if has_comma:
+        int_part, _, dec_part = raw.rpartition(",")
+        if "," in int_part:
+            raise _ambiguous(original, kind)
+        if "." in dec_part:
+            raise _ambiguous(original, kind)
+        int_part = int_part.replace(".", "")
+        if not int_part or not int_part.isdigit() or not dec_part.isdigit():
+            raise _ambiguous(original, kind)
+        if kind == "int":
+            raise AdError(f"número inteiro esperado (recebi {original!r})", hint="remova a parte decimal ou use um valor inteiro")
+        text = int_part + "." + dec_part
+    elif "." in raw:
+        if kind == "rate":
+            # em taxa o ponto é sempre decimal (0.01 continua válido)
+            text = raw
+            if not re.fullmatch(r"\d*\.?\d+", text) or text.count(".") > 1:
+                raise _ambiguous(original, kind)
+        else:
+            parts = raw.split(".")
+            if not all(p.isdigit() for p in parts):
+                raise _ambiguous(original, kind)
+            # milhar: grupos de 1-3 dígitos separados por ponto, o último com exatamente 3
+            if len(parts[-1]) != 3 or not all(1 <= len(p) <= 3 for p in parts[:-1]):
+                raise _ambiguous(original, kind)
+            int_part = "".join(parts)
+            if len(int_part) > 1 and int_part.startswith("0"):
+                raise _ambiguous(original, kind)
+            text = int_part
+    else:
+        if not raw.isdigit():
+            raise _ambiguous(original, kind)
+        text = raw
+    try:
+        n = float(text)
+    except ValueError as exc:  # pragma: no cover - _parse_plain já valida os separadores
+        raise _ambiguous(original, kind) from exc
+    if not math.isfinite(n):
+        raise AdError(f"número inválido: {original!r}", hint="informe um número finito")
+    if kind == "int":
+        return int(n)
+    return n
+
+
+def parse_pt_number(text: str, kind: str = "int") -> int | float:
+    """Lê número digitado à brasileira: `3.200` = 3200, `0,01` = 0,01, `1%` = 0,01.
+
+    Regras: vírgula é decimal; em `int`/`money` o ponto seguido de exatamente três dígitos é milhar;
+    em `rate` o ponto é sempre decimal e `%` divide por 100. Qualquer forma ambígua levanta `AdError` —
+    melhor errar com instrução do que adivinhar o valor de um orçamento."""
+    if kind not in NUM_KINDS:
+        raise ValueError(f"kind inválido: {kind!r} (use: {', '.join(NUM_KINDS)})")
+    raw = str(text).strip()
+    if not raw:
+        raise AdError("número vazio", hint="informe um número, ex.: 3.200, 0,01 ou 1%")
+    percent = raw.endswith("%")
+    if percent:
+        raw = raw[:-1].strip()
+        if kind != "rate":
+            raise AdError(f"'%' só vale para taxa (recebi {text!r})", hint="use 0,01 para 1% ou informe um valor inteiro")
+    sign = 1
+    if raw[:1] in ("+", "-"):
+        sign = -1 if raw[0] == "-" else 1
+        raw = raw[1:].strip()
+    if not raw or not re.fullmatch(r"[0-9.,]+", raw) or not re.search(r"\d", raw):
+        raise AdError(f"número inválido: {text!r}", hint="use só dígitos, ponto (milhar) e vírgula (decimal)")
+    value = _parse_plain(raw, kind, text)
+    if percent:
+        value = value / 100  # type: ignore[operator]
+    if kind == "int":
+        return int(value) * sign
+    return float(value) * sign
+
+
+# --------------------------------------------------------------------------- decodificação de entrada
+
+_BOMS: tuple[tuple[bytes, str], ...] = (
+    (codecs.BOM_UTF32_LE, "utf-32"),
+    (codecs.BOM_UTF32_BE, "utf-32"),
+    (codecs.BOM_UTF8, "utf-8-sig"),
+    (codecs.BOM_UTF16_LE, "utf-16"),
+    (codecs.BOM_UTF16_BE, "utf-16"),
+)
+
+
+def decode_bytes(data: bytes) -> tuple[str, str, str | None]:
+    """Decodifica entrada de texto: BOM (UTF-8/16/32) → UTF-8 estrito → cp1252 com aviso.
+
+    Bytes nulos sem BOM indicam binário: `AdError` em vez de lixo aprovado pelo lint.
+    Devolve `(texto, encoding, aviso)`; o aviso vai para stderr e não invalida a leitura."""
+    for bom, enc in _BOMS:
+        if data.startswith(bom):
+            try:
+                return data.decode(enc), enc, None
+            except UnicodeDecodeError as exc:
+                raise AdError(f"arquivo com marca {enc} inválida: {exc.reason}", hint="abra o arquivo no editor e salve como UTF-8") from exc
+    if b"\x00" in data[:4096]:
+        raise AdError("o arquivo não parece texto (tem bytes nulos)", hint="passe um arquivo de texto; para imagens use ad.py image-check")
+    try:
+        return data.decode("utf-8"), "utf-8", None
+    except UnicodeDecodeError:
+        pass
+    try:
+        return data.decode("cp1252"), "cp1252", "arquivo não é UTF-8: lido como cp1252"
+    except UnicodeDecodeError as exc:
+        raise AdError("não foi possível decodificar o arquivo (nem UTF-8 nem cp1252)", hint="salve o arquivo como UTF-8 e tente de novo") from exc
