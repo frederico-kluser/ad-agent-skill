@@ -17,11 +17,41 @@ VERDICT_LABEL = {"reprovado": "REPROVADO", "ajustar": "AJUSTAR", "aprovado": "AP
 LINT_KINDS = ("post", "title", "comment", "thread", "alt")
 LINT_LANGS = ("auto", "pt", "en")
 SEVERITIES = ("info", "warn", "error")
+OUTPUT_LANGS = ("pt", "en", "auto")
+
+_OUTPUT_LANG = "pt"
+
+
+def _scan_output_lang(argv: list[str]) -> str:
+    """Descobre `--output-lang en` antes do argparse, para os erros também saírem em inglês."""
+    for i, token in enumerate(argv):
+        if token == "--output-lang" and i + 1 < len(argv):
+            return "en" if argv[i + 1] == "en" else "pt"
+        if token.startswith("--output-lang="):
+            return "en" if token.split("=", 1)[1] == "en" else "pt"
+    return "pt"
+
+
+def _t(key: str, default: str, **params) -> str:
+    """Texto de interface em inglês (fallback `[pt]`); só chamado quando a saída pedida é inglês."""
+    from .lint import ui_text
+
+    return ui_text(key, default, **params)
+
+
+def _fmt_error(exc: AdError) -> str:
+    if _OUTPUT_LANG != "en":
+        return exc.format()
+    if exc.hint:
+        return f"Error: {exc.message} — Fix: {exc.hint}"
+    return f"Error: {exc.message}"
 
 
 def _choice(value: str, allowed: tuple[str, ...], name: str) -> str:
     """Valida um valor de opção com mensagem em português (o `choices` do argparse fala inglês)."""
     if value not in allowed:
+        if _OUTPUT_LANG == "en":
+            raise AdError(f"{name} invalid: {value}", hint="use: " + ", ".join(allowed))
         raise AdError(f"{name} inválido: {value}", hint="use: " + ", ".join(allowed))
     return value
 
@@ -46,9 +76,13 @@ def read_input(path: str | None, text: str | None) -> str:
         return text
     if path in (None, "-"):
         if sys.stdin is None or sys.stdin.isatty():
+            if _OUTPUT_LANG == "en":
+                raise AdError("no text received", hint="pass a file (ad.py lint post.txt), --text '...' or pipe it through stdin (ad.py lint -)")
             raise AdError("nenhum texto recebido", hint="passe um arquivo (ad.py lint post.txt), --text '...' ou envie por stdin (ad.py lint -)")
         return sys.stdin.read()
     if not os.path.isfile(path):
+        if _OUTPUT_LANG == "en":
+            raise AdError(f"file not found: {path}", hint="check the path; quote it if it contains spaces")
         raise AdError(f"arquivo não encontrado: {path}", hint="confira o caminho; use aspas se houver espaços")
     with open(path, "rb") as fh:
         data = fh.read()
@@ -82,52 +116,69 @@ def _src_titles(slugs: list[str]) -> list[str]:
     return out
 
 
-def render_lint(r: dict, show_sources: bool = True, max_evidence: int = 3) -> str:
+def render_lint(r: dict, show_sources: bool = True, max_evidence: int = 3, out_lang: str = "pt") -> str:
+    en = out_lang == "en"
+
+    def t(key: str, pt: str, **params) -> str:
+        return _t(key, pt, **params) if en else pt
+
     c = r["counts"]
     st = r["stats"]
     hidden = int(r.get("hidden") or 0)
-    verdict = VERDICT_LABEL[r["verdict"]] + (" (sem achados de forma)" if r["verdict"] == "aprovado" else "")
+    sev_label = {"error": "ERROR", "warn": "WARN", "info": "INFO"} if en else SEV_LABEL
+    verdict = ({"reprovado": "FAILED", "ajustar": "ADJUST", "aprovado": "APPROVED"}[r["verdict"]] if en else VERDICT_LABEL[r["verdict"]]) \
+        + (t("lint.approved_note", " (sem achados de forma)") if r["verdict"] == "aprovado" else "")
     lines = []
-    lines.append(f"LINT · {r['platform']} · {r['kind']} · idioma {r['lang']}  →  VEREDITO: {verdict}  "
-                 f"({c['error']} erros · {c['warn']} avisos · {c['info']} infos)")
+    lines.append(t("lint.header", f"LINT · {r['platform']} · {r['kind']} · idioma {r['lang']}  →  VEREDITO: {verdict}  "
+                   f"({c['error']} erros · {c['warn']} avisos · {c['info']} infos)", platform=r["platform"], kind=r["kind"], lang=r["lang"],
+                   verdict=verdict, errors=c["error"], warnings=c["warn"], infos=c["info"]))
     if hidden:
-        lines.append(f"({hidden} achado(s) de severidade menor oculto(s) por --min-severity)")
-    lines.append(f"Texto: {st['chars']} caracteres (UTF-16: {st['utf16']}; grafemas: {st['graphemes']}) · {st['words']} palavras · {st['paragraphs']} parágrafos · "
-                 f"{st['sentences']['count']} frases (média {st['sentences']['mean']} palavras, CV {st['sentences']['cv']}) · {st['hashtags']} hashtags · {st['links']} links")
+        lines.append(t("lint.hidden", f"({hidden} achado(s) de severidade menor oculto(s) por --min-severity)", n=hidden))
+    lines.append(t("lint.stats", f"Texto: {st['chars']} caracteres (UTF-16: {st['utf16']}; grafemas: {st['graphemes']}) · {st['words']} palavras · {st['paragraphs']} parágrafos · "
+                   f"{st['sentences']['count']} frases (média {st['sentences']['mean']} palavras, CV {st['sentences']['cv']}) · {st['hashtags']} hashtags · {st['links']} links",
+                   chars=st["chars"], utf16=st["utf16"], graphemes=st["graphemes"], words=st["words"], paragraphs=st["paragraphs"],
+                   sentences=st["sentences"]["count"], mean=st["sentences"]["mean"], cv=st["sentences"]["cv"],
+                   hashtags=st["hashtags"], links=st["links"]))
     native = r.get("native") or {}
     if native.get("posts"):
-        lines.append(f"Contagem nativa ({native.get('label', 'da plataforma')}) por post:")
+        lines.append(t("lint.native_posts", f"Contagem nativa ({native.get('label', 'da plataforma')}) por post:", label=native.get("label", "da plataforma")))
         for post in native["posts"]:
-            lines.append(f"  post {post['post']}: {post['count']}/{post['limit']}")
+            lines.append(t("lint.native_post", f"  post {post['post']}: {post['count']}/{post['limit']}",
+                           post=post["post"], count=post["count"], limit=post["limit"]))
     elif native.get("count") is not None:
         limit = native.get("limit")
-        lines.append(f"Contagem: {native['count']}/{limit if limit is not None else '?'} ({native.get('label', 'da plataforma')})")
+        shown = limit if limit is not None else "?"
+        lines.append(t("lint.native_count", f"Contagem: {native['count']}/{shown} ({native.get('label', 'da plataforma')})",
+                       count=native["count"], limit=shown, label=native.get("label", "da plataforma")))
     if "fold" in r:
         f = r["fold"]
-        lines.append("Dobra (o leitor vê antes do 'ver mais'):")
-        lines.append(f"  celular  : {f['mobile']!r}")
-        lines.append(f"  desktop  : {f['desktop']!r}")
+        lines.append(t("lint.fold_title", "Dobra (o leitor vê antes do 'ver mais'):"))
+        lines.append(t("lint.fold_mobile", f"  celular  : {f['mobile']!r}", text=f["mobile"]))
+        lines.append(t("lint.fold_desktop", f"  desktop  : {f['desktop']!r}", text=f["desktop"]))
     lines.append("")
     used: list[str] = []
     for f in r["findings"]:
-        lines.append(f"[{SEV_LABEL[f['severity']]}] {f['id']}" + (f" ×{f['count']}" if f["count"] > 1 else "") + f" — {f['message']}" + (f"  (evidência: {f['grade']})" if f.get("grade") else ""))
+        lines.append(f"[{sev_label[f['severity']]}] {f['id']}" + (f" ×{f['count']}" if f["count"] > 1 else "") + f" — {f['message']}"
+                     + (t("lint.grade", f"  (evidência: {f['grade']})", grade=f["grade"]) if f.get("grade") else ""))
         if f["fix"]:
-            lines.append(f"        Como corrigir: {f['fix']}")
+            lines.append(t("lint.fix", f"        Como corrigir: {f['fix']}", fix=f["fix"]))
         for ev in f["evidence"][:max_evidence]:
-            lines.append(f"        Evidência: {ev}")
+            lines.append(t("lint.evidence", f"        Evidência: {ev}", text=ev))
         used.extend(f["src"])
     if not r["findings"]:
-        lines.append("Nenhum achado nesta severidade.")
+        lines.append(t("lint.no_findings", "Nenhum achado nesta severidade."))
     lines.append("")
     if r["kind"] in ("comment", "title", "alt"):
-        lines.append(f"Checklist de post não se aplica a {r['kind']} (ele mede o post completo, não a peça isolada).")
+        lines.append(t("lint.checklist_na", f"Checklist de post não se aplica a {r['kind']} (ele mede o post completo, não a peça isolada).", kind=r["kind"]))
     else:
-        lines.append("Checklist pré-publicação (10 pontos):")
-        mark = {"ok": "[ok]", "falhou": "[falhou]", "manual": "[?]", "n/a": "[n/a]"}
+        lines.append(t("lint.checklist_title", "Checklist pré-publicação (10 pontos):"))
+        mark = ({"ok": "[ok]", "falhou": "[failed]", "manual": "[?]", "n/a": "[n/a]"} if en
+                else {"ok": "[ok]", "falhou": "[falhou]", "manual": "[?]", "n/a": "[n/a]"})
         for it in r["checklist"]:
             m = mark.get(it["status"], "[~]")
             extra = f"  → {', '.join(it['rules'])}" if it["rules"] else ""
-            note = "  (julgamento humano/agente)" if it["status"] == "manual" else ("  (confirme manualmente / use image-check)" if it["status"].startswith("ok-parcial") else "")
+            note = (t("lint.manual_note", "  (julgamento humano/agente)") if it["status"] == "manual"
+                    else (t("lint.partial_note", "  (confirme manualmente / use image-check)") if it["status"].startswith("ok-parcial") else ""))
             lines.append(f"  {it['n']:>2}. {m} {it['title']}{extra}{note}")
     if r.get("footer"):
         lines.append("")
@@ -135,7 +186,7 @@ def render_lint(r: dict, show_sources: bool = True, max_evidence: int = 3) -> st
     if show_sources and used:
         uniq = sorted(set(used))
         lines.append("")
-        lines.append("Fontes das regras acionadas:")
+        lines.append(t("lint.sources_title", "Fontes das regras acionadas:"))
         for s in _src_titles(uniq):
             lines.append(f"  - {s}")
     return "\n".join(lines)
@@ -147,13 +198,19 @@ def cmd_lint(a: argparse.Namespace) -> int:
     _choice(a.kind, LINT_KINDS, "kind")
     _choice(a.lang, LINT_LANGS, "lang")
     _choice(a.min_severity, SEVERITIES, "min-severity")
+    _choice(a.output_lang, OUTPUT_LANGS, "output-lang")
     text = read_input(a.file, a.text)
-    r = lint.lint_text(text, platform=a.platform, kind=a.kind, lang=a.lang, premium=a.premium, blueprint=a.blueprint)
+    if a.output_lang in ("pt", "en"):
+        out_lang = a.output_lang
+    else:
+        lang_eff = a.lang if a.lang in ("pt", "en") else tu.detect_lang(text)
+        out_lang = "en" if lang_eff == "en" else "pt"
+    r = lint.lint_text(text, platform=a.platform, kind=a.kind, lang=a.lang, premium=a.premium, blueprint=a.blueprint, output_lang=out_lang)
     if a.min_severity != "info":
         keep = {"error": ("error",), "warn": ("error", "warn")}[a.min_severity]
         r["hidden"] = sum(1 for f in r["findings"] if f["severity"] not in keep)
         r["findings"] = [f for f in r["findings"] if f["severity"] in keep]
-    emit(r, a.json, lambda x: render_lint(x, max_evidence=a.max_evidence))
+    emit(r, a.json, lambda x: render_lint(x, max_evidence=a.max_evidence, out_lang=out_lang))
     if r["counts"]["error"]:
         return 1
     if a.strict and r["counts"]["warn"]:
@@ -183,11 +240,13 @@ def cmd_fold(a: argparse.Namespace) -> int:
 # --------------------------------------------------------------------------- limites e base de conhecimento
 
 
-def _fmt_bytes(n: int) -> str:
+def _fmt_bytes(n: int, en: bool = False) -> str:
+    if en:
+        return f"{n} bytes ({n / 1_000_000:.2f} MB decimal; {n / 1048576:.2f} MiB)"
     return f"{n} bytes ({n / 1_000_000:.2f} MB decimais; {n / 1048576:.2f} MiB)"
 
 
-def _fmt_limit_bytes(spec: dict) -> str:
+def _fmt_limit_bytes(spec: dict, en: bool = False) -> str:
     """Tamanho máximo com honestidade sobre a unidade (T43): '5 MB' sem unidade não vira 5.000.000 exatos."""
     adv = spec.get("advisory_max_bytes")
     mx = spec.get("max_bytes")
@@ -196,34 +255,49 @@ def _fmt_limit_bytes(spec: dict) -> str:
     if unidade_indefinida:
         mib = adv / 1_048_576
         if abs(mib - round(mib)) < 1e-9:  # '5 MB' de quem escreveu pensava em 5 MiB
+            if en:
+                return f"up to ~{int(round(mib))} MiB (unit undefined; aim for < {_fmt_int(int(round(mib)) * 1_000_000)} B)"
             return f"até ~{int(round(mib))} MiB (unidade indefinida; mire < {_fmt_int(int(round(mib)) * 1_000_000)} B)"
+        if en:
+            return f"up to ~{adv / 1_000_000:g} MB (unit undefined; aim for < {_fmt_int(int(adv))} B)"
         return f"até ~{adv / 1_000_000:g} MB (unidade indefinida; mire < {_fmt_int(int(adv))} B)"
     if mx:
-        out = "até " + _fmt_bytes(int(mx))
+        out = ("up to " if en else "até ") + _fmt_bytes(int(mx), en)
         if adv and int(adv) != int(mx):
-            out += f" (aviso: {_fmt_int(int(adv))} B — {note})"
+            out += f" ({'warning' if en else 'aviso'}: {_fmt_int(int(adv))} B — {note})"
         elif note:
             out += f" — {note}"
         return out
     if adv:
-        return f"até ~{adv / 1_000_000:g} MB — {note}"
+        return f"{'up to' if en else 'até'} ~{adv / 1_000_000:g} MB — {note}"
     return ""
 
 
-def render_platform(name: str, p: dict) -> str:
-    L = [f"{p['name']} — limites e políticas (verificado em {p.get('verified_on', kb.load('platforms').get('verified_on'))}; confiança: {p.get('confidence', '?')})"]
+def render_platform(name: str, p: dict, out_lang: str = "pt") -> str:
+    en = out_lang == "en"
+    L = [_t("limits.header", f"{p['name']} — limites e políticas (verificado em {p.get('verified_on', kb.load('platforms').get('verified_on'))}; confiança: {p.get('confidence', '?')})",
+            name=p["name"], verified=p.get("verified_on", kb.load("platforms").get("verified_on")), confidence=p.get("confidence", "?")) if en
+         else f"{p['name']} — limites e políticas (verificado em {p.get('verified_on', kb.load('platforms').get('verified_on'))}; confiança: {p.get('confidence', '?')})"]
     t = p.get("text", {})
-    L.append(f"  Texto: até {t.get('max_chars')} ({t.get('count_method')})" + (f"; premium {t['premium_max_chars']}" if t.get("premium_max_chars") else "")
-             + (f"; título até {t['title_max_chars']}" if t.get("title_max_chars") else "") + (f"; {t['max_bytes']} bytes" if t.get("max_bytes") else ""))
+    if en:
+        line = f"  Text: up to {t.get('max_chars')} ({t.get('count_method')})" + (f"; premium {t['premium_max_chars']}" if t.get("premium_max_chars") else "") \
+            + (f"; title up to {t['title_max_chars']}" if t.get("title_max_chars") else "") + (f"; {t['max_bytes']} bytes" if t.get("max_bytes") else "")
+    else:
+        line = (f"  Texto: até {t.get('max_chars')} ({t.get('count_method')})" + (f"; premium {t['premium_max_chars']}" if t.get("premium_max_chars") else "")
+                + (f"; título até {t['title_max_chars']}" if t.get("title_max_chars") else "") + (f"; {t['max_bytes']} bytes" if t.get("max_bytes") else ""))
+    L.append(line)
     if p.get("fold"):
         f = p["fold"]
-        L.append(f"  Dobra: ~{f['mobile_chars']} (celular) / ~{f['desktop_chars']} (desktop) / {f['lines']} linhas; linha em branco conta")
+        L.append(_t("limits.fold", f"  Dobra: ~{f['mobile_chars']} (celular) / ~{f['desktop_chars']} (desktop) / {f['lines']} linhas; linha em branco conta",
+                    mobile=f["mobile_chars"], desktop=f["desktop_chars"], lines=f["lines"]) if en
+                 else f"  Dobra: ~{f['mobile_chars']} (celular) / ~{f['desktop_chars']} (desktop) / {f['lines']} linhas; linha em branco conta")
     h = p.get("hashtags", {})
     if h:
-        L.append(f"  Hashtags: recomendado {h.get('recommended')} — {h.get('message', '')}")
+        L.append(_t("limits.hashtags", f"  Hashtags: recomendado {h.get('recommended')} — {h.get('message', '')}", recommended=h.get("recommended"), message=h.get("message", "")) if en
+                 else f"  Hashtags: recomendado {h.get('recommended')} — {h.get('message', '')}")
     lk = p.get("links", {})
     if lk and lk.get("message"):
-        L.append(f"  Links: {lk['message']}")
+        L.append(_t("limits.links", f"  Links: {lk['message']}", message=lk["message"]) if en else f"  Links: {lk['message']}")
     m = p.get("media", {})
     for kind in ("image", "gif", "document", "video", "alt_text", "text_attachment"):
         spec = m.get(kind)
@@ -231,79 +305,85 @@ def render_platform(name: str, p: dict) -> str:
             continue
         parts = []
         if spec.get("formats"):
-            parts.append("formatos " + "/".join(spec["formats"]))
+            parts.append(("formats " if en else "formatos ") + "/".join(spec["formats"]))
         if spec.get("formats_note"):
             parts.append(spec["formats_note"])
-        tamanho = _fmt_limit_bytes(spec)
+        tamanho = _fmt_limit_bytes(spec, en)
         if tamanho:
             parts.append(tamanho)
         if spec.get("max_pages"):
-            parts.append(f"até {spec['max_pages']} páginas")
+            parts.append(f"{'up to' if en else 'até'} {spec['max_pages']} {'pages' if en else 'páginas'}")
         if spec.get("ideal_pages"):
-            parts.append(f"ideal {spec['ideal_pages'][0]}–{spec['ideal_pages'][1]} páginas")
+            parts.append(f"ideal {spec['ideal_pages'][0]}–{spec['ideal_pages'][1]} {'pages' if en else 'páginas'}")
         if spec.get("min_seconds") and spec.get("max_seconds"):
             parts.append(f"{spec['min_seconds']}–{spec['max_seconds']} s")
         elif spec.get("max_seconds"):
-            parts.append(f"até {spec['max_seconds']} s")
+            parts.append(f"{'up to' if en else 'até'} {spec['max_seconds']} s")
         minw, minh, maxw, maxh = spec.get("min_width"), spec.get("min_height"), spec.get("max_width"), spec.get("max_height")
         lo = f"{minw}×{minh}" if minw is not None and minh is not None else ""
         hi = f"{maxw}×{maxh}" if maxw is not None and maxh is not None else ""
         if lo and hi:
             parts.append(f"{lo}–{hi} px")
         elif lo:
-            parts.append(f"mín. {lo} px")
+            parts.append(f"{'min.' if en else 'mín.'} {lo} px")
         elif hi:
-            parts.append(f"máx. {hi} px")
+            parts.append(f"{'max.' if en else 'máx.'} {hi} px")
         elif minw is not None:
-            parts.append(f"largura ≥{minw} px")
+            parts.append(f"{'width' if en else 'largura'} ≥{minw} px")
         if spec.get("ratio_range"):
-            parts.append("razão " + "–".join(spec["ratio_range"]))
+            parts.append(("ratio " if en else "razão ") + "–".join(spec["ratio_range"]))
         if spec.get("fps_range"):
             parts.append(f"{spec['fps_range'][0]}–{spec['fps_range'][1]} fps")
         if spec.get("max_pixels"):
-            parts.append(f"até {spec['max_pixels']:,} pixels".replace(",", "."))
+            if en:
+                parts.append(f"up to {spec['max_pixels']:,} pixels")
+            else:
+                parts.append(f"até {spec['max_pixels']:,} pixels".replace(",", "."))
         if spec.get("max_frames"):
-            parts.append(f"até {spec['max_frames']} quadros")
+            parts.append(f"{'up to' if en else 'até'} {spec['max_frames']} {'frames' if en else 'quadros'}")
         if spec.get("max_chars"):
-            parts.append(f"até {spec['max_chars']} caracteres")
+            parts.append(f"{'up to' if en else 'até'} {spec['max_chars']} {'characters' if en else 'caracteres'}")
         if spec.get("recommended_max_chars"):
-            parts.append(f"recomendado até {spec['recommended_max_chars']} caracteres")
+            parts.append(f"{'recommended up to' if en else 'recomendado até'} {spec['recommended_max_chars']} {'characters' if en else 'caracteres'}")
         if spec.get("format"):
             parts.append(str(spec["format"]))
         for r in spec.get("recommended", []) if isinstance(spec.get("recommended"), list) else []:
             parts.append(f"{r['name']} {r['width']}×{r['height']}")
         if spec.get("no_crop_ratio_range"):
-            parts.append("sem corte entre " + " e ".join(spec["no_crop_ratio_range"]))
+            parts.append(("no crop between " if en else "sem corte entre ") + (" and " if en else " e ").join(spec["no_crop_ratio_range"]))
         if spec.get("recommended_note"):
             parts.append(str(spec["recommended_note"]))
         if spec.get("kb"):
             parts.append(f"(kb: {spec['kb']})")
         if parts:
-            L.append(f"  {kind}: " + "; ".join(parts))
+            label = {"alt_text": "alt text", "text_attachment": "text attachment"}.get(kind, kind) if en else kind
+            L.append(f"  {label}: " + "; ".join(parts))
     ev = p.get("evidence") or []
     if ev:
-        L.append("  Evidência (valor · confiança · tipo · item da base):")
+        L.append(_t("limits.evidence_title", "  Evidência (valor · confiança · tipo · item da base):") if en else "  Evidência (valor · confiança · tipo · item da base):")
         for e in ev:
             note = f" — {e['note']}" if e.get("note") else ""
-            inferido = " (inferido pela skill)" if e.get("type") == "inferencia" else ""
+            inferido = (" (inferred by the skill)" if en else " (inferido pela skill)") if e.get("type") == "inferencia" else ""
             L.append(f"    - {e['field']}: {e['value']} · {e['confidence']} · {e['type']}{inferido} · {e['kb']}{note}")
     if p.get("notes"):
         for n in p["notes"]:
-            L.append(f"  Nota: {n}")
+            L.append(f"  {'Note' if en else 'Nota'}: {n}")
     srcs = p.get("sources", [])
     if srcs:
-        L.append("  Fontes: " + "; ".join(_src_titles(srcs)))
+        L.append(("  Sources: " if en else "  Fontes: ") + "; ".join(_src_titles(srcs)))
     return "\n".join(L)
 
 
 def cmd_limits(a: argparse.Namespace) -> int:
+    _choice(a.output_lang, OUTPUT_LANGS, "output-lang")
+    en = a.output_lang == "en"
     if a.platform == "all":
         names = [n for n in kb.platform_names() if n != "generic"]
         data = {n: kb.platform(n) for n in names}
-        emit(data, a.json, lambda d: "\n\n".join(render_platform(n, p) for n, p in d.items()))
+        emit(data, a.json, lambda d: "\n\n".join(render_platform(n, p, "en" if en else "pt") for n, p in d.items()))
         return 0
     p = kb.platform(a.platform)
-    emit(p, a.json, lambda d: render_platform(a.platform, d))
+    emit(p, a.json, lambda d: render_platform(a.platform, d, "en" if en else "pt"))
     return 0
 
 
@@ -508,6 +588,7 @@ def cmd_rules(a: argparse.Namespace) -> int:
 def cmd_where(a: argparse.Namespace) -> int:
     from . import planner
 
+    _choice(a.output_lang, OUTPUT_LANGS, "output-lang")
     a.hours = _num_arg(a.hours, "hours", "money")
     a.budget = _num_arg(a.budget, "budget", "money")
     return planner.run_cli(a)
@@ -516,6 +597,7 @@ def cmd_where(a: argparse.Namespace) -> int:
 def cmd_expect(a: argparse.Namespace) -> int:
     from . import expect
 
+    _choice(a.output_lang, OUTPUT_LANGS, "output-lang")
     a.impressions = _num_arg(a.impressions, "impressions", "money")
     a.ctr = _num_arg(a.ctr, "ctr", "rate")
     a.signup_rate = _num_arg(a.signup_rate, "signup-rate", "rate")
@@ -557,17 +639,30 @@ def cmd_image_check(a: argparse.Namespace) -> int:
 
     if a.asset:
         _choice(a.asset, ("image", "gif", "document", "video"), "asset")
+    _choice(a.output_lang, OUTPUT_LANGS, "output-lang")
+    en = a.output_lang == "en"
     p = kb.platform(a.platform)
     specs = dict(p.get("media", {}))
     specs["platform"] = a.platform
     r = imagecheck.check_file(a.file, specs, asset=a.asset, alt=a.alt)
     def render(x):
-        L = [f"IMAGE-CHECK · {x['file']} · {x['kind']} {x.get('width')}×{x.get('height')} (razão {x.get('ratio')}) · {x['bytes']} bytes · plataforma {x.get('platform')} → {VERDICT_LABEL[x['verdict']]} "
-             f"({x['counts']['error']} erros · {x['counts']['warn']} avisos)"]
+        verdict = {"reprovado": "FAILED", "ajustar": "ADJUST", "aprovado": "APPROVED"}[x["verdict"]] if en else VERDICT_LABEL[x["verdict"]]
+        if en:
+            head = _t("imagecheck.header", "IMAGE-CHECK · {file} · {kind} {width}×{height} (ratio {ratio}) · {bytes} bytes · platform {platform} → {verdict} "
+                      "({errors} errors · {warnings} warnings)", file=x["file"], kind=x["kind"], width=x.get("width"), height=x.get("height"),
+                      ratio=x.get("ratio"), bytes=x["bytes"], platform=x.get("platform"), verdict=verdict,
+                      errors=x["counts"]["error"], warnings=x["counts"]["warn"])
+        else:
+            head = (f"IMAGE-CHECK · {x['file']} · {x['kind']} {x.get('width')}×{x.get('height')} (razão {x.get('ratio')}) · {x['bytes']} bytes · plataforma {x.get('platform')} → {verdict} "
+                    f"({x['counts']['error']} erros · {x['counts']['warn']} avisos)")
+        L = [head]
         for c in x["checks"]:
             if c["severity"] == "ok" and not a.verbose:
                 continue
-            L.append(f"  [{SEV_LABEL.get(c['severity'], c['severity'].upper())}] {c['id']} — {c['message']}" + (f"\n          Como corrigir: {c['hint']}" if c.get("hint") else ""))
+            sev = ({"error": "ERROR", "warn": "WARN", "info": "INFO"}.get(c["severity"], c["severity"].upper()) if en
+                   else SEV_LABEL.get(c["severity"], c["severity"].upper()))
+            hint = _t("imagecheck.fix", f"\n          Como corrigir: {c['hint']}", hint=c["hint"]) if en else f"\n          Como corrigir: {c['hint']}"
+            L.append(f"  [{sev}] {c['id']} — {c['message']}" + (hint if c.get("hint") else ""))
         return "\n".join(L)
     emit(r, a.json, render)
     return 1 if r["counts"]["error"] else 0
@@ -662,6 +757,7 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--min-severity", default="info", help="info|warn|error")
     s.add_argument("--max-evidence", type=int, default=3)
     s.add_argument("--strict", action="store_true", help="avisos também retornam exit 1")
+    s.add_argument("--output-lang", default="pt", help="idioma da saída: pt|en|auto (padrão: pt; auto segue o texto)")
     s.add_argument("--json", action="store_true")
     s.set_defaults(fn=cmd_lint)
 
@@ -674,6 +770,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     s = sub.add_parser("limits", help="limites e políticas verificados de uma plataforma (ou 'all')")
     s.add_argument("platform")
+    s.add_argument("--output-lang", default="pt", help="idioma da saída: pt|en|auto (padrão: pt)")
     s.add_argument("--json", action="store_true")
     s.set_defaults(fn=cmd_limits)
 
@@ -735,6 +832,7 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--followers", action="append", help="canal=N (ex.: linkedin=500) repetível")
     s.add_argument("--answer", action="append", help="responde uma pergunta de avoid_when: chave=sim|nao (repetível)")
     s.add_argument("--top", type=int, default=8, help="quantos canais detalhar (padrão 8)")
+    s.add_argument("--output-lang", default="pt", help="idioma da saída: pt|en|auto (padrão: pt)")
     s.add_argument("--json", action="store_true")
     s.set_defaults(fn=cmd_where)
 
@@ -748,6 +846,7 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--ctr", help="taxa de clique (0-1; aceita 1%% = 0,01)")
     s.add_argument("--signup-rate", help="taxa de cadastro por clique (0-1; aceita 5%% = 0,05)")
     s.add_argument("--paid-rate", help="taxa de pagantes por cadastro (0-1; aceita 2%% = 0,02)")
+    s.add_argument("--output-lang", default="pt", help="idioma da saída: pt|en|auto (padrão: pt)")
     s.add_argument("--json", action="store_true")
     s.set_defaults(fn=cmd_expect)
 
@@ -787,6 +886,7 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--asset", help="image|gif|document|video")
     s.add_argument("--alt")
     s.add_argument("--verbose", "-v", action="store_true")
+    s.add_argument("--output-lang", default="pt", help="idioma da saída: pt|en|auto (padrão: pt)")
     s.add_argument("--json", action="store_true")
     s.set_defaults(fn=cmd_image_check)
 
@@ -861,27 +961,34 @@ class _RedactingStream:
 
 
 def main(argv: list[str] | None = None) -> int:
+    global _OUTPUT_LANG
     _utf8()
     real_out, real_err = sys.stdout, sys.stderr
     sys.stdout, sys.stderr = _RedactingStream(real_out), _RedactingStream(real_err)
     try:
         parser = build_parser()
+        argv_list = _merge_dash_values(list(sys.argv[1:] if argv is None else argv))
+        _OUTPUT_LANG = _scan_output_lang(argv_list)
         try:
-            args = parser.parse_args(_merge_dash_values(list(sys.argv[1:] if argv is None else argv)))
+            args = parser.parse_args(argv_list)
         except SystemExit as exc:  # argparse: o aviso de uso também passa pela máscara
             return int(exc.code or 0) if isinstance(exc.code, int) else 2
         try:
             return int(args.fn(args) or 0)
         except AdError as e:
-            print(e.format(), file=sys.stderr)
+            print(_fmt_error(e), file=sys.stderr)
             return e.code
         except BrokenPipeError:
             return 141
         except KeyboardInterrupt:
-            print("Interrompido.", file=sys.stderr)
+            print("Interrupted." if _OUTPUT_LANG == "en" else "Interrompido.", file=sys.stderr)
             return 130
         except (OSError, UnicodeError, RecursionError, ValueError) as e:
-            print(f"Erro: não foi possível concluir ({e.__class__.__name__}) — Solução: confira o arquivo/entrada (UTF-8, permissão de leitura, caminho existente) e tente de novo", file=sys.stderr)
+            if _OUTPUT_LANG == "en":
+                print(f"Error: could not finish ({e.__class__.__name__}) — Fix: check the file/input (UTF-8, read permission, existing path) and try again", file=sys.stderr)
+            else:
+                print(f"Erro: não foi possível concluir ({e.__class__.__name__}) — Solução: confira o arquivo/entrada (UTF-8, permissão de leitura, caminho existente) e tente de novo", file=sys.stderr)
             return 2
     finally:
         sys.stdout, sys.stderr = real_out, real_err
+        _OUTPUT_LANG = "pt"
