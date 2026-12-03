@@ -61,8 +61,8 @@ Leia **veredito** (`aprovado`, `ajustar`, `reprovado`), cada achado (evidência,
 4. **Arquitetura/fluxo?** → `ad.py capture diagram` (Excalidraw) ou, para fundo estilizado, prompt de IA.
 5. **Dados?** → `ad.py capture chart` (do notebook; nunca peça ao modelo para "desenhar" dados).
 6. **Pessoa (fundador/dev)?** → `ad.py capture person-photo` (consentimento, luz, EXIF) — foto real, não render.
-7. **Só então IA:** `ad.py image-prompt --type diagram|code-card|cover|carousel-slide|stat-card --platform linkedin --title "…" --text "…" --palette "#0B1220,#2F6BFF,#F5F7FA" --model-family gemini|gpt-image|flux|recraft|generic`. A skill **recusa** (aviso/trava) prompts de pessoas/produto fotorrealistas por IA: risco reputacional documentado, efeito algorítmico não comprovado.
-8. **Gerar (opcional, OpenRouter):** `ad.py generate --prompt-file p.txt --platform linkedin --out out/capa.png` (`--dry-run` primeiro; `--list-models`; `--account`). Exige `OPENROUTER_API_KEY` e saldo > US$ 1; custo em `usage.cost`.
+7. **Só então IA:** `ad.py image-prompt --type diagram|code-card|cover|carousel-slide|stat-card --platform linkedin --title "…" --text "…" --palette "#0B1220,#2F6BFF,#F5F7FA" --model-family gemini|gpt-image|flux|recraft|generic`. A skill **avisa** no `image-prompt` e **recusa gerar** (`generate`) prompts de pessoas/produto fotorrealistas por IA — só passam com `--allow-photoreal`, não recomendado: risco reputacional documentado, efeito algorítmico não comprovado.
+8. **Gerar (opcional, OpenRouter):** `ad.py generate --prompt-file p.txt --platform linkedin --out out/capa.png` (`--dry-run` primeiro; `--list-models`; `--account`). Exige `OPENROUTER_API_KEY` e saldo > US$ 1; custo em `usage.cost`. A chave é procurada nesta ordem: **variável de ambiente** `OPENROUTER_API_KEY` → **`./.env`** do diretório atual → **`~/.secrets`** (no Windows, `%USERPROFILE%\.secrets`); aceita `export OPENROUTER_API_KEY=...` e aspas, e nenhum arquivo é obrigatório. `ad.py doctor` mostra só a origem — `presente (origem: env)`, `presente (origem: ~/.secrets)` ou `ausente (origem: ausente)` —, nunca a chave.
 9. **Sempre checar:** `ad.py image-check arquivo --platform linkedin --alt "…"` (formato, peso em bytes, proporção, GPS, C2PA, alt) e `ad.py strip-gps foto.jpg limpa.jpg`. Detalhes em `references/imagens.md`.
 
 ### 7. Publicar e medir
@@ -125,14 +125,13 @@ Busque (`ad.py kb search "hashtags linkedin"`), leia o item (`kb show <id>`) e r
 - `references/imagens.md` — árvore visual, capturas, OpenRouter, alt text, privacidade, C2PA.
 - `data/` — `platforms`, `kb`, `sources`, `lexicon`, `blueprints`, `channels`, `benchmarks`, `assets`, `checklist`, `coverage` (cobertura do manual de origem, linha a linha).
 
-Manutenção: `python scripts/check_skill.py` e `python -m unittest discover -s tests`. Ao reverificar um item, atualize `verified_on` em `data/kb.json`.
+Manutenção: `python scripts/check_skill.py` e `python -m unittest discover -s tests`. Ao reverificar um item, atualize `verified_on` em `data/kb.json`. Toda tarefa que corrige uma limitação remove a linha correspondente de "Limitações conhecidas" abaixo.
 
-## Limitações conhecidas (v0.1; veja `docs/DEBITO_TECNICO.md`)
+## Limitações conhecidas (v0.1; plano em `docs/DEBITO_TECNICO.md`, protocolo em `docs/COMO-VERIFICAR.md`)
 
-- **"Aprovado" no linter significa só "sem achados de forma"**: ele não verifica fatos, autoria nem se passa em detectores. Marcadores `[PREENCHER: …]` e senha em URL de conexão são erro; credenciais em formatos incomuns e dados pessoais em texto livre podem passar: confira à mão.
-- **`image-check` não lê os pixels** (segredos, CPF, chave Pix, dados de clientes no print: confira à mão), trata HEIC (iPhone) como vídeo (exporte como JPEG) e ignora a orientação EXIF na proporção.
-- **A trava anti-fotorrealismo é por palavras-chave** (PT/EN) e deixa passar descrições indiretas ("foto minha", "equipe feliz"): não gere retrato de pessoa por IA; use `capture person-photo`.
-- **`where` é heurística**: a pontuação é inferência da skill (confiança baixa), não probabilidade de sucesso; o catálogo de canais é voltado a desenvolvedores (não cobre nichos de ecossistema como r/rust ou Postgres Weekly, nem canais de público de negócios). Anúncio pago só depois de medir o orgânico, mesmo quando o ranking o põe no topo.
-- **`kb search` é por palavras** (sem sinônimos PT/EN, ignora tokens de 1 letra como "X"): use `kb list --topic/--platform` e `kb show <id>`.
-- A maioria das fontes foi lida por trechos; 153 itens da base estão marcados `nao-verificavel` e vários de confiança baixa.
-
+- **"Aprovado" no linter significa só "sem achados de forma"**: ele não verifica fatos, autoria nem se passa em detectores. Marcadores `[PREENCHER: …]` e senha em URL de conexão são erro; credenciais em formatos incomuns e dados pessoais em texto livre podem passar: confira à mão. Reproduza: `python scripts/ad.py lint --text "password=abc e CPF 12345678901" --platform linkedin` devolve APROVADO.
+- **`image-check` não lê os pixels** (segredos, CPF, chave Pix, dados de clientes no print: confira à mão). Ele decide pelo cabeçalho: um HEIC de iPhone é lido como vídeo `mp4` e pode sair APROVADO (exporte como JPEG), e a orientação EXIF é ignorada na proporção. Reproduza com um HEIC seu: `ad.py image-check foto.heic --platform linkedin`.
+- **A trava anti-fotorrealismo é por palavras-chave** (PT/EN) e deixa passar descrições indiretas ("foto minha", "equipe feliz"). Reproduza: `python scripts/ad.py image-prompt --type cover --platform linkedin --title "foto minha na equipe feliz" --json` não traz `warnings`, enquanto `--title "retrato fotorrealista do fundador"` traz. Não gere retrato de pessoa por IA; use `ad.py capture person-photo`.
+- **`where` é heurística**: a pontuação é inferência da skill (confiança baixa), não probabilidade de sucesso, e o catálogo é fechado e voltado a desenvolvedores (não cobre nichos como r/rust ou Postgres Weekly, nem público de negócios) — os ids estão em `data/channels.json`. Reproduza: `python scripts/ad.py where --profile perfil.json` mostra `pontuação …/100` com os critérios (encaixe, idioma, geografia, audiência, tempo). Anúncio pago só depois de medir o orgânico, mesmo quando o ranking o põe no topo.
+- **`kb search` é por palavras** (sem sinônimos PT/EN, ignora tokens de 1 letra como "X"): use `ad.py kb list --topic/--platform` e `ad.py kb show <id>`. Reproduza: `ad.py kb search X` devolve `Erro: consulta vazia` (exit 2).
+- **A base ainda é parcial**: a maioria das fontes foi lida por trechos e muitos itens estão marcados `nao-verificavel` (com confiança baixa). Reproduza: `python scripts/ad.py kb stats` mostra as contagens de agora; `docs/COMO-VERIFICAR.md` descreve o protocolo para fechar isso.
