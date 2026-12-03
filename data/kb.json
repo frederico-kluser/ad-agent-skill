@@ -40572,6 +40572,38 @@
    "verification_level": "trechos",
    "supersedes": [],
    "superseded_by": null
+  },
+  {
+   "id": "tool.vhs.wait",
+   "topic": "tools",
+   "platform": "all",
+   "title": "VHS: Wait espera o prompt voltar (timeout padrão 15 s)",
+   "claim": "No VHS, `Wait` espera uma expressão regular aparecer na tela; `Wait+Line` e `Wait+Screen` limitam o escopo e `@10ms` ajusta o intervalo de checagem. O timeout padrão é 15 s. Em vez de um Sleep fixo depois de um comando longo, use `Wait+Line /[$#%>][ ]*$/` (prompt do shell voltou).",
+   "value": "Wait+Line /[$#%>][ ]*$/ (timeout 15 s)",
+   "type": "codigo-aberto",
+   "confidence": "alta",
+   "caveat": "Lido no README do VHS (commit ce3c02e8, acesso 2026-12-03). Prompt customizado (com um símbolo diferente de $, #, % ou >) não casa com esse regex: nesse caso use o sufixo cmd@Ns do gerador.",
+   "sources": [
+    "raw-githubusercontent-com-charmbracelet-vhs-main-readme-md",
+    "github-com-charmbracelet-vhs"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "medium",
+   "tags": [
+    "vhs",
+    "tape",
+    "wait",
+    "sleep",
+    "terminal"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "Q26.1",
+   "verification_level": "trechos",
+   "supersedes": [],
+   "superseded_by": null
   }
  ]
 }
