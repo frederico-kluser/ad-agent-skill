@@ -654,10 +654,11 @@
     "ch.pgconf-brasil.cfp-company-mentions-2020",
     "ch.pythonbrasil.2026-edition",
     "ch.pythonbrasil.audience-claim",
-    "paid.google-search.intent-audience"
+    "paid.google-search.intent-audience",
+    "ch.reddit.webdev-commercial-promotion"
    ],
    "verdicts": {
-    "extensao": 528,
+    "extensao": 529,
     "nao-verificavel": 11,
     "parcial": 3,
     "contexto": 2,

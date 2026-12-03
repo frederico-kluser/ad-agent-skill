@@ -555,7 +555,9 @@
    "q": "lead",
    "rule_use": "hn.body",
    "verification_level": "integral",
-   "supersedes": [],
+   "supersedes": [
+    "hn.ai-comments-banned"
+   ],
    "superseded_by": null
   },
   {
@@ -755,7 +757,7 @@
    "topic": "ranking",
    "platform": "linkedin",
    "title": "360Brew é construído sobre Mixtral 8x22, não LLaMA 3",
-   "claim": "Segundo o paper (jan/2025), o 360Brew V1.0 é construído sobre Mixtral 8x22 (arquitetura MoE pré-treinada), não sobre LLaMA 3. O preprint foi retirado do arXiv em 23/08/2025 (motivo de licença); o texto só é legível pelo espelho ar5iv.",
+   "claim": "O paper (jan/2025) diz que o 360Brew V1.0 'is built on top of Mixtral 8x22 pre-trained MoE architecture': é Mixtral, não LLaMA 3. O preprint foi retirado do arXiv em 23/08/2025 (motivo de licença); o texto é legível pelo espelho ar5iv.",
    "value": "Mixtral 8x22",
    "type": "estudo-controlado",
    "confidence": "moderada",
@@ -778,7 +780,9 @@
    "manual_verdict": "corrigida",
    "q": "Q1",
    "verification_level": "trechos",
-   "supersedes": [],
+   "supersedes": [
+    "li.360brew.base-llama3-nao-verificado-q01a"
+   ],
    "superseded_by": null
   },
   {
@@ -854,15 +858,16 @@
    "topic": "ranking",
    "platform": "linkedin",
    "title": "Save ≈ 5× um like e 2× um comentário (AuthoredUp), não 4–5×",
-   "claim": "AuthoredUp (3+ mi de posts, 06/11/2025; repetida pela MarTech em 23/04/2026): 1 save rende 5× o alcance de 1 like e 2× o de 1 comentário. É estimativa de fornecedor, não peso oficial; o '4×' não existe nas fontes lidas.",
+   "claim": "AuthoredUp (3+ mi de posts, 06/11/2025; repetida pela MarTech em 23/04/2026): 1 save rende 5× o alcance de 1 like e 2× o de 1 comentário. É estimativa de fornecedor, não peso oficial; Szomszor (C, 15/04/2026) chama a equivalência de 'BS'.",
    "value": "5× like; 2× comentário",
    "type": "estimativa-de-fornecedor",
    "confidence": "moderada",
-   "caveat": "Manual: 'guardados ~4×–5× um like por analistas'. O '4×' não foi achado (talvez confusão com o '4–6×' do engajamento tardio). Associação observacional; sem evidência causal.",
+   "caveat": "Manual: 'guardados ~4×–5× um like por analistas'. O '4×' não foi achado (talvez confusão com o '4–6×' do engajamento tardio). Duas fontes nível C divergem: AuthoredUp mede 5×, Szomszor chama de 'BS'; associação observacional, sem causalidade.",
    "sources": [
     "authoredup-com-blog-linkedin-360brew",
     "martech-org-linkedins-ai-is-changing-how-content-gets-distributed",
-    "foundera-co-blog-viral-linkedin-posts-founders-anatomy"
+    "foundera-co-blog-viral-linkedin-posts-founders-anatomy",
+    "linkedin-com-pulse-truth-behind-360brew-what-we-actually-know-dont-phil-szomszor"
    ],
    "verified_on": "2026-12-03",
    "volatility": "high",
@@ -882,7 +887,9 @@
    "q": "Q1",
    "rule_use": "lint.vendor-estimate-label",
    "verification_level": "trechos",
-   "supersedes": [],
+   "supersedes": [
+    "li.fornecedores.save-comentario-multiplicadores-q01a"
+   ],
    "superseded_by": null
   },
   {
@@ -1434,14 +1441,15 @@
    "topic": "ranking",
    "platform": "linkedin",
    "title": "Feed de 12/03/2026 não é o 360Brew; o 360Brew foi teste interno encerrado",
-   "claim": "Em 12/03/2026 o LinkedIn publicou outro sistema: recuperação unificada com embeddings de LLM + ranqueador sequencial (Generative Recommender), sem nomear o 360Brew. O 360Brew foi modelo interno testado com um pequeno grupo no início de 2025 e encerrado (Tim Jurka, 14/04/2026, via Szomszor).",
+   "claim": "Em 12/03/2026 o LinkedIn publicou outro sistema: recuperação unificada com embeddings de LLM + ranqueador sequencial (Generative Recommender), sem nomear o 360Brew. O 360Brew foi modelo interno testado com um pequeno grupo no início de 2025 e encerrado (Tim Jurka, post de 14/04/2026).",
    "value": "12/03/2026: Feed LLM + GR | 14/04/2026: 360Brew encerrado",
    "type": "oficial",
    "confidence": "moderada",
-   "caveat": "Manual rotulava o ranking de mar/2026 como '360Brew'. 'Sem nomear' vem de análise nível C (Siela) e dos trechos lidos; o status do 360Brew vem de Szomszor (nível C): o post primário de Jurka não foi extraível.",
+   "caveat": "Manual rotulava o ranking de mar/2026 como '360Brew'. 'Sem nomear' vem de análise nível C (Siela) e dos trechos lidos; o status agora vem do post primário de Jurka, lido em 03/12/2026 ('...shut down the test').",
    "sources": [
     "linkedin-com-blog-engineering-feed-engineering-the-next-generation-of-linkedins-",
     "linkedin-com-pulse-updates-linkedin-feed-focusing-authentic-relevant-tim-jurka-u",
+    "linkedin-com-posts-timjurka-updates-to-the-linkedin-feed-14-abr-2026",
     "linkedin-com-pulse-truth-behind-360brew-what-we-actually-know-dont-phil-szomszor",
     "siela-in-blog-linkedin-360brew-algorithm",
     "arxiv-org-abs-2501-16450"
@@ -1474,11 +1482,12 @@
    "value": "não implantado; teste interno encerrado",
    "type": "oficial",
    "confidence": "moderada",
-   "caveat": "Manual (L024): 'implementado em março de 2026 em substituição de cerca de 30 classificadores isolados'. A parte dos ~30 classificadores não foi checada aqui; status via Szomszor (nível C, 2ª mão).",
+   "caveat": "Manual (L024): 'implementado em março de 2026 em substituição de cerca de 30 classificadores isolados'. A parte dos ~30 classificadores não foi checada aqui; status pelo post primário de Jurka (14/04/2026), lido em 03/12/2026.",
    "sources": [
     "linkedin-com-pulse-truth-behind-360brew-what-we-actually-know-dont-phil-szomszor",
     "arxiv-org-abs-2501-16450",
     "linkedin-com-blog-engineering-feed-engineering-the-next-generation-of-linkedins-",
+    "linkedin-com-posts-timjurka-updates-to-the-linkedin-feed-14-abr-2026",
     "siela-in-blog-linkedin-360brew-algorithm"
    ],
    "verified_on": "2026-12-03",
@@ -1563,7 +1572,7 @@
    "rule_use": "lint.360brew",
    "verification_level": "trechos",
    "supersedes": [],
-   "superseded_by": null
+   "superseded_by": "li.rank.360brew-base-mixtral"
   },
   {
    "id": "li.360brew.origem-erro-fornecedores-q01a",
@@ -1640,7 +1649,7 @@
    "value": "sem pesos oficiais",
    "type": "oficial",
    "confidence": "moderada",
-   "caveat": "Manual (L014): guardados ~4×–5× um like, dwell longo, comentários ~2×. Um blog (nível C) chama 'Save vale 5× um Like' de mito. Textos oficiais lidos só em trechos.",
+   "caveat": "Manual (L014): guardados ~4×–5× um like, dwell longo, comentários ~2×. O 5× é estimativa da AuthoredUp que Szomszor (C, 15/04/2026) chama de 'BS'; nenhum dos dois é peso oficial. Textos oficiais lidos só em trechos.",
    "sources": [
     "linkedin-com-blog-engineering-feed-engineering-the-next-generation-of-linkedins-",
     "linkedin-com-posts-timjurka-the-linkedin-feed-is-where-professionals-activity-74",
@@ -1991,7 +2000,7 @@
    "rule_use": "lint.ai-penalty-claim",
    "verification_level": "trechos",
    "supersedes": [],
-   "superseded_by": null
+   "superseded_by": "cmp.linkedin.slop-button-30-07-2026"
   },
   {
    "id": "li.slop.1-milhao-3-semanas-q01a",
@@ -2099,7 +2108,7 @@
    "value": "12/03/2026",
    "type": "oficial",
    "confidence": "alta",
-   "caveat": "Declaração de intenção ('working to'), sem métricas de efeito; texto lido em trechos.",
+   "caveat": "Declaração de intenção ('working to'), sem métricas de efeito; post de 12/03/2026 lido em trechos em 03/12/2026: '...which are not allowed on LinkedIn'.",
    "sources": [
     "linkedin-com-pulse-updates-linkedin-feed-focusing-authentic-relevant-tim-jurka-u"
    ],
@@ -2278,7 +2287,7 @@
    "rule_use": "lint.vendor-estimate-label",
    "verification_level": "trechos",
    "supersedes": [],
-   "superseded_by": null
+   "superseded_by": "li.rank.save-5x-like"
   },
   {
    "id": "li.limit.post-3000",
@@ -3421,7 +3430,7 @@
    "topic": "ranking",
    "platform": "x",
    "title": "X: README cita razão report/like 468× como ERRO de leitura; hoje ≈330×",
-   "claim": "README (nota de 14/ago/2026): é incorreto ver 'report tem peso 468× maior que like' e concluir que '1 report cancela 468 likes'. Em 03/12/2026: Report −234,0 e Favorite 0,708, razão ≈ 330,5. Nem 738 nem 369 aparecem.",
+   "claim": "README (nota de 14/ago/2026): é incorreto ver 'report tem peso 468× maior que like' e concluir que '1 report cancela 468 likes'; os pesos multiplicam P(ação), não contagens. Em 03/12/2026: Report −234,0 e Favorite 0,708, razão ≈ 330,5. Nem 738 nem 369 aparecem.",
    "value": "468× (README, 14/ago/2026); ≈330,5× (param.rs, 03/12/2026)",
    "type": "oficial",
    "confidence": "alta",
@@ -3450,7 +3459,9 @@
    "manual_verdict": "corrigida",
    "q": "Q3.1",
    "verification_level": "trechos",
-   "supersedes": [],
+   "supersedes": [
+    "x.rank.score-formula-468x"
+   ],
    "superseded_by": null
   },
   {
@@ -4890,12 +4901,12 @@
    "id": "x.rank.score-formula-468x",
    "topic": "ranking",
    "platform": "x",
-   "title": "X (código aberto): score = Σ peso × P(ação); denúncia vale 468× curtida",
-   "claim": "README oficial do ranking do X (indexado em 13/ago/2026): Score final = Σ (peso_i × P(ação_i)); os pesos escalam probabilidades previstas, não contagens brutas. Ilustra com denúncia 468× mais pesada que curtida ('1 report cancels out 468 likes'), não 738×.",
+   "title": "X: score = Σ peso × P(ação); 468× é leitura errada do README",
+   "claim": "README oficial do ranking do X: Score final = Σ (peso_i × P(ação_i)); os pesos escalam probabilidades previstas, não contagens brutas. O item lia 'denúncia 468× mais pesada que curtida' como equivalência, leitura que o próprio README (nota de 14/08/2026) chama de incorreta; ver x.rank.report-468-vs-738.",
    "value": "468x",
    "type": "codigo-aberto",
-   "confidence": "moderada",
-   "caveat": "Manual: 'denúncia de −369 não cancela 738 likes' — princípio certo, razão diferente. Pesos vigentes ficam em home-mixer/params/param.rs (não lido); −369/−74 não confirmados (Q3).",
+   "confidence": "baixa",
+   "caveat": "Manual: 'denúncia de −369 não cancela 738 likes' — princípio certo. O '468×' é exemplo de leitura ERRADA no próprio README (14/08/2026), não um peso; a razão corrigida está em x.rank.report-468-vs-738. −369/−74 não confirmados (Q3).",
    "sources": [
     "github-com-xai-org-x-algorithm"
    ],
@@ -4915,7 +4926,7 @@
    "q": "Q4",
    "verification_level": "trechos",
    "supersedes": [],
-   "superseded_by": null
+   "superseded_by": "x.rank.report-468-vs-738"
   },
   {
    "id": "x.rank.manual-claims-unverified",
@@ -6713,12 +6724,12 @@
    "id": "exp.hn.show-hn-volume-dilution",
    "topic": "expectations",
    "platform": "hn",
-   "title": "Show HN quase triplicou desde 2019 (28 mil posts em 2025, ~200 por dia)",
-   "claim": "O volume de Show HN quase triplicou desde 2019 (28.000 posts em 2025; “Your post now competes with ~200 others per day”), diluindo a chance de qualquer limiar; a mediana ficou em 2 pontos mesmo com o volume mensal mais que dobrando em 24 meses.",
-   "value": "~200 Show HN por dia",
+   "title": "Show HN quase triplicou desde 2019 (28 mil posts em 2025, ~78/dia)",
+   "claim": "O volume de Show HN quase triplicou desde 2019: 28.302 posts em 2025 (≈78/dia), contra ~10 mil/ano até 2019 (King, 188.085 posts de 2012 a abr/2026). O blog também escreve '~200 por dia', que não fecha com o próprio dataset (~78/dia em 2025): não usar o '200/dia'.",
+   "value": "28.302 posts em 2025 (≈78/dia); o '~200/dia' do blog não fecha com o dataset",
    "type": "estudo-observacional",
    "confidence": "moderada",
-   "caveat": "Duas fontes lidas por trecho (blog de King e README do dataset de 24 meses); observacional.",
+   "caveat": "Duas fontes lidas por trecho (blog de King e README do dataset de 24 meses); observacional. O '~200/dia' aparece no texto de King, mas 28.302 posts em 2025 dão ≈78/dia e 188.085 em ~14 anos dão ≈37/dia.",
    "sources": [
     "danfking-github-io-blog-2026-04-23-show-hn-by-the-numbers",
     "github-com-m0nk111-qwen-agent-showhn-traction-24mo"
@@ -10965,11 +10976,11 @@
    "topic": "blueprint",
    "platform": "hn",
    "title": "Plausible: Show HN real é ‘Self-Hosted Google Analytics alternative’",
-   "claim": "O Show HN do Plausible (item 24696145, 06/10/2020) é ‘Show HN: Plausible – Self-Hosted Google Analytics alternative (plausible.io)’: 351 pontos, 139 comentários, enviado pelo autor (markosaric) no lançamento do self-host.",
+   "claim": "O Show HN do Plausible (item 24696145, 06/10/2020) é 'Show HN: Plausible – Self-Hosted Google Analytics alternative (plausible.io)': 351 pontos, 139 comentários, enviado pelo autor (markosaric) no lançamento do self-host. O '(plausible.io)' é o domínio do link exibido pelo HN, não um 'detalhe técnico'.",
    "value": "Show HN: Plausible – Self-Hosted Google Analytics alternative (plausible.io); 351 pontos; 139 comentários",
    "type": "oficial",
    "confidence": "alta",
-   "caveat": "O manual citava «Show HN: Plausible, a privacy-first Google Analytics alternative»; nenhum Show HN do Plausible com esse título apareceu nas buscas de 03/12/2026.",
+   "caveat": "O manual citava «Show HN: Plausible, a privacy-first Google Analytics alternative»; nenhum Show HN com esse título apareceu nas buscas de 03/12/2026. O molde show-hn ainda pede um '([detalhe técnico])' e cita o exemplo sem o domínio.",
    "sources": [
     "news-ycombinator-com-item-id-24696145"
    ],
@@ -17409,7 +17420,7 @@
    "q": "Q19",
    "verification_level": "trechos",
    "supersedes": [],
-   "superseded_by": null
+   "superseded_by": "cmp.linkedin.slop-button-30-07-2026"
   },
   {
    "id": "li.slop.first-major-network-unverified",
@@ -17618,7 +17629,7 @@
    "claim": "A diretriz do Hacker News proíbe comentários gerados ou editados por IA: 'Don't post generated text or AI-edited text. HN is for conversation between humans.' A mesma página bane texto gerado em posts: 'Please don't put generated text in HN posts'.",
    "value": "proibido (comentários gerados ou editados por IA)",
    "type": "oficial",
-   "confidence": "alta",
+   "confidence": "moderada",
    "caveat": "Fonte primária lida em 03/12/2026; a citação anterior ('generated comments') era imprecisa. Escopo: comentários, inclusive o do autor do Show HN; para posts vale a regra de submissões.",
    "sources": [
     "hn-newsguidelines"
@@ -17639,14 +17650,14 @@
    "q": "Q19",
    "verification_level": "integral",
    "supersedes": [],
-   "superseded_by": null
+   "superseded_by": "hn.ai.generated-text"
   },
   {
    "id": "reddit.ai-rules-unverified",
    "topic": "compliance",
    "platform": "reddit",
-   "title": "Não verificado: regras de r/LocalLLaMA e r/ShowMeYourSaaS sobre texto de IA",
-   "claim": "Não afirmar que r/LocalLLaMA e r/ShowMeYourSaaS proíbem texto ou comentários gerados/editados por IA: as páginas de regras não puderam ser extraídas. Conferir as regras vigentes de cada subreddit antes de postar.",
+   "title": "Não verificado: regras do r/ShowMeYourSaaS sobre texto de IA",
+   "claim": "Não afirmar que r/ShowMeYourSaaS proíbe texto ou comentários gerados/editados por IA: a página de regras não pôde ser extraída. Para r/LocalLLaMA a regra foi verificada em rd.localllama.texto-llm-afiliacao (LLM majoritário proibido; afiliação declarada).",
    "value": "",
    "type": "opiniao",
    "confidence": "muito-baixa",
@@ -18979,7 +18990,7 @@
    "rule_use": "lint.ai-penalty-claim",
    "verification_level": "trechos",
    "supersedes": [],
-   "superseded_by": null
+   "superseded_by": "cmp.linkedin.slop-button-30-07-2026"
   },
   {
    "id": "li.slop.cpo-94pct-maio2026-nao-achado-q19a",
@@ -30008,14 +30019,16 @@
    "id": "ch.hn-show.restriction-2026",
    "topic": "channels",
    "platform": "hn",
-   "title": "HN (2026): sinal de restrição a Show HN; usuário estima muitas submissões de IA",
-   "claim": "Um item do HN de 2026 (≈ mar/2026 pelo ID; autor, data e detalhes não lidos) abre com 'We're going to at least restrict Show HNs for a while.'; no mesmo thread um usuário estima que mais da metade das submissões novas parece gerada por IA.",
-   "value": "restrição a Show HN em 2026 (detalhes não lidos)",
+   "title": "HN (2026): moderador diz que vai restringir Show HN por um tempo (relato)",
+   "claim": "Relato não verificado como regra: em 08/03/2026 o moderador dang escreveu no HN 'We're going to at least restrict Show HNs for a while.' (item 47300772, lido via API oficial do HN em 03/12/2026). As diretrizes e a página do Show HN não registram essa restrição.",
+   "value": "restrição anunciada em comentário (08/03/2026); não é regra publicada",
    "type": "opiniao",
-   "confidence": "muito-baixa",
-   "caveat": "Fonte D; heurística de leitor, não regra: sinais citados = landing page genérica de IA, header com logo do Gemini, repo com CLAUDE.md/AGENTS.md ou ~50 commits grandes num dia. Reconferir nas diretrizes oficiais.",
+   "confidence": "baixa",
+   "caveat": "Fonte D (comentário), não a regra oficial: a citação é de dang, mas o texto não detalha escopo nem duração. O 'mais da metade das submissões parece IA' não foi confirmado no thread lido. Reconferir nas diretrizes.",
    "sources": [
-    "news-ycombinator-com-item-id-47300772"
+    "news-ycombinator-com-item-id-47300772",
+    "hn-newsguidelines",
+    "news-ycombinator-com-showhn-html"
    ],
    "verified_on": "2026-12-03",
    "volatility": "high",
@@ -33031,7 +33044,7 @@
    "value": "mediana 2 pontos; 50 pontos = top ~6%; ~1,4 estrela por upvote (48 h)",
    "type": "estudo-observacional",
    "confidence": "baixa",
-   "caveat": "Blog; cruzamento com estrelas só nos ~500 posts mais bem pontuados (viés de seleção). Volume inconsistente (28 mil posts em 2025 ≈ 78/dia vs '~200 por dia'): não usar o '200/dia'.",
+   "caveat": "Blog; cruzamento com estrelas só nos ~500 posts mais bem pontuados (viés de seleção). O '~200 por dia' do mesmo blog não fecha com 28.302 posts em 2025 (≈78/dia): não usar o '200/dia' (ver exp.hn.show-hn-volume-dilution).",
    "sources": [
     "danfking-github-io-blog-2026-04-23-show-hn-by-the-numbers",
     "awiser-co-growth-show-hn-launch"
@@ -39759,8 +39772,8 @@
    "topic": "ai-writing",
    "platform": "linkedin",
    "title": "LinkedIn lançou o botão 'Seems like AI slop' em 30/07/2026, não em agosto",
-   "claim": "O LinkedIn anunciou na quinta-feira 30/07/2026 o botão “Seems like AI slop”, para sinalizar posts que parecem escritos com IA (TechCrunch, 30/07/2026; Pulse de 03/08/2026: “On July 30”).",
-   "value": "30/07/2026",
+   "claim": "O LinkedIn anunciou na quinta-feira 30/07/2026 o botão 'Seems like AI slop' (TechCrunch, 30/07/2026, citando o CPO Hari Srinivasan). É sinal de feedback no menu de três pontos, não denúncia formal; a página da Originality.AI (atualizada em jul/2026) diz 'rolling out', sem data.",
+   "value": "30/07/2026 (anúncio); rollout gradual sem data",
    "type": "oficial",
    "confidence": "moderada",
    "caveat": "Manual (L088): 'Em agosto de 2026...'. TechCrunch (30/07) e Pulse (03/08) datam o anúncio em 30/07; Pressroom: 'rolled it out in August'. 'Primeira grande rede' não verificado.",
@@ -39785,7 +39798,11 @@
    "q": "Q34.2",
    "rule_use": "lint.ai-penalty-claim",
    "verification_level": "trechos",
-   "supersedes": [],
+   "supersedes": [
+    "li.slop.button-launch",
+    "li.slop.opcao-seems-like-ai-slop-q01a",
+    "li.slop.opcao-denunciar-jun-jul2026-q19a"
+   ],
    "superseded_by": null
   },
   {
@@ -42524,6 +42541,38 @@
    "q": "Q31.4",
    "rule_use": "channel.audience",
    "verification_level": "integral",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "ch.reddit.webdev-commercial-promotion",
+   "topic": "channels",
+   "platform": "reddit",
+   "title": "r/webdev: 'We do not allow any commercial promotion or solicitation'",
+   "claim": "A barra lateral do r/webdev publica: 'We do not allow any commercial promotion or solicitation'. Vale para posts e comentários; projetos e portfólio têm regra separada (Showoff Saturday).",
+   "value": "promoção comercial e solicitação proibidas",
+   "type": "oficial",
+   "confidence": "moderada",
+   "caveat": "Fonte A (página do sub), leitura por trechos; a página viva devolveu 403 em 03/12/2026. A data de captura registrada em channels.json é 24/08/2026. 'Violations can result in a ban' aparece em índices de regras de 2026, não na fonte lida.",
+   "sources": [
+    "reddit-com-r-webdev"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "high",
+   "tags": [
+    "reddit",
+    "r/webdev",
+    "autopromocao",
+    "regra",
+    "canal"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "Q29",
+   "rule_use": "channel.rule",
+   "verification_level": "trechos",
    "supersedes": [],
    "superseded_by": null
   }

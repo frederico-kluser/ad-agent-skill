@@ -186,7 +186,7 @@
     "Pulso curto de estrelas (~92% em 48 h), não clientes",
     "Texto gerado ou editado por IA é proibido",
     "Pedir votos (inclusive a amigos) é proibido",
-    "Em 2026 há sinal de restrição a Show HN (detalhes não lidos)"
+    "Em 2026 há sinal de restrição a Show HN (relato não verificado, fonte D; detalhes não lidos)"
    ],
    "avoid_when": [
     "O destino é uma landing page, cadastro ou newsletter (não vale como Show HN)",
@@ -456,6 +456,7 @@
    ],
    "kb": [
     "rd.webdev.showoff-saturday",
+    "ch.reddit.webdev-commercial-promotion",
     "ch.reddit.webdev-showoff-saturday",
     "rd.programming.ia-llm-fora-de-topico",
     "rd.localllama.texto-llm-afiliacao",
