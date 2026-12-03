@@ -80,6 +80,7 @@
       "4:5",
       "1.91:1"
      ],
+     "recommended_note": "tamanhos recomendados e faixa sem corte são convenção da skill, não oficial (kb: med.linkedin.image.nocrop)",
      "max_images": 20
     },
     "gif": {
@@ -112,13 +113,36 @@
      "formats": [
       "mp4"
      ],
+     "min_seconds": 3,
      "max_seconds": 600,
      "ideal_seconds": [
       0,
       180
      ],
+     "min_bytes": 75000,
+     "max_bytes": 5368709120,
      "min_width": 256,
-     "max_bytes": 5368709120
+     "min_height": 144,
+     "max_width": 4096,
+     "max_height": 2304,
+     "ratio_range": [
+      "1:2.4",
+      "2.4:1"
+     ],
+     "fps_range": [
+      10,
+      60
+     ],
+     "evidence": [
+      {
+       "field": "media.video",
+       "value": "256×144 a 4096×2304 px; 1:2,4 a 2,4:1; 10–60 fps; 3 s a 10 min no app (15 min no desktop); 75 KB a 5 GB",
+       "confidence": "alta",
+       "type": "oficial",
+       "kb": "med.linkedin.video",
+       "note": "limites do app móvel; o desktop aceita 15 min. O Help não diz se KB/GB são decimais ou binários"
+      }
+     ]
     },
     "alt_text": {
      "max_chars": 4086,
@@ -166,10 +190,11 @@
     },
     {
      "field": "media.video",
-     "value": "75 KB–5 GB; 3 s–15 min (desktop) / 10 min (app)",
+     "value": "75 KB–5 GB; 3 s–15 min (desktop) / 10 min (app); 256×144–4096×2304 px; 1:2,4–2,4:1; 10–60 fps",
      "confidence": "alta",
      "type": "oficial",
-     "kb": "med.linkedin.video"
+     "kb": "med.linkedin.video",
+     "note": "o Help lido não define se KB/GB são decimais ou binários"
     },
     {
      "field": "media.gif",

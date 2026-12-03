@@ -2,6 +2,7 @@
 
 import math
 import os
+import json
 import struct
 import sys
 import tempfile
@@ -75,6 +76,22 @@ def jpeg_bytes(w=4032, h=3024, orientation=None, trailing=b""):
 
 def heif_bytes(brand=b"heic"):
     return b"\x00\x00\x00\x18ftyp" + brand + b"\x00\x00\x00\x00mif1" + brand + bytes(16)
+
+
+def mp4_bytes(w=4200, h=400, duration_s=2.0, size=150_000):
+    """MP4 sintético (ftyp + moov/mvhd + trak/tkhd + free) que o mediaparse lê sem decodificar pixels."""
+    def box(typ, payload):
+        return struct.pack(">I4s", len(payload) + 8, typ) + payload
+    mvhd = box(b"mvhd", bytes(12) + struct.pack(">II", 1000, int(duration_s * 1000)) + bytes(80))
+    tkhd = box(b"tkhd", bytes(76) + struct.pack(">II", w << 16, h << 16))
+    ftyp = box(b"ftyp", b"mp42\x00\x00\x00\x00isommp42")
+    moov = box(b"moov", mvhd + box(b"trak", tkhd))
+    return ftyp + moov + box(b"free", bytes(max(0, size - len(ftyp) - len(moov) - 8)))
+
+
+def linkedin_platform(path=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "platforms.json")):
+    with open(path, encoding="utf-8") as fh:
+        return json.load(fh)["platforms"]["linkedin"]
 
 
 class ImageCheckTests(unittest.TestCase):
@@ -340,6 +357,69 @@ class RealFilesTests(unittest.TestCase):
         c = chk(self.run_check("x.png", png_bytes(2400, 800), specs), "dims.ratio_no_crop")
         self.assertIn("convenção da skill, não oficial", c["message"])
         self.assertNotIn("med.linkedin", c["message"])
+
+
+class LinkedInVideoTests(unittest.TestCase):
+    """T21: specs oficiais de vídeo do LinkedIn (data/platforms.json) aplicadas por image-check."""
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.dir = tmp.name
+        self.platform = linkedin_platform()
+        self.media = self.platform["media"]
+        self.specs = dict(self.media, platform="linkedin")
+
+    def check(self, data, **kw):
+        path = os.path.join(self.dir, "video.mp4")
+        with open(path, "wb") as fh:
+            fh.write(data)
+        return imagecheck.check_file(path, self.specs, **kw)
+
+    def test_plataformas_json_traz_a_spec_oficial(self):
+        v = self.media["video"]
+        self.assertEqual((v["formats"], v["min_seconds"], v["max_seconds"], v["ideal_seconds"]), (["mp4"], 3, 600, [0, 180]))
+        self.assertEqual((v["min_bytes"], v["max_bytes"]), (75000, 5368709120))
+        self.assertEqual((v["min_width"], v["min_height"], v["max_width"], v["max_height"]), (256, 144, 4096, 2304))
+        self.assertEqual(v["ratio_range"], ["1:2.4", "2.4:1"])
+        self.assertEqual(v["fps_range"], [10, 60])
+        self.assertEqual({e["kb"] for e in v["evidence"]}, {"med.linkedin.video"})
+        plat_ev = [e for e in self.platform["evidence"] if e["field"] == "media.video"]
+        self.assertEqual([e["kb"] for e in plat_ev], ["med.linkedin.video"])
+        self.assertIn("4096×2304", plat_ev[0]["value"])  # a evidência mostra resolução e faixa, não só a duração
+        self.assertIn("1:2,4", plat_ev[0]["value"])
+        self.assertIn("convenção da skill", self.media["image"]["recommended_note"])
+
+    def test_video_4200x400_5fps_2s_reprova_com_tres_erros(self):
+        r = self.check(mp4_bytes(4200, 400, 2.0), asset="video")
+        self.assertEqual((r["width"], r["height"], r["duration_s"]), (4200, 400, 2.0))
+        erros = [c["id"] for c in r["checks"] if c["severity"] == "error"]
+        self.assertGreaterEqual(len(erros), 3, erros)
+        for cid in ("dims.max", "video.duration", "dims.ratio_range"):
+            self.assertIn(cid, erros)
+        self.assertIn("abaixo do mínimo de 3 s", chk(r, "video.duration")["message"])
+        self.assertIn("10,50", chk(r, "dims.ratio_range")["message"])
+        self.assertEqual(chk(r, "video.fps")["severity"], "info")
+        self.assertIn("não foi possível ler o fps", chk(r, "video.fps")["message"])
+        self.assertEqual(r["verdict"], "reprovado")
+        # o fps não vem do mediaparse (só header): se um analisador futuro preencher "fps", a faixa é aplicada
+        info = imagecheck.inspect_file(os.path.join(self.dir, "video.mp4"))
+        info["fps"] = 5
+        self.assertEqual(sevs(imagecheck.evaluate(info, self.specs, "video"))["video.fps"], "error")
+        info["fps"] = 30
+        self.assertEqual(sevs(imagecheck.evaluate(info, self.specs, "video"))["video.fps"], "ok")
+
+    def test_video_dentro_das_specs_e_aprovado(self):
+        r = self.check(mp4_bytes(1920, 1080, 60.0, 5_000_000), asset="video")
+        self.assertEqual((r["verdict"], sevs(r)["video.duration"]), ("aprovado", "ok"))
+        self.assertEqual([c["id"] for c in r["checks"] if c["severity"] in ("error", "warn")], [])
+
+    def test_min_bytes_e_min_seconds(self):
+        r = self.check(mp4_bytes(1920, 1080, 60.0, 50_000), asset="video")
+        self.assertEqual((sevs(r)["video.min_bytes"], r["verdict"]), ("error", "reprovado"))
+        self.assertIn("abaixo do mínimo", chk(r, "video.min_bytes")["message"])
+        r = self.check(mp4_bytes(1920, 1080, 1.0, 5_000_000), asset="video")
+        self.assertEqual((sevs(r)["video.duration"], r["verdict"]), ("error", "reprovado"))
 
 
 if __name__ == "__main__":

@@ -278,20 +278,39 @@ def _check_document(info: dict, block: dict) -> list[dict]:
 def _check_video(info: dict, block: dict) -> list[dict]:
     if info["kind"] not in VIDEO_KINDS:
         return []
-    out, dur, max_s, n = [], info["duration_s"], block.get("max_seconds"), info["bytes"]
+    out, dur, n = [], info["duration_s"], info["bytes"]
+    max_s, min_s = block.get("max_seconds"), block.get("min_seconds")
     lo, hi = block.get("ideal_seconds") or (0, math.inf)
-    if max_s or block.get("ideal_seconds"):
+    if max_s or min_s or block.get("ideal_seconds"):
         if dur is None:
             out.append(_c("video.duration", "info", "não foi possível ler a duração do vídeo",
                           "confira a duração manualmente antes de publicar"))
         elif max_s and dur > max_s:
             out.append(_c("video.duration", "error", f"vídeo com {_num(dur, 1)} s acima do máximo de {max_s} s",
                           f"corte o vídeo para no máximo {max_s} s"))
+        elif min_s and dur < min_s:
+            out.append(_c("video.duration", "error", f"vídeo com {_num(dur, 1)} s abaixo do mínimo de {min_s} s",
+                          f"grave pelo menos {min_s} s: abaixo disso a plataforma recusa o vídeo"))
         else:
             out.append(_flag(not lo <= dur <= hi, "video.duration", "info",
                              f"vídeo com {_num(dur, 1)} s fora da faixa ideal de {lo} a {hi} s",
                              "vídeos mais curtos costumam reter mais a audiência",
                              f"duração de {_num(dur, 1)} s dentro dos limites"))
+    min_b = block.get("min_bytes")
+    if min_b and n < min_b:
+        out.append(_c("video.min_bytes", "error", f"vídeo com {_size(n)} abaixo do mínimo de {_size(min_b)}",
+                      "grave um vídeo um pouco mais longo ou com mais qualidade: abaixo do mínimo a rede recusa o upload"))
+    fps_range = block.get("fps_range")
+    if fps_range:
+        fps_lo, fps_hi, fps = fps_range[0], fps_range[1], info.get("fps")
+        if fps is None:
+            out.append(_c("video.fps", "info", f"não foi possível ler o fps do vídeo (a faixa aceita é {fps_lo} a {fps_hi} fps)",
+                          "confira a taxa de quadros nas propriedades do arquivo antes de publicar"))
+        else:
+            out.append(_flag(not fps_lo <= fps <= fps_hi, "video.fps", "error",
+                             f"vídeo a {_num(float(fps), 1)} fps fora da faixa de {fps_lo} a {fps_hi} fps",
+                             f"reexporte o vídeo entre {fps_lo} e {fps_hi} fps",
+                             f"{_num(float(fps), 1)} fps dentro da faixa de {fps_lo} a {fps_hi} fps"))
     limit = block.get("max_bytes")
     if dur and limit:
         hint = f"reduza o bitrate para no máximo {_num(limit * 8 / dur / 1e6, 1)} Mbps" if n > limit else None
