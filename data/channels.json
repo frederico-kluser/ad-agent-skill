@@ -21,6 +21,62 @@
   "feedback": "Feedback técnico",
   "sales": "Vendas"
  },
+ "scoring_note": "heurística da skill, sem fonte, confiança baixa",
+ "scoring": {
+  "fit_weight": 2.0,
+  "goal_weight": 1.6,
+  "fit_default": 2.5,
+  "fit_missing": 2,
+  "goal_default": 1,
+  "goal_none": 3.0,
+  "goal_top_n": 2,
+  "max_note": 5,
+  "language_penalty": 1.8,
+  "br_geo_bonus": 1.0,
+  "followers": {
+   "high": 5000,
+   "high_bonus": 1.0,
+   "mid": 1000,
+   "mid_bonus": 0.5,
+   "low": 200,
+   "low_penalty": 0.8
+  },
+  "hours": {
+   "high_effort_below": 2,
+   "high_effort_penalty": 1.2,
+   "low_effort_from": 6,
+   "low_effort_bonus": 0.2
+  },
+  "missing_prerequisite_penalty": 3.0,
+  "effort_hours": {
+   "baixo": 1,
+   "medio": 2,
+   "alto": 4
+  },
+  "tiers": {
+   "principal_min": 55,
+   "secundario_min": 45,
+   "opcional_min": 30,
+   "max_principals": 2
+  },
+  "adequacy": {
+   "alta_min": 70,
+   "media_min": 45
+  }
+ },
+ "foundations": [
+  {
+   "id": "docs-site",
+   "name": "Documentação e teste grátis sem fricção",
+   "why": "Guia de início em 5 minutos, exemplos copiáveis, página de preços/limites e teste grátis sem cartão; é o destino de todos os links.",
+   "kb": [
+    "ch.docs.audience-so2026",
+    "ch.audience.so2024-evaluate-tools",
+    "ch.audience.so2026-purchase-influence",
+    "ch.matrix.devtool-saas"
+   ]
+  }
+ ],
  "channels": {
   "github-readme": {
    "name": "GitHub (README, releases, Discussions)",
@@ -76,61 +132,6 @@
    "needs_audience": false,
    "requires_all": [],
    "requires_any": [],
-   "avoid_when": []
-  },
-  "docs-site": {
-   "name": "Documentação e teste grátis sem fricção",
-   "kind": "owned",
-   "platform": null,
-   "languages": [
-    "any"
-   ],
-   "geo": [
-    "global",
-    "BR"
-   ],
-   "fit": {
-    "oss-library": 4,
-    "devtool-saas": 5,
-    "b2b-saas": 3,
-    "b2c-app": 1,
-    "agency-consultancy": 2,
-    "personal-brand": 1
-   },
-   "goal_fit": {
-    "adoption": 5,
-    "stars": 1,
-    "signups": 4,
-    "leads": 1,
-    "hiring": 1,
-    "awareness": 2,
-    "community": 1,
-    "feedback": 1,
-    "sales": 3
-   },
-   "effort_level": "medio",
-   "effort": "Guia de início em 5 minutos, exemplos copiáveis, página de preços/limites e teste grátis sem cartão.",
-   "cadence": "Atualize a cada release.",
-   "launch_order": 1,
-   "window": "Antes do lançamento; é o destino de todos os links.",
-   "pros": [
-    "Documentação técnica é o método nº 1 de aprendizado de devs (58,9%, SO 2026)",
-    "Teste grátis é a forma mais comum de avaliar ferramentas (75%, SO 2024)"
-   ],
-   "risks": [
-    "Só 17,7% dos devs decidem a compra: falta um canal para decisores"
-   ],
-   "kb": [
-    "ch.docs.audience-so2026",
-    "ch.audience.so2024-evaluate-tools",
-    "ch.audience.so2026-purchase-influence",
-    "ch.matrix.devtool-saas"
-   ],
-   "paid": false,
-   "needs_audience": false,
-   "requires_all": [],
-   "requires_any": [],
-   "blueprints": [],
    "avoid_when": []
   },
   "hn-show": {
@@ -210,7 +211,14 @@
    "expect_campaign": "show-hn",
    "paid": false,
    "needs_audience": false,
-   "requires_all": []
+   "requires_all": [],
+   "ask": [
+    {
+     "key": "testable_no_signup",
+     "question": "Dá para experimentar sem cadastro?",
+     "avoid_if": false
+    }
+   ]
   },
   "product-hunt": {
    "name": "Product Hunt (e DevHunt)",
@@ -397,7 +405,14 @@
    ],
    "paid": false,
    "needs_audience": false,
-   "requires_any": []
+   "requires_any": [],
+   "ask": [
+    {
+     "key": "self_hostable",
+     "question": "O projeto é auto-hospedável?",
+     "avoid_if": false
+    }
+   ]
   },
   "reddit-tech-subs": {
    "name": "Reddit — r/webdev, r/programming, r/SideProject, r/LocalLLaMA",
@@ -708,13 +723,12 @@
     "show-hn"
    ],
    "pros": [
-    "Maior alcance de decisores B2B",
-    "No Brasil: alcance potencial de anúncios de ~67% da população 18+ (DataReportal, nov/2026)"
+    "Maior alcance de decisores B2B"
    ],
    "risks": [
     "Alcance por post cresce com a audiência (estimativas de fornecedores: <1 mil seguidores ≈ 150–200 impressões)",
     "Alcance não é cliente (caso documentado: 430 mil impressões → ~400 seguidores)",
-    "Texto com cara de IA (−25% de reações, observacional)"
+    "Texto com cara de IA: ≈24% menos reações (Flypost, observacional)"
    ],
    "avoid_when": [
     "Você só tem uma página de empresa sem perfil pessoal que fale em primeira pessoa"
@@ -725,12 +739,16 @@
     "li.fold.safe-zone-140",
     "exp.linkedin.impressions-per-post-by-followers",
     "exp.linkedin.impression-to-follower-0-1pct",
-    "ch.linkedin-br.ad-reach-2026"
+    "ch.linkedin-br.ad-reach-2026",
+    "ai.flypost-ai-posts-minus24-minus32"
    ],
    "expect_campaign": "linkedin-posts",
    "paid": false,
    "requires_all": [],
-   "requires_any": []
+   "requires_any": [],
+   "br_notes": [
+    "No Brasil: alcance potencial de anúncios de ~67% da população 18+ (DataReportal, nov/2026)"
+   ]
   },
   "x-posts": {
    "name": "X (posts e threads)",
@@ -1068,7 +1086,8 @@
    "requires_all": [],
    "requires_any": [],
    "blueprints": [],
-   "pros": []
+   "pros": [],
+   "min_budget_usd_month": 300
   },
   "reddit-ads": {
    "name": "Reddit Ads",
@@ -1123,7 +1142,8 @@
    "requires_all": [],
    "requires_any": [],
    "blueprints": [],
-   "pros": []
+   "pros": [],
+   "min_budget_usd_month": 3000
   },
   "x-ads": {
    "name": "X Ads",
@@ -1176,7 +1196,8 @@
    "requires_all": [],
    "requires_any": [],
    "blueprints": [],
-   "pros": []
+   "pros": [],
+   "min_budget_usd_month": null
   }
  }
 }
