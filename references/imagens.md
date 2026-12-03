@@ -7,7 +7,7 @@ Regra de ouro: **prefira o ativo real** (print do produto, captura de terminal/c
 - **Risco reputacional documentado:** Brand24 (mai/2026) vê imagens de produto de IA liderando a hostilidade; a pesquisa Sprout (1º tri/2026) mostra rejeição entre a Geração Z; experimentos da Copenhagen Business School mostram queda causal por **rótulo visível de IA**.
 - **Efeito algorítmico não comprovado:** só um fornecedor (SocialNexis, nível D, sem método) relata alcance menor e "quase nenhum" salvamento; a mesma fonte vê gráficos e diagramas gerados como exceção funcional.
 - **Procedência:** o LinkedIn exibe o ícone "CR" em imagem ou vídeo assinado com C2PA/Content Credentials. Modelos da OpenAI incluem C2PA e os do Gemini usam marca d'água SynthID. Não remova metadados para esconder a origem; divulgue o uso de IA quando for relevante.
-- A trava da skill é prudência de produto, não um achado empírico definitivo (`--allow-photoreal` a ignora, não recomendado).
+- A trava da skill é prudência de produto, não um achado empírico definitivo. `ad.py image-prompt` e `ad.py generate` **bloqueiam** (exit 2) pedidos de foto de pessoa/equipe/retrato, "foto minha/de", imagem realista, `photo of`, `cinematic`/`DSLR` e banco de imagens; `--allow-photoreal` é o único bypass (não recomendado).
 
 ## 2. Árvore de decisão
 
@@ -38,7 +38,7 @@ Regra de ouro: **prefira o ativo real** (print do produto, captura de terminal/c
 
 ## 5. Prompt de imagem (IA)
 
-`ad.py image-prompt --type <diagram|code-card|cover|carousel-slide|stat-card> --platform <rede> --title "…" --text "rótulo 1" --text "rótulo 2" --palette "#0B1220,#2F6BFF,#8AA4FF,#F5F7FA" --style dark|light --model-family gemini|gpt-image|flux|recraft|generic`
+`ad.py image-prompt --type <diagram|code-card|cover|carousel-slide|stat-card> --platform <rede> --title "…" --text "rótulo 1" --text "rótulo 2" --palette "#0B1220,#2F6BFF,#8AA4FF,#F5F7FA" --style dark|light --model-family gemini|gpt-image|flux|recraft|seedream|generic`
 
 A estrutura vem das orientações da OpenAI, do Google e da BFL: tipo da peça e assunto; **texto exato entre aspas**, uma vez, com posição e tipografia; paleta (hex); composição com margens e espaço livre; proporção; exclusões. Diferenças por família:
 
@@ -46,6 +46,7 @@ A estrutura vem das orientações da OpenAI, do Google e da BFL: tipo da peça e
 - **gemini:** enquadramento **positivo** ("rua vazia", não "sem carros"); descreva a fonte de forma descritiva; todas as imagens levam SynthID.
 - **flux:** sem prompt negativo; cores por hex associadas a objetos; modelos menores ainda erram texto.
 - **recraft:** modelos vetoriais devolvem SVG (base64 de UTF-8).
+- **seedream (ByteDance):** tratado como "só positivo" por prudência (não verificado); o teste do OpenRouter devolveu 2048×2048, então redimensione para o `size_px` da rede.
 
 Texto dentro de imagem melhorou mas **não é garantido** (teste do OpenRouter, 18/09/2026, 1 prompt, 6 modelos: 5 acertaram; um escreveu "SINGLE ORISION"). Revise letra por letra e, quando o texto for essencial, sobreponha-o com uma ferramenta determinística (Excalidraw, Figma, Canva).
 

@@ -182,6 +182,18 @@
     "recraft/recraft-v4.1-vector",
     "recraft/recraft-v4.1"
    ]
+  },
+  "seedream": {
+   "negative": "positive-only",
+   "negative_note": "Não verificado: tratado como 'só positivo' por prudência, como o recraft; descreva o que quer, não o que evitar.",
+   "tips": [
+    "ByteDance Seedream 4.5: o fornecedor diz ter melhorado o 'small-text rendering'; não é teste independente, então revise cada letra.",
+    "No teste do OpenRouter (18/09/2026) o Seedream 5.0 devolveu 2048x2048: redimensione para o size_px da rede depois de gerar.",
+    "Confirme o slug no catálogo vivo com `ad.py generate --list-models` (o slug confirmado foi bytedance-seed/seedream-4.5)."
+   ],
+   "openrouter_models": [
+    "bytedance-seed/seedream-4.5"
+   ]
   }
  },
  "post_generation_checklist": [
@@ -204,8 +216,12 @@
  ],
  "photoreal_guard": {
   "patterns": [
-   "fotorrealis\\w+|photo-?realis\\w+|hiper-?realis\\w+|hyper-?realis\\w+|realistic photo|foto realista|stock photo|banco de imagens",
-   "headshot|portrait of (?:a|an)\\b|retrato de",
+   "fotorrealis\\w+|photo-?realis\\w+|hiper-?realis\\w+|hyper-?realis\\w+|realistic (?:photo|image)|fotos? realistas?|(?:imagem|imagens) realistas?|stock (?:photo|image)s?|bancos? de (?:imagem|imagens)|(?:imagem|imagens) de banco",
+   "\\bheadshots?\\b|\\bportraits?\\b|\\bretratos?\\b|\\bselfies?\\b|\\bavatares?\\b",
+   "\\bpessoas?\\b|\\bequipes?\\b|\\bteams?\\b|\\bpersons?\\b|\\bpeople\\b|\\bwom[ae]n\\b|\\bmen\\b|\\bman\\b|\\bboys?\\b|\\bgirls?\\b|\\bkids?\\b|\\bchild(?:ren)?\\b",
+   "\\bhomens?\\b|\\bmulheres?\\b|\\bmenin[oa]s?\\b|\\bgarot[oa]s?\\b|\\bsenhor(?:a|es|as)?\\b|\\brapa(?:z|zes)\\b|\\bmocas?\\b|\\bjovens?\\b|\\badult[oa]s?\\b|\\bcriancas?\\b|\\bcasais?\\b",
+   "\\bfotos? (?:minhas?|meus?|de|do|da|dos|das)\\b|\\b(?:photo|photograph|picture) of\\b",
+   "\\bdslr\\b|\\bcinematic\\b|\\bcinematografic\\w*",
    "\\b(?:a|an|one) (?:man|woman|person|developer|programmer|engineer|coder|hacker)\\b[^.]{0,30}(?:sitting|working|typing|coding|at (?:a )?desk)",
    "\\b(?:robot|android|cyborg)\\b[^.]{0,20}(?:coding|programming|typing|working)",
    "hacker in (?:a )?hood(?:ie|y)",

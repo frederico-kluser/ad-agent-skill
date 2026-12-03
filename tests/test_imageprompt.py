@@ -7,7 +7,7 @@ import re
 import sys
 import tempfile
 import unittest
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 from types import SimpleNamespace
 from unittest import mock
@@ -20,7 +20,26 @@ from adlib.errors import AdError  # noqa: E402
 
 FAKEKEY = "sk-or-" + "v1-" + "0123456789abcdef" * 2
 TYPES = ("diagram", "code-card", "cover", "carousel-slide", "stat-card")
-FAMILIES = ("generic", "gpt-image", "gemini", "flux", "recraft")
+# Pedidos que a trava DEVE bloquear (T23): pessoas/produto/cena fotorrealistas, em PT e EN.
+PHOTOREAL_BLOCKED = (
+    "foto minha para o post de apresentação, mulher de 38 anos, sorrindo",
+    "gere uma foto minha com IA",
+    "foto de uma equipe feliz de banco de imagem",
+    "uma equipe feliz de 5 pessoas sorrindo em um escritório moderno",
+    "imagem realista de uma pessoa programando",
+    "photo of a happy team",
+    "a cinematic shot of a developer … DSLR",
+)
+# Pedidos que a trava DEVE deixar passar (T23): cards, diagramas, capas e gráficos estilizados.
+PHOTOREAL_ALLOWED = (
+    "flat vector card with the text p99 caiu 58% on a navy background",
+    "diagrama de arquitetura com setas e caixas",
+    "capa tipográfica com o título do post",
+    "gráfico de barras minimalista",
+    "card com o número 1,8 s",
+    "ilustração isométrica de servidores",
+)
+FAMILIES = ("generic", "gpt-image", "gemini", "flux", "recraft", "seedream")
 
 
 class PromptTests(unittest.TestCase):
@@ -68,17 +87,42 @@ class PromptTests(unittest.TestCase):
 
 class PhotorealGuardTests(unittest.TestCase):
     def test_detects_photorealistic_requests(self):
-        for text in ("photorealistic portrait of a developer at a desk", "uma foto realista do fundador", "stock photo of a team", "a programmer sitting at a futuristic office",
-                     "hacker in a hoodie typing", "glowing AI brain", "product shot of the app"):
+        for text in PHOTOREAL_BLOCKED + ("photorealistic portrait of a developer at a desk", "uma foto realista do fundador", "stock photo of a team",
+                                         "a programmer sitting at a futuristic office", "hacker in a hoodie typing", "glowing AI brain", "product shot of the app"):
             self.assertTrue(imageprompt.photoreal_hits(text), text)
 
     def test_does_not_fire_on_flat_design_prompts(self):
-        for text in ('flat vector card with the text "p99 caiu 58%" on a navy background', "diagrama de arquitetura com setas e caixas", "capa tipográfica com o título do post"):
+        for text in PHOTOREAL_ALLOWED + ('flat vector card with the text "p99 caiu 58%" on a navy background',):
             self.assertEqual(imageprompt.photoreal_hits(text), [], text)
 
-    def test_warning_is_attached_to_the_prompt(self):
-        r = imageprompt.build_prompt("cover", "x", "a programmer sitting at a futuristic office, photorealistic", ["p99"], None, "dark", "generic")
-        self.assertTrue(any("fotorrealista" in w.lower() or "fotorrealistas" in w.lower() for w in r["warnings"]))
+    def test_build_prompt_blocks_photoreal_requests_before_building_anything(self):
+        """T23: o pedido bloqueado não pode virar headline/alt — build_prompt levanta antes de montar o prompt."""
+        with self.assertRaises(AdError) as cm:
+            imageprompt.build_prompt("cover", "x", PHOTOREAL_BLOCKED[0], ["p99"], None, "dark", "generic")
+        self.assertIn("--allow-photoreal", cm.exception.hint)
+        self.assertIn("fotorrealista", cm.exception.message)
+
+    def test_allow_photoreal_is_the_only_bypass_and_still_warns(self):
+        r = imageprompt.build_prompt("cover", "x", "a programmer sitting at a futuristic office, photorealistic", ["p99"], None, "dark", "generic",
+                                     allow_photoreal=True)
+        self.assertTrue(any("--allow-photoreal" in w and "fotorrealista" in w for w in r["warnings"]))
+
+    def test_run_cli_blocks_without_the_flag_and_reads_the_flag_with_getattr(self):
+        base = dict(type="cover", platform="x", title="foto minha para o post de apresentação", text=["p99"], palette=None,
+                    style="dark", model_family="generic", json=True)
+        with self.assertRaises(AdError):
+            imageprompt.run_cli(SimpleNamespace(**base))
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            self.assertEqual(imageprompt.run_cli(SimpleNamespace(**base, allow_photoreal=True)), 0)
+        r = json.loads(buf.getvalue())
+        self.assertIn("foto minha", r["prompt"])
+        self.assertTrue(any("--allow-photoreal" in w for w in r["warnings"]))
+
+    def test_seedream_family_is_implemented(self):
+        r = imageprompt.build_prompt("cover", "x", "Latência p99", ["p99 caiu 58%"], None, "dark", "seedream")
+        self.assertEqual(r["model_family"], "seedream")
+        self.assertEqual(r["negative_mode"], "positive-only")
 
 
 class CaptureTests(unittest.TestCase):
@@ -149,6 +193,13 @@ class GenerateTests(unittest.TestCase):
             buf = io.StringIO()
             with redirect_stdout(buf):
                 self.assertEqual(imageprompt.run_generate_cli(self.ns(prompt="photorealistic portrait of a developer at a desk", allow_photoreal=True)), 0)
+
+    def test_every_blocked_request_is_refused_by_generate(self):
+        for prompt in PHOTOREAL_BLOCKED:
+            with self.subTest(prompt=prompt), mock.patch.object(openrouter, "load_api_key", return_value=(None, "ausente")):
+                with self.assertRaises(AdError) as cm:
+                    imageprompt.run_generate_cli(self.ns(prompt=prompt))
+                self.assertIn("--allow-photoreal", cm.exception.hint)
 
     def test_empty_prompt(self):
         with self.assertRaises(AdError):
@@ -260,6 +311,16 @@ class CliSurfaceTests(unittest.TestCase):
         code, out = self.run_cli(["image-prompt", "--type", "cover", "--platform", "linkedin", "--title", "t", "--text", "a", "--json"])
         self.assertEqual(code, 0)
         self.assertIsNone(re.search(r"sk-or-v1-[0-9a-f]{16,}", out))
+
+    def test_image_prompt_cli_exits_2_and_emits_nothing_for_photoreal(self):
+        err = io.StringIO()
+        buf = io.StringIO()
+        with redirect_stdout(buf), redirect_stderr(err):
+            code = cli.main(["image-prompt", "--type", "cover", "--platform", "x", "--title", "foto de uma equipe feliz de banco de imagem"])
+        self.assertEqual(code, 2)
+        self.assertEqual(buf.getvalue(), "")
+        self.assertIn("Erro:", err.getvalue())
+        self.assertIn("--allow-photoreal", err.getvalue())
 
 
 if __name__ == "__main__":

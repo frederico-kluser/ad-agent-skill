@@ -61,7 +61,8 @@ def _palette_desc(palette: str | None, style: str) -> tuple[str, str]:
     return cfg["default_palette_desc"], ""
 
 
-def build_prompt(asset: str, platform: str, title: str | None, texts: list[str] | None, palette: str | None, style: str, family: str) -> dict:
+def build_prompt(asset: str, platform: str, title: str | None, texts: list[str] | None, palette: str | None, style: str, family: str,
+                 allow_photoreal: bool = False) -> dict:
     data = kb.load(ASSETS)
     types = data["asset_types"]
     if asset not in types:
@@ -74,15 +75,18 @@ def build_prompt(asset: str, platform: str, title: str | None, texts: list[str] 
     ratio = _ratio_for(platform)
     texts = [t.strip() for t in (texts or []) if t and t.strip()]
     warnings: list[str] = []
+    hits = photoreal_hits(title, " ".join(texts))
+    if hits:
+        detail = "o prompt pede imagem fotorrealista (" + ", ".join(sorted(set(hits))[:3]) + "). " + _guard_message()
+        if not allow_photoreal:
+            raise AdError(detail, hint="use ad.py capture person-photo|product-screenshot para o ativo real, ou reescreva como card/diagrama estilizado; --allow-photoreal ignora a trava (não recomendado)")
+        warnings.append("pedido fotorrealista aceito por --allow-photoreal (" + ", ".join(sorted(set(hits))[:3]) + "): " + _guard_message())
     limits = data["text_limits"]
     if len(texts) > limits["max_items"]:
         warnings.append(f"mais de {limits['max_items']} textos na imagem: modelos erram ortografia/posição com muito texto; mande os rótulos reais para uma ferramenta determinística (Excalidraw/Figma/Canva).")
     for t in texts:
         if len(t.split()) > limits["max_words_each"]:
             warnings.append(f"o texto '{t[:40]}…' passa de {limits['max_words_each']} palavras; frases longas costumam sair com erro.")
-    hits = photoreal_hits(title, " ".join(texts))
-    if hits:
-        warnings.append("pedido soa fotorrealista (" + ", ".join(sorted(set(hits))[:3]) + "): " + _guard_message())
     palette_desc, _bg = _palette_desc(palette, style)
     style_cfg = data["styles"][style]
     quoted = "; ".join(f'"{t}"' for t in texts) if texts else "(a text-free image with clear negative space reserved for an overlay)"
@@ -159,7 +163,8 @@ def render_prompt(r: dict) -> str:
 def run_cli(a: Any) -> int:
     from .cli import emit
 
-    r = build_prompt(a.type, a.platform, a.title, a.text, a.palette, a.style, a.model_family)
+    r = build_prompt(a.type, a.platform, a.title, a.text, a.palette, a.style, a.model_family,
+                     allow_photoreal=getattr(a, "allow_photoreal", False))
     emit(r, a.json, render_prompt)
     return 0
 
