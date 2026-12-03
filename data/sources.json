@@ -3169,7 +3169,7 @@
    "year": "s.d.",
    "venue": "GitHub",
    "type": "documentacao",
-   "tier": "B",
+   "tier": "A",
    "read": "trechos",
    "accessed": "2026-12-03"
   },
@@ -3777,7 +3777,7 @@
    "year": "2026",
    "venue": "Lexicon Garden (indexado em 18/02/2026)",
    "type": "documentacao",
-   "tier": "B",
+   "tier": "A",
    "read": "trechos",
    "accessed": "2026-12-03"
   },
@@ -4810,7 +4810,7 @@
    "year": "s.d.",
    "venue": "mornaaman.com (página acadêmica do autor)",
    "type": "oficial",
-   "tier": "B",
+   "tier": "A",
    "read": "trechos",
    "accessed": "2026-12-03"
   },
@@ -5241,7 +5241,7 @@
    "year": "2026",
    "venue": "OpenRouter (página ao vivo; data indexada 2026-11-05)",
    "type": "oficial",
-   "tier": "B",
+   "tier": "A",
    "read": "trechos",
    "accessed": "2026-12-03"
   },
@@ -5253,7 +5253,7 @@
    "year": "2026",
    "venue": "OpenRouter (página ao vivo; data indexada 2026-08-21)",
    "type": "oficial",
-   "tier": "B",
+   "tier": "A",
    "read": "trechos",
    "accessed": "2026-12-03"
   },
@@ -5265,7 +5265,7 @@
    "year": "2026",
    "venue": "OpenRouter (página ao vivo; data indexada 2026-11-05)",
    "type": "oficial",
-   "tier": "B",
+   "tier": "A",
    "read": "trechos",
    "accessed": "2026-12-03"
   },
@@ -5277,7 +5277,7 @@
    "year": "2026",
    "venue": "OpenRouter (página de provedor; 2026-10-01; só trecho de busca)",
    "type": "oficial",
-   "tier": "C",
+   "tier": "A",
    "read": "trechos",
    "accessed": "2026-12-03"
   },
@@ -5337,7 +5337,7 @@
    "year": "2026",
    "venue": "OpenRouter (página do modelo; só trecho de busca)",
    "type": "oficial",
-   "tier": "C",
+   "tier": "A",
    "read": "trechos",
    "accessed": "2026-12-03"
   },
@@ -5349,7 +5349,7 @@
    "year": "2026",
    "venue": "OpenRouter (ranking por requests; 2026-11-10; só trecho de busca)",
    "type": "oficial",
-   "tier": "B",
+   "tier": "A",
    "read": "trechos",
    "accessed": "2026-12-03"
   },
@@ -5771,7 +5771,7 @@
    "year": "s.d.",
    "venue": "PagerDuty Postmortem Documentation",
    "type": "documentacao",
-   "tier": "B",
+   "tier": "A",
    "read": "trechos",
    "accessed": "2026-12-03"
   },
@@ -6058,7 +6058,7 @@
    "year": "s/d",
    "venue": "Reddit (r/brdev)",
    "type": "forum",
-   "tier": "D",
+   "tier": "A",
    "read": "integral",
    "accessed": "2026-12-03"
   },
@@ -6070,7 +6070,7 @@
    "year": "s/d",
    "venue": "Reddit (r/brdev)",
    "type": "forum",
-   "tier": "D",
+   "tier": "A",
    "read": "integral",
    "accessed": "2026-12-03"
   },
@@ -6202,7 +6202,7 @@
    "year": "2026",
    "venue": "Reddit",
    "type": "oficial",
-   "tier": "B",
+   "tier": "A",
    "read": "integral",
    "accessed": "2026-12-03"
   },
@@ -6214,7 +6214,7 @@
    "year": "2026",
    "venue": "Reddit",
    "type": "oficial",
-   "tier": "B",
+   "tier": "A",
    "read": "integral",
    "accessed": "2026-12-03"
   },
@@ -6429,7 +6429,7 @@
    "year": "2026",
    "venue": "site do fornecedor",
    "type": "oficial",
-   "tier": "B",
+   "tier": "A",
    "read": "trechos",
    "accessed": "2026-12-03"
   },
@@ -7036,7 +7036,7 @@
    "year": "2026",
    "venue": "Buffer Help Center",
    "type": "documentacao",
-   "tier": "B",
+   "tier": "A",
    "read": "trechos",
    "accessed": "2026-12-03"
   },
@@ -8161,6 +8161,18 @@
    "type": "documentacao",
    "tier": "A",
    "read": "integral",
+   "accessed": "2026-12-03"
+  },
+  "help-openai-com-en-articles-12627856-publishers-and-developers-faq": {
+   "slug": "help-openai-com-en-articles-12627856-publishers-and-developers-faq",
+   "url": "https://help.openai.com/en/articles/12627856-publishers-and-developers-faq",
+   "title": "Publishers and Developers - FAQ (utm_source=chatgpt.com em URLs de referência)",
+   "authors": "OpenAI",
+   "year": "2026",
+   "venue": "OpenAI Help Center",
+   "type": "oficial",
+   "tier": "A",
+   "read": "trechos",
    "accessed": "2026-12-03"
   }
  }

@@ -21,6 +21,7 @@ from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
+import check_skill  # noqa: E402
 from adlib import imagecheck, kb, lint, openrouter  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -286,14 +287,15 @@ class KbItemTests(unittest.TestCase):
         bad = [(it["id"], it["confidence"]) for it in kb_items() if it["manual_verdict"] == "nao-verificavel" and it["confidence"] in ("alta", "moderada")]
         self.assertFalse(bad, summary(bad))
 
-    def _single_tier_d_violations(self) -> list[str]:
+    def _all_tier_d_violations(self) -> list[str]:
         srcs = data("sources")["sources"]
         return [it["id"] for it in kb_items()
-                if len(it["sources"]) == 1 and srcs.get(it["sources"][0], {}).get("tier") == "D" and it["confidence"] in ("alta", "moderada")]
+                if it["sources"] and all(srcs.get(s, {}).get("tier") == "D" for s in it["sources"])
+                and it["confidence"] in ("alta", "moderada")]
 
-    def test_single_tier_d_source_means_low_confidence(self):
-        """AGENTS.md: fonte única de nível D = `baixa` ou `muito-baixa`."""
-        new = sorted(self._single_tier_d_violations())
+    def test_all_tier_d_sources_mean_low_confidence(self):
+        """AGENTS.md: qualquer conjunto de fontes só de nível D = `baixa` ou `muito-baixa`."""
+        new = sorted(self._all_tier_d_violations())
         self.assertFalse(new, summary(new))
 
 
@@ -309,6 +311,47 @@ class KbItemTests(unittest.TestCase):
             with self.subTest(item=it["id"]):
                 achados = [r["id"] for r in kb.search(it["title"], limit=20)]
                 self.assertIn(it["id"], achados)
+
+
+class EvidenceInvariantTests(unittest.TestCase):
+    """T51: cada invariante de evidência com um item sintético que falha sem a validação do check_skill."""
+
+    BASE = {"id": "sintetico", "type": "opiniao", "confidence": "moderada", "manual_verdict": "parcial"}
+
+    def errors(self, *, tiers, **item):
+        sources = {f"fonte-{i}": {"tier": tier} for i, tier in enumerate(tiers)}
+        base = dict(self.BASE, sources=list(sources), **item)
+        return check_skill.evidence_errors([base], sources)
+
+    def test_all_tier_d_sources_require_low_confidence(self):
+        errors = self.errors(tiers=["D", "D"])
+        self.assertEqual(len(errors), 1, errors)
+        self.assertIn("todas as fontes são de nível D", errors[0])
+        self.assertEqual(self.errors(tiers=["D", "D"], confidence="baixa"), [])
+
+    def test_official_or_open_source_type_requires_tier_a_source(self):
+        for kind in ("oficial", "codigo-aberto"):
+            with self.subTest(type=kind):
+                errors = self.errors(tiers=["B", "C"], type=kind)
+                self.assertEqual(len(errors), 1, errors)
+                self.assertIn("exige ao menos uma fonte de nível A", errors[0])
+                self.assertEqual(self.errors(tiers=["B", "A"], type=kind), [])
+
+    def test_high_confidence_requires_a_or_b_tier_source(self):
+        errors = self.errors(tiers=["C", "D"], confidence="alta")
+        self.assertEqual(len(errors), 1, errors)
+        self.assertIn("confiança alta exige", errors[0])
+        self.assertEqual(self.errors(tiers=["C", "B"], confidence="alta"), [])
+
+    def test_item_without_sources_requires_nao_verificavel_and_low_confidence(self):
+        errors = self.errors(tiers=[], manual_verdict="parcial", confidence="moderada")
+        self.assertEqual(len(errors), 1, errors)
+        self.assertIn("item sem fonte", errors[0])
+        self.assertEqual(self.errors(tiers=[], manual_verdict="nao-verificavel", confidence="baixa"), [])
+
+    def test_the_real_data_has_no_evidence_violations(self):
+        errors = check_skill.evidence_errors(kb_items(), data("sources")["sources"])
+        self.assertEqual(errors, [])
 
 
 class KbSearchSupersessionTests(unittest.TestCase):

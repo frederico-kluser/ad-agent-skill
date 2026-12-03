@@ -70,8 +70,8 @@
    "claim": "O manual cobre só a construção do post (distribuição, dobra e ganchos, seis blueprints, hashtags e links, anti-IA, imagens). Esta skill acrescenta canais por tipo de empresa (inclui Brasil), expectativas honestas, mídia paga, prompts de imagem, capturas reais, compliance e um validador de texto.",
    "value": "manual + canais + expectativas + imagens + compliance",
    "type": "pratica",
-   "confidence": "alta",
-   "caveat": "Descrição de escopo, sem afirmação factual externa.",
+   "confidence": "baixa",
+   "caveat": "Descrição de escopo do manual; sem fonte externa e sem afirmação factual verificável.",
    "sources": [],
    "verified_on": "2026-12-03",
    "volatility": "low",
@@ -82,7 +82,7 @@
     "L004",
     "L010"
    ],
-   "manual_verdict": "contexto",
+   "manual_verdict": "nao-verificavel",
    "q": "lead",
    "verification_level": "trechos",
    "supersedes": [],
@@ -124,8 +124,8 @@
    "claim": "Checklist do manual (1): ideia central, número medido ou conflito técnico completo antes do 'ver mais' (~140 caracteres), sem linha em branco vazia no topo. Automatizado por fold.hook_cut/fold.blank_line.",
    "value": "",
    "type": "pratica",
-   "confidence": "moderada",
-   "caveat": "Item do checklist de 10 pontos do manual; a pesquisa corrigiu números e limiares (ad.py checklist).",
+   "confidence": "baixa",
+   "caveat": "Checklist do manual sem fonte externa lida; a pesquisa corrigiu números e limiares (ad.py checklist).",
    "sources": [],
    "verified_on": "2026-12-03",
    "volatility": "low",
@@ -135,7 +135,7 @@
    "manual_lines": [
     "L177"
    ],
-   "manual_verdict": "parcial",
+   "manual_verdict": "nao-verificavel",
    "q": "lead",
    "rule_use": "fold.hook_cut",
    "verification_level": "trechos",
@@ -150,8 +150,8 @@
    "claim": "Checklist do manual (2): se ninguém clicar no link, o post ainda deve entregar arquitetura, métrica, código ou lição digna de guardar. Julgamento do autor/agente; não automatizável.",
    "value": "",
    "type": "pratica",
-   "confidence": "alta",
-   "caveat": "Item do checklist de 10 pontos do manual; a pesquisa corrigiu números e limiares (ad.py checklist).",
+   "confidence": "baixa",
+   "caveat": "Checklist do manual sem fonte externa lida; a pesquisa corrigiu números e limiares (ad.py checklist).",
    "sources": [],
    "verified_on": "2026-12-03",
    "volatility": "low",
@@ -161,7 +161,7 @@
    "manual_lines": [
     "L178"
    ],
-   "manual_verdict": "contexto",
+   "manual_verdict": "nao-verificavel",
    "q": "lead",
    "verification_level": "trechos",
    "supersedes": [],
@@ -175,8 +175,8 @@
    "claim": "Checklist do manual (3): eliminar paralelismo negativo, fecho dramático, aforismo vago, arranque encenado e espantalho. Automatizado por ai.negative_parallelism, ai.dramatic_closer, ai.aphorism, ai.staged_opener e ai.strawman.",
    "value": "",
    "type": "pratica",
-   "confidence": "moderada",
-   "caveat": "Item do checklist de 10 pontos do manual; a pesquisa corrigiu números e limiares (ad.py checklist).",
+   "confidence": "baixa",
+   "caveat": "Checklist do manual sem fonte externa lida; a pesquisa corrigiu números e limiares (ad.py checklist).",
    "sources": [],
    "verified_on": "2026-12-03",
    "volatility": "low",
@@ -186,7 +186,7 @@
    "manual_lines": [
     "L179"
    ],
-   "manual_verdict": "confirmada",
+   "manual_verdict": "nao-verificavel",
    "q": "lead",
    "rule_use": "ai.negative_parallelism",
    "verification_level": "trechos",
@@ -201,8 +201,8 @@
    "claim": "Checklist do manual (4): remover chavões e alternar frases curtas e longas. Automatizado como INDÍCIO (lex.blacklist, lex.cluster) e pista (style.burstiness); o léxico muda por geração de modelo.",
    "value": "",
    "type": "pratica",
-   "confidence": "moderada",
-   "caveat": "Item do checklist de 10 pontos do manual; a pesquisa corrigiu números e limiares (ad.py checklist).",
+   "confidence": "baixa",
+   "caveat": "Checklist do manual sem fonte externa lida; a pesquisa corrigiu números e limiares (ad.py checklist).",
    "sources": [],
    "verified_on": "2026-12-03",
    "volatility": "low",
@@ -212,7 +212,7 @@
    "manual_lines": [
     "L180"
    ],
-   "manual_verdict": "parcial",
+   "manual_verdict": "nao-verificavel",
    "q": "lead",
    "rule_use": "lex.blacklist",
    "verification_level": "trechos",
@@ -227,8 +227,8 @@
    "claim": "Checklist do manual (5): ao menos um detalhe que só quem executou teria. A skill detecta números, versões, código e erros (proof.first_hand); a veracidade é do autor.",
    "value": "",
    "type": "pratica",
-   "confidence": "moderada",
-   "caveat": "Item do checklist de 10 pontos do manual; a pesquisa corrigiu números e limiares (ad.py checklist).",
+   "confidence": "baixa",
+   "caveat": "Checklist do manual sem fonte externa lida; a pesquisa corrigiu números e limiares (ad.py checklist).",
    "sources": [],
    "verified_on": "2026-12-03",
    "volatility": "low",
@@ -238,7 +238,7 @@
    "manual_lines": [
     "L181"
    ],
-   "manual_verdict": "parcial",
+   "manual_verdict": "nao-verificavel",
    "q": "lead",
    "rule_use": "proof.first_hand",
    "verification_level": "trechos",
@@ -253,8 +253,8 @@
    "claim": "Checklist do manual (6): cortar ~30% de palavras, evitar negrito Unicode em palavras-chave e remover listas de emojis e Markdown residual. Automatizado por format.* e unicode.bold; o '~30%' é regra de bolso sem estudo.",
    "value": "",
    "type": "pratica",
-   "confidence": "moderada",
-   "caveat": "Item do checklist de 10 pontos do manual; a pesquisa corrigiu números e limiares (ad.py checklist).",
+   "confidence": "baixa",
+   "caveat": "Checklist do manual sem fonte externa lida; a pesquisa corrigiu números e limiares (ad.py checklist).",
    "sources": [],
    "verified_on": "2026-12-03",
    "volatility": "low",
@@ -264,7 +264,7 @@
    "manual_lines": [
     "L182"
    ],
-   "manual_verdict": "parcial",
+   "manual_verdict": "nao-verificavel",
    "q": "lead",
    "rule_use": "unicode.bold",
    "verification_level": "trechos",
@@ -279,8 +279,8 @@
    "claim": "Checklist do manual (7): hashtags e links por rede. Automatizado por hashtags.count, links.body e cta.engagement_bait; os limiares foram corrigidos pela pesquisa (veja os itens de cada plataforma).",
    "value": "",
    "type": "pratica",
-   "confidence": "moderada",
-   "caveat": "Item do checklist de 10 pontos do manual; a pesquisa corrigiu números e limiares (ad.py checklist).",
+   "confidence": "baixa",
+   "caveat": "Checklist do manual sem fonte externa lida; a pesquisa corrigiu números e limiares (ad.py checklist).",
    "sources": [],
    "verified_on": "2026-12-03",
    "volatility": "low",
@@ -290,7 +290,7 @@
    "manual_lines": [
     "L183"
    ],
-   "manual_verdict": "parcial",
+   "manual_verdict": "nao-verificavel",
    "q": "lead",
    "rule_use": "hashtags.count",
    "verification_level": "trechos",
@@ -305,8 +305,8 @@
    "claim": "Checklist do manual (8): imagem técnica ou real, legível no celular e sem segredos ou dados de clientes. A skill detecta segredos no TEXTO (secrets.leak) e orienta capturas (ad.py capture); a revisão da imagem é visual.",
    "value": "",
    "type": "pratica",
-   "confidence": "moderada",
-   "caveat": "Item do checklist de 10 pontos do manual; a pesquisa corrigiu números e limiares (ad.py checklist).",
+   "confidence": "baixa",
+   "caveat": "Checklist do manual sem fonte externa lida; a pesquisa corrigiu números e limiares (ad.py checklist).",
    "sources": [],
    "verified_on": "2026-12-03",
    "volatility": "low",
@@ -316,7 +316,7 @@
    "manual_lines": [
     "L184"
    ],
-   "manual_verdict": "parcial",
+   "manual_verdict": "nao-verificavel",
    "q": "lead",
    "rule_use": "secrets.leak",
    "verification_level": "trechos",
@@ -331,8 +331,8 @@
    "claim": "Checklist do manual (9): proporção, peso e alt text por rede. Automatizado por ad.py image-check e lint --kind alt com as specs de data/platforms.json.",
    "value": "",
    "type": "pratica",
-   "confidence": "moderada",
-   "caveat": "Item do checklist de 10 pontos do manual; a pesquisa corrigiu números e limiares (ad.py checklist).",
+   "confidence": "baixa",
+   "caveat": "Checklist do manual sem fonte externa lida; a pesquisa corrigiu números e limiares (ad.py checklist).",
    "sources": [],
    "verified_on": "2026-12-03",
    "volatility": "low",
@@ -342,7 +342,7 @@
    "manual_lines": [
     "L185"
    ],
-   "manual_verdict": "confirmada",
+   "manual_verdict": "nao-verificavel",
    "q": "lead",
    "rule_use": "image-check",
    "verification_level": "trechos",
@@ -357,8 +357,8 @@
    "claim": "Checklist do manual (10): comentário inicial pronto e tempo para responder aos primeiros comentários. Prática recomendada; a janela de 30–90 min do LinkedIn é estimativa de fornecedor.",
    "value": "",
    "type": "pratica",
-   "confidence": "moderada",
-   "caveat": "Item do checklist de 10 pontos do manual; a pesquisa corrigiu números e limiares (ad.py checklist).",
+   "confidence": "baixa",
+   "caveat": "Checklist do manual sem fonte externa lida; a pesquisa corrigiu números e limiares (ad.py checklist).",
    "sources": [],
    "verified_on": "2026-12-03",
    "volatility": "low",
@@ -368,7 +368,7 @@
    "manual_lines": [
     "L186"
    ],
-   "manual_verdict": "parcial",
+   "manual_verdict": "nao-verificavel",
    "q": "lead",
    "verification_level": "trechos",
    "supersedes": [],
@@ -382,8 +382,8 @@
    "claim": "O manual manda rodar 10 pontos como lint nos dois minutos antes da publicação e corrigir qualquer falha antes de enviar. Na skill: ad.py lint + ad.py checklist.",
    "value": "2 minutos / 10 pontos",
    "type": "pratica",
-   "confidence": "alta",
-   "caveat": "",
+   "confidence": "baixa",
+   "caveat": "Checklist do manual, sem fonte externa lida; a contagem de 10 pontos é do manual.",
    "sources": [],
    "verified_on": "2026-12-03",
    "volatility": "low",
@@ -393,7 +393,7 @@
    "manual_lines": [
     "L175"
    ],
-   "manual_verdict": "contexto",
+   "manual_verdict": "nao-verificavel",
    "q": "lead",
    "rule_use": "lint",
    "verification_level": "trechos",
@@ -725,9 +725,9 @@
    "title": "Paper do 360Brew: 150B parâmetros, pesquisa pré-produção (jan/2025)",
    "claim": "O paper do 360Brew V1.0 (arXiv 2501.16450; 1ª submissão em 27/01/2025) descreve um modelo 'research pre-production' de 150B parâmetros, decoder-only, treinado e ajustado com dados e tarefas do LinkedIn.",
    "value": "150B parâmetros; 27/01/2025",
-   "type": "oficial",
+   "type": "estudo-controlado",
    "confidence": "moderada",
-   "caveat": "Paper retirado do arXiv (4 versões, de 27/01 a 23/08/2025, 'withdrawn', segundo a Siela); resumo legível, PDF/HTML do arxiv.org deram 404. É pesquisa, não o feed em produção.",
+   "caveat": "Paper retirado do arXiv (4 versões, de 27/01 a 23/08/2025, 'withdrawn', segundo a Siela); resumo legível, PDF/HTML do arxiv.org deram 404. É pesquisa, não o feed em produção. Tipo: preprint (arXiv), não documentação oficial.",
    "sources": [
     "arxiv-org-abs-2501-16450",
     "ar5iv-labs-arxiv-org-html-2501-16450",
@@ -757,9 +757,9 @@
    "title": "360Brew é construído sobre Mixtral 8x22, não LLaMA 3",
    "claim": "Segundo o paper (jan/2025), o 360Brew V1.0 é construído sobre Mixtral 8x22 (arquitetura MoE pré-treinada), não sobre LLaMA 3. O preprint foi retirado do arXiv em 23/08/2025 (motivo de licença); o texto só é legível pelo espelho ar5iv.",
    "value": "Mixtral 8x22",
-   "type": "oficial",
+   "type": "estudo-controlado",
    "confidence": "moderada",
-   "caveat": "Manual: 'baseado em LLaMA 3'. Só a SocialPilot (nível D) diz LLaMA 3, sem fonte. O Mixtral vem de fonte única: o espelho ar5iv do paper (versão de jan/2025).",
+   "caveat": "Manual: 'baseado em LLaMA 3'. Só a SocialPilot (nível D) diz LLaMA 3, sem fonte. O Mixtral vem de fonte única: o espelho ar5iv do paper (versão de jan/2025). Tipo: preprint (arXiv), não documentação oficial.",
    "sources": [
     "ar5iv-labs-arxiv-org-html-2501-16450",
     "socialpilot-co-blog-linkedin-algorithm"
@@ -1404,9 +1404,9 @@
    "title": "LinkedIn busca tornar pods e automação de comentários ineficazes",
    "claim": "Segundo Tim Jurka (via Siela), o LinkedIn trabalha para tornar pods de engajamento ineficazes e conter a automação de comentários, incluindo ferramentas de terceiros.",
    "value": "",
-   "type": "oficial",
+   "type": "opiniao",
    "confidence": "baixa",
-   "caveat": "Relato secundário (Siela, nível C; Caudle, nível D); texto integral do post de Jurka não lido.",
+   "caveat": "Relato secundário (Siela, nível C; Caudle, nível D); texto integral do post de Jurka não lido. Texto integral do post de Jurka não lido; tipo rebaixado: só relatos secundários.",
    "sources": [
     "siela-in-blog-linkedin-360brew-algorithm",
     "linkedin-com-posts-garretcaudle-linkedins-vp-of-engineering-has-finally-activity"
@@ -1506,9 +1506,9 @@
    "title": "360Brew: 150B parâmetros confirmados no paper (retirado do arXiv)",
    "claim": "O paper do 360Brew (arXiv 2501.16450, submetido em 27/01/2025) apresenta o 'research pre-production model' 360Brew V1.0, de 150B parâmetros, decoder-only. A página do arXiv exibe o aviso de que o artigo foi retirado (withdrawn) pelo primeiro autor, Hamed Firooz.",
    "value": "150B parâmetros, decoder-only",
-   "type": "oficial",
+   "type": "estudo-controlado",
    "confidence": "alta",
-   "caveat": "Confirma o número do manual (L024), mas como modelo de pesquisa pré-produção. Preprint (nível B) lido em trechos: texto integral, modelo-base e motivo da retirada não conhecidos.",
+   "caveat": "Confirma o número do manual (L024), mas como modelo de pesquisa pré-produção. Preprint (nível B) lido em trechos: texto integral, modelo-base e motivo da retirada não conhecidos. Tipo: preprint (arXiv), não documentação oficial.",
    "sources": [
     "arxiv-org-abs-2501-16450"
    ],
@@ -1538,9 +1538,9 @@
    "title": "360Brew 'baseado em LLaMA 3': não verificado",
    "claim": "Não afirmar o modelo-base do 360Brew. O abstract lido diz só '150B parameter, decoder-only' e não o nomeia. 'LLaMA 3' aparece num fornecedor (Frontal, nível D); outro post (nível D) atribui LLaMA-3 ao novo recuperador em produção, não ao 360Brew.",
    "value": "modelo-base não verificado",
-   "type": "oficial",
+   "type": "estudo-controlado",
    "confidence": "muito-baixa",
-   "caveat": "Manual (L024): 'baseado em LLaMA 3' - não verificado. A pesquisa Q1 anterior apontava Mixtral 8x22B; também não resolvido (paper não lido na íntegra).",
+   "caveat": "Manual (L024): 'baseado em LLaMA 3' - não verificado. A pesquisa Q1 anterior apontava Mixtral 8x22B; também não resolvido (paper não lido na íntegra). Tipo: preprint (arXiv), não documentação oficial.",
    "sources": [
     "arxiv-org-abs-2501-16450",
     "frontal-so-blog-linkedin-algorithm",
@@ -1965,12 +1965,13 @@
    "value": "~31/07/2026 (imprensa de 31/07 e 01/08/2026)",
    "type": "oficial",
    "confidence": "moderada",
-   "caveat": "Manual (L088): 'em agosto de 2026 … primeira grande rede'. Post primário do CPO não lido; só imprensa nível C (OfficeChai 01/08, TechDogs 31/07, SMT, Social Samosa).",
+   "caveat": "Manual (L088): 'em agosto de 2026 … primeira grande rede'. Pressroom: 'reporting content as \"seems like AI slop.\" These reports help inform our classifiers'. Data e 'primeira rede' seguem só na imprensa (nível C).",
    "sources": [
     "officechai-com-ai-linkedin-now-lets-users-report-posts-as-seems-like-ai-slop",
     "techdogs-com-tech-news-td-newsdesk-linkedin-adds-seems-like-ai-slop-button-block",
     "socialmediatoday-com-news-linkedin-cracks-down-on-ai-generated-comments-874707",
-    "socialsamosa-com-news-2-linkedin-tests-option-report-ai-slop-posts-comments-1222"
+    "socialsamosa-com-news-2-linkedin-tests-option-report-ai-slop-posts-comments-1222",
+    "news-linkedin-com-2026-how-linkedin-is-tackling-ai-slop"
    ],
    "verified_on": "2026-12-03",
    "volatility": "high",
@@ -1997,13 +1998,14 @@
    "topic": "ranking",
    "platform": "linkedin",
    "title": "'>1 milhão de toques em 3 semanas': só o Social Media Today reporta",
-   "claim": "Citar como 'segundo o Social Media Today': mais de um milhão de pessoas tocaram na opção de denunciar AI slop nas três primeiras semanas de disponibilidade. O post ou fonte primária do LinkedIn não foi lido.",
+   "claim": "Segundo o Social Media Today, mais de um milhão de pessoas tocaram na opção de denunciar AI slop nas três primeiras semanas; a Pressroom do LinkedIn diz 'duas primeiras semanas' desde o rollout em agosto.",
    "value": "> 1 milhão em 3 semanas (SMT)",
    "type": "oficial",
    "confidence": "baixa",
-   "caveat": "Manual (L088): 'acionada por mais de 1 milhão de utilizadores nas primeiras três semanas'. Fonte única, de nível C, que atribui o número ao LinkedIn.",
+   "caveat": "Manual (L088): 'mais de 1 milhão nas primeiras três semanas'. Pressroom: 'More than 1 million members have used the new \"Seems Like AI Slop\" button since we rolled it out in August'. A SMT (nível C) fala em três semanas.",
    "sources": [
-    "socialmediatoday-com-news-linkedin-cracks-down-on-ai-generated-comments-874707"
+    "socialmediatoday-com-news-linkedin-cracks-down-on-ai-generated-comments-874707",
+    "news-linkedin-com-2026-how-linkedin-is-tackling-ai-slop"
    ],
    "verified_on": "2026-12-03",
    "volatility": "high",
@@ -2031,9 +2033,9 @@
    "title": "Comentários de IA: >20% de queda foi teste; classificadores rebaixam",
    "claim": "Segundo o CPO Hari Srinivasan (via SMT), os novos classificadores de relevância de comentários rebaixam (não removem) comentários suspeitos de IA; em teste, a queda nas visualizações de 'slop comments' passou de 20%, com rollout geral 'em breve'. É resultado de teste, não de lançamento geral.",
    "value": "> 20% menos visualizações de slop comments (em teste)",
-   "type": "oficial",
+   "type": "opiniao",
    "confidence": "baixa",
-   "caveat": "Manual (L088): 'em nov/2026 … reduziram em mais de 20%'. A data (nov/2026) não aparece nos trechos lidos; fonte única de nível C; post primário não lido.",
+   "caveat": "Manual (L088): 'em nov/2026 … reduziram em mais de 20%'. A data (nov/2026) não aparece nos trechos lidos; fonte única de nível C; post primário não lido. Tipo rebaixado: fonte única de imprensa (nível C).",
    "sources": [
     "socialmediatoday-com-news-linkedin-cracks-down-on-ai-generated-comments-874707"
    ],
@@ -2064,9 +2066,9 @@
    "title": "HN, r/LocalLLaMA e r/ShowMeYourSaaS proíbem texto de IA: não verificado",
    "claim": "Não verificado nesta pesquisa (fora do escopo do LinkedIn): 'Hacker News, r/LocalLLaMA e r/ShowMeYourSaaS proíbem texto ou comentários gerados/editados por IA'.",
    "value": "não verificado",
-   "type": "oficial",
+   "type": "opiniao",
    "confidence": "muito-baixa",
-   "caveat": "Manual (L088). Não verificado em Q1.1.",
+   "caveat": "Manual (L088). Não verificado em Q1.1. Tipo rebaixado: nenhuma fonte lida.",
    "sources": [],
    "verified_on": "2026-12-03",
    "volatility": "medium",
@@ -2159,9 +2161,9 @@
    "title": "Limite de 3.000 caracteres do post: não verificado em Q1.1",
    "claim": "'3.000 caracteres (limite do post)' não foi verificado em Q1.1: fora do escopo da pesquisa ou sem fonte oficial lida.",
    "value": "3.000 caracteres: não verificado aqui",
-   "type": "oficial",
+   "type": "opiniao",
    "confidence": "muito-baixa",
-   "caveat": "Manual (L014). Não verificado.",
+   "caveat": "Manual (L014). Não verificado. Tipo rebaixado: nenhuma fonte oficial lida.",
    "sources": [],
    "verified_on": "2026-12-03",
    "volatility": "low",
@@ -2557,8 +2559,8 @@
    "claim": "Como o LinkedIn não publica o corte e testa variações, fechar o gancho nos primeiros ~140 caracteres (zona segura em qualquer dispositivo), sem linha em branco antes. Usar 140 como piso e ~210 só como teto.",
    "value": 140,
    "type": "pratica",
-   "confidence": "moderada",
-   "caveat": "Manual: '140 no telemóvel' e '210 no desktop' como fato. Regra de prudência derivada de medições de fornecedores (Post Formatter, Eden, SocialPilot), não de documentação oficial.",
+   "confidence": "baixa",
+   "caveat": "Manual: '140 no telemóvel' e '210 no desktop' como fato. Regra de prudência derivada de medições de fornecedores (Post Formatter, Eden, SocialPilot), não de documentação oficial; confiança baixa por serem fontes nível D.",
    "sources": [
     "postformatter-com-blog-linkedin-see-more-cutoff",
     "eden-so-blog-linkedin-character-limits",
@@ -3739,9 +3741,9 @@
    "title": "X: 280 caracteres (gratuito) e até 25.000 (Premium) — não verificado em Q3.1",
    "claim": "O limite de 280 caracteres (gratuito) ou até 25.000 (Premium), com colapso após ~280 em 'Show more', é alegação do manual não verificada neste resultado (escopo: Q4).",
    "value": "",
-   "type": "oficial",
+   "type": "opiniao",
    "confidence": "muito-baixa",
-   "caveat": "não verificado: fora do âmbito de Q3.1.",
+   "caveat": "não verificado: fora do âmbito de Q3.1. Tipo rebaixado: rodada não leu fonte primária; ver x.limit.free-280.",
    "sources": [],
    "verified_on": "2026-12-03",
    "volatility": "medium",
@@ -4276,9 +4278,9 @@
    "title": "X: x-algorithm em jan/2026 e atualização maior em 15/mai/2026 (terceiros)",
    "claim": "Segundo F8 e F7 (blogs), o xai-org/x-algorithm (Phoenix, transformer baseado no Grok) foi publicado em jan/2026 e teve atualização maior em 15/mai/2026 (Phoenix reduzido baixável; pesos de produção ainda proprietários). O param.rs só veio em 13/ago/2026 (F6).",
    "value": "jan/2026; 15/mai/2026; param.rs em 13/ago/2026",
-   "type": "codigo-aberto",
+   "type": "opiniao",
    "confidence": "baixa",
-   "caveat": "Manual: 'Jan–Out/2026'. Só terceiros (níveis D e C): o README lido em Q3.1 registra 13/ago a 26/out e não cita jan nem mai. 'Jan–Out' não corresponde a um ciclo de release verificado.",
+   "caveat": "Manual: 'Jan–Out/2026'. Só terceiros (níveis D e C): o README lido em Q3.1 registra 13/ago a 26/out e não cita jan nem mai. 'Jan–Out' não corresponde a um ciclo de release verificado. Tipo rebaixado: datas e releases só em blogs de terceiros.",
    "sources": [
     "zozimus-com-x-best-practices",
     "pasqualepillitteri-it-en-news-2594-x-algorithm-open-source-may-2026",
@@ -4412,9 +4414,9 @@
    "title": "X: código de 2026 (terceiros) cita filtro de idade de 48 h, não meia-vida de 6 h",
    "claim": "Leituras de terceiros do código de 2026 (F9, F10) citam um filtro de idade (MaxPostAgeHours = 48) que remove posts com mais de 48 h; nenhuma fonte primária lida menciona meia-vida de 6 h.",
    "value": "MaxPostAgeHours = 48",
-   "type": "codigo-aberto",
+   "type": "opiniao",
    "confidence": "baixa",
-   "caveat": "Terceiros (níveis D e C); o código oficial não foi lido aqui. Não confirma nem exclui decaimento contínuo dentro das 48 h.",
+   "caveat": "Terceiros (níveis D e C); o código oficial não foi lido aqui. Não confirma nem exclui decaimento contínuo dentro das 48 h. Tipo rebaixado: leitura de terceiros, código oficial não lido.",
    "sources": [
     "github-com-tang-vu-x-algorithm-playbook-blob-master-reference-algorithm-faq-md",
     "naano-com-reports-linkedin-and-x-algorithms"
@@ -4511,9 +4513,9 @@
    "title": "X: 280 caracteres (gratuito) e até 25.000 (Premium) — não verificado em Q3.2",
    "claim": "O limite de 280 caracteres (gratuito) ou até 25.000 (Premium), com colapso após ~280 em 'Show more', é alegação do manual não verificada neste resultado (fora do escopo de Q3.2).",
    "value": "",
-   "type": "oficial",
+   "type": "opiniao",
    "confidence": "muito-baixa",
-   "caveat": "não verificado: fora do âmbito de Q3.2.",
+   "caveat": "não verificado: fora do âmbito de Q3.2. Tipo rebaixado: rodada não leu fonte primária; ver x.limit.free-280.",
    "sources": [],
    "verified_on": "2026-12-03",
    "volatility": "medium",
@@ -5049,9 +5051,9 @@
    "title": "X: Bier e Musk (28–29/jul/2026) dizem que links não são penalizados há >1 ano",
    "claim": "Em 28–29/jul/2026, Nikita Bier (produto do X) escreveu 'you do not need to put the links in replies anymore' e Musk respondeu a Paul Graham 'We haven't for over a year.': sem penalidade a links há mais de um ano, não uma remoção em jul/2026.",
    "value": "28–29/jul/2026",
-   "type": "oficial",
+   "type": "opiniao",
    "confidence": "moderada",
-   "caveat": "Manual: 'liderança afirmou em jul/2026 ter removido a penalidade' (L015) e 'links não seriam mais penalizados' (L065). É declaração informal em posts, via AdTechRadar (nível C); sem changelog nem documentação; posts originais não lidos.",
+   "caveat": "Manual: 'liderança afirmou em jul/2026 ter removido a penalidade' (L015) e 'links não seriam mais penalizados' (L065). Declaração informal via AdTechRadar (nível C), sem changelog nem documentação. Tipo rebaixado: só imprensa.",
    "sources": [
     "adtechradar-com-2026-07-28-x-throttling-posts-with-links",
     "opentweet-io-answers-does-x-penalize-links-2026"
@@ -5311,9 +5313,9 @@
    "title": "X: 'Grok interpreta o texto' é só declaração de Musk, sem documentação",
    "claim": "Só há declaração do dono: Musk (17/dez/2024) disse que o sistema 'não precisa mais' de hashtags; a Economic Times cita Musk sobre a capacidade do Grok, mas o trecho lido está cortado. Nenhuma documentação técnica oficial lida confirma como o ranker usa o texto.",
    "value": "",
-   "type": "oficial",
+   "type": "opiniao",
    "confidence": "baixa",
-   "caveat": "Manual afirmava como fato que o Grok interpreta o texto semanticamente (L015) e que 360Brew/Phoenix/Grok leem o texto sem depender de # (L069); lado LinkedIn/360Brew fora do escopo de Q4, não verificado.",
+   "caveat": "Manual afirmava que o Grok interpreta o texto (L015) e que 360Brew/Phoenix/Grok dispensam # (L069); só há declaração de Musk, via imprensa, sem documentação técnica. Tipo rebaixado: declaração informal.",
    "sources": [
     "meioemensagem-com-br-midia-elon-musk-decreta-fim-das-hashtags-em-anuncios-no-x",
     "economictimes-indiatimes-com-magazines-panache-elon-musks-hashtag-ban-on-x-adver"
@@ -5376,9 +5378,9 @@
    "title": "Musk pediu 'Please stop using hashtags' em 17/dez/2024",
    "claim": "Em 17/dez/2024 Elon Musk postou 'Please stop using hashtags. The system doesn't need them anymore and they look ugly.' (relatado por Meio & Mensagem, Economic Times e BusinessToday).",
    "value": "17/dez/2024",
-   "type": "oficial",
+   "type": "opiniao",
    "confidence": "moderada",
-   "caveat": "Pedido informal em post, relatado pela imprensa (nível C); a Central de Ajuda segue recomendando ≤2 hashtags.",
+   "caveat": "Pedido informal em post, relatado pela imprensa (nível C); a Central de Ajuda segue recomendando ≤2 hashtags. Tipo rebaixado: post informal relatado pela imprensa (nível C).",
    "sources": [
     "meioemensagem-com-br-midia-elon-musk-decreta-fim-das-hashtags-em-anuncios-no-x",
     "economictimes-indiatimes-com-magazines-panache-elon-musks-hashtag-ban-on-x-adver",
@@ -5408,9 +5410,9 @@
    "title": "X baniu hashtags só dos anúncios, a partir de 27/jun/2025",
    "claim": "Desde 27/jun/2025 o X baniu hashtags dos anúncios (Musk, em 26/jun/2025, chamou-as de 'pesadelo estético'); posts orgânicos continuam podendo usá-las. A restrição passou às diretrizes de qualidade de anúncios (BestMediaInfo, out/2026).",
    "value": "27/jun/2025",
-   "type": "oficial",
+   "type": "opiniao",
    "confidence": "moderada",
-   "caveat": "Só visto na imprensa e em citações de posts de Musk, não nas diretrizes de anúncios do X.",
+   "caveat": "Só visto na imprensa e em citações de posts de Musk, não nas diretrizes de anúncios do X. Tipo rebaixado: só imprensa e citações de posts, não as diretrizes.",
    "sources": [
     "meioemensagem-com-br-midia-elon-musk-decreta-fim-das-hashtags-em-anuncios-no-x",
     "bestmediainfo-com-mediainfo-mediainfo-digital-elon-musk-says-x-will-bar-advertis",
@@ -5472,9 +5474,9 @@
    "title": "LinkedIn: desativação oficial das páginas de hashtags (out/2024): não verificada",
    "claim": "Não verificado: a afirmação do manual de que o LinkedIn desativou oficialmente as páginas de hashtags em out/2024. Fora do escopo de Q4; nenhuma fonte lida.",
    "value": "",
-   "type": "oficial",
+   "type": "opiniao",
    "confidence": "muito-baixa",
-   "caveat": "Não verificado.",
+   "caveat": "Não verificado. Tipo rebaixado: alegação do manual sem fonte lida.",
    "sources": [],
    "verified_on": "2026-12-03",
    "volatility": "medium",
@@ -5530,9 +5532,9 @@
    "title": "Bluesky: 'não há despromoção de links': não verificado",
    "claim": "Não verificado: a afirmação do manual de que no Bluesky não há despromoção de links. Fora do escopo de Q4; nenhuma fonte lida.",
    "value": "",
-   "type": "oficial",
+   "type": "opiniao",
    "confidence": "muito-baixa",
-   "caveat": "Não verificado.",
+   "caveat": "Não verificado. Tipo rebaixado: alegação do manual sem fonte lida.",
    "sources": [],
    "verified_on": "2026-12-03",
    "volatility": "medium",
@@ -6276,7 +6278,7 @@
    "value": "nourl 0,4 | lightweight 0,3",
    "type": "codigo-aberto",
    "confidence": "baixa",
-   "caveat": "Snapshot sem data de espelho de terceiros: ilustra o que o código legado fazia; não prova o comportamento do HN em 2026.",
+   "caveat": "Snapshot sem data do news.arc espelhado no GitHub: ilustra o que o código legado fazia; não prova o comportamento do HN em 2026.",
    "sources": [
     "github-com-wting-hackernews-blob-master-news-arc"
    ],
@@ -6542,9 +6544,9 @@
    "title": "Fórmula (P−1)^0,8/(T+2)^1,8 e 'potência do tempo': só fontes secundárias aqui",
    "claim": "README de terceiros (hn-skill, 18/02/2026, nível D): Score = (P-1)^0.8 / (T+2)^1.8. O blog princedewani diz que o HN “divides points by a power of the time since a story was submitted”: decaimento de potência, não exponencial. O código de 2010 e a FAQ oficial não foram lidos no Q5.2.",
    "value": "(P−1)^0,8 / (T+2)^1,8",
-   "type": "codigo-aberto",
+   "type": "opiniao",
    "confidence": "baixa",
-   "caveat": "Manual (L025): “função histórica de Paul Graham (2010)”. Parcial: fórmula só em descrições de terceiros; o ranking real tem penalidades adicionais. A L016 diz “exponencial”, a L025 traz a forma de potência. Fonte forte: hn.ranking.legacy-formula (Q5.1).",
+   "caveat": "Manual (L025): 'função histórica de Paul Graham (2010)'. Parcial: fórmula só em descrições de terceiros; o ranking real tem penalidades adicionais. A L016 diz 'exponencial', a L025 traz potência. Tipo rebaixado: só fontes secundárias.",
    "sources": [
     "github-com-janbussieck-hn-skill",
     "princedewani-online-blog-hacker-news-launch"
@@ -8726,7 +8728,7 @@
    "value": 64,
    "type": "oficial",
    "confidence": "alta",
-   "caveat": "Lido no espelho Lexicon Garden (nível B, indexado em 18/02/2026); o JSON original no GitHub devolveu 404.",
+   "caveat": "Lido no espelho Lexicon Garden, cópia do lexicon oficial (o JSON no GitHub devolveu 404 em 2026-12-03); maxGraphemes 64 e maxLength 640.",
    "sources": [
     "lexicon-garden-lexicon-did-plc-4v4y5r3lwsbtmsxhile2ljac-app-bsky-richtext-facet"
    ],
@@ -10483,13 +10485,14 @@
    "value": "decay 0,5; floor 0,25; 2º post ×0,625",
    "type": "codigo-aberto",
    "confidence": "moderada",
-   "caveat": "O manual tratava o 0,5 como penalidade fixa. Tizkova e a doc richeshgupta simplificam (×0,5/×0,25) sem o floor. Código oficial não lido; o repo teve commits em 20–25/nov/2026.",
+   "caveat": "O manual tratava o 0,5 como penalidade fixa. DiversityDiscountProvider.scala (2023): Decay 0,5 e Floor 0,25; o código de 2026 não foi lido e Tizkova/richeshgupta simplificam sem o floor.",
    "sources": [
     "github-com-tang-vu-x-algorithm-playbook-blob-master-reference-algorithm-faq-md",
     "github-com-richeshgupta-x-algorithm-docs-blob-main-07-scoring-and-ranking-md",
     "github-com-imjuneai-x-algorithm-2026",
     "terezatizkova-com-writing-x-algorithm",
-    "github-com-richeshgupta-x-algorithm-docs-blob-main-09-decision-parameters-md"
+    "github-com-richeshgupta-x-algorithm-docs-blob-main-09-decision-parameters-md",
+    "github-com-twitter-the-algorithm-blob-main-home-mixer-server-src-main-scala-com-"
    ],
    "verified_on": "2026-12-03",
    "volatility": "high",
@@ -10518,9 +10521,9 @@
    "title": "Isenção de threads no decaimento de autor não está estabelecida",
    "claim": "Não afirmar que threads são isentas do decaimento de diversidade de autor: só Tizkova diz isso (inferência, sem código citado); a análise de código de tang-vu diz que o scorer agrupa só por author_id, sem lógica de thread. Pedir 2–3 primeiros tweets autônomos e fortes.",
    "value": "agrupa só por author_id",
-   "type": "codigo-aberto",
+   "type": "opiniao",
    "confidence": "baixa",
-   "caveat": "O manual dizia que threads 'não sofrem' a penalidade de diversidade (0,5). Tizkova admite que a cadência de refresh (quando dois posts competem) é inferência, não parâmetro publicado. Código oficial não lido.",
+   "caveat": "O manual dizia que threads 'não sofrem' a penalidade de diversidade (0,5). Só Tizkova diz isso (inferência, sem código); tang-vu agrupa só por author_id. Código oficial não lido. Tipo rebaixado: inferência de terceiros.",
    "sources": [
     "terezatizkova-com-writing-x-algorithm",
     "github-com-tang-vu-x-algorithm-playbook-blob-master-reference-algorithm-faq-md"
@@ -10614,9 +10617,9 @@
    "title": "Respostas e retweets in-network recebem ×0,75 desde ago/2026 (tang-vu)",
    "claim": "Segundo tang-vu, desde ago/2026 respostas e retweets in-network recebem o mesmo ×0,75 do conteúdo fora da rede (EnableOonRescoreForInNetworkRepliesRetweets=true); só posts originais mantêm a nota cheia.",
    "value": "×0,75",
-   "type": "codigo-aberto",
+   "type": "opiniao",
    "confidence": "baixa",
-   "caveat": "Fonte única de terceiros (nível C), código oficial não lido. Não está estabelecido se os tweets de uma thread (respostas ao próprio autor) entram nessa regra.",
+   "caveat": "Fonte única de terceiros (nível C), código oficial não lido. Não está estabelecido se os tweets de uma thread (respostas ao próprio autor) entram nessa regra. Tipo rebaixado: fonte única de terceiros, código oficial não lido.",
    "sources": [
     "github-com-tang-vu-x-algorithm-playbook-blob-master-reference-algorithm-faq-md"
    ],
@@ -10646,9 +10649,9 @@
    "title": "Scorer de diversidade de autor atenua posts repetidos (código aberto do X)",
    "claim": "Quatro análises de terceiros do código aberto do ranking do X (xai-org/x-algorithm) concordam que o scorer de diversidade de autor atenua as notas de posts repetidos do mesmo autor: mais posts, menos exposição por post.",
    "value": "atenuação por autor",
-   "type": "codigo-aberto",
+   "type": "opiniao",
    "confidence": "moderada",
-   "caveat": "Nenhuma das quatro leituras é oficial e podem não ser independentes entre si; o código oficial não foi lido.",
+   "caveat": "Nenhuma das quatro leituras é oficial e podem não ser independentes entre si; o código oficial não foi lido. Tipo rebaixado: só análises de terceiros, código oficial não lido.",
    "sources": [
     "gist-github-com-serudda-57e4fae581fdd79c3c60abb2677d1913",
     "github-com-imjuneai-x-algorithm-2026",
@@ -11324,9 +11327,9 @@
    "title": "Limite de 80 caracteres (HN) e 80–100 (Reddit) no título: não verificado em Q11",
    "claim": "Não verificado em Q11: o ‘limite rígido de 80 caracteres’ no título do HN (escopo Q5) e a ideia central nos primeiros 80–100 caracteres no Reddit (escopo Q6). Só se mediu um título: o do Plausible tem 61 caracteres sem o domínio.",
    "value": "",
-   "type": "oficial",
+   "type": "opiniao",
    "confidence": "muito-baixa",
-   "caveat": "não verificado; conferir nos resultados de Q5 (HN) e Q6 (Reddit).",
+   "caveat": "não verificado; conferir nos resultados de Q5 (HN) e Q6 (Reddit). Tipo rebaixado: nenhuma fonte lida na rodada.",
    "sources": [],
    "verified_on": "2026-12-03",
    "volatility": "medium",
@@ -11354,9 +11357,9 @@
    "title": "Regras de Reddit da L042 (9:1, r/webdev, r/selfhosted…): não verificadas",
    "claim": "Não verificado em Q11 (escopo Q6): rácio 9:1; r/webdev só no Showoff Saturday; r/programming como lição técnica; r/selfhosted só software pronto (<3 meses → megathread). O trecho final da L042 (de r/LocalLLaMA em diante) ficou truncado na leitura do brief.",
    "value": "",
-   "type": "oficial",
+   "type": "opiniao",
    "confidence": "muito-baixa",
-   "caveat": "não verificado; conferir no resultado de Q6.",
+   "caveat": "não verificado; conferir no resultado de Q6. Tipo rebaixado: nenhuma fonte lida na rodada.",
    "sources": [],
    "verified_on": "2026-12-03",
    "volatility": "high",
@@ -12957,8 +12960,8 @@
    "claim": "O guia manda não divulgar ‘security vulnerabilities until patched’; a Pinerook (2026) diz para não publicar uma falha de segurança antes de a equipe responsável avaliá-la e tratá-la; a Mercury (31/12/2025) recomenda definir de antemão categorias sempre privadas, como detalhes financeiros ou práticas de segurança.",
    "value": "",
    "type": "opiniao",
-   "confidence": "moderada",
-   "caveat": "Três fontes de nível D convergem; nenhuma fonte oficial (divulgação coordenada de vulnerabilidades, prazos) foi consultada.",
+   "confidence": "baixa",
+   "caveat": "Três fontes de nível D convergem; nenhuma fonte oficial (divulgação coordenada de vulnerabilidades, prazos) foi consultada. Confiança baixa: só fontes D.",
    "sources": [
     "buildinpublic-so-blog-build-in-public",
     "pinerook-com-article-building-in-public-for-startups",
@@ -14168,8 +14171,8 @@
    "claim": "O post de Gokul Rajaram é sobre a Anthropic (plano Team vs Enterprise): publicado em 28/11/2026 no X, com 185,7 mil visualizações em 03/12/2026, e também no LinkedIn. Sem baseline de seguidores, 'viral' não é mensurável e o formato não pode ser apontado como causa do alcance.",
    "value": "28/11/2026; 185,7 mil visualizações (03/12/2026)",
    "type": "opiniao",
-   "confidence": "moderada",
-   "caveat": "Manual não nomeia a SaaS (Anthropic) e chama o post de 'viral' sem métrica. Fonte: conta do próprio autor (primária para o texto, nível D). Visualizações lidas em 03/12/2026, cinco dias após a publicação (5:24 PM, horário da página).",
+   "confidence": "baixa",
+   "caveat": "Manual não nomeia a SaaS (Anthropic) e chama o post de 'viral' sem métrica. Fontes: conta do autor e LinkedIn (nível D), lidas em 03/12/2026; sem baseline de seguidores. Confiança baixa: só fontes D.",
    "sources": [
     "x-com-gokulr-status-2126728993269231961",
     "linkedin-com-posts-gokulrajaram1-the-jump-from-the-anthropic-team-plan-to-activi"
@@ -14235,8 +14238,8 @@
    "claim": "O texto do post de Gokul segue um arco curto: contraste numérico (US$ 60 mil vs US$ 1,36 mi), proposta de correção ('There must be a better way to smooth this transition for companies') e consequência comercial para o fornecedor ('CFOs will actively start looking for alternatives').",
    "value": "contraste → correção → consequência",
    "type": "opiniao",
-   "confidence": "moderada",
-   "caveat": "Observação sobre um único post (X e LinkedIn, nível D). Nenhuma fonte lida mede salvamentos nem mostra que o post foi salvo ou reaberto.",
+   "confidence": "baixa",
+   "caveat": "Observação sobre um único post (X e LinkedIn, nível D). Nenhuma fonte lida mede salvamentos nem mostra que o post foi salvo ou reaberto. Confiança baixa: só fontes D.",
    "sources": [
     "x-com-gokulr-status-2126728993269231961",
     "linkedin-com-posts-gokulrajaram1-the-jump-from-the-anthropic-team-plan-to-activi"
@@ -15144,8 +15147,8 @@
    "claim": "Em aparelhos sem fontes com esses glifos, o negrito Unicode pode aparecer como caixas vazias (tofu) no lugar das letras; os guias citam aparelhos antigos.",
    "value": "caixas vazias (tofu)",
    "type": "opiniao",
-   "confidence": "moderada",
-   "caveat": "Guias de fornecedores (Ordinal, ConnectSafely), sem teste sistemático lido; a frequência real não foi medida. Manual: 'dispositivos antigos exibem caixas vazias'.",
+   "confidence": "baixa",
+   "caveat": "Guias de fornecedores (Ordinal, ConnectSafely), sem teste sistemático lido; a frequência real não foi medida. Manual: 'dispositivos antigos exibem caixas vazias'. Confiança baixa: só fontes D.",
    "sources": [
     "tryordinal-com-blog-how-to-bold-text-linkedin",
     "connectsafely-ai-articles-how-to-add-bold-text-to-linkedin-posts-2026"
@@ -15306,9 +15309,9 @@
    "title": "Daniel Roth (LinkedIn): algoritmo sem regra contra links (via Flypost/Groch)",
    "claim": "Segundo a Flypost e Emily Groch (out/2026), Daniel Roth, VP de Conteúdo do LinkedIn, diz que o algoritmo não tem nada sobre links e atribui o efeito a pessoas clicando e saindo em vez de reagir. A Flypost acrescenta que posts com link também tendem a ser mais promocionais e que seus dados não separam os dois.",
    "value": "sem regra contra links",
-   "type": "oficial",
+   "type": "opiniao",
    "confidence": "moderada",
-   "caveat": "Declaração relatada; o comentário original de Roth não foi lido. O SocialPilot (nível D) afirma o oposto: o algoritmo suprime conteúdo que tenta tirar usuários da plataforma.",
+   "caveat": "Declaração relatada; o comentário original de Roth não foi lido. O SocialPilot (nível D) afirma o oposto: o algoritmo suprime conteúdo que tenta tirar usuários da plataforma. Tipo rebaixado: declaração relatada por terceiros; original não lido.",
    "sources": [
     "flypost-io-learn-linkedin-algorithm-study-data",
     "linkedin-com-posts-emilygroch-will-linkedin-penalize-posts-that-include-activity",
@@ -15937,9 +15940,9 @@
    "title": "360Brew (arXiv, jan/2025): 'lê o texto sem depender de #' é inferência",
    "claim": "O 360Brew V1.0 (arXiv 2501.16450, jan/2025) é um modelo decoder-only de 150B, 'pre-production', com interface em linguagem natural que verbaliza comportamentos do membro e dispensa feature engineering; o resumo não menciona hashtags.",
    "value": "150B parâmetros; sem menção a hashtags",
-   "type": "oficial",
+   "type": "estudo-controlado",
    "confidence": "moderada",
-   "caveat": "O manual afirmava que o modelo 'lê o texto sem depender de #' e que nomes técnicos exatos melhoram a classificação: é inferência (a Expandi, nível D, diz algo parecido); não há prova de que citar nomes técnicos exatos ajude.",
+   "caveat": "O manual afirmava que o modelo 'lê o texto sem depender de #' e que nomes técnicos exatos ajudam: é inferência (Expandi, nível D); o resumo do paper não menciona hashtags. Tipo: preprint, não documentação.",
    "sources": [
     "arxiv-org-abs-2501-16450",
     "expandi-io-blog-linkedin-algorithm"
@@ -16007,9 +16010,9 @@
    "title": "Musk: 'parem de usar hashtags' (17/12/2024); anúncios sem hashtags (27/06/2025)",
    "claim": "Em 17/12/2024 Elon Musk postou 'Please stop using hashtags. The system doesn't need them anymore and they look ugly.' A partir de 27/06/2025, anúncios no X não têm mais hashtags (Meio & Mensagem, 26/06/2025); posts comuns continuam livres para usá-las.",
    "value": "17/12/2024; 27/06/2025",
-   "type": "oficial",
+   "type": "opiniao",
    "confidence": "moderada",
-   "caveat": "Fonte única de imprensa (nível C); o tweet original não foi lido. O pedido não é regra do algoritmo: o banimento vale só para anúncios.",
+   "caveat": "Fonte única de imprensa (nível C); o tweet original não foi lido. O pedido não é regra do algoritmo: o banimento vale só para anúncios. Tipo rebaixado: fonte única de imprensa; tweet original não lido.",
    "sources": [
     "meioemensagem-com-br-midia-elon-musk-decreta-fim-das-hashtags-em-anuncios-no-x"
    ],
@@ -17382,12 +17385,13 @@
    "value": "30/jul/2026",
    "type": "oficial",
    "confidence": "moderada",
-   "caveat": "Manual: 'Em agosto de 2026, o LinkedIn introduziu uma opção dedicada para denunciar AI slop'. Difere: rollout gradual desde 30/jul (SMT de 2/ago: 'ramping', só em trecho de busca) e é sinal de feedback, não denúncia formal.",
+   "caveat": "Manual: 'Em agosto de 2026 … denunciar AI slop'. TechCrunch/Originality datam o anúncio em 30/07; Pressroom: 'Within the first two weeks after launching [...] in August'. Sinal de feedback, não denúncia formal.",
    "sources": [
     "gadgetreview-com-linkedin-users-flagged-ai-slop-over-a-million-times-now-what",
     "originality-ai-blog-linkedin-ai-study-engagement",
     "socialmediatoday-com-news-linkedin-offers-the-option-to-report-ai-slop-826781",
-    "socialmediatoday-com-news-linkedin-exec-offers-insight-into-the-battle-against-a"
+    "socialmediatoday-com-news-linkedin-exec-offers-insight-into-the-battle-against-a",
+    "news-linkedin-com-2026-how-linkedin-is-tackling-ai-slop"
    ],
    "verified_on": "2026-12-03",
    "volatility": "medium",
@@ -17579,9 +17583,9 @@
    "title": "Correção: >20% menos visualizações de comentários de IA é resultado EM TESTE",
    "claim": "Em 13/nov/2026, o CPO Hari Srinivasan disse que novos classificadores rebaixam 'slop comments' na visão 'mais relevantes' e que, EM TESTES, já havia redução de mais de 20% nas visualizações desses comentários (implantação gradual). Não são apagados: ficam abaixo e geram menos notificações.",
    "value": ">20% (em testes)",
-   "type": "oficial",
+   "type": "opiniao",
    "confidence": "baixa",
-   "caveat": "Manual: classificadores de nov/2026 'reduziram em mais de 20%'. Só blogs nível D (trechos de busca); post original não lido; o artigo SMT [91] do manual não abriu e seu ID destoa dos SMT de ago–out/2026.",
+   "caveat": "Manual: classificadores de nov/2026 'reduziram em mais de 20%'. Só blogs nível D (trechos de busca); post original não lido. Tipo rebaixado: fontes secundárias, sem página oficial.",
    "sources": [
     "sharkscale-co-blog-linkedin-ai-generated-comments-detection-update",
     "businessofgtm-com-articles-linkedin-ai-comments-rented-reach",
@@ -17644,9 +17648,9 @@
    "title": "Não verificado: regras de r/LocalLLaMA e r/ShowMeYourSaaS sobre texto de IA",
    "claim": "Não afirmar que r/LocalLLaMA e r/ShowMeYourSaaS proíbem texto ou comentários gerados/editados por IA: as páginas de regras não puderam ser extraídas. Conferir as regras vigentes de cada subreddit antes de postar.",
    "value": "",
-   "type": "oficial",
+   "type": "opiniao",
    "confidence": "muito-baixa",
-   "caveat": "não verificado. O fetch de reddit.com e old.reddit.com falhou; nenhuma fonte lida cita as regras desses subreddits.",
+   "caveat": "não verificado. O fetch de reddit.com e old.reddit.com falhou; nenhuma fonte lida cita as regras desses subreddits. Tipo rebaixado: nenhuma fonte lida.",
    "sources": [],
    "verified_on": "2026-12-03",
    "volatility": "medium",
@@ -18100,9 +18104,9 @@
    "title": "Não verificado: EditLens não classifica textos com menos de 50 palavras",
    "claim": "Não afirmar que o EditLens ignora textos abaixo de 50 palavras: o limite não aparece nos trechos lidos e o paper do EditLens não foi lido (só um trecho de busca do repositório SCALE, out/2025).",
    "value": "50 palavras",
-   "type": "codigo-aberto",
+   "type": "opiniao",
    "confidence": "muito-baixa",
-   "caveat": "não verificado. Nenhuma fonte lida cita o limite de 50 palavras do EditLens.",
+   "caveat": "não verificado. Nenhuma fonte lida cita o limite de 50 palavras do EditLens. Tipo rebaixado: nenhuma fonte lida.",
    "sources": [],
    "verified_on": "2026-12-03",
    "volatility": "medium",
@@ -18950,9 +18954,9 @@
    "title": "'Seems like AI slop': rollout já em jun–jul/2026; 'agosto' não confirmado",
    "claim": "A opção 'Seems like AI slop' existe: fica no menu de três pontos de posts e anúncios, ao lado de 'Not interested' e 'Report post/ad', em rollout já em jun–jul/2026. 'Agosto de 2026' e 'primeira grande rede' não foram confirmados. O LinkedIn diz reduzir a distribuição de conteúdo genérico e repetitivo que parece IA.",
    "value": "rollout jun–jul/2026",
-   "type": "oficial",
+   "type": "opiniao",
    "confidence": "moderada",
-   "caveat": "Manual (L088): 'agosto de 2026, primeira grande rede'. Fontes: página da Originality.AI (atualizada em jul/2026) e Unite.AI ('desde este verão'; medidas 'as of June'); post oficial do LinkedIn não lido.",
+   "caveat": "Manual (L088): 'agosto de 2026, primeira grande rede'. Originality.AI e Unite.AI indicam jun–jul; a Pressroom do LinkedIn (15/09/2026) diz agosto. Tipo rebaixado: só blogs/imprensa.",
    "sources": [
     "originality-ai-blog-linkedin-ai-study-engagement",
     "unite-ai-why-ai-slop-beats-humans-for-engagement-on-linkedin"
@@ -18984,9 +18988,9 @@
    "title": "'94% de precisão' (mai/2026) não achado; cargo é Chief Product Officer",
    "claim": "Não verificado: '94% de precisão do filtro de AI slop, anunciada pela VP de Produto em maio/2026'. O 94% e maio/2026 não foram encontrados. A Originality.AI cita Hari Srinivasan como 'Chief Product Officer' (manual: 'VP de Produto'); conferir no post oficial do LinkedIn.",
    "value": "Hari Srinivasan = Chief Product Officer; 94% e mai/2026: não achados",
-   "type": "oficial",
+   "type": "opiniao",
    "confidence": "muito-baixa",
-   "caveat": "Manual (L090): cargo diverge da fonte lida, que traz AI slop como 'a top priority'. Post oficial não lido. Não verificado.",
+   "caveat": "Manual (L090): cargo diverge da fonte lida, que traz AI slop como 'a top priority'. Post oficial não lido. Não verificado. Tipo rebaixado: sem fonte primária que sustente o número.",
    "sources": [
     "originality-ai-blog-linkedin-ai-study-engagement"
    ],
@@ -19018,9 +19022,9 @@
    "title": "1 milhão de toques, classificadores de nov/2026 e HN/Reddit: não verificados",
    "claim": "Não verificados em Q19.1: '>1 milhão de utilizadores em 3 semanas' (não achado em nenhuma fonte lida); 'classificadores de nov/2026 com >20% menos visualizações de comentários de IA' (Social Media Today não extraído); 'HN, r/LocalLLaMA e r/ShowMeYourSaaS proíbem texto de IA' (regras não lidas).",
    "value": "não verificado",
-   "type": "oficial",
+   "type": "opiniao",
    "confidence": "muito-baixa",
-   "caveat": "Manual (L088). A cobertura é de Q19 (rodada anterior), fora do escopo de Q19.1. Não verificado.",
+   "caveat": "Manual (L088). A cobertura é de Q19 (rodada anterior), fora do escopo de Q19.1. Não verificado. Tipo rebaixado: nenhuma fonte lida.",
    "sources": [],
    "verified_on": "2026-12-03",
    "volatility": "high",
@@ -23590,16 +23594,17 @@
    "topic": "links",
    "platform": "all",
    "title": "ChatGPT acrescenta utm_source=chatgpt.com (ou openai) a links usados como fonte",
-   "claim": "O ChatGPT pode acrescentar utm_source=openai ou utm_source=chatgpt.com a URLs usadas como fonte (Wikipedia EN, 03/12/2026). Analistas relatam que a FAQ de publishers da OpenAI (15/10/2026) diz que é automático. Apagar o parâmetro dos links antes de publicar.",
+   "claim": "O ChatGPT acrescenta utm_source=chatgpt.com a URLs de busca usadas como fonte: a FAQ de publishers da OpenAI diz que o parâmetro é automático. Relatos de analistas citam utm_source=openai para citações da API. Apagar o parâmetro dos links antes de publicar.",
    "value": "utm_source=chatgpt.com; utm_source=openai",
    "type": "oficial",
    "confidence": "moderada",
-   "caveat": "A FAQ primária da OpenAI não foi lida: confirmação via Wikipedia e relatos secundários de 2026 (analistas), sem data de início do parâmetro.",
+   "caveat": "FAQ oficial de publishers da OpenAI (lida em 2026-12-03): 'ChatGPT automatically includes the UTM parameter utm_source=chatgpt.com in referral URLs'. A variante utm_source=openai vem de relatos de analistas, sem a FAQ.",
    "sources": [
     "en-wikipedia-org-wiki-wikipedia-signs-of-ai-writing",
     "performancemarketinghub-com-analytics-tracking-privacy-chatgpt-referral-traffic",
     "geocara-com-blog-chatgpt-referral-traffic-ga4",
-    "airanklab-com-blog-chatgpt-business-hub-analytics"
+    "airanklab-com-blog-chatgpt-business-hub-analytics",
+    "help-openai-com-en-articles-12627856-publishers-and-developers-faq"
    ],
    "verified_on": "2026-12-03",
    "volatility": "medium",
@@ -24042,8 +24047,8 @@
    "claim": "A página lumenwrites (ref. 68) não contém 'Estas palavras são minhas?' nem 'soa como eu falo com outro engenheiro?': só aconselha escrever 'como falaria a um par, um fundador de startup e engenheiro' (apoio parcial à 2ª) e imaginar 'um amigo' curioso num encontro para beber.",
    "value": "",
    "type": "opiniao",
-   "confidence": "alta",
-   "caveat": "O manual atribui as perguntas a lumenwrites; a origem da 1ª não foi achada e as notas originais de dang não foram lidas. Tratar como heurística de revisão do próprio manual, sem eficácia comprovada.",
+   "confidence": "moderada",
+   "caveat": "O manual atribui as perguntas a lumenwrites; a origem da 1ª não foi achada e as notas originais de dang não foram lidas. Heurística de revisão do manual, sem eficácia comprovada; alta não se sustenta com fonte nível C.",
    "sources": [
     "lumenwrites-io-post-how-to-write-hacker-news-posts"
    ],
@@ -24197,9 +24202,9 @@
    "title": "Buffer: a métrica muda por rede e o LinkedIn inclui cliques",
    "claim": "Na análise de formatos da Buffer a métrica varia: taxa de engajamento na maioria das redes, % do alcance no Instagram, interações totais no Bluesky e Mastodon, views no YouTube. O LinkedIn inclui cliques na taxa; a maioria das outras redes não.",
    "value": "LinkedIn inclui cliques",
-   "type": "oficial",
+   "type": "estudo-observacional",
    "confidence": "moderada",
-   "caveat": "Afeta a comparação entre redes e formatos; não se sabe quanto os cliques pesam nos 21,77% do carrossel. A Buffer descreve as medianas como desempenho típico do seu dataset, não benchmarks universais.",
+   "caveat": "Afeta a comparação entre redes; não se sabe quanto os cliques pesam nos 21,77% do carrossel. A Buffer descreve medianas do próprio dataset (52M posts), não benchmarks universais. Tipo: estudo observacional.",
    "sources": [
     "buffer-com-resources-state-of-social-media-engagement-2026"
    ],
@@ -25834,11 +25839,12 @@
    "value": "ícone CR = metadados C2PA",
    "type": "oficial",
    "confidence": "moderada",
-   "caveat": "Base: comunicado do LinkedIn reproduzido em artigos Pulse (nível D; 05/2024 e 02/2025); a página oficial de ajuda não foi recuperada. O selo indica presença de credenciais de proveniência, não apenas 'gerado por IA'.",
+   "caveat": "Página oficial da Ajuda lida em 2026-12-03: 'cryptographically signed using C2PA Content Credentials will be noted with the C2PA icon'. O selo indica credenciais de proveniência, não apenas 'gerado por IA'.",
    "sources": [
     "linkedin-com-pulse-linkedin-adopts-c2pa-standard-patrick-corrigan-kwldf",
     "linkedin-com-pulse-linkedins-new-content-credentials-what-sirme",
-    "socialnexis-com-guides-ai-images-linkedin-post-reach"
+    "socialnexis-com-guides-ai-images-linkedin-post-reach",
+    "linkedin-com-help-linkedin-answer-a6282984"
    ],
    "verified_on": "2026-12-03",
    "volatility": "high",
@@ -26409,9 +26415,9 @@
    "title": "ByteDiagram: GIF no plano grátis; MP4 só nos pagos (segundo o fornecedor)",
    "claim": "ByteDiagram (bytediagram.com) existe. Segundo o próprio fornecedor (blog de 06/10/2026), o plano gratuito inclui GIF (animado e Timeline) e o MP4 está só nos planos pagos. Limites do free em 07/10/2026: projetos ilimitados, 2 créditos de IA/mês e até 30 nós.",
    "value": "GIF grátis; MP4 pago; free: 30 nós, 2 créditos de IA/mês",
-   "type": "oficial",
+   "type": "estimativa-de-fornecedor",
    "confidence": "moderada",
-   "caveat": "Parcial quanto ao manual (L149: 'MP4/GIF'). Fonte é o blog do fornecedor (nível B), parte interessada. Artigo do DEV (nível D, rastreado 30/05/2026) cita GIF ou MP4 sem ressalva: provável diferença de data.",
+   "caveat": "Parcial quanto ao manual (L149: 'MP4/GIF'). Fonte é o blog do fornecedor (nível B), parte interessada. Artigo do DEV (nível D) cita GIF ou MP4 sem ressalva: provável diferença de data. Tipo: estimativa de fornecedor.",
    "sources": [
     "bytediagram-com-blog-how-to-create-animated-architecture-diagrams-html",
     "bytediagram-com-blog-best-free-tools-animated-architecture-diagrams-html",
@@ -26533,7 +26539,7 @@
    "value": "Windows e macOS; plano gratuito; sem conta",
    "type": "oficial",
    "confidence": "moderada",
-   "caveat": "Parcial quanto ao manual (L150: 'spotlight'): o recurso 'spotlight' e o preço pago não foram confirmados. Fonte: site do fornecedor (nível B), página de um conversor de imagens.",
+   "caveat": "Parcial quanto ao manual (L150: 'spotlight'): o recurso 'spotlight' e o preço pago não foram confirmados. Fonte: site do próprio fornecedor (página oficial, lida em 2026-12-03).",
    "sources": [
     "savvyshot-app-tools-image-converter"
    ],
@@ -26648,7 +26654,7 @@
    "value": "24 × 600/1920 = 7,5 px",
    "type": "inferencia",
    "confidence": "baixa",
-   "caveat": "Parcial: a premissa (vídeo de 1920 px exibido a ~600 px de largura) vem da ref. [128] do manual (coanimator.com), não lida; só a conta foi verificada.",
+   "caveat": "A premissa (vídeo de 1920 px exibido a ~600 px) vem da ref. [128] do manual (coanimator.com), não lida; só a aritmética foi verificada. Sem fonte externa.",
    "sources": [],
    "verified_on": "2026-12-03",
    "volatility": "low",
@@ -26660,7 +26666,7 @@
    "manual_lines": [
     "L151"
    ],
-   "manual_verdict": "parcial",
+   "manual_verdict": "nao-verificavel",
    "q": "Q26.1",
    "verification_level": "trechos",
    "supersedes": [],
@@ -26765,8 +26771,8 @@
    "claim": "1080×1350 px (4:5) é a convenção dominante em 2026, mas o LinkedIn não publica tamanho de página. 1080×1080 (1:1) também é usado e um guia de 2020 citava 1920×1080. Vertical é escolha de design: tratar como padrão da skill, não como regra da plataforma.",
    "value": "1080×1350 (4:5) ou 1080×1080 (1:1)",
    "type": "opiniao",
-   "confidence": "moderada",
-   "caveat": "Manual: '1080×1350 px (4:5)' como regra. Só blogs (nível D) dão o número; os trechos lidos do LinkedIn Help (documentos, FAQ, tipos de mídia) não definem dimensões. Reconferir no upload.",
+   "confidence": "baixa",
+   "caveat": "Manual: '1080×1350 px (4:5)' como regra. Só blogs (nível D) dão o número; os trechos lidos do LinkedIn Help não definem dimensões. Confiança baixa: só fontes D.",
    "sources": [
     "ghostwriting-ai-com-posts-linkedin-carousel-size",
     "contentin-io-blog-linkedin-carousel-size",
@@ -27081,8 +27087,8 @@
    "claim": "Para posts de documento o LinkedIn não publica tamanho de página, zona segura, fonte mínima nem número ideal de slides; ContentIn e ghostwriting-ai admitem isso e pedem tratar todo número como diretriz. A skill deve rotular esses valores como convenção.",
    "value": "",
    "type": "opiniao",
-   "confidence": "moderada",
-   "caveat": "Baseado na admissão de dois blogs (nível D) e em trechos do Help sem dimensões; o Help não foi lido na íntegra, então reconferir antes de afirmar 'o LinkedIn nunca publica'.",
+   "confidence": "baixa",
+   "caveat": "Baseado na admissão de dois blogs (nível D) e em trechos do Help sem dimensões; o Help não foi lido na íntegra. Confiança baixa: só fontes D.",
    "sources": [
     "contentin-io-blog-linkedin-carousel-size",
     "ghostwriting-ai-com-posts-linkedin-carousel-size"
@@ -27869,7 +27875,7 @@
    "value": "+25% de altura (4:5 vs 1:1)",
    "type": "opiniao",
    "confidence": "baixa",
-   "caveat": "Manual (L164): '4:5 (~25% mais ecrã mobile que 1:1) e 1:1 exibem sem corte'. A aritmética está certa; a garantia de 'sem corte' não tem fonte oficial.",
+   "caveat": "Manual (L164): '4:5 (~25% mais ecrã mobile que 1:1) e 1:1 exibem sem corte'. A aritmética está certa; a garantia de 'sem corte' não tem fonte oficial lida.",
    "sources": [],
    "verified_on": "2026-12-03",
    "volatility": "medium",
@@ -27883,7 +27889,7 @@
    "manual_lines": [
     "L164"
    ],
-   "manual_verdict": "parcial",
+   "manual_verdict": "nao-verificavel",
    "q": "Q27",
    "rule_use": "image-check",
    "verification_level": "trechos",
@@ -28783,11 +28789,12 @@
    "value": "2000 caracteres",
    "type": "codigo-aberto",
    "confidence": "moderada",
-   "caveat": "Confere com o manual (L167). Lido só em comentários de issues do repositório (jan/2025) e blog de fornecedor (out/2026), não no código; o item alt.bluesky.limit (Q27) lê MAX_ALT_TEXT = 2000 no cliente oficial.",
+   "caveat": "Confere com o manual (L167). constants.ts (2026-12-03): 'export const MAX_ALT_TEXT = 2000'; o histórico 1.000→2.000 vem de issues do repositório (2024–2025) e blog de fornecedor.",
    "sources": [
     "github-com-bluesky-social-social-app-issues-7454",
     "github-com-bluesky-social-social-app-issues-4998",
-    "getskyscraper-com-blog-how-to-add-alt-text-on-bluesky"
+    "getskyscraper-com-blog-how-to-add-alt-text-on-bluesky",
+    "raw-githubusercontent-com-bluesky-social-social-app-main-src-lib-constants-ts"
    ],
    "verified_on": "2026-12-03",
    "volatility": "medium",
@@ -29940,12 +29947,13 @@
    "value": "postar o próprio material 'part of the time'; uso principal = curiosidade",
    "type": "oficial",
    "confidence": "baixa",
-   "caveat": "Página oficial NÃO lida: texto só citado em comentários (fonte D). Caso isolado de set/2026: um usuário disse a um autor que 'Each of your submissions is self-promoting' e que isso contraria as diretrizes.",
+   "caveat": "Página oficial lida em 2026-12-03: a diretriz é literal. A variante 'occasionally' vem de thread de 2020 (nível D); o caso de set/2026 é relato isolado.",
    "sources": [
     "news-ycombinator-com-item-id-38708781",
     "news-ycombinator-com-item-id-45090200",
     "news-ycombinator-com-item-id-24353959",
-    "news-ycombinator-com-item-id-49783865"
+    "news-ycombinator-com-item-id-49783865",
+    "hn-newsguidelines"
    ],
    "verified_on": "2026-12-03",
    "volatility": "medium",
@@ -32703,9 +32711,9 @@
    "title": "360Brew: os 150B de parâmetros conferem (arXiv 2501.16450)",
    "claim": "O paper arXiv 2501.16450 apresenta o 360Brew V1.0 como 'a 150B parameter, decoder-only model': os 150 mil milhões de parâmetros do manual conferem.",
    "value": "150B parâmetros, decoder-only (confere)",
-   "type": "oficial",
+   "type": "estudo-controlado",
    "confidence": "moderada",
-   "caveat": "Paper lido por trecho (arXiv, nível B; autores não confirmados no trecho). 'Baseado em LLaMA 3' (L024) não foi verificado (ver rank.linkedin.l024-unverified-numbers).",
+   "caveat": "Paper lido por trecho (arXiv, nível B; autores não confirmados no trecho). 'Baseado em LLaMA 3' (L024) não foi verificado (ver rank.linkedin.l024-unverified-numbers). Tipo: paper/preprint (arXiv), não documentação oficial.",
    "sources": [
     "arxiv-org-abs-2501-16450"
    ],
@@ -32734,9 +32742,9 @@
    "title": "360Brew: 'março de 2026' e '~30 classificadores' sem fonte; paper é de jan/2025",
    "claim": "O paper arXiv 2501.16450 (27/01/2025) descreve um 'research pre-production model' de 150B parâmetros que resolve >30 tarefas preditivas (métricas offline). O LinkedIn anunciou em 12/03/2026 um novo ranking com LLMs sem citar '360Brew', '150B' nem a substituição de ~30 classificadores: o vínculo não está confirmado.",
    "value": "paper de jan/2025 (pre-production); 'março de 2026' e substituição de ~30 classificadores: não confirmados",
-   "type": "oficial",
+   "type": "estudo-controlado",
    "confidence": "moderada",
-   "caveat": "Falta de fonte não prova que não houve implantação do 360Brew. O blog oficial de 12/03/2026 (Engineering the next generation of LinkedIn's Feed) descreve outro sistema; paper lido por trecho.",
+   "caveat": "Falta de fonte não prova que não houve implantação do 360Brew. O blog oficial de 12/03/2026 (Engineering the next generation of LinkedIn's Feed) descreve outro sistema; paper lido por trecho. Tipo: paper/preprint (arXiv), não documentação oficial.",
    "sources": [
     "arxiv-org-abs-2501-16450"
    ],
@@ -32960,9 +32968,9 @@
    "title": "L025 (HN): fórmula, FAQ, 'duas horas' e comentário do autor — não verificados",
    "claim": "Não verificado em Q30: fórmula do HN ((votos−1)^0,8 / (idade em horas + 2)^1,8); FAQ oficial com filtros antiabuso, flags, penalização de controvérsia e moderação; 'sem interesse técnico nas 2 primeiras horas o post não vence a gravidade'; comentário inicial do autor = 2×–3× na 1ª hora.",
    "value": "não verificado",
-   "type": "codigo-aberto",
+   "type": "opiniao",
    "confidence": "muito-baixa",
-   "caveat": "não verificado: nenhuma fonte lida (orçamento esgotado). Conferir na origem: FAQ oficial do HN e o código news.arc.",
+   "caveat": "não verificado: nenhuma fonte lida (orçamento esgotado). Conferir na origem: FAQ oficial do HN e o código news.arc. Tipo rebaixado: nenhuma fonte lida.",
    "sources": [],
    "verified_on": "2026-12-03",
    "volatility": "medium",
@@ -32991,9 +32999,9 @@
    "title": "L025 (Reddit): Hot log10, pesos 10/100/1.000 e 90% em New — não verificados",
    "claim": "Não verificado em Q30: Hot do Reddit com escala log10 dos votos líquidos mais o carimbo temporal em blocos de 12,5 h (45.000 s); os primeiros 10 upvotes pesam como os 100 seguintes e como os 1.000 seguintes; ~90% dos posts morrem em New sem 5–15 upvotes nos primeiros 15–30 min.",
    "value": "não verificado",
-   "type": "codigo-aberto",
+   "type": "opiniao",
    "confidence": "muito-baixa",
-   "caveat": "não verificado: nenhuma fonte lida; conferir o código Hot arquivado do Reddit. A estimativa de 90% em New é de fornecedor, sem método.",
+   "caveat": "não verificado: nenhuma fonte lida; conferir o código Hot arquivado do Reddit. A estimativa de 90% em New é de fornecedor, sem método. Tipo rebaixado: nenhuma fonte lida.",
    "sources": [],
    "verified_on": "2026-12-03",
    "volatility": "medium",
@@ -35072,9 +35080,9 @@
    "title": "Console.dev: 2 slots por edição semanal e preço só por e-mail",
    "claim": "O Console.dev não publica preço (contato por e-mail). Vende 2 slots por edição semanal (quinta-feira): Main ad (entrada de ~30 caracteres no índice + anúncio de até 100 caracteres antes do conteúdo) e Contents-only ad (entrada de ~30 caracteres no fim do índice, com link). Não aceita pagamento por reviews.",
    "value": "2 slots/edição; sem preço público",
-   "type": "oficial",
+   "type": "estimativa-de-fornecedor",
    "confidence": "baixa",
-   "caveat": "Fonte única (página do próprio vendedor, nível D no registro). O anunciante precisa cumprir os critérios de seleção do Console.dev (página de critérios não lida). Página lida na íntegra em 2026-12-03.",
+   "caveat": "Fonte única (página do próprio vendedor, nível D no registro). O anunciante precisa cumprir os critérios de seleção do Console.dev (página de critérios não lida). Página lida na íntegra em 2026-12-03. Tipo: informação do próprio vendedor, não documentação.",
    "sources": [
     "console-dev-advertise"
    ],
@@ -35869,7 +35877,7 @@
    "value": "sem benchmark independente (Reddit/X); sem dado BR/BRL",
    "type": "inferencia",
    "confidence": "muito-baixa",
-   "caveat": "Busca limitada (5 resultados 'basic' por plataforma): ausência de achado não é prova de ausência. Todos os benchmarks são de fornecedores.",
+   "caveat": "Busca limitada (5 resultados 'basic' por plataforma): ausência de achado não prova de ausência. Sem fonte externa lida.",
    "sources": [],
    "verified_on": "2026-12-03",
    "volatility": "medium",
@@ -35884,7 +35892,7 @@
    "manual_lines": [
     "EXT"
    ],
-   "manual_verdict": "extensao",
+   "manual_verdict": "nao-verificavel",
    "q": "Q31.3",
    "rule_use": "expect",
    "verification_level": "trechos",
@@ -36945,9 +36953,9 @@
    "title": "OpenRouter: sem seed em Gemini, OpenAI, Grok, Riverflow, Recraft e MAI",
    "claim": "OpenRouter: não existe seed em Gemini, Grok, OpenAI, Riverflow, Recraft e MAI (e n é limitado a 1 em FLUX.2, Gemini, Grok, Riverflow e MAI). No FLUX.2 Klein o mesmo seed reproduziu a imagem byte a byte. Consistência de série em Gemini/OpenAI não pode contar com seed.",
    "value": "",
-   "type": "oficial",
+   "type": "estimativa-de-fornecedor",
    "confidence": "moderada",
-   "caveat": "Do blog da OpenRouter (18/09/2026, nível B); o suporte por provedor pode mudar. A última frase é inferência a partir dos fatos medidos.",
+   "caveat": "Do blog da OpenRouter (18/09/2026, nível B); o suporte por provedor pode mudar. A última frase é inferência a partir dos fatos medidos. Tipo: medição do próprio fornecedor (blog), não documentação.",
    "sources": [
     "openrouter-ai-blog-insights-image-generation-models-compared"
    ],
@@ -36978,9 +36986,9 @@
    "title": "OpenRouter: a mesma imagem custou de US$ 0,006 a US$ 0,134 em 20 modelos (22x)",
    "claim": "Comparativo do OpenRouter (1 prompt, 20 modelos, configuração padrão): a mesma imagem foi faturada entre US$ 0,006 e US$ 0,134 (22x). Só o parâmetro quality dos modelos da OpenAI moveu a imagem de US$ 0,006 a US$ 0,211. Não há modelo de imagem ':free'; os baratos começam em cerca de 1 centavo de dólar.",
    "value": "US$ 0,006–0,134 (padrão) | OpenAI quality: US$ 0,006–0,211",
-   "type": "oficial",
+   "type": "estimativa-de-fornecedor",
    "confidence": "moderada",
-   "caveat": "Base: 1 prompt, 20 modelos, preços de set/2026, só do OpenRouter, que vende o acesso aos modelos (conflito de interesse); sem tabela oficial dos fornecedores. Confirme com usage.cost.",
+   "caveat": "Base: 1 prompt, 20 modelos, preços de set/2026, só do OpenRouter, que vende o acesso aos modelos (conflito de interesse); sem tabela oficial dos fornecedores. Confirme com usage.cost. Tipo: medição do próprio fornecedor (blog), não documentação.",
    "sources": [
     "openrouter-ai-blog-tutorials-image-generation-models"
    ],
@@ -37010,9 +37018,9 @@
    "title": "OpenRouter gpt-image-2: US$ 0,0060 por 1024x1024 PNG (por token), o mais barato",
    "claim": "Tabela de 20 modelos do OpenRouter (2026-09-18): openai/gpt-image-2 foi o mais barato, US$ 0,0060 por imagem 1024x1024 PNG, cobrança por token (quality não declarado). No teste de texto da embalagem de café o mesmo modelo faturou US$ 0,0135; só o quality move o custo de US$ 0,006 a US$ 0,211.",
    "value": "US$ 0,0060 (tabela) | US$ 0,0135 (teste de texto) | até US$ 0,211 (quality)",
-   "type": "oficial",
+   "type": "estimativa-de-fornecedor",
    "confidence": "moderada",
-   "caveat": "1 prompt por modelo; cobrança por token varia com prompt e quality, então não há preço único. Fonte vende o acesso (conflito de interesse). GPT Image 2.5/2.6 ficaram fora da tabela.",
+   "caveat": "1 prompt por modelo; cobrança por token varia com prompt e quality, então não há preço único. Fonte vende o acesso (conflito de interesse). GPT Image 2.5/2.6 ficaram fora da tabela. Tipo: medição do próprio fornecedor (blog), não documentação.",
    "sources": [
     "openrouter-ai-blog-insights-image-generation-models-compared",
     "openrouter-ai-blog-tutorials-image-generation-models"
@@ -37043,9 +37051,9 @@
    "title": "OpenRouter Gemini Image: 3.1 Flash US$ 0,0672 e 3 Pro US$ 0,1344 (o mais caro)",
    "claim": "Tabela de 20 modelos do OpenRouter (2026-09-18), 1024x1024 PNG, cobrança por token: google/gemini-3.1-flash-image faturou US$ 0,0672 por imagem e google/gemini-3-pro-image, o mais caro da tabela, US$ 0,1344.",
    "value": "3.1 Flash US$ 0,0672 | 3 Pro US$ 0,1344 (1024x1024)",
-   "type": "oficial",
+   "type": "estimativa-de-fornecedor",
    "confidence": "moderada",
-   "caveat": "1 prompt por modelo; cobrança por token varia com o prompt. Fonte vende o acesso (conflito de interesse); sem tabela oficial do Google lida; Nano Banana 2.1 não consta da tabela.",
+   "caveat": "1 prompt por modelo; cobrança por token varia com o prompt. Fonte vende o acesso (conflito de interesse); sem tabela oficial do Google lida; Nano Banana 2.1 não consta da tabela. Tipo: medição do próprio fornecedor (blog), não documentação.",
    "sources": [
     "openrouter-ai-blog-insights-image-generation-models-compared"
    ],
@@ -37108,9 +37116,9 @@
    "title": "OpenRouter Recraft v4.1: US$ 0,035 (WebP 1024x1024); vetor US$ 0,080",
    "claim": "Tabela de 20 modelos do OpenRouter (2026-09-18): recraft/recraft-v4.1 faturou US$ 0,0350 por imagem 1024x1024 WebP, cobrança por imagem; a variante recraft-v4.1-vector custou US$ 0,0800 (SVG).",
    "value": "US$ 0,0350 (WebP) | US$ 0,0800 (SVG, vetor)",
-   "type": "oficial",
+   "type": "estimativa-de-fornecedor",
    "confidence": "moderada",
-   "caveat": "1 prompt por modelo, preço de set/2026; cobrança por imagem (não varia com o tamanho do prompt). Fonte vende o acesso (conflito de interesse).",
+   "caveat": "1 prompt por modelo, preço de set/2026; cobrança por imagem (não varia com o tamanho do prompt). Fonte vende o acesso (conflito de interesse). Tipo: medição do próprio fornecedor (blog), não documentação.",
    "sources": [
     "openrouter-ai-blog-insights-image-generation-models-compared"
    ],
@@ -38236,8 +38244,8 @@
    "claim": "Dois fornecedores de code-to-image (Codeshot, Snipsco) convergem: 5–20 linhas, no máximo ~80 caracteres de largura, fonte grande e cores de alto contraste, legível no celular sem zoom. Mais de 20 linhas já força fonte pequena (Codeshot); acima de ~25 o texto fica pequeno no celular (Snipsco).",
    "value": "5–20 linhas; ~80 colunas",
    "type": "estimativa-de-fornecedor",
-   "confidence": "moderada",
-   "caveat": "Manual: '5 a 20 linhas (≤80 chars/linha)' confere; 'evitar colar 40+ linhas': direção certa, mas o limiar das fontes é menor. Regras de bolso de nível D, sem estudo controlado.",
+   "confidence": "baixa",
+   "caveat": "Manual: '5 a 20 linhas (≤80 chars/linha)' confere; 'evitar colar 40+ linhas': direção certa, mas o limiar das fontes é menor. Regras de bolso de nível D. Confiança baixa: só fontes D.",
    "sources": [
     "codeshot-io-guides-code-screenshot-best-practices",
     "snipsco-com-blog-how-to-make-a-code-screenshot"
@@ -38406,8 +38414,8 @@
    "claim": "Testar onde a imagem será vista: abrir o arquivo no celular (ou numa janela de ~400 px de largura); se precisar de zoom, falhou. Um desktop de 1920 px reduzido a 600 px faz um rótulo de 24 px ficar com ~7,5 px (24×600/1920); recorte mais justo ou fonte maior na origem recupera, qualidade de exportação não.",
    "value": "24 px → ~7,5 px",
    "type": "estimativa-de-fornecedor",
-   "confidence": "moderada",
-   "caveat": "Confere com o manual (L151, L184). Regras de fornecedores (CoAnimator, Codeshot; nível D); o cálculo é exato. Gravar o ecrã inteiro a 1920 px sem zoom é o erro a evitar.",
+   "confidence": "baixa",
+   "caveat": "Confere com o manual (L151, L184). Regras de fornecedores (CoAnimator, Codeshot; nível D); o cálculo é exato. Confiança baixa: só fontes D.",
    "sources": [
     "coanimator-com-blog-github-readme-demo-gif",
     "codeshot-io-guides-code-screenshot-best-practices"
@@ -39693,9 +39701,9 @@
    "title": "L088 (LinkedIn 'AI slop', HN e Reddit): não verificado no Q34.1",
    "claim": "Não verificado no Q34.1 (cabe ao Q34.2): LinkedIn lançou em ago/2026 opção para denunciar AI slop (>1 milhão de utilizadores em 3 semanas); em nov/2026 classificadores cortaram >20% das visualizações de comentários gerados por IA; HN, r/LocalLLaMA e r/ShowMeYourSaaS proíbem texto gerado ou editado por IA.",
    "value": "",
-   "type": "oficial",
+   "type": "opiniao",
    "confidence": "muito-baixa",
-   "caveat": "não verificado no Q34.1: sem fonte lida. Verificar nos itens do Q34.2 e das demais pesquisas sobre a L088.",
+   "caveat": "não verificado no Q34.1: sem fonte lida. Verificar nos itens do Q34.2 e das demais pesquisas sobre a L088. Tipo rebaixado: nenhuma fonte lida.",
    "sources": [],
    "verified_on": "2026-12-03",
    "volatility": "high",
@@ -39755,10 +39763,11 @@
    "value": "30/07/2026",
    "type": "oficial",
    "confidence": "moderada",
-   "caveat": "Manual (L088): “Em agosto de 2026, o LinkedIn tornou-se a primeira grande rede a introduzir…”. Corrigido: a data é 30/07/2026; “primeira grande rede” não foi verificado. Fonte: imprensa (nível C).",
+   "caveat": "Manual (L088): 'Em agosto de 2026...'. TechCrunch (30/07) e Pulse (03/08) datam o anúncio em 30/07; Pressroom: 'rolled it out in August'. 'Primeira grande rede' não verificado.",
    "sources": [
     "techcrunch-com-2026-07-30-linkedin-adds-a-button-to-report-ai-generated-slop",
-    "linkedin-com-pulse-linkedin-gave-everyone-button-report-your-content-ai-slop-sar"
+    "linkedin-com-pulse-linkedin-gave-everyone-button-report-your-content-ai-slop-sar",
+    "news-linkedin-com-2026-how-linkedin-is-tackling-ai-slop"
    ],
    "verified_on": "2026-12-03",
    "volatility": "low",
@@ -39788,9 +39797,10 @@
    "value": "classificadores + sinal privado (não é rótulo público)",
    "type": "oficial",
    "confidence": "moderada",
-   "caveat": "Manual (L088): plataformas e usuários “penalizam ativamente” o AI slop. Parcial: confirmado só para o LinkedIn; HN e Reddit não verificados aqui; “usuários penalizam” é opinião.",
+   "caveat": "Manual (L088): plataformas e usuários 'penalizam ativamente' o AI slop. Pressroom: 'share this feedback signal directly with members through post analytics, offering private insights'. HN/Reddit não verificados; 'usuários penalizam' é opinião.",
    "sources": [
-    "techcrunch-com-2026-07-30-linkedin-adds-a-button-to-report-ai-generated-slop"
+    "techcrunch-com-2026-07-30-linkedin-adds-a-button-to-report-ai-generated-slop",
+    "news-linkedin-com-2026-how-linkedin-is-tackling-ai-slop"
    ],
    "verified_on": "2026-12-03",
    "volatility": "medium",
@@ -39820,10 +39830,11 @@
    "value": "> 1 milhão de usuários",
    "type": "oficial",
    "confidence": "baixa",
-   "caveat": "Manual (L088): “mais de 1 milhão de utilizadores nas primeiras três semanas”. Parcial: fonte de nível D; o artigo original da Social Media Today só foi lido como trecho de busca.",
+   "caveat": "Manual (L088): 'mais de 1 milhão... três semanas'. Pressroom: 'More than 1 million members have used the new \"Seems Like AI Slop\" button since we rolled it out in August'. O prazo varia nas fontes (SMT fala em três).",
    "sources": [
     "linkedin-com-posts-analytics-india-magazine-linkedin-aislop-contentquality-activ",
-    "socialmediatoday-com-news-linkedin-cracks-down-on-ai-generated-comments-874707"
+    "socialmediatoday-com-news-linkedin-cracks-down-on-ai-generated-comments-874707",
+    "news-linkedin-com-2026-how-linkedin-is-tackling-ai-slop"
    ],
    "verified_on": "2026-12-03",
    "volatility": "medium",
@@ -39851,9 +39862,9 @@
    "title": "LinkedIn: >20% a menos de views em comentários 'slop' foi resultado de teste",
    "claim": "Em nov/2026 (Social Media Today, 15/11/2026; post de 17/11/2026) o LinkedIn disse: “In testing we're already seeing a >20% reduction in views of slop comments, and they will be rolled out to everyone soon.” Era resultado de teste; o lançamento geral ainda viria.",
    "value": "> 20% (em teste)",
-   "type": "oficial",
+   "type": "opiniao",
    "confidence": "moderada",
-   "caveat": "Manual (L088): “lançou novos classificadores… que reduziram em mais de 20% as visualizações”. Parcial: foi teste, não lançamento geral. Fontes: imprensa (C) e post (D), lidos por trecho.",
+   "caveat": "Manual (L088): “lançou novos classificadores… que reduziram em mais de 20% as visualizações”. Parcial: foi teste, não lançamento geral. Fontes: imprensa (C) e post (D), lidos por trecho. Tipo rebaixado: fontes de imprensa e post (C/D), lidas por trecho.",
    "sources": [
     "socialmediatoday-com-news-linkedin-cracks-down-on-ai-generated-comments-874707",
     "linkedin-com-posts-innakuts-linkedin-says-it-has-reduced-views-of-low-quality-ac"
@@ -39885,9 +39896,9 @@
    "title": "r/LocalLLaMA e r/ShowMeYourSaaS proíbem texto de IA? Não verificado no Q34.2",
    "claim": "Não verificado no Q34.2: que r/LocalLLaMA e r/ShowMeYourSaaS proíbem explicitamente texto ou comentários gerados ou editados por IA. As regras são por comunidade e só 3 trechos das Reddit Rules globais foram lidos.",
    "value": "",
-   "type": "oficial",
+   "type": "opiniao",
    "confidence": "muito-baixa",
-   "caveat": "não verificado. Se o Reddit tem rotulagem global de IA também não foi verificado.",
+   "caveat": "não verificado. Se o Reddit tem rotulagem global de IA também não foi verificado. Tipo rebaixado: nenhuma fonte lida.",
    "sources": [],
    "verified_on": "2026-12-03",
    "volatility": "medium",

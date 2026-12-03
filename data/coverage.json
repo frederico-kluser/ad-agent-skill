@@ -612,8 +612,8 @@
     "cmp.autoral.foto-autorizacao"
    ],
    "verdicts": {
-    "extensao": 484,
-    "nao-verificavel": 10,
+    "extensao": 483,
+    "nao-verificavel": 11,
     "parcial": 3,
     "contexto": 2,
     "confirmada": 1
@@ -720,7 +720,7 @@
     "frame.scope"
    ],
    "verdicts": {
-    "contexto": 1
+    "nao-verificavel": 1
    }
   },
   "L005": {
@@ -763,7 +763,7 @@
     "frame.scope"
    ],
    "verdicts": {
-    "contexto": 1
+    "nao-verificavel": 1
    }
   },
   "L014": {
@@ -2156,9 +2156,9 @@
     "cap.video.unverified-claims"
    ],
    "verdicts": {
-    "parcial": 10,
+    "parcial": 9,
     "confirmada": 4,
-    "nao-verificavel": 2
+    "nao-verificavel": 3
    }
   },
   "L152": {
@@ -2229,8 +2229,8 @@
    ],
    "verdicts": {
     "confirmada": 4,
-    "parcial": 3,
-    "nao-verificavel": 2
+    "nao-verificavel": 3,
+    "parcial": 2
    }
   },
   "L165": {
@@ -2354,7 +2354,7 @@
     "chk.intro"
    ],
    "verdicts": {
-    "contexto": 1
+    "nao-verificavel": 1
    }
   },
   "L177": {
@@ -2362,7 +2362,7 @@
     "chk.1.fold"
    ],
    "verdicts": {
-    "parcial": 1
+    "nao-verificavel": 1
    }
   },
   "L178": {
@@ -2370,7 +2370,7 @@
     "chk.2.zero-click"
    ],
    "verdicts": {
-    "contexto": 1
+    "nao-verificavel": 1
    }
   },
   "L179": {
@@ -2378,7 +2378,7 @@
     "chk.3.five-killers"
    ],
    "verdicts": {
-    "confirmada": 1
+    "nao-verificavel": 1
    }
   },
   "L180": {
@@ -2386,7 +2386,7 @@
     "chk.4.lexical-burstiness"
    ],
    "verdicts": {
-    "parcial": 1
+    "nao-verificavel": 1
    }
   },
   "L181": {
@@ -2394,7 +2394,7 @@
     "chk.5.first-hand"
    ],
    "verdicts": {
-    "parcial": 1
+    "nao-verificavel": 1
    }
   },
   "L182": {
@@ -2402,7 +2402,7 @@
     "chk.6.formatting"
    ],
    "verdicts": {
-    "parcial": 1
+    "nao-verificavel": 1
    }
   },
   "L183": {
@@ -2410,7 +2410,7 @@
     "chk.7.hashtags-links"
    ],
    "verdicts": {
-    "parcial": 1
+    "nao-verificavel": 1
    }
   },
   "L184": {
@@ -2422,7 +2422,8 @@
    ],
    "verdicts": {
     "confirmada": 2,
-    "parcial": 2
+    "nao-verificavel": 1,
+    "parcial": 1
    }
   },
   "L185": {
@@ -2430,7 +2431,7 @@
     "chk.9.dimensions-alt"
    ],
    "verdicts": {
-    "confirmada": 1
+    "nao-verificavel": 1
    }
   },
   "L186": {
@@ -2438,7 +2439,7 @@
     "chk.10.critical-window"
    ],
    "verdicts": {
-    "parcial": 1
+    "nao-verificavel": 1
    }
   }
  },
