@@ -1,4 +1,4 @@
-"""Todo comando `python scripts/ad.py ...` documentado no README.md e no SKILL.md deve rodar (exit 0 ou 1) em um diretório com os arquivos de exemplo.
+"""Todo comando `python scripts/ad.py ...` documentado no README.md, no SKILL.md e em docs/ deve rodar (exit 0 ou 1) em um diretório com os arquivos de exemplo.
 
 Pega a deriva entre a documentação e o código (ex.: um exemplo que exige um parâmetro que a doc não menciona)."""
 
@@ -16,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 AD = str(ROOT / "scripts" / "ad.py")
-DOCS = ("README.md", "SKILL.md")
+DOCS = ("README.md", "SKILL.md", "docs/ARQUITETURA.md", "docs/COMO-VERIFICAR.md")
 NETWORK = ("generate", "install.py")  # exigem rede/chave ou instalam fora do repositório
 GOOD = "Cortei a latência p99 da nossa API de 200ms para 84ms. Não usei cache.\n\nO problema: cada requisição abria uma conexão nova com o Postgres. Perdi duas semanas culpando o ORM.\n\nCriei o índice (migration 0042), subi o pool de 10 para 40 e medi por 48h. O p99 caiu 58%.\n\nLimitação: o índice custa 600MB de disco e atrasa o INSERT em ~7%."
 
@@ -39,9 +39,7 @@ def documented_commands() -> list[tuple[str, str]]:
     found = []
     for doc in DOCS:
         text = (ROOT / doc).read_text(encoding="utf-8")
-        candidates = []
-        for block in re.findall(r"```(?:bash|sh|shell)?\n(.*?)```", text, flags=re.S):
-            candidates += block.splitlines()
+        candidates = _code_lines(text)
         candidates += re.findall(r"`(python3? scripts/ad\.py[^`\n]+)`", text)
         for line in candidates:
             line = line.strip()
@@ -51,6 +49,21 @@ def documented_commands() -> list[tuple[str, str]]:
                 continue
             found.append((doc, line))
     return sorted(set(found))
+
+
+def _code_lines(text: str) -> list[str]:
+    """Linhas dentro de cercas ```, emparelhadas em ordem (linguagem da cerca não importa).
+
+    Um regex de bloco com linguagem opcional desalinha as cercas quando um bloco ```python precede um ```bash:
+    a cerca de abertura de um vira o "fim" do outro e as linhas do meio somem do teste."""
+    inside, lines = False, []
+    for line in text.splitlines():
+        if line.lstrip().startswith("```"):
+            inside = not inside
+            continue
+        if inside:
+            lines.append(line)
+    return lines
 
 
 class DocumentedCommandsTests(unittest.TestCase):
