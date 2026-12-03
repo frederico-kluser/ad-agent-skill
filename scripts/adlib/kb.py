@@ -91,8 +91,15 @@ def search(query: str, limit: int = 8, platform: str | None = None, topic: str |
             score += min(2, hay_claim.count(t)) * 1.0
         if score > 0:
             scored.append((score, it))
-    scored.sort(key=lambda x: (-x[0], x[1]["id"]))
-    return [dict(it, _score=round(s, 1)) for s, it in scored[:limit]]
+    # Itens substituídos vão para o fim e levam o rótulo legível que o CLI renderiza.
+    scored.sort(key=lambda x: (1 if x[1].get("superseded_by") else 0, -x[0], x[1]["id"]))
+    results = []
+    for score, it in scored[:limit]:
+        row = dict(it, _score=round(score, 1))
+        if it.get("superseded_by"):
+            row["_label"] = f"substituído por {it['superseded_by']}"
+        results.append(row)
+    return results
 
 
 def get_item(item_id: str) -> dict | None:
