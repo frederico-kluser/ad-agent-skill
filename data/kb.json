@@ -41134,6 +41134,1398 @@
    "verification_level": "trechos",
    "supersedes": [],
    "superseded_by": null
+  },
+  {
+   "id": "ch.this-week-in-rust.submission",
+   "topic": "channels",
+   "platform": "other",
+   "title": "This Week in Rust: envio por PR no rascunho da próxima edição",
+   "claim": "O repositório oficial do TWiR instrui a propor conteúdo para a próxima newsletter (pasta drafts/) abrindo um Pull Request que atualiza a seção; a edição também aceita indicação por Bluesky, Mastodon ou PR.",
+   "value": "envio: PR no rascunho, Bluesky ou Mastodon",
+   "type": "oficial",
+   "confidence": "alta",
+   "caveat": "\"create a new Pull Request updating the relevant section in the draft\" (README); \"Tag us at @thisweekinrust.bsky.social ... or send us a pull request\" (edição 680). A seleção é dos editores.",
+   "sources": [
+    "github-com-rust-lang-this-week-in-rust-blob-main-readme-md",
+    "this-week-in-rust-org-blog-2026-12-02-this-week-in-rust-680"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "medium",
+   "tags": [
+    "this-week-in-rust",
+    "rust",
+    "newsletter",
+    "canal"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "Q29.4",
+   "rule_use": "channel.rule",
+   "verification_level": "integral",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "ch.this-week-in-rust.content-not-accepted",
+   "topic": "channels",
+   "platform": "other",
+   "title": "TWiR não aceita paywall, captura de e-mail, duplicata ou rant",
+   "claim": "A lista oficial do que o TWiR não procura inclui paywall (inclusive Medium pago), conteúdo que exige e-mail ou dados para acesso, duplicata de posts recentes e rants sobre a comunidade.",
+   "value": "sem paywall, captura de e-mail, duplicata ou rant",
+   "type": "oficial",
+   "confidence": "alta",
+   "caveat": "\"Anything behind a paywall (this includes Medium's paid article / members-only mechanism)\"; \"Anything that requires information to be shared/captured (like an email address) in order to access\".",
+   "sources": [
+    "github-com-rust-lang-this-week-in-rust-blob-main-readme-md"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "medium",
+   "tags": [
+    "this-week-in-rust",
+    "rust",
+    "newsletter",
+    "canal"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "Q29.4",
+   "rule_use": "channel.rule",
+   "verification_level": "integral",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "ch.this-week-in-rust.llm-policy",
+   "topic": "channels",
+   "platform": "other",
+   "title": "TWiR: artigo escrito por LLM não é aceito (autoria humana)",
+   "claim": "O TWiR declara que espera links de artigos criados por humanos e 'não aceita artigos escritos por LLMs'; artigos com saída excessiva de LLM podem ser recusados a critério dos editores. Tradução automática de outro idioma é permitida.",
+   "value": "autoria humana; tradução automática permitida",
+   "type": "oficial",
+   "confidence": "alta",
+   "caveat": "\"We expect community links to be articles that were created by humans. We don't accept articles written by LLMs.\"; \"Articles that were machine-translated from another language are allowed.\"",
+   "sources": [
+    "github-com-rust-lang-this-week-in-rust-blob-main-readme-md"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "high",
+   "tags": [
+    "this-week-in-rust",
+    "rust",
+    "newsletter",
+    "canal"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "Q29.4",
+   "rule_use": "channel.rule",
+   "verification_level": "integral",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "ch.this-week-in-rust.tooling-updates-closed",
+   "topic": "channels",
+   "platform": "other",
+   "title": "TWiR não aceita mais PR para a seção Project/Tooling Updates",
+   "claim": "A seção Project/Tooling Updates deixou de aceitar submissões por pull request: 'We are no longer accepting pull request submissions for the Project/Tooling Updates section'; updates precisam ser mais informativos que um changelog.",
+   "value": "Project/Tooling Updates: PR fechado",
+   "type": "oficial",
+   "confidence": "alta",
+   "caveat": "A página remete à issue #8575 para detalhes, não lida; a alternativa atual para anunciar um projeto não consta no README lido.",
+   "sources": [
+    "github-com-rust-lang-this-week-in-rust-blob-main-readme-md"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "high",
+   "tags": [
+    "this-week-in-rust",
+    "rust",
+    "newsletter",
+    "canal"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "Q29.4",
+   "rule_use": "channel.rule",
+   "verification_level": "integral",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "ch.postgres-weekly.submission",
+   "topic": "channels",
+   "platform": "other",
+   "title": "Postgres Weekly: envie o link ao editor; inclusão é editorial",
+   "claim": "O rodapé da edição #376 orienta: 'Got a link for us? Reply and tell us. We can't include everything but we'll look at anything you send.' Não há formulário público nem garantia de inclusão.",
+   "value": "envio por resposta ao e-mail; curadoria editorial",
+   "type": "oficial",
+   "confidence": "moderada",
+   "caveat": "Trecho da edição #376 (2020), não da edição atual (#676); a newsletter não publica critérios de seleção. Reconfirmar o canal antes de contar com ele.",
+   "sources": [
+    "postgresweekly-com-issues-376"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "high",
+   "tags": [
+    "postgres-weekly",
+    "postgres",
+    "newsletter",
+    "canal"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "Q29.4",
+   "rule_use": "channel.rule",
+   "verification_level": "integral",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "ch.postgres-weekly.sponsored-labelled",
+   "topic": "channels",
+   "platform": "other",
+   "title": "Postgres Weekly: item patrocinado é marcado 'sponsor'",
+   "claim": "Na edição lida, o item pago aparece rotulado 'ScaleGrid sponsor' e o rodapé vende patrocínio por e-mail; itens editoriais não têm esse rótulo. Não há tabela pública de preço.",
+   "value": "patrocínio rotulado; preço sob consulta",
+   "type": "oficial",
+   "confidence": "moderada",
+   "caveat": "Só a edição #376 (2020) foi lida: o item pago leva 'ScaleGrid sponsor'; o guia de mídia da Cooperpress (2019, nível B) não foi usado como prova de preço.",
+   "sources": [
+    "postgresweekly-com-issues-376"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "medium",
+   "tags": [
+    "postgres-weekly",
+    "postgres",
+    "newsletter",
+    "canal"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "Q29.4",
+   "rule_use": "channel.rule",
+   "verification_level": "integral",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "ch.postgres-weekly.issue-count",
+   "topic": "channels",
+   "platform": "other",
+   "title": "Postgres Weekly: 676 edições desde março de 2013",
+   "claim": "A página oficial informa '676 issues and counting (since March 2013)' — longevidade e volume de edições, não tamanho de audiência: nenhum número de assinantes foi publicado na página lida.",
+   "value": "676 edições desde 2013 (sem nº de assinantes)",
+   "type": "oficial",
+   "confidence": "alta",
+   "caveat": "'676 issues and counting (since March 2013)' é contagem de edições, não de leitores; a página não traz assinantes nem abertura.",
+   "sources": [
+    "postgresweekly-com"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "medium",
+   "tags": [
+    "postgres-weekly",
+    "postgres",
+    "newsletter",
+    "canal"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "Q29.4",
+   "rule_use": "channel.audience",
+   "verification_level": "integral",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "paid.google-search.no-minimum-official",
+   "topic": "channels",
+   "platform": "other",
+   "title": "Google Ads: não há compromisso mínimo de gasto (busca)",
+   "claim": "Ajuda oficial do Google Ads: 'There's no minimum spending commitment, and you set and control your own budget.' O mínimo não existe para a conta/busca; o piso diário de US$ 5 é de Geração de Demanda (item separado).",
+   "value": "sem mínimo de gasto na busca",
+   "type": "oficial",
+   "confidence": "alta",
+   "caveat": "\"There's no minimum spending commitment, and you set and control your own budget.\" Vale para o Google Ads em geral; campanhas de Geração de Demanda têm piso de US$ 5/dia desde 2026-04-01.",
+   "sources": [
+    "support-google-com-google-ads-answer-6319",
+    "developers-google-com-ads-blog-posts-2026-02-minimum-budget-requirement-for-demand"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "high",
+   "tags": [
+    "google-ads",
+    "busca-paga",
+    "b2b",
+    "orcamento"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "Q31.4",
+   "rule_use": "expect",
+   "verification_level": "integral",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "paid.google-search.demandgen-5-usd-day",
+   "topic": "channels",
+   "platform": "other",
+   "title": "Google Ads: Geração de Demanda passou a exigir US$ 5/dia em 2026-04-01",
+   "claim": "A API do Google Ads passou a exigir orçamento diário mínimo de US$ 5 (ou equivalente local) para campanhas de Geração de Demanda a partir de 2026-04-01; orçamento menor gera o erro BUDGET_BELOW_DAILY_MINIMUM.",
+   "value": "US$ 5/dia (só Geração de Demanda)",
+   "type": "oficial",
+   "confidence": "alta",
+   "caveat": "\"minimum daily budget of 5 USD ... for all Demand Gen campaigns\"; campanhas antigas abaixo do piso continuam veiculando até serem editadas. Não se aplica à busca.",
+   "sources": [
+    "developers-google-com-ads-blog-posts-2026-02-minimum-budget-requirement-for-demand"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "high",
+   "tags": [
+    "google-ads",
+    "busca-paga",
+    "b2b",
+    "orcamento"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "Q31.4",
+   "rule_use": "expect",
+   "verification_level": "integral",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "paid.google-search.overdelivery-2x-30-4x",
+   "topic": "channels",
+   "platform": "other",
+   "title": "Google Ads: gasto diário pode chegar a 2× o orçamento, mas o mês para em 30,4×",
+   "claim": "Ajuda oficial: em um dia a campanha pode gastar até duas vezes o orçamento diário médio para aproveitar flutuações de tráfego; no fim do mês o gasto não passa de 30,4 vezes o orçamento diário.",
+   "value": "até 2×/dia; teto mensal de 30,4×",
+   "type": "oficial",
+   "confidence": "alta",
+   "caveat": "\"your campaign might spend up to twice your average daily budget\" e \"no more than 30.4 times your average daily budget\" (About overdelivery). É teto de cobrança, não previsão de resultado.",
+   "sources": [
+    "support-google-com-google-ads-answer-2375423"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "low",
+   "tags": [
+    "google-ads",
+    "busca-paga",
+    "b2b",
+    "orcamento"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "Q31.4",
+   "rule_use": "expect",
+   "verification_level": "integral",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "ch.stackoverflow.promotion",
+   "topic": "channels",
+   "platform": "other",
+   "title": "Stack Overflow: autopromoção ostensiva é votada negativamente",
+   "claim": "Ajuda oficial: 'The community here tends to vote down overt self-promotion and flag it as spam'. O caminho aceito é responder bem; se citar o produto, declarar a afiliação.",
+   "value": "respostas úteis; autopromoção ostensiva é sinalizada",
+   "type": "oficial",
+   "confidence": "alta",
+   "caveat": "\"The community here tends to vote down overt self-promotion and flag it as spam.\" Política de spam do site, não regra por tag; não há garantia de visibilidade.",
+   "sources": [
+    "stackoverflow-com-help-promotion"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "medium",
+   "tags": [
+    "stack-overflow",
+    "canal",
+    "autopromocao"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "Q29.4",
+   "rule_use": "channel.rule",
+   "verification_level": "integral",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "ch.stackoverflow.disclosure",
+   "topic": "channels",
+   "platform": "other",
+   "title": "Stack Overflow: citar o produto exige declarar a afiliação",
+   "claim": "Se você mencionar seu produto, site ou trabalho em pergunta/resposta, 'you must disclose your affiliation in your post'; links só valem para sustentar o que a resposta já resolve.",
+   "value": "declarar afiliação ao citar o produto",
+   "type": "oficial",
+   "confidence": "alta",
+   "caveat": "\"if you mention your product, website, etc. in your question or answer ... you must disclose your affiliation in your post.\" A página não define o formato da declaração.",
+   "sources": [
+    "stackoverflow-com-help-promotion"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "medium",
+   "tags": [
+    "stack-overflow",
+    "canal",
+    "autopromocao"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "Q29.4",
+   "rule_use": "channel.rule",
+   "verification_level": "integral",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "ch.stackoverflow.community-ads",
+   "topic": "channels",
+   "platform": "other",
+   "title": "Stack Overflow: anúncios gratuitos de comunidade para OSS e ONGs",
+   "claim": "Ajuda oficial: 'We also offer free community promotion ads for open-source projects and non-profit organizations' — alternativa gratuita ao anúncio pago para projeto aberto ou sem fins lucrativos.",
+   "value": "anúncio de comunidade grátis (OSS/ONG)",
+   "type": "oficial",
+   "confidence": "alta",
+   "caveat": "\"We also offer free community promotion ads for open-source projects and non-profit organizations.\" A página não informa requisitos, formato, prazo nem se o programa está aberto.",
+   "sources": [
+    "stackoverflow-com-help-promotion"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "high",
+   "tags": [
+    "stack-overflow",
+    "canal",
+    "autopromocao"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "Q29.4",
+   "rule_use": "channel.rule",
+   "verification_level": "integral",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "ch.stackoverflow.ai-policy",
+   "topic": "channels",
+   "platform": "other",
+   "title": "Stack Overflow proíbe conteúdo gerado por IA generativa",
+   "claim": "A política oficial diz que ferramentas de IA generativa 'may not be used to generate content for Stack Overflow'; conteúdo identificado como gerado por IA pode ser apagado e gerar aviso ou suspensão.",
+   "value": "conteúdo gerado por IA: proibido",
+   "type": "oficial",
+   "confidence": "alta",
+   "caveat": "\"tools may not be used to generate content for Stack Overflow\"; \"If your content is determined to have been written by generative artificial intelligence tools, it will likely be deleted\". Não é política de uso de IA fora do site.",
+   "sources": [
+    "stackoverflow-com-help-ai-policy"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "high",
+   "tags": [
+    "stack-overflow",
+    "canal",
+    "autopromocao"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "Q29.4",
+   "rule_use": "channel.rule",
+   "verification_level": "integral",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "ch.mcp-community.no-marketing",
+   "topic": "channels",
+   "platform": "other",
+   "title": "MCP Discord: proibido divulgar produtos ou serviços",
+   "claim": "A página oficial de comunicação do MCP diz que o MCP Contributor Discord 'is not a support channel' e manda: 'Do not market products or services on the server, and mention vendors only as examples relevant to the specification.'",
+   "value": "marketing: proibido; vendor só como exemplo técnico",
+   "type": "oficial",
+   "confidence": "alta",
+   "caveat": "\"Do not market products or services on the server, and mention vendors only as examples relevant to the specification.\" A página é adotada por SEP-994 e governa todos os canais do projeto.",
+   "sources": [
+    "modelcontextprotocol-io-community-communication"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "medium",
+   "tags": [
+    "mcp",
+    "discord",
+    "canal",
+    "autopromocao"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "Q29.4",
+   "rule_use": "channel.rule",
+   "verification_level": "integral",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "ch.mcp-community.not-support",
+   "topic": "channels",
+   "platform": "other",
+   "title": "MCP Discord não é canal de suporte; bug vai para issue",
+   "claim": "O MCP Contributor Discord 'is for people working on the protocol and its projects' e não é suporte: bug reproduzível vai para issue no repositório e dúvidas de uso começam na documentação.",
+   "value": "contribuição ao protocolo, não suporte",
+   "type": "oficial",
+   "confidence": "alta",
+   "caveat": "\"It is not a support channel: report a reproducible bug as an issue on the repository it affects, and start from the documentation for questions about using MCP.\" Respostas são 'best-effort'.",
+   "sources": [
+    "modelcontextprotocol-io-community-communication"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "medium",
+   "tags": [
+    "mcp",
+    "discord",
+    "canal",
+    "autopromocao"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "Q29.4",
+   "rule_use": "channel.rule",
+   "verification_level": "integral",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "ch.mcp-community.decision-records",
+   "topic": "channels",
+   "platform": "other",
+   "title": "MCP: decisão técnica precisa ir para GitHub Discussion",
+   "claim": "Discussão no Discord que caminhe para decisão técnica ou de governança deve migrar para uma GitHub Discussion; 'Discord is not the record' — decisões ficam em Discussion com label notes ou no PR do SEP.",
+   "value": "decisão registrada em Discussion, não no Discord",
+   "type": "oficial",
+   "confidence": "alta",
+   "caveat": "\"Discord is not the record. A Discord discussion heading toward a technical or governance decision must move to a GitHub Discussion.\" Só quem tem write access abre Discussion.",
+   "sources": [
+    "modelcontextprotocol-io-community-communication"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "medium",
+   "tags": [
+    "mcp",
+    "discord",
+    "canal",
+    "autopromocao"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "Q29.4",
+   "rule_use": "channel.rule",
+   "verification_level": "integral",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "ch.mcp-registry.preview",
+   "topic": "channels",
+   "platform": "other",
+   "title": "MCP Registry está em preview: pode mudar ou resetar dados",
+   "claim": "A documentação oficial do MCP Registry avisa que o registro está em preview e que 'Breaking changes or data resets may occur before general availability'.",
+   "value": "preview: breaking changes e reset possíveis",
+   "type": "oficial",
+   "confidence": "alta",
+   "caveat": "\"The MCP Registry is currently in preview. Breaking changes or data resets may occur before general availability.\" Não há data de GA nem compromisso de migração.",
+   "sources": [
+    "modelcontextprotocol-io-registry-about"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "high",
+   "tags": [
+    "mcp",
+    "registry",
+    "canal",
+    "distribuicao"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "Q29.4",
+   "rule_use": "channel.rule",
+   "verification_level": "integral",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "ch.mcp-registry.public-only",
+   "topic": "channels",
+   "platform": "other",
+   "title": "MCP Registry não aceita servidor privado",
+   "claim": "O registry aceita servidor aberto ou fechado desde que a instalação seja pública (pacote npm/Docker público) ou o servidor seja acessível publicamente; 'The MCP Registry does not support private servers.'",
+   "value": "só servidor público (pacote ou endpoint)",
+   "type": "oficial",
+   "confidence": "alta",
+   "caveat": "'The MCP Registry does not support private servers.' Servidor privado inclui rede interna; a doc recomenda registry próprio. Não há revisão de código pelo registry.",
+   "sources": [
+    "modelcontextprotocol-io-registry-about"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "medium",
+   "tags": [
+    "mcp",
+    "registry",
+    "canal",
+    "distribuicao"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "Q29.4",
+   "rule_use": "channel.rule",
+   "verification_level": "integral",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "ch.mcp-registry.namespace",
+   "topic": "channels",
+   "platform": "other",
+   "title": "MCP Registry: namespace verificado por GitHub, DNS ou HTTP",
+   "claim": "Nomes seguem DNS reverso (ex.: io.github.usuario/servidor) e só o dono da conta GitHub ou do domínio pode publicar; a autenticação de namespace é o mecanismo de confiança do registry.",
+   "value": "namespace verificado (GitHub/DNS/HTTP)",
+   "type": "oficial",
+   "confidence": "alta",
+   "caveat": "\"Publishers must verify ownership of their namespace through GitHub, DNS, or HTTP challenges\". A doc não promete curadoria; agregadores fazem rating e curadoria.",
+   "sources": [
+    "modelcontextprotocol-io-registry-about"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "medium",
+   "tags": [
+    "mcp",
+    "registry",
+    "canal",
+    "distribuicao"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "Q29.4",
+   "rule_use": "channel.rule",
+   "verification_level": "integral",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "ch.mcp-registry.spam-prevention",
+   "topic": "channels",
+   "platform": "other",
+   "title": "MCP Registry: limites, validação e takedown manual contra spam",
+   "claim": "A prevenção de spam do registry usa autenticação de namespace, limites de caracteres e validação por regex, além de takedown manual de servidores spam ou maliciosos pelos mantenedores.",
+   "value": "namespace + validação + takedown manual",
+   "type": "oficial",
+   "confidence": "alta",
+   "caveat": "\"Manual takedown — The registry maintainers can manually remove spam or malicious servers.\" Rate limiting e detecção por IA aparecem como medidas futuras, não atuais.",
+   "sources": [
+    "modelcontextprotocol-io-registry-about"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "medium",
+   "tags": [
+    "mcp",
+    "registry",
+    "canal",
+    "distribuicao"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "Q29.4",
+   "rule_use": "channel.rule",
+   "verification_level": "integral",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "ch.openai-community.self-promo",
+   "topic": "channels",
+   "platform": "other",
+   "title": "OpenAI Developer Community: evitar posts repetitivos ou promocionais",
+   "claim": "As diretrizes oficiais pedem para compartilhar o que você construiu, mas 'avoid repetitive or overly promotional posts'; a contribuição precisa ser relevante a produtos OpenAI ou ao propósito da categoria.",
+   "value": "post próprio em dose, relevante à categoria",
+   "type": "oficial",
+   "confidence": "alta",
+   "caveat": "\"Share the cool things you have built, but avoid repetitive or overly promotional posts.\" Diretriz do fórum comunitário; não há proporção numérica nem revisão prévia.",
+   "sources": [
+    "community-openai-com-guidelines"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "medium",
+   "tags": [
+    "openai",
+    "forum",
+    "canal",
+    "autopromocao"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "Q29.4",
+   "rule_use": "channel.rule",
+   "verification_level": "integral",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "ch.openai-community.no-unrelated-ads",
+   "topic": "channels",
+   "platform": "other",
+   "title": "OpenAI forum: spam de pitch e autopromoção não é tolerado",
+   "claim": "As diretrizes proíbem 'Promoting or advertising services unrelated to OpenAI products' e dizem que 'Spamming other members with pitches or other forms of self-promotion will not be tolerated'.",
+   "value": "pitch/spam: não tolerado",
+   "type": "oficial",
+   "confidence": "alta",
+   "caveat": "\"Promoting or advertising services unrelated to OpenAI products, developer work, or the category's purpose.\" e \"Spamming other members with pitches or other forms of self-promotion will not be tolerated.\"",
+   "sources": [
+    "community-openai-com-guidelines"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "medium",
+   "tags": [
+    "openai",
+    "forum",
+    "canal",
+    "autopromocao"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "Q29.4",
+   "rule_use": "channel.rule",
+   "verification_level": "integral",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "ch.google-ai-forum.spam-policy",
+   "topic": "channels",
+   "platform": "other",
+   "title": "Build with Google AI Forum: promoção não solicitada é spam",
+   "claim": "A política do fórum define spam como 'unwanted promotional or commercial content', conteúdo automatizado ou repetitivo, e diz que a violação pode remover conteúdo e limitar ou terminar o acesso.",
+   "value": "promoção não solicitada = spam",
+   "type": "oficial",
+   "confidence": "alta",
+   "caveat": "\"Do not spam. This may include unwanted promotional or commercial content, unwanted content that is created by an automated program, unwanted repetitive content\". Política de programa do Google, não regra por categoria.",
+   "sources": [
+    "discuss-ai-google-dev-guidelines"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "medium",
+   "tags": [
+    "google-ai",
+    "forum",
+    "canal",
+    "autopromocao"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "Q29.4",
+   "rule_use": "channel.rule",
+   "verification_level": "integral",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "ch.google-ai-forum.disclosure",
+   "topic": "channels",
+   "platform": "other",
+   "title": "Build with Google AI Forum: não mascarar autoria, propósito ou afiliação",
+   "claim": "A política proíbe 'misrepresenting or intentionally concealing ... ownership or primary purpose' e falsa afiliação; divulgar um produto exige identidade e propósito claros.",
+   "value": "identidade, propósito e afiliação claros",
+   "type": "oficial",
+   "confidence": "alta",
+   "caveat": "\"misrepresenting or intentionally concealing their ownership or primary purpose\"; \"falsely implying affiliation with, or endorsement by, another individual or organization\". Não define formato de disclosure.",
+   "sources": [
+    "discuss-ai-google-dev-guidelines"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "medium",
+   "tags": [
+    "google-ai",
+    "forum",
+    "canal",
+    "autopromocao"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "Q29.4",
+   "rule_use": "channel.rule",
+   "verification_level": "integral",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "ch.hashnode.self-promo",
+   "topic": "channels",
+   "platform": "other",
+   "title": "Hashnode: usar a plataforma só para autopromoção é spam",
+   "claim": "O Código de Conduta classifica como inaceitável 'using the platform primarily for self-promotion without contributing to the community', ao lado de postagem em massa, engajamento artificial e SEO abusivo.",
+   "value": "autopromoção sem contribuir = spam",
+   "type": "oficial",
+   "confidence": "alta",
+   "caveat": "\"using the platform primarily for self-promotion without contributing to the community\". 'Primarily' não tem limiar numérico; a plataforma pode remover conteúdo e suspender conta a seu critério.",
+   "sources": [
+    "hashnode-com-code-of-conduct"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "medium",
+   "tags": [
+    "hashnode",
+    "blog",
+    "canal",
+    "autopromocao"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "Q29.4",
+   "rule_use": "channel.rule",
+   "verification_level": "integral",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "ch.hashnode.ai-content",
+   "topic": "channels",
+   "platform": "other",
+   "title": "Hashnode permite conteúdo de IA, com revisão e responsabilidade",
+   "claim": "O Código de Conduta diz que 'AI-generated content is permitted, but you must review and take responsibility for everything you publish'; posts precisam ser originais ou claramente atribuídos.",
+   "value": "IA permitida, com revisão e responsabilidade",
+   "type": "oficial",
+   "confidence": "alta",
+   "caveat": "\"AI-generated content is permitted, but you must review and take responsibility for everything you publish.\" Não há exigência de rótulo de IA na página lida.",
+   "sources": [
+    "hashnode-com-code-of-conduct"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "medium",
+   "tags": [
+    "hashnode",
+    "blog",
+    "canal",
+    "autopromocao"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "Q29.4",
+   "rule_use": "channel.rule",
+   "verification_level": "integral",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "ch.hashnode.original-work",
+   "topic": "channels",
+   "platform": "other",
+   "title": "Hashnode: posts originais ou com atribuição; sem clickbait",
+   "claim": "Padrões de conteúdo: posts devem ser trabalho original ou claramente atribuído à fonte; 'clickbait titles and misleading content degrade trust' e devem ser evitados.",
+   "value": "original ou atribuído; sem clickbait",
+   "type": "oficial",
+   "confidence": "alta",
+   "caveat": "\"Posts must be your original work, or clearly attributed to the original source.\" e \"Clickbait titles and misleading content degrade trust.\" Sem definição operacional de clickbait.",
+   "sources": [
+    "hashnode-com-code-of-conduct"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "medium",
+   "tags": [
+    "hashnode",
+    "blog",
+    "canal",
+    "autopromocao"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "Q29.4",
+   "rule_use": "channel.rule",
+   "verification_level": "integral",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "ch.cursor-forum.self-promo",
+   "topic": "channels",
+   "platform": "other",
+   "title": "Cursor Forum: autopromoção no Showcase, com contribuição prévia",
+   "claim": "As diretrizes dizem que compartilhar o que você construiu 'is welcome' e o Showcase é o lugar; fora dele, colocar link do produto em threads alheias 'is closer to spam than participation'.",
+   "value": "Showcase para o projeto; fora dele, só se resolve a thread",
+   "type": "oficial",
+   "confidence": "alta",
+   "caveat": "\"Sharing what you've built with or for Cursor is welcome ... The Showcase category is an especially great place for this.\" Regra qualitativa, sem percentual.",
+   "sources": [
+    "forum-cursor-com-t-cursor-community-forum-guidelines-4"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "medium",
+   "tags": [
+    "cursor",
+    "forum",
+    "canal",
+    "autopromocao"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "Q29.4",
+   "rule_use": "channel.rule",
+   "verification_level": "integral",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "ch.cursor-forum.contribute-first",
+   "topic": "channels",
+   "platform": "other",
+   "title": "Cursor Forum: contribuir antes, ser transparente e relevante",
+   "claim": "Quatro regras oficiais resumem a autopromoção aceita: 'Contribute first', 'Be upfront' (dizer se vende ou lucra), 'Keep it relevant' e 'Respect the thread' (ajudar primeiro).",
+   "value": "contribuir primeiro; transparente; relevante",
+   "type": "oficial",
+   "confidence": "alta",
+   "caveat": "\"Contribute first. Be a community member, not just a marketer.\"; \"Be upfront. If you're sharing something you sell or profit from, say so.\" Sem cota; pode haver remoção.",
+   "sources": [
+    "forum-cursor-com-t-cursor-community-forum-guidelines-4"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "medium",
+   "tags": [
+    "cursor",
+    "forum",
+    "canal",
+    "autopromocao"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "Q29.4",
+   "rule_use": "channel.rule",
+   "verification_level": "integral",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "ch.cursor-forum.ai-posts",
+   "topic": "channels",
+   "platform": "other",
+   "title": "Cursor Forum: posts inteiramente gerados por IA podem ser removidos",
+   "claim": "A diretriz 'No (completely) AI-Generated Posts' diz que posts gerados inteiramente por IA 'will likely be removed'; ferramentas de IA podem ajudar a redigir, mas o post deve refletir o autor.",
+   "value": "post 100% IA: removido; assistência é permitida",
+   "type": "oficial",
+   "confidence": "alta",
+   "caveat": "\"Posts generated entirely by AI will likely be removed. While AI tools can help you draft or refine your writing, posts should reflect your own thoughts and understanding.\"",
+   "sources": [
+    "forum-cursor-com-t-cursor-community-forum-guidelines-4"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "high",
+   "tags": [
+    "cursor",
+    "forum",
+    "canal",
+    "autopromocao"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "Q29.4",
+   "rule_use": "channel.rule",
+   "verification_level": "integral",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "ch.rocketseat.no-selling",
+   "topic": "channels",
+   "platform": "other",
+   "title": "Rocketseat: proibido anunciar produtos, serviços ou trocas",
+   "claim": "Regras oficiais da comunidade: 'Proibido anunciar produtos, serviços ou trocas. Punição: 1 dia de timeout; reincidência= 7 dias.'",
+   "value": "anúncio de produto/serviço: proibido",
+   "type": "oficial",
+   "confidence": "alta",
+   "caveat": "\"Proibido anunciar produtos, serviços ou trocas. Punição: 1 dia de timeout; reincidência= 7 dias.\" Vale para o Discord da Rocketseat; não cobre outras comunidades.",
+   "sources": [
+    "intercom-help-rocketseat-pt-br-articles-14693702-quais-sao-as-regras-da-comunidade"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "medium",
+   "tags": [
+    "rocketseat",
+    "discord",
+    "canal-br",
+    "autopromocao"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "Q29.4",
+   "rule_use": "channel.rule",
+   "verification_level": "integral",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "ch.rocketseat.no-dm-sales",
+   "topic": "channels",
+   "platform": "other",
+   "title": "Rocketseat: DM com venda, propaganda ou spam dá ban",
+   "claim": "'Proibido abordar membros no privado com intuito de venda, investimento, propaganda, spam ou qualquer outro tipo de oferta não solicitada.' A punição indicada é ban.",
+   "value": "DM comercial: ban",
+   "type": "oficial",
+   "confidence": "alta",
+   "caveat": "\"Proibido abordar membros no privado com intuito de venda, investimento, propaganda, spam ou qualquer outro tipo de oferta não solicitada. Reporte imediatamente à Moderação. Punição: Ban.\"",
+   "sources": [
+    "intercom-help-rocketseat-pt-br-articles-14693702-quais-sao-as-regras-da-comunidade"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "medium",
+   "tags": [
+    "rocketseat",
+    "discord",
+    "canal-br",
+    "autopromocao"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "Q29.4",
+   "rule_use": "channel.rule",
+   "verification_level": "integral",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "ch.rocketseat.no-external-invites",
+   "topic": "channels",
+   "platform": "other",
+   "title": "Rocketseat: proibido convite para Discord/Telegram/WhatsApp externo",
+   "claim": "'Proibido compartilhar convites ou links para servidores externos, WhatsApp, Telegram ou grupos não oficiais Rocketseat'; punição de 10 minutos a 1 dia de timeout.",
+   "value": "convite para grupo externo: proibido",
+   "type": "oficial",
+   "confidence": "alta",
+   "caveat": "\"Proibido compartilhar convites ou links para servidores externos, WhatsApp, Telegram ou grupos não oficiais “Rocketseat”. Punição: 10 min de timeout; reincidência = 1 dia.\"",
+   "sources": [
+    "intercom-help-rocketseat-pt-br-articles-14693702-quais-sao-as-regras-da-comunidade"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "medium",
+   "tags": [
+    "rocketseat",
+    "discord",
+    "canal-br",
+    "autopromocao"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "Q29.4",
+   "rule_use": "channel.rule",
+   "verification_level": "integral",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "ch.rocketseat.no-forms",
+   "topic": "channels",
+   "platform": "other",
+   "title": "Rocketseat: formulário de captação sem autorização é proibido",
+   "claim": "'Proibido compartilhar formulários, pesquisas ou links com o objetivo coletar dados da comunidade para fins comerciais, de captação ou benefício externo, sem autorização da moderação.'",
+   "value": "formulário de captação: só com autorização",
+   "type": "oficial",
+   "confidence": "alta",
+   "caveat": "\"Proibido compartilhar formulários, pesquisas ou links com o objetivo coletar dados da comunidade para fins comerciais, de captação ou benefício externo, sem autorização da moderação.\"",
+   "sources": [
+    "intercom-help-rocketseat-pt-br-articles-14693702-quais-sao-as-regras-da-comunidade"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "medium",
+   "tags": [
+    "rocketseat",
+    "discord",
+    "canal-br",
+    "autopromocao"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "Q29.4",
+   "rule_use": "channel.rule",
+   "verification_level": "integral",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "ch.devopsdays.no-sold-slots",
+   "topic": "channels",
+   "platform": "other",
+   "title": "DevOpsDays não vende espaço de palestra",
+   "claim": "'Devopsdays does not sell conference speaking slots; sponsors' employees are welcome to submit talk proposals in the same call for proposals as anyone else.'",
+   "value": "palestra não se compra; CFP é igual para todos",
+   "type": "oficial",
+   "confidence": "alta",
+   "caveat": "\"Devopsdays does not sell conference speaking slots; sponsors' employees are welcome to submit talk proposals in the same call for proposals as anyone else.\" Cada cidade organiza o próprio CFP.",
+   "sources": [
+    "devopsdays-org-sponsor"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "medium",
+   "tags": [
+    "devopsdays",
+    "evento",
+    "canal-br",
+    "patrocinio"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "Q29.4",
+   "rule_use": "channel.rule",
+   "verification_level": "integral",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "ch.devopsdays.elevator-pitch",
+   "topic": "channels",
+   "platform": "other",
+   "title": "DevOpsDays: pitch de patrocinador de 1–2 min, fora da gravação",
+   "claim": "A maioria dos eventos dá ao patrocinador 'a short elevator pitch for their services (generally in the order of a minute or two)', que entra na transmissão ao vivo mas geralmente não nas gravações editadas.",
+   "value": "pitch curto de 1–2 min no evento",
+   "type": "oficial",
+   "confidence": "alta",
+   "caveat": "\"Most events have an opportunity for sponsors to make a short elevator pitch for their services (generally in the order of a minute or two)\". Não é garantido em toda cidade.",
+   "sources": [
+    "devopsdays-org-sponsor"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "medium",
+   "tags": [
+    "devopsdays",
+    "evento",
+    "canal-br",
+    "patrocinio"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "Q29.4",
+   "rule_use": "channel.rule",
+   "verification_level": "integral",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "ch.devopsdays.br-editions",
+   "topic": "channels",
+   "platform": "other",
+   "title": "DevOpsDays no Brasil: Salvador, Recife, Vitória, BH e Curitiba",
+   "claim": "A lista oficial de eventos com patrocínio aberto inclui, no Brasil: Salvador (2026-12-05), Recife (2026-12-12), Vitória (2027-01-23), Belo Horizonte (2027-05-15) e Curitiba (2027-08-21).",
+   "value": "5 edições BR com patrocínio aberto",
+   "type": "oficial",
+   "confidence": "alta",
+   "caveat": "A própria página avisa que a lista 'may be incomplete/inaccurate'; confirmar na página da cidade antes de planejar.",
+   "sources": [
+    "devopsdays-org-sponsor"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "high",
+   "tags": [
+    "devopsdays",
+    "evento",
+    "canal-br",
+    "patrocinio"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "Q29.4",
+   "rule_use": "channel.audience",
+   "verification_level": "integral",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "ch.devopsdays.no-attendee-list",
+   "topic": "channels",
+   "platform": "other",
+   "title": "DevOpsDays não distribui contato de participantes",
+   "claim": "'Devopsdays does not ever distribute attendee contact information. Do not expect badge scanning of any sort.' — o lead exige conversa individual e consentimento do participante.",
+   "value": "sem lista de contatos; sem badge scanning",
+   "type": "oficial",
+   "confidence": "alta",
+   "caveat": "\"Devopsdays does not ever distribute attendee contact information. Do not expect badge scanning of any sort.\" A coleta depende de o participante fornecer o contato.",
+   "sources": [
+    "devopsdays-org-sponsor"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "medium",
+   "tags": [
+    "devopsdays",
+    "evento",
+    "canal-br",
+    "patrocinio"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "Q29.4",
+   "rule_use": "channel.rule",
+   "verification_level": "integral",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "ch.pgconf-brasil.2026-dates",
+   "topic": "channels",
+   "platform": "other",
+   "title": "PGConf.Brasil 2026: 2–4/set em Blumenau (SC)",
+   "claim": "Site oficial da edição 2026: 'Blumenau, SC', '2 a 4 de setembro'; a chamada de trabalhos abriu em 13/01/2026, fechou em 18/05/2026 e a notificação de aceitas é em 01/06/2026.",
+   "value": "2–4/set/2026, Blumenau-SC",
+   "type": "oficial",
+   "confidence": "alta",
+   "caveat": "\"Blumenau, SC\"; \"2 a 4 de setembro\"; \"Fechamento da chamada de trabalhos: 18/05/2026\". Datas da edição 2026; a próxima terá outro calendário.",
+   "sources": [
+    "2026-pgconf-com-br-cfp",
+    "2026-pgconf-com-br"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "high",
+   "tags": [
+    "pgconf",
+    "evento",
+    "canal-br",
+    "postgres"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "Q29.4",
+   "rule_use": "channel.rule",
+   "verification_level": "integral",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "ch.pgconf-brasil.audience",
+   "topic": "channels",
+   "platform": "other",
+   "title": "PGConf.Brasil: público de DBAs, devs e gestores, com gente da América Latina",
+   "claim": "A página oficial descreve o evento como 'a conferência brasileira de PostgreSQL', que reúne administradores, desenvolvedores, diretores e entusiastas e 'costuma receber participantes de países da América Latina e de outras partes do mundo'.",
+   "value": "DBAs, devs e gestores; público latino-americano",
+   "type": "oficial",
+   "confidence": "moderada",
+   "caveat": "\"costuma receber participantes de países da América Latina e de outras partes do mundo\". Sem número de participantes: é descrição do organizador, não medição.",
+   "sources": [
+    "2026-pgconf-com-br"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "medium",
+   "tags": [
+    "pgconf",
+    "evento",
+    "canal-br",
+    "postgres"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "Q29.4",
+   "rule_use": "channel.audience",
+   "verification_level": "integral",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "ch.pgconf-brasil.cfp-company-mentions-2020",
+   "topic": "channels",
+   "platform": "other",
+   "title": "PGConf.Brasil (CFP 2020): menção à empresa limitada a 5 min/2 slides",
+   "claim": "Regras do CFP 2020: o palestrante 'poderá citar brevemente seu currículo e/ou a empresa em que trabalha (limitando-se a 5 minutos e apenas 2 slides)' e 'não será admitida propaganda de produtos não livres'.",
+   "value": "empresa: 5 min/2 slides; propaganda: vetada",
+   "type": "oficial",
+   "confidence": "baixa",
+   "caveat": "Regra da edição 2020, lida no formulário oficial; não foi reconfirmada para 2026 — tratar como pista, não como regra vigente.",
+   "sources": [
+    "docs-google-com-forms-pgconf-brasil-2020-cfp"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "high",
+   "tags": [
+    "pgconf",
+    "evento",
+    "canal-br",
+    "postgres"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "Q29.4",
+   "rule_use": "channel.rule",
+   "verification_level": "trechos",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "ch.pythonbrasil.2026-edition",
+   "topic": "channels",
+   "platform": "other",
+   "title": "Python Brasil 2026: 14–19/out em Florianópolis (SC)",
+   "claim": "Site oficial: tutoriais em 14–15/10 (UNICESUSC), palestras de 16 a 18/10 (Oceania Park Hotel) e sprints em 19/10 (HostGator Brasil), organizados pela comunidade de Florianópolis com a APyB.",
+   "value": "14–19/out/2026, Florianópolis-SC",
+   "type": "oficial",
+   "confidence": "alta",
+   "caveat": "A página lista 'Tutoriais 14 a 15 de Outubro', 'Palestras 16 a 18 de Outubro' e 'Sprints 19 de Outubro'; programação e CFP não estavam publicados.",
+   "sources": [
+    "2026-pythonbrasil-org-br"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "high",
+   "tags": [
+    "python-brasil",
+    "evento",
+    "canal-br"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "Q29.4",
+   "rule_use": "channel.rule",
+   "verification_level": "integral",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "ch.pythonbrasil.audience-claim",
+   "topic": "channels",
+   "platform": "other",
+   "title": "Python Brasil se descreve como a maior conferência de Python do BR/LatAm",
+   "claim": "O site oficial se descreve como 'a maior conferência sobre linguagem de programação Python do Brasil e da América Latina' e promete seis dias de atividades, incluindo job fair nos dias principais.",
+   "value": "'maior conferência' de Python (autodescrição)",
+   "type": "oficial",
+   "confidence": "baixa",
+   "caveat": "\"a maior conferência sobre linguagem de programação Python do Brasil e da América Latina\". 'Maior' é autodescrição do organizador, sem número de participantes na página.",
+   "sources": [
+    "2026-pythonbrasil-org-br"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "medium",
+   "tags": [
+    "python-brasil",
+    "evento",
+    "canal-br"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "Q29.4",
+   "rule_use": "channel.audience",
+   "verification_level": "integral",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "paid.google-search.intent-audience",
+   "topic": "channels",
+   "platform": "other",
+   "title": "Google Ads: alcança quem já procura o produto (intenção de busca)",
+   "claim": "A definição oficial do Google Ads diz que os anúncios alcançam pessoas 'exactly when they're interested in the products and services that you offer' — a audiência é definida pela intenção da busca, não por cargo ou demografia.",
+   "value": "intenção de busca, não segmentação demográfica",
+   "type": "oficial",
+   "confidence": "alta",
+   "caveat": "\"reach people exactly when they're interested in the products and services that you offer\" (Google Ads: Definition). Não há número de audiência nem segmentação por cargo na página.",
+   "sources": [
+    "support-google-com-google-ads-answer-6319"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "low",
+   "tags": [
+    "google-ads",
+    "busca-paga",
+    "audiencia",
+    "intencao"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "Q31.4",
+   "rule_use": "channel.audience",
+   "verification_level": "integral",
+   "supersedes": [],
+   "superseded_by": null
   }
  ]
 }

@@ -621,6 +621,129 @@
    "kb": [
     "paid.x.cpm-cpc-vendor-estimates"
    ]
+  },
+  "google-ads": {
+   "label": "Google Ads (busca paga)",
+   "paid": true,
+   "network": "google",
+   "calc": {
+    "period": "mês",
+    "currency": "US$",
+    "cpc": [
+     5.42,
+     9.76,
+     12.0,
+     30.0
+    ],
+    "cpc_labels": [
+     "WordStream/LocaliQ 2026, média de todas as indústrias (não é software)",
+     "Metadata.io 2025, busca B2B (n=56)",
+     "daily.dev, nicho 'developer tools' — piso da faixa (sem método)",
+     "daily.dev, nicho 'developer tools' — teto da faixa (sem método)"
+    ],
+    "cpl": {
+     "b2b-metadata": 524,
+     "business-services": 93.69,
+     "media-geral": 66.69
+    },
+    "cpl_labels": {
+     "b2b-metadata": "CPL B2B — Metadata (n=56)",
+     "business-services": "CPL business services — LocaliQ/WordStream 2026",
+     "media-geral": "CPL média de todas as indústrias — WordStream/LocaliQ 2026"
+    },
+    "cpc_source": "paid.google-search.wordstream-2026-all-industries-q31c",
+    "cpl_source": "paid.google-search.metadata-b2b-2025-q31c",
+    "cpc_type": "estudo-observacional",
+    "cpl_type": "estudo-observacional",
+    "basis_scope": "base global/anglófona; não validada para PT-BR",
+    "minimum_note": "não há mínimo oficial de gasto na busca; Geração de Demanda exige US$ 5/dia desde 2026-04-01 (itens do kb)",
+    "kb": [
+     "paid.google-search.no-minimum-official",
+     "paid.google-search.metadata-b2b-2025-q31c"
+    ]
+   },
+   "metrics": [
+    {
+     "label": "Mínimo oficial",
+     "text": "Busca: 'There's no minimum spending commitment' (Ajuda do Google Ads); Geração de Demanda passou a exigir US$ 5/dia em 2026-04-01",
+     "confidence": "alta",
+     "basis": "documentação oficial do Google",
+     "basis_scope": "base global/anglófona; não validada para PT-BR",
+     "kb": [
+      "paid.google-search.no-minimum-official",
+      "paid.google-search.demandgen-5-usd-day"
+     ]
+    },
+    {
+     "label": "CPC de busca",
+     "text": "US$ 5,42 (média de todas as indústrias, WordStream/LocaliQ 2026) a US$ 9,76 (B2B, Metadata, n=56); nichos de dev tools: US$ 12–30 (daily.dev, sem método)",
+     "confidence": "baixa",
+     "basis": "benchmarks de fornecedor e estudo observacional pequeno; métodos e populações diferentes",
+     "basis_scope": "base global/anglófona; não validada para PT-BR",
+     "scenarios": {
+      "pessimista": 30.0,
+      "base": 9.76,
+      "otimista": 5.42,
+      "unit": "US$ por clique"
+     },
+     "kb": [
+      "paid.google-search.metadata-b2b-2025-q31c",
+      "paid.google-search.wordstream-2026-all-industries-q31c",
+      "paid.google-search.cpc-dev-terms-dailydev-q31b"
+     ]
+    },
+    {
+     "label": "CTR, CPL e conversão",
+     "text": "CTR 6,33% e CPL US$ 524 (B2B, Metadata, n=56); CPL US$ 93,69 (business services, LocaliQ) e US$ 66,69 (média geral, WordStream 2026)",
+     "confidence": "baixa",
+     "basis": "estudo observacional de fornecedora de mídia paga (conflito de interesse) e benchmark de fornecedor",
+     "basis_scope": "base global/anglófona; não validada para PT-BR",
+     "scenarios": {
+      "pessimista": 524,
+      "base": 93.69,
+      "otimista": 66.69,
+      "unit": "US$ por lead"
+     },
+     "kb": [
+      "paid.google-search.metadata-b2b-2025-q31c",
+      "paid.google-search.localiq-no-saas-category-q31b",
+      "paid.google-search.wordstream-2026-all-industries-q31c"
+     ]
+    },
+    {
+     "label": "Conta de padaria",
+     "text": "US$ 500/mês ÷ CPC US$ 9,76 ≈ 51 cliques; ÷ CPL US$ 524 ≈ 0,95 lead — aritmética com estimativas, não previsão de resultado",
+     "confidence": "baixa",
+     "basis": "inferência a partir dos benchmarks de fornecedor (não é dado de fonte)",
+     "basis_scope": "base global/anglófona; não validada para PT-BR",
+     "kb": [
+      "paid.google-search.metadata-b2b-2025-q31c",
+      "paid.all.expectation-calc-10-usd-day"
+     ]
+    }
+   ],
+   "timeline": "Teste de 2–4 semanas por conjunto de anúncios; sem dados próprios não há previsão.",
+   "caveats": [
+    "Não existe CPC/CPL médio oficial de busca para dev tools: todo número é benchmark de fornecedor.",
+    "A média geral (CPC US$ 5,42) não é recorte de software/SaaS; a amostra B2B da Metadata é pequena (56).",
+    "Geração de Demanda tem piso de US$ 5/dia; a busca não tem mínimo, mas orçamento minúsculo compra poucos cliques."
+   ],
+   "measure": [
+    "Use UTM e uma página de destino com formulário curto; meça lead qualificado, não clique.",
+    "Registre os termos de busca e as palavras negativas nas duas primeiras semanas.",
+    "O teto de cobrança é 2× o orçamento diário no dia e 30,4× no mês (item paid.google-search.overdelivery-2x-30-4x): planeje o caixa por esse teto."
+   ],
+   "do_not_promise": [
+    "CPL de US$ X",
+    "Que a busca paga supere o orgânico",
+    "Volume de leads por real investido"
+   ],
+   "kb": [
+    "paid.google-search.no-minimum-official",
+    "paid.google-search.metadata-b2b-2025-q31c",
+    "paid.google-search.wordstream-2026-all-industries-q31c",
+    "paid.all.benchmarks-are-vendor-estimates"
+   ]
   }
  }
 }

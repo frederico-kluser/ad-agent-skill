@@ -1198,6 +1198,922 @@
    "blueprints": [],
    "pros": [],
    "min_budget_usd_month": null
+  },
+  "this-week-in-rust": {
+   "name": "This Week in Rust (newsletter)",
+   "kind": "newsletter",
+   "platform": null,
+   "languages": [
+    "en"
+   ],
+   "geo": [
+    "global"
+   ],
+   "fit": {
+    "oss-library": 5,
+    "devtool-saas": 4,
+    "b2b-saas": 2,
+    "b2c-app": 1,
+    "agency-consultancy": 2,
+    "personal-brand": 3
+   },
+   "goal_fit": {
+    "adoption": 3,
+    "stars": 3,
+    "signups": 1,
+    "leads": 1,
+    "hiring": 2,
+    "awareness": 4,
+    "community": 4,
+    "feedback": 3,
+    "sales": 1
+   },
+   "effort_level": "medio",
+   "effort": "Link para artigo, walkthrough ou podcast em inglês, de autoria humana; PR no rascunho da próxima edição ou indicação por Bluesky/Mastodon.",
+   "cadence": "Semanal (edição às quartas); envie com antecedência.",
+   "launch_order": 5,
+   "window": "Depois de ter um artigo técnico próprio (walkthrough, benchmark ou post-mortem), não o anúncio.",
+   "blueprints": [
+    "post-mortem",
+    "benchmark",
+    "workflow-in-public"
+   ],
+   "pros": [
+    "Alcance da comunidade Rust global; é a newsletter que o ecossistema lê"
+   ],
+   "risks": [
+    "Artigo escrito por LLM é recusado; a autoria precisa ser humana",
+    "A seção Project/Tooling Updates não aceita mais PR (issue #8575)"
+   ],
+   "avoid_when": [
+    "O texto é anúncio de produto sem conteúdo técnico",
+    "O artigo está atrás de paywall ou pede e-mail"
+   ],
+   "kb": [
+    "ch.this-week-in-rust.submission",
+    "ch.this-week-in-rust.content-not-accepted",
+    "ch.this-week-in-rust.llm-policy",
+    "ch.this-week-in-rust.tooling-updates-closed"
+   ],
+   "paid": false,
+   "needs_audience": false,
+   "requires_all": [],
+   "requires_any": [],
+   "ask": [],
+   "ai_text": {
+    "status": "proibida",
+    "kb": "ch.this-week-in-rust.llm-policy",
+    "checked": "2026-12-03",
+    "note": "artigos escritos por LLM não são aceitos; tradução automática é permitida"
+   }
+  },
+  "postgres-weekly": {
+   "name": "Postgres Weekly (newsletter)",
+   "kind": "newsletter",
+   "platform": null,
+   "languages": [
+    "en"
+   ],
+   "geo": [
+    "global"
+   ],
+   "fit": {
+    "oss-library": 4,
+    "devtool-saas": 4,
+    "b2b-saas": 3,
+    "b2c-app": 1,
+    "agency-consultancy": 2,
+    "personal-brand": 2
+   },
+   "goal_fit": {
+    "adoption": 3,
+    "stars": 2,
+    "signups": 1,
+    "leads": 2,
+    "hiring": 1,
+    "awareness": 4,
+    "community": 3,
+    "feedback": 2,
+    "sales": 1
+   },
+   "effort_level": "medio",
+   "effort": "Mandar um link útil de artigo/tutorial ao editor; a seleção é editorial e não há garantia de inclusão.",
+   "cadence": "Semanal; envie quando tiver artigo, não um anúncio.",
+   "launch_order": 5,
+   "window": "Depois de ter tutorial, benchmark ou post-mortem sobre Postgres.",
+   "blueprints": [
+    "benchmark",
+    "post-mortem"
+   ],
+   "pros": [
+    "Audiência de quem usa Postgres (devs e DBAs) — o ecossistema da persona pgcrate"
+   ],
+   "risks": [
+    "A frase de submissão lida é da edição #376 (2020); reconfirme o canal",
+    "Patrocínio é pago e rotulado; não é matéria editorial"
+   ],
+   "avoid_when": [
+    "O link é landing page ou anúncio de produto",
+    "O conteúdo exige cadastro para ler"
+   ],
+   "kb": [
+    "ch.postgres-weekly.submission",
+    "ch.postgres-weekly.sponsored-labelled",
+    "ch.postgres-weekly.issue-count"
+   ],
+   "paid": false,
+   "needs_audience": false,
+   "requires_all": [],
+   "requires_any": [],
+   "ask": [],
+   "ai_text": {
+    "status": "nao-verificada",
+    "checked": "2026-12-03",
+    "note": "sem item de política lido"
+   }
+  },
+  "google-ads": {
+   "name": "Google Ads (busca paga)",
+   "kind": "paid",
+   "paid": true,
+   "platform": null,
+   "languages": [
+    "any"
+   ],
+   "geo": [
+    "global",
+    "BR"
+   ],
+   "fit": {
+    "oss-library": 1,
+    "devtool-saas": 3,
+    "b2b-saas": 4,
+    "b2c-app": 3,
+    "agency-consultancy": 3,
+    "personal-brand": 1
+   },
+   "goal_fit": {
+    "adoption": 1,
+    "stars": 1,
+    "signups": 3,
+    "leads": 4,
+    "hiring": 1,
+    "awareness": 2,
+    "community": 1,
+    "feedback": 1,
+    "sales": 4
+   },
+   "effort_level": "medio",
+   "effort": "Conta de anúncios, palavras-chave de intenção B2B, página de destino e UTM; sem mínimo oficial de gasto na busca, mas o leilão e a qualidade definem o custo.",
+   "cadence": "Teste de 2–4 semanas por conjunto de anúncios; sem dados próprios não há previsão.",
+   "launch_order": 6,
+   "window": "Só depois de medir o orgânico e ter página de destino com formulário curto.",
+   "blueprints": [],
+   "pros": [
+    "Intenção de busca: alcança quem procura o problema agora",
+    "Não há compromisso mínimo de gasto oficial"
+   ],
+   "risks": [
+    "Não existe CPC/CPL médio oficial de busca para dev tools; os números são de fornecedor",
+    "Média geral (CPC US$ 5,42) não é recorte de software/SaaS"
+   ],
+   "avoid_when": [
+    "Sem orçamento ou sem página de destino",
+    "Você ainda não mediu o orgânico"
+   ],
+   "kb": [
+    "paid.google-search.no-minimum-official",
+    "paid.google-search.intent-audience",
+    "paid.google-search.metadata-b2b-2025-q31c",
+    "paid.google-search.wordstream-2026-all-industries-q31c",
+    "paid.all.benchmarks-are-vendor-estimates"
+   ],
+   "expect_campaign": "google-ads",
+   "min_budget_usd_month": null,
+   "needs_audience": false,
+   "requires_all": [],
+   "requires_any": [],
+   "ask": [],
+   "ai_text": {
+    "status": "nao-verificada",
+    "checked": "2026-12-03",
+    "note": "sem item de política lido"
+   }
+  },
+  "stackoverflow": {
+   "name": "Stack Overflow (respostas)",
+   "kind": "community",
+   "platform": null,
+   "languages": [
+    "en"
+   ],
+   "geo": [
+    "global"
+   ],
+   "fit": {
+    "oss-library": 4,
+    "devtool-saas": 5,
+    "b2b-saas": 2,
+    "b2c-app": 1,
+    "agency-consultancy": 2,
+    "personal-brand": 3
+   },
+   "goal_fit": {
+    "adoption": 2,
+    "stars": 1,
+    "signups": 2,
+    "leads": 2,
+    "hiring": 2,
+    "awareness": 3,
+    "community": 4,
+    "feedback": 4,
+    "sales": 2
+   },
+   "effort_level": "alto",
+   "effort": "Responder perguntas reais sem link; se citar o produto, declarar a afiliação. Autopromoção ostensiva é sinalizada.",
+   "cadence": "Semanal; construir histórico antes de qualquer menção ao produto.",
+   "launch_order": 5,
+   "window": "Antes do lançamento, construindo reputação; não é canal de anúncio.",
+   "blueprints": [],
+   "pros": [
+    "A comunidade onde devs procuram solução para erro específico",
+    "Anúncio de comunidade grátis para projeto aberto"
+   ],
+   "risks": [
+    "Autopromoção ostensiva é votada negativamente e sinalizada como spam",
+    "Conteúdo gerado por IA é proibido e pode ser apagado"
+   ],
+   "avoid_when": [
+    "O objetivo é anunciar",
+    "Não há tempo para responder perguntas de terceiros"
+   ],
+   "kb": [
+    "ch.stackoverflow.promotion",
+    "ch.stackoverflow.disclosure",
+    "ch.stackoverflow.community-ads",
+    "ch.stackoverflow.ai-policy"
+   ],
+   "paid": false,
+   "needs_audience": false,
+   "requires_all": [],
+   "requires_any": [],
+   "ask": [],
+   "ai_text": {
+    "status": "proibida",
+    "kb": "ch.stackoverflow.ai-policy",
+    "checked": "2026-12-03",
+    "note": "conteúdo gerado por IA pode ser apagado e gerar aviso ou suspensão"
+   }
+  },
+  "mcp-community": {
+   "name": "MCP Contributor Discord (protocolo)",
+   "kind": "community",
+   "platform": null,
+   "languages": [
+    "en"
+   ],
+   "geo": [
+    "global"
+   ],
+   "fit": {
+    "oss-library": 3,
+    "devtool-saas": 4,
+    "b2b-saas": 2,
+    "b2c-app": 1,
+    "agency-consultancy": 1,
+    "personal-brand": 2
+   },
+   "goal_fit": {
+    "adoption": 1,
+    "stars": 1,
+    "signups": 1,
+    "leads": 1,
+    "hiring": 2,
+    "awareness": 2,
+    "community": 4,
+    "feedback": 4,
+    "sales": 1
+   },
+   "effort_level": "alto",
+   "effort": "Participar de working groups e SDK dev com contribuição técnica; vendor só como exemplo relevante à especificação.",
+   "cadence": "Contínuo; semanas ou meses de contribuição antes de qualquer menção.",
+   "launch_order": 6,
+   "window": "Só para quem contribui com o protocolo ou os SDKs; não é canal de lançamento.",
+   "blueprints": [],
+   "pros": [
+    "Onde a discussão do protocolo MCP começa",
+    "Contato direto com mantenedores e SDKs"
+   ],
+   "risks": [
+    "'Do not market products or services on the server' — marketing é proibido",
+    "Não é canal de suporte; bug vai para issue"
+   ],
+   "avoid_when": [
+    "O objetivo é divulgar um produto",
+    "Não há contribuição técnica para o protocolo"
+   ],
+   "kb": [
+    "ch.mcp-community.no-marketing",
+    "ch.mcp-community.not-support",
+    "ch.mcp-community.decision-records"
+   ],
+   "paid": false,
+   "needs_audience": false,
+   "requires_all": [],
+   "requires_any": [],
+   "ask": [],
+   "ai_text": {
+    "status": "nao-verificada",
+    "checked": "2026-12-03",
+    "note": "sem item de política lido"
+   }
+  },
+  "mcp-registry": {
+   "name": "MCP Registry (catálogo oficial de servidores)",
+   "kind": "launch",
+   "platform": null,
+   "languages": [
+    "en"
+   ],
+   "geo": [
+    "global"
+   ],
+   "fit": {
+    "oss-library": 4,
+    "devtool-saas": 5,
+    "b2b-saas": 3,
+    "b2c-app": 2,
+    "agency-consultancy": 1,
+    "personal-brand": 2
+   },
+   "goal_fit": {
+    "adoption": 4,
+    "stars": 2,
+    "signups": 2,
+    "leads": 2,
+    "hiring": 1,
+    "awareness": 3,
+    "community": 2,
+    "feedback": 2,
+    "sales": 1
+   },
+   "effort_level": "baixo",
+   "effort": "Publicar metadados server.json com namespace verificado (GitHub, DNS ou HTTP); o servidor precisa ser público (pacote público ou endpoint acessível).",
+   "cadence": "Uma vez, com atualizações de versão.",
+   "launch_order": 4,
+   "window": "Depois de publicar o pacote ou a imagem; antes de divulgar em comunidade.",
+   "blueprints": [],
+   "pros": [
+    "Catálogo oficial consumido por agregadores e marketplaces de MCP",
+    "Publicação gratuita e sem curadoria editorial"
+   ],
+   "risks": [
+    "Preview: 'Breaking changes or data resets may occur'",
+    "Não aceita servidor privado ou interno",
+    "Metadados não garantem destaque; agregadores fazem a curadoria"
+   ],
+   "avoid_when": [
+    "O servidor é privado ou interno",
+    "Não há pacote ou endpoint público"
+   ],
+   "kb": [
+    "ch.mcp-registry.preview",
+    "ch.mcp-registry.public-only",
+    "ch.mcp-registry.namespace",
+    "ch.mcp-registry.spam-prevention"
+   ],
+   "paid": false,
+   "needs_audience": false,
+   "requires_all": [],
+   "requires_any": [],
+   "ask": [],
+   "ai_text": {
+    "status": "nao-verificada",
+    "checked": "2026-12-03",
+    "note": "sem item de política lido"
+   }
+  },
+  "openai-dev-community": {
+   "name": "OpenAI Developer Community (fórum)",
+   "kind": "community",
+   "platform": null,
+   "languages": [
+    "en"
+   ],
+   "geo": [
+    "global"
+   ],
+   "fit": {
+    "oss-library": 2,
+    "devtool-saas": 4,
+    "b2b-saas": 2,
+    "b2c-app": 2,
+    "agency-consultancy": 1,
+    "personal-brand": 3
+   },
+   "goal_fit": {
+    "adoption": 2,
+    "stars": 1,
+    "signups": 2,
+    "leads": 1,
+    "hiring": 1,
+    "awareness": 3,
+    "community": 4,
+    "feedback": 4,
+    "sales": 1
+   },
+   "effort_level": "medio",
+   "effort": "Postar casos e soluções nas categorias certas; projeto próprio em dose, sem repetição nem pitch.",
+   "cadence": "Semanal.",
+   "launch_order": 5,
+   "window": "Depois de ter um caso de uso real que ajude outra pessoa a construir.",
+   "blueprints": [
+    "workflow-in-public"
+   ],
+   "pros": [
+    "Comunidade de quem constrói com as APIs da OpenAI",
+    "Feedback técnico de casos parecidos"
+   ],
+   "risks": [
+    "'avoid repetitive or overly promotional posts'",
+    "'Spamming other members with pitches or other forms of self-promotion will not be tolerated'"
+   ],
+   "avoid_when": [
+    "Você só quer divulgar; o fórum é comunitário e sem suporte oficial"
+   ],
+   "kb": [
+    "ch.openai-community.self-promo",
+    "ch.openai-community.no-unrelated-ads"
+   ],
+   "paid": false,
+   "needs_audience": false,
+   "requires_all": [],
+   "requires_any": [],
+   "ask": [],
+   "ai_text": {
+    "status": "nao-verificada",
+    "checked": "2026-12-03",
+    "note": "sem item de política lido"
+   }
+  },
+  "google-ai-forum": {
+   "name": "Build with Google AI Forum",
+   "kind": "community",
+   "platform": null,
+   "languages": [
+    "en"
+   ],
+   "geo": [
+    "global"
+   ],
+   "fit": {
+    "oss-library": 2,
+    "devtool-saas": 4,
+    "b2b-saas": 2,
+    "b2c-app": 2,
+    "agency-consultancy": 1,
+    "personal-brand": 3
+   },
+   "goal_fit": {
+    "adoption": 2,
+    "stars": 1,
+    "signups": 2,
+    "leads": 1,
+    "hiring": 1,
+    "awareness": 3,
+    "community": 4,
+    "feedback": 4,
+    "sales": 1
+   },
+   "effort_level": "medio",
+   "effort": "Responder e compartilhar soluções com os produtos de IA do Google; promoção não solicitada é tratada como spam.",
+   "cadence": "Semanal.",
+   "launch_order": 5,
+   "window": "Depois de ter uma solução reproduzível com a API do Google, não um anúncio.",
+   "blueprints": [],
+   "pros": [
+    "Comunidade de devs que constroem com Gemini/Vertex",
+    "Feedback de integração com produtos Google"
+   ],
+   "risks": [
+    "Política de spam cobre 'unwanted promotional or commercial content'",
+    "Google pode remover conteúdo e limitar o acesso"
+   ],
+   "avoid_when": [
+    "O objetivo é só divulgar o produto",
+    "Não há caso técnico com produto Google"
+   ],
+   "kb": [
+    "ch.google-ai-forum.spam-policy",
+    "ch.google-ai-forum.disclosure"
+   ],
+   "paid": false,
+   "needs_audience": false,
+   "requires_all": [],
+   "requires_any": [],
+   "ask": [],
+   "ai_text": {
+    "status": "nao-verificada",
+    "checked": "2026-12-03",
+    "note": "sem item de política lido"
+   }
+  },
+  "hashnode": {
+   "name": "Hashnode (blog em PT/EN)",
+   "kind": "community",
+   "platform": null,
+   "languages": [
+    "en",
+    "pt"
+   ],
+   "geo": [
+    "global",
+    "BR"
+   ],
+   "fit": {
+    "oss-library": 3,
+    "devtool-saas": 4,
+    "b2b-saas": 2,
+    "b2c-app": 1,
+    "agency-consultancy": 3,
+    "personal-brand": 4
+   },
+   "goal_fit": {
+    "adoption": 2,
+    "stars": 1,
+    "signups": 1,
+    "leads": 2,
+    "hiring": 2,
+    "awareness": 3,
+    "community": 3,
+    "feedback": 2,
+    "sales": 1
+   },
+   "effort_level": "alto",
+   "effort": "Artigo técnico original, com revisão; conteúdo de IA é permitido se revisado e assumido pelo autor.",
+   "cadence": "Quinzenal ou mensal.",
+   "launch_order": 5,
+   "window": "Depois do lançamento, com um artigo de profundidade (tutorial, benchmark, post-mortem).",
+   "blueprints": [
+    "post-mortem",
+    "benchmark",
+    "workflow-in-public"
+   ],
+   "pros": [
+    "Blog gratuito com domínio próprio e comunidade de devs",
+    "Aceita conteúdo em português"
+   ],
+   "risks": [
+    "'using the platform primarily for self-promotion without contributing to the community' é spam",
+    "Título clickbait e conteúdo enganoso degradam a confiança"
+   ],
+   "avoid_when": [
+    "O texto é anúncio sem valor técnico",
+    "Não há tempo para contribuir além do próprio post"
+   ],
+   "kb": [
+    "ch.hashnode.self-promo",
+    "ch.hashnode.ai-content",
+    "ch.hashnode.original-work"
+   ],
+   "paid": false,
+   "needs_audience": false,
+   "requires_all": [],
+   "requires_any": [],
+   "ask": [],
+   "ai_text": {
+    "status": "tolerada",
+    "kb": "ch.hashnode.ai-content",
+    "checked": "2026-12-03",
+    "note": "permitido com revisão e responsabilidade; sem exigência de rótulo lida"
+   }
+  },
+  "cursor-forum": {
+   "name": "Cursor Community Forum",
+   "kind": "community",
+   "platform": null,
+   "languages": [
+    "en"
+   ],
+   "geo": [
+    "global"
+   ],
+   "fit": {
+    "oss-library": 2,
+    "devtool-saas": 4,
+    "b2b-saas": 1,
+    "b2c-app": 2,
+    "agency-consultancy": 1,
+    "personal-brand": 3
+   },
+   "goal_fit": {
+    "adoption": 1,
+    "stars": 1,
+    "signups": 2,
+    "leads": 1,
+    "hiring": 1,
+    "awareness": 3,
+    "community": 4,
+    "feedback": 4,
+    "sales": 1
+   },
+   "effort_level": "medio",
+   "effort": "Showcase para o que você construiu; fora dele, link só se resolve o problema da thread.",
+   "cadence": "Semanal.",
+   "launch_order": 5,
+   "window": "Depois de ter uma integração ou fluxo real com o Cursor, não um anúncio.",
+   "blueprints": [],
+   "pros": [
+    "Comunidade de quem usa AI coding todo dia",
+    "Showcase próprio para o que foi construído"
+   ],
+   "risks": [
+    "Fora do Showcase, linkar o produto em threads alheias 'is closer to spam than participation'",
+    "Post inteiramente gerado por IA pode ser removido"
+   ],
+   "avoid_when": [
+    "Você não usa o Cursor no fluxo",
+    "Só quer um link, sem participar das threads"
+   ],
+   "kb": [
+    "ch.cursor-forum.self-promo",
+    "ch.cursor-forum.contribute-first",
+    "ch.cursor-forum.ai-posts"
+   ],
+   "paid": false,
+   "needs_audience": false,
+   "requires_all": [],
+   "requires_any": [],
+   "ask": [],
+   "ai_text": {
+    "status": "proibida",
+    "kb": "ch.cursor-forum.ai-posts",
+    "checked": "2026-12-03",
+    "note": "posts inteiramente gerados por IA podem ser removidos; assistência é permitida"
+   }
+  },
+  "rocketseat-discord": {
+   "name": "Rocketseat (Discord, dev BR)",
+   "kind": "community",
+   "platform": null,
+   "languages": [
+    "pt"
+   ],
+   "geo": [
+    "BR"
+   ],
+   "fit": {
+    "oss-library": 1,
+    "devtool-saas": 2,
+    "b2b-saas": 1,
+    "b2c-app": 1,
+    "agency-consultancy": 1,
+    "personal-brand": 2
+   },
+   "goal_fit": {
+    "adoption": 1,
+    "stars": 1,
+    "signups": 1,
+    "leads": 1,
+    "hiring": 1,
+    "awareness": 2,
+    "community": 2,
+    "feedback": 2,
+    "sales": 1
+   },
+   "effort_level": "medio",
+   "effort": "Participar dos canais de dúvida e ajudar; anunciar produto ou serviço é proibido (timeout/ban).",
+   "cadence": "Semanal.",
+   "launch_order": 6,
+   "window": "Só como membro da comunidade; não há espaço para lançamento ou venda.",
+   "blueprints": [],
+   "pros": [
+    "Maior comunidade dev BR de formação (Discord)",
+    "Feedback de quem está aprendendo e de quem já trabalha"
+   ],
+   "risks": [
+    "'Proibido anunciar produtos, serviços ou trocas' (timeout; reincidência 7 dias)",
+    "DM com venda ou propaganda rende ban",
+    "Convite para Discord/Telegram/WhatsApp externo é proibido"
+   ],
+   "avoid_when": [
+    "O objetivo é divulgar produto",
+    "Você não vai participar das dúvidas"
+   ],
+   "kb": [
+    "ch.rocketseat.no-selling",
+    "ch.rocketseat.no-dm-sales",
+    "ch.rocketseat.no-external-invites",
+    "ch.rocketseat.no-forms"
+   ],
+   "paid": false,
+   "needs_audience": false,
+   "requires_all": [],
+   "requires_any": [],
+   "ask": [],
+   "ai_text": {
+    "status": "nao-verificada",
+    "checked": "2026-12-03",
+    "note": "sem item de política lido"
+   }
+  },
+  "devopsdays-brasil": {
+   "name": "DevOpsDays Brasil (eventos)",
+   "kind": "community",
+   "platform": null,
+   "languages": [
+    "pt"
+   ],
+   "geo": [
+    "BR"
+   ],
+   "fit": {
+    "oss-library": 2,
+    "devtool-saas": 3,
+    "b2b-saas": 2,
+    "b2c-app": 1,
+    "agency-consultancy": 3,
+    "personal-brand": 4
+   },
+   "goal_fit": {
+    "adoption": 1,
+    "stars": 1,
+    "signups": 1,
+    "leads": 2,
+    "hiring": 2,
+    "awareness": 3,
+    "community": 4,
+    "feedback": 2,
+    "sales": 2
+   },
+   "effort_level": "alto",
+   "effort": "Patrocínio por cidade (não há multi-cidade), mesa, pitch de 1–2 min; palestra entra no mesmo CFP de todo mundo.",
+   "cadence": "Anual por cidade; patrocínio fecha com meses de antecedência.",
+   "launch_order": 7,
+   "window": "Antes da edição da sua cidade; patrocínio e CFP têm prazos próprios.",
+   "blueprints": [
+    "case-cliente"
+   ],
+   "pros": [
+    "Comunidade de prática (SRE/DevOps) com edições no Brasil",
+    "Contato direto com praticantes, sem badge scanning"
+   ],
+   "risks": [
+    "'Devopsdays does not sell conference speaking slots' — palestra não se compra",
+    "Sem lista de participantes nem badge scanning",
+    "A lista de cidades pode estar incompleta"
+   ],
+   "avoid_when": [
+    "Você quer comprar uma palestra",
+    "Não há orçamento para patrocínio nem tempo para o CFP"
+   ],
+   "kb": [
+    "ch.devopsdays.no-sold-slots",
+    "ch.devopsdays.elevator-pitch",
+    "ch.devopsdays.br-editions",
+    "ch.devopsdays.no-attendee-list"
+   ],
+   "paid": false,
+   "needs_audience": false,
+   "requires_all": [],
+   "requires_any": [],
+   "ask": [],
+   "ai_text": {
+    "status": "nao-verificada",
+    "checked": "2026-12-03",
+    "note": "sem item de política lido"
+   }
+  },
+  "pgconf-brasil": {
+   "name": "PGConf.Brasil (evento)",
+   "kind": "community",
+   "platform": null,
+   "languages": [
+    "pt"
+   ],
+   "geo": [
+    "BR"
+   ],
+   "fit": {
+    "oss-library": 4,
+    "devtool-saas": 4,
+    "b2b-saas": 2,
+    "b2c-app": 1,
+    "agency-consultancy": 4,
+    "personal-brand": 3
+   },
+   "goal_fit": {
+    "adoption": 3,
+    "stars": 2,
+    "signups": 1,
+    "leads": 3,
+    "hiring": 3,
+    "awareness": 3,
+    "community": 4,
+    "feedback": 3,
+    "sales": 2
+   },
+   "effort_level": "alto",
+   "effort": "Submeter palestra no CFP (edição 2026 fechou em 18/05/2026) ou patrocinar; a menção à empresa na palestra é limitada.",
+   "cadence": "Anual (2026: 2–4/set, Blumenau-SC).",
+   "launch_order": 7,
+   "window": "CFP abre em janeiro e fecha em maio (edição 2026); patrocínio antes do evento.",
+   "blueprints": [
+    "case-cliente",
+    "benchmark"
+   ],
+   "pros": [
+    "A conferência brasileira de PostgreSQL",
+    "Público de DBAs, devs e gestores da América Latina"
+   ],
+   "risks": [
+    "O CFP 2026 já encerrou; a próxima edição é a oportunidade",
+    "Regra de menção à empresa lida é do CFP 2020, não reconfirmada"
+   ],
+   "avoid_when": [
+    "Você não tem caso técnico de Postgres",
+    "Perdeu o prazo do CFP e não há verba para patrocínio"
+   ],
+   "kb": [
+    "ch.pgconf-brasil.2026-dates",
+    "ch.pgconf-brasil.audience",
+    "ch.pgconf-brasil.cfp-company-mentions-2020"
+   ],
+   "paid": false,
+   "needs_audience": false,
+   "requires_all": [],
+   "requires_any": [],
+   "ask": [],
+   "ai_text": {
+    "status": "nao-verificada",
+    "checked": "2026-12-03",
+    "note": "sem item de política lido"
+   }
+  },
+  "pythonbrasil": {
+   "name": "Python Brasil (evento)",
+   "kind": "community",
+   "platform": null,
+   "languages": [
+    "pt"
+   ],
+   "geo": [
+    "BR"
+   ],
+   "fit": {
+    "oss-library": 3,
+    "devtool-saas": 3,
+    "b2b-saas": 1,
+    "b2c-app": 1,
+    "agency-consultancy": 3,
+    "personal-brand": 4
+   },
+   "goal_fit": {
+    "adoption": 2,
+    "stars": 1,
+    "signups": 1,
+    "leads": 2,
+    "hiring": 2,
+    "awareness": 3,
+    "community": 4,
+    "feedback": 2,
+    "sales": 1
+   },
+   "effort_level": "alto",
+   "effort": "Submeter palestra ou tutorial no CFP, ou patrocinar; job fair nos dias principais.",
+   "cadence": "Anual (2026: 14–19/out, Florianópolis-SC).",
+   "launch_order": 7,
+   "window": "Antes da edição; CFP e patrocínio têm prazos próprios.",
+   "blueprints": [
+    "case-cliente",
+    "workflow-in-public"
+   ],
+   "pros": [
+    "A maior conferência de Python do Brasil (autodescrição do evento)",
+    "Público de devs Python e de dados, com job fair"
+   ],
+   "risks": [
+    "A página lida não publica regra de autopromoção, só agenda e descrição",
+    "'Maior conferência' é autodescrição, sem número de participantes"
+   ],
+   "avoid_when": [
+    "Você não tem tema de Python que interesse à comunidade",
+    "Perdeu o prazo do CFP"
+   ],
+   "kb": [
+    "ch.pythonbrasil.2026-edition",
+    "ch.pythonbrasil.audience-claim"
+   ],
+   "paid": false,
+   "needs_audience": false,
+   "requires_all": [],
+   "requires_any": [],
+   "ask": [],
+   "ai_text": {
+    "status": "nao-verificada",
+    "checked": "2026-12-03",
+    "note": "sem item de política lido"
+   }
   }
  }
 }
