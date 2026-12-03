@@ -380,6 +380,54 @@ class FormattingAndSafetyTests(unittest.TestCase):
         self.assertEqual(r["checklist"][1]["status"], "manual")
 
 
+class VerdictAndLanguageTests(unittest.TestCase):
+    """T13: o veredito é de FORMA, o item 3 não promete 'anti-IA' e o português declara a tradução."""
+
+    FOOTER = "Mede forma (limites, padrões, resíduos, segredos). Não verifica fatos, autoria nem detectores de IA."
+    PT_CAVEAT = ("padrão catalogado em inglês e traduzido; frequência em português não validada; "
+                 "kb: ai.wikipedia.pt-translation-not-frequency")
+
+    def run_cli(self, argv):
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            code = cli.main(argv)
+        return code, buf.getvalue()
+
+    def test_footer_is_in_the_result_and_in_json(self):
+        self.assertEqual(lint.lint_text(GOOD_PT, platform="linkedin")["footer"], self.FOOTER)
+        code, out = self.run_cli(["lint", "--text", GOOD_PT, "--platform", "linkedin", "--json"])
+        self.assertEqual(code, 0)
+        self.assertEqual(json.loads(out)["footer"], self.FOOTER)
+
+    def test_checklist_item_three_no_longer_promises_an_anti_ai_filter(self):
+        item = next(c for c in lint.lint_text(GOOD_PT, platform="linkedin")["checklist"] if c["n"] == 3)
+        self.assertEqual(item["title"], "Padrões de texto genérico (sinais fracos)")
+
+    def test_portuguese_rhetorical_patterns_carry_the_translation_caveat(self):
+        pt = "Não é apenas um índice, é uma mudança de paradigma.\n\nDeixe isso assentar."
+        found = {f["id"]: f for f in lint.lint_text(pt, platform="linkedin")["findings"]}
+        for rule_id in ("ai.negative_parallelism", "ai.dramatic_closer"):
+            with self.subTest(rule=rule_id):
+                self.assertIn(self.PT_CAVEAT, found[rule_id]["message"])
+        en = "It's not just a tool, it's a game changer."
+        for f in lint.lint_text(en, platform="linkedin")["findings"]:
+            if f["id"] in ("ai.negative_parallelism", "ai.dramatic_closer"):
+                self.assertNotIn("padrão catalogado em inglês e traduzido", f["message"])
+
+    def test_accumulation_declares_english_studies_and_the_flypost_number(self):
+        text = (AccumulationTests.ONE + " Não é apenas um índice, é uma mudança de paradigma."
+                "\n\nDeixe isso assentar.")
+        acc = next(f for f in lint.lint_text(text, platform="linkedin")["findings"] if f["id"] == "ai.accumulation")
+        self.assertIn("estudos em inglês; leitores não especialistas ficaram perto do acaso", acc["message"])
+        self.assertIn("≈24% menos reações (Flypost, observacional)", acc["message"])
+
+    def test_hn_comment_flags_emoji_and_hype(self):
+        r = lint.lint_text("Check it out! 🚀 This thing is game-changing.", platform="hn", kind="comment")
+        hn = [f["message"] for f in r["findings"] if f["id"] == "hn.body" and f["severity"] == "warn"]
+        self.assertTrue(any("emoji" in m for m in hn), hn)
+        self.assertTrue(any("Check it out" in m for m in hn), hn)
+
+
 class CliTests(unittest.TestCase):
     def run_cli(self, argv):
         buf = io.StringIO()

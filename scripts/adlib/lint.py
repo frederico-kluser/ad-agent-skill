@@ -15,6 +15,7 @@ from .errors import AdError
 
 SEVERITIES = ("error", "warn", "info")
 PLATFORM_KINDS = {"post", "title", "comment", "thread", "alt"}
+FOOTER = "Mede forma (limites, padrões, resíduos, segredos). Não verifica fatos, autoria nem detectores de IA."
 
 
 # --------------------------------------------------------------------------- modelos
@@ -174,7 +175,8 @@ def _compiled(lex: dict) -> dict:
     key = id(lex)
     if key in _CACHE:
         return _CACHE[key]
-    c = {"patterns": {}, "vocab": [], "closers": [], "bait": [], "chatbot": [], "superlatives": [], "secrets": [], "pii": []}
+    c = {"patterns": {}, "vocab": [], "closers": [], "bait": [], "chatbot": [], "superlatives": [], "secrets": [], "pii": [],
+         "hn_hype": []}
     for p in lex.get("patterns", []):
         c["patterns"].setdefault(p["rule"], []).append((p, re.compile(p["regex"], re.IGNORECASE)))
     for v in lex.get("vocab", []):
@@ -192,6 +194,8 @@ def _compiled(lex: dict) -> dict:
         c["secrets"].append((x, re.compile(x["regex"])))
     for x in lex.get("pii", []):
         c["pii"].append((x, re.compile(x["regex"])))
+    for rx in lex.get("hn_hype", []):
+        c["hn_hype"].append(re.compile(rx, re.IGNORECASE))
     _CACHE[key] = c
     return c
 
@@ -599,6 +603,9 @@ def _pattern_rule(ctx: Ctx, rule_id: str, severity: str, msg: str, fix: str, src
         return []
     sev = severity if strong else "info"
     note = "" if strong else " — heurística: extensão/tradução de padrão documentado em inglês; a frequência em português não foi validada"
+    if ctx.lang == "pt" and rule_id in ("ai.negative_parallelism", "ai.dramatic_closer"):
+        note += (" (padrão catalogado em inglês e traduzido; frequência em português não validada; "
+                 "kb: ai.wikipedia.pt-translation-not-frequency)")
     return [Finding(rule_id, sev, f"{msg} ({len(hits)}×){note}", fix, [tu.snippet(ctx.text, a, b) for a, b in hits[:4]], count=len(hits), src=src)]
 
 
@@ -883,6 +890,18 @@ def r_hn(ctx: Ctx) -> list[Finding]:
             out.append(Finding("hn.body", "info", f"{npar} parágrafos: no HN prefira 2–4 parágrafos de prosa corrida.", "", src=src))
         if re.search(r"^\s*(#{1,6}\s|[-*•]\s)", ctx.text, re.MULTILINE):
             out.append(Finding("hn.body", "warn", "Cabeçalhos/listas com marcadores soam corporativos e o HN não renderiza Markdown.", "Escreva em prosa corrida.", src=src))
+        if ctx.kind in ("post", "comment"):
+            emojis = [c for c in ctx.text if tu._is_pict(c) and ord(c) > 0x2000]
+            if emojis:
+                out.append(Finding("hn.body", "warn", f"{len(emojis)} emoji(s) no texto: no HN emoji soa a marketing e os leitores desconfiam.",
+                                   "Remova os emojis; o texto tem de se sustentar sozinho.", ["".join(emojis[:8])], count=len(emojis), src=src))
+            comp = _compiled(ctx.lex)
+            for rx in comp["hn_hype"]:
+                m = rx.search(ctx.folded)
+                if m:
+                    out.append(Finding("hn.body", "warn", f"Frase de hype no texto ('{ctx.text[m.start():m.end()]}'): o HN valoriza descrição seca e fatos mensuráveis, não superlativo.",
+                                       "Diga o que o projeto faz e qual problema resolve, com número medido.", [tu.snippet(ctx.text, m.start(), m.end())], src=src))
+                    break
     return out
 
 
@@ -1044,8 +1063,8 @@ def _accumulation(findings: list[Finding], ctx: Ctx) -> list[Finding]:
     if n < ctx.th.get("ai_accumulation_warn", 2):
         return []
     sev = "error" if n >= ctx.th.get("ai_accumulation_error", 3) else "warn"
-    return [Finding("ai.accumulation", sev, f"Acúmulo de sinais de texto de IA: {n} famílias independentes ({', '.join(fam)}). Cada sinal é fraco sozinho; juntos pesam: leitores frequentes de LLM detectaram texto de IA com 92,7% de verdadeiros positivos e 3,3% de falsos positivos em artigos longos (ACL 2025), "
-                    "e posts 'majoritariamente IA' tiveram ≈24% menos reações que os do mesmo criador (Flypost, observacional; não prova que o LinkedIn puna).",
+    return [Finding("ai.accumulation", sev, f"Acúmulo de sinais de texto de IA: {n} famílias independentes ({', '.join(fam)}). Cada sinal é fraco sozinho; juntos pesam: leitores frequentes de LLM detectaram texto de IA com 92,7% de verdadeiros positivos e 3,3% de falsos positivos em artigos longos (ACL 2025; estudos em inglês; leitores não especialistas ficaram perto do acaso), "
+                    "e posts 'majoritariamente IA' tiveram ≈24% menos reações (Flypost, observacional) na comparação intra-criador; não prova que o LinkedIn puna.",
                     "Reescreva à mão a partir dos seus fatos (erro real, número, decisão), com verbos simples; não 'humanize' com truques.", fam[:6], count=n,
                     src=["acl2025-human-detectors", "flypost-linkedin-study"])]
 
@@ -1121,6 +1140,7 @@ def lint_text(text: str, platform: str = "linkedin", kind: str = "post", lang: s
         "platform": ctx.platform,
         "kind": ctx.kind,
         "lang": ctx.lang,
+        "footer": FOOTER,
         "verdict": verdict,
         "counts": counts,
         "findings": [_scrub(f.to_dict(), redact) for f in findings],

@@ -35,7 +35,7 @@
   {
    "n": 3,
    "id": "anti-ai-five",
-   "title": "Filtro anti-IA: os 5 matadores",
+   "title": "Padrões de texto genérico (sinais fracos)",
    "mode": "auto",
    "rules": [
     "ai.negative_parallelism",

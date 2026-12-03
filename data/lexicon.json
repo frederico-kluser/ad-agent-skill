@@ -1906,6 +1906,23 @@
   "\\b\\d{1,2}:\\d{2}\\b",
   "\\b(?:antes|depois|before|after)\\b[^.\\n]{0,40}\\d"
  ],
+ "hn_hype": [
+  "check it out",
+  "game[- ]?chang\\w*",
+  "game changer",
+  "paradigm shift",
+  "revolutioni[sz]\\w*",
+  "disrupt\\w*",
+  "next[- ]gen\\w*",
+  "world'?s (?:first|best|fastest)",
+  "you won'?t believe",
+  "mind[- ]?blow\\w*",
+  "supercharg\\w*",
+  "unlock\\w*",
+  "seamless\\w*",
+  "effortless\\w*",
+  "10x"
+ ],
  "secrets": [
   {
    "name": "OpenAI/OpenRouter key",
