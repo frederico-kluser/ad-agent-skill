@@ -211,6 +211,38 @@ class PlatformScopeTests(unittest.TestCase):
         self.assertEqual(item["status"], "ok")
 
 
+class NativeCountTests(unittest.TestCase):
+    """T11: a saída expõe a contagem nativa da rede, por post e por thread."""
+
+    def test_post_native_uses_the_platform_unit_and_limit(self):
+        li = lint.lint_text(GOOD_PT, platform="linkedin")
+        self.assertEqual(li["native"], {"count": lint.tu.utf16_len(GOOD_PT), "limit": 3000, "label": "unidades UTF-16"})
+        x = lint.lint_text("a" * 280, platform="x")
+        self.assertEqual(x["native"], {"count": 280, "limit": 280, "label": "peso do X (URL = 23, emoji/CJK = 2)"})
+        premium = lint.lint_text("a" * 280, platform="x", premium=True)
+        self.assertEqual(premium["native"]["limit"], 25000)
+        self.assertEqual(lint.lint_text("a" * 300, platform="bluesky")["native"]["limit"], 300)
+        self.assertEqual(lint.lint_text("a" * 500, platform="threads")["native"]["limit"], 500)
+
+    def test_thread_native_lists_each_post(self):
+        bodies = ["x" * 100, "y" * 140, "z" * 193, "w" * 209, "v" * 50]
+        text = "\n\n---\n\n".join(bodies)
+        for plat, limit, counter in (("x", 280, lint.tu.x_weighted_len), ("threads", 500, lint.tu.threads_len),
+                                     ("bluesky", 300, lint.tu.grapheme_len)):
+            with self.subTest(platform=plat):
+                native = lint.lint_text(text, platform=plat, kind="thread")["native"]
+                self.assertTrue(native["label"])
+                self.assertEqual([p["post"] for p in native["posts"]], [1, 2, 3, 4, 5])
+                self.assertEqual([p["count"] for p in native["posts"]], [counter(b) for b in bodies])
+                self.assertEqual([p["limit"] for p in native["posts"]], [limit] * 5)
+
+    def test_thread_accepts_numbered_posts_too(self):
+        text = "\n\n".join(f"{i}/ post número {i} com um número real: {i}." for i in range(1, 6))
+        native = lint.lint_text(text, platform="x", kind="thread")["native"]
+        self.assertEqual(len(native["posts"]), 5)
+        self.assertEqual(native["posts"][0]["post"], 1)
+
+
 class AccumulationTests(unittest.TestCase):
     ONE = "Cortamos o p99 de 200ms para 84ms. Vamos mergulhar nisso: o índice composto em orders(customer_id, created_at) resolveu o seq scan de 3 milhões de linhas."
 

@@ -230,6 +230,20 @@ def _body_paragraphs(ctx: Ctx) -> list[str]:
 # --------------------------------------------------------------------------- 1. limites e dobra
 
 
+def _native_count(ctx: Ctx, text: str) -> tuple[int, str]:
+    """Contagem na unidade nativa da rede (a mesma que `r_limits` compara com o limite)."""
+    method = ctx.pcfg.get("text", {}).get("count_method", "chars")
+    if method == "threads":
+        return tu.threads_len(text), "unidades do Threads (emoji = bytes UTF-8)"
+    if method == "x_weighted":
+        return tu.x_weighted_len(text), "peso do X (URL = 23, emoji/CJK = 2)"
+    if method == "utf16":
+        return tu.utf16_len(text), "unidades UTF-16"
+    if method == "graphemes":
+        return tu.grapheme_len(text), "grafemas"
+    return len(text), "caracteres"
+
+
 @rule("limit.text", "limit.bytes", "limit.title")
 def r_limits(ctx: Ctx) -> list[Finding]:
     """Limites de texto por plataforma (post, título, bytes)."""
@@ -251,30 +265,15 @@ def r_limits(ctx: Ctx) -> list[Finding]:
         if len(parts) >= 2:
             mxp = t.get("max_chars")
             for i, p in enumerate(parts, 1):
-                n = tu.threads_len(p) if t.get("count_method") == "threads" else tu.grapheme_len(p) if t.get("count_method") == "graphemes" else len(p)
+                n, _label = _native_count(ctx, p)
                 if mxp and n > mxp:
                     out.append(Finding("limit.text", "error", f"Post {i} da thread com {n} unidades; o limite em {ctx.pcfg['name']} é {mxp} por post.", "Divida ou encurte esse post.", [p[:80]], src=src))
             return out
-    method = t.get("count_method", "chars")
+    n, label = _native_count(ctx, text)
     if ctx.premium and t.get("premium_max_chars"):
         mx = t["premium_max_chars"]
     else:
         mx = t.get("max_chars")
-    if method == "threads":
-        n = tu.threads_len(text)
-        label = "unidades do Threads (emoji = bytes UTF-8)"
-    elif method == "x_weighted":
-        n = tu.x_weighted_len(text)
-        label = "peso do X (URL = 23, emoji/CJK = 2)"
-    elif method == "utf16":
-        n = tu.utf16_len(text)
-        label = "unidades UTF-16"
-    elif method == "graphemes":
-        n = tu.grapheme_len(text)
-        label = "grafemas"
-    else:
-        n = len(text)
-        label = "caracteres"
     if mx and n > mx:
         out.append(Finding("limit.text", "error", f"Texto com {n} {label}; o limite em {ctx.pcfg['name']} é {mx}.",
                            "Corte ~30% das palavras supérfluas ou divida em thread/primeiro comentário.", src=src))
@@ -994,6 +993,16 @@ def _scrub(d: dict, redact: Callable[[str], str]) -> dict:
     return d
 
 
+def _native_limit(ctx: Ctx) -> int | None:
+    """Limite que a contagem nativa compara: título usa o limite de título; X Premium usa o limite premium."""
+    t = ctx.pcfg.get("text", {})
+    if ctx.kind == "title":
+        return t.get("title_max_chars")
+    if ctx.premium and t.get("premium_max_chars"):
+        return t["premium_max_chars"]
+    return t.get("max_chars")
+
+
 RULE_META.setdefault("ai.accumulation", {"fn": "_accumulation", "doc": RULE_SUMMARY["ai.accumulation"]})
 RULE_META.setdefault("blueprint.*", {"fn": "r_blueprint", "doc": "Elementos obrigatórios do molde pedido com --blueprint (data/blueprints.json)"})
 
@@ -1086,6 +1095,16 @@ def lint_text(text: str, platform: str = "linkedin", kind: str = "post", lang: s
         checklist.append({"n": n, "title": title, "status": status, "rules": failed, "mode": mode})
     stats = tu.sentence_stats(ctx.sentences)
     stats.pop("lengths", None)
+    if ctx.kind == "thread":
+        parts = _split_thread(ctx.text)
+        out_native = {
+            "label": _native_count(ctx, "")[1],
+            "posts": [{"post": i, "count": _native_count(ctx, p)[0], "limit": ctx.pcfg.get("text", {}).get("max_chars")}
+                      for i, p in enumerate(parts, 1)],
+        }
+    else:
+        n, label = _native_count(ctx, ctx.text)
+        out_native = {"count": n, "limit": _native_limit(ctx), "label": label}
     out = {
         "platform": ctx.platform,
         "kind": ctx.kind,
@@ -1094,6 +1113,7 @@ def lint_text(text: str, platform: str = "linkedin", kind: str = "post", lang: s
         "counts": counts,
         "findings": [_scrub(f.to_dict(), redact) for f in findings],
         "checklist": checklist,
+        "native": out_native,
         "stats": {
             "chars": len(ctx.text),
             "utf16": tu.utf16_len(ctx.text),
