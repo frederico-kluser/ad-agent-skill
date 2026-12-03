@@ -171,8 +171,8 @@ A skill nasceu de um manual técnico de construção de posts para devs (2026). 
 injeção de prompts, auditoria de lacunas e revisão adversarial) e guardou só o que se sustenta.
 
 - Os números abaixo saem de `python scripts/ad.py kb stats` (e `tests/test_readme_counts.py` falha se este texto divergir dos dados).
-- **1.244 itens** verificados em `data/kb.json`, ligados a **672 fontes** (214 de nível A: documentação oficial,
-  código aberto e artigos revistos; 645 foram lidas por trechos e 27 na íntegra).
+- **1.259 itens** verificados em `data/kb.json`, ligados a **681 fontes** (223 de nível A: documentação oficial,
+  código aberto e artigos revistos; 650 foram lidas por trechos e 31 na íntegra).
 - **Cobertura total do manual de origem:** cada uma das 106 unidades substantivas e os 5 gráficos têm item na base
   (`data/coverage.json`; o `check_skill.py` falha se alguma ficar sem cobertura).
 - **Verificação adversarial independente:** 184 afirmações centrais (limites, políticas, correções, canais, expectativas,

@@ -3224,7 +3224,7 @@
   "gov-br-anpd-pt-br-centrais-de-conteudo-materiais-educativos-e-publicacoes-guia-o": {
    "slug": "gov-br-anpd-pt-br-centrais-de-conteudo-materiais-educativos-e-publicacoes-guia-o",
    "url": "https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia-orientativo-cookies-e-protecao-de-dados-pessoais.pdf",
-   "title": "Guia Orientativo Cookies e Proteção de Dados Pessoais (página do arquivo no site da ANPD; só metadados lidos)",
+   "title": "Guia Orientativo Cookies e Proteção de Dados Pessoais (PDF da ANPD; conteúdo lido)",
    "authors": "ANPD",
    "year": "2022",
    "venue": "ANPD (gov.br)",
@@ -8042,6 +8042,114 @@
    "read": "integral",
    "accessed": "2026-12-03",
    "slug": "developers-facebook-com-threads-text-attachments"
+  },
+  "planalto-gov-br-ccivil-03-leis-l9610-htm": {
+   "slug": "planalto-gov-br-ccivil-03-leis-l9610-htm",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/l9610.htm",
+   "title": "Lei nº 9.610, de 19 de fevereiro de 1998 — Lei de Direitos Autorais (texto compilado)",
+   "authors": "Presidência da República / Congresso Nacional",
+   "year": "1998",
+   "venue": "Planalto — Legislação",
+   "type": "norma",
+   "tier": "A",
+   "read": "trechos",
+   "accessed": "2026-12-03"
+  },
+  "ecfr-gov-current-title-16-chapter-i-subchapter-b-part-255": {
+   "slug": "ecfr-gov-current-title-16-chapter-i-subchapter-b-part-255",
+   "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-B/part-255",
+   "title": "16 CFR Part 255 — Guides Concerning Use of Endorsements and Testimonials in Advertising (eCFR)",
+   "authors": "Federal Trade Commission (texto do Federal Register)",
+   "year": "2023",
+   "venue": "eCFR (88 FR 48102, 26/07/2023)",
+   "type": "norma",
+   "tier": "A",
+   "read": "integral",
+   "accessed": "2026-12-03"
+  },
+  "ftc-gov-business-guidance-advertising-marketing-endorsements-influencers-reviews": {
+   "slug": "ftc-gov-business-guidance-advertising-marketing-endorsements-influencers-reviews",
+   "url": "https://www.ftc.gov/business-guidance/advertising-marketing/endorsements-influencers-reviews",
+   "title": "Endorsements, Influencers, and Reviews — FTC Business Guidance",
+   "authors": "Federal Trade Commission",
+   "year": "2026",
+   "venue": "ftc.gov",
+   "type": "oficial",
+   "tier": "A",
+   "read": "trechos",
+   "accessed": "2026-12-03"
+  },
+  "linkedin-com-help-sales-navigator-answer-a7162175": {
+   "slug": "linkedin-com-help-sales-navigator-answer-a7162175",
+   "url": "https://www.linkedin.com/help/sales-navigator/answer/a7162175",
+   "title": "Ad types in LinkedIn Ads (LinkedIn Marketing Solutions Help)",
+   "authors": "LinkedIn",
+   "year": "s.d. (vigente em 2026-12-03; atualizado há ~4 meses no acesso)",
+   "venue": "LinkedIn Help",
+   "type": "oficial",
+   "tier": "A",
+   "read": "integral",
+   "accessed": "2026-12-03"
+  },
+  "linkedin-com-help-linkedin-answer-a1340567": {
+   "slug": "linkedin-com-help-linkedin-answer-a1340567",
+   "url": "https://www.linkedin.com/help/linkedin/answer/a1340567?lang=en",
+   "title": "Automated activity on LinkedIn (LinkedIn Help)",
+   "authors": "LinkedIn",
+   "year": "s.d. (vigente em 2026-12-03)",
+   "venue": "LinkedIn Help",
+   "type": "oficial",
+   "tier": "A",
+   "read": "integral",
+   "accessed": "2026-12-03"
+  },
+  "linkedin-com-legal-user-agreement": {
+   "slug": "linkedin-com-legal-user-agreement",
+   "url": "https://www.linkedin.com/legal/user-agreement",
+   "title": "LinkedIn User Agreement (seção 8.2, 'Don'ts')",
+   "authors": "LinkedIn",
+   "year": "s.d. (vigente em 2026-12-03)",
+   "venue": "LinkedIn (legal)",
+   "type": "oficial",
+   "tier": "A",
+   "read": "integral",
+   "accessed": "2026-12-03"
+  },
+  "x-com-en-tos": {
+   "slug": "x-com-en-tos",
+   "url": "https://x.com/en/tos",
+   "title": "X Terms of Service (cláusula de acesso automatizado)",
+   "authors": "X Corp.",
+   "year": "s.d. (vigente em 2026-12-03)",
+   "venue": "X (Termos de Serviço)",
+   "type": "oficial",
+   "tier": "A",
+   "read": "trechos",
+   "accessed": "2026-12-03"
+  },
+  "redditinc-com-policies-user-agreement": {
+   "slug": "redditinc-com-policies-user-agreement",
+   "url": "https://www.redditinc.com/policies/user-agreement",
+   "title": "Reddit User Agreement (automação e coleta de dados)",
+   "authors": "Reddit, Inc.",
+   "year": "s.d. (vigente em 2026-12-03)",
+   "venue": "Reddit (políticas)",
+   "type": "oficial",
+   "tier": "A",
+   "read": "trechos",
+   "accessed": "2026-12-03"
+  },
+  "eur-lex-europa-eu-legal-content-en-txt-html-uri-celex-32016r0679": {
+   "slug": "eur-lex-europa-eu-legal-content-en-txt-html-uri-celex-32016r0679",
+   "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679",
+   "title": "Regulation (EU) 2016/679 (GDPR) — texto no Jornal Oficial da UE",
+   "authors": "Parlamento Europeu e Conselho da União Europeia",
+   "year": "2016",
+   "venue": "EUR-Lex (OJ L 119/1, 4.5.2016)",
+   "type": "norma",
+   "tier": "A",
+   "read": "trechos",
+   "accessed": "2026-12-03"
   }
  }
 }

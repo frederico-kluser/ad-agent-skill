@@ -39392,7 +39392,7 @@
    "rule_use": "channel.unverified",
    "verification_level": "trechos",
    "supersedes": [],
-   "superseded_by": null
+   "superseded_by": "cmp.cdc.art29-b2b"
   },
   {
    "id": "cmp.lgpd.art7-base-legal",
@@ -39403,7 +39403,7 @@
    "value": "LGPD art. 7º, caput e I — lei em vigor",
    "type": "oficial",
    "confidence": "alta",
-   "caveat": "Não lidos: art. 7º IX (legítimo interesse), art. 5º (definições), art. 9º e art. 52 (sanções). Texto do Planalto lido em 03/12/2026. Não é aconselhamento jurídico.",
+   "caveat": "Não lido: art. 52 (sanções). Arts. 5º, 7º IX, 9º e 11 lidos em 03/12/2026 (itens cmp.lgpd.* e cmp.anpd.*). Texto do Planalto lido em 03/12/2026. Não é aconselhamento jurídico.",
    "sources": [
     "planalto-gov-br-ccivil-03-ato2015-2018-2018-lei-l13709-htm"
    ],
@@ -39436,7 +39436,7 @@
    "value": "LGPD art. 8º, caput, §1º e §2º — lei em vigor",
    "type": "oficial",
    "confidence": "alta",
-   "caveat": "Texto do Planalto lido em 03/12/2026. Guia de Cookies da ANPD (banner, categorias) não lido. Não é aconselhamento jurídico.",
+   "caveat": "Texto do Planalto lido em 03/12/2026. Banner e categorias do Guia de Cookies da ANPD: ver cmp.anpd.banner-consentimento. Não é aconselhamento jurídico.",
    "sources": [
     "planalto-gov-br-ccivil-03-ato2015-2018-2018-lei-l13709-htm"
    ],
@@ -39620,7 +39620,7 @@
    "rule_use": "channel.unverified",
    "verification_level": "trechos",
    "supersedes": [],
-   "superseded_by": null
+   "superseded_by": "cmp.anpd.cookies-base-legal"
   },
   {
    "id": "cmp.imagem.cf88-art5-x",
@@ -40633,6 +40633,495 @@
    "manual_verdict": "extensao",
    "q": "Q29.9",
    "verification_level": "integral",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "cmp.lgpd.art9-acesso-transparencia",
+   "topic": "compliance",
+   "platform": "all",
+   "title": "LGPD art. 9º: informação clara e ostensiva sobre o tratamento",
+   "claim": "LGPD (Lei nº 13.709/2018), art. 9º, caput: o titular tem direito ao acesso facilitado às informações sobre o tratamento, que devem ser claras, adequadas e ostensivas — finalidade, forma e duração, controlador e contato, uso compartilhado, responsáveis e direitos (incisos I a VII). Lei em vigor.",
+   "value": "LGPD art. 9º, caput e I–VII — lei em vigor",
+   "type": "oficial",
+   "confidence": "alta",
+   "caveat": "Trecho: “O titular tem direito ao acesso facilitado às informações sobre o tratamento de seus dados, que deverão ser disponibilizadas de forma clara, adequada e ostensiva” (Planalto) (acesso 03/12/2026). Não é aconselhamento jurídico.",
+   "sources": [
+    "planalto-gov-br-ccivil-03-ato2015-2018-2018-lei-l13709-htm"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "low",
+   "tags": [
+    "compliance",
+    "lgpd",
+    "art-9",
+    "transparencia",
+    "privacidade"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "Q00-lgpd-art9",
+   "rule_use": "compliance.checklist",
+   "verification_level": "trechos",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "cmp.lgpd.art11-dados-sensiveis",
+   "topic": "compliance",
+   "platform": "all",
+   "title": "LGPD art. 11: dado sensível exige consentimento específico e destacado",
+   "claim": "LGPD art. 11: o tratamento de dados sensíveis — art. 5º, II: origem racial ou étnica, convicção religiosa, opinião política, filiação sindical, saúde, vida sexual, dado genético ou biométrico — só pode ocorrer com consentimento específico e destacado (I) ou nas hipóteses do inciso II. Lei em vigor.",
+   "value": "LGPD art. 11, I–II — lei em vigor",
+   "type": "oficial",
+   "confidence": "alta",
+   "caveat": "Trecho: “O tratamento de dados pessoais sensíveis somente poderá ocorrer nas seguintes hipóteses” (Planalto) (acesso 03/12/2026). Não é aconselhamento jurídico.",
+   "sources": [
+    "planalto-gov-br-ccivil-03-ato2015-2018-2018-lei-l13709-htm"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "low",
+   "tags": [
+    "compliance",
+    "lgpd",
+    "art-11",
+    "dados-sensiveis",
+    "privacidade"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "Q00-lgpd-dados-sensiveis",
+   "rule_use": "compliance.checklist",
+   "verification_level": "trechos",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "cmp.lgpd.art7-ix-legitimo-interesse",
+   "topic": "compliance",
+   "platform": "all",
+   "title": "LGPD art. 7º, IX: legítimo interesse exige necessidade e transparência",
+   "claim": "LGPD art. 7º, IX: o legítimo interesse do controlador ou de terceiro autoriza o tratamento, salvo se prevalecerem direitos e liberdades fundamentais do titular. O art. 10 limita a finalidades legítimas e dados estritamente necessários, exige transparência e permite à ANPD pedir relatório de impacto (§3º). Lei em vigor.",
+   "value": "LGPD art. 7º, IX + art. 10 — lei em vigor",
+   "type": "oficial",
+   "confidence": "alta",
+   "caveat": "Trecho: “quando necessário para atender aos interesses legítimos do controlador ou de terceiro, exceto no caso de prevalecerem direitos e liberdades fundamentais do titular” (Planalto) (acesso 03/12/2026). Não é aconselhamento jurídico.",
+   "sources": [
+    "planalto-gov-br-ccivil-03-ato2015-2018-2018-lei-l13709-htm"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "low",
+   "tags": [
+    "compliance",
+    "lgpd",
+    "art-7",
+    "legitimo-interesse",
+    "privacidade"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "Q00-legitimo-interesse",
+   "rule_use": "compliance.checklist",
+   "verification_level": "trechos",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "cmp.anpd.cookies-base-legal",
+   "topic": "compliance",
+   "platform": "all",
+   "title": "ANPD: uso de cookies exige hipótese legal identificada (art. 7º/11)",
+   "claim": "Guia Orientativo Cookies e Proteção de Dados Pessoais (ANPD): cookies podem coletar dados pessoais e seu uso só é admitido se o controlador identificar a hipótese legal do art. 7º (ou do art. 11, para dados sensíveis); o guia detalha consentimento e legítimo interesse. Documento oficial, orientação vigente.",
+   "value": "Guia ANPD de cookies (2022, atualizado em 23/01/2025)",
+   "type": "oficial",
+   "confidence": "alta",
+   "caveat": "Trecho: “a utilização de cookies somente poderá ser admitida se identificada a hipótese legal aplicável pelo controlador” (ANPD; o guia não menciona UTM nem pixels) (acesso 03/12/2026). Não é aconselhamento jurídico.",
+   "sources": [
+    "gov-br-anpd-pt-br-centrais-de-conteudo-materiais-educativos-e-publicacoes-guia-o"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "medium",
+   "tags": [
+    "compliance",
+    "anpd",
+    "cookies",
+    "rastreamento",
+    "privacidade",
+    "utm"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "Q00-anpd-cookies",
+   "rule_use": "compliance.checklist",
+   "verification_level": "trechos",
+   "supersedes": [
+    "cmp.lgpd.cookies-utm-guia-anpd-nao-lido"
+   ],
+   "superseded_by": null
+  },
+  {
+   "id": "cmp.anpd.banner-consentimento",
+   "topic": "compliance",
+   "platform": "all",
+   "title": "ANPD: banner de cookies precisa de recusa real e sem pré-seleção",
+   "claim": "Guia da ANPD: o consentimento para cookies deve ser livre, informado e inequívoco; o banner deve permitir aceitar ou recusar por categoria, sem opções pré-selecionadas nem consentimento tácito, e a revogação deve ser tão fácil quanto o aceite. Orientação oficial.",
+   "value": "banner: aceite/recusa por categoria; revogação fácil",
+   "type": "oficial",
+   "confidence": "alta",
+   "caveat": "Trecho: “não é recomendável a utilização de banners de cookies com opções de autorização pré-selecionadas ou a adoção de mecanismos de consentimento tácito” (ANPD) (acesso 03/12/2026). Não é aconselhamento jurídico.",
+   "sources": [
+    "gov-br-anpd-pt-br-centrais-de-conteudo-materiais-educativos-e-publicacoes-guia-o"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "medium",
+   "tags": [
+    "compliance",
+    "anpd",
+    "cookies",
+    "consentimento",
+    "banner",
+    "privacidade"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "Q00-anpd-banner",
+   "rule_use": "compliance.checklist",
+   "verification_level": "trechos",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "cmp.conar.publi-proprio-projeto",
+   "topic": "compliance",
+   "platform": "all",
+   "title": "CONAR: #publi vale para terceiro; perfil próprio é 1ª parte",
+   "claim": "Guia CONAR 2026: publicidade por influenciador é conteúdo de terceiro com contrapartida; sem caráter comercial evidente, exige #publi/#publicidade. Compartilhar conteúdo de usuário nos canais do próprio anunciante é “divulgação de primeira parte”, sujeita às normas de publicidade. Em vigor desde 1º/06/2026.",
+   "value": "#publi para terceiro; 1ª parte no perfil do projeto",
+   "type": "oficial",
+   "confidence": "alta",
+   "caveat": "Trecho: “o compartilhamento de conteúdo de Usuários por Anunciantes, em seus canais ou perfis próprios de redes sociais, passará a configurar divulgação de primeira parte” (Guia CONAR 2026) (acesso 03/12/2026). Não é aconselhamento jurídico.",
+   "sources": [
+    "conar-wpenginepowered-com-wp-content-uploads-2026-05-260525-guia-influenciadores"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "medium",
+   "tags": [
+    "compliance",
+    "conar",
+    "publi",
+    "publicidade",
+    "primeira-parte"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "Q00-conar-publi-proprio",
+   "rule_use": "compliance.checklist",
+   "verification_level": "trechos",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "cmp.cdc.art29-b2b",
+   "topic": "compliance",
+   "platform": "all",
+   "title": "CDC art. 29: pessoa jurídica exposta à publicidade também é consumidora",
+   "claim": "CDC art. 2º e art. 29: consumidor é a pessoa física ou jurídica que adquire ou usa produto ou serviço como destinatário final; para as práticas comerciais, equiparam-se a consumidores todas as pessoas expostas a elas. Uma empresa pode ser consumidora na publicidade, mas nem toda relação B2B é consumo. Lei em vigor.",
+   "value": "CDC arts. 2º e 29 — lei em vigor",
+   "type": "oficial",
+   "confidence": "moderada",
+   "caveat": "Trecho: “equiparam-se aos consumidores todas as pessoas determináveis ou não, expostas às práticas nele previstas” (Planalto; aplicação a B2B não pacificada) (acesso 03/12/2026). Não é aconselhamento jurídico.",
+   "sources": [
+    "planalto-gov-br-ccivil-03-leis-l8078compilado-htm"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "low",
+   "tags": [
+    "compliance",
+    "cdc",
+    "art-29",
+    "b2b",
+    "publicidade"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "Q00-cdc-art29-b2b",
+   "rule_use": "compliance.checklist",
+   "verification_level": "trechos",
+   "supersedes": [
+    "cmp.cdc.aplicabilidade-oss-b2b-nao-verificada"
+   ],
+   "superseded_by": null
+  },
+  {
+   "id": "cmp.linkedin.promoted-rotulo",
+   "topic": "compliance",
+   "platform": "all",
+   "title": "LinkedIn Ads: rótulo 'Promoted' identifica conteúdo patrocinado",
+   "claim": "Ajuda do LinkedIn (Marketing Solutions): para deixar claro que um conteúdo é anúncio, o LinkedIn adiciona o rótulo “ad”, “promoted” ou “sponsored”; o Sponsored Content é identificado por “Promoted” ou “Sponsored” no canto superior do post, sob o nome da empresa. A versão em português da página não foi lida.",
+   "value": "rótulo 'Promoted'/'Sponsored' = anúncio pago",
+   "type": "oficial",
+   "confidence": "alta",
+   "caveat": "Trecho: “we look to make it clear that it is an advertisement by adding an “ad”, “promoted” or “sponsored” label onto it” (LinkedIn Help) (acesso 03/12/2026). Não é aconselhamento jurídico.",
+   "sources": [
+    "linkedin-com-help-sales-navigator-answer-a7162175"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "medium",
+   "tags": [
+    "compliance",
+    "linkedin",
+    "ads",
+    "rotulo",
+    "promoted",
+    "transparencia"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "Q00-linkedin-promoted",
+   "rule_use": "compliance.checklist",
+   "verification_level": "integral",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "cmp.linkedin.automacao-comentario-dm",
+   "topic": "compliance",
+   "platform": "all",
+   "title": "LinkedIn: automação de comentário e DM viola o Contrato do Usuário",
+   "claim": "Contrato do Usuário do LinkedIn (8.2): é proibido usar bots ou métodos automatizados não autorizados para enviar ou redirecionar mensagens, comentar, curtir, compartilhar ou impulsionar engajamento inautêntico. A Ajuda do LinkedIn diz que software ou extensão que automatiza atividade não é permitido e viola o Contrato.",
+   "value": "bots/automação para comentar e enviar mensagem: proibidos",
+   "type": "oficial",
+   "confidence": "alta",
+   "caveat": "Trecho: “Use bots or other unauthorized automated methods to access the Services, add or download contacts, send or redirect messages, create, comment on, like, share, or re-share posts” (LinkedIn) (acesso 03/12/2026). Não é aconselhamento jurídico.",
+   "sources": [
+    "linkedin-com-legal-user-agreement",
+    "linkedin-com-help-linkedin-answer-a1340567"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "medium",
+   "tags": [
+    "compliance",
+    "linkedin",
+    "automacao",
+    "comentarios",
+    "dm",
+    "bots"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "Q00-linkedin-automacao",
+   "rule_use": "compliance.checklist",
+   "verification_level": "integral",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "cmp.x.automacao-termos",
+   "topic": "compliance",
+   "platform": "all",
+   "title": "X: automação só pelas interfaces publicadas (API oficial)",
+   "claim": "Termos de Serviço do X: é proibido acessar ou buscar o serviço por qualquer meio automatizado que não as interfaces publicadas pelo X, salvo autorização em contrato à parte; crawling ou scraping sem consentimento escrito é proibido. A página “Automation rules” da Ajuda não pôde ser lida.",
+   "value": "automação fora da API publicada: proibida",
+   "type": "oficial",
+   "confidence": "moderada",
+   "caveat": "Trecho: “access or search or attempt to access or search the Services by any means (automated or otherwise) other than through our currently available, published interfaces” (X ToS) (acesso 03/12/2026). Não é aconselhamento jurídico.",
+   "sources": [
+    "x-com-en-tos"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "medium",
+   "tags": [
+    "compliance",
+    "x",
+    "automacao",
+    "api",
+    "termos"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "Q00-x-automacao",
+   "rule_use": "compliance.checklist",
+   "verification_level": "trechos",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "cmp.reddit.automacao-termos",
+   "topic": "compliance",
+   "platform": "all",
+   "title": "Reddit: automação que interfere ou sobrecarrega é proibida",
+   "claim": "Contrato do Usuário do Reddit: é proibido usar os serviços de modo automatizado (inclusive bots) que interfira, desative, perturbe ou sobrecarregue o serviço; coleta automatizada de dados só como permitido nos termos ou no robots.txt. Não é uma proibição de toda automação.",
+   "value": "automação que interfere/sobrecarrega: proibida",
+   "type": "oficial",
+   "confidence": "alta",
+   "caveat": "Trecho: “Use the Services in any manner (automated, including via bots, or otherwise) that could interfere with, disable, disrupt, overburden, or otherwise impair the Services” (Reddit) (acesso 03/12/2026). Não é aconselhamento jurídico.",
+   "sources": [
+    "redditinc-com-policies-user-agreement"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "medium",
+   "tags": [
+    "compliance",
+    "reddit",
+    "automacao",
+    "bots"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "Q00-reddit-automacao",
+   "rule_use": "compliance.checklist",
+   "verification_level": "trechos",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "cmp.ftc.endorsement-guides-16cfr255",
+   "topic": "compliance",
+   "platform": "all",
+   "title": "FTC 16 CFR 255: conexão material exige divulgação clara e visível",
+   "claim": "FTC Endorsement Guides (16 CFR Part 255, revisados em 2023): quando há conexão material entre endossante e vendedor — pagamento, produto grátis, relação comercial, familiar ou pessoal — ela deve ser divulgada de forma clara e conspícua; “clara e conspícua” é definida em §255.0(f). Os guias interpretam o §5 do FTC Act.",
+   "value": "divulgar conexão material, clara e conspicuamente",
+   "type": "oficial",
+   "confidence": "alta",
+   "caveat": "Trecho: “such connection must be disclosed clearly and conspicuously” (16 CFR 255.5(a)) (acesso 03/12/2026). Não é aconselhamento jurídico.",
+   "sources": [
+    "ecfr-gov-current-title-16-chapter-i-subchapter-b-part-255",
+    "ftc-gov-business-guidance-advertising-marketing-endorsements-influencers-reviews"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "medium",
+   "tags": [
+    "compliance",
+    "ftc",
+    "eua",
+    "endorsement",
+    "divulgacao"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "Q00-ftc-endorsement",
+   "rule_use": "compliance.checklist",
+   "verification_level": "trechos",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "cmp.gdpr.art6-base-legal",
+   "topic": "compliance",
+   "platform": "all",
+   "title": "GDPR art. 6: tratamento só é lícito com uma das seis bases legais",
+   "claim": "GDPR (Regulamento UE 2016/679), art. 6(1): o tratamento só é lícito se ao menos uma base se aplicar — consentimento, contrato, obrigação legal, interesses vitais, tarefa pública ou interesses legítimos (f); estes não valem se prevalecerem direitos e liberdades do titular. Autoridades públicas não podem usar (f).",
+   "value": "GDPR art. 6(1)(a)–(f) — em vigor",
+   "type": "oficial",
+   "confidence": "alta",
+   "caveat": "Trecho: “Processing shall be lawful only if and to the extent that at least one of the following applies” (EUR-Lex) (acesso 03/12/2026). Não é aconselhamento jurídico.",
+   "sources": [
+    "eur-lex-europa-eu-legal-content-en-txt-html-uri-celex-32016r0679"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "low",
+   "tags": [
+    "compliance",
+    "gdpr",
+    "ue",
+    "base-legal",
+    "privacidade"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "Q00-gdpr-art6",
+   "rule_use": "compliance.checklist",
+   "verification_level": "trechos",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "cmp.gdpr.art7-consentimento",
+   "topic": "compliance",
+   "platform": "all",
+   "title": "GDPR art. 7: consentimento comprovável e revogável como foi dado",
+   "claim": "GDPR art. 7: o controlador deve poder demonstrar que o titular consentiu; o pedido deve ser distinguível e claro; a revogação é possível a qualquer momento e deve ser tão fácil quanto o consentimento; condicionar o serviço a dados não necessários pesa contra a liberdade do consentimento.",
+   "value": "GDPR art. 7(1)–(4) — em vigor",
+   "type": "oficial",
+   "confidence": "alta",
+   "caveat": "Trecho: “the controller shall be able to demonstrate that the data subject has consented” (EUR-Lex) (acesso 03/12/2026). Não é aconselhamento jurídico.",
+   "sources": [
+    "eur-lex-europa-eu-legal-content-en-txt-html-uri-celex-32016r0679"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "low",
+   "tags": [
+    "compliance",
+    "gdpr",
+    "consentimento",
+    "privacidade",
+    "ue"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "Q00-gdpr-art7",
+   "rule_use": "compliance.checklist",
+   "verification_level": "trechos",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "cmp.autoral.foto-autorizacao",
+   "topic": "compliance",
+   "platform": "all",
+   "title": "Lei 9.610/98: foto é obra protegida; uso exige autorização do autor",
+   "claim": "Lei nº 9.610/1998 (Direitos Autorais), art. 7º, VII, e art. 29: obras fotográficas são protegidas e a utilização depende de autorização prévia e expressa do autor, por quaisquer modalidades; a proteção patrimonial dura 70 anos (art. 44). Usar foto de terceiro sem licença não é automaticamente livre. Lei em vigor.",
+   "value": "foto = obra protegida; autorização prévia e expressa",
+   "type": "oficial",
+   "confidence": "alta",
+   "caveat": "Trecho: “Depende de autorização prévia e expressa do autor a utilização da obra, por quaisquer modalidades” (Planalto) (acesso 03/12/2026). Não é aconselhamento jurídico.",
+   "sources": [
+    "planalto-gov-br-ccivil-03-leis-l9610-htm"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "low",
+   "tags": [
+    "compliance",
+    "direito-autoral",
+    "foto",
+    "direitos-autorais",
+    "licenca"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "Q00-autoral-foto",
+   "rule_use": "compliance.checklist",
+   "verification_level": "trechos",
    "supersedes": [],
    "superseded_by": null
   }

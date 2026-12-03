@@ -427,16 +427,18 @@ def render_stats(s: dict) -> str:
 
 
 COMPLIANCE_AREAS = {
-    "publicidade": ("cmp.conar.", "cmp.cdc."),
-    "lgpd": ("cmp.lgpd.",),
+    "publicidade": ("cmp.conar.", "cmp.cdc.", "cmp.ftc."),
+    "lgpd": ("cmp.lgpd.", "cmp.anpd."),
     "imagem": ("cmp.imagem.",),
+    "autoral": ("cmp.autoral.",),
     "ia": ("cmp.aiact.", "cmp.pl2338."),
-    "plataformas": ("cmp.linkedin.", "cmp.x.", "cmp.reddit."),
+    "plataformas": ("cmp.linkedin.", "cmp.x.", "cmp.reddit.", "li.compliance."),
+    "gdpr": ("cmp.gdpr.",),
 }
 
 
 def cmd_compliance(a: argparse.Namespace) -> int:
-    items = [i for i in kb.load("kb")["items"] if i["id"].startswith("cmp.")]
+    items = [i for i in kb.load("kb")["items"] if i["id"].startswith(("cmp.", "li.compliance.")) and not i.get("superseded_by")]
     if a.area:
         if a.area not in COMPLIANCE_AREAS:
             raise AdError(f"área desconhecida: {a.area}", hint="use: " + ", ".join(sorted(COMPLIANCE_AREAS)))
@@ -444,6 +446,13 @@ def cmd_compliance(a: argparse.Namespace) -> int:
     if a.query:
         q = kb.fold_text(a.query)
         items = [i for i in items if q in kb.fold_text(i["title"] + " " + i["claim"] + " " + " ".join(i.get("tags", [])))]
+    if a.query and not items:
+        if a.json:
+            print(json.dumps({"items": [], "notice": "tema não coberto", "themes": sorted(COMPLIANCE_AREAS)}, ensure_ascii=False, indent=2))
+        else:
+            print("tema não coberto")
+            print("Temas cobertos: " + " · ".join(sorted(COMPLIANCE_AREAS)))
+        return 0
 
     def render(rows):
         L = ["CONFORMIDADE AO DIVULGAR (Brasil e global) — NÃO é aconselhamento jurídico; reconfirme a norma vigente e consulte um advogado em caso de dúvida.", ""]
