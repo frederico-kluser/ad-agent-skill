@@ -531,11 +531,11 @@
    "topic": "ai-writing",
    "platform": "hn",
    "title": "HN proíbe texto gerado ou editado por IA em posts e comentários",
-   "claim": "Diretrizes oficiais: 'Please don't put generated text in HN posts. Write your text yourself' e, nos comentários, 'Don't post generated text or AI-edited text. HN is for conversation between humans'; também não automatize postagens.",
+   "claim": "Diretrizes oficiais em duas seções: submissões — 'Please don't put generated text in HN posts. Write your text yourself—HN is for sharing between humans. For the same reason, please don't automate posting.'; comentários — 'Don't post generated text or AI-edited text. HN is for conversation between humans.'",
    "value": "sem texto gerado/editado por IA",
    "type": "oficial",
    "confidence": "alta",
-   "caveat": "Vale para submissões e comentários (inclui o comentário do autor do Show HN).",
+   "caveat": "Lida em 03/12/2026. Escopo: posts (submissões) e comentários; a página do Show HN não repete a regra e não há regra própria para títulos. Inclui o comentário do autor no Show HN.",
    "sources": [
     "hn-newsguidelines"
    ],
@@ -1609,7 +1609,7 @@
    "value": ">1.000 interações históricas",
    "type": "oficial",
    "confidence": "alta",
-   "caveat": "Trechos lidos não trazem pesos nem multiplicadores; texto integral do blog não lido.",
+   "caveat": "Texto integral lido em 03/12/2026 (post de 12/03/2026): 'GR processes more than a thousand of your historical interactions'; 'a unified retrieval system leveraging advances in LLMs to generate a high-quality representation'.",
    "sources": [
     "linkedin-com-blog-engineering-feed-engineering-the-next-generation-of-linkedins-"
    ],
@@ -1627,7 +1627,7 @@
    ],
    "manual_verdict": "extensao",
    "q": "Q1.1",
-   "verification_level": "trechos",
+   "verification_level": "integral",
    "supersedes": [],
    "superseded_by": null
   },
@@ -2129,7 +2129,7 @@
    "value": "ícone C2PA em imagem/vídeo assinados",
    "type": "oficial",
    "confidence": "alta",
-   "caveat": "Página de ajuda lida em trechos; sem data (s.d.).",
+   "caveat": "Lida na íntegra em 03/12/2026 ('última atualização: 1 mês'): 'Image and video content that is cryptographically signed using C2PA Content Credentials will be noted with the C2PA icon'.",
    "sources": [
     "linkedin-com-help-linkedin-answer-a6282984"
    ],
@@ -2148,7 +2148,7 @@
    "manual_verdict": "extensao",
    "q": "Q1.1",
    "rule_use": "provenance",
-   "verification_level": "trechos",
+   "verification_level": "integral",
    "supersedes": [],
    "superseded_by": null
   },
@@ -2287,7 +2287,7 @@
    "value": 3000,
    "type": "oficial",
    "confidence": "alta",
-   "caveat": "Verificado no Help Center (resultado datado 20/01/2026). Limites de comentário, cabeçalho e artigo não foram achados em fonte oficial; a unidade de contagem (emoji, Unicode estilizado) não é documentada.",
+   "caveat": "Lida na íntegra em 03/12/2026: 'Posts can contain up to 3,000 characters'. Limites de comentário, cabeçalho e artigo não achados; unidade de contagem (emoji) não documentada.",
    "sources": [
     "linkedin-com-help-linkedin-answer-a528176"
    ],
@@ -2307,7 +2307,7 @@
    "manual_verdict": "confirmada",
    "q": "Q2",
    "rule_use": "limit.text",
-   "verification_level": "trechos",
+   "verification_level": "integral",
    "supersedes": [],
    "superseded_by": null
   },
@@ -4665,11 +4665,11 @@
    "topic": "limits",
    "platform": "x",
    "title": "X Premium: posts longos de 25.000 caracteres (a ajuda diverge: 4.000)",
-   "claim": "Assinantes do X Premium podem postar até 25.000 caracteres ('About X Premium', Central de Ajuda, out/2026), também em citações e respostas; todos leem posts longos, só assinantes criam. Em 'How to Post', os passos de iOS/Android citam 4.000 (web: 25.000).",
+   "claim": "Assinantes do X Premium podem postar até 25.000 caracteres ('About X Premium', out/2026), também em citações e respostas; todos leem posts longos, só assinantes criam. O 'How to Post' indexado em 03/12/2026 diz 'up to 25,000'; os passos móveis com 4.000 não foram relidos.",
    "value": "25000 (ajuda cita 4000 nos passos móveis)",
    "type": "oficial",
    "confidence": "moderada",
-   "caveat": "Manual: 'até 25.000 (Premium)'. A ajuda é inconsistente (4.000 móvel / 25.000 web); agregador D diz que 4.000 foi o valor inicial de 2023. Validar no app/plano antes de fixar o limite por plano no linter.",
+   "caveat": "25.000 confirmado por snippet oficial (how-to-post, 03/12/2026): 'Type your post (up to 25,000 characters)'. Página viva: 403 Cloudflare; Wayback tem snapshots, mas web.archive.org está inacessível. O 4.000 móvel não foi relido.",
    "sources": [
     "help-x-com-en-using-x-x-premium",
     "help-x-com-en-using-x-how-to-post",
@@ -5606,7 +5606,7 @@
    "manual_verdict": "extensao",
    "q": "Q5.1",
    "rule_use": "channel.rule",
-   "verification_level": "trechos",
+   "verification_level": "integral",
    "supersedes": [],
    "superseded_by": null
   },
@@ -5638,7 +5638,7 @@
    "manual_verdict": "extensao",
    "q": "Q5.1",
    "rule_use": "channel.rule",
-   "verification_level": "trechos",
+   "verification_level": "integral",
    "supersedes": [],
    "superseded_by": null
   },
@@ -5671,7 +5671,7 @@
    "manual_verdict": "parcial",
    "q": "Q5.1",
    "rule_use": "channel.rule",
-   "verification_level": "trechos",
+   "verification_level": "integral",
    "supersedes": [],
    "superseded_by": null
   },
@@ -5704,7 +5704,7 @@
    "manual_verdict": "extensao",
    "q": "Q5.1",
    "rule_use": "channel.rule",
-   "verification_level": "trechos",
+   "verification_level": "integral",
    "supersedes": [],
    "superseded_by": null
   },
@@ -5737,7 +5737,7 @@
    "manual_verdict": "extensao",
    "q": "Q5.1",
    "rule_use": "channel.rule",
-   "verification_level": "trechos",
+   "verification_level": "integral",
    "supersedes": [],
    "superseded_by": null
   },
@@ -5835,7 +5835,7 @@
    "manual_verdict": "extensao",
    "q": "Q5.1",
    "rule_use": "channel.rule",
-   "verification_level": "trechos",
+   "verification_level": "integral",
    "supersedes": [],
    "superseded_by": null
   },
@@ -5868,7 +5868,7 @@
    "manual_verdict": "extensao",
    "q": "Q5.1",
    "rule_use": "hn.body",
-   "verification_level": "trechos",
+   "verification_level": "integral",
    "supersedes": [],
    "superseded_by": null
   },
@@ -5968,7 +5968,7 @@
    "manual_verdict": "parcial",
    "q": "Q5.1",
    "rule_use": "hn.body",
-   "verification_level": "trechos",
+   "verification_level": "integral",
    "supersedes": [],
    "superseded_by": null
   },
@@ -6032,7 +6032,7 @@
    "manual_verdict": "nao-verificavel",
    "q": "Q5.1",
    "rule_use": "channel.unverified",
-   "verification_level": "trechos",
+   "verification_level": "integral",
    "supersedes": [],
    "superseded_by": null
   },
@@ -7441,7 +7441,7 @@
    "value": "is_flair_required",
    "type": "oficial",
    "confidence": "moderada",
-   "caveat": "O manual mandava 'usar a Flair obrigatória do subreddit (ex.: Showoff Saturday, Showcase)': não há flair universal; conferir as regras de cada sub.",
+   "caveat": "A página /about do r/webdev (arquivo de 23/11/2026) não menciona flair obrigatória; is_flair_required é configurável por sub. 'Showcase' não aparece; página viva do Reddit: 403.",
    "sources": [
     "dev-reddithelp-com",
     "reddit-com-r-webdev-about"
@@ -7529,7 +7529,7 @@
    "value": "depende do sub",
    "type": "oficial",
    "confidence": "moderada",
-   "caveat": "O manual dizia 'permitido dentro de explicação técnica completa; link drops secos são removidos': depende do sub; regras lidas por trechos, com data de captura desconhecida em parte.",
+   "caveat": "Arquivo do Reddit em 03/12/2026: r/webdev 'no excessive self-promotion' e 'limited to Showoff Saturday'; r/selfhosted 'younger than three months' vão ao megathread. Página viva: 403; regras de outros subs não lidas.",
    "sources": [
     "redditinc-com-policies-reddit-rules",
     "reddit-com-r-webdev",
@@ -7549,7 +7549,7 @@
    "manual_lines": [
     "L017"
    ],
-   "manual_verdict": "parcial",
+   "manual_verdict": "confirmada",
    "q": "Q6",
    "verification_level": "trechos",
    "supersedes": [],
@@ -7626,7 +7626,7 @@
    "value": "9:1 ≈ 10%",
    "type": "oficial",
    "confidence": "moderada",
-   "caveat": "Não é regra numérica da plataforma. A captura das regras do r/webdev é de 24/08/2026 (a página viva exige JavaScript).",
+   "caveat": "r/webdev (arquivo de 23/11/2026, lido em 03/12/2026): 'Please refer to the Reddit 9:1 rule when considering posting self promoting materials.' Não é regra numérica da plataforma; página viva: 403.",
    "sources": [
     "reddit-com-r-webdev",
     "reddit-com-r-localllama-after-ddnfmxh0anplmg-3d-3d-sort-best-t-day",
@@ -7661,8 +7661,8 @@
    "claim": "Em r/webdev, compartilhar projeto ou portfólio (para mostrar ou pedir feedback) é limitado ao Showoff Saturday; as regras também pedem seguir o reddiquette e evitar autopromoção excessiva.",
    "value": "Showoff Saturday",
    "type": "oficial",
-   "confidence": "moderada",
-   "caveat": "Regra lida em trecho de busca, com data de captura desconhecida; conferir a regra vigente antes de postar.",
+   "confidence": "alta",
+   "caveat": "Regra lida no arquivo do Reddit em 03/12/2026 (objeto de 23/11/2026): 'Sharing your project... is limited to Showoff Saturday. If you post such content on any other day, it will be removed.' Página viva: 403.",
    "sources": [
     "reddit-com-r-webdev-about",
     "reddit-com-r-webdev"
@@ -7690,11 +7690,11 @@
    "topic": "compliance",
    "platform": "reddit",
    "title": "r/programming: IA/LLM fora de tópico, salvo conteúdo profundamente técnico",
-   "claim": "Em r/programming, conteúdo sobre IA e LLMs é fora de tópico, com a única exceção de conteúdo profundamente técnico sobre implementação, após um teste de proibição total em abril (ano inferido: 2026).",
+   "claim": "Em r/programming, conteúdo sobre IA e LLMs é fora de tópico, com a única exceção de conteúdo profundamente técnico sobre implementação (anúncio de mods, 23/05/2026), após teste de proibição total em abril de 2026.",
    "value": "IA/LLM off-topic (exceto implementação)",
    "type": "oficial",
-   "confidence": "moderada",
-   "caveat": "O manual mandava 'transformar o post numa lição técnica com a ferramenta como referência': a regra de autopromoção do sub não foi lida; só a de IA/LLM está confirmada. Datas exatas dos posts de mods não exibidas.",
+   "confidence": "alta",
+   "caveat": "Lido na íntegra (arquivo do Reddit) em 03/12/2026: 'Content about AI and LLMs are considered off-topic with the sole exclusion of deeply technical content about implementation.' Teste de abril anunciado em 01/04/2026.",
    "sources": [
     "reddit-com-r-programming-comments-1tlh5aj-announcement-weve-updated-the-rules-an",
     "reddit-com-r-programming-comments-1s9jkzi-announcement-temporary-llm-content-ban",
@@ -7713,9 +7713,9 @@
    "manual_lines": [
     "L042"
    ],
-   "manual_verdict": "parcial",
+   "manual_verdict": "confirmada",
    "q": "Q6",
-   "verification_level": "trechos",
+   "verification_level": "integral",
    "supersedes": [],
    "superseded_by": null
   },
@@ -7727,8 +7727,8 @@
    "claim": "Em r/selfhosted, projetos com menos de três meses vão ao New Project Megathread semanal, a 'casa oficial' (edições de 15/10 a 26/11/2026); o template pede nome, link do repositório, descrição, deployment (app lançado e disponível) e 'AI Involvement' (seja transparente).",
    "value": "< 3 meses → Megathread semanal",
    "type": "oficial",
-   "confidence": "moderada",
-   "caveat": "O manual dizia 'open-source documentado e pronto para produção': não confirmado. O campo 'AI Involvement' consta nas edições de 22/10, 12/11 e 26/11/2026. O regime mudou em 2026: Vibe Code Friday → New Project Friday → Megathread.",
+   "confidence": "alta",
+   "caveat": "Megathreads de 14/05 a 26/11/2026 lidos na íntegra em 03/12/2026: 'all new projects can only be posted here'; 'Standalone new project posts will be removed'. Regime: Vibe Code Friday (17/01) → New Project Friday (06/03) → Megathread.",
    "sources": [
     "reddit-com-r-selfhosted-comments-1x6ywou-new-project-megathread-week-of-15-oct-2",
     "reddit-com-r-selfhosted-comments-1y6e3xm-new-project-megathread-week-of-26-nov-2",
@@ -7747,9 +7747,9 @@
    "manual_lines": [
     "L042"
    ],
-   "manual_verdict": "parcial",
+   "manual_verdict": "confirmada",
    "q": "Q6",
-   "verification_level": "trechos",
+   "verification_level": "integral",
    "supersedes": [],
    "superseded_by": null
   },
@@ -7762,7 +7762,7 @@
    "value": "LLM majoritário proibido; afiliação obrigatória",
    "type": "oficial",
    "confidence": "moderada",
-   "caveat": "O manual dizia 'escreva 100% à mão': é mais rígido que a regra lida. Post de mods (2026, data não exibida): conteúdo escrito por LLM sem divulgação é 'deceitful'.",
+   "caveat": "Post de mods lido na íntegra em 03/12/2026 (24/04/2026): 'posting LLM written content without disclosure is deceitful'; 'The sub is meant for human posters, commenters and readers, not AI'. '100% à mão' segue mais rígido que a fonte.",
    "sources": [
     "reddit-com-r-localllama-new",
     "reddit-com-r-localllama-after-ddnfmxh0anplmg-3d-3d-sort-best-t-day",
@@ -16381,7 +16381,7 @@
    ],
    "manual_verdict": "parcial",
    "q": "Q17",
-   "verification_level": "trechos",
+   "verification_level": "integral",
    "supersedes": [],
    "superseded_by": null
   },
@@ -16412,7 +16412,7 @@
    ],
    "manual_verdict": "extensao",
    "q": "Q17",
-   "verification_level": "trechos",
+   "verification_level": "integral",
    "supersedes": [],
    "superseded_by": null
   },
@@ -17611,15 +17611,13 @@
    "topic": "compliance",
    "platform": "hn",
    "title": "Hacker News: diretriz proíbe comentários gerados ou editados por IA",
-   "claim": "A diretriz do Hacker News proíbe comentários gerados ou editados por IA: 'Don't post generated comments or AI-edited comments. HN is for conversation between humans.' A regra já aparece em item do HN de 13/mar/2026 e é citada em itens de jun e out/2026.",
+   "claim": "A diretriz do Hacker News proíbe comentários gerados ou editados por IA: 'Don't post generated text or AI-edited text. HN is for conversation between humans.' A mesma página bane texto gerado em posts: 'Please don't put generated text in HN posts'.",
    "value": "proibido (comentários gerados ou editados por IA)",
    "type": "oficial",
-   "confidence": "moderada",
-   "caveat": "Página oficial de diretrizes não abriu; confirmado por 3 itens do HN (nível D, trechos). A citação cobre COMENTÁRIOS; para submissões (Ask/Tell/Show HN) há só relato de usuário de que conteúdo gerado/assistido por IA tende a ser sinalizado.",
+   "confidence": "alta",
+   "caveat": "Fonte primária lida em 03/12/2026; a citação anterior ('generated comments') era imprecisa. Escopo: comentários, inclusive o do autor do Show HN; para posts vale a regra de submissões.",
    "sources": [
-    "news-ycombinator-com-item-id-47340079",
-    "news-ycombinator-com-item-id-48454138",
-    "news-ycombinator-com-item-id-50231863"
+    "hn-newsguidelines"
    ],
    "verified_on": "2026-12-03",
    "volatility": "medium",
@@ -17635,7 +17633,7 @@
    ],
    "manual_verdict": "confirmada",
    "q": "Q19",
-   "verification_level": "trechos",
+   "verification_level": "integral",
    "supersedes": [],
    "superseded_by": null
   },
@@ -26733,7 +26731,7 @@
    "value": "100 MB / 300 páginas; PDF, PPT(X), DOC(X)",
    "type": "oficial",
    "confidence": "alta",
-   "caveat": "Confere com o manual (L152). O trecho do Help citado não lista Figma/Canva/PowerPoint como ferramentas de exportação nem define dimensões.",
+   "caveat": "Lida na íntegra em 03/12/2026: 'The file size cannot exceed 100MB and 300 pages' (PPT, PPTX, DOC, DOCX, PDF). Não lista Figma/Canva nem dimensões; 'última atualização: 3 anos'.",
    "sources": [
     "linkedin-com-help-linkedin-answer-a518909",
     "linkedin-com-help-linkedin-answer-a564109"
@@ -26755,7 +26753,7 @@
    "manual_verdict": "confirmada",
    "q": "Q26.2",
    "rule_use": "limit.carousel",
-   "verification_level": "trechos",
+   "verification_level": "integral",
    "supersedes": [],
    "superseded_by": null
   },
@@ -27014,7 +27012,7 @@
    "value": "58 caracteres (teste de blog)",
    "type": "estimativa-de-fornecedor",
    "confidence": "baixa",
-   "caveat": "Manual: 'título do documento ≤58 chars'. Fonte única de nível D; a origem da referência [16] do manual não foi achada. Os trechos do Help lidos não trazem limite numérico.",
+   "caveat": "Lida na íntegra em 03/12/2026: o Help só exige 'Make sure your document has a title'; nenhum limite numérico. O 58 vem de teste de blog (nível D).",
    "sources": [
     "ghostwriting-ai-com-posts-linkedin-carousel-size",
     "linkedin-com-help-linkedin-answer-a523054"
@@ -27250,7 +27248,7 @@
    "value": "GIF: 500 quadros ou 36.152.320 px",
    "type": "oficial",
    "confidence": "alta",
-   "caveat": "O manual (L154) não dá limite de GIF; este é o limite oficial do LinkedIn. Lido por trecho de busca; reconferir no Help antes de citar o texto completo.",
+   "caveat": "Lida na íntegra em 03/12/2026: 'The limit for a GIF is 500 frames or 36,152,320 pixels'; 'The maximum resolution for images is 36 mega pixels'; 'The word count limit is one million words'.",
    "sources": [
     "linkedin-com-help-linkedin-answer-a564109"
    ],
@@ -27267,10 +27265,10 @@
    "manual_lines": [
     "L154"
    ],
-   "manual_verdict": "parcial",
+   "manual_verdict": "confirmada",
    "q": "Q26.2",
    "rule_use": "image-check",
-   "verification_level": "trechos",
+   "verification_level": "integral",
    "supersedes": [],
    "superseded_by": null
   },
@@ -27712,7 +27710,7 @@
    "value": "15 min desktop / 10 min app; 75 KB–5 GB",
    "type": "oficial",
    "confidence": "alta",
-   "caveat": "Confere com o manual (L164). Vale para posts de membro; Páginas de empresa têm outra especificação (10 min e 5 GB, doc de ~4 anos).",
+   "caveat": "Lida na íntegra em 03/12/2026: 'Maximum duration 15 minutes (desktop)/ 10 minutes (mobile app)'. Vale para posts de membro; Páginas de empresa têm outra especificação (10 min e 5 GB, doc de ~4 anos).",
    "sources": [
     "linkedin-com-help-linkedin-answer-a521719"
    ],
@@ -27731,7 +27729,7 @@
    "manual_verdict": "confirmada",
    "q": "Q27",
    "rule_use": "image-check",
-   "verification_level": "trechos",
+   "verification_level": "integral",
    "supersedes": [],
    "superseded_by": null
   },
@@ -27776,7 +27774,7 @@
    "value": "100 MB; 300 páginas",
    "type": "oficial",
    "confidence": "alta",
-   "caveat": "Confere com o manual (L164: 'até 100 MB e 300 págs.'). 'Ideal 8–12 slides' e 'PDF 16:9/A4 reduz leitura' são opinião sem fonte (ver item de opiniões).",
+   "caveat": "Lida na íntegra em 03/12/2026 (a518909): 'Videos and other animations in documents aren't supported'; a523054: 'You can only add one document to a post'. 'Ideal 8–12 slides' segue opinião sem fonte.",
    "sources": [
     "linkedin-com-help-linkedin-answer-a518909",
     "linkedin-com-help-linkedin-answer-a523054"
@@ -27796,7 +27794,7 @@
    "manual_verdict": "confirmada",
    "q": "Q27",
    "rule_use": "image-check",
-   "verification_level": "trechos",
+   "verification_level": "integral",
    "supersedes": [],
    "superseded_by": null
   },
@@ -27933,7 +27931,7 @@
    "value": "1920x1080; 16:9; GIF <400 quadros no corpo",
    "type": "oficial",
    "confidence": "alta",
-   "caveat": "Extensão: o manual não cobria capa de artigo.",
+   "caveat": "Lida na íntegra em 03/12/2026: 'The optimal image size for the cover image is 1920 (w) x 1080 (h) pixels... cropped to a 16:9 aspect ratio'; 'GIFs must be smaller than 400 frames'.",
    "sources": [
     "linkedin-com-help-linkedin-answer-a521719"
    ],
@@ -27952,7 +27950,7 @@
    "manual_verdict": "extensao",
    "q": "Q27",
    "rule_use": "image-check",
-   "verification_level": "trechos",
+   "verification_level": "integral",
    "supersedes": [],
    "superseded_by": null
   },
@@ -27998,10 +27996,11 @@
    "value": "15 MB web; 5 MB mobile",
    "type": "oficial",
    "confidence": "alta",
-   "caveat": "Corrige o manual (L165: '(GIF até 15 MB)'): o teto de 15 MB vale só na web. A documentação do X se contradiz sobre combinar mídias: teste no compositor; por prudência, cheque contra 5 MB se o post puder sair do mobile.",
+   "caveat": "Corrige o manual (L165: GIF até 15 MB). Doc oficial da API (03/12/2026): 'You may attach up to 4 photos, 1 animated GIF or 1 video in a Post.' Ajuda do X: 403; contradição mobile/web não relida.",
    "sources": [
     "help-x-com-en-using-x-posting-gifs-and-pictures",
-    "help-x-com-en-using-x-how-to-post"
+    "help-x-com-en-using-x-how-to-post",
+    "docs-x-com-x-api-media-quickstart-best-practices"
    ],
    "verified_on": "2026-12-03",
    "volatility": "medium",
@@ -28818,7 +28817,7 @@
    "value": "botão ALT; API: máx. 4086, rec. <120; app: não documentado",
    "type": "oficial",
    "confidence": "moderada",
-   "caveat": "Manual (L164): 'Recomendado para acessibilidade e contexto semântico'. Acessibilidade confere; 'contexto semântico' não foi verificado. Um comentário de nível D diz que os campos embutidos limitam caracteres (sem número).",
+   "caveat": "Lida na íntegra em 03/12/2026: 'Alternative text: Click ALT to add alternative text for members using voice-over screen readers.' 'Contexto semântico' do manual não verificado; limite no app não consta.",
    "sources": [
     "linkedin-com-help-linkedin-answer-a527229",
     "learn-microsoft-com-en-us-linkedin-marketing-community-management-shares-images-",
@@ -28852,7 +28851,7 @@
    "value": "20 fotos",
    "type": "oficial",
    "confidence": "alta",
-   "caveat": "Manual (L164): 'até 20 fotos (5 MB cada)'. O '5 MB cada' e as demais medidas da célula não foram verificados em Q28 (fora do escopo); ver med.linkedin.image.unverified (Q27).",
+   "caveat": "Lida na íntegra em 03/12/2026: 'you can select up to 20 images' e 'You can upload a maximum of 20 photos in a multi-photo post'. O '5 MB cada' não é desta página.",
    "sources": [
     "linkedin-com-help-linkedin-answer-a527229"
    ],
@@ -28868,10 +28867,10 @@
    "manual_lines": [
     "L164"
    ],
-   "manual_verdict": "parcial",
+   "manual_verdict": "confirmada",
    "q": "Q28",
    "rule_use": "image-check",
-   "verification_level": "trechos",
+   "verification_level": "integral",
    "supersedes": [],
    "superseded_by": null
   },
@@ -29588,11 +29587,11 @@
    "topic": "channels",
    "platform": "reddit",
    "title": "r/selfhosted: projetos com menos de 3 meses vão ao megathread semanal",
-   "claim": "r/selfhosted: o 'New Project Megathread' semanal é a 'casa oficial' para compartilhar projetos novos (com menos de três meses); há edições semanais de 07/04/2026 a 30/07/2026 (posts dos moderadores, lidos via trecho de busca).",
+   "claim": "r/selfhosted: o 'New Project Megathread' semanal é a 'casa oficial' para projetos com menos de três meses; edições confirmadas em 14/05/2026 e 30/07/2026, com a mesma estrutura em 15/10 e 26/11/2026.",
    "value": "projetos <3 meses -> megathread semanal",
    "type": "oficial",
-   "confidence": "baixa",
-   "caveat": "Reddit não é extraível: leitura por trecho de busca. Vale para o r/selfhosted; 'só software open-source documentado e pronto para produção' (L042) segue não verificado.",
+   "confidence": "alta",
+   "caveat": "Lido na íntegra em 03/12/2026: 'This weekly thread is the new official home for sharing your new projects (younger than three months)'. 'Open-source documentado e pronto para produção' (L042) segue não verificado.",
    "sources": [
     "reddit-com-r-selfhosted-comments-1tdcr03-new-project-megathread-week-of-14-may-2",
     "reddit-com-r-selfhosted-comments-1vb7psc-new-project-megathread-week-of-30-jul-2"
@@ -29612,7 +29611,7 @@
    "manual_verdict": "confirmada",
    "q": "Q29",
    "rule_use": "channel.rule",
-   "verification_level": "trechos",
+   "verification_level": "integral",
    "supersedes": [],
    "superseded_by": null
   },
@@ -30736,8 +30735,8 @@
    "claim": "Comunicados de moderação do r/brdev: é permitido compartilhar projetos pessoais, mas não divulgar produto; a TAG Projetos não é para divulgar portfólios, produtos próprios, landing pages nem qualquer forma de marketing pessoal.",
    "value": "projeto pessoal: pode; divulgar produto: não",
    "type": "oficial",
-   "confidence": "baixa",
-   "caveat": "Só dois comunicados de moderação, lidos como trechos truncados de busca (nível D); regras completas, wiki, flairs e tamanho/atividade do subreddit não verificados.",
+   "confidence": "moderada",
+   "caveat": "Comunicados lidos na íntegra em 03/12/2026 (28/04/2025 e 09/09/2026): 'A TAG Projetos não é para divulgar portfólios, produtos próprios, landing pages ou qualquer forma de marketing'. Regras completas não lidas.",
    "sources": [
     "reddit-com-r-brdev-comments-1k9wap7-modera-c3-a7-c3-a3o-sobre-o-uso-da-tag-proje",
     "reddit-com-r-brdev-comments-1wb66i6-modera-c3-a7-c3-a3o-sac-do-rbrdev"
@@ -30758,7 +30757,7 @@
    "manual_verdict": "extensao",
    "q": "Q29.1",
    "rule_use": "channel.rule",
-   "verification_level": "trechos",
+   "verification_level": "integral",
    "supersedes": [],
    "superseded_by": null
   },
@@ -31000,7 +30999,7 @@
    "value": "não verificado",
    "type": "oficial",
    "confidence": "muito-baixa",
-   "caveat": "não verificado: 'agressivo' não é verificável em PH nem Lobsters; a função de hotness do Lobsters (peso da idade) não foi lida.",
+   "caveat": "não verificado: o artigo 1 do PH não foi relido em 03/12/2026 — HTTP 403 Cloudflare (Cf-Mitigated: challenge); há snapshot no Wayback (02/12/2026), mas web.archive.org está inacessível. 'Agressivo' segue não verificável; a hotness do Lobsters não foi lida.",
    "sources": [
     "help-producthunt-com-en-articles-17734306-1-how-product-hunt-works",
     "lobste-rs-about"
@@ -31068,7 +31067,7 @@
    "value": "nome ≤40 / tagline ≤60 / descrição ≤500 / 1º comentário ≤5.000",
    "type": "oficial",
    "confidence": "moderada",
-   "caveat": "Tom recomendado: 'Write like a person, not a press release' (humano e útil, sem linguagem de release); pedir feedback, nunca upvotes. Dimensões de logo e galeria não verificadas.",
+   "caveat": "Tom recomendado: 'Write like a person, not a press release'; pedir feedback, nunca upvotes. O artigo 4 não foi relido em 03/12/2026: HTTP 403 Cloudflare (Cf-Mitigated: challenge). Logo/galeria não verificados.",
    "sources": [
     "help-producthunt-com-en-articles-17834537-4-build-your-product-page"
    ],
@@ -31133,7 +31132,7 @@
    "value": "12:01 AM PT; agendar de amanhã até +30 dias",
    "type": "oficial",
    "confidence": "moderada",
-   "caveat": "FAQ e mitos do Help Center (2026), lido por trecho.",
+   "caveat": "O artigo 8 não foi relido em 03/12/2026: HTTP 403 Cloudflare (Cf-Mitigated: challenge); há snapshot no Wayback (02/12/2026), mas web.archive.org está inacessível nesta rede.",
    "sources": [
     "help-producthunt-com-en-articles-17734646-8-launch-faq-and-myths"
    ],
@@ -31903,7 +31902,7 @@
    "value": "autopromoção: proibida p/ produto (mesmo gratuito/open source); projeto: só com objetivo técnico; pré-requisitos: não verificados; público: tamanho não verificado; risco: post de lançamento viola a regra (sanção não verificada)",
    "type": "oficial",
    "confidence": "baixa",
-   "caveat": "Regra lida só por snippet de busca (o Reddit bloqueia o extract; texto truncado). Número/título da regra, texto completo, exceções e tamanho do subreddit não verificados. Complementa ch.r-brdev (Q29.1).",
+   "caveat": "Regra vista só por snippet de busca em 03/12/2026: /r/brdev/about/rules, old.reddit e a API devolveram 403 (snooserv); o Wayback não tem snapshot do r/brdev. Texto completo não lido.",
    "sources": [
     "reddit-com-r-brdev-new-after-ddnfmxhpn2nmca-3d-3d-sort-new-t-day"
    ],
@@ -31936,7 +31935,7 @@
    "value": "enquadrar: pergunta/revisão técnica; evitar: lançamento, 'teste meu produto', captação de usuários",
    "type": "inferencia",
    "confidence": "baixa",
-   "caveat": "Inferência de um snippet da regra; texto completo, exceções e critério da moderação não verificados. O r/brdev não foi lido na íntegra.",
+   "caveat": "Inferência de snippet de 03/12/2026; /r/brdev/about/rules e old.reddit devolveram 403 e o Wayback não tem snapshot do r/brdev. Texto completo e critério da moderação não lidos.",
    "sources": [
     "reddit-com-r-brdev-new-after-ddnfmxhpn2nmca-3d-3d-sort-new-t-day"
    ],
@@ -34419,7 +34418,7 @@
    "manual_verdict": "extensao",
    "q": "Q31.2",
    "rule_use": "channel.rule",
-   "verification_level": "trechos",
+   "verification_level": "integral",
    "supersedes": [],
    "superseded_by": null
   },
@@ -35320,7 +35319,7 @@
    "manual_verdict": "parcial",
    "q": "Q31.3",
    "rule_use": "channel.rule",
-   "verification_level": "trechos",
+   "verification_level": "integral",
    "supersedes": [],
    "superseded_by": null
   },
@@ -35352,7 +35351,7 @@
    "manual_verdict": "extensao",
    "q": "Q31.3",
    "rule_use": "channel.rule",
-   "verification_level": "trechos",
+   "verification_level": "integral",
    "supersedes": [],
    "superseded_by": null
   },
@@ -36164,7 +36163,7 @@
    "value": "",
    "type": "oficial",
    "confidence": "alta",
-   "caveat": "Manual: lê 'IPTC digitalSourceType, C2PA, XMP e EXIF'. Nos trechos lidos só aparece C2PA (data listada 15/05/2024; lido em 03/12/2026). Não testado se o LinkedIn exibe CR após upload e recompressão.",
+   "caveat": "Lida na íntegra em 03/12/2026: 'Members can view the Content Credentials on all image and video content that has C2PA information attached'. Não testado se o CR aparece após upload e recompressão.",
    "sources": [
     "linkedin-com-help-linkedin-answer-a6282984",
     "socialnexis-com-guides-ai-images-linkedin-post-reach"
@@ -36198,7 +36197,7 @@
    "value": "",
    "type": "estimativa-de-fornecedor",
    "confidence": "baixa",
-   "caveat": "Manual: '…mesmo sem penalização algorítmica direta'. Fonte única D; o selo marca proveniência C2PA, não necessariamente 'feito por IA'. Efeito do CR no alcance não medido por fonte independente.",
+   "caveat": "Ajuda lida na íntegra em 03/12/2026: só C2PA ('We are adopting the C2PA standard'); os 4 metadados e o efeito no alcance seguem só na fonte D. O selo marca proveniência, não necessariamente 'feito por IA'.",
    "sources": [
     "socialnexis-com-guides-ai-images-linkedin-post-reach",
     "linkedin-com-help-linkedin-answer-a6282984"
