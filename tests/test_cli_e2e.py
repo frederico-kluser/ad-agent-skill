@@ -13,6 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 AD = str(ROOT / "scripts" / "ad.py")
+sys.path.insert(0, str(ROOT / "scripts"))
 FAKEKEY = "sk-or-" + "v1-" + "0123456789abcdef" * 4
 GOOD = "Cortei a latência p99 da nossa API de 200ms para 84ms. Não usei cache.\n\nO problema: toda requisição abria uma conexão nova com o Postgres. Perdi duas semanas culpando o ORM.\n\nCriei o índice (migration 0042), subi o pool de 10 para 40 e medi por 48h. O p99 caiu 58%.\n\nLimitação: o índice custa 600MB de disco e atrasa o INSERT em ~7%."
 BAD = "No cenário atual de desenvolvimento, é fundamental notar que a jornada não é apenas sobre código, é sobre soluções robustas.\n\nVamos mergulhar nisso. Aqui vai a verdade: alavancar o potencial é crucial.\n\nDeixe isso assentar.\n\nComente \"QUERO\"! #IA #Tech #Dev #Code"
@@ -43,6 +44,22 @@ def jpeg_without_gps():
 
 
 class BasicTests(unittest.TestCase):
+    def test_every_subcommand_help_runs(self):
+        """Todo `--help` é formatado com %-formatting do argparse: um `%` solto estoura ValueError."""
+        import argparse
+        import contextlib
+        import io
+
+        from adlib import cli  # noqa: PLC0415
+
+        parser = cli.build_parser()
+        sub = next(a for a in parser._actions if isinstance(a, argparse._SubParsersAction))
+        with contextlib.redirect_stdout(io.StringIO()) as out, contextlib.redirect_stderr(io.StringIO()):
+            for name in sorted(sub.choices):
+                code = cli.main([name, "--help"])
+                self.assertEqual(code, 0, f"ad.py {name} --help falhou")
+        self.assertIn("usage:", out.getvalue())
+
     def test_version_and_help(self):
         code, out, _ = ad("--version")
         self.assertEqual(code, 0)

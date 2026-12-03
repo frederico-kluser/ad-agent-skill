@@ -663,7 +663,7 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--goal", action="append", help="adoption|stars|signups|leads|hiring|awareness|community|feedback|sales (repetível)")
     s.add_argument("--geo", help="BR|global")
     s.add_argument("--lang", help="pt-BR|en")
-    s.add_argument("--hours", help="horas por semana disponíveis (aceita 1.500, 1,5 e 1%)")
+    s.add_argument("--hours", help="horas por semana disponíveis (aceita 1.500, 1,5 e 1%%)")
     s.add_argument("--budget", help="orçamento mensal em US$ (0 = só orgânico; aceita 3.200 e 0,01)")
     s.add_argument("--has", help="ativos disponíveis, separados por vírgula: public_repo,demo_no_signup,video_demo,benchmarks,case_studies,founder_photo,screenshots,landing_page")
     s.add_argument("--followers", action="append", help="canal=N (ex.: linkedin=500) repetível")
