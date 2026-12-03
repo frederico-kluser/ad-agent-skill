@@ -1057,21 +1057,21 @@
   {
    "id": "T80",
    "area": "CI e release",
-   "title": "Confirmar CI verde no GitHub e corrigir compatibilidade com Python 3.10",
+   "title": "Validar o fluxo de PR com checks obrigatórios (build, CodeQL) e a política de merge",
    "tier": "S",
    "effort": "P",
    "wave": 0,
    "depends_on": [],
    "scope": [
     ".github/workflows/ci.yml",
-    "scripts/",
-    "tests/"
+    ".github/rulesets/"
    ],
    "accept": [
-    "4/4 combinações verdes",
-    "`build` e `CodeQL` passam em um PR de teste"
+    "PR de teste integrado só com checks verdes",
+    "PR com título fora do padrão é bloqueado pelo `build`"
    ],
    "verify": [
+    "gh pr checks --watch",
     "gh run list --repo frederico-kluser/ad-agent-skill --limit 5"
    ],
    "debt": [
@@ -1186,7 +1186,7 @@
    "id": "TD-SEC-01",
    "area": "Segurança",
    "severidade": "alta",
-   "titulo": "Detecção/máscara de segredos incompleta (v1 cobre os formatos comuns, não os exóticos)",
+   "titulo": "Detecção/máscara de segredos incompleta (a v0.1 cobre os formatos comuns, não os exóticos)",
    "evidencia": "dividido em 2 linhas, zero-width, `%2D`, prefixo colado, hex de 48 sem prefixo, placeholder `sk-or-v1-xxxx` marcado como segredo (sim-paulo)",
    "tarefas": [
     "T30",
@@ -1640,9 +1640,9 @@
   {
    "id": "TD-CI-01",
    "area": "CI e release",
-   "severidade": "alta",
-   "titulo": "CI nunca rodou no GitHub antes da publicação; Python 3.10 não testado localmente",
-   "evidencia": "—",
+   "severidade": "media",
+   "titulo": "CI verde no primeiro push (4/4 combinações); o fluxo de PR com checks obrigatórios (`build`, `CodeQL`) ainda não foi exercitado por um PR de código",
+   "evidencia": "o PR que registrou o lançamento é o primeiro",
    "tarefas": [
     "T80"
    ]

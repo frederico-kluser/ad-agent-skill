@@ -127,7 +127,7 @@ Busque (`ad.py kb search "hashtags linkedin"`), leia o item (`kb show <id>`) e r
 
 Manutenção: `python scripts/check_skill.py` e `python -m unittest discover -s tests`. Ao reverificar um item, atualize `verified_on` em `data/kb.json`.
 
-## Limitações conhecidas (v1; veja `docs/DEBITO_TECNICO.md`)
+## Limitações conhecidas (v0.1; veja `docs/DEBITO_TECNICO.md`)
 
 - **"Aprovado" no linter significa só "sem achados de forma"**: ele não verifica fatos, autoria nem se passa em detectores. Marcadores `[PREENCHER: …]` e senha em URL de conexão são erro; credenciais em formatos incomuns e dados pessoais em texto livre podem passar: confira à mão.
 - **`image-check` não lê os pixels** (segredos, CPF, chave Pix, dados de clientes no print: confira à mão), trata HEIC (iPhone) como vídeo (exporte como JPEG) e ignora a orientação EXIF na proporção.

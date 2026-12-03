@@ -1,8 +1,8 @@
 # Débito técnico e plano de conclusão (DAG)
 
-Estado em **03/12/2026**, no lançamento da **v1.0.0**. Este documento lista **tudo o que ficou** (inclusive a verificação e as partes que modelos menores podem concluir sem perda de qualidade) e organiza o trabalho como um **grafo de tarefas (DAG)**. A versão legível por máquina está em [`tarefas.dag.json`](tarefas.dag.json).
+Estado em **03/12/2026**, no lançamento da **v0.1.0**. Este documento lista **tudo o que ficou** (inclusive a verificação e as partes que modelos menores podem concluir sem perda de qualidade) e organiza o trabalho como um **grafo de tarefas (DAG)**. A versão legível por máquina está em [`tarefas.dag.json`](tarefas.dag.json).
 
-## 1. Estado da v1.0.0 (o que está sólido e o que não está)
+## 1. Estado da v0.1.0 (o que está sólido e o que não está)
 
 | Área | Estado |
 |---|---|
@@ -12,12 +12,12 @@ Estado em **03/12/2026**, no lançamento da **v1.0.0**. Este documento lista **t
 | Linter | 8 famílias de regras, golden tests PT; sinais de IA fracos só reprovam em acúmulo ou resíduo objetivo; **mede forma, não autoria** |
 | Imagens | parsers próprios (PNG/JPEG/GIF/WebP/PDF/MP4/WebM), `image-check`, `strip-gps` (só JPEG), prompts não fotorrealistas, guias de captura, `generate` via OpenRouter **nunca exercitado com chave válida** (T27) |
 | Planejador e expectativas | funcionam e são honestos, mas `where` é heurística de baixa confiança e o catálogo é voltado a devs (T40–T44) |
-| Testes | 286 testes offline (≈ 20 s); CI (ubuntu+windows × Python 3.10/3.12) **ainda não rodou no GitHub** (T80) |
+| Testes e CI | 286 testes offline (≈ 20 s); CI do primeiro push **verde em 4/4 combinações** (ubuntu/windows × Python 3.10/3.12), `build`, CodeQL e Scorecard; falta validar o fluxo de PR com checks obrigatórios e a matriz maior (T80–T82) |
 | Pesquisa profunda | dossiê `em-curso` em [`pesquisa/dossie.md`](pesquisa/dossie.md): 4 rondas e verificação concluídas; crítico independente incompleto (T60–T62) |
 
 **Origem das descobertas:** 4 simulações de usuário por agentes (Marina, OSS brasileira; Carlos, SaaS B2B; Dani, cética; Paulo, dev global em inglês), 1 agente de testes, 31 verificadores adversariais e o crítico da pesquisa. Os relatórios completos não foram versionados; os achados estão transcritos no inventário abaixo.
 
-## 2. Já corrigido na v1.0.0 depois das simulações
+## 2. Já corrigido na v0.1.0 depois das simulações
 
 - Linter: regra `draft.placeholder` (marcadores `[PREENCHER: …]`, TODO, XXX, lorem ipsum = ERRO); `secrets.leak` cobre senha em URL de conexão, `api_key=`, glpat-, hf_, sk_live_, npm_, ASIA, SendGrid.
 - Segurança: TODA saída (stdout/stderr, inclusive mensagens de erro e uso do argparse) passa por máscara de segredos; `generate` e `capture` recusam prompts/comandos com credencial; `doctor` não mostra mais sufixo da chave.
@@ -34,7 +34,7 @@ Severidade: **alta** = pode induzir o usuário a erro, vazar dado ou contradizer
 
 | ID | Área | Sev. | Débito | Evidência / como reproduzir | Tarefas |
 |---|---|---|---|---|---|
-| TD-SEC-01 | Segurança | alta | Detecção/máscara de segredos incompleta (v1 cobre os formatos comuns, não os exóticos) | dividido em 2 linhas, zero-width, `%2D`, prefixo colado, hex de 48 sem prefixo, placeholder `sk-or-v1-xxxx` marcado como segredo (sim-paulo) | T30, T31 |
+| TD-SEC-01 | Segurança | alta | Detecção/máscara de segredos incompleta (a v0.1 cobre os formatos comuns, não os exóticos) | dividido em 2 linhas, zero-width, `%2D`, prefixo colado, hex de 48 sem prefixo, placeholder `sk-or-v1-xxxx` marcado como segredo (sim-paulo) | T30, T31 |
 | TD-SEC-04 | Segurança | alta | `image-check` não inspeciona pixels: CPF, chave Pix, DSN e nomes desenhados no print passam como APROVADO | print com CPF/chave Pix → `APROVADO (0 erros · 0 avisos)` (sim-carlos) | T20, T26 |
 | TD-SEC-05 | Segurança | média | Limpeza de EXIF pode apagar credenciais de conteúdo (C2PA); `strip-gps` só aceita JPEG | `image-check x.png` manda rodar `strip-gps`; `strip-gps x.png` → `Erro: o arquivo não é um JPEG` | T22 |
 | TD-LINT-02 | Linter | média | `--kind thread`: sem contagem nativa por post na saída; separadores não documentados | `lint x.txt --platform x --kind thread` (SKILL promete contagem em cada uma) | T11 |
@@ -78,7 +78,7 @@ Severidade: **alta** = pode induzir o usuário a erro, vazar dado ou contradizer
 | TD-DOC-04 | Docs | baixa | SKILL.md não menciona `./.env` e `~/.secrets` | sim-marina B5 | T73 |
 | TD-DOC-05 | Docs | baixa | Instalação em outras raízes de skills não testada | — | T83 |
 | TD-I18N-01 | Idioma | média | Saída e léxico só em português; `lint` assume LinkedIn | sim-paulo | T71 |
-| TD-CI-01 | CI e release | alta | CI nunca rodou no GitHub antes da publicação; Python 3.10 não testado localmente | — | T80 |
+| TD-CI-01 | CI e release | média | CI verde no primeiro push (4/4 combinações); o fluxo de PR com checks obrigatórios (`build`, `CodeQL`) ainda não foi exercitado por um PR de código | o PR que registrou o lançamento é o primeiro | T80 |
 | TD-CI-02 | CI e release | baixa | Suíte de ~20 s; sem matriz 3.11/3.13/macOS | — | T81 |
 | TD-CI-03 | CI e release | média | release-please: GITHUB_TOKEN não dispara CI no PR de release | comentário do workflow | T82 |
 | TD-CI-04 | CI e release | baixa | Pontuação do Scorecard desconhecida; checks obrigatórios `build`/`CodeQL` | — | T82 |
@@ -138,7 +138,7 @@ graph LR
   T71["T71 · Saída e regras em inglês (`--output-la"]
   T72("T72 · `docs/ARQUITETURA.md` e `docs/COMO-VER")
   T73("T73 · SKILL.md: manutenção contínua e leitur")
-  T80("T80 · Confirmar CI verde no GitHub e corrigi")
+  T80("T80 · Validar o fluxo de PR com checks obrig")
   T81("T81 · Matriz de versões e tempo da suíte")
   T82("T82 · Validar release-please, rulesets, push")
   T83("T83 · Instalação nas raízes de skills (Claud")
@@ -219,7 +219,7 @@ Formas: `( )` pequeno · `[ ]` médio · `{{ }}` forte · `(( ))` humano.
 
 - **Área:** Fundação · **Tier:** M · **Esforço:** P · **Onda:** 0 · **Depende de:** — · **Débito:** TD-KB-10
 - **Escopo:** `CONTRIBUTING.md`, `AGENTS.md`, `docs/pesquisa/README.md`
-- **Fazer:** Os geradores usados na v1 (módulos `kb_*.py`, `gen_*.py`) NÃO estão no repositório (caminhos absolutos do Windows; arquivo local em `C:\Users\kluse\Agent-Skills\.research\ad-agent-skill`). A partir de agora os JSON são editados diretamente. Documente: como editar um item de `kb.json`, como citar fonte nova em `sources.json`, como atualizar `coverage.json`, e o que o `check_skill.py` valida.
+- **Fazer:** Os geradores usados na v0.1 (módulos `kb_*.py`, `gen_*.py`) NÃO estão no repositório (caminhos absolutos do Windows; arquivo local em `C:\Users\kluse\Agent-Skills\.research\ad-agent-skill`). A partir de agora os JSON são editados diretamente. Documente: como editar um item de `kb.json`, como citar fonte nova em `sources.json`, como atualizar `coverage.json`, e o que o `check_skill.py` valida.
 - **Aceite:**
   - CONTRIBUTING.md explica o passo a passo com um exemplo real (corrigir 1 item)
   - `docs/pesquisa/README.md` descreve cada arquivo (dossiê, críticos, verificação) e onde está o arquivo local
@@ -284,7 +284,7 @@ Formas: `( )` pequeno · `[ ]` médio · `{{ }}` forte · `(( ))` humano.
 
 - **Área:** Linter · **Tier:** S · **Esforço:** P · **Onda:** 0 · **Depende de:** — · **Débito:** TD-LINT-02
 - **Escopo:** `scripts/adlib/lint.py`, `scripts/adlib/cli.py`, `SKILL.md`, `tests/test_lint.py`
-- **Fazer:** A v1 já valida cada post da thread (separadores `---`, `***`, `===` ou numeração `1/`, `2.`, `3)`), mas a saída não mostra a contagem nativa ("X 193/280") que a SKILL.md promete "em cada uma". Imprima por post e no cabeçalho para todas as redes e documente os separadores.
+- **Fazer:** A v0.1 já valida cada post da thread (separadores `---`, `***`, `===` ou numeração `1/`, `2.`, `3)`), mas a saída não mostra a contagem nativa ("X 193/280") que a SKILL.md promete "em cada uma". Imprima por post e no cabeçalho para todas as redes e documente os separadores.
 - **Aceite:**
   - `lint --kind thread` imprime `post 1: 193/280 (peso do X)` etc.
   - SKILL.md lista os separadores aceitos
@@ -393,7 +393,7 @@ Formas: `( )` pequeno · `[ ]` médio · `{{ }}` forte · `(( ))` humano.
 
 - **Área:** Imagens · **Tier:** H · **Esforço:** P · **Onda:** 2 · **Depende de:** T24 · **Débito:** TD-IMG-05
 - **Escopo:** `(nenhum arquivo; registrar resultado em docs/DEBITO_TECNICO.md)`
-- **Fazer:** Na validação da v1 a chave de `~/.secrets` devolveu 401 ("User not found"), então só o caminho de erro foi exercitado contra a API real. Com chave válida e saldo > US$ 1: `ad.py generate --account`, `--list-models`, uma imagem barata (ex.: `google/gemini-3.1-flash-image`) com `image-check`, e registre custo e latência.
+- **Fazer:** Na validação da v0.1 a chave de `~/.secrets` devolveu 401 ("User not found"), então só o caminho de erro foi exercitado contra a API real. Com chave válida e saldo > US$ 1: `ad.py generate --account`, `--list-models`, uma imagem barata (ex.: `google/gemini-3.1-flash-image`) com `image-check`, e registre custo e latência.
 - **Aceite:**
   - `--account` mostra saldo mascarado
   - arquivo gerado passa em `image-check --platform linkedin`
@@ -404,7 +404,7 @@ Formas: `( )` pequeno · `[ ]` médio · `{{ }}` forte · `(( ))` humano.
 
 - **Área:** Segurança · **Tier:** M · **Esforço:** M · **Onda:** 0 · **Depende de:** — · **Débito:** TD-SEC-01
 - **Escopo:** `data/lexicon.json (secrets)`, `scripts/adlib/lint.py`, `scripts/adlib/cli.py`, `tests/test_lint.py`
-- **Fazer:** A v1 mascara a saída de todos os comandos e recusa segredo em `generate`/`capture`, e cobre sk-, gh*_, glpat-, hf_, sk_live_, npm_, AKIA/ASIA, SG., xox, AIza, tvly-, JWT, Bearer, `api_key=…` e senha em URL. Falta: segredo dividido em duas linhas, zero-width space, `%2D`, prefixo colado (`abcsk-or-v1-…`), hex longo (48) sem prefixo perto de KEY/TOKEN, e falso positivo em placeholder (`sk-or-v1-xxxxxxxx`).
+- **Fazer:** A v0.1 mascara a saída de todos os comandos e recusa segredo em `generate`/`capture`, e cobre sk-, gh*_, glpat-, hf_, sk_live_, npm_, AKIA/ASIA, SG., xox, AIza, tvly-, JWT, Bearer, `api_key=…` e senha em URL. Falta: segredo dividido em duas linhas, zero-width space, `%2D`, prefixo colado (`abcsk-or-v1-…`), hex longo (48) sem prefixo perto de KEY/TOKEN, e falso positivo em placeholder (`sk-or-v1-xxxxxxxx`).
 - **Aceite:**
   - os 6 casos acima têm teste (positivo e negativo)
   - a máscara nunca imprime mais de 4 caracteres do valor
@@ -478,7 +478,7 @@ Formas: `( )` pequeno · `[ ]` médio · `{{ }}` forte · `(( ))` humano.
 
 - **Área:** Canais · **Tier:** L · **Esforço:** G · **Onda:** 2 · **Depende de:** T01, T50 · **Débito:** TD-CLI-03, TD-RES-04
 - **Escopo:** `data/kb.json`, `scripts/adlib/cli.py (compliance)`, `tests/test_cli_e2e.py`
-- **Fazer:** Não lidos na v1: LGPD art. 9 e art. 7º IX (legítimo interesse), guia da ANPD de cookies/rastreadores (UTM), direito autoral de foto, rótulo "Promovido" do LinkedIn, #publi para o PRÓPRIO projeto (Guia CONAR 2026), CDC em B2B, FTC (endorsements) e GDPR para público global, termos de automação de comentário/DM por rede. `compliance --query` vazio deve dizer "tema não coberto" e listar temas.
+- **Fazer:** Não lidos na v0.1: LGPD art. 9 e art. 7º IX (legítimo interesse), guia da ANPD de cookies/rastreadores (UTM), direito autoral de foto, rótulo "Promovido" do LinkedIn, #publi para o PRÓPRIO projeto (Guia CONAR 2026), CDC em B2B, FTC (endorsements) e GDPR para público global, termos de automação de comentário/DM por rede. `compliance --query` vazio deve dizer "tema não coberto" e listar temas.
 - **Aceite:**
   - cada tema tem item com artigo, status, fonte oficial e ressalva "não é aconselhamento jurídico"
   - `compliance --query privacidade|FTC|GDPR` devolve itens
@@ -632,15 +632,15 @@ Formas: `( )` pequeno · `[ ]` médio · `{{ }}` forte · `(( ))` humano.
   - lista de limitações coerente com o código
 - **Verificar:** `python scripts/check_skill.py`
 
-### T80 · Confirmar CI verde no GitHub e corrigir compatibilidade com Python 3.10
+### T80 · Validar o fluxo de PR com checks obrigatórios (build, CodeQL) e a política de merge
 
 - **Área:** CI e release · **Tier:** S · **Esforço:** P · **Onda:** 0 · **Depende de:** — · **Débito:** TD-CI-01
-- **Escopo:** `.github/workflows/ci.yml`, `scripts/`, `tests/`
-- **Fazer:** O CI foi escrito e validado localmente em Windows/Python 3.12; a matriz ubuntu+windows × 3.10/3.12 só roda no GitHub. Verifique as 4 combinações, o job agregador `build` e o CodeQL; corrija sintaxe/APIs que só existam em 3.12.
+- **Escopo:** `.github/workflows/ci.yml`, `.github/rulesets/`
+- **Fazer:** O CI do primeiro push passou em 4/4 combinações (ubuntu/windows × Python 3.10/3.12). Falta exercitar um PR de código real: título Convencional validado pelo job `build`, checks `build` e `CodeQL` exigidos pelo ruleset, squash merge e exclusão da branch.
 - **Aceite:**
-  - 4/4 combinações verdes
-  - `build` e `CodeQL` passam em um PR de teste
-- **Verificar:** `gh run list --repo frederico-kluser/ad-agent-skill --limit 5`
+  - PR de teste integrado só com checks verdes
+  - PR com título fora do padrão é bloqueado pelo `build`
+- **Verificar:** `gh pr checks --watch`; `gh run list --repo frederico-kluser/ad-agent-skill --limit 5`
 
 ### T81 · Matriz de versões e tempo da suíte
 
@@ -687,7 +687,13 @@ Formas: `( )` pequeno · `[ ]` médio · `{{ }}` forte · `(( ))` humano.
 
 Todo item do inventário aponta para pelo menos uma tarefa, e toda tarefa aponta para pelo menos um item (validado por `build_debt.py` na geração).
 
-## 7. O que **não** é débito (decisões)
+## 7. Critérios para promover a **1.0.0**
+
+A versão **0.1.0** é a calculada pelos commits (SemVer pré-1.0: `feat` sem tag anterior). A promoção a 1.0.0 deve esperar o fechamento (ou a aceitação explícita e documentada) dos débitos de severidade **alta**, que correspondem às tarefas: T10, T20, T21, T22, T23, T24, T26, T30, T31, T40, T41, T42, T43, T44, T50, T51, T52, T54, T61.
+
+Além delas: (a) pelo menos um teste real de `generate` com chave válida (T27); (b) `check_skill.py` e a suíte verdes em CI por 3 execuções seguidas; (c) dossiê da pesquisa com crítico concluído (T62) ou lacunas altas registradas como `inatingivel`.
+
+## 8. O que **não** é débito (decisões)
 
 - O manual de origem (`ads-search.md`) foi removido do repositório de propósito; todo o conhecimento está em `data/` e `references/`. Cópia local fora do git: `C:\Users\kluse\Agent-Skills\.research\ad-agent-skill\ads-search.md.bak`.
 - A skill **não** escreve texto para o Hacker News (as diretrizes proíbem texto gerado ou editado por IA): ela entrega roteiro e revisão. Isso é regra de produto, não limitação.
