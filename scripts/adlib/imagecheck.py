@@ -17,7 +17,8 @@ MAX_INPUT_BYTES = 2 * 1024 * MIB  # 2 GiB
 IMAGE_KINDS = ("png", "jpeg", "gif", "webp")
 VIDEO_KINDS = ("mp4", "webm")
 PLATFORM_NAMES = {"linkedin": "LinkedIn", "instagram": "Instagram", "facebook": "Facebook", "tiktok": "TikTok",
-                  "youtube": "YouTube", "pinterest": "Pinterest", "x": "X"}
+                  "youtube": "YouTube", "pinterest": "Pinterest", "x": "X", "bluesky": "Bluesky", "threads": "Threads",
+                  "hn": "Hacker News", "reddit": "Reddit"}
 FILLER_RE = re.compile(r"(?:imagem de|foto de|print de|captura de|screenshot of|image of|picture of|photo of)\b", re.I)
 META_DEFAULTS: dict[str, Any] = {
     "exif_present": False, "exif_gps": False, "exif_orientation": None, "device": None, "software": None,
@@ -46,6 +47,12 @@ def _size(n: int) -> str:
 def _plat(specs: dict) -> str:
     name = specs.get("platform")
     return f"o {PLATFORM_NAMES.get(str(name).lower(), name)}" if name else "a plataforma"
+
+
+def _em(specs: dict) -> str:
+    """Contração para as mensagens: 'no LinkedIn', 'no X', 'no Hacker News'… e 'na plataforma' sem nome."""
+    name = specs.get("platform")
+    return f"no {PLATFORM_NAMES.get(str(name).lower(), name)}" if name else "na plataforma"
 
 
 def _c(cid: str, severity: str, message: str, hint: str | None = None) -> dict:
@@ -122,7 +129,7 @@ def _check_format(info: dict, block: dict, asset: str, specs: dict) -> list[dict
         return []
     kind = info["kind"]
     return [_flag(kind not in formats, "format.accepted", "error",
-                  f"formato {kind.upper()} não é aceito para {asset} em {_plat(specs)}",
+                  f"formato {kind.upper()} não é aceito para {asset} {_em(specs)}",
                   "converta para um destes formatos: " + ", ".join(f.upper() for f in formats),
                   f"formato {kind.upper()} aceito para {asset}")]
 

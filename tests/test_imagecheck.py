@@ -136,6 +136,19 @@ class ImageCheckTests(unittest.TestCase):
         self.assertIn("JPEG, PNG", c["hint"])
         self.assertEqual(sevs(self.run_check("png", img(), specs))["format.accepted"], "ok")
 
+    def test_mensagem_usa_contracao_no_rede_e_nome_correto(self):
+        casos = {"linkedin": "no LinkedIn", "x": "no X", "bluesky": "no Bluesky", "threads": "no Threads",
+                 "hn": "no Hacker News", "reddit": "no Reddit"}
+        for plataforma, esperado in casos.items():
+            with self.subTest(plataforma=plataforma):
+                self.assertEqual(imagecheck._em({"platform": plataforma}), esperado)
+        self.assertEqual(imagecheck._em({}), "na plataforma")
+        self.assertEqual(imagecheck._em({"platform": ""}), "na plataforma")
+        specs = {"platform": "bluesky", "image": {"formats": ["jpeg", "png"]}}
+        c = chk(self.run_check("webp", img(), specs), "format.accepted")
+        self.assertIn("não é aceito para image no Bluesky", c["message"])  # sem o "em o bsky" de antes
+        self.assertNotIn("em o ", c["message"])
+
     def test_c2pa_xmp_ai_e_prompt_de_png_geram_warn(self):
         r = self.run_check("png", img(c2pa=True, xmp_ai=["Midjourney"], png_text_ai_hint=True, png_text_keys=["parameters"]))
         for cid in ("provenance.c2pa", "provenance.ai_xmp", "provenance.png_text_prompt"):
