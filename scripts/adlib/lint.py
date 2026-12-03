@@ -6,6 +6,7 @@ pesquisa possa corrigir números sem mexer no código."""
 from __future__ import annotations
 
 import re
+import unicodedata
 from dataclasses import dataclass, field
 from typing import Callable
 
@@ -778,6 +779,79 @@ def r_proof(ctx: Ctx) -> list[Finding]:
 # --------------------------------------------------------------------------- 5. segredos e privacidade
 
 
+_ZW_RE = re.compile(r"[\u200b-\u200f\u2060\ufeff]")
+_SECRET_PREFIX_RE = re.compile(
+    r"(?:sk-(?:or-v1-|proj-)?|gh[pousr]_|github_pat_|AKIA|ASIA|xox[baprs]-|AIza|tvly-|glpat-|hf_|"
+    r"[sr]k_(?:live|test)_|npm_|SG\.|eyJ|Bearer\s+)"
+)
+_PLACEHOLDER_RE = re.compile(r"[xX.*<>…\s_\-]+")
+
+
+def _secret_stream(s: str) -> tuple[str, list[tuple[int, int]]]:
+    """Cópia do texto SÓ para detectar segredos: NFKC, sem zero-width, %2D/%5F decodificados e quebras
+    de linha unidas. Devolve `(texto, mapa)` com o intervalo do original para cada caractere detectável."""
+    out: list[str] = []
+    spans: list[tuple[int, int]] = []
+    i, n = 0, len(s)
+    while i < n:
+        ch = s[i]
+        if ch in "\r\n":
+            while out and out[-1].isspace():
+                out.pop()
+                spans.pop()
+            i += 1
+            while i < n and s[i] in " \t\r\n":
+                i += 1
+            continue
+        if _ZW_RE.match(ch):
+            i += 1
+            continue
+        pct = s[i:i + 3]
+        if pct in ("%2D", "%2d", "%5F", "%5f"):
+            out.append("-" if pct[1] == "2" else "_")
+            spans.append((i, i + 3))
+            i += 3
+            continue
+        for c in unicodedata.normalize("NFKC", ch):
+            out.append(c)
+            spans.append((i, i + 1))
+        i += 1
+    return "".join(out), spans
+
+
+def _is_placeholder_secret(value: str) -> bool:
+    """`sk-or-v1-xxxxxxxx`, `API_KEY=<sua-chave>` ou `token=***`: valor só com x, ., *, <> ou … não é segredo."""
+    tail = _SECRET_PREFIX_RE.sub("", value, count=1)
+    tail = re.split(r"[:=]", tail)[-1].strip().strip("\"'")
+    return bool(tail) and _PLACEHOLDER_RE.fullmatch(tail) is not None
+
+
+def _secret_hits(lex: dict, text: str) -> list[tuple[str, int, int, bool]]:
+    """Segredos em `(nome, início, fim, exato)`; `exato` diz se o trecho do original é igual ao detectado."""
+    comp = _compiled(lex)
+    stream, spans = _secret_stream(text or "")
+    if not stream:
+        return []
+    hits: list[tuple[str, int, int, bool]] = []
+    for x, rx in comp["secrets"]:
+        for m in rx.finditer(stream):
+            if not m.group(0) or _is_placeholder_secret(m.group(0)):
+                continue
+            a, b = spans[m.start()][0], spans[m.end() - 1][1]
+            hits.append((x["name"], a, b, (text or "")[a:b] == m.group(0)))
+    return hits
+
+
+def _line_block(s: str, start: int, end: int) -> tuple[int, int]:
+    """Linha inteira que contém o trecho e a linha seguinte (detecção só possível no texto normalizado)."""
+    a = s.rfind("\n", 0, start) + 1
+    b = s.find("\n", end)
+    if b < 0:
+        return a, len(s)
+    nxt = s.find("\n", b + 1)
+    return a, len(s) if nxt < 0 else nxt
+
+
 def _mask(s: str) -> str:
     return tu.mask_secret(s)
 
@@ -800,9 +874,8 @@ def r_secrets(ctx: Ctx) -> list[Finding]:
     out: list[Finding] = []
     comp = _compiled(ctx.lex)
     ev = []
-    for x, rx in comp["secrets"]:
-        for m in rx.finditer(ctx.text):
-            ev.append(f"{x['name']}: {_mask(m.group(0))}")
+    for name, a, b, exact in _secret_hits(ctx.lex, ctx.text):
+        ev.append(f"{name}: {_mask(ctx.text[a:b]) if exact else '[segredo mascarado]'}")
     if ev:
         out.append(Finding("secrets.leak", "error", f"Possível segredo no texto ({len(ev)}): chave/token/credencial.",
                            "Remova ANTES de publicar e revogue/rotacione a credencial se ela já saiu da sua máquina.", ev[:4], count=len(ev), src=[]))
@@ -1076,17 +1149,41 @@ def redact_text(s: str) -> str:
 
 def find_secret_names(text: str) -> list[str]:
     """Nomes dos tipos de segredo encontrados em `text` (sem devolver o valor)."""
-    comp = _compiled(kb.load("lexicon"))
-    return sorted({x["name"] for x, rx in comp["secrets"] if rx.search(text or "")})
+    return sorted({name for name, _a, _b, _exact in _secret_hits(kb.load("lexicon"), text or "")})
 
 
 def _redactor(lex: dict) -> Callable[[str], str]:
-    comp = _compiled(lex)
-
     def red(s: str) -> str:
-        for _x, rx in comp["secrets"]:
-            s = rx.sub(lambda m: tu.mask_secret(m.group(0)), s)
-        return s
+        if not s:
+            return s
+        hits = _secret_hits(lex, s)
+        if not hits:
+            return s
+        intervals: list[tuple[int, int, str]] = []
+        for _name, a, b, exact in hits:
+            if exact:
+                intervals.append((a, b, "span"))
+            else:
+                # só a cópia normalizada casa (linha quebrada, zero-width, %2D…): mascare a linha e a seguinte
+                la, lb = _line_block(s, a, b)
+                intervals.append((la, lb, "block"))
+        intervals.sort()
+        merged: list[tuple[int, int, str]] = []
+        for a, b, kind in intervals:
+            if merged and a <= merged[-1][1]:
+                pa, pb, pkind = merged[-1]
+                merged[-1] = (pa, max(pb, b), "block" if "block" in (pkind, kind) else "span")
+            else:
+                merged.append((a, b, kind))
+        parts: list[str] = []
+        pos = 0
+        for a, b, kind in merged:
+            if a > pos:
+                parts.append(s[pos:a])
+            parts.append("[segredo mascarado]" if kind == "block" else tu.mask_secret(s[a:b]))
+            pos = max(pos, b)
+        parts.append(s[pos:])
+        return "".join(parts)
 
     return red
 
@@ -1160,5 +1257,7 @@ def lint_text(text: str, platform: str = "linkedin", kind: str = "post", lang: s
     if ctx.platform == "linkedin" and ctx.kind in ("post", "thread") and ctx.pcfg.get("fold"):
         f = ctx.pcfg["fold"]
         pv = tu.fold_preview(ctx.text, f["mobile_chars"], f["desktop_chars"], f["lines"])
-        out["fold"] = {"mobile": redact(pv["mobile_text"]), "desktop": redact(pv["desktop_text"]), "first_lines": [redact(x) for x in pv["first_lines"]]}
+        # redija as linhas JUNTAS: um segredo quebrado em duas linhas só é detectável no texto normalizado
+        out["fold"] = {"mobile": redact(pv["mobile_text"]), "desktop": redact(pv["desktop_text"]),
+                       "first_lines": redact("\n".join(pv["first_lines"])).split("\n")}
     return out

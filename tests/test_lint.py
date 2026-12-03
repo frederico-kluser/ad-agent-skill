@@ -428,6 +428,61 @@ class VerdictAndLanguageTests(unittest.TestCase):
         self.assertTrue(any("Check it out" in m for m in hn), hn)
 
 
+class SecretDetectionV3Tests(unittest.TestCase):
+    """T30: segredos escondidos (linha quebrada, zero-width, %2D, prefixo colado, hex) e placeholders."""
+
+    KEY = "sk-or-" + "v1-" + "0123456789abcdef" * 2
+
+    def assert_secret_is_masked(self, text, value):
+        r = lint.lint_text(text, platform="linkedin")
+        self.assertIn("secrets.leak", ids(r, "error"))
+        dump = json.dumps(r, ensure_ascii=False)
+        self.assertNotIn(value[4:], dump)
+        self.assertTrue(all("secrets.leak" != f["id"] or value[4:] not in " ".join(f["evidence"]) for f in r["findings"]))
+        return r
+
+    def test_secret_broken_across_two_lines(self):
+        broken = self.KEY[:20] + "\n" + self.KEY[20:]
+        self.assert_secret_is_masked(f"Meu script:\n{broken}\nfim.", self.KEY)
+        masked = lint.redact_text(f"Meu script:\n{broken}\nfim.")
+        self.assertIn("[segredo mascarado]", masked)
+        self.assertNotIn(self.KEY[4:], masked)
+
+    def test_zero_width_inside_the_value(self):
+        hidden = self.KEY[:8] + "\u200b" + self.KEY[8:]
+        self.assert_secret_is_masked(f"Use {hidden} no teste.", self.KEY)
+
+    def test_percent_encoded_separator(self):
+        encoded = "sk-or%2Dv1-" + "0123456789abcdef" * 2
+        self.assert_secret_is_masked(f"Use {encoded} no teste.", encoded)
+
+    def test_glued_prefix_is_still_detected(self):
+        glued = "abc" + self.KEY
+        self.assert_secret_is_masked(f"Script {glued} pronto.", self.KEY)
+        self.assertIn("secrets.leak", ids(lint.lint_text(f"script:{glued}", platform="linkedin"), "error"))
+
+    def test_long_hex_after_api_key(self):
+        hex_value = "ab12" * 12  # 48 caracteres hexadecimais
+        r = lint.lint_text(f"OPENROUTER_API_KEY={hex_value} e rode o script.", platform="linkedin")
+        self.assertIn("secrets.leak", ids(r, "error"))
+        dump = json.dumps(r, ensure_ascii=False)
+        self.assertNotIn(hex_value, dump)
+        self.assertNotIn(hex_value[4:], dump)
+
+    def test_placeholders_are_not_secrets(self):
+        for text in ("sk-or-v1-" + "x" * 24, "<sua-chave>", "token=***"):
+            with self.subTest(text=text):
+                self.assertEqual(lint.find_secret_names("Use " + text + " no exemplo."), [])
+                self.assertNotIn("secrets.leak", ids(lint.lint_text("Use " + text + " no exemplo.", platform="linkedin")))
+        self.assertEqual(lint.redact_text("sk-or-v1-" + "x" * 24), "sk-or-v1-" + "x" * 24)
+
+    def test_exact_secret_never_shows_more_than_four_characters(self):
+        masked = lint.redact_text(f"chave {self.KEY} fim")
+        self.assertNotIn(self.KEY[4:], masked)
+        self.assertTrue(masked.startswith("chave sk-o…("), masked)
+        self.assertEqual(lint.find_secret_names("x " + self.KEY + " y"), ["OpenAI/OpenRouter key"])
+
+
 class CliTests(unittest.TestCase):
     def run_cli(self, argv):
         buf = io.StringIO()
