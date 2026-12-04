@@ -1,0 +1,229 @@
+{
+  "fatia": "f07",
+  "nos": ["Q25", "Q26", "Q27", "Q28"],
+  "lacunas": [
+    {
+      "pergunta": "Qual é a política oficial de X, Threads, Bluesky e Reddit sobre imagens geradas por IA (rotulagem, remoção, obrigação de declarar), e há evidência da reação dessas comunidades a elas?",
+      "origem": "Q25",
+      "prioridade": "alta",
+      "pai": "Q25",
+      "porque": "Q25 sustenta o risco de imagem de IA quase só no LinkedIn (ícone C2PA) e em pesquisas de fornecedor; o Brief pede 'riscos de imagem de IA/C2PA' para o conjunto de redes, e a skill pode projetar a política do LinkedIn nas outras cinco.",
+      "acao_sugerida_para_a_skill": "Responder por rede com fonte oficial; onde não houver política escrita, dizer 'sem política escrita localizada' em vez de generalizar."
+    },
+    {
+      "pergunta": "Quais são as dimensões/proporções oficiais de imagem (px) e o peso máximo por rede (LinkedIn, X, Threads, Reddit) que o imagecheck pode usar?",
+      "origem": "Q27",
+      "prioridade": "alta",
+      "pai": "Q27",
+      "porque": "A própria Q27 declara não ter achado fonte oficial para o peso de imagem no LinkedIn nem para os px recomendados, e a resposta não traz px de X, Threads e Reddit; o critério do Brief exige specs de mídia por plataforma confirmadas ou marcadas, e a skill precisa de um número seguro.",
+      "acao_sugerida_para_a_skill": "Publicar tabela com valor oficial, valor de convenção (rotulado) e faixa de segurança; onde não houver fonte, declarar 'sem spec oficial'."
+    },
+    {
+      "pergunta": "Qual é o método por trás dos números de fornecedor usados como evidência (Brand24: 228.200 menções e 48% negativas; Sprout Pulse Q1 2026; Klaviyo/Datalily): janela, amostra, como o sentimento foi classificado e qual o conflito de interesse?",
+      "origem": "Q25",
+      "prioridade": "alta",
+      "pai": "Q25",
+      "porque": "O Brief restringe fornecedores de analytics a 'só com método descrito', e a fatia usa esses números para a regra de imagem com confiança moderada sem descrever o método.",
+      "acao_sugerida_para_a_skill": "Anexar método e conflito a cada número ou rebaixar para baixa; a skill cita 'estimativa de fornecedor, método não publicado'."
+    },
+    {
+      "pergunta": "A exceção pedida pela pergunta de Q25 — gráficos e diagramas técnicos gerados por IA — está isenta do risco reputacional de imagem de IA?",
+      "origem": "Q25",
+      "prioridade": "media",
+      "pai": "Q25",
+      "porque": "O título do nó pergunta explicitamente 'qual é a exceção (gráficos/diagramas)' e o trecho visível da resposta não a nomeia (a resposta aparece truncada em '[...]'), então a skill não sabe se diagrama técnico entra na trava anti-fotorrealismo.",
+      "acao_sugerida_para_a_skill": "Declarar a exceção com fonte ou remover a promessa do título."
+    },
+    {
+      "pergunta": "Quem mediu os 19,9% de posts 'com descrição' em jul/2025 (2,8 milhões de posts), com que método, e 'com descrição' significa o mesmo que 'com alt text'?",
+      "origem": "Q28",
+      "prioridade": "media",
+      "pai": "Q28",
+      "porque": "A fatia chama a medição de 'independente' sem demonstrar independência e converte 19,9% 'com descrição' em ≈80% 'sem alt', somando definições diferentes às 74,3% da Agent Sky.",
+      "acao_sugerida_para_a_skill": "Citar fonte, denominador e definição, e não fundir as duas medições numa taxa única."
+    },
+    {
+      "pergunta": "De onde vêm as 'boas práticas' de alt text ('comece pelo fato principal', 'transcreva código') — norma de acessibilidade, documentação de plataforma ou opinião de blog?",
+      "origem": "Q28",
+      "prioridade": "media",
+      "pai": "Q28",
+      "porque": "A recomendação entra no checklist da skill como prática, mas a fatia não cita fonte para ela, e o Brief exige tipo de dado e confiança por afirmação.",
+      "acao_sugerida_para_a_skill": "Citar a norma/fonte primária de acessibilidade ou rotular como 'prática recomendada (opinião)'."
+    },
+    {
+      "pergunta": "Alguém que usa leitor de tela participou da análise? Como o alt text é lido em carrossel de PDF e como ficam as legendas de vídeo, que a fatia não cobre?",
+      "origem": "brief",
+      "prioridade": "media",
+      "pai": "Q28",
+      "porque": "O Brief lista 'acessibilidade e privacidade: alt text, leitores de tela, EXIF, consentimento' como perspectiva a ouvir, e a fatia só traz limites de plataforma e uma estatística de fornecedor.",
+      "acao_sugerida_para_a_skill": "Ouvir ao menos uma fonte de praticante/usuário de leitor de tela e cobrir legenda de vídeo e alt de carrossel."
+    },
+    {
+      "pergunta": "Há evidência de desempenho (retenção, salvamentos) para carrossel com mais slides, ou só o dataset de curtidas da MagicPost (67.765 carrosséis)?",
+      "origem": "Q26.2",
+      "prioridade": "media",
+      "pai": "Q26.2",
+      "porque": "A fatia refuta o '8–12 slides' por falta de dado de abandono e ao mesmo tempo usa a mediana de 8 slides do fornecedor; curtidas são correlação, não retenção.",
+      "acao_sugerida_para_a_skill": "Usar o dataset só como 'mediana observada por um fornecedor', nunca como recomendação de tamanho."
+    },
+    {
+      "pergunta": "O limite de alt text do Bluesky é 2.000 caracteres por fonte oficial lida diretamente, ou segue sendo blog de fornecedor?",
+      "origem": "Q27",
+      "prioridade": "media",
+      "pai": "Q27",
+      "porque": "Q27 apresenta o 2.000 como confirmado em fonte oficial e Q28 diz que ele vem de blog de fornecedor sem leitura do código; a skill herdaria dois estatutos para o mesmo número.",
+      "acao_sugerida_para_a_skill": "Ler a fonte primária (documentação/código do cliente) e unificar o estatuto em Q27 e Q28."
+    },
+    {
+      "pergunta": "O teto de imagens do Bluesky por post depois do embed 'Gallery' (anúncio de 02/06/2026) é 4, mais de 4, ou não documentado?",
+      "origem": "Q27",
+      "prioridade": "media",
+      "pai": "Q27",
+      "porque": "A fatia manda o imagecheck usar 4 imagens 'por inferência', contra um anúncio oficial que sugere mais de 4, com o teto não lido; a regra pode recusar post válido.",
+      "acao_sugerida_para_a_skill": "Buscar o limite no changelog/código do atproto; enquanto isso, usar 4 como padrão e declarar 'teto superior desconhecido'."
+    },
+    {
+      "pergunta": "Quais ativos visuais devs realmente usam (adoção, não documentação do fornecedor) e qual formato se associa a melhor desempenho no LinkedIn/X?",
+      "origem": "brief",
+      "prioridade": "media",
+      "pai": "Q26.1",
+      "porque": "A matriz de Q26/Q26.1 é construída só com páginas de fornecedor e comparativos de nível D; a perspectiva 'praticante dev/OSS' do Brief não aparece, e 'matriz de ativos' vira catálogo sem evidência de uso.",
+      "acao_sugerida_para_a_skill": "Acrescentar fonte de praticante/dados públicos de uso ou rotular a matriz como catálogo de ferramentas, não de eficácia."
+    },
+    {
+      "pergunta": "Quais são as specs de vídeo por rede (proporção, codec, fps, bitrate) para o imagecheck e o mediaparse?",
+      "origem": "Q27",
+      "prioridade": "media",
+      "pai": "Q27",
+      "porque": "Q27 confirma durações e tamanhos, mas não proporção/codec/bitrate, e o Brief pede specs de mídia de cada plataforma justamente nesse conjunto de nós.",
+      "acao_sugerida_para_a_skill": "Completar a tabela com specs de vídeo oficiais ou marcá-las como não confirmadas."
+    },
+    {
+      "pergunta": "Qual é a data de verificação de preços e planos (Screen Studio, ByteDiagram, Savvyshot) e qual a regra de reverificação?",
+      "origem": "Q26.1",
+      "prioridade": "baixa",
+      "pai": "Q26.1",
+      "porque": "Preços de fornecedor mudam e a fatia diz 'hoje' sem data na frase, contra a exigência do Brief de data em cada fato.",
+      "acao_sugerida_para_a_skill": "Carregar verified_on e volatilidade em cada preço, com aviso de que pode ter mudado."
+    },
+    {
+      "pergunta": "Ray.so e Carbon: o 'não confirmado' (licença, export 2x) é ausência de fonte ou falha do canal de verificação (SPA só expõe menus)?",
+      "origem": "Q26.1",
+      "prioridade": "baixa",
+      "pai": "Q26.1",
+      "porque": "A fatia converte 'não achei' em 'não confirmado' a partir de um método que só lê menus de SPA, e licença costuma estar no repositório.",
+      "acao_sugerida_para_a_skill": "Tentar repositório/página de licença antes de fechar como nao-verificavel."
+    }
+  ],
+  "afirmacoes_frageis": [
+    {
+      "no": "Q25",
+      "afirmacao": "A Brand24 (228.200 menções de maio/2026, 48% negativas) aponta fotos/imagens de produto geradas por IA como o gatilho mais comum de menções negativas a marcas.",
+      "motivo": "Dado de fornecedor de social listening sem método descrito (janela, consulta, classificador de sentimento) e com amostra de menções, que seleciona o negativo; 'gatilho mais comum' transforma coocorrência em causa.",
+      "acao": "Rotular como estimativa de fornecedor com ressalva de método, ou retirar a leitura causal."
+    },
+    {
+      "no": "Q25",
+      "afirmacao": "O Pulse Q1 2026 da Sprout registra que 50% da Geração Z (44% dos millennials) já deixou de seguir, silenciou ou bloqueou marca/criador por 'AI slop'.",
+      "motivo": "Fonte única de fornecedor, sem n nem método na fatia, e o alvo é 'AI slop' genérico (texto/repetição), não imagem de IA — a fatia usa o número para sustentar a regra de imagem.",
+      "acao": "Separar AI slop de texto de imagem de IA e citar n/método ou rebaixar a confiança."
+    },
+    {
+      "no": "Q25",
+      "afirmacao": "O par '31% confiam menos vs 7% mais' (Klaviyo/Datalily, 8.000 consumidores, dez/2025) só aparece em fontes secundárias; a página primária traz 32% e 58%.",
+      "motivo": "A própria fatia mostra a versão primária divergindo da secundária e 58% valendo só para o perfil 'AI Holdout'; o risco é a skill publicar 31/7 ou tomar 58% como número geral.",
+      "acao": "Não usar 31/7; usar 32% com escopo explícito e declarar a divergência das fontes."
+    },
+    {
+      "no": "Q26",
+      "afirmacao": "Estado: respondida — com 'Resposta' que apenas divide a pergunta em Q26.1 e Q26.2.",
+      "motivo": "Quem lê o nó recebe 'a investigação estourou o contexto do investigador' em vez de uma resposta; não há síntese própria do que confere e do que não confere nos parâmetros do manual.",
+      "acao": "Escrever no nó pai uma síntese de 3–4 linhas com o veredito e remeter aos sub-nós só para o detalhe."
+    },
+    {
+      "no": "Q26.2",
+      "afirmacao": "O único dataset com n explícito (MagicPost, 67.765 carrosséis, curtidas) mostra mais curtidas com mais slides e mediana real de 8 slides.",
+      "motivo": "Dataset de fornecedor, correlação curtidas×slides sem controle de conteúdo/nicho, usado para refutar o '8–12' e ao mesmo tempo sancionar 8; o dado de abandono que o manual exige continua inexistente.",
+      "acao": "Apresentar como 'mediana observada por um fornecedor', não como recomendação; não derivar abandono de curtidas."
+    },
+    {
+      "no": "Q26.2",
+      "afirmacao": "O web.dev diz literalmente GIF de 3,7 MB, MP4 de 551 KB e WebM de 341 KB, mas é um único exemplo para páginas web.",
+      "motivo": "Exemplo único, sem amostra e sem data de publicação na fatia, colocado junto de specs; vira 'benchmark' de compressão sem base, contra a preferência do Brief por 2025–2026.",
+      "acao": "Marcar como exemplo ilustrativo datado, não como referência de compressão da skill."
+    },
+    {
+      "no": "Q26.1",
+      "afirmacao": "Ray.so e Carbon estão no ar, mas licença, temas, padding e o 'export 2x' do manual NÃO foram confirmados em fonte primária (as SPAs expuseram só os menus).",
+      "motivo": "Ausência de evidência tratada como resultado: o canal de verificação (leitura de SPA) não alcança repositório nem página de licença, então 'não confirmado' pode ser falha de acesso, não inexistência.",
+      "acao": "Registrar como 'acesso limitado' e tentar repositório/licença antes de fechar como nao-verificavel."
+    },
+    {
+      "no": "Q27",
+      "afirmacao": "Bluesky: imagem de até 2.000.000 bytes e 4000×4000 px; alt text de 2.000 caracteres no cliente oficial — confirmados em fontes oficiais.",
+      "motivo": "O alt de 2.000 é dado por 'confirmado' aqui, enquanto Q28 diz que ele vem de blog de fornecedor, sem leitura direta do código; o rótulo 'oficial' cobre itens com estatutos diferentes.",
+      "acao": "Separar na frase o que é anúncio oficial, o que é documentação e o que é blog; alinhar com Q28."
+    },
+    {
+      "no": "Q27",
+      "afirmacao": "No image-check usar 4 imagens no Bluesky e, por inferência de [S93], preferir ≤1.000.000 bytes quando houver cliente ou agendador antigo.",
+      "motivo": "Inferência erguida a regra de produto enquanto a própria fatia diz que existe embed 'Gallery' para mais de 4 imagens e que o teto não foi lido; o padrão conservador pode recusar post válido.",
+      "acao": "Manter 4 como padrão declarado e escrever 'teto superior desconhecido', sem apresentar a inferência como spec."
+    },
+    {
+      "no": "Q27",
+      "afirmacao": "O salto de 1 MB para 2 MB é uma mudança que software antigo pode tratar como inválida.",
+      "motivo": "Especulação sobre comportamento de clientes de terceiros sem teste nem citação; nenhum cliente antigo foi exercitado na fatia.",
+      "acao": "Remover ou marcar explicitamente como inferência não testada."
+    },
+    {
+      "no": "Q28",
+      "afirmacao": "A estatística da Agent Sky confirma-se na origem: 74,3% (11.117) dos 14.965 posts com imagem não tinham alt, numa reprodução de meia hora da stream pública em 26/out/2026.",
+      "motivo": "Medição de fornecedor com conflito de interesse, janela única de 30 minutos, bots incluídos e sem filtro de amostragem; 'confirma-se na origem' soa mais forte que o método justifica.",
+      "acao": "Expor denominador, janela e limites na própria frase que a skill usa, e manter confiança baixa/moderada explícita."
+    },
+    {
+      "no": "Q28",
+      "afirmacao": "Uma medição independente de jul/2025 (2,8 milhões de posts) dá 19,9% com descrição, ou seja ≈80% sem alt.",
+      "motivo": "Independência não demonstrada e 19,9% 'com descrição' não é o mesmo que 'com alt'; a subtração assume definições idênticas às da Agent Sky.",
+      "acao": "Citar quem mediu e como, e não converter 19,9% em ≈80% sem declarar a diferença de definição."
+    },
+    {
+      "no": "Q28",
+      "afirmacao": "Boas práticas de alt text: comece pelo fato principal, transcreva o código.",
+      "motivo": "Recomendação normativa sem fonte citada na fatia; entra no checklist da skill como se fosse fato verificado.",
+      "acao": "Citar norma/fonte primária de acessibilidade ou rotular como prática recomendada (opinião)."
+    }
+  ],
+  "inconsistencias": [
+    {
+      "entre": "§0 critério 'Formatos visuais ... (Q24, Q25, Q26, Q27, Q28)' e §0 critério 'Limites de texto, dobra ... (Q1 ... Q27)'",
+      "descricao": "O mesmo Q27 sustenta um critério marcado [x] e outro não marcado; as specs de mídia aparecem como 'confirmados' numa linha e como pendentes na outra, sem que a fatia diga qual leitura vale."
+    },
+    {
+      "entre": "§0 marcação [x] do critério de visuais e os próprios Q26.1, Q26.2 e Q28",
+      "descricao": "O critério exige todos os nós e sub-nós 'sem afirmação central nao-verificavel', mas os nós declaram itens não verificados (Ray.so/Carbon, '>60% dos vídeos do X sem som', limite do alt no app do LinkedIn, página de C2PA do LinkedIn não recuperada); a fatia não mostra a classificação de quais desses são não centrais."
+    },
+    {
+      "entre": "Q27 e Q28 (alt text do Bluesky)",
+      "descricao": "Q27 trata os 2.000 caracteres como confirmados em fonte oficial; Q28 diz que o número vem de blog de fornecedor, sem leitura direta do código. O mesmo dado tem dois estatutos probatórios na mesma fatia."
+    },
+    {
+      "entre": "Título de Q25 e §1 item 2 / Q4",
+      "descricao": "O título de Q25 ancora a evidência de imagem em 'SocialNexis (360Brew h2-h6)', enquanto §1 afirma que o 360Brew não deve ser tratado como o feed vigente e Q4 está contestada; a regra de imagem pode herdar um modelo que a própria síntese desautoriza."
+    },
+    {
+      "entre": "Q26 (estado respondida) e Q26.1/Q26.2",
+      "descricao": "'Resposta' de Q26 é só um ponteiro para os sub-nós ('a investigação estourou o contexto e foi dividida'); o nó pai não responde nem resume, então 'respondida' não descreve o que o leitor encontra."
+    },
+    {
+      "entre": "Q27 ('Confirmados em fontes oficiais') e §1 'Limitações'",
+      "descricao": "§1 diz que páginas de Reddit e X foram lidas apenas por trecho por bloqueio de leitura automática, mas Q27 rotula como confirmados em fonte oficial specs dessas redes, sem registrar que a leitura foi parcial."
+    },
+    {
+      "entre": "Q25 (confiança moderada) e a restrição de fontes do §0",
+      "descricao": "O Brief aceita fornecedor de analytics 'só com método descrito', e Q25 mantém confiança moderada para Brand24, Sprout e Klaviyo sem descrever método; a confiança declarada contradiz a regra que a própria fatia aceitou."
+    }
+  ],
+  "veredito": "A fatia sustenta bem o que é oficial por plataforma, mas fecha como cumprido o critério de visuais do Brief enquanto a cobertura de imagem de IA fica quase só no LinkedIn e as specs oficiais de mídia por rede seguem incompletas e apoiadas em números de fornecedor sem método, com a mesma cifra (alt text do Bluesky) recebendo dois estatutos diferentes."
+}

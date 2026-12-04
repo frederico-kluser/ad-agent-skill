@@ -1,0 +1,957 @@
+{
+ "critico": "critico-a",
+ "data": "2026-12-03",
+ "fatias": [
+  "f01",
+  "f02",
+  "f03",
+  "f04",
+  "f05"
+ ],
+ "nos": [
+  "Q1",
+  "Q10",
+  "Q11",
+  "Q12",
+  "Q13",
+  "Q14",
+  "Q15",
+  "Q16",
+  "Q17",
+  "Q18",
+  "Q19",
+  "Q2",
+  "Q20",
+  "Q3",
+  "Q4",
+  "Q5",
+  "Q6",
+  "Q7",
+  "Q8",
+  "Q9"
+ ],
+ "lacunas": [
+  {
+   "pergunta": "Qual é o limite de caracteres do X por camada de conta e por superfície (280 na conta gratuita; 25.000 no desktop Premium; 4.000 no iOS/Android Premium), com a unidade de contagem (peso) e a data de verificação — e como o linter deve checar cada caso sem tratar 4.000 como limite da conta gratuita?",
+   "origem": "Q4",
+   "prioridade": "alta",
+   "pai": "Q4",
+   "porque": "Q4 junta 280, 4.000 e 25.000 sem dizer que 4.000 é o limite móvel do Premium; a base vigente (x.limit.premium-long, moderada) registra 25.000 no desktop e 4.000 em iOS/Android na mesma página, e x.limit.weighted-count (alta) fixa a contagem por peso. Do jeito que está, o leitor ou o linter pode aplicar 4.000 à conta gratuita ou ignorar o peso.",
+   "acao_sugerida_para_a_skill": "Expor a matriz por camada/superfície com fonte e data; no linter, contar por peso (x.limit.weighted-count) e avisar 'acima do limite da sua camada' em vez de um número único; citar a página oficial e a data no texto de ajuda."
+  },
+  {
+   "pergunta": "Qual é a posição vigente sobre penalidade de links no X — o código publicado não mostra filtro de URL (OpenLink 0,2; Click 0,274; ShareViaCopyLink 20,0), mas isso não prova ausência de supressão aprendida — e como a skill deve formular sem repetir o '0%' das contas gratuitas como prova de penalidade?",
+   "origem": "Q4",
+   "prioridade": "alta",
+   "pai": "Q4",
+   "porque": "Q4 ainda diz 'sem changelog nem código verificado', mas a base tem x.links.code-no-url-filter-q16 (alta), lido em 02–03/12/2026; e x.exp.buffer-baseline (moderada) mostra que o engajamento mediano de contas gratuitas já é 0%, logo o '0% em posts com link' não separa link de linha de base. O contraste útil é intra-camada: Premium ~0,28% com link vs ~0,49% geral.",
+   "acao_sugerida_para_a_skill": "Reescrever: 'o código publicado não tem filtro de URL; o modelo treinado e a produção podem suprimir; não há teste causal'. Usar a comparação intra-camada e o OpenTweet (n=60; 27 de 60 piores), sem prometer que mover o link resolve."
+  },
+  {
+   "pergunta": "Quais faixas honestas de expectativa por canal (impressões, engajamento, cliques, seguidores/estrelas) para uma conta pequena brasileira, com base, n e data — e o que a skill deve responder quando não há faixa publicada?",
+   "origem": "brief",
+   "prioridade": "alta",
+   "pai": "Q30",
+   "porque": "O Brief pede 'saber o que esperar de cada campanha' e o critério 10 segue NÃO marcado. §1 só dá HN (mediana 2 pontos; 61,6% sem comentário) e, no X, medianas de Premium/free; não há faixa para LinkedIn, Threads, Bluesky e Reddit, e a amostra é de contas com histórico (AuthoredUp ≥1 impressão; Flypost piso 1.000 seguidores; Buffer 200 mil contas), não do dev/fundador pequeno.",
+   "acao_sugerida_para_a_skill": "Publicar tabela por canal com faixa, base, n, data e confiança; onde não houver, responder 'não há base pública' e oferecer medição no próprio perfil (UTM, insights do autor); nunca converter alcance em cliente nem '10× com Premium' em promessa."
+  },
+  {
+   "pergunta": "Todo número de fornecedor em §1/Q1/Q2/Q4 (Flypost, AuthoredUp, Buffer, Postel) vem de base anglófona e/ou B2B, sem recorte Brasil, PT-BR ou audiência dev; como a skill deve rotular e limitar esse uso?",
+   "origem": "brief",
+   "prioridade": "media",
+   "pai": "Q1",
+   "porque": "A rodada 5 (L7) concluiu que nenhum dos seis fornecedores publica recorte por Brasil, PT-BR ou dev; a Flypost declara 'English-speaking B2B creators' com piso de 1.000 seguidores, a Postel lê posts originais em inglês e a Buffer não declara idioma/país. data/benchmarks.json já carrega basis_scope 'base global/anglófona; não validada para PT-BR', mas §1 e os nós apresentam os números sem esse rótulo — e o público do Brief é brasileiro.",
+   "acao_sugerida_para_a_skill": "Fazer o basis_scope viajar junto de todo número de fornecedor na resposta da skill; proibir generalizações 'no Brasil é assim'; dizer que não há taxa PT-BR publicada e que os números descrevem criadores anglófonos com histórico."
+  },
+  {
+   "pergunta": "O critério 9 do Brief (matriz de canais BR) continua NÃO marcado com Q29/Q29.3 'parcial/baixa', mas a rodada 5 trouxe FAQ do TabNews (alta), anúncio de moderação do r/brdev de 24/03/2026 (moderada) e a regra do 'pitch disfarçado' (moderada); o critério pode ser reavaliado e o residual explicitado?",
+   "origem": "brief",
+   "prioridade": "alta",
+   "pai": "Q29",
+   "porque": "A justificativa do Brief ('r/brdev só por arquivo e comunicados; textos ilegíveis') ficou desatualizada: a base tem ch.tabnews.faq-commercial-ban (alta), ch.r-brdev.launch-ban-2026-q29c (moderada) e ch.tabnews.pitch-disfarcado-q29c (moderada). Sem atualizar, o critério fica permanentemente 'parcial' e a skill ignora o que já foi verificado.",
+   "acao_sugerida_para_a_skill": "Atualizar Q29/Q29.3 e o critério 9 com os itens vigentes; manter como residual só o que falta (texto vivo das regras, inscritos atuais, comportamento de LinkedIn/X/Threads/Bluesky BR); citar data e sanção."
+  },
+  {
+   "pergunta": "Como distinguir projeto pessoal/técnico (permitido no r/brdev, com [OC] e TAG Projetos) de lançamento de produto (proibido) sem ensinar a reenquadrar o lançamento como 'pergunta técnica' — e o que fazer no TabNews com o rótulo 'Pitch'?",
+   "origem": "Q29",
+   "prioridade": "alta",
+   "pai": "Q29.3",
+   "porque": "§1 diz que 'o r/brdev só aceita projeto para discussão técnica, não para divulgar produto' (baixa; regra lida por trecho), o que pode ser lido como receita para disfarçar. A rodada 5 (L8) mostra que a moderação nomeia exatamente 'me deem feedback no meu SaaS' e 'autopromoção disfarçada' e remove sem aviso; no TabNews, apresentar pitch como pergunta contorna a regra. A base tem ch.r-brdev.framing-technical-inference-q29c (baixa) que, isolada, sugere o reenquadramento.",
+   "acao_sugerida_para_a_skill": "Regra de canal: só sugerir r/brdev/TabNews quando houver projeto pessoal, aberto, não comercial e com conteúdo técnico real; nunca escrever 'poste como pergunta para não parecer lançamento'; no TabNews, exigir 'Pitch' no título quando o objetivo é atenção."
+  },
+  {
+   "pergunta": "Onde está, para cada número da síntese §1, o par (id do kb, fonte, tipo de dado, verified_on)? O Brief exige 'cada número rastreado até a fonte original, com data e tipo de dado', mas §1 só dá confiança e [S#].",
+   "origem": "brief",
+   "prioridade": "alta",
+   "pai": "Q1",
+   "porque": "Sem o par, o leitor não audita e a própria status line avisa que os resumos por nó são anteriores às correções e que os valores vigentes estão no kb — o que já produziu duas divergências concretas (Jurka e código do X). A síntese também omite basis_scope e n em vários números.",
+   "acao_sugerida_para_a_skill": "Gerar §1 a partir do kb: cada número com id, tipo, confiança, verified_on e basis_scope; teste que falhe se um número de §1 não tiver id; atualizar os nós que divergirem do kb (kb vence)."
+  },
+  {
+   "pergunta": "Qual é o escopo literal da regra de IA do Hacker News (submissões: 'generated text' + 'don't automate posting'; comentários: 'generated or AI-edited text'; título/Show HN sem regra específica), e como a skill deve aplicá-la a um Show HN e a comentários?",
+   "origem": "Q5",
+   "prioridade": "media",
+   "pai": "Q5",
+   "porque": "§1 resume como 'proíbe texto gerado ou editado por IA', o que ultrapassa a regra de submissões (que fala só em 'generated text') e não menciona a proibição de automação; hn.ai.generated-text (alta) separa as duas seções. O usuário pode supercomply (não editar com IA um post) ou ignorar a proibição de automação.",
+   "acao_sugerida_para_a_skill": "Citar as duas frases por seção, com data de acesso; na skill, mensagem específica por superfície (post, comentário, Show HN) e nunca prometer que 'passa'."
+  },
+  {
+   "pergunta": "O '+27%/+24%' da AuthoredUp pode ser apresentado como meta de comprimento? A base diz que o efeito é pequeno e confundido (posts longos levam mais imagem e vêm de contas maiores) e que 1.300–2.500 é 'faixa de conforto, não meta'.",
+   "origem": "Q2",
+   "prioridade": "media",
+   "pai": "Q2",
+   "porque": "Q2 apresenta +27%/+24% com precisão, mas não repete o confundidor nem a conclusão de li.length.comfort-band-not-target (moderada); §1 não usa o número. O risco é a skill prometer alcance por tamanho e o usuário escrever 2.500 caracteres achando que é a causa.",
+   "acao_sugerida_para_a_skill": "Juntar a ressalva ao número: observacional, intra-perfil, confundido; usar 'conforto' e nunca 'ideal'; sem promessa de alcance."
+  },
+  {
+   "pergunta": "A afirmação 'só a EthicalAds publica preço' entre os veículos de anúncio para devs foi verificada com que escopo e data? É negativa universal e pode ficar obsoleta.",
+   "origem": "brief",
+   "prioridade": "baixa",
+   "pai": "Q31",
+   "porque": "§1 usa 'só' sem lista nem data; o critério 11 (mídia paga) segue NÃO marcado por Q31/Q31.1 parcial/baixa. Uma negativa universal envelhece rápido e pode desviar o usuário de um veículo que passou a publicar preço.",
+   "acao_sugerida_para_a_skill": "Trocar por 'entre os veículos levantados em <data>, só a EthicalAds publicava preço'; não usar como garantia nem como ranking."
+  },
+  {
+   "pergunta": "Q1 se apoia no blog oficial de 12/03/2026 (lido por trechos, conforme T54) e em estimativas de fornecedores; que parte do mecanismo é oficial, que parte é inferência e existe teste independente?",
+   "origem": "Q1",
+   "prioridade": "media",
+   "pai": "Q1",
+   "porque": "A resposta diz 'oficialmente ... só descreve' com confiança moderada, mas o blog foi lido por trechos e os multiplicadores (save 5×, reply 2×, 2,4×) são de vendors; o leitor pode tomar 'retrieval unificado + Generative Recommender' como mecanismo medido.",
+   "acao_sugerida_para_a_skill": "Marcar 'oficial, lido por trechos em <data>' e 'sem teste independente'; separar o que o LinkedIn disse do que os fornecedores estimam; não citar pesos como publicados."
+  },
+  {
+   "pergunta": "Quais são as regras vigentes de r/LocalLLaMA e r/SideProject (e o detalhe de r/selfhosted, que só aparece na §1) para divulgar projeto próprio, já que o título de Q6 promete os cinco subreddits e a resposta cobre apenas r/webdev e r/programming?",
+   "origem": "Q6",
+   "prioridade": "alta",
+   "pai": "Q6",
+   "porque": "Q6 é o nó que a skill usa para decidir onde um dev pode anunciar; r/SideProject é justamente o sub de lançamento de projeto e r/LocalLLaMA concentra OSS de IA. Sem as regras desses dois, a skill pode recomendar post promocional onde ele é removido e o usuário perde o lançamento. A lacuna declarada fala em «regras completas de cada subreddit», mas §8 não está nesta fatia: o que falta não tem nome nem prioridade.",
+   "acao_sugerida_para_a_skill": "Pesquisar a página/wiki de regras de cada sub (old.reddit, wiki, endpoint público) com data de leitura; até lá a skill responde «regra não verificada — confirme no sub» e não lista r/SideProject nem r/LocalLLaMA como canais seguros para autopromoção."
+  },
+  {
+   "pergunta": "Em 2026 um post novo aparece para a comunidade ordenado por «best» (modelos preditivos) ou por «hot», e em que momento? A «janela inicial de votos» que o título de Q6 pressupõe existe nessa ordenação?",
+   "origem": "Q6",
+   "prioridade": "alta",
+   "pai": "Q6",
+   "porque": "A resposta mostra a própria Central de Ajuda dizendo «best» por padrão (28/10/2026) enquanto outro artigo ainda diz «hot», e não resolve qual vale para um post recém-criado. Todos os conselhos de primeiros 15–30 min dependem de o post estar numa lista ordenada por votos; se a lista é preditiva e personalizada, o conselho de horário é chute e o usuário trabalha na janela errada.",
+   "acao_sugerida_para_a_skill": "Não publicar horário/janela para Reddit. Registrar as duas leituras oficiais com data e dizer que a ordenação de post novo não foi determinada; se o usuário quiser medir, enquadrar como teste dele, não como regra."
+  },
+  {
+   "pergunta": "O que a skill deve prescrever sobre links no Threads quando a «penalidade de 2024» e sua «atenuação» seguem não comprovadas — basta o limite oficial de 5 links?",
+   "origem": "Q7",
+   "prioridade": "alta",
+   "pai": "Q7",
+   "porque": "O critério 1 do Brief exige política de links por plataforma confirmada ou marcada como não confirmada; Q7 marca, mas deixa a skill sem regra operacional — e o vazio é onde o folclore («link no comentário para não perder alcance») entra. Sem decisão explícita, o usuário recebe conselho de link de nível D disfarçado de prática.",
+   "acao_sugerida_para_a_skill": "Declarar «política de links do Threads: sem evidência verificada em 2026» e entregar só o que é oficial (até 5 URLs únicas por post); não prescrever mover link para comentário nem prometer alcance — pedir que o usuário meça o próprio post."
+  },
+  {
+   "pergunta": "Quais são os limites de imagem do Threads (dimensões, proporção, formatos, tamanho máximo) e o comportamento de alt text? O nó cobre vídeo e carrossel, não imagem.",
+   "origem": "Q7",
+   "prioridade": "media",
+   "pai": "Q7",
+   "porque": "O Brief pede specs de mídia por plataforma (critério 1) e a skill gera instrução de imagem; sem o spec de imagem do Threads ela pode mandar produzir um arquivo que a plataforma rejeita ou corta. A §1 vende «imagem 4,55%» sem dizer o formato aceito na plataforma em que o número foi medido.",
+   "acao_sugerida_para_a_skill": "Buscar na documentação oficial da Meta os limites de imagem do Threads e registrá-los com data; se não houver página oficial, marcar nao-verificavel e mandar o usuário validar no app antes de produzir a peça."
+  },
+  {
+   "pergunta": "O limite de 80 caracteres do título do Hacker News existe em 2026 — é rejeição do formulário, truncamento na listagem, ou nenhum dos dois?",
+   "origem": "brief",
+   "prioridade": "media",
+   "pai": "Q5",
+   "porque": "O critério 1 lista Q5 entre os limites que precisam estar confirmados ou marcados; Q5.1 só prova que o número não está na página de diretrizes e que as fontes que o repetem são D. Como a skill escreve títulos, «não está nas diretrizes» não é o mesmo que «não existe»: sem saber se o formulário corta, o usuário pode publicar um título truncado na primeira página.",
+   "acao_sugerida_para_a_skill": "Manter «80 caracteres» como nao-verificavel e nunca citá-lo como regra oficial; instruir título curto e sem hype (isso é oficial) e sugerir conferir o texto no formulário antes de submeter."
+  },
+  {
+   "pergunta": "A vantagem de 1,2–1,7× da janela 11–17 UTC é efeito de horário ou confundidor (dia da semana, tipo de projeto, audiência, fontes que medem métricas diferentes)?",
+   "origem": "Q5.2",
+   "prioridade": "media",
+   "pai": "Q5",
+   "porque": "A própria resposta junta cinco fontes que discordam entre si e admite «só correlação», mas fecha com «serve de desempate» e uma faixa em hora de Brasília — isso converte correlação em prescrição, exatamente o que a perspectiva crítico/cético do Brief manda separar.",
+   "acao_sugerida_para_a_skill": "Apresentar horário como hipótese de baixa confiança, sem número de ganho; se o usuário quiser usar, enquadrar como teste A/B com uma variável por vez, e nunca prometer 1,2–1,7×."
+  },
+  {
+   "pergunta": "Quantas imagens o Bluesky aceita numa galeria em 2026 — 4 (embed padrão), 10 («limite suave») ou 20 (teto do schema)?",
+   "origem": "Q8",
+   "prioridade": "media",
+   "pai": "Q8",
+   "porque": "O nó admite que o post oficial da v1.123 está truncado no trecho lido e que o número não foi confirmado, mas mantém 10 no corpo como «limite suave» e o nó inteiro com confiança alta; um usuário que siga 10 pode ter o post rejeitado ou perder imagens.",
+   "acao_sugerida_para_a_skill": "Usar 4 (embed padrão, oficial) como regra; marcar galeria como nao-verificavel com as três hipóteses e mandar conferir no app antes de montar o post."
+  },
+  {
+   "pergunta": "Existe alguma evidência de adoção ou audiência de Threads e Bluesky no Brasil que sustente recomendá-los a um dev brasileiro?",
+   "origem": "brief",
+   "prioridade": "media",
+   "pai": "Q8",
+   "porque": "O Brief exige a perspectiva «Contexto Brasil» e Q7/Q8 são 100% limites técnicos; a §1 admite que LinkedIn/X/Threads/Bluesky BR não foram pesquisados e a matriz de canais (Q29) está parcial/baixa. A skill pode recomendar um canal sem nenhum dado de que há audiência brasileira nele — o tipo de promessa que o Brief proíbe.",
+   "acao_sugerida_para_a_skill": "Não prometer alcance BR em Threads/Bluesky; declarar «sem dado de audiência brasileira» e limitar a recomendação ao que é oficial (limites e formato), pedindo que o usuário cheque a própria audiência."
+  },
+  {
+   "pergunta": "O que diz quem realmente lançou projeto ou thread no Reddit, Threads e Bluesky — a perspectiva do praticante dev/OSS?",
+   "origem": "brief",
+   "prioridade": "media",
+   "pai": "Q6",
+   "porque": "O Brief lista «Praticante dev/OSS» entre as perspectivas obrigatórias; em Q6–Q8 só entraram documentação oficial e blogs de marketing/ferramenta (Socialync, Buffer). Sem relato de praticante não há como calibrar o que a regra oficial significa na prática, e o usuário fica com a letra da regra sem o atrito real.",
+   "acao_sugerida_para_a_skill": "Buscar 1–2 relatos de devs com números autorrelatados e rotulá-los «opiniao»/«pratica»; usar como contexto, nunca como regra nem como expectativa."
+  },
+  {
+   "pergunta": "Tell HN e Launch HN seguem as regras do Show HN (título, autopromoção, texto de IA)? Podem ser usados para lançar?",
+   "origem": "Q5.1",
+   "prioridade": "baixa",
+   "pai": "Q5",
+   "porque": "Q5.1 declara Tell HN/Launch HN como não verificados; são formatos que um dev encontra ao lançar e a skill pode citá-los como canal sem saber se as regras de Show HN se aplicam — risco de o usuário tratar Launch HN como vitrine.",
+   "acao_sugerida_para_a_skill": "Marcar nao-verificavel e não citar Tell HN/Launch HN como canal de lançamento; se o usuário perguntar, dizer que a regra oficial só foi verificada para Show HN."
+  },
+  {
+   "pergunta": "O limite de 2.000 caracteres de alt text resolve acessibilidade — o que um leitor de tela precisa e qual é a convenção de alt text útil no Bluesky?",
+   "origem": "brief",
+   "prioridade": "baixa",
+   "pai": "Q8",
+   "porque": "O Brief exige a perspectiva «Acessibilidade e privacidade»; Q8 só entrega o teto técnico do alt text, sem nenhuma evidência de acessibilidade. A skill diz «sempre alt text» e o usuário pode escrever 2.000 caracteres inúteis achando que cumpriu.",
+   "acao_sugerida_para_a_skill": "Separar limite técnico de boa prática: alt text curto e descritivo, sem repetir legenda; registrar que a convenção vem de guias de acessibilidade, não do limite da plataforma."
+  },
+  {
+   "pergunta": "Qual é a taxa-base de posts não virais (total de posts e de criadores monitorados) para interpretar os 33% que abriram com número, os 69% com foto/vídeo e os 39% sem gancho claro?",
+   "origem": "Q10",
+   "prioridade": "alta",
+   "pai": "Q10",
+   "porque": "A resposta dá proporções entre 61 posts já virais, sem o denominador de posts normais; sem grupo de controle nem taxa-base o número não diz o que aumenta a chance de viralizar e pode virar receita enganosa (seleção pela variável dependente). O §8 do dossiê admite a falta de taxa-base.",
+   "acao_sugerida_para_a_skill": "Obter da Postel o total de posts e criadores monitorados na mesma janela e calcular a prevalência em posts normais; se não existir, escrever na skill que o número descreve apenas posts virais e não serve de regra."
+  },
+  {
+   "pergunta": "A edição de out/2026 da Postel (135 posts; 32% com número; 42% com foto/vídeo; mediana 248) existiu em arquivo e pode ser recuperada para confirmar ou corrigir os números do manual?",
+   "origem": "Q10",
+   "prioridade": "alta",
+   "pai": "Q10",
+   "porque": "A fatia declara os quatro números do manual como não verificáveis porque a página é uma janela móvel de quatro semanas; o critério 3 do Brief exige cada número da Postel confirmado ou corrigido, e a skill não pode citar 135/32/42/248 sem fonte.",
+   "acao_sugerida_para_a_skill": "Procurar snapshot da edição de out/2026 (arquivo web da página ou da newsletter) ou pedir os números à Postel; se não houver, marcar os quatro como nao-verificavel e tirá-los do texto da skill, mantendo só a janela de 2–29/nov/2026."
+  },
+  {
+   "pergunta": "O 2,4× que o manual cita via Foundera foi confirmado ou corrigido em alguma fonte primária?",
+   "origem": "Q9",
+   "prioridade": "alta",
+   "pai": "Q9",
+   "porque": "A primeira lacuna de Q9 diz que o orçamento de chamadas acabou e a Foundera (fonte do manual para o 2,4×) não foi lida; o nó aparece como respondida e o número continua sem verificação, o que a skill pode repetir como fato.",
+   "acao_sugerida_para_a_skill": "Ler a Foundera ou trocar pela fonte primária do 2,4× e registrar tipo, confiança e data; se não for possível, marcar o 2,4× como nao-verificavel na base e não usá-lo em regra."
+  },
+  {
+   "pergunta": "O que AuthoredUp e van der Blom dizem que corrobora ou contradiz a tabela da Flypost — e existe replicação independente do método within-creator?",
+   "origem": "Q9",
+   "prioridade": "media",
+   "pai": "Q9",
+   "porque": "A pergunta de Q9 pede explicitamente essa corroboração, mas a parte visível da resposta para na tabela da Flypost; também não há notícia de replicação independente, e a perspectiva crítica do Brief fica só com a ressalva genérica da §1.",
+   "acao_sugerida_para_a_skill": "Acrescentar uma linha de corroboração/contradição com as duas fontes e a data, e declarar 'sem replicação independente localizada' (ou citá-la) na própria resposta."
+  },
+  {
+   "pergunta": "Os números da tabela da Flypost (ex.: imagem +35%, 1.047, 73%) têm unidade de n, medida de dispersão e significância publicadas?",
+   "origem": "Q9",
+   "prioridade": "media",
+   "pai": "Q9",
+   "porque": "Os trigêmeos não definem se n são criadores ou posts nem se o efeito é média ou mediana de razões; sem incerteza, o +35% não é auditável e pode ser ruído, mas a resposta o apresenta como resultado.",
+   "acao_sugerida_para_a_skill": "Explicitar a unidade de n e a estatística que a Flypost publica; se ela não publica incerteza, rotular os efeitos como estimativa de fornecedor sem intervalo."
+  },
+  {
+   "pergunta": "O que a dinâmica de estrelas do GitHub (Trending, velocidade, janela) diz sobre estrelas vs. adoção, e há fonte oficial para o cálculo do Trending?",
+   "origem": "Q11",
+   "prioridade": "alta",
+   "pai": "Q11",
+   "porque": "Metade da pergunta de Q11 não aparece na parte visível da resposta e o §8 regista que não há documentação oficial do GitHub sobre o Trending, com todas as fontes de velocidade em nível D; o blueprint de lançamento fica sem a parte de estrelas vs. adoção.",
+   "acao_sugerida_para_a_skill": "Responder que o Trending não tem fórmula oficial documentada, usar as fontes observacionais com nível D declarado e retirar qualquer promessa de relação estrelas→adoção."
+  },
+  {
+   "pergunta": "Qual é a taxa-base de Show HN (mediana, distribuição, casos que falharam) para enquadrar Supabase (1.120), Plausible (351) e Excalidraw (30) como casos extremos?",
+   "origem": "Q11",
+   "prioridade": "alta",
+   "pai": "Q11",
+   "porque": "Os três exemplos são casos famosos e um deles nem é Show HN; sem a taxa-base que o próprio dossiê já verificou (mediana de 2 pontos; 61,6% sem comentário), um blueprint desenhado sobre vencedores induz a esperar tração que a maioria não terá — viés de sobrevivência que o §8 assume.",
+   "acao_sugerida_para_a_skill": "Cruzar Q11 com Q5.2 e escrever no blueprint a faixa típica e o limite dos casos; incluir pelo menos um relato de lançamento sem tração ou declarar a ausência."
+  },
+  {
+   "pergunta": "As pontuações do HN em Q11 (1.120; 351; 30; 79; 241) foram lidas em que data?",
+   "origem": "Q11",
+   "prioridade": "media",
+   "pai": "Q11",
+   "porque": "Q12 data a leitura (03/dez/2026) e Q11 não; pontos e comentários do HN são estado vivo, e número sem 'lido em' não é reproduzível nem datável para a skill.",
+   "acao_sugerida_para_a_skill": "Acrescentar a data de leitura a cada item e guardar o número como snapshot datado com link para o item do HN."
+  },
+  {
+   "pergunta": "Os casos de 2020 (Supabase, Plausible, Excalidraw) ainda representam o HN de 2026, depois de mudanças de volume, votos e moderação?",
+   "origem": "Q11",
+   "prioridade": "media",
+   "pai": "Q11",
+   "porque": "O manual é para 2026 e os três casos são de 2020; a fatia não discute validade temporal nem compara com Show HN recentes, o que deixa a 'fórmula' sem teste no período que interessa.",
+   "acao_sugerida_para_a_skill": "Comparar com Show HN verificados de 2025–2026 ou declarar a limitação temporal no blueprint."
+  },
+  {
+   "pergunta": "O post-mortem da Cloudflare segue de fato a ordem da pirâmide invertida do manual (o que e quando, impacto, causa, correção) e que fonte primária sustenta a prática 'blameless'?",
+   "origem": "Q12",
+   "prioridade": "alta",
+   "pai": "Q12",
+   "porque": "A pergunta pede as duas metades; a parte visível da resposta confirma causa, data e tração, mas não confronta a ordem real das seções nem cita fonte sobre post-mortem blameless — o critério 4 do Brief fica marcado sem essa evidência.",
+   "acao_sugerida_para_a_skill": "Codificar a ordem das seções do post-mortem real e compará-la com a estrutura do manual, seção a seção; juntar a fonte primária das práticas blameless (ou declarar que o manual não tem) antes de manter o blueprint."
+  },
+  {
+   "pergunta": "O item 45973709 do HN aponta para o post-mortem ou para a thread ao vivo, e a que artefato se refere a 'thread ao vivo' com 1580 comentários?",
+   "origem": "Q12",
+   "prioridade": "media",
+   "pai": "Q12",
+   "porque": "O 'menos de 24h' é inferido da data de submissão ao HN, que pode apontar para outro URL; e há dois números de comentários para o mesmo incidente (916 no item e 1580 na thread) sem artefato nomeado nem explicação.",
+   "acao_sugerida_para_a_skill": "Nomear URL/ID e data de cada thread; se o item não ligar ao post-mortem, medir o tempo pelo timestamp do próprio post e não pela submissão."
+  },
+  {
+   "pergunta": "Há post-mortems de incidentes comuns (ou de projetos pequenos) que repitam a mesma estrutura, para o blueprint não depender só da maior queda da década?",
+   "origem": "Q12",
+   "prioridade": "media",
+   "pai": "Q12",
+   "porque": "A perspectiva do praticante comum não é ouvida: o único caso é uma queda histórica que a própria fatia chama de outlier; sem um exemplo típico não se sabe o que a estrutura faz na média.",
+   "acao_sugerida_para_a_skill": "Encontrar 1–2 post-mortems de incidentes comuns e verificar se a estrutura aparece; se não houver, rotular o blueprint como derivado de um caso extremo."
+  },
+  {
+   "pergunta": "Existe evidência observacional (não a opinião de um fornecedor) de que workflow-in-public supera performance-in-public, com período e amostra?",
+   "origem": "Q13",
+   "prioridade": "alta",
+   "pai": "Q13",
+   "porque": "O blueprint 3 se apoia num único guia de fornecedor (buildinpublic.so, nível D) que, segundo o próprio nó, 'afirma o declínio do primeiro sem apresentar dados medidos'; pela regra de dados do projeto fonte única de nível D equivale a confiança baixa, mas o nó está rotulado 'moderada'. O critério do Brief exige evidência rastreada para os seis blueprints.",
+   "acao_sugerida_para_a_skill": "Abrir pergunta filha por dado observacional de formato (comparação de contas, estudo de plataforma) e, até existir, servir a oposição workflow×performance como opinião de fornecedor rotulada baixa, sem apresentá-la como tendência de 2026."
+  },
+  {
+   "pergunta": "Quais limiares de MRR/clientes para parar de divulgar existem de fato, e algum tem fonte primária recuperável?",
+   "origem": "Q13",
+   "prioridade": "alta",
+   "pai": "Q13",
+   "porque": "A heurística dos ~US$10K/~US$30K vem de um tuíte de 06/02/2025 que 'não foi recuperado' e que o próprio FAQ do guia contradiz (neutro entre US$10K e US$30K; parar só acima de US$30K). Se virar regra da skill, o usuário leva um número que ninguém consegue conferir.",
+   "acao_sugerida_para_a_skill": "Marcar o limiar como 'atribuição não verificada', não como regra; orientar por critérios qualitativos (receita, clientes, assuntos jurídicos em andamento) e, se citar número, dizer que é heurística de terceiro sem fonte primária."
+  },
+  {
+   "pergunta": "O 'declínio do performance-in-public' não seria confundido com a queda geral de alcance orgânico no LinkedIn em 2026?",
+   "origem": "Q13",
+   "prioridade": "media",
+   "pai": "Q13",
+   "porque": "O nó aceita a tese do fornecedor sem discutir confundidores (alcance da plataforma, mudança de feed, sazonalidade), e o Brief exige a perspetiva 'Crítico/cético: confundidores, correlação vs. causa'.",
+   "acao_sugerida_para_a_skill": "Apresentar a tese como hipótese com confundidores explícitos; nenhuma regra da skill deve depender dela."
+  },
+  {
+   "pergunta": "Que limites de divulgação e que formatos de build-in-public praticantes brasileiros e de OSS recomendam?",
+   "origem": "brief",
+   "prioridade": "media",
+   "pai": "Q13",
+   "porque": "O Brief pede 'Praticante dev/OSS' e 'Contexto Brasil'; Q13–Q16 não trazem uma única fonte brasileira nem relato de praticante que tenha lançado algo — é material de fornecedor em inglês.",
+   "acao_sugerida_para_a_skill": "Buscar contraponto de praticante (post-mortem, entrevista) e checar canais BR (TabNews, LinkedIn BR) para o mesmo blueprint antes de generalizar."
+  },
+  {
+   "pergunta": "O experimento de 2026 que mede p99 ~22–36× pior em laço fechado publica amostra, cenário e método? O resultado se traduz em métrica de campanha?",
+   "origem": "Q14",
+   "prioridade": "media",
+   "pai": "Q14",
+   "porque": "O número entra na resposta sem n, sem descrição de cenário e de fonte única; e o blueprint 4 é sobre defender números num post, não sobre latência de carga — falta a ponte entre o achado e o uso na skill.",
+   "acao_sugerida_para_a_skill": "Rotular como um experimento único em cenário específico (não generalizável) ou substituir por formulação sem número; explicitar como o critério se aplica a relatar resultados de campanha."
+  },
+  {
+   "pergunta": "Qual a edição e o ano exatos de 'The Case of the Clumsy Kernel' e a formulação literal da frase de Gregg?",
+   "origem": "Q14",
+   "prioridade": "baixa",
+   "pai": "Q14",
+   "porque": "A resposta usa 'slides de 2014' como fato, mas a lacuna declara que 'c. 2014' é inferência da bio e que o nome da revista (;login:) não foi confirmado; sem isso a citação não tem referência bibliográfica completa.",
+   "acao_sugerida_para_a_skill": "Fixar a citação com edição/ano e URL da fonte primária antes de publicá-la; até lá, citar 'c. 2014 (inferido)'."
+  },
+  {
+   "pergunta": "Existem preços oficiais da Anthropic que confirmem '150 assentos a US$60k' e '151 assentos a US$1,36m'?",
+   "origem": "Q15",
+   "prioridade": "media",
+   "pai": "Q15",
+   "porque": "Os números são 'alegação do autor, sem confirmação em tabela oficial da Anthropic nesta pesquisa'; usados como exemplo de matriz de decisão B2B, podem ser repetidos como fato pelo usuário.",
+   "acao_sugerida_para_a_skill": "Usar o post só como exemplo de formato/estrutura, com aviso explícito de que os valores não foram confirmados; buscar pricing oficial Team/Enterprise antes de citar cifras."
+  },
+  {
+   "pergunta": "Qual o método, a amostra, o período e a fórmula de legibilidade por trás de '35% menos alcance acima do 10º ano'?",
+   "origem": "Q15",
+   "prioridade": "alta",
+   "pai": "Q15",
+   "porque": "É número de fornecedor sem fórmula, linha de base nem período — o Brief restringe analytics de fornecedor a método descrito — e ele sustenta uma recomendação de nível de leitura para os textos que a skill gera.",
+   "acao_sugerida_para_a_skill": "Rebaixar a estimativa AuthoredUp com o aviso; recomendar 'linguagem simples' como princípio de forma sem citar a percentagem, ou citá-la apenas como dado de fornecedor não reproduzível."
+  },
+  {
+   "pergunta": "O sucesso do humor/memes da Supabase generaliza para contas sem audiência pré-existente, ou é confundido pela marca já conhecida?",
+   "origem": "Q15",
+   "prioridade": "media",
+   "pai": "Q15",
+   "porque": "A análise da markepear é qualitativa e sem dados de alcance (3–4 meses de feed); atribuir resultado à tática 'link + meme' confunde marca consolidada com eficácia do formato.",
+   "acao_sugerida_para_a_skill": "Formular como hipótese a testar, com o confundidor explícito; não vender o formato como comprovado."
+  },
+  {
+   "pergunta": "Qual é a política real do LinkedIn sobre links no corpo e no 1º comentário, e o texto original de Daniel Roth pode ser lido na fonte?",
+   "origem": "Q16",
+   "prioridade": "alta",
+   "pai": "Q16",
+   "porque": "Q16 está 'contestada' e é o que mantém o critério do Brief (negrito/links confirmados) marcado como não cumprido; a posição atual é citação de segunda mão via Flypost e Emily Groch, e o comentário original não foi lido.",
+   "acao_sugerida_para_a_skill": "Buscar o post/comentário original e a documentação do LinkedIn; até lá, apresentar como 'declaração reportada', não como regra, e não afirmar neutralidade de links."
+  },
+  {
+   "pergunta": "A skill deve recomendar, tolerar ou desaconselhar o negrito Unicode? Existe benefício medido que compense o risco de acessibilidade e de busca?",
+   "origem": "Q16",
+   "prioridade": "media",
+   "pai": "Q16",
+   "porque": "A resposta lista riscos (leitor de tela, caixas vazias em aparelhos sem fonte, 2 unidades UTF-16) e nenhum benefício medido; sem postura definida, a skill pode induzir o usuário a usar o truque.",
+   "acao_sugerida_para_a_skill": "Definir postura padrão (desaconselhar; alternativa = texto normal + estrutura) e listar os riscos com as fontes já reunidas."
+  },
+  {
+   "pergunta": "O efeito dos caracteres estilizados em leitores de tela tem mais de uma demonstração (n>1) ou pesquisa de acessibilidade que o sustente?",
+   "origem": "Q16",
+   "prioridade": "media",
+   "pai": "Q16",
+   "porque": "A evidência é uma demo com NVDA da tollwerk, relata por pettauer; 'leitores de tela variam' é generalização de n=1, e o Brief exige a perspetiva 'Acessibilidade e privacidade'.",
+   "acao_sugerida_para_a_skill": "Buscar teste original, diretriz de acessibilidade ou estudo HCI; até lá, reduzir a afirmação a 'uma demo mostrou que parte do texto estilizado foi pulada'."
+  },
+  {
+   "pergunta": "Qual a contagem oficial de caracteres/graphemes do LinkedIn para letras do bloco Mathematical Alphanumeric Symbols?",
+   "origem": "Q16",
+   "prioridade": "baixa",
+   "pai": "Q16",
+   "porque": "O custo de 2 unidades UTF-16 por letra vem de um contador de terceiros que diz que o LinkedIn 'parece' medir assim; errar isso faz o usuário cortar texto no limite errado.",
+   "acao_sugerida_para_a_skill": "Testar contra o contador oficial do LinkedIn e rotular como estimativa de terceiros enquanto não houver número oficial."
+  },
+  {
+   "pergunta": "Quais valores de Q13–Q16 e da §1 já foram alterados pelas correções da verificação adversarial, e quais seguem vigentes em data/kb.json?",
+   "origem": "brief",
+   "prioridade": "media",
+   "pai": "Q15",
+   "porque": "O cabeçalho avisa que 'os resumos por nó são anteriores às correções' e manda usar data/kb.json, mas nenhum nó desta fatia marca o que mudou; o leitor pode usar número velho (Q15 é o caso mais exposto: preços e alcance).",
+   "acao_sugerida_para_a_skill": "Anexar a cada nó o valor vigente e a data da correção (campo 'corrigido em') e reescrever a §1 a partir do kb.json."
+  },
+  {
+   "pergunta": "Qual é o efeito de hashtags no alcance/distribuição (não nas reações) no LinkedIn, X e Threads em 2026, e ele foi medido?",
+   "origem": "Q17",
+   "prioridade": "alta",
+   "pai": "Q17",
+   "porque": "A única série quantitativa citada (Flypost, out/2026) mede reações contra os outros posts do mesmo criador; a evidência de alcance é a Metricool (6.319 impressões em páginas de empresa e 5.449 em perfis vs ~832 e ~818 sem hashtag), comparação entre contas com método não lido, e a AuthoredUp (5–10%), cujo relatório original não foi lido. O critério da linha 31 do Brief pede hashtags por plataforma, e a fatia converte 'reações' em 'efeito' sem dizer que alcance não foi medido; o usuário pode concluir que 3–5 hashtags reduzem o alcance em 8%, o que nenhuma fonte mede.",
+   "acao_sugerida_para_a_skill": "Separar na resposta e no kb 'efeito em reações (Flypost, observacional, baixa)' de 'efeito em alcance (não medido)'; a skill não deve prometer alcance e deve citar sempre a métrica usada; a Metricool fica como contraponto metodológico, não como medida de alcance."
+  },
+  {
+   "pergunta": "Qual é a amostra completa, o período e a dispersão do estudo Flypost (quantos criadores pioraram, intervalo e significância), e o método foi lido por inteiro?",
+   "origem": "Q17",
+   "prioridade": "media",
+   "pai": "Q17",
+   "porque": "O §8 do dossiê admite que só 'parte da metodologia' foi lida, e o Brief restringe fornecedores de analytics a método descrito. O kb traz n = 907/971/699 criadores e 51%/44%/45% que melhoraram; a fatia cita só as médias 0%/−8%/−6%. Sem dispersão e significância, o −8% vira regra.",
+   "acao_sugerida_para_a_skill": "Completar a leitura do método (amostra total, período, seleção, métrica) ou rebaixar para baixa; publicar n e o % que melhorou/piorou; trocar ponto por faixa e não usar como regra dura."
+  },
+  {
+   "pergunta": "O estudo CMU/Stanford (995.629 posts; +5,6%) existe em fonte primária, e é CMU sozinho ou CMU+Stanford?",
+   "origem": "Q19",
+   "prioridade": "alta",
+   "pai": "Q19",
+   "porque": "A fatia diz que o contraponto 'confere só via unite.ai' (nível C) e Q19.1 registra que o paper primário não foi localizado; no kb, ai.study.cmu-engagement-plus-5-6 está 'confirmada/moderada' e ai.cmu-linkedin.amostra-e-status-so-imprensa-q19a está 'parcial/baixa'. O critério da linha 32 do Brief marca o protocolo anti-IA como concluído citando CMU/Stanford.",
+   "acao_sugerida_para_a_skill": "Localizar o paper (arXiv/ICLR 2026, EditLens/Pangram Labs) e conferir n, período e efeito; se não achar, citar como 'segundo o Unite.AI' e rebaixar; unificar os itens duplicados do kb."
+  },
+  {
+   "pergunta": "Qual é o artigo da CBS (Electronic Markets) e os números por experimento (n, escala, pontos percentuais) na fonte primária, não no release?",
+   "origem": "Q19",
+   "prioridade": "alta",
+   "pai": "Q19",
+   "porque": "A fatia chama a CBS de 'o único dado causal' e diz que os números 'conferem', mas o kb registra 'dados via release da CBS (nível B); o artigo da Electronic Markets não foi localizado' e 'n por experimento e efeito em posts estilo LinkedIn não verificados'. É a base causal do protocolo anti-IA.",
+   "acao_sugerida_para_a_skill": "Obter o artigo ou rebaixar para 'segundo o release da CBS'; não usar como prova causal de 'parecer IA' e registrar que o efeito é do rótulo, não do texto que apenas soa como IA."
+  },
+  {
+   "pergunta": "Os 61,22% de falsos positivos em escritores não nativos (Liang et al., 2023) ainda valem para os detectores de 2025–26, e como citá-los sem confundir com o ACL 2025?",
+   "origem": "Q18",
+   "prioridade": "media",
+   "pai": "Q18",
+   "porque": "O número é de 2023 (7 detectores, 91 redações TOEFL e 88 redações de controle) e o kb registra que não há dado de 2025–26 sobre viés dos detectores atuais nem medição no ACL 2025. A pergunta do nó junta os dois estudos (92,7%/3,3% e 61,22%); a resposta visível trata só o ACL e o item Liang aparece no kb/matriz, não na resposta.",
+   "acao_sugerida_para_a_skill": "Citar sempre com ano, N e detectores; não comparar 61,22% com 3,3% (populações diferentes); marcar como baixa para 2026 e procurar replicação."
+  },
+  {
+   "pergunta": "Existe evidência de que os 26 padrões e as 5 armadilhas distinguem texto de IA de texto humano (validade preditiva e falso positivo em texto técnico humano)?",
+   "origem": "Q20",
+   "prioridade": "alta",
+   "pai": "Q20",
+   "porque": "Q20 verifica que a lista confere com o README do blader/humanizer e com a página da Wikipédia, mas nenhum dos dois mede acerto; o próprio humanizer declara que não tenta enganar detectores e o kb marca a 'regra de três' como fraca em marketing. Não há estudo lido que meça a taxa de acerto dos padrões, e o linter pode reprovar texto humano estilizado; a síntese diz que o linter mede forma, mas o nó apresenta os padrões como sinais de IA.",
+   "acao_sugerida_para_a_skill": "Rotular os padrões como heurística de estilo (baixa confiança), exigir acúmulo e resíduo objetivo; criar teste com corpus humano EN/PT (falsos positivos) e não prometer detecção de autoria."
+  },
+  {
+   "pergunta": "As 5 armadilhas e os 26 padrões foram verificados em PT-BR, separados de PT-PT?",
+   "origem": "Q20",
+   "prioridade": "media",
+   "pai": "Q20",
+   "porque": "A validação é EN (README e Wikipédia EN); os exemplos em PT são adaptações do manual (kb: 'exemplo PT ... é adaptação do manual', 'parcial') e Q21.1 cobre só o léxico, não os padrões retóricos. O critério da linha 33 do Brief pede 'lista PT-BR separada de PT-PT' e a fatia não diz o que, dos padrões retóricos, vale em PT-BR; a perspectiva Brasil não é ouvida neste eixo.",
+   "acao_sugerida_para_a_skill": "Declarar a lista PT como tradução não validada; não afirmar frequência em PT-BR; abrir nó específico com corpus PT-BR/PT-PT e marcar o eixo retórico como não cumprido."
+  },
+  {
+   "pergunta": "Qual é a taxa de falso positivo do classificador de AI slop do LinkedIn contra posts humanos, e existe auditoria independente do 40% de queda e dos 94%?",
+   "origem": "Q19",
+   "prioridade": "media",
+   "pai": "Q19",
+   "porque": "Todos os números são autorrelato da plataforma; o kb registra 'sem auditoria; recall e falsos positivos não divulgados'. A fatia diz isso, mas não tira consequência: um post técnico humano pode ser suprimido e o usuário não tem como contestar; a pergunta cética fica sem resposta numérica.",
+   "acao_sugerida_para_a_skill": "Declarar que não há FPR/recall divulgados; não usar 40%/94% para prever alcance de um post; recomendar texto com voz autoral e revisão, sem prometer que 'não parecer IA' garante distribuição."
+  },
+  {
+   "pergunta": "Hashtags e acessibilidade: hashtags no alt text e CamelCase para leitores de tela têm fonte oficial?",
+   "origem": "Q17",
+   "prioridade": "baixa",
+   "pai": "Q17",
+   "porque": "A perspectiva acessibilidade do Brief não é ouvida no eixo de hashtags; o kb só tem alt.pratica.hashtags (fonte única de fornecedor, 4,5% dos alts) e o tema está em Q28, fora desta fatia.",
+   "acao_sugerida_para_a_skill": "Incluir a prática (sem hashtags no alt, CamelCase) com fonte W3C/X se houver, ou declará-la como prática; não apresentar como regra da plataforma."
+  }
+ ],
+ "afirmacoes_frageis": [
+  {
+   "no": "§1",
+   "afirmacao": "O Hacker News proíbe texto gerado ou editado por IA e pede título sem hipérbole [S466].",
+   "motivo": "escopo impreciso: a regra de submissões fala 'generated text' e proíbe automação; 'AI-edited' aparece só na seção de comentários",
+   "acao": "Citar as duas seções literalmente; separar post/comentário/título; não resumir como uma regra única."
+  },
+  {
+   "no": "§1",
+   "afirmacao": "«Comente PALAVRA» passou de cerca de +13% para −24% das reações desde julho de 2026 [S22].",
+   "motivo": "fonte única (Flypost, fornecedor), intra-criador, 120 criadores e só 36% ainda se beneficiam; §1 omite n e heterogeneidade",
+   "acao": "Acrescentar n, desenho e '36% se beneficiaram'; apresentar como associação, não taxa universal."
+  },
+  {
+   "no": "§1",
+   "afirmacao": "1–2 hashtags não alteraram as reações enquanto 3–5 custaram cerca de 8% [S22].",
+   "motivo": "correlação tratada como causa ('custaram'); 971 criadores e 44% se beneficiaram; sem grupo de controle",
+   "acao": "Trocar por 'associado a ≈−8% na mediana; 44% se beneficiaram'; não usar 'custa'."
+  },
+  {
+   "no": "§1",
+   "afirmacao": "Leitores frequentes de LLM identificaram textos de IA com 92,7% de verdadeiros positivos e 3,3% de falsos positivos em artigos longos de não ficção [S169].",
+   "motivo": "sem amostra no texto: 60 artigos (30 humanos + 30 GPT-4o), 5 experts, inglês, leitura deliberada; não transferível a posts curtos/PT-BR",
+   "acao": "Acrescentar n, corpus e limite de escopo; na skill, não usar como acurácia de leitores de feed."
+  },
+  {
+   "no": "§1",
+   "afirmacao": "A mediana de um Show HN é 2 pontos e 61,6% nunca recebem comentário [S59].",
+   "motivo": "sem amostra: n=188.085, p99=263 e data não aparecem; 'mediana de um Show HN' é vago",
+   "acao": "Acrescentar n, p99, fonte e data (Q5.2); não usar como previsão para um post específico."
+  },
+  {
+   "no": "§1",
+   "afirmacao": "O efeito em estrelas é um pulso curto, da ordem de dezenas a centenas (baixa; amostra de ferramentas de IA) [S60].",
+   "motivo": "amostra restrita a ferramentas de IA e faixa sem n/IC; generalizada para qualquer projeto",
+   "acao": "Dar n/intervalo ou rebaixar para 'não há estimativa'; limitar o escopo a ferramentas de IA."
+  },
+  {
+   "no": "Q4",
+   "afirmacao": "A mediana de engajamento de posts com link foi 0% em contas gratuitas desde mar/2025 e ~0,28% em Premium em ago/2025.",
+   "motivo": "correlação/base rate: a mediana de TODAS as contas gratuitas já é 0% (x.exp.buffer-baseline), então 0% não indica penalidade; o contraste só existe em Premium (0,28% vs ~0,49%)",
+   "acao": "Remover a inferência do 0% gratuito; usar a comparação intra-Premium e dizer que é correlação."
+  },
+  {
+   "no": "Q4",
+   "afirmacao": "Dados de 2026 da OpenTweet (60 contas) mostram 1,05× em impressões, sem ganho ao mover o link.",
+   "motivo": "sem amostra: n=60, links piores em 27 de 60; média esconde heterogeneidade e não tem IC",
+   "acao": "Reportar 27/60 e a distribuição; não concluir 'sem ganho' de uma média de 1,05×."
+  },
+  {
+   "no": "Q1",
+   "afirmacao": "Save ≈ 5× like e ≈ 2× comentário (não 4–5×).",
+   "motivo": "fonte única (AuthoredUp, 3+ mi de posts); Szomszor chama a equivalência de 'BS' (kb li.rank.save-5x-like); o 4–5× do manual não foi encontrado, mas a correção para 5× ainda é um vendor",
+   "acao": "Apresentar como estimativa de fornecedor disputada; não falar em 'não 4–5×' como se fosse fato."
+  },
+  {
+   "no": "Q1",
+   "afirmacao": "Respostas encadeadas até 2,4× e 130% mais chance de seguir vêm da AuthoredUp.",
+   "motivo": "teto ('até') de fornecedor apresentado como efeito esperado; sem n/método no texto",
+   "acao": "Manter o 'até', explicar que é teto e não média; separar 'chance de seguir' se não houver item verificado."
+  },
+  {
+   "no": "Q1",
+   "afirmacao": "O 15,6% vs 1,2% de dwell é atribuído a van der Blom (edição 2026 = 1,3 mi posts, não 1,8 mi).",
+   "motivo": "sem método: 'dwell' não é definido (share de dwell? scroll-stop?), atribuição a uma edição de um autor, sem n por grupo",
+   "acao": "Definir a métrica e a unidade, ou remover o número; não comparar com 1,2% sem base."
+  },
+  {
+   "no": "Q2",
+   "afirmacao": "O engajamento mediano sobe de 2,10% (1–400) para 2,61–2,67% em 1.301–2.500 (+27% na faixa 2.001–2.500; +24% em 1.301–2.000).",
+   "motivo": "correlação/confundidor: observacional de fornecedor, intra-perfil, posts longos levam mais imagem e vêm de contas maiores; a base chama 1.300–2.500 de conforto, não meta",
+   "acao": "Acrescentar o confundidor e 'não é meta'; não prometer alcance."
+  },
+  {
+   "no": "§1",
+   "afirmacao": "Entre os veículos de anúncio para devs só a EthicalAds publica preço [S330].",
+   "motivo": "fonte única e negativa universal, sem lista, escopo ou data",
+   "acao": "Escopar ('entre os levantados em <data>') e datar; não tratar como ranking."
+  },
+  {
+   "no": "Q5",
+   "afirmacao": "Q5.1: «não há Markdown, só parágrafos por linha em branco, itálico com asteriscos, código com 2+ espaços e URLs que não viram link no campo de texto da submissão» [S58].",
+   "motivo": "Fonte única e afirmações negativas sobre comportamento de UI sem data; o escopo «campo de submissão» não cobre comentários, onde a regra pode ser outra. Se errar, o post sai com asteriscos literais.",
+   "acao": "Datar a observação, restringir explicitamente à submissão e validar num preview antes de transformar em regra do linter de texto."
+  },
+  {
+   "no": "Q5",
+   "afirmacao": "Q5.2: «A melhor janela diverge conforme a métrica (Myriade, arXiv, King, Syften, blog do 38,7%) ... com ganhos de ~1,2–1,7× e só correlação, serve de desempate (11–17 UTC ≈ 8h–14h em Brasília)».",
+   "motivo": "Os ganhos são correlação declarada, sem amostra nem controle descritos no nó, e uma das fontes (arXiv) contradiz o fim de semana; transformar isso em «desempate» com faixa em hora de Brasília é prescrição disfarçada de achado.",
+   "acao": "Rebaixar a heurística para «horário não é alavanca comprovada», sem número de ganho na saída da skill."
+  },
+  {
+   "no": "Q5",
+   "afirmacao": "Q5.2: «804 Show HN com 100+ pontos ... dos quais 38,7% ligavam ao GitHub contra 35,4% de todos os Show HN», concluindo que o link ao repositório é «comum, não requisito comprovado».",
+   "motivo": "Blog único (ref. [25]); a diferença de 3,3 pontos percentuais vem sem teste de significância nem intervalo, a base de comparação (49.681) é outro universo amostral e o «27% em 2012–abr/2026» mede outro período. Número sem método é o que o Brief manda não tratar como fato.",
+   "acao": "Não usar GitHub como sinal de desempenho; se citar, dizer que o estudo não demonstra diferença estatística e informar o n e o período."
+  },
+  {
+   "no": "Q5",
+   "afirmacao": "Q5.2: «Efeito em estrelas: ~1,4 por ponto em 48 h, quase tudo no 1º dia» [S59].",
+   "motivo": "Fonte única e amostra não descrita no nó; a §1 descreve o mesmo efeito como «ordem de dezenas a centenas (baixa; amostra de ferramentas de IA)» citando [S60] — dois números e duas fontes para o mesmo achado.",
+   "acao": "Escolher uma formulação com n e método, ou publicar faixa rotulada «baixa»; não usar «1,4 estrela por ponto» como expectativa."
+  },
+  {
+   "no": "Q6",
+   "afirmacao": "Q6: «10× no score líquido equivale a 45.000 s = 12,5 h de idade», a partir da fórmula Hot do reddit-archive (copyright 2006–2015).",
+   "motivo": "A fórmula é de repositório arquivado e o próprio nó diz que o Reddit de 2026 usa modelos preditivos; a equivalência matemática do código antigo é a única alavanca numérica do nó e pode ser lida como previsão de ranking.",
+   "acao": "Manter como modelo mental explícito (código de 2006–2015), sem números na resposta da skill; se citar, dizer que não prevê o ranking atual."
+  },
+  {
+   "no": "Q6",
+   "afirmacao": "Q6: «r/programming trata IA/LLM como fora de tópico salvo conteúdo profundamente técnico sobre implementação, após o teste de proibição de abril» [S82][S83].",
+   "motivo": "«Profundamente técnico» é julgamento do moderador, não critério objetivo; a regra veio de leitura por trecho (o Reddit bloqueia o extract, admitido na lacuna) e não há data de vigência — a §1 admite que isso limita a confiança das regras de subreddit.",
+   "acao": "Publicar com data de leitura e volatilidade alta («regra de moderador, pode mudar»); nunca prometer que um post passa."
+  },
+  {
+   "no": "Q6",
+   "afirmacao": "Q6: «r/webdev restringe projeto/portfólio ao Showoff Saturday e remete à regra 9:1» [S80][S81].",
+   "motivo": "Fonte única (página de regras do sub) lida por trecho, sem data de vigência; a skill trata a restrição como fato operacional e o usuário pode ser removido por postar no dia errado.",
+   "acao": "Citar data e link, marcar volatilidade alta e recomendar conferir a regra no sub antes de postar."
+  },
+  {
+   "no": "Q7",
+   "afirmacao": "Q7: «Buffer (medianas de taxa de engajamento de 2025): vídeo 5,55%, imagem 4,55%, texto 2,79%, link 2,34%» [S88].",
+   "motivo": "Fonte única de analytics; o nó não traz n, recorte nem método, e medianas comparando formatos são correlação. O próprio texto diz «não prova de penalidade», mas as porcentagens ficam no corpo como se fossem ranking de formato.",
+   "acao": "Rotular como estimativa de fornecedor (medianas das contas dele, 2025), sem casa decimal, e proibir uso como meta ou previsão na skill."
+  },
+  {
+   "no": "Q8",
+   "afirmacao": "Q8: «galerias são outro embed (app.bsky.embed.gallery) com limite suave de 10 e teto de schema 20, anunciado em 02/06/2026».",
+   "motivo": "O próprio texto registra que o post oficial da v1.123 está truncado no trecho lido e que o número não foi confirmado; «limite suave» não tem evidência de enforcement e o 10 fica no corpo como se fosse regra.",
+   "acao": "Marcar o número como nao-verificavel, usar 4 (embed padrão) e mandar o usuário conferir no app."
+  },
+  {
+   "no": "Q8",
+   "afirmacao": "Q8: «alt text vai até 2.000 caracteres no app e hashtag (facet) até 64 graphemes».",
+   "motivo": "São limites do app/código, não do protocolo — o próprio nó faz a distinção app × protocolo para links e não a faz para alt text e hashtag, e não há versão nem data para cada limite.",
+   "acao": "Separar app × protocolo na resposta e datar; a skill escreve alt text curto de qualquer forma."
+  },
+  {
+   "no": "Q8",
+   "afirmacao": "Q8: «o app v1.121 liberou 2 MB e 4000x4000 px em 22/04/2026 e as constantes do app oficial usam maxSize 2000000 e maxDimension 4000» [S97][S98][S92][S93], com confiança alta no nó.",
+   "motivo": "A cadeia passa por espelho (Lexicon Garden, nível B) porque o JSON oficial deu 404, admitido na lacuna; a confiança alta do nó não distingue o item com fonte oficial (release do app, constantes) do item que só tem espelho.",
+   "acao": "Ancorar 2.000.000 nas constantes/release oficiais como fonte primária e usar o espelho só como apoio; declarar confiança por item, não por nó."
+  },
+  {
+   "no": "Q8",
+   "afirmacao": "§1 (Achado 1): «esses limites [do Bluesky] mudaram quatro vezes em 2026, o que exige reverificação» [S97].",
+   "motivo": "A contagem «quatro vezes» não é atribuída a um changelog — [S97] é a página de limites — e Q8 enumera mudanças de naturezas diferentes (imagem, galeria, tamanho do vídeo, duração do vídeo); número sem a lista das quatro ocorrências é frágil.",
+   "acao": "Trocar o «quatro vezes» por lista datada de mudanças com link de release (ou remover a contagem) e usar essa lista como gatilho de reverificação."
+  },
+  {
+   "no": "Q9",
+   "afirmacao": "Funcionaram (efeito em reações): imagem +35%, história +33%, 1ª pessoa na 1ª linha +19%; falharam: abrir com pergunta −17%, 'Comente PALAVRA' −24% desde julho (antes +13%), link −13%.",
+   "motivo": "Linguagem causal para um desenho observacional within-creator, sem controle de tempo/plataforma: a reversão do 'Comente PALAVRA' de +13% para −24% desde julho é compatível com mudança do algoritmo do LinkedIn, não com a tática, e a fatia não discute essa alternativa.",
+   "acao": "Reescrever como associação ('posts com X tiveram Y% mais reações, na coorte da Flypost') e declarar que within-creator não controla tendência temporal; tratar a reversão como sinal de instabilidade, não de causa."
+  },
+  {
+   "no": "Q9",
+   "afirmacao": "O manual reproduz corretamente a tabela da Flypost.",
+   "motivo": "'Corretamente' é mais amplo do que a evidência: a conferência é contra uma página de fornecedor que já mudou de edição, sem data de leitura registrada, e não cobre os outros números do manual (ex.: o 2,4× citado via Foundera, que não foi lido).",
+   "acao": "Restringir a 'confere com a página da Flypost em [data]' e separar explicitamente o que não foi conferido."
+  },
+  {
+   "no": "Q9",
+   "afirmacao": "Tabela com trigêmeos: imagem +35% (1.047; 73%), história +33% (1.549; 75%), 1ª pessoa +19% (1.734; 69%), vídeo +15% (618; 60%).",
+   "motivo": "Os trigêmeos não dizem se n são criadores ou posts nem se o efeito é média ou mediana de razões, e não há intervalo nem significância; o número não é auditável e a skill não consegue separar efeito firme de ruído.",
+   "acao": "Explicitar a unidade e a estatística publicadas; se não houver incerteza, rotular como estimativa de fornecedor."
+  },
+  {
+   "no": "Q10",
+   "afirmacao": "O '0,5' do manual é o parâmetro decay do scorer de diversidade de autor ... isto é, 2º post ×0,625 e não ×0,5, segundo três leituras de terceiros do código aberto (o código oficial não foi lido).",
+   "motivo": "A correção de um parâmetro oficial é feita com análises de terceiros, não com o código; 'três leituras' não são necessariamente independentes e a categoria 'código aberto' do Brief exige o código como fonte.",
+   "acao": "Ler o param.rs e o scorer de diversidade no repositório oficial e citar ficheiro/versão; se não for possível, apresentar ×0,625 como estimativa de terceiros."
+  },
+  {
+   "no": "Q10",
+   "afirmacao": "A coorte AI da Postel ... 214 posts, 169 criadores: 29% abriram com número, 62% tinham foto ou vídeo (33% vídeo), mediana 264 — confiança muito-baixa.",
+   "motivo": "Números de confiança muito-baixa, já refutados por dois verificadores, aparecem no mesmo parágrafo e no mesmo fio dos números moderados; um leitor pode tomá-los como parte do resultado principal.",
+   "acao": "Isolar num bloco 'não usar / muito-baixa' ou remover do output da skill; nunca juntar com os números de confiança moderada."
+  },
+  {
+   "no": "Q10",
+   "afirmacao": "A coorte AI ... mostra padrão parecido.",
+   "motivo": "As duas coortes vêm da mesma fornecedora e da mesma janela (nov/2026), e a fatia não estabelece se se sobrepõem; 'padrão parecido' é apresentado como corroboração quando pode ser a mesma amostra ou um recorte dela.",
+   "acao": "Verificar a sobreposição entre as coortes e, se existir, retirar a leitura de corroboração; tratar como uma única fonte."
+  },
+  {
+   "no": "Q11",
+   "afirmacao": "Supabase: 1.120 pontos, 366 comentários, 27/05/2020; Plausible: 351 pontos, 139 comentários, 06/10/2020; Excalidraw: 30 pontos, 6 comentários; 79 pts e 241 pts nas threads anteriores.",
+   "motivo": "Nenhuma das pontuações de Q11 traz a data de leitura, ao contrário de Q12 (03/dez/2026); pontos e comentários do HN são estado vivo e o número sem 'lido em' não é reproduzível.",
+   "acao": "Acrescentar a data de leitura a cada item do HN e guardar o número como snapshot datado com link para o item."
+  },
+  {
+   "no": "Q11",
+   "afirmacao": "O padrão 'Nome – o que é/faz', ancorado numa categoria conhecida, aparece nos títulos reais.",
+   "motivo": "Generalização a partir de dois ou três títulos (e um deles não é Show HN), sem método de codificação nem contagem; o 'padrão' pode ser coincidência de três casos famosos.",
+   "acao": "Apresentar como hipótese derivada de três casos, não como fórmula; confrontar com a taxa-base e com os títulos das guidelines do HN."
+  },
+  {
+   "no": "Q11",
+   "afirmacao": "Nos comentários reais os fundadores cobrem dor vivida, decisão técnica, limitação e preço/licença, porém em respostas dispersas.",
+   "motivo": "Análise de conteúdo sem amostra declarada (quantos comentários, de quais threads, com que critério de codificação); dois links de 2020 não sustentam uma descrição geral.",
+   "acao": "Declarar quantos comentários/respostas foram lidos e o critério, ou rebaixar para 'impressão de leitura'."
+  },
+  {
+   "no": "Q12",
+   "afirmacao": "O item 45973709 do HN ... é datado de 18/nov/2025 ... o que sustenta 'publicado em menos de 24h' ao nível de data.",
+   "motivo": "A data de submissão ao HN é proxy da publicação, não a publicação: não se diz para onde o item aponta (post-mortem ou thread ao vivo) e o §8 regista que o fuso dos horários não está explícito; se o item apontar para outro URL, a inferência cai.",
+   "acao": "Ler o timestamp do próprio post-mortem e converter fusos; se não existir hora, escrever 'publicado no mesmo dia (data), hora desconhecida' e não '<24h'."
+  },
+  {
+   "no": "Q12",
+   "afirmacao": "Essa tração é outlier — a própria Cloudflare chama o evento de 'worst outage since 2019' e a thread ao vivo do incidente teve 1580 comentários.",
+   "motivo": "A gravidade do incidente não mede a tipicidade da tração no HN; e os 1580 comentários não têm artefato identificado (ao lado dos 916 do item), pelo que o número não é auditável.",
+   "acao": "Justificar o outlier pela distribuição do HN (mediana de 2 pontos, 61,6% sem comentário, de Q5.2), não pela gravidade; nomear URL/ID e data de cada thread."
+  },
+  {
+   "no": "Q13",
+   "afirmacao": "O guia afirma o declínio do performance-in-public em favor do workflow-in-public.",
+   "motivo": "Fonte única, de fornecedor de ferramentas de build-in-public (nível D), e o próprio nó diz que a afirmação vem 'sem apresentar dados medidos'; a confiança 'moderada' do nó fica acima do que a regra de fonte única de nível D permite.",
+   "acao": "Rotular como opinião/posição de fornecedor (baixa), não como tendência; procurar dado observacional antes de virar regra."
+  },
+  {
+   "no": "Q13",
+   "afirmacao": "Parar de compartilhar MRR acima de ~US$10K/mês e tirar o produto da bio acima de ~US$30K.",
+   "motivo": "A fonte primária é um tuíte de 06/02/2025 'que não foi recuperado'; a atribuição foi reconstruída por páginas do mesmo fornecedor, cujo FAQ ainda se contradiz (neutro entre US$10K e US$30K). Número sem fonte primária e sem amostra.",
+   "acao": "Declarar não verificado; retirar da lista de regras e, se mantido, citar como heurística de terceiro sem base recuperável."
+  },
+  {
+   "no": "Q13",
+   "afirmacao": "O guia manda manter fora também discussões de aquisição, 'que o manual omitiu'.",
+   "motivo": "Afirmação sobre omissão do manual ads-search.md sem citar a linha L* correspondente; omissão é difícil de provar e não foi rastreada na resposta.",
+   "acao": "Citar a faixa de linhas do manual verificada (ou dizer que a varredura cobriu L001–L186) antes de afirmar omissão."
+  },
+  {
+   "no": "Q14",
+   "afirmacao": "Em slides de 2014, Gregg diz que 'a maioria' dos benchmarks é enganosa.",
+   "motivo": "O ano '2014' é inferência — a lacuna diz que edição/ano não aparecem no texto lido e que 'c. 2014' vem da bio — mas o corpo da resposta o apresenta como fato.",
+   "acao": "Marcar 'c. 2014 (inferido)' ou confirmar a data do slide na fonte."
+  },
+  {
+   "no": "Q14",
+   "afirmacao": "O p99 de ferramentas de laço fechado sai ~22–36× melhor que o de taxa constante no cenário testado.",
+   "motivo": "Número de um único experimento de 2026, sem n, sem descrição de cenário e sem indicação de generalização; a resposta não mostra o método.",
+   "acao": "Anexar cenário/amostra ou rebaixar para 'um experimento em cenário específico'."
+  },
+  {
+   "no": "Q15",
+   "afirmacao": "Posts com nível de leitura acima do 10º ano têm mais de 35% menos alcance (meta: 4º ano).",
+   "motivo": "Estatística de fornecedor (AuthoredUp) sem fórmula de legibilidade, linha de base nem período, citada pelo manual via Foundera (referência não lida); a resposta admite que 'maximiza a leitura completa' não consta na fonte.",
+   "acao": "Tratar como estimativa de fornecedor não reproduzível; a skill recomenda linguagem simples sem percentagem."
+  },
+  {
+   "no": "Q15",
+   "afirmacao": "150 people on the Team plan pay $60k annually; ... 151 people now pay $1.36m, como exemplo de matriz de decisão.",
+   "motivo": "Números são 'alegação do autor' no X/LinkedIn (28/11/2026), sem confirmação em tabela oficial da Anthropic; a precisão de três algarismos sugere dado oficial que não foi verificado.",
+   "acao": "Usar só como formato, com aviso; não citar valores como preço da Anthropic."
+  },
+  {
+   "no": "Q15",
+   "afirmacao": "A tática 'link do artigo + meme relacionado' explica o desempenho da conta da Supabase.",
+   "motivo": "A fonte (markepear) é análise qualitativa de 3–4 meses do feed, 'sem dados de alcance'; trata correlação (marca conhecida + memes) como causa, sem controlar a audiência prévia.",
+   "acao": "Apresentar como hipótese com confundidor; não incluir como blueprint comprovado."
+  },
+  {
+   "no": "Q16",
+   "afirmacao": "Cada letra estilizada custa 2 unidades UTF-16 na contagem do LinkedIn.",
+   "motivo": "Único respaldo é um contador de terceiros que diz que o LinkedIn 'parece' medir assim; linguagem hedged usada como base de número.",
+   "acao": "Rotular como estimativa; testar no contador oficial antes de virar regra."
+  },
+  {
+   "no": "Q16",
+   "afirmacao": "Leitores de tela variam e pulam boa parte do texto estilizado.",
+   "motivo": "Uma única demo com NVDA (tollwerk, via pettauer), relato secundário; n=1 generalizado para 'leitores de tela'.",
+   "acao": "Reduzir a 'uma demo mostrou' e procurar segunda fonte ou diretriz de acessibilidade."
+  },
+  {
+   "no": "Q16",
+   "afirmacao": "Daniel Roth (LinkedIn) diz que o algoritmo não tem regra contra links; a queda vem de as pessoas clicarem e saírem.",
+   "motivo": "Declaração de executivo obtida via Flypost e Emily Groch, com o comentário original não lido (lacuna declarada); ausência de regra é difícil de provar e a explicação causal (clique e saída) não foi testada.",
+   "acao": "Citar como 'declaração reportada', não como política, e não derivar regra de links daí."
+  },
+  {
+   "no": "Q17",
+   "afirmacao": "1–2 hashtags = 0% (1,00×), 3–5 = −8% (0,92×) e 6+ = −6% (0,94×), apresentados como 'não alteraram' e 'custaram'.",
+   "motivo": "São médias de reações de um único estudo de fornecedor, só criadores B2B e intra-criador, com n = 907/971/699 e 51%/44%/45% dos criadores melhorando; não há IC, p-valor nem teste de dose-resposta, e a série não é monotônica (6+ dói menos que 3–5), o que enfraquece a leitura causal de 'quanto mais hashtags, pior'. A fatia usa o verbo 'custaram'.",
+   "acao": "Reportar n, % que melhorou/piorou e faixa; escrever 'associação observacional, sem significância' e não prometer −8%."
+  },
+  {
+   "no": "Q17",
+   "afirmacao": "A direção 'sem hashtag ≥ com hashtag' é reforçada pelo Algorithm Insights via AuthoredUp (5–10% melhor sem hashtags).",
+   "motivo": "A AuthoredUp é parceira do estudo que cita, o relatório original não foi lido e a métrica não está especificada; o kb classifica o item como baixa/parcial e as amostras citadas divergem (1,3 mi vs 1,8 mi). 'Reforçada' trata uma fonte fraca como corroboração independente.",
+   "acao": "Tratar como opinião de fornecedor parceiro (baixa), separada da Flypost; não somar como duas evidências independentes."
+  },
+  {
+   "no": "Q19",
+   "afirmacao": "A CBS confere (duas experiências, quase 700 participantes, quedas de ~13 a ~46 pp em 'emotional engagement').",
+   "motivo": "O 'confere' é contra o release da CBS, não contra o artigo da Electronic Markets, que o kb diz não ter sido localizado; n por experimento e efeito em posts estilo LinkedIn não foram verificados. É o único dado causal citado e o mais forte do protocolo anti-IA.",
+   "acao": "Escrever 'segundo o release da CBS', com n e escala não confirmados; obter o artigo antes de a skill usar o dado como prova causal."
+  },
+  {
+   "no": "Q19",
+   "afirmacao": "O contraponto CMU/Stanford confere só via unite.ai (995.629 posts de 420.288 autores; +5,6%).",
+   "motivo": "'Confere' descreve aderência a uma matéria de imprensa (nível C), não a um paper; o kb tem o mesmo estudo como 'confirmada/moderada' num item e 'parcial/baixa' noutro, e o próprio Q19.1 manda citar 'segundo o Unite.AI' ou omitir.",
+   "acao": "Trocar 'confere' por 'reproduzido pela imprensa'; citar como indício (baixa) ou omitir; alinhar os itens do kb."
+  },
+  {
+   "no": "Q20",
+   "afirmacao": "A API oficial do GitHub mostra 73.545 estrelas e 5.771 forks (snapshot com updated_at 2026-11-25), não 'mais de 74 mil'.",
+   "motivo": "É um snapshot possivelmente em cache, de 25/11, com o repositório crescendo ~7 mil estrelas/mês (kb); 'mais de 74 mil em novembro' é plausível e não foi refutado. A lacuna do próprio nó diz que não foi possível confirmar o valor exato, e a resposta conclui que o manual 'precisa de correção'.",
+   "acao": "Escrever 'cerca de 73–74 mil (snapshot 25/11)', sem declarar o manual errado; não usar contagem de estrelas como dado que muda uma regra."
+  },
+  {
+   "no": "Q18",
+   "afirmacao": "Leitores frequentes de LLM identificaram textos de IA com 92,7% de verdadeiros positivos e 3,3% de falsos positivos em artigos longos de não ficção (síntese, item 4).",
+   "motivo": "São médias de 5 anotadores na Experiência 1 (60 artigos), com variação individual (anotador 3: 59,3% de TPR geral); o número robusto é o voto majoritário (99,3%/0%), que erra 1 em 300. A síntese generaliza para 'leitores frequentes' e omite n, variação e o recorte de não ficção longa em inglês.",
+   "acao": "Citar n = 5 e a variação, separar média individual de voto majoritário e não extrapolar para posts curtos ou técnicos."
+  },
+  {
+   "no": "Q17",
+   "afirmacao": "No X, Musk escreveu 'Please stop using hashtags' em 17/12/2024 e baniu hashtags dos anúncios a partir de 27/06/2025 (posts comuns seguem livres).",
+   "motivo": "A resposta cita só [S167]; o item do kb (x.hashtags.ads-ban-2025-06) é do tipo 'opinião' e reúne quatro fontes de imprensa e citações de posts, sem as diretrizes de anúncios do X (o próprio caveat diz 'não nas diretrizes'). É política de plataforma tratada como fato.",
+   "acao": "Rotular 'segundo a imprensa' e buscar o anúncio oficial; se não houver, baixar para baixa e datar a verificação."
+  }
+ ],
+ "inconsistencias": [
+  {
+   "entre": "Brief §0 (critério 1) x Q3.1",
+   "descricao": "O critério de limites/links/hashtags justifica o NÃO marcado com a linha x.rank.score-formula-468x, que é de Q3.1 (ranking do X) e não de Q4; a linha foi substituída por x.rank.report-468-vs-738 (alta). O critério 2, que cobre Q3.1, está [x]. Além disso, a justificativa não menciona o real motivo de Q4 estar contestada (penalidade de links)."
+  },
+  {
+   "entre": "Q1/Q1.1 x data/kb.json",
+   "descricao": "Q1 diz que o VP Tim Jurka falou 'segundo vários relatos' e Q1.1 diz 'citação de segunda mão: o post primário não foi extraível'; a base (li.rank.jurka-360brew-discontinued, alta) diz que o post primário foi lido em 03/12/2026 por 3 verificadores e que antes a base citava só relatos secundários. O residual de Q1.1 repete a versão antiga."
+  },
+  {
+   "entre": "Q4 x base (x.links.code-no-url-filter-q16, q=Q16)",
+   "descricao": "Q4 afirma 'sem changelog nem código verificado'; a base tem item alta dizendo que README e param.rs (sincronizados em 02/12/2026) não trazem filtro de URL e que OpenLink 0,2, Click 0,274 e ShareViaCopyLink 20,0 têm peso positivo. O item está classificado em Q16 (nó de links do LinkedIn), por isso Q4 não o incorporou."
+  },
+  {
+   "entre": "§1 x Q4",
+   "descricao": "§1 fixa 'X: 280 caracteres contados por peso'; Q4 lista 280, 4.000 e 25.000 sem sujeito. A base (x.limit.premium-long) diz 25.000 no desktop e 4.000 em iOS/Android para Premium; sem essa atribuição, 4.000 pode ser lido como limite da conta gratuita."
+  },
+  {
+   "entre": "§1 (abertura) x §1 (achados 2 e 4)",
+   "descricao": "A abertura diz que 'só os limites das redes, as políticas escritas, o código aberto do X e os textos legais são fonte primária' — o que exclui o blog de engenharia oficial do LinkedIn (usado como fonte primária em Q1) e o paper ACL 2025 (usado como fonte primária em Q18)."
+  },
+  {
+   "entre": "§1 x Brief (critérios 9 e 11) / base",
+   "descricao": "§1 afirma regras de TabNews/r-brdev e 'só a EthicalAds publica preço', enquanto o Brief mantém Q29/Q29.3 e Q31/Q31.1 parcial/baixa. A base já tem ch.tabnews.faq-commercial-ban (alta) e ch.r-brdev.launch-ban-2026-q29c (moderada), e §1 rotula o r/brdev como baixa — ou o Brief está desatualizado ou §1 superestima."
+  },
+  {
+   "entre": "Brief §0 (cobertura do manual) x data/coverage.json",
+   "descricao": "O critério diz 'todas as linhas L001–L186' e, na mesma linha, '114 chaves ... 108 linhas L*' e 106 unidades substantivas (101 L* + GRAFICO1–5). O coverage.json tem 108 chaves L*, de L003 a L186, e expected_lines com 101 L*; a frase não explica como 186 vira 108 chaves (ou 101 L* substantivas) — pode haver linhas numeradas sem unidade ou cobertura incompleta. A T55 ainda diz que a ligação foi feita por curadores e não foi amostrada."
+  },
+  {
+   "entre": "Q3.1 x Q3.2",
+   "descricao": "Q3.1 enumera 'os números do gráfico 1' como +75, +13,5, +12, +10, −74 e −369 (6), omitindo retweet +1 e fav +0,5; Q3.2 fala em 'oito pesos' e lista os oito. O conjunto do manual é o mesmo, mas a enumeração de Q3.1 está incompleta."
+  },
+  {
+   "entre": "Q4 x base (x.reach.tier-medians / x.exp.buffer-baseline)",
+   "descricao": "Q4 diz '~10× (≈600 vs ‹100 impressões)'; 600/100 = 6×. O 10× só fecha se a mediana gratuita for ~60 (x.exp.buffer-baseline: caiu de ~100 para ~60), número que Q4 não dá; e a mesma base dá Premium <750, não ~600. São duas leituras para a mesma razão."
+  },
+  {
+   "entre": "§1 (Achado 5) × Q5.2",
+   "descricao": "O mesmo efeito de estrelas aparece como «ordem de dezenas a centenas (baixa; amostra de ferramentas de IA) [S60]» na síntese e como «~1,4 por ponto em 48 h, quase tudo no 1º dia [S59]» em Q5.2: duas fontes e duas grandezas para um achado só, justamente no texto que o leitor lê primeiro."
+  },
+  {
+   "entre": "§1 (Achado 1) × Q8",
+   "descricao": "O vídeo do Bluesky é citado na §1 como [S259] e em Q8 como [S95][S96][S107] (300 MB desde 04/06/2026 e 10 min desde 25/08/2026); o mesmo fato com IDs de fonte que não se cruzam quebra o rastreio que o Brief exige de cada número."
+  },
+  {
+   "entre": "Q5 (raiz) × Q5.1/Q5.2",
+   "descricao": "Q5 está «respondida» com confiança moderada, mas o campo Resposta é uma nota de processo («a investigação estourou o contexto do investigador e foi dividida em sub-perguntas») e não responde o que as regras oficiais exigem; quem consulta o nó raiz na §2 não recebe resposta nenhuma."
+  },
+  {
+   "entre": "Q6 × §1 (Achado 6)",
+   "descricao": "A §1 apresenta r/selfhosted com evidência própria (megathread semanal, [S286]) e Q6 — cujo título promete «regras reais de autopromoção em ... r/selfhosted, r/LocalLLaMA e r/SideProject» — não traz nenhum dos três, só r/webdev e r/programming: a evidência existe na síntese e não chegou ao nó."
+  },
+  {
+   "entre": "Q8 (confiança alta) × Q8 (lacunas)",
+   "descricao": "O nó se declara «alta» enquanto a primeira lacuna registra que o JSON oficial dos lexicons deu 404 e que se usou o espelho Lexicon Garden (nível B); um leitor de §2 vê «alta» sem ver que parte dos limites vem de espelho, não de fonte primária."
+  },
+  {
+   "entre": "§0 (critérios marcados [x]) × §8 do dossiê",
+   "descricao": "O §0 marca [x] nos critérios 2, 4 e 6, mas o §8 (fora deste recorte, referido pelos próprios nós) registra como 'parcial' nós ligados a eles: Q11, Q12 e Q13 no critério 4; Q1.1, Q3.1, Q3.2, Q5.1, Q5.2 e Q6 no critério 2; Q19 e Q19.1 no critério 6. A regra da linha 26 exige todos os nós ligados 'respondida' ≥ moderada para marcar [x]: ou o §8 está desatualizado, ou as marcações estão erradas. No recorte, Q10, Q11 e Q12 aparecem como 'respondida' no cabeçalho e como 'parcial' no §8."
+  },
+  {
+   "entre": "§0 (linha 29, critério 3) × Q10",
+   "descricao": "A justificativa diz que o critério 3 não foi marcado só por causa da coorte de IA da Postel, mas o critério pede cada número da Postel confirmado ou corrigido e o próprio Q10 declara não verificáveis os números de out/2026 do manual (135 posts; 32%; 42%; mediana 248) — falha que a justificativa omite. E Q10 segue 'respondida'/'moderada' carregando uma coorte de confiança muito-baixa."
+  },
+  {
+   "entre": "Q9 (título) × §1 (ponto 3)",
+   "descricao": "Q9 chama o estudo da Flypost de 'estudo controlado' no título, enquanto a síntese diz que ele 'compara o criador consigo mesmo, não é experimento controlado'; o vocabulário do nó ('funcionaram', 'falharam') segue a mesma leitura causal, o que pode fazer a skill rotular o desenho como experimental."
+  },
+  {
+   "entre": "Q11 (pergunta) e §0 (critério 4) × Q11 (resposta)",
+   "descricao": "A pergunta e o critério falam dos 'Show HN de Supabase, Plausible e Excalidraw' e de 'Show HN reais', mas a resposta mostra que a Supabase foi enviada por terceiro e sem prefixo Show HN — não é um Show HN. Dos três casos, só o Plausible é Show HN do autor com tração; o Show HN do Excalidraw rendeu 30 pontos. A base efetiva do blueprint é menor do que o enquadramento sugere."
+  },
+  {
+   "entre": "§1 (nuances) × §1 (ponto 3) e Q9",
+   "descricao": "A síntese afirma que 'fornecedores divergem ... sobre o efeito de links e hashtags' e que 'em todos os casos a skill expõe as duas posições', mas o ponto 3 e Q9 apresentam apenas os números da Flypost (link −13%, 3–5 hashtags −8%, 1–2 hashtags 0%); a segunda posição não aparece no recorte."
+  },
+  {
+   "entre": "Q9 (lacunas) × §8",
+   "descricao": "A linha de lacunas de Q9 diz que as 11 lacunas residuais estão 'declaradas em §8', mas o §8 não tem entrada para Q9 (só para Q10, Q11 e Q12); as lacunas de Q9 não são auditáveis no documento."
+  },
+  {
+   "entre": "Q9 e Q11 (listas de lacunas) × conteúdo dos nós",
+   "descricao": "As listas de lacunas começam com itens que não são do nó: em Q11 a primeira lacuna é o trecho truncado da L042 ('é tema de Q6') e em Q9 é o orçamento de chamadas ao tavily.py esgotado; isso enfraquece a frase padrão 'não alteram a resposta', que não se sustenta item a item."
+  },
+  {
+   "entre": "§0, critério 4 marcado [x] ('Q11–Q15 ... sem afirmação central nao-verificavel') × respostas de Q13 e Q15",
+   "descricao": "A justificativa do [x] afirma ausência de afirmação central não-verificável, mas Q13 apoia o limiar central num tuíte 'que não foi recuperado' e Q15 admite que os valores da Anthropic são 'alegação do autor, sem confirmação em tabela oficial'. Ou essas afirmações não são centrais — e a justificativa deveria dizer quais exclui — ou o critério deveria ficar aberto, como manda a regra de marcação do próprio §0."
+  },
+  {
+   "entre": "Cabeçalho do dossiê ('resumos por nó anteriores às correções; valores vigentes em data/kb.json') × §1 e Q13–Q16",
+   "descricao": "Os números da §1 (Flypost, 35% AuthoredUp, 22–36×) e dos nós são apresentados sem indicar quais já foram corrigidos pela verificação adversarial; o aviso do cabeçalho transfere ao leitor um trabalho de reconciliação que a fatia não faz nem sinaliza por nó."
+  },
+  {
+   "entre": "§1 ('em todos os casos a skill expõe as duas posições') × Q16",
+   "descricao": "Para links no LinkedIn não há duas posições documentadas: a posição de Roth é de segunda mão (Flypost e Emily Groch) e o texto original não foi lido, como a própria lacuna declara; a §1 promete um equilíbrio que Q16 não entrega."
+  },
+  {
+   "entre": "Q14 — corpo ('em slides de 2014') × Q14 — lacuna ('c. 2014 é inferência')",
+   "descricao": "O corpo usa o ano como fato e a lacuna do mesmo nó diz que edição e ano não aparecem no texto lido e que 'c. 2014' foi inferido da bio; a mesma data aparece com dois estatutos dentro do nó."
+  },
+  {
+   "entre": "Rótulos 'Confiança: moderada' de Q13, Q15 e Q16 × evidência efetiva",
+   "descricao": "Q13 tem fonte única nível D e fonte primária perdida; Q15 tem estatística de fornecedor sem método e preços não confirmados; Q16 tem demo n=1, contagem hedged e política de links de segunda mão. Pela regra de fonte única de nível D = baixa, os três rótulos precisam de justificativa explícita ou de rebaixamento."
+  },
+  {
+   "entre": "Q17 (Threads) e os itens do kb th.topic-tag.regras-so-fonte-d e th.hashtags.stacking",
+   "descricao": "O mesmo pacote de regras do Threads aparece como fonte D no primeiro item e como oficial no segundo ('a doc da Meta ... só 1 Topic Tag por post', fonte developers.facebook.com). A fatia repete a versão 'só fonte D' e mantém a regra em baixa, quando a doc oficial citada pelo próprio kb sustenta ao menos '1 tag por post'; a classificação de fonte do mesmo fato é incompatível."
+  },
+  {
+   "entre": "Q19 e os pares de itens do kb: li.slop.detector-94 / li.slop.cpo-94pct-maio2026-nao-achado-q19a; ai.vendor.pangram-30pct-comments / ai.pangram.30pct-comentarios-q19a; ai.study.cmu-engagement-plus-5-6 / ai.cmu-linkedin.amostra-e-status-so-imprensa-q19a",
+   "descricao": "Três fatos centrais aparecem duas vezes no kb com status opostos: 94% em maio/2026 está 'oficial/moderada' num item e 'não encontrado/muito-baixa' no outro; 30% dos comentários da Pangram está 'moderada/confirmada' num e 'baixa/parcial (só imprensa)' no outro; o estudo CMU está 'moderada/confirmada' num e 'baixa/parcial (só imprensa)' no outro. A fatia adota sempre a versão favorável, sem reconciliar as duplicatas."
+  },
+  {
+   "entre": "§2 do dossiê (Q17, Q19 e Q19.1 com 'Estado: respondida') e §8 (Q17, Q19 e Q19.1 com 'parcial')",
+   "descricao": "Q17, Q19 e Q19.1 aparecem como 'respondida' na árvore e como 'parcial' nas limitações, sem definição de que 'respondida' admite lacuna parcial. A linha 32 do Brief marca [x] alegando Q19 e Q19.1 'respondida', mas o §8 os classifica como parciais; o [x] não é verificável pela fatia."
+  },
+  {
+   "entre": "Critério da linha 31 do Brief ('Hashtags por plataforma ... Q16, Q17') e a distribuição real da evidência",
+   "descricao": "O critério amarra hashtags a Q16+Q17 e ainda agrupa 'negrito Unicode/links no LinkedIn', mas o dado quantitativo de hashtags só existe para o LinkedIn em Q17; X, Threads, Bluesky, HN e Reddit estão em Q4, Q7, Q8, Q5.1 e Q6, e a maioria é regra prática, fonte D ou nenhuma (kb exp.hashtags.quantidade-otima-regra-pratica). O critério não pode ser fechado pelos nós que nomeia, e o item de links (Q16) o bloqueia por um motivo alheio."
+  },
+  {
+   "entre": "Critério da linha 32 do Brief (protocolo anti-IA marcado [x] com CMU/Stanford) e Q19.1/§8",
+   "descricao": "O critério exige separar causal de observacional nos estudos nomeados; Q19.1 declara que o paper CMU/Stanford não foi localizado e que os números vêm do Unite.AI, e um dos itens do kb classifica o estudo como baixa/parcial. Marcar [x] com essa base contradiz a exigência do Brief de cada número rastreado à fonte original."
+  }
+ ],
+ "veredito_por_fatia": [
+  "f01: A fatia Q1–Q4 tem base verificável, mas a síntese §1 ficou atrás das correções da base (Jurka primário, código do X sem filtro de URL, limites Premium) e ainda trata como resolvidas questões que o Brief mantém abertas (expectativas por canal/conta pequena, canais BR, rastreabilidade de cada número); sem essas correções o dossiê não deve ser dado como concluído.",
+  "f02: Fatia forte onde há documentação oficial (limites de Threads, Bluesky e HN), mas ainda não liberável: Q6 deixa três dos cinco subreddits sem regra e a ordenação padrão do post novo em aberto, Q5.2 converte correlação de horário em «desempate» operacional e a §1 dá dois números e duas fontes para o efeito em estrelas — resolva as três lacunas de prioridade alta e as duas inconsistências de rastreio antes de a skill consumir estes nós.",
+  "f03: A fatia é honesta nas ressalvas, mas não fecha o Brief: Q10 fica sem taxa-base e sem a edição de out/2026, Q11 não responde à metade do Trending nem usa a taxa-base de 2 pontos, Q12 não mostra a pirâmide invertida nem as fontes de post-mortem blameless, e o estado 'respondida' de Q10–Q12 contradiz o §8 ('parcial') — veredito: continuar, fechando essas lacunas antes de os números virarem regra da skill.",
+  "f04: A fatia é honesta sobre as próprias fraquezas, mas marca [x] o critério dos seis blueprints com fonte única de nível D e números de fornecedor sem método (Q13, Q15) e deixa Q16 contestada sem a fonte primária, de modo que os dois critérios do Brief ligados a estes nós não têm resposta confiável.",
+  "f05: Veredito: continuar — o documento é sólido onde há fonte primária, mas hashtags e protocolo anti-IA se apoiam em reações de fornecedor único, CMU/Stanford sem paper, CBS via release e listas sem validade preditiva, com estados 'respondida' vs 'parcial' e duplicatas no kb; corrigir Q17, Q19 e Q20 e não fechar as linhas 31 a 33."
+ ],
+ "resumo": {
+  "lacunas_alta": 23,
+  "lacunas_media": 28,
+  "lacunas_baixa": 6,
+  "frageis": 54,
+  "inconsistencias": 31
+ }
+}
