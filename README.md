@@ -171,14 +171,14 @@ A skill nasceu de um manual técnico de construção de posts para devs (2026). 
 injeção de prompts, auditoria de lacunas e revisão adversarial) e guardou só o que se sustenta.
 
 - Os números abaixo saem de `python scripts/ad.py kb stats` (e `tests/test_readme_counts.py` falha se este texto divergir dos dados).
-- **1.305 itens** verificados em `data/kb.json`, ligados a **704 fontes** (262 de nível A: documentação oficial,
-  código aberto e artigos revistos; 630 foram lidas por trechos e 74 na íntegra).
+- **1.337 itens** verificados em `data/kb.json`, ligados a **730 fontes** (278 de nível A: documentação oficial,
+  código aberto e artigos revistos; 641 foram lidas por trechos e 89 na íntegra).
 - **Cobertura total do manual de origem:** cada uma das 106 unidades substantivas e os 5 gráficos têm item na base
   (`data/coverage.json`; o `check_skill.py` falha se alguma ficar sem cobertura).
 - **Verificação adversarial independente:** 184 afirmações centrais (limites, políticas, correções, canais, expectativas,
   conformidade) foram relidas na fonte primária por 3 ou mais verificadores cada: 495 confirmações, 77 parciais e 3 refutações,
   todas corrigidas na base (ex.: existe um Show HN do Excalidraw; o Bluesky aceita até 10 imagens por post desde jun/2026).
-- **A pesquisa corrigiu o manual:** 46 afirmações corrigidas, 9 refutadas, 337 parcialmente confirmadas e 178 que **não
+- **A pesquisa corrigiu o manual:** 46 afirmações corrigidas, 9 refutadas, 337 parcialmente confirmadas e 182 que **não
   foi possível verificar** (marcadas como tal). Veja `python scripts/ad.py kb corrections`. Exemplos:
   - o **360Brew** é um modelo de pesquisa de jan/2025 (base Mixtral 8x22), não o feed de 2026, e o VP de Engenharia do
     LinkedIn respondeu em 14/04/2026 que ele não é usado no ranking (foi um teste encerrado);
