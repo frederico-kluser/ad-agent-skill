@@ -36863,7 +36863,7 @@
    "value": "",
    "type": "oficial",
    "confidence": "moderada",
-   "caveat": "Páginas lidas por trechos (a da OpenAI sem data de publicação visível). Não testado se OpenRouter/provedores preservam C2PA/SynthID na imagem devolvida. Verificação adversarial (rodada 2): parcial — All generated images include a SynthID watermark. Valor corre",
+   "caveat": "Páginas lidas por trechos (OpenAI sem data visível; a do Gemini só renderiza via JS em 03/12/2026). Não testado se OpenRouter/provedores preservam C2PA/SynthID.",
    "sources": [
     "help-openai-com-en-articles-8912793-c2pa-in-chatgpt-images",
     "ai-google-dev-gemini-api-docs-image-generation",
@@ -38998,11 +38998,11 @@
    "topic": "compliance",
    "platform": "all",
    "title": "CONAR: conteúdo de influenciador ou afiliado deve ser ostensivo e distinguível",
-   "claim": "Segundo a página “Códigos” do CONAR, a natureza publicitária de conteúdo divulgado por terceiro (influenciador, afiliado, “embaixador”, parceiro ou congêneres) “deverá ser ostensiva e distinguível do conteúdo editorial circundante”, seguindo o Guia de influenciadores.",
+   "claim": "No Anexo X (apostas) do Código CONAR, a natureza publicitária de conteúdo divulgado por terceiro (influenciador, afiliado, “embaixador”, parceiro) “deverá ser ostensiva e distinguível do conteúdo editorial circundante”; para a publicidade em geral, o art. 28 exige que o anúncio seja claramente distinguido.",
    "value": "ostensivo e distinguível do conteúdo editorial",
    "type": "oficial",
    "confidence": "alta",
-   "caveat": "Autorregulamentação; página do CONAR lida por trechos em 03/12/2026. Não é aconselhamento jurídico. Verificação adversarial (rodada 2): parcial — A natureza publicitária de conteúdo divulgado por um terceiro (influenciador, afiliado, “e Valor correto apontado:",
+   "caveat": "Autorregulamentação. O trecho citado está no Anexo X (Apostas), item 2; a regra geral é o art. 28. Página lida em 03/12/2026. Não é aconselhamento jurídico.",
    "sources": [
     "conar-org-br-codigos"
    ],
@@ -39585,7 +39585,7 @@
    "value": "LGPD art. 10, §3º e art. 7º, §7º — lei em vigor",
    "type": "oficial",
    "confidence": "moderada",
-   "caveat": "Não lidos: art. 7º IX e o caput do art. 10. A orientação da ANPD sobre marketing direto e e-mail frio a devs, mesmo com dados públicos (GitHub/LinkedIn), segue sem fonte. Não é aconselhamento jurídico. Verificação adversarial (rodada 2): parcial — § 3º A autor",
+   "caveat": "Arts. 7º IX e 10 lidos em 03/12/2026; falta fonte para a orientação da ANPD sobre marketing direto a devs com dados públicos. Não é aconselhamento jurídico.",
    "sources": [
     "planalto-gov-br-ccivil-03-ato2015-2018-2018-lei-l13709-htm"
    ],
@@ -39679,11 +39679,11 @@
    "topic": "compliance",
    "platform": "all",
    "title": "Código Civil art. 20: uso comercial da imagem de alguém exige autorização",
-   "claim": "Código Civil, art. 20: salvo autorização, a publicação, exposição ou utilização da imagem de uma pessoa pode ser proibida a seu requerimento, sem prejuízo de indenização, se atingir honra, boa fama ou respeitabilidade ou se se destinar a fins comerciais. Em campanha, obtenha autorização (de preferência documentada).",
+   "claim": "Código Civil, art. 20: salvo autorização, ou se necessárias à administração da justiça ou à ordem pública, a publicação, exposição ou uso da imagem pode ser proibida a requerimento, sem prejuízo de indenização, se atingir honra, boa fama ou respeitabilidade ou visar a fins comerciais. Em campanha, peça autorização.",
    "value": "CC art. 20 — lei em vigor",
    "type": "oficial",
    "confidence": "alta",
-   "caveat": "A recomendação de autorização documentada é da skill. Súmula 403 do STJ e ADI 4815 (STF) não foram verificadas. Texto compilado do Planalto. Não é aconselhamento jurídico.",
+   "caveat": "A recomendação de autorização é da skill. Súmula 403 do STJ e ADI 4815 (STF) não foram verificadas. Texto compilado do Planalto. Não é aconselhamento jurídico.",
    "sources": [
     "planalto-gov-br-ccivil-03-leis-2002-l10406compilada-htm"
    ],
@@ -39771,8 +39771,8 @@
    "id": "cmp.linkedin.slop-button-30-07-2026",
    "topic": "ai-writing",
    "platform": "linkedin",
-   "title": "LinkedIn lançou o botão 'Seems like AI slop' em 30/07/2026, não em agosto",
-   "claim": "O LinkedIn anunciou na quinta-feira 30/07/2026 o botão 'Seems like AI slop' (TechCrunch, 30/07/2026, citando o CPO Hari Srinivasan). É sinal de feedback no menu de três pontos, não denúncia formal; a página da Originality.AI (atualizada em jul/2026) diz 'rolling out', sem data.",
+   "title": "LinkedIn anunciou o botão 'Seems like AI slop' em 30/07/2026",
+   "claim": "O LinkedIn anunciou na quinta-feira 30/07/2026 o botão 'Seems like AI slop' (TechCrunch, 30/07/2026, citando o CPO Hari Srinivasan). É sinal de feedback no menu de três pontos, não denúncia formal; o Pressroom do LinkedIn diz que o recurso foi liberado em agosto, sem data exata.",
    "value": "30/07/2026 (anúncio); rollout gradual sem data",
    "type": "oficial",
    "confidence": "moderada",
@@ -40278,11 +40278,11 @@
    "topic": "compliance",
    "platform": "all",
    "title": "Código de Prática de rotulagem de IA (UE): voluntário; data final não verificada",
-   "claim": "O Código de Prática sobre marcação e rotulagem de conteúdo gerado por IA é uma ferramenta voluntária, com ícones para divulgar a natureza artificial de imagens, áudio e texto. A data de publicação final e o desenho dos ícones não foram verificados (a FLI, em 14/05/2026, previa finalização em junho/2026).",
+   "claim": "O Código de Prática sobre marcação e rotulagem de conteúdo gerado por IA é uma ferramenta voluntária; a data de publicação final e o desenho dos rótulos não foram verificados (a FLI, em 14/05/2026, previa finalização em junho/2026).",
    "value": "voluntário; data final não verificada",
    "type": "oficial",
    "confidence": "moderada",
-   "caveat": "A Comissão usa dois nomes: “Marking and Labelling of AI-generated Content” (página do AI Act) e “Transparency of AI-generated Content” (Guidelines). Não é aconselhamento jurídico. Verificação adversarial (rodada 2): parcial — Adherence to the code of practice ",
+   "caveat": "Página da Comissão (03/12/2026) chama de “Code of Practice on Transparency of AI-generated content”; data final e desenho dos rótulos não verificados. Não é aconselhamento jurídico.",
    "sources": [
     "digital-strategy-ec-europa-eu-en-policies-regulatory-framework-ai",
     "artificialintelligenceact-eu-transparency-rules-article-50",
@@ -40317,7 +40317,7 @@
    "value": "sem retroatividade; open source não isento",
    "type": "oficial",
    "confidence": "moderada",
-   "caveat": "A parte de open source vem da FLI (nível C), não da Comissão. Não é aconselhamento jurídico. Verificação adversarial (rodada 2): parcial — Content generated prior to 2 August 2026 does not need to be labelled retroactively. Nonet Valor correto apontado: Confir",
+   "caveat": "A parte de open source vem da FLI (nível C), confirmada em 03/12/2026; a retroatividade consta na FAQ da Comissão. Não é aconselhamento jurídico.",
    "sources": [
     "digital-strategy-ec-europa-eu-en-faqs-transparency-obligations-under-article-50-",
     "artificialintelligenceact-eu-transparency-rules-article-50"
@@ -40799,8 +40799,8 @@
    "topic": "compliance",
    "platform": "all",
    "title": "ANPD: banner de cookies precisa de recusa real e sem pré-seleção",
-   "claim": "Guia da ANPD: o consentimento para cookies deve ser livre, informado e inequívoco; o banner deve permitir aceitar ou recusar por categoria, sem opções pré-selecionadas nem consentimento tácito, e a revogação deve ser tão fácil quanto o aceite. Orientação oficial.",
-   "value": "banner: aceite/recusa por categoria; revogação fácil",
+   "claim": "Guia da ANPD: o consentimento para cookies deve ser livre, informado e inequívoco; o banner deve permitir aceitar ou recusar por categoria, sem opções pré-selecionadas nem consentimento tácito, e a revogação deve ser simples, gratuita e similar ao aceite. Orientação oficial.",
+   "value": "banner: aceite/recusa por categoria; revogação simples",
    "type": "oficial",
    "confidence": "alta",
    "caveat": "Trecho: “não é recomendável a utilização de banners de cookies com opções de autorização pré-selecionadas ou a adoção de mecanismos de consentimento tácito” (ANPD) (acesso 03/12/2026). Não é aconselhamento jurídico.",
@@ -40965,11 +40965,11 @@
    "topic": "compliance",
    "platform": "all",
    "title": "X: automação só pelas interfaces publicadas (API oficial)",
-   "claim": "Termos de Serviço do X: é proibido acessar ou buscar o serviço por qualquer meio automatizado que não as interfaces publicadas pelo X, salvo autorização em contrato à parte; crawling ou scraping sem consentimento escrito é proibido. A página “Automation rules” da Ajuda não pôde ser lida.",
+   "claim": "Termos de Serviço do X: é proibido acessar o serviço por qualquer meio que não as interfaces publicadas, salvo autorização em contrato à parte; crawling ou scraping sem consentimento escrito é proibido. A página “Automation rules” da Ajuda não pôde ser lida.",
    "value": "automação fora da API publicada: proibida",
    "type": "oficial",
    "confidence": "moderada",
-   "caveat": "Trecho: “access or search or attempt to access or search the Services by any means (automated or otherwise) other than through our currently available, published interfaces” (X ToS) (acesso 03/12/2026). Não é aconselhamento jurídico.",
+   "caveat": "Trecho: “you cannot scrape the Services without X’s express written permission” (X ToS; acesso só pelas interfaces publicadas) (acesso 03/12/2026). Não é aconselhamento jurídico.",
    "sources": [
     "x-com-en-tos"
    ],
