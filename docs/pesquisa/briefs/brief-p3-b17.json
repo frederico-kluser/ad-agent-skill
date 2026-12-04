@@ -1,0 +1,130 @@
+{
+ "pass": 3,
+ "batch": 17,
+ "total": 10,
+ "sources": [
+  "aclanthology-org-2026-emnlp-main-1725-pdf",
+  "bsky-app-profile-bsky-app-post-3mni6hmaff22u",
+  "business-reddit-com-advertise-ad-types-image-ads",
+  "camara-leg-br-proposicoesweb-fichadetramitacao-idproposicao-2487262",
+  "dicio-com-br-outrossim",
+  "linkedin-com-posts-timjurka-the-linkedin-feed-is-where-professionals-activity-74",
+  "originality-ai-blog-linkedin-ai-study-engagement",
+  "support-reddithelp-com-hc-en-us-articles-19695706914196-what-filters-and-sorts-a"
+ ],
+ "items": [
+  {
+   "id": "rd.rank.hot-na-busca-inclui-comentarios",
+   "claim": "Na busca, a Central de Ajuda (índice de 27/03/2026) define o sort Hot como o que prioriza posts que receberam upvotes, comentários etc. recentemente — mais amplo que a fórmula aberta, que não usa comentários.",
+   "value": "Hot (busca): upvotes, comentários, recência",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "support-reddithelp-com-hc-en-us-articles-19695706914196-what-filters-and-sorts-a",
+   "fonte_titulo": "What filters and sorts are available? – Reddit Help (sorts de busca; índice de 27/03/2026)",
+   "nivel": "A",
+   "url": "https://support.reddithelp.com/hc/en-us/articles/19695706914196-What-filters-and-sorts-are-available"
+  },
+  {
+   "id": "lex.pt.ademais-outrossim-formal-br",
+   "claim": "'Ademais' e 'outrossim' (≈ 'além disso') têm uso atestado no registro formal brasileiro (Wikcionário cita O Estado de S. Paulo, 31/08/2008; Dicio os registra como sinônimos); textos formais diferem pouco entre PT-BR e PT-PT. Nenhuma fonte lida os lista como marca de IA.",
+   "value": [
+    "ademais",
+    "outrossim"
+   ],
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "dicio-com-br-outrossim",
+   "fonte_titulo": "Outrossim - Dicio, Dicionário Online de Português",
+   "nivel": "C",
+   "url": "https://www.dicio.com.br/outrossim"
+  },
+  {
+   "id": "li.feed.explicador-oficial-mai2026-q01a",
+   "claim": "Explicador oficial de Tim Jurka (~mai/2026): o Feed usa recuperação por LLM e generative recommenders e aprende com engajamento de longo prazo (o que o membro lê a fundo, reabre, engaja ou ignora de forma consistente), inclusive trazendo conteúdo de fora da rede imediata.",
+   "value": "data estimada: ~mai/2026",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "linkedin-com-posts-timjurka-the-linkedin-feed-is-where-professionals-activity-74",
+   "fonte_titulo": "LinkedIn Feed Updates for More Relevant Content",
+   "nivel": "A",
+   "url": "https://www.linkedin.com/posts/timjurka_the-linkedin-feed-is-where-professionals-activity-7457822308880134144-iYXb"
+  },
+  {
+   "id": "cmp.pl2338.status-camara-2026-12",
+   "claim": "PL 2338/2023 (marco legal da IA; origem no Senado): na ficha da Câmara lida em 03/12/2026 a situação é “Aguardando Parecer do(a) Relator(a)” na Comissão Especial. Continua projeto, não é lei. Tramita em regime de prioridade, com comissão especial de 34 titulares (Agência Câmara, 10/06/2025).",
+   "value": "proposta — Aguardando Parecer do(a) Relator(a) (03/12/2026)",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "camara-leg-br-proposicoesweb-fichadetramitacao-idproposicao-2487262",
+   "fonte_titulo": "PL 2338/2023 - ficha de tramitação",
+   "nivel": "A",
+   "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2487262"
+  },
+  {
+   "id": "style.burst.stylometric-14-features-2026",
+   "claim": "Em 14 features estilométricas (EMNLP 2026), as mais estáveis para separar IA de humano são diversidade lexical, entropia e burstiness (dispersão de frequência de palavras), todas com coeficiente positivo: IA tem burstiness MAIS alta, efeito pequeno. Tamanho médio de frase: d de Cohen de −0,19 a 0,57 conforme o domínio.",
+   "value": "burstiness d por domínio: 0,29; 0,08; 0,25; −0,17; 0,03; tamanho médio de frase d: −0,19 a 0,57",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "aclanthology-org-2026-emnlp-main-1725-pdf",
+   "fonte_titulo": "AI Writers Have a Consistent Stylometric Footprint, but AI Editors Do ... (título truncado na busca)",
+   "nivel": "A",
+   "url": "https://aclanthology.org/2026.emnlp-main.1725.pdf"
+  },
+  {
+   "id": "paid.reddit.image-file-size-3mb-vs-20mb",
+   "claim": "Tamanho máximo de arquivo em anúncio de imagem do Reddit: 3 MB segundo o Learning Hub (27/01/2026), mas a página oficial Image Ads lista JPEG/PNG de até 20 MB (1:1 ou 16:9, 1200×628 px ou mais). Orientar até 3 MB, o valor mais restritivo.",
+   "value": "3 MB (Learning Hub) x 20 MB (Image Ads)",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "business-reddit-com-advertise-ad-types-image-ads",
+   "fonte_titulo": "Image Ads | Reddit for Business",
+   "nivel": "A",
+   "url": "https://www.business.reddit.com/advertise/ad-types/image-ads"
+  },
+  {
+   "id": "ai.originality.81pct-jul2026-q19a",
+   "claim": "Originality.AI (atualização de jul/2026): 4.061 de 5.000 posts públicos do LinkedIn (≥100 palavras, 9 tópicos, limiar de 15% de 'AI Allowance') eram 'Likely AI': 81,2%, contra pouco mais da metade no fim de 2024. Estudo observacional.",
+   "value": "4.061/5.000 = 81,2% Likely AI (jul/2026)",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "originality-ai-blog-linkedin-ai-study-engagement",
+   "fonte_titulo": "LinkedIn AI Content Study: 81% of Long-Form Posts Are Likely AI - 'Seems Like AI Slop' Feature Rolling Out (30/07/2026; mesma página em /blog/ai-content-published-linkedin)",
+   "nivel": "B",
+   "url": "https://originality.ai/blog/linkedin-ai-study-engagement"
+  },
+  {
+   "id": "li.slop.button-launch",
+   "claim": "A opção 'Seems like AI slop' (sinal de feedback no menu de três pontos; não é denúncia formal nem remoção automática) começou a ser liberada em 30/jul/2026 (Gadget Review, Originality.AI); a Pressroom diz 'em agosto'. O LinkedIn não disse se está disponível globalmente.",
+   "value": "30/jul/2026",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "originality-ai-blog-linkedin-ai-study-engagement",
+   "fonte_titulo": "LinkedIn AI Content Study: 81% of Long-Form Posts Are Likely AI - 'Seems Like AI Slop' Feature Rolling Out (30/07/2026; mesma página em /blog/ai-content-published-linkedin)",
+   "nivel": "B",
+   "url": "https://originality.ai/blog/linkedin-ai-study-engagement"
+  },
+  {
+   "id": "li.slop.opcao-denunciar-jun-jul2026-q19a",
+   "claim": "A opção 'Seems like AI slop' existe: fica no menu de três pontos de posts e anúncios, ao lado de 'Not interested' e 'Report post/ad', em rollout já em jun–jul/2026. 'Agosto de 2026' e 'primeira grande rede' não foram confirmados. O LinkedIn diz reduzir a distribuição de conteúdo genérico e repetitivo que parece IA.",
+   "value": "rollout jun–jul/2026",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "originality-ai-blog-linkedin-ai-study-engagement",
+   "fonte_titulo": "LinkedIn AI Content Study: 81% of Long-Form Posts Are Likely AI - 'Seems Like AI Slop' Feature Rolling Out (30/07/2026; mesma página em /blog/ai-content-published-linkedin)",
+   "nivel": "B",
+   "url": "https://originality.ai/blog/linkedin-ai-study-engagement"
+  },
+  {
+   "id": "bsky.limits.volatility-2026",
+   "claim": "Limites do Bluesky mudaram em 2026: imagem 1→2 MB e 4000x4000 (22/04), galeria anunciada (02/06), vídeo 100→300 MB (04/06) e 10 min (25/08). Há proposta comunitária (#5171) para 2.000 graphemes, mas em 07/04/2026 o time reafirmou o limite de 300.",
+   "value": "revisar a cada release",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "bsky-app-profile-bsky-app-post-3mni6hmaff22u",
+   "fonte_titulo": "Post da conta oficial @bsky.app (04/06/2026): limite de upload de vídeo de 100MB para 300MB",
+   "nivel": "A",
+   "url": "https://bsky.app/profile/bsky.app/post/3mni6hmaff22u"
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "pass": 1,
+ "batch": 25,
+ "total": 5,
+ "sources": [
+  "linkedin-com-pulse-linkedin-adopts-c2pa-standard-patrick-corrigan-kwldf",
+  "reddit-com-r-brdev-comments-1k9wap7-modera-c3-a7-c3-a3o-sobre-o-uso-da-tag-proje",
+  "tryordinal-com-blog-twitter-x-engagement-data-study",
+  "unite-ai-why-ai-slop-beats-humans-for-engagement-on-linkedin"
+ ],
+ "items": [
+  {
+   "id": "med.ordinal.x-method",
+   "claim": "Ordinal (X): taxa = (curtidas+respostas+reposts+citações) ÷ impressões × 100, sem cliques em perfil ou link; incluí-los pode inflar o número em mais de 50%. Nas mesmas contas e janela, a escolha da fórmula gerou espalhamento de 4,7×.",
+   "value": "4,7× de espalhamento só pela fórmula",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "tryordinal-com-blog-twitter-x-engagement-data-study",
+   "fonte_titulo": "Twitter/X Engagement Data Study: What the Numbers Show",
+   "nivel": "C",
+   "url": "https://www.tryordinal.com/blog/twitter-x-engagement-data-study"
+  },
+  {
+   "id": "ai.study.cmu-confounders",
+   "claim": "Os pesquisadores atribuem a maior parte do engajamento extra a posts mais longos e a menos links externos; posts assistidos por IA também traziam mais pedidos explícitos para comentar, compartilhar e seguir. O unite.ai ressalva que o estudo não descarta que bots, e não humanos, gerem o engajamento extra.",
+   "value": "mais longos; menos links; mais CTAs",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "unite-ai-why-ai-slop-beats-humans-for-engagement-on-linkedin",
+   "fonte_titulo": "Why AI slop beats humans for engagement on LinkedIn (resumo do estudo liderado pela Carnegie Mellon)",
+   "nivel": "C",
+   "url": "https://www.unite.ai/why-ai-slop-beats-humans-for-engagement-on-linkedin/"
+  },
+  {
+   "id": "ai.study.cmu-engagement-plus-5-6",
+   "claim": "Segundo o unite.ai, o estudo usou o EditLens (open-weight) em 995.629 posts públicos do LinkedIn de 420.288 autores; entre 44.936 autores acompanhados, quem aumentou o uso de IA teve 5,6% mais engajamento por post, postou 10,7% mais e escreveu posts 6,8% mais longos.",
+   "value": "+5,6% por post (44.936 autores)",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "unite-ai-why-ai-slop-beats-humans-for-engagement-on-linkedin",
+   "fonte_titulo": "Why AI slop beats humans for engagement on LinkedIn (resumo do estudo liderado pela Carnegie Mellon)",
+   "nivel": "C",
+   "url": "https://www.unite.ai/why-ai-slop-beats-humans-for-engagement-on-linkedin/"
+  },
+  {
+   "id": "ai.linkedin.cr-label-c2pa",
+   "claim": "O LinkedIn exibe o ícone 'Cr' (Content Credentials) em imagens e vídeos que contêm metadados C2PA; ao clicar, o usuário rastreia a origem, a fonte e o histórico da mídia, inclusive se uma ferramenta de IA foi usada e quem criou ou modificou o conteúdo.",
+   "value": "ícone CR = metadados C2PA",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "linkedin-com-pulse-linkedin-adopts-c2pa-standard-patrick-corrigan-kwldf",
+   "fonte_titulo": "LinkedIn Adopts C2PA Standard",
+   "nivel": "D",
+   "url": "https://www.linkedin.com/pulse/linkedin-adopts-c2pa-standard-patrick-corrigan-kwldf"
+  },
+  {
+   "id": "ch.r-brdev",
+   "claim": "Comunicados de moderação do r/brdev: é permitido compartilhar projetos pessoais, mas não divulgar produto; a TAG Projetos não é para divulgar portfólios, produtos próprios, landing pages nem qualquer forma de marketing pessoal.",
+   "value": "projeto pessoal: pode; divulgar produto: não",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "reddit-com-r-brdev-comments-1k9wap7-modera-c3-a7-c3-a3o-sobre-o-uso-da-tag-proje",
+   "fonte_titulo": "[Moderação] Sobre o uso da TAG Projetos : r/brdev",
+   "nivel": "D",
+   "url": "https://www.reddit.com/r/brdev/comments/1k9wap7/modera%C3%A7%C3%A3o_sobre_o_uso_da_tag_projetos"
+  }
+ ]
+}

@@ -1,0 +1,213 @@
+{
+  "fatia": "f01",
+  "nos": ["Q1", "Q2", "Q3", "Q4"],
+  "lacunas": [
+    {
+      "pergunta": "Qual é o limite de caracteres do X por camada de conta e por superfície (280 na conta gratuita; 25.000 no desktop Premium; 4.000 no iOS/Android Premium), com a unidade de contagem (peso) e a data de verificação — e como o linter deve checar cada caso sem tratar 4.000 como limite da conta gratuita?",
+      "origem": "Q4",
+      "prioridade": "alta",
+      "pai": "Q4",
+      "porque": "Q4 junta 280, 4.000 e 25.000 sem dizer que 4.000 é o limite móvel do Premium; a base vigente (x.limit.premium-long, moderada) registra 25.000 no desktop e 4.000 em iOS/Android na mesma página, e x.limit.weighted-count (alta) fixa a contagem por peso. Do jeito que está, o leitor ou o linter pode aplicar 4.000 à conta gratuita ou ignorar o peso.",
+      "acao_sugerida_para_a_skill": "Expor a matriz por camada/superfície com fonte e data; no linter, contar por peso (x.limit.weighted-count) e avisar 'acima do limite da sua camada' em vez de um número único; citar a página oficial e a data no texto de ajuda."
+    },
+    {
+      "pergunta": "Qual é a posição vigente sobre penalidade de links no X — o código publicado não mostra filtro de URL (OpenLink 0,2; Click 0,274; ShareViaCopyLink 20,0), mas isso não prova ausência de supressão aprendida — e como a skill deve formular sem repetir o '0%' das contas gratuitas como prova de penalidade?",
+      "origem": "Q4",
+      "prioridade": "alta",
+      "pai": "Q4",
+      "porque": "Q4 ainda diz 'sem changelog nem código verificado', mas a base tem x.links.code-no-url-filter-q16 (alta), lido em 02–03/12/2026; e x.exp.buffer-baseline (moderada) mostra que o engajamento mediano de contas gratuitas já é 0%, logo o '0% em posts com link' não separa link de linha de base. O contraste útil é intra-camada: Premium ~0,28% com link vs ~0,49% geral.",
+      "acao_sugerida_para_a_skill": "Reescrever: 'o código publicado não tem filtro de URL; o modelo treinado e a produção podem suprimir; não há teste causal'. Usar a comparação intra-camada e o OpenTweet (n=60; 27 de 60 piores), sem prometer que mover o link resolve."
+    },
+    {
+      "pergunta": "Quais faixas honestas de expectativa por canal (impressões, engajamento, cliques, seguidores/estrelas) para uma conta pequena brasileira, com base, n e data — e o que a skill deve responder quando não há faixa publicada?",
+      "origem": "brief",
+      "prioridade": "alta",
+      "pai": "Q30",
+      "porque": "O Brief pede 'saber o que esperar de cada campanha' e o critério 10 segue NÃO marcado. §1 só dá HN (mediana 2 pontos; 61,6% sem comentário) e, no X, medianas de Premium/free; não há faixa para LinkedIn, Threads, Bluesky e Reddit, e a amostra é de contas com histórico (AuthoredUp ≥1 impressão; Flypost piso 1.000 seguidores; Buffer 200 mil contas), não do dev/fundador pequeno.",
+      "acao_sugerida_para_a_skill": "Publicar tabela por canal com faixa, base, n, data e confiança; onde não houver, responder 'não há base pública' e oferecer medição no próprio perfil (UTM, insights do autor); nunca converter alcance em cliente nem '10× com Premium' em promessa."
+    },
+    {
+      "pergunta": "Todo número de fornecedor em §1/Q1/Q2/Q4 (Flypost, AuthoredUp, Buffer, Postel) vem de base anglófona e/ou B2B, sem recorte Brasil, PT-BR ou audiência dev; como a skill deve rotular e limitar esse uso?",
+      "origem": "brief",
+      "prioridade": "media",
+      "pai": "Q1",
+      "porque": "A rodada 5 (L7) concluiu que nenhum dos seis fornecedores publica recorte por Brasil, PT-BR ou dev; a Flypost declara 'English-speaking B2B creators' com piso de 1.000 seguidores, a Postel lê posts originais em inglês e a Buffer não declara idioma/país. data/benchmarks.json já carrega basis_scope 'base global/anglófona; não validada para PT-BR', mas §1 e os nós apresentam os números sem esse rótulo — e o público do Brief é brasileiro.",
+      "acao_sugerida_para_a_skill": "Fazer o basis_scope viajar junto de todo número de fornecedor na resposta da skill; proibir generalizações 'no Brasil é assim'; dizer que não há taxa PT-BR publicada e que os números descrevem criadores anglófonos com histórico."
+    },
+    {
+      "pergunta": "O critério 9 do Brief (matriz de canais BR) continua NÃO marcado com Q29/Q29.3 'parcial/baixa', mas a rodada 5 trouxe FAQ do TabNews (alta), anúncio de moderação do r/brdev de 24/03/2026 (moderada) e a regra do 'pitch disfarçado' (moderada); o critério pode ser reavaliado e o residual explicitado?",
+      "origem": "brief",
+      "prioridade": "alta",
+      "pai": "Q29",
+      "porque": "A justificativa do Brief ('r/brdev só por arquivo e comunicados; textos ilegíveis') ficou desatualizada: a base tem ch.tabnews.faq-commercial-ban (alta), ch.r-brdev.launch-ban-2026-q29c (moderada) e ch.tabnews.pitch-disfarcado-q29c (moderada). Sem atualizar, o critério fica permanentemente 'parcial' e a skill ignora o que já foi verificado.",
+      "acao_sugerida_para_a_skill": "Atualizar Q29/Q29.3 e o critério 9 com os itens vigentes; manter como residual só o que falta (texto vivo das regras, inscritos atuais, comportamento de LinkedIn/X/Threads/Bluesky BR); citar data e sanção."
+    },
+    {
+      "pergunta": "Como distinguir projeto pessoal/técnico (permitido no r/brdev, com [OC] e TAG Projetos) de lançamento de produto (proibido) sem ensinar a reenquadrar o lançamento como 'pergunta técnica' — e o que fazer no TabNews com o rótulo 'Pitch'?",
+      "origem": "Q29",
+      "prioridade": "alta",
+      "pai": "Q29.3",
+      "porque": "§1 diz que 'o r/brdev só aceita projeto para discussão técnica, não para divulgar produto' (baixa; regra lida por trecho), o que pode ser lido como receita para disfarçar. A rodada 5 (L8) mostra que a moderação nomeia exatamente 'me deem feedback no meu SaaS' e 'autopromoção disfarçada' e remove sem aviso; no TabNews, apresentar pitch como pergunta contorna a regra. A base tem ch.r-brdev.framing-technical-inference-q29c (baixa) que, isolada, sugere o reenquadramento.",
+      "acao_sugerida_para_a_skill": "Regra de canal: só sugerir r/brdev/TabNews quando houver projeto pessoal, aberto, não comercial e com conteúdo técnico real; nunca escrever 'poste como pergunta para não parecer lançamento'; no TabNews, exigir 'Pitch' no título quando o objetivo é atenção."
+    },
+    {
+      "pergunta": "Onde está, para cada número da síntese §1, o par (id do kb, fonte, tipo de dado, verified_on)? O Brief exige 'cada número rastreado até a fonte original, com data e tipo de dado', mas §1 só dá confiança e [S#].",
+      "origem": "brief",
+      "prioridade": "alta",
+      "pai": "Q1",
+      "porque": "Sem o par, o leitor não audita e a própria status line avisa que os resumos por nó são anteriores às correções e que os valores vigentes estão no kb — o que já produziu duas divergências concretas (Jurka e código do X). A síntese também omite basis_scope e n em vários números.",
+      "acao_sugerida_para_a_skill": "Gerar §1 a partir do kb: cada número com id, tipo, confiança, verified_on e basis_scope; teste que falhe se um número de §1 não tiver id; atualizar os nós que divergirem do kb (kb vence)."
+    },
+    {
+      "pergunta": "Qual é o escopo literal da regra de IA do Hacker News (submissões: 'generated text' + 'don't automate posting'; comentários: 'generated or AI-edited text'; título/Show HN sem regra específica), e como a skill deve aplicá-la a um Show HN e a comentários?",
+      "origem": "Q5",
+      "prioridade": "media",
+      "pai": "Q5",
+      "porque": "§1 resume como 'proíbe texto gerado ou editado por IA', o que ultrapassa a regra de submissões (que fala só em 'generated text') e não menciona a proibição de automação; hn.ai.generated-text (alta) separa as duas seções. O usuário pode supercomply (não editar com IA um post) ou ignorar a proibição de automação.",
+      "acao_sugerida_para_a_skill": "Citar as duas frases por seção, com data de acesso; na skill, mensagem específica por superfície (post, comentário, Show HN) e nunca prometer que 'passa'."
+    },
+    {
+      "pergunta": "O '+27%/+24%' da AuthoredUp pode ser apresentado como meta de comprimento? A base diz que o efeito é pequeno e confundido (posts longos levam mais imagem e vêm de contas maiores) e que 1.300–2.500 é 'faixa de conforto, não meta'.",
+      "origem": "Q2",
+      "prioridade": "media",
+      "pai": "Q2",
+      "porque": "Q2 apresenta +27%/+24% com precisão, mas não repete o confundidor nem a conclusão de li.length.comfort-band-not-target (moderada); §1 não usa o número. O risco é a skill prometer alcance por tamanho e o usuário escrever 2.500 caracteres achando que é a causa.",
+      "acao_sugerida_para_a_skill": "Juntar a ressalva ao número: observacional, intra-perfil, confundido; usar 'conforto' e nunca 'ideal'; sem promessa de alcance."
+    },
+    {
+      "pergunta": "A afirmação 'só a EthicalAds publica preço' entre os veículos de anúncio para devs foi verificada com que escopo e data? É negativa universal e pode ficar obsoleta.",
+      "origem": "brief",
+      "prioridade": "baixa",
+      "pai": "Q31",
+      "porque": "§1 usa 'só' sem lista nem data; o critério 11 (mídia paga) segue NÃO marcado por Q31/Q31.1 parcial/baixa. Uma negativa universal envelhece rápido e pode desviar o usuário de um veículo que passou a publicar preço.",
+      "acao_sugerida_para_a_skill": "Trocar por 'entre os veículos levantados em <data>, só a EthicalAds publicava preço'; não usar como garantia nem como ranking."
+    },
+    {
+      "pergunta": "Q1 se apoia no blog oficial de 12/03/2026 (lido por trechos, conforme T54) e em estimativas de fornecedores; que parte do mecanismo é oficial, que parte é inferência e existe teste independente?",
+      "origem": "Q1",
+      "prioridade": "media",
+      "pai": "Q1",
+      "porque": "A resposta diz 'oficialmente ... só descreve' com confiança moderada, mas o blog foi lido por trechos e os multiplicadores (save 5×, reply 2×, 2,4×) são de vendors; o leitor pode tomar 'retrieval unificado + Generative Recommender' como mecanismo medido.",
+      "acao_sugerida_para_a_skill": "Marcar 'oficial, lido por trechos em <data>' e 'sem teste independente'; separar o que o LinkedIn disse do que os fornecedores estimam; não citar pesos como publicados."
+    }
+  ],
+  "afirmacoes_frageis": [
+    {
+      "no": "§1",
+      "afirmacao": "O Hacker News proíbe texto gerado ou editado por IA e pede título sem hipérbole [S466].",
+      "motivo": "escopo impreciso: a regra de submissões fala 'generated text' e proíbe automação; 'AI-edited' aparece só na seção de comentários",
+      "acao": "Citar as duas seções literalmente; separar post/comentário/título; não resumir como uma regra única."
+    },
+    {
+      "no": "§1",
+      "afirmacao": "«Comente PALAVRA» passou de cerca de +13% para −24% das reações desde julho de 2026 [S22].",
+      "motivo": "fonte única (Flypost, fornecedor), intra-criador, 120 criadores e só 36% ainda se beneficiam; §1 omite n e heterogeneidade",
+      "acao": "Acrescentar n, desenho e '36% se beneficiaram'; apresentar como associação, não taxa universal."
+    },
+    {
+      "no": "§1",
+      "afirmacao": "1–2 hashtags não alteraram as reações enquanto 3–5 custaram cerca de 8% [S22].",
+      "motivo": "correlação tratada como causa ('custaram'); 971 criadores e 44% se beneficiaram; sem grupo de controle",
+      "acao": "Trocar por 'associado a ≈−8% na mediana; 44% se beneficiaram'; não usar 'custa'."
+    },
+    {
+      "no": "§1",
+      "afirmacao": "Leitores frequentes de LLM identificaram textos de IA com 92,7% de verdadeiros positivos e 3,3% de falsos positivos em artigos longos de não ficção [S169].",
+      "motivo": "sem amostra no texto: 60 artigos (30 humanos + 30 GPT-4o), 5 experts, inglês, leitura deliberada; não transferível a posts curtos/PT-BR",
+      "acao": "Acrescentar n, corpus e limite de escopo; na skill, não usar como acurácia de leitores de feed."
+    },
+    {
+      "no": "§1",
+      "afirmacao": "A mediana de um Show HN é 2 pontos e 61,6% nunca recebem comentário [S59].",
+      "motivo": "sem amostra: n=188.085, p99=263 e data não aparecem; 'mediana de um Show HN' é vago",
+      "acao": "Acrescentar n, p99, fonte e data (Q5.2); não usar como previsão para um post específico."
+    },
+    {
+      "no": "§1",
+      "afirmacao": "O efeito em estrelas é um pulso curto, da ordem de dezenas a centenas (baixa; amostra de ferramentas de IA) [S60].",
+      "motivo": "amostra restrita a ferramentas de IA e faixa sem n/IC; generalizada para qualquer projeto",
+      "acao": "Dar n/intervalo ou rebaixar para 'não há estimativa'; limitar o escopo a ferramentas de IA."
+    },
+    {
+      "no": "Q4",
+      "afirmacao": "A mediana de engajamento de posts com link foi 0% em contas gratuitas desde mar/2025 e ~0,28% em Premium em ago/2025.",
+      "motivo": "correlação/base rate: a mediana de TODAS as contas gratuitas já é 0% (x.exp.buffer-baseline), então 0% não indica penalidade; o contraste só existe em Premium (0,28% vs ~0,49%)",
+      "acao": "Remover a inferência do 0% gratuito; usar a comparação intra-Premium e dizer que é correlação."
+    },
+    {
+      "no": "Q4",
+      "afirmacao": "Dados de 2026 da OpenTweet (60 contas) mostram 1,05× em impressões, sem ganho ao mover o link.",
+      "motivo": "sem amostra: n=60, links piores em 27 de 60; média esconde heterogeneidade e não tem IC",
+      "acao": "Reportar 27/60 e a distribuição; não concluir 'sem ganho' de uma média de 1,05×."
+    },
+    {
+      "no": "Q1",
+      "afirmacao": "Save ≈ 5× like e ≈ 2× comentário (não 4–5×).",
+      "motivo": "fonte única (AuthoredUp, 3+ mi de posts); Szomszor chama a equivalência de 'BS' (kb li.rank.save-5x-like); o 4–5× do manual não foi encontrado, mas a correção para 5× ainda é um vendor",
+      "acao": "Apresentar como estimativa de fornecedor disputada; não falar em 'não 4–5×' como se fosse fato."
+    },
+    {
+      "no": "Q1",
+      "afirmacao": "Respostas encadeadas até 2,4× e 130% mais chance de seguir vêm da AuthoredUp.",
+      "motivo": "teto ('até') de fornecedor apresentado como efeito esperado; sem n/método no texto",
+      "acao": "Manter o 'até', explicar que é teto e não média; separar 'chance de seguir' se não houver item verificado."
+    },
+    {
+      "no": "Q1",
+      "afirmacao": "O 15,6% vs 1,2% de dwell é atribuído a van der Blom (edição 2026 = 1,3 mi posts, não 1,8 mi).",
+      "motivo": "sem método: 'dwell' não é definido (share de dwell? scroll-stop?), atribuição a uma edição de um autor, sem n por grupo",
+      "acao": "Definir a métrica e a unidade, ou remover o número; não comparar com 1,2% sem base."
+    },
+    {
+      "no": "Q2",
+      "afirmacao": "O engajamento mediano sobe de 2,10% (1–400) para 2,61–2,67% em 1.301–2.500 (+27% na faixa 2.001–2.500; +24% em 1.301–2.000).",
+      "motivo": "correlação/confundidor: observacional de fornecedor, intra-perfil, posts longos levam mais imagem e vêm de contas maiores; a base chama 1.300–2.500 de conforto, não meta",
+      "acao": "Acrescentar o confundidor e 'não é meta'; não prometer alcance."
+    },
+    {
+      "no": "§1",
+      "afirmacao": "Entre os veículos de anúncio para devs só a EthicalAds publica preço [S330].",
+      "motivo": "fonte única e negativa universal, sem lista, escopo ou data",
+      "acao": "Escopar ('entre os levantados em <data>') e datar; não tratar como ranking."
+    }
+  ],
+  "inconsistencias": [
+    {
+      "entre": "Brief §0 (critério 1) x Q3.1",
+      "descricao": "O critério de limites/links/hashtags justifica o NÃO marcado com a linha x.rank.score-formula-468x, que é de Q3.1 (ranking do X) e não de Q4; a linha foi substituída por x.rank.report-468-vs-738 (alta). O critério 2, que cobre Q3.1, está [x]. Além disso, a justificativa não menciona o real motivo de Q4 estar contestada (penalidade de links)."
+    },
+    {
+      "entre": "Q1/Q1.1 x data/kb.json",
+      "descricao": "Q1 diz que o VP Tim Jurka falou 'segundo vários relatos' e Q1.1 diz 'citação de segunda mão: o post primário não foi extraível'; a base (li.rank.jurka-360brew-discontinued, alta) diz que o post primário foi lido em 03/12/2026 por 3 verificadores e que antes a base citava só relatos secundários. O residual de Q1.1 repete a versão antiga."
+    },
+    {
+      "entre": "Q4 x base (x.links.code-no-url-filter-q16, q=Q16)",
+      "descricao": "Q4 afirma 'sem changelog nem código verificado'; a base tem item alta dizendo que README e param.rs (sincronizados em 02/12/2026) não trazem filtro de URL e que OpenLink 0,2, Click 0,274 e ShareViaCopyLink 20,0 têm peso positivo. O item está classificado em Q16 (nó de links do LinkedIn), por isso Q4 não o incorporou."
+    },
+    {
+      "entre": "§1 x Q4",
+      "descricao": "§1 fixa 'X: 280 caracteres contados por peso'; Q4 lista 280, 4.000 e 25.000 sem sujeito. A base (x.limit.premium-long) diz 25.000 no desktop e 4.000 em iOS/Android para Premium; sem essa atribuição, 4.000 pode ser lido como limite da conta gratuita."
+    },
+    {
+      "entre": "§1 (abertura) x §1 (achados 2 e 4)",
+      "descricao": "A abertura diz que 'só os limites das redes, as políticas escritas, o código aberto do X e os textos legais são fonte primária' — o que exclui o blog de engenharia oficial do LinkedIn (usado como fonte primária em Q1) e o paper ACL 2025 (usado como fonte primária em Q18)."
+    },
+    {
+      "entre": "§1 x Brief (critérios 9 e 11) / base",
+      "descricao": "§1 afirma regras de TabNews/r-brdev e 'só a EthicalAds publica preço', enquanto o Brief mantém Q29/Q29.3 e Q31/Q31.1 parcial/baixa. A base já tem ch.tabnews.faq-commercial-ban (alta) e ch.r-brdev.launch-ban-2026-q29c (moderada), e §1 rotula o r/brdev como baixa — ou o Brief está desatualizado ou §1 superestima."
+    },
+    {
+      "entre": "Brief §0 (cobertura do manual) x data/coverage.json",
+      "descricao": "O critério diz 'todas as linhas L001–L186' e, na mesma linha, '114 chaves ... 108 linhas L*' e 106 unidades substantivas (101 L* + GRAFICO1–5). O coverage.json tem 108 chaves L*, de L003 a L186, e expected_lines com 101 L*; a frase não explica como 186 vira 108 chaves (ou 101 L* substantivas) — pode haver linhas numeradas sem unidade ou cobertura incompleta. A T55 ainda diz que a ligação foi feita por curadores e não foi amostrada."
+    },
+    {
+      "entre": "Q3.1 x Q3.2",
+      "descricao": "Q3.1 enumera 'os números do gráfico 1' como +75, +13,5, +12, +10, −74 e −369 (6), omitindo retweet +1 e fav +0,5; Q3.2 fala em 'oito pesos' e lista os oito. O conjunto do manual é o mesmo, mas a enumeração de Q3.1 está incompleta."
+    },
+    {
+      "entre": "Q4 x base (x.reach.tier-medians / x.exp.buffer-baseline)",
+      "descricao": "Q4 diz '~10× (≈600 vs ‹100 impressões)'; 600/100 = 6×. O 10× só fecha se a mediana gratuita for ~60 (x.exp.buffer-baseline: caiu de ~100 para ~60), número que Q4 não dá; e a mesma base dá Premium <750, não ~600. São duas leituras para a mesma razão."
+    }
+  ],
+  "veredito": "A fatia Q1–Q4 tem base verificável, mas a síntese §1 ficou atrás das correções da base (Jurka primário, código do X sem filtro de URL, limites Premium) e ainda trata como resolvidas questões que o Brief mantém abertas (expectativas por canal/conta pequena, canais BR, rastreabilidade de cada número); sem essas correções o dossiê não deve ser dado como concluído."
+}

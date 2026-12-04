@@ -1,0 +1,169 @@
+{
+  "fatia": "f09",
+  "nos": ["Q33", "Q34"],
+  "lacunas": [
+    {
+      "pergunta": "Como remover EXIF/GPS de fotos e vídeos antes de postar, e o que cada rede faz com esses metadados no upload?",
+      "origem": "Q33",
+      "prioridade": "alta",
+      "pai": "Q33",
+      "porque": "O título de Q33 promete privacidade (EXIF/GPS) e a evidência lista S374, S376, S377 e S378 (LGPD, Apple, ExifTool, CF), mas a resposta visível termina em '[...]' no retrato e nenhuma dessas quatro fontes aparece no texto; a única proteção mostrada é cobrir PII com retângulo opaco. A base registra que não se deve presumir que a rede apaga o metadado; sem esse bloco a skill não manda desligar a localização nem remover EXIF, e o usuário pode postar foto com coordenadas.",
+      "acao_sugerida_para_a_skill": "Fechar a resposta com o bloco de EXIF/GPS: desligar localização na câmera, remover metadados antes de postar (iPhone/Mac; ExifTool não garante tudo), tratar capturas antigas com desconfiança; declarar 'não verificado' o que LinkedIn, X, Reddit, Bluesky e Threads apagam no upload e nunca prometer limpeza pela plataforma."
+    },
+    {
+      "pergunta": "Quando a foto é do próprio fundador/dev e quando é de terceiro (equipe, cliente, evento), que consentimento ou base legal a skill deve exigir antes de publicar?",
+      "origem": "Q33",
+      "prioridade": "alta",
+      "pai": "Q33",
+      "porque": "Q33 e Q34.1 prometem 'consentimento (LGPD)' e 'publicar imagem de pessoas (CF art. 5º X / CC art. 20)', mas as duas respostas visíveis cortam antes desse ponto: Q33 para no retrato e Q34.1 em 'captar e-mail/lead exige uma hipótese do art. 7º'. A base tem as regras (foto é dado pessoal; uso comercial exige autorização; consentimento comprovável), mas a fatia não as entrega; o usuário pode publicar foto de cliente ou de equipe sem autorização escrita.",
+      "acao_sugerida_para_a_skill": "Regra explícita: foto do próprio fundador não exige consentimento de terceiro; foto de outra pessoa exige autorização ou base legal (CF art. 5º X, CC art. 20, LGPD art. 7º/8º) e registro; 'está no site da empresa' ou autorização verbal não bastam. Se não houver fonte para um caso, dizer 'não verificado' e pedir validação."
+    },
+    {
+      "pergunta": "Que alt text/descrição acompanha print, gravação de tela e foto, e o que um leitor de tela precisa para entender o ativo real?",
+      "origem": "brief",
+      "prioridade": "media",
+      "pai": "Q33",
+      "porque": "A perspectiva 'Acessibilidade e privacidade: alt text, leitores de tela...' está no Brief, mas Q33 só trata de recorte, legibilidade e privacidade; não diz o que escrever no alt de um print, de uma gravação ou de uma foto, nem que o código na imagem deve ter o texto ao lado. Q28 cobre limites de alt text, não o alt do ativo real; a skill pode mandar 'sempre alt text' e o usuário escrever 'print do dashboard'.",
+      "acao_sugerida_para_a_skill": "Acrescentar uma regra curta de alt para ativo real: fato principal mais o que o print prova; transcrever o código ou oferecer o texto ao lado; para gravação, transcrição/legenda; não repetir a legenda. Rotular como boa prática (C/D), não como limite de plataforma."
+    },
+    {
+      "pergunta": "O que a LGPD exige para usar UTM, pixels e cookies de analytics num post/campanha, e qual é a regra operacional mínima que a skill pode dar sem o Guia de Cookies da ANPD lido?",
+      "origem": "Q34.1",
+      "prioridade": "alta",
+      "pai": "Q34",
+      "porque": "O título de Q34.1 promete 'usar UTM/cookies'; a primeira lacuna admite que só os metadados do Guia de Cookies da ANPD foram lidos e a base classifica cookies/UTM como muito-baixa. A resposta visível corta em 'captar e-mail/lead exige uma hipótese do art. 7º' e não chega a UTM. Sem isso a skill recomenda link com UTM ou pixel sem saber o que dizer sobre consentimento, base legal e aviso.",
+      "acao_sugerida_para_a_skill": "Não prescrever cookie nem pixel; explicar que UTM é parâmetro de URL, mas o risco está no que analytics/pixels gravam (cookies/identificadores), que exige base legal e informação; marcar o guia da ANPD como não lido e remeter a validação jurídica; não prometer conformidade."
+    },
+    {
+      "pergunta": "O CDC (art. 36) e o CONAR se aplicam a um projeto open-source gratuito e a uma venda B2B, ou a skill só pode afirmar isso para relação de consumo B2C?",
+      "origem": "Q34.1",
+      "prioridade": "alta",
+      "pai": "Q34",
+      "porque": "A resposta afirma que 'o CDC (lei, art. 36)' exige identificação sem ressalva; a base tem entrada própria dizendo que se o CDC alcança OSS gratuito e B2B não foi verificado e que a skill deve só avisar e recomendar consultar advogado. O público do Brief inclui OSS e empresas tech; sem a ressalva, a skill transforma uma obrigação de consumo em dever universal.",
+      "acao_sugerida_para_a_skill": "Separar CONAR (autorregulamentação, adesão) de CDC (lei consumerista); para OSS gratuito e B2B, dizer 'aplicabilidade não verificada — trate como prudência e consulte advogado'; não afirmar dever legal nesses casos."
+    },
+    {
+      "pergunta": "Quais são, linha a linha, as regras de LinkedIn, X, Reddit e HN sobre autopromoção e conteúdo de IA (rótulos, C2PA/Content Credentials) que o título de Q34.2 promete?",
+      "origem": "Q34.2",
+      "prioridade": "alta",
+      "pai": "Q34",
+      "porque": "A resposta visível só cobre AI Act e PL 2338/2023 e termina em '[...]' antes das políticas de plataforma; as fontes principais incluem S396 (LinkedIn), S397 (X) e S74 (Reddit), que não aparecem no texto, e o achado de C2PA/CR da §1 também não aparece em Q34.2. O Brief (critério 12) inclui regras de plataformas e C2PA; sem esse bloco o nó responde metade do título e a skill não sabe o que cada rede proíbe ou rotula.",
+      "acao_sugerida_para_a_skill": "Publicar o bloco com data de leitura: LinkedIn (spam promocional, engajamento artificial, mídia sintética), X (manipulação/spam, mídia sintética), Reddit (regra 2) e HN (IA e autopromoção); C2PA/CR com nível de fonte e o fato de print remover a marca. Se não couber, dividir o nó."
+    },
+    {
+      "pergunta": "O art. 50 do AI Act obriga um dev brasileiro que publica para audiência brasileira, e quando ele é 'provedor' (produto com IA) em vez de 'deployer' (usa IA para postar)?",
+      "origem": "Q34.2",
+      "prioridade": "alta",
+      "pai": "Q34",
+      "porque": "A resposta diz 'o art. 50 já se aplica' e 'provedores devem marcar' sem dizer a quem a norma se dirige (mercado ou efeito na UE) nem separar o dever do provedor do dever de quem só usa IA para escrever post. O Brief é para dev/fundador brasileiro; a skill pode assustar ou prometer conformidade que não se aplica.",
+      "acao_sugerida_para_a_skill": "Acrescentar uma frase de escopo (confirmar na FAQ S389): a norma alcança provedores/deployers no mercado da UE ou com efeito na UE; para post de marketing no Brasil, verificar se o caso é alcançado e, se não for, dizer que valem plataforma/CONAR/CDC e que divulgar deepfake continua prudente; nunca dizer 'você é obrigado pelo AI Act' sem verificar escopo."
+    },
+    {
+      "pergunta": "Threads e Bluesky têm regra sobre texto gerado por IA em 2026, e o que a skill pode afirmar para as duas redes que o Brief inclui?",
+      "origem": "brief",
+      "prioridade": "media",
+      "pai": "Q34",
+      "porque": "O Brief cobre seis redes, mas Q34.2 só promete LinkedIn, X, Reddit e HN; a base tem Threads como 'não verificada' (baixa) e Bluesky/TabNews como 'sem cláusula encontrada' por inferência. A fatia não mostra nenhuma das duas; a skill pode converter 'não consegui ler' em 'não há regra'.",
+      "acao_sugerida_para_a_skill": "Declarar Threads como não verificada e Bluesky como 'sem cláusula encontrada' (inferência), sem converter ausência de leitura em permissão; incluir as duas no checklist de conformidade por canal."
+    },
+    {
+      "pergunta": "Conteúdo de IA gerado antes de 02/08/2026 e uso de modelo open-source estão fora do art. 50, ou a skill precisa rotular retroativamente ou por usar modelo aberto?",
+      "origem": "Q34.2",
+      "prioridade": "media",
+      "pai": "Q34",
+      "porque": "A base registra 'sem rotulagem retroativa; open source não é isento' (moderada; a parte de open source vem de fonte C), mas a resposta visível não diz nem uma coisa nem outra. Um dev que republica imagem antiga ou usa modelo aberto não sabe se está coberto.",
+      "acao_sugerida_para_a_skill": "Incluir as duas ressalvas com o nível de fonte: não há rotulagem retroativa (Comissão, A) e o código aberto não isenta (FLI, C — confirmar); não usar como conselho jurídico."
+    }
+  ],
+  "afirmacoes_frageis": [
+    {
+      "no": "Q33",
+      "afirmacao": "Screen Studio e CleanShot X são só macOS e nenhum borra dados ao vivo em vídeo [S383].",
+      "motivo": "Fonte única de nível D, sem data (S383), usada para uma negativa universal ('nenhum') sobre dois apps; a base classifica o item como estimativa de fornecedor/baixa e diz que os sites oficiais não foram lidos. Se o CleanShot X tiver mascaramento ao vivo, a skill proíbe uma ferramenta que funciona.",
+      "acao": "Dizer 'um comparativo D afirma que...' sem universalizar; verificar os sites oficiais ou retirar a negativa; manter só o que é verificável (ambos são macOS)."
+    },
+    {
+      "no": "Q33",
+      "afirmacao": "só recortar já permitiu recuperar o trecho cortado no aCropalypse do Windows (corrigido em março/2023) [S379][S380][S381].",
+      "motivo": "As três fontes são C (imprensa e banco de vulnerabilidade) de 2023, sem MSRC/NVD; 'corrigido em março/2023' encerra o caso, mas a lição operacional (recortar não apaga; re-exportar ou achatar) não está na frase. O usuário pode achar que recorte é seguro ou que o risco é só histórico.",
+      "acao": "Manter o CVE e o ano, dizer que capturas antigas editadas com ferramentas vulneráveis merecem desconfiança e prescrever re-exportar/achatar; não usar o caso como prova de que recorte atual vaza."
+    },
+    {
+      "no": "Q33",
+      "afirmacao": "Print/captura ... conforme o guia oficial de estilo do Google [S375]; ... o Google contraindica imagens de código/terminal em documentação [S375].",
+      "motivo": "S375 é oficial, mas é guia de documentação de desenvolvedor, não regra de rede social; a mesma fonte manda evitar imagens de código/terminal, o que colide com a recomendação de captura de código logo antes. A skill pode citar 'o Google manda' para uma prática de post.",
+      "acao": "Rotular como princípio de documentação; para post social, dizer que não há fonte oficial e que a prática é D; separar os dois escopos no texto."
+    },
+    {
+      "no": "Q33",
+      "afirmacao": "para código, usar 5–20 linhas (~80 colunas), contraste alto, exportação 2× e o texto também disponível — heurísticas convergentes de fornecedores (nível D), sem estudo [S382][S255].",
+      "motivo": "5–20 linhas e ~80 colunas são opinião/baixa na base; 'exportação 2×' é moderada; o texto agrupa tudo como 'heurísticas convergentes' e o leitor aplica como spec. S382 é guia de um fornecedor de code-to-image, com conflito de interesse.",
+      "acao": "Apresentar como ponto de partida, sem número no linter; citar o conflito e o nível por item; não transformar em regra de legibilidade."
+    },
+    {
+      "no": "Q33",
+      "afirmacao": "de 1920 para 600 px um rótulo de 24 px vira 7,5 px [S254].",
+      "motivo": "A conta é exata, mas 600 px é uma largura de exibição assumida, não uma spec do LinkedIn ou do X; a base classifica como inferência/baixa. Número sem método vira regra de legibilidade.",
+      "acao": "Chamar de exemplo aritmético; testar na largura real do feed; não prescrever 24 px como mínimo."
+    },
+    {
+      "no": "Q33",
+      "afirmacao": "blogs de retrato (nível D) convergem em luz suave de janela, câmera na altura dos olhos e fundo limpo [S384][S385][S386].",
+      "motivo": "Três blogs D, um deles de fornecedor de retratos por IA (S384), sem método; 'convergem' dá aparência de consenso a gosto fotográfico. A base classifica o item como baixa.",
+      "acao": "Dizer 'sugestões de blogs, baixa confiança'; não pontuar; tratar como opcional, não como regra de qualidade."
+    },
+    {
+      "no": "Q34.1",
+      "afirmacao": "o Código CONAR (autorregulamentação, art. 28) e o CDC (lei, art. 36) exigem que o anúncio seja claramente distinguível como tal [S392][S388].",
+      "motivo": "O CDC é lei consumerista; a base tem entrada própria dizendo que a aplicação a OSS gratuito e B2B não foi verificada; o nó afirma 'o CDC exige' sem ressalva. A frase usa o mesmo verbo ('exigem') para autorregulamentação e lei e não ressalva o escopo consumerista do CDC.",
+      "acao": "Separar força normativa e escopo; para OSS/B2B, escrever 'aplicabilidade não verificada — consulte advogado'; não afirmar dever legal universal."
+    },
+    {
+      "no": "Q34.2",
+      "afirmacao": "texto só exige rótulo quando publicado para informar o público sobre temas de interesse público sem revisão/controle editorial [S389][S390].",
+      "motivo": "A regra é do art. 50 do AI Act, mas a frase não diz 'pelo AI Act' e não lembra que políticas de plataforma (LinkedIn/X) e normas de consumo podem exigir rótulo em outros casos; o leitor pode concluir que texto de IA nunca precisa de rótulo.",
+      "acao": "Prefixar 'pelo art. 50' e acrescentar que plataformas e CDC podem exigir mais; não usar a frase como regra geral de transparência."
+    },
+    {
+      "no": "Q34.2",
+      "afirmacao": "Em 03/12/2026 o art. 50 do AI Act já se aplica (desde 02/08/2026) ... a carência ... de sistemas já no mercado antes de 02/08/2026, que portanto já expirou hoje [S391][S389][S399].",
+      "motivo": "Não diz a quem a norma se aplica (mercado ou efeito na UE; provedor versus deployer) nem se a carência alcança o usuário; 'portanto já expirou hoje' é conclusão para um sistema que o leitor não sabe se tem. Um dev brasileiro pode se ver obrigado ou isento sem base.",
+      "acao": "Adicionar frase de escopo e de papel; condicionar a carência a 'sistema já no mercado da UE antes de 02/08/2026'; não afirmar obrigação sem checar S389."
+    }
+  ],
+  "inconsistencias": [
+    {
+      "entre": "§0 (critério 12) × Q34.1/Q34.2",
+      "descricao": "O Brief marca Q34 como [x] porque Q34.1/Q34.2 estão respondida/moderada e sem afirmação central nao-verificavel, mas a própria fatia mostra Q34.1 com o Guia de Cookies da ANPD só em metadados (base: muito-baixa) e Q34.2 com as regras de r/LocalLLaMA e r/ShowMeYourSaaS não verificadas; além disso, as duas respostas cortam antes de UTM/cookies/imagem e de políticas de plataforma. O [x] não é sustentado pelo que a fatia entrega."
+    },
+    {
+      "entre": "§0 (critério 12) × Q34/Q34.1/Q34.2",
+      "descricao": "O Brief diz que 'não é aconselhamento jurídico' está 'declarado no nó'; nenhum dos três nós contém essa frase — ela só aparece na §1 ('nada disso é aconselhamento jurídico'). Quem lê o nó jurídico não vê a ressalva."
+    },
+    {
+      "entre": "Q33/Q34.1/Q34.2 (Resposta) × Evidência (fontes principais)",
+      "descricao": "As três respostas terminam em '[...]' sem concluir o bloco prometido. As fontes principais listadas não aparecem no texto visível: S374/S376/S377/S378 em Q33 (LGPD, Apple, ExifTool, CF), S393/S394 em Q34.1 (Código Civil, CONAR), S396/S397/S74 em Q34.2 (LinkedIn, X, Reddit) — e o achado de C2PA da §1 não aparece em Q34.2. O leitor não consegue rastrear justamente as partes de privacidade, imagem e políticas de plataforma."
+    },
+    {
+      "entre": "§0 (critério 8) × Q33 (primeira lacuna)",
+      "descricao": "O critério 8 declara 'specs oficiais ... confirmados' para Q24–Q28, mas a primeira lacuna de Q33 diz que as especificações oficiais do LinkedIn (foto de perfil, capa, imagem de post, vídeo, alt text) não foram verificadas — 'nada foi verificado'. O leitor da fatia vê as duas afirmações e não sabe qual vale para o mesmo conjunto de specs."
+    },
+    {
+      "entre": "Q34 (raiz) × Q34.1/Q34.2",
+      "descricao": "Q34 está 'respondida' com confiança moderada, mas o campo Resposta é uma nota de processo ('a investigação ... estourou o contexto ... foi dividida') com títulos truncados e fontes coladas; não responde à pergunta. Quem consulta o nó raiz na §2 não recebe resposta, e o Brief cita Q34 como respondida."
+    },
+    {
+      "entre": "Q33 (recomendação de código) × Q33 (fonte Google)",
+      "descricao": "No mesmo parágrafo, Q33 recomenda captura de código com '5–20 linhas (~80 colunas)' e, em seguida, diz que 'o Google contraindica imagens de código/terminal em documentação'. A distinção de escopo (documentação × post social) não é dita; o leitor não sabe qual regra seguir."
+    },
+    {
+      "entre": "Q33 (confiança do nó) × itens de Q33",
+      "descricao": "Q33 declara 'Confiança: moderada', mas as regras que o usuário aplica são, no próprio texto, 'heurísticas ... nível D, sem estudo' (código), 'blogs de retrato (nível D)' (foto) e uma negativa sobre gravação que a base marca como fonte única D; na base, várias são baixa/muito-baixa. A confiança única do nó esconde a confiança por item, contra a regra do Brief de confiança honesta por fato."
+    },
+    {
+      "entre": "Q34.2 (primeira lacuna) × Q34.2 (fim da primeira lacuna)",
+      "descricao": "A lacuna começa por declarar 'não verificadas' as regras de r/LocalLLaMA, r/ShowMeYourSaaS 'e se o Reddit tem regra global de rotulagem de IA' e termina afirmando que as 8 Reddit Rules foram lidas na íntegra e nenhuma proíbe texto de IA. O leitor não sabe o que segue em aberto: as regras dos subs, a regra global, ou ambas."
+    }
+  ],
+  "veredito": "Q33 e Q34 têm base oficial forte (Google, CONAR/CDC/LGPD, AI Act), mas a fatia não está liberável: as três respostas cortam em '[...]' antes de EXIF/GPS/consentimento, UTM/cookies/imagem e políticas de plataforma/C2PA, o nó raiz Q34 não responde, o critério 12 está marcado [x] sem o aviso de 'não é aconselhamento jurídico' e sem delimitar a aplicabilidade do CDC e do AI Act."
+}

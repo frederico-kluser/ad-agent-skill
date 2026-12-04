@@ -1,0 +1,182 @@
+{
+ "pass": 3,
+ "batch": 24,
+ "total": 15,
+ "sources": [
+  "bestmediainfo-com-mediainfo-mediainfo-digital-elon-musk-says-x-will-bar-advertis",
+  "danfking-github-io-blog-2026-04-23-show-hn-by-the-numbers",
+  "developers-facebook-com-docs-threads-posts",
+  "developers-google-com-style-images",
+  "github-com-asciinema-agg",
+  "linkedin-com-pulse-updates-linkedin-feed-focusing-authentic-relevant-tim-jurka-u",
+  "metadata-io-linkedin-ads-cost-b2b",
+  "officechai-com-ai-linkedin-now-lets-users-report-posts-as-seems-like-ai-slop"
+ ],
+ "items": [
+  {
+   "id": "li.compliance.pods-automacao-12mar2026-q01a",
+   "claim": "No anúncio de 12/03/2026, Tim Jurka diz que o LinkedIn trabalha para tornar engagement pods ineficazes e frear a automação de comentários, inclusive software de terceiros e extensões de navegador, que 'não são permitidos' no LinkedIn.",
+   "value": "12/03/2026",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "linkedin-com-pulse-updates-linkedin-feed-focusing-authentic-relevant-tim-jurka-u",
+   "fonte_titulo": "Updates to The LinkedIn Feed Focusing on Authentic, Relevant Conversations",
+   "nivel": "A",
+   "url": "https://www.linkedin.com/pulse/updates-linkedin-feed-focusing-authentic-relevant-tim-jurka-umwnc"
+  },
+  {
+   "id": "li.slop.penalizacao-so-linkedin-q01a",
+   "claim": "Confirmado só para o LinkedIn: em 12/03/2026 Tim Jurka prometeu reduzir posts repetitivos e orientados a clique e filtrar engagement bait ('not a popularity contest'); a imprensa diz que há classificadores para posts de IA ou de baixa qualidade. Outras plataformas: fora do escopo.",
+   "value": "12/03/2026",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "linkedin-com-pulse-updates-linkedin-feed-focusing-authentic-relevant-tim-jurka-u",
+   "fonte_titulo": "Updates to The LinkedIn Feed Focusing on Authentic, Relevant Conversations",
+   "nivel": "A",
+   "url": "https://www.linkedin.com/pulse/updates-linkedin-feed-focusing-authentic-relevant-tim-jurka-umwnc"
+  },
+  {
+   "id": "li.slop.opcao-seems-like-ai-slop-q01a",
+   "claim": "O LinkedIn adicionou 'Seems like AI slop' aos menus de post e comentário (ao lado de denunciar/ocultar), anunciada pelo CPO Hari Srinivasan por volta de 31/07/2026; as denúncias refinam os classificadores. 'Primeira grande rede' é alegação da imprensa (SMT), não do LinkedIn; um veículo fala em teste.",
+   "value": "~31/07/2026 (imprensa de 31/07 e 01/08/2026)",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "officechai-com-ai-linkedin-now-lets-users-report-posts-as-seems-like-ai-slop",
+   "fonte_titulo": "LinkedIn Now Lets Users Report Posts As “Seems Like AI Slop”",
+   "nivel": "C",
+   "url": "https://officechai.com/ai/linkedin-now-lets-users-report-posts-as-seems-like-ai-slop"
+  },
+  {
+   "id": "tool.agg",
+   "claim": "O agg converte gravações asciinema (.cast) em GIF otimizado via gifski; o README lista só saída GIF, sem MP4/WebM. Entrada: arquivo local, stdin ou URL HTTP(S). Uso: `agg demo.cast demo.gif`. Release mais recente: v1.9.0 (29/05/2026).",
+   "value": "GIF (gifski); v1.9.0, 29/05/2026",
+   "tipo": "codigo-aberto",
+   "confianca": "moderada",
+   "fonte": "github-com-asciinema-agg",
+   "fonte_titulo": "asciinema/agg — página do repositório no GitHub (README e releases)",
+   "nivel": "A",
+   "url": "https://github.com/asciinema/agg"
+  },
+  {
+   "id": "cap.redaction.opaque-overlay",
+   "claim": "Para esconder PII/segredos em screenshot, usar sobreposição de cor sólida com 100% de opacidade; não confiar em blur, mosaico ou efeitos semelhantes, que podem ser revertidos para revelar a informação original (guia de estilo do Google, 09/10/2026). Ao exportar para formatos com camadas (PDF, TIFF), achatar a imagem.",
+   "value": "100% de opacidade",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "developers-google-com-style-images",
+   "fonte_titulo": "Diagrams, figures, and other images — Google developer documentation style guide",
+   "nivel": "A",
+   "url": "https://developers.google.com/style/images"
+  },
+  {
+   "id": "x.hashtags.ads-ban-2025-06",
+   "claim": "Desde 27/jun/2025 o X baniu hashtags dos anúncios (Musk, em 26/jun/2025, chamou-as de 'pesadelo estético'); posts orgânicos continuam podendo usá-las. A restrição passou às diretrizes de qualidade de anúncios (BestMediaInfo, out/2026).",
+   "value": "27/jun/2025",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "bestmediainfo-com-mediainfo-mediainfo-digital-elon-musk-says-x-will-bar-advertis",
+   "fonte_titulo": "Elon Musk says X will bar advertisers from 'ugly', misleading ads",
+   "nivel": "C",
+   "url": "https://bestmediainfo.com/mediainfo/mediainfo-digital/elon-musk-says-x-will-bar-advertisers-from-ugly-misleading-ads-12688366"
+  },
+  {
+   "id": "paid.linkedin.cpl-benchmarks-q31c",
+   "claim": "CPL no LinkedIn B2B: US$ 164 (lead de conteúdo) e US$ 343 (pedido de demo), medianas Kiin Labs em Lead Gen Forms (US$ 292 só EUA); Metadata: US$ 202 ponderado por gasto (≈ percentil 26), mas mediana de US$ 376 (88 anunciantes; p10 US$ 109, p25 US$ 196, p75 US$ 658, p90 US$ 1.340).",
+   "value": "US$ 164 (conteúdo) | 343 (demo) | 202 (ponderado) | 376 (mediana)",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "metadata-io-linkedin-ads-cost-b2b",
+   "fonte_titulo": "LinkedIn Ads Cost for B2B in 2026: CPL, CPC, CPM and the Full Distribution",
+   "nivel": "B",
+   "url": "https://metadata.io/linkedin-ads-cost-b2b"
+  },
+  {
+   "id": "paid.linkedin.ctr-benchmarks-q31c",
+   "claim": "CTR no LinkedIn B2B: 0,67% (Metadata, ponderado por gasto, 138 anunciantes, 2025); 0,96% por qualquer clique e 0,23% por clique em landing page (Kiin Labs, mediana); 0,42% para imagem única em B2B SaaS (ZenABM, 2.828 anúncios em 7 empresas, publicado em 2026-02-16).",
+   "value": "0,67% | 0,96% (qualquer clique) | 0,23% (landing page) | 0,42% (imagem única)",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "metadata-io-linkedin-ads-cost-b2b",
+   "fonte_titulo": "LinkedIn Ads Cost for B2B in 2026: CPL, CPC, CPM and the Full Distribution",
+   "nivel": "B",
+   "url": "https://metadata.io/linkedin-ads-cost-b2b"
+  },
+  {
+   "id": "paid.linkedin.metadata-format-cpl-q31c",
+   "claim": "CPL por formato no LinkedIn (Metadata): document ads US$ 142, imagem US$ 200 e vídeo US$ 265; conversation ads são os mais caros, US$ 362.",
+   "value": "document US$ 142 | imagem 200 | vídeo 265 | conversation 362",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "metadata-io-linkedin-ads-cost-b2b",
+   "fonte_titulo": "LinkedIn Ads Cost for B2B in 2026: CPL, CPC, CPM and the Full Distribution",
+   "nivel": "B",
+   "url": "https://metadata.io/linkedin-ads-cost-b2b"
+  },
+  {
+   "id": "paid.linkedin.cpc-no-single-number-q31c",
+   "claim": "CPC no LinkedIn B2B depende da definição: US$ 4,19 (mediana, qualquer clique, Kiin Labs); US$ 9,39 (ponderado por gasto, todos os formatos, Metadata); €5,98 (Dreamdata); US$ 13,23 (mediana, imagem única, 7 empresas B2B SaaS, ZenABM); US$ 17,54 (mediana, clique em landing page, Kiin; US$ 21,68 só EUA).",
+   "value": "US$ 4,19 | 9,39 | €5,98 | 13,23 | 17,54",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "metadata-io-linkedin-ads-cost-b2b",
+   "fonte_titulo": "LinkedIn Ads Cost for B2B in 2026: CPL, CPC, CPM and the Full Distribution",
+   "nivel": "B",
+   "url": "https://metadata.io/linkedin-ads-cost-b2b"
+  },
+  {
+   "id": "exp.hn.show-hn-volume-dilution",
+   "claim": "O volume de Show HN quase triplicou desde 2019 (28.000 posts em 2025; “Your post now competes with ~200 others per day”), diluindo a chance de qualquer limiar; a mediana ficou em 2 pontos mesmo com o volume mensal mais que dobrando em 24 meses.",
+   "value": "~200 Show HN por dia",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "danfking-github-io-blog-2026-04-23-show-hn-by-the-numbers",
+   "fonte_titulo": "Show HN by the Numbers: 188,000 Posts, 14 Years of Data, and What Actually Predicts GitHub Stars",
+   "nivel": "B",
+   "url": "https://danfking.github.io/blog/2026/04/23/show-hn-by-the-numbers"
+  },
+  {
+   "id": "exp.hn.github-share-all-show-hn-27pct",
+   "claim": "No dataset de Daniel King (API Algolia; todos os Show HN de 2012 a abril de 2026), 51.338 de 188.085 posts (27%) ligam a um repositório GitHub. O período é muito mais longo que o do 38,7% (52 semanas, base de 35,4%): a participação do GitHub entre os Show HN depende da janela.",
+   "value": "27% (51.338 de 188.085)",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "danfking-github-io-blog-2026-04-23-show-hn-by-the-numbers",
+   "fonte_titulo": "Show HN by the Numbers: 188,000 Posts, 14 Years of Data, and What Actually Predicts GitHub Stars",
+   "nivel": "B",
+   "url": "https://danfking.github.io/blog/2026/04/23/show-hn-by-the-numbers"
+  },
+  {
+   "id": "th.topic.forbidden-chars",
+   "claim": "A Topic Tag do Threads não pode conter ponto (.) nem e-comercial (&) (documentação de publicação da Meta); a lista oficial só proíbe esses dois.",
+   "value": "proibidos: . e &",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "developers-facebook-com-docs-threads-posts",
+   "fonte_titulo": "Threads posts | Meta for Developers",
+   "nivel": "A",
+   "url": "https://developers.facebook.com/docs/threads/posts"
+  },
+  {
+   "id": "th.links.link-attachment-text-only",
+   "claim": "O card de pré-visualização de link (link_attachment) do Threads só funciona em posts só de texto; não funciona com imagem, vídeo ou carrossel.",
+   "value": "só posts de texto",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "developers-facebook-com-docs-threads-posts",
+   "fonte_titulo": "Threads posts | Meta for Developers",
+   "nivel": "A",
+   "url": "https://developers.facebook.com/docs/threads/posts"
+  },
+  {
+   "id": "med.all.table-status",
+   "claim": "A maioria dos limites de arquivo/duração confere com fontes oficiais, mas há erros: Threads carrossel é 20 (não 10); X vídeo é 512 MB/140 s ou 16 GB (não 1 GB); X GIF de 15 MB só na web. Muitos pixels recomendados não têm fonte oficial (2026-12-03).",
+   "value": "3 correções; pixels sem fonte",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "developers-facebook-com-docs-threads-posts",
+   "fonte_titulo": "Threads posts | Meta for Developers",
+   "nivel": "A",
+   "url": "https://developers.facebook.com/docs/threads/posts"
+  }
+ ]
+}

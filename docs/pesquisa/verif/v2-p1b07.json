@@ -1,0 +1,139 @@
+{
+  "verificador": "V2-P1B07",
+  "pass": 1,
+  "batch": 7,
+  "registros": [
+    {
+      "id": "bsky.links.client-shortening",
+      "veredito": "confirmada",
+      "evidencia": "const path = (urlp.pathname === '/' ? '' : urlp.pathname) + urlp.search + urlp.hash; if (path.length > 15) { return urlp.host + path.slice(0, 13) + '...' }",
+      "metodo": "urllib",
+      "url_lida": "https://raw.githubusercontent.com/bluesky-social/social-app/main/src/lib/strings/url-helpers.ts",
+      "nota": "toShortUrl (url-helpers.ts) e chamado por shortenLinks em rich-text-manip.ts, que roda em resolveRT antes de publicar (api/index.ts:205-216). O texto vira host+13+'...' quando o trecho passa de 15; o facet #link mantem features com a URL completa e o index e reajustado. Limite: MAX_GRAPHEME_LENGTH = 300 (constants.ts:67) e o lexicon exige maxGraphemes 300 - sem encurtar, a URL inteira conta."
+    },
+    {
+      "id": "bsky.alt.fits-x-1000",
+      "veredito": "confirmada",
+      "evidencia": "export const MAX_ALT_TEXT = 2000",
+      "metodo": "urllib",
+      "url_lida": "https://raw.githubusercontent.com/bluesky-social/social-app/main/src/lib/constants.ts",
+      "nota": "constants.ts linha 77. 1.000 <= 2.000, logo cabe. O limite de 1.000 do X nao foi verificado (a propria claim o declara fora de escopo)."
+    },
+    {
+      "id": "bsky.thread.reply-ref",
+      "veredito": "confirmada",
+      "evidencia": "\"reply\": { \"type\": \"ref\", \"ref\": \"#replyRef\" }, (linha 29) e \"replyRef\": { \"required\": [\"root\", \"parent\"] } (linhas 66-68)",
+      "metodo": "urllib",
+      "url_lida": "https://raw.githubusercontent.com/bluesky-social/atproto/main/packages/api/lexicons/app/bsky/feed/post.json",
+      "nota": "O schema fica no repo atproto (packages/api/lexicons/...), nao no Composer.tsx citado; o Composer.tsx confirma o outro lado - thread.posts em 373/1116/1539 e publicacao com replyToUri em 1171."
+    },
+    {
+      "id": "tool.vhs.tape-minimal",
+      "veredito": "confirmada",
+      "evidencia": "Output demo.gif | Set FontSize 46 | Set Width 1200 | Set Height 600 | Type \"echo 'Welcome to VHS!'\" | Sleep 500ms | Enter | Sleep 5s",
+      "metodo": "urllib",
+      "url_lida": "https://raw.githubusercontent.com/charmbracelet/vhs/main/README.md",
+      "nota": "README linhas 38-55, identicas ao value (comentarios omitidos); `vhs new demo.tape` na 23 e `vhs demo.tape` na 61."
+    },
+    {
+      "id": "tool.vhs.tape-structure",
+      "veredito": "confirmada",
+      "evidencia": "Setting must be administered at the top of the tape file. Any setting (except `TypingSpeed`) applied after a non-setting or non-output command will be ignored.",
+      "metodo": "urllib",
+      "url_lida": "https://raw.githubusercontent.com/charmbracelet/vhs/main/README.md",
+      "nota": "linhas 272-274; Require no topo em 258-259; Type/Sleep/Enter/Tab/Space/Backspace/Hide/Show no indice de comandos (222-233)."
+    },
+    {
+      "id": "cap.video.mp4-webm-gif-readme",
+      "veredito": "parcial",
+      "evidencia": "Output out.gif | Output out.mp4 | Output out.webm",
+      "valor_correto": "MP4/WebM confirmados no README. A pratica de GIF para README (gravar uma acao, 600-640 px de largura, 10 fps, checar legibilidade/tamanho) NAO consta no README do VHS: nao ha mencao a 640 px nem a fps fora de `Set Framerate 60`.",
+      "metodo": "urllib",
+      "url_lida": "https://raw.githubusercontent.com/charmbracelet/vhs/main/README.md",
+      "nota": "linhas 246-249. A aceitacao de WebM por LinkedIn/X/Threads/Bluesky/Reddit nao foi verificada (a claim ja assume isso)."
+    },
+    {
+      "id": "tool.vhs.wait",
+      "veredito": "parcial",
+      "evidencia": "timeout := v.Options.WaitTimeout; if c.Options != \"\" { ... timeout = t } | const WaitTick = 10 * time.Millisecond",
+      "valor_correto": "`Wait@10ms` define o TIMEOUT da espera (10 ms), nao o intervalo de checagem: o tick e a constante WaitTick = 10 ms e nao e configuravel. Timeout padrao de 15 s, regex e escopos Wait+Line/+Screen estao corretos.",
+      "metodo": "urllib",
+      "url_lida": "https://raw.githubusercontent.com/charmbracelet/vhs/main/command.go",
+      "nota": "command.go 142-166 (ticker fixo; c.Options vira timeout) e README 728 ('the wait timeout is 15s'). O regex de prompt citado e aplicacao, nao texto do README."
+    },
+    {
+      "id": "tool.vhs.fontsize-46-example",
+      "veredito": "confirmada",
+      "evidencia": "# Set up a 1200x600 terminal with 46px font. | Set FontSize 46 | Set FontSize 10 | Set FontSize 20 | Set FontSize 40",
+      "metodo": "urllib",
+      "url_lida": "https://raw.githubusercontent.com/charmbracelet/vhs/main/README.md",
+      "nota": "linhas 40-41 (tutorial) e 289-291 (outros exemplos); o README nao prescreve tamanho ideal de fonte."
+    },
+    {
+      "id": "tool.vhs.set-timing",
+      "veredito": "confirmada",
+      "evidencia": "Set PlaybackSpeed 0.5 # Make output 2 times slower | Set PlaybackSpeed 1.0 # Keep output at normal speed (default) | Set PlaybackSpeed 2.0 # Make output 2 times faster",
+      "metodo": "urllib",
+      "url_lida": "https://raw.githubusercontent.com/charmbracelet/vhs/main/README.md",
+      "nota": "TypingSpeed 500ms/1s/0.1 e Type@500ms em 414-426; Framerate 60 em 520; LoopOffset 5 e 50% em 539-540."
+    },
+    {
+      "id": "tool.vhs.overview",
+      "veredito": "confirmada",
+      "evidencia": "Write terminal GIFs as code for integration testing and demoing your CLI tools.",
+      "metodo": "urllib",
+      "url_lida": "https://raw.githubusercontent.com/charmbracelet/vhs/main/README.md",
+      "nota": "linha 12 (citacao exata); `vhs demo.tape` na 61; arquivos .tape guardados em repo git na secao de CI (846-847)."
+    },
+    {
+      "id": "tool.vhs.install",
+      "veredito": "confirmada",
+      "evidencia": "brew install vhs | pacman -S vhs | nix-env -iA nixpkgs.vhs | scoop install vhs | Or, use Docker to run VHS directly, dependencies included",
+      "metodo": "urllib",
+      "url_lida": "https://raw.githubusercontent.com/charmbracelet/vhs/main/README.md",
+      "nota": "linhas 84-99."
+    },
+    {
+      "id": "ch.nodejsdevbr.vagas-issues-q29c",
+      "veredito": "parcial",
+      "evidencia": "**Atenção**: Não aceitaremos vagas sem o nome da empresa contratante.",
+      "valor_correto": "Pre-requisito confirmado: o README exige o nome da empresa contratante, ao contrario do 'nome da empresa nao confirmado' do value. Exclusividade Node.js, issues, 14 dias e Front-End BR como inspiracao: confirmados.",
+      "metodo": "urllib",
+      "url_lida": "https://raw.githubusercontent.com/nodejsdevbr/vagas/main/README.md",
+      "nota": "Titulo: 'Vagas (Somente vagas de Node.JS - JavaScript e/ou TypeScript)'; 'Caso a issue passe de 14 dias e nao tiver manutencao, a mesma sera fechada por um moderador do repositorio'; 'Front-End BR que nos inspirou'."
+    },
+    {
+      "id": "ai.editlens.paper-iclr2026-q19a",
+      "veredito": "confirmada",
+      "evidencia": "Our model achieves state-of-the-art performance on both binary (F1=94.7%) and ternary (F1=90.4%) classification tasks in distinguishing human, AI, and mixed writing.",
+      "metodo": "urllib",
+      "url_lida": "https://arxiv.org/abs/2510.03154",
+      "nota": "Abs: '[Submitted on 3 Oct 2025]' e 'train EditLens, a regression model'; 'we commit to publicly releasing our models and dataset'. O README do repo confirma 'ICLR 2026 paper' e os links de modelos/dataset no HuggingFace."
+    },
+    {
+      "id": "ch.phpdevbr.vagas-issues-q29c",
+      "veredito": "confirmada",
+      "evidencia": "Não aceitaremos vagas sem o nome da empresa contratante. | a mesma será fechada por um moderador do repositório. | [MIT](/LICENSE) &copy; PHPDevBR ee FrontendBR",
+      "metodo": "urllib",
+      "url_lida": "https://raw.githubusercontent.com/phpdevbr/vagas/master/README.md",
+      "nota": "14 dias: 'Caso a issue passe de 14 dias e não tiver manutenção'. O 'ee' e typo do proprio README."
+    },
+    {
+      "id": "ch.rustdevbr.vagas-issues-q29c",
+      "veredito": "confirmada",
+      "evidencia": "Caso a issue passe de 30 dias e não tiver manutenção, a mesma será fechada automaticamente.",
+      "metodo": "urllib",
+      "url_lida": "https://raw.githubusercontent.com/rustdevbr/vagas/master/README.md",
+      "nota": "Titulo com cidade entre colchetes + vaga + empresa e 'Não aceitaremos vagas sem o nome da empresa contratante': confirmados."
+    },
+    {
+      "id": "ch.l041.channel-culture-adaptation-q29c",
+      "veredito": "parcial",
+      "evidencia": "É permitido, e até encorajado, promover seu próprio conteúdo.",
+      "valor_correto": "RustDevBr e TDC confirmados. Elemento r/brdev sem lastro: a sidebar do sub diz que promover conteudo proprio e permitido/encorajado e a regra 'Auto-promoção / Spam' (vista em agregador) permite projeto pessoal open-source; 'proibe mesmo gratuito ou open source' nao se sustenta. A quantidade 'seis' segue nao verificada.",
+      "metodo": "web_fetch",
+      "url_lida": "https://web.archive.org/web/20260224211253/https://old.reddit.com/r/brdev/",
+      "nota": "TDC: 'Toda palestra está vinculada a uma trilha específica e será avaliada pelo comitê técnico da trilha' (thedevconf.com/call4papers). RustDevBr: README master. Regras do r/brdev bloqueadas (403/Anubis em reddit.com, old.reddit.com, espelhos e jina); so a sidebar acima ficou legivel."
+    }
+  ]
+}

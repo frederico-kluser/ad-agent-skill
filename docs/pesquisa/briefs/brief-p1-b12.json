@@ -1,0 +1,213 @@
+{
+ "pass": 1,
+ "batch": 12,
+ "total": 18,
+ "sources": [
+  "news-ycombinator-com-item-id-25289254",
+  "news-ycombinator-com-item-id-45973709",
+  "news-ycombinator-com-newsfaq-html",
+  "news-ycombinator-com-showhn-html",
+  "openrouter-ai-collections-image-models",
+  "planalto-gov-br-ccivil-03-ato2015-2018-2018-lei-l13709-htm"
+ ],
+ "items": [
+  {
+   "id": "hn.show.supabase.beta-opening-comment",
+   "claim": "Na thread ‘Supabase Beta: Auth, SQL Editor, Benchmarks’ (03/12/2020), o comentário de abertura do fundador começa com uma frase seca sobre o que o produto é: ‘Hey HN, Supabase is an open source Firebase alternative. We're building the features of Firebase using enterprise-grade open source tools.’",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "news-ycombinator-com-item-id-25289254",
+   "fonte_titulo": "Comentário de kiwicopple na thread ‘Supabase Beta: Auth, SQL Editor, Benchmarks’ (03/12/2020) | Hacker News",
+   "nivel": "A",
+   "url": "https://news.ycombinator.com/item?id=25289254"
+  },
+  {
+   "id": "exp.hn.cloudflare-postmortem-1465-916",
+   "claim": "O item 45973709 do HN (‘Cloudflare outage on November 18, 2025 post mortem’), submetido por eastdakota em 18/11/2025, exibia 1.465 pontos e 916 comentários em 03/12/2026.",
+   "value": "1465 pontos; 916 comentários",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "news-ycombinator-com-item-id-45973709",
+   "fonte_titulo": "Cloudflare outage on November 18, 2025 post mortem (cloudflare.com) — página do item no Hacker News (métrica primária da plataforma; comentários de usuários = nível D)",
+   "nivel": "A",
+   "url": "https://news.ycombinator.com/item?id=45973709"
+  },
+  {
+   "id": "hn.show.shownew-threshold",
+   "claim": "Oficial: “Every Show HN appears on shownew. Once it clears a small points threshold, it will appear on the show page in the top bar.” O mesmo vale para Ask HN/asknew. A página não informa o número do limiar.",
+   "value": "pequeno limiar de pontos (valor não informado)",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "news-ycombinator-com-newsfaq-html",
+   "fonte_titulo": "Hacker News FAQ",
+   "nivel": "A",
+   "url": "https://news.ycombinator.com/newsfaq.html"
+  },
+  {
+   "id": "hn.ranking.other-factors",
+   "claim": "FAQ oficial: “Other factors affecting rank include user flags, anti-abuse software, software which demotes overheated discussions, account or site weighting, and moderator action.” O antiabuso descarta alguns votos; [flagged] = usuários marcaram o post como violação das diretrizes ou por não pertencer ao HN.",
+   "value": "flags | antiabuso | rebaixa 'overheated' | peso de conta/site | moderação",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "news-ycombinator-com-newsfaq-html",
+   "fonte_titulo": "Hacker News FAQ",
+   "nivel": "A",
+   "url": "https://news.ycombinator.com/newsfaq.html"
+  },
+  {
+   "id": "hn.ranking.karma-no-effect",
+   "claim": "FAQ oficial: “Do posts by users with more karma rank higher? No.” A FAQ cita “account or site weighting” entre os fatores, sem detalhar; contas novas aparecem com o nome em verde (“Green indicates a new account.”).",
+   "value": "karma não ranqueia",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "news-ycombinator-com-newsfaq-html",
+   "fonte_titulo": "Hacker News FAQ",
+   "nivel": "A",
+   "url": "https://news.ycombinator.com/newsfaq.html"
+  },
+  {
+   "id": "hn.ranking.points-over-time-power",
+   "claim": "FAQ oficial: “The basic algorithm divides points by a power of the time since a story was submitted. Comments in threads are ranked the same way.” Mas “You can't derive rank from votes and time alone.”",
+   "value": "pontos ÷ (tempo desde a submissão)^potência",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "news-ycombinator-com-newsfaq-html",
+   "fonte_titulo": "Hacker News FAQ",
+   "nivel": "A",
+   "url": "https://news.ycombinator.com/newsfaq.html"
+  },
+  {
+   "id": "hn.l077-show-ask-prefix-partial-q31b",
+   "claim": "Parcial: para divulgar projeto o prefixo oficial é 'Show HN' (título começa com 'Show HN'), mas só vale para algo que o público possa testar; blog posts, cadastros, newsletters, listas e landing pages/fundraisers não são Show HN. 'Ask HN' lista perguntas e outros textos (FAQ), não divulgação de produto (inferência).",
+   "value": "Show HN: só algo testável; 'apenas Show/Ask HN' incompleto (Tell HN, Launch HN não verificados)",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "news-ycombinator-com-newsfaq-html",
+   "fonte_titulo": "Hacker News FAQ",
+   "nivel": "A",
+   "url": "https://news.ycombinator.com/newsfaq.html"
+  },
+  {
+   "id": "hn.show.title-prefix",
+   "claim": "Oficial: “To post, submit a story whose title begins with \"Show HN\".” O prefixo 'Ask HN' também existe (FAQ). As páginas lidas não dizem que só existam esses dois prefixos.",
+   "value": "título iniciado por \"Show HN\"",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "news-ycombinator-com-newsfaq-html",
+   "fonte_titulo": "Hacker News FAQ",
+   "nivel": "A",
+   "url": "https://news.ycombinator.com/newsfaq.html"
+  },
+  {
+   "id": "hn.ranking.legacy-formula",
+   "claim": "No news.arc legado (espelho wting/hackernews) o rank usa gravity 1.8 e timebase 120: numerador (pontos−1)^0,8 e denominador ((idade_min+120)/60)^1,8 = (idade em horas + 2)^1,8. Confere com a L025 do manual.",
+   "value": "(pontos−1)^0,8 ÷ (idade_h+2)^1,8",
+   "tipo": "codigo-aberto",
+   "confianca": "moderada",
+   "fonte": "news-ycombinator-com-newsfaq-html",
+   "fonte_titulo": "Hacker News FAQ",
+   "nivel": "A",
+   "url": "https://news.ycombinator.com/newsfaq.html"
+  },
+  {
+   "id": "hn.l077-show-hn-confirmed-ask-hn-unverified-q31c",
+   "claim": "Parcial: confirmado só para Show HN - o título deve começar com 'Show HN' (showhn.html, lida em 2026-12-03). 'Ask HN' e a proibição de hashtags ('Nunca use #') não foram confirmados: newsguidelines.html falhou no fetch e o orçamento de chamadas acabou.",
+   "value": "Show HN: confirmado | Ask HN e '0 hashtags': não verificados",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "news-ycombinator-com-showhn-html",
+   "fonte_titulo": "Show HN (página oficial de regras)",
+   "nivel": "A",
+   "url": "https://news.ycombinator.com/showhn.html"
+  },
+  {
+   "id": "hn.show-hn.nao-trivial-sem-pedir-votos",
+   "claim": "As regras oficiais do Show HN exigem projeto não trivial ('Don't post quickly-generated one-offs; anybody can do that now') e proíbem pedir a amigos que votem ou comentem ('That's not ok on HN').",
+   "value": "projeto não trivial; sem pedir votos",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "news-ycombinator-com-showhn-html",
+   "fonte_titulo": "Show HN (página oficial de regras)",
+   "nivel": "A",
+   "url": "https://news.ycombinator.com/showhn.html"
+  },
+  {
+   "id": "hn.show-hn.official-rules-q31c",
+   "claim": "Show HN (oficial): título começa com 'Show HN'; só para algo que se possa testar (blog posts, cadastros, newsletters e listas são submissão comum); sem landing pages, fundraisers nem trabalho não pronto; projeto não trivial; não pedir upvote a amigos; versão menor não basta (grande reformulação provavelmente sim).",
+   "value": "título 'Show HN'; testável; não trivial; sem pedir upvote",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "news-ycombinator-com-showhn-html",
+   "fonte_titulo": "Show HN (página oficial de regras)",
+   "nivel": "A",
+   "url": "https://news.ycombinator.com/showhn.html"
+  },
+  {
+   "id": "hn.show-hn.prefixo-e-escopo",
+   "claim": "Na página oficial do HN, o título deve começar com 'Show HN' e só vale para algo que as pessoas possam experimentar: posts de blog, páginas de cadastro, newsletters, landing pages e captação de fundos não valem (use submissão comum).",
+   "value": "Show HN",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "news-ycombinator-com-showhn-html",
+   "fonte_titulo": "Show HN (página oficial de regras)",
+   "nivel": "A",
+   "url": "https://news.ycombinator.com/showhn.html"
+  },
+  {
+   "id": "img.openrouter.prices",
+   "claim": "Preços na OpenRouter: openai/gpt-image-2, o mais barato medido, US$ 0,006 no prompt curto e US$ 0,0135 no longo (cobrado por token), e acertou o texto; Seedream 4.5, US$ 0,04 por imagem, qualquer tamanho; Riverflow V2 Pro, US$ 0,15 por imagem 1K/2K e US$ 0,33 em 4K (fontes via font_inputs: US$ 0,03 cada, máx. 2).",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "openrouter-ai-collections-image-models",
+   "fonte_titulo": "Image Generation Models | OpenRouter",
+   "nivel": "A",
+   "url": "https://openrouter.ai/collections/image-models"
+  },
+  {
+   "id": "img.openrouter.top-models-slugs",
+   "claim": "Coleção de 08/09/2026: top models Nano Banana 2 (Gemini 3.1 Flash Image), GPT Image 2.5 Sunburst e Seedream 5.0 Flash. Slugs confirmados em páginas da OpenRouter: openai/gpt-image-2, bytedance-seed/seedream-4.5, sourceful/riverflow-v2-pro, black-forest-labs/flux.2-klein-4b.",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "openrouter-ai-collections-image-models",
+   "fonte_titulo": "Image Generation Models | OpenRouter",
+   "nivel": "A",
+   "url": "https://openrouter.ai/collections/image-models"
+  },
+  {
+   "id": "priv.lgpd.sensitive-biometric",
+   "claim": "LGPD art. 5º, II: dado pessoal sensível inclui dado genético ou biométrico vinculado a uma pessoa natural. Art. 11, I: consentimento 'de forma específica e destacada, para finalidades específicas'. Evitar usar fotos de pessoas em reconhecimento facial/biometria sem base própria.",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "planalto-gov-br-ccivil-03-ato2015-2018-2018-lei-l13709-htm",
+   "fonte_titulo": "Lei nº 13.709/2018 (LGPD), texto compilado — extração sem diacríticos; citações restauradas com a grafia oficial",
+   "nivel": "A",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm"
+  },
+  {
+   "id": "cmp.lgpd.art10-3-ripd-interesse-legitimo",
+   "claim": "LGPD, art. 10, §3º: a ANPD pode solicitar ao controlador relatório de impacto à proteção de dados pessoais quando o tratamento se fundar em interesse legítimo. Art. 7º, §7º: o tratamento posterior para novas finalidades exige propósitos legítimos e específicos e preservação dos direitos do titular.",
+   "value": "LGPD art. 10, §3º e art. 7º, §7º — lei em vigor",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "planalto-gov-br-ccivil-03-ato2015-2018-2018-lei-l13709-htm",
+   "fonte_titulo": "Lei nº 13.709/2018 (LGPD), texto compilado — extração sem diacríticos; citações restauradas com a grafia oficial",
+   "nivel": "A",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm"
+  },
+  {
+   "id": "cmp.lgpd.art9-acesso-transparencia",
+   "claim": "LGPD (Lei nº 13.709/2018), art. 9º, caput: o titular tem direito ao acesso facilitado às informações sobre o tratamento, que devem ser claras, adequadas e ostensivas — finalidade, forma e duração, controlador e contato, uso compartilhado, responsáveis e direitos (incisos I a VII). Lei em vigor.",
+   "value": "LGPD art. 9º, caput e I–VII — lei em vigor",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "planalto-gov-br-ccivil-03-ato2015-2018-2018-lei-l13709-htm",
+   "fonte_titulo": "Lei nº 13.709/2018 (LGPD), texto compilado — extração sem diacríticos; citações restauradas com a grafia oficial",
+   "nivel": "A",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm"
+  }
+ ]
+}

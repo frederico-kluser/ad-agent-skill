@@ -1,0 +1,155 @@
+{
+ "verificador": "V2-P3B04",
+ "pass": 3,
+ "batch": 4,
+ "registros": [
+  {
+   "id": "ai.humanizer.repo-stars-forks",
+   "veredito": "refutada",
+   "evidencia": "\"updated_at\": \"2026-12-03T23:22:25Z\", \"stargazers_count\": 76709, \"forks_count\": 6042, \"license\": {\"key\": \"mit\", \"spdx_id\": \"MIT\"}",
+   "valor_correto": "76.709 estrelas e 6.042 forks na leitura de 03/12/2026 (updated_at 2026-12-03T23:22:25Z); MIT e created_at 2026-01-18T05:30:15Z conferem. Contador ao vivo: escrever 'cerca de 77 mil (dez/2026)' ou reler na hora.",
+   "metodo": "web_fetch",
+   "url_lida": "https://api.github.com/repos/blader/humanizer",
+   "nota": "O brief traz 73.545 estrelas / 5.771 forks com updated_at 2026-11-25: snapshot defasado (o repo ganhou ~3 mil estrelas e ~270 forks). Citar 'cerca de 73 mil (nov/2026)' segue defensavel como numero datado; o valor fixo sem data nao."
+  },
+  {
+   "id": "ai.humanizer.open-source-and-sources",
+   "veredito": "confirmada",
+   "evidencia": "- [Wikipedia: Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) is the source for the pattern list.",
+   "metodo": "web_fetch",
+   "url_lida": "https://raw.githubusercontent.com/blader/humanizer/main/README.md",
+   "nota": "MIT confirmado na API (license.key = mit) e na secao License do README. A secao Sources diz tambem 'WikiProject AI Cleanup maintains the page' e cita El Attar, Donmez, Maurer e Falenska (2026) como fonte da cautela. Atencao de atribuicao: essas frases estao no README, nao na API - o campo fonte/url do brief aponta so para api.github.com."
+  },
+  {
+   "id": "ch.product-hunt.text-limits",
+   "veredito": "confirmada",
+   "evidencia": "You have up to 5,000 characters, and you can use bold, lists, links, quotes, and @mentions to tag your co-makers.",
+   "metodo": "web_fetch",
+   "url_lida": "https://help.producthunt.com/en/articles/17834537-4-build-your-product-page",
+   "nota": "Tambem literal na mesma pagina: 'Name (up to 40 characters). Just the product's name. No taglines or emoji.'; 'Tagline (up to 60 characters)'; 'Description (up to 500 characters)'; 'posted and pinned at the top of the discussion'. O '2026' do claim nao tem data visivel na pagina."
+  },
+  {
+   "id": "bsky.custom-feeds.descricao-palavra-chave",
+   "veredito": "parcial",
+   "evidencia": "Use keywords to add your posts to topic-specific feeds.",
+   "valor_correto": "So a parte de palavra-chave e sustentada ('Use keywords to add your posts to topic-specific feeds'). O post nao fala da API nem de descricao de feed e nao cita 'Bsky Growth (D)': a afirmacao sobre a API e a fonte D ficam nao verificadas nesta fonte.",
+   "metodo": "web_fetch",
+   "url_lida": "https://bsky.social/about/blog/7-27-2023-custom-feeds",
+   "nota": "A recomendacao ('consultar a descricao do feed antes de escolher a palavra-gatilho') e inferencia operacional, nao fato oficial: o tipo 'oficial' do brief e forte demais para o que a fonte diz. Para a parte da API, citar docs.bsky.app (nao lida aqui)."
+  },
+  {
+   "id": "bsky.custom-feeds.motor-de-descoberta",
+   "veredito": "parcial",
+   "evidencia": "we provide an open marketplace of feeds and let users choose which ones they want to use.",
+   "valor_correto": "O post confirma 'open marketplace of feeds', 'anyone can create a feed', 'super-powered hashtags or lists' e 'Use keywords...'. Falta a atribuicao a 'documentacao oficial': a fonte lida e o blog, que nao define os feeds como 'geradores de feed algoritmicos' nesses termos.",
+   "metodo": "web_fetch",
+   "url_lida": "https://bsky.social/about/blog/7-27-2023-custom-feeds",
+   "nota": "'superpowered hashtags' aparece literalmente em 'Use feeds as superpowered hashtags to follow along with live events'; a outra ocorrencia e 'super-powered hashtags or lists'. Se o manual citar 'documentacao oficial', trocar por 'blog oficial' ou ler docs.bsky.app."
+  },
+  {
+   "id": "exp.hashtags.estrutural-threads-bluesky-exagero",
+   "veredito": "parcial",
+   "evidencia": "Use feeds as superpowered hashtags to follow along with live events like sports games and TV show premieres.",
+   "valor_correto": "So a parte do Bluesky e sustentada (feeds por palavra-chave/hashtag). Nao constam desta fonte: tag de topico no Threads desde 07/12/2023, hashtags no LinkedIn com efeito nulo a negativo e hashtags no X. A pagina de ranking do Threads tambem nao menciona tags - a ressalva ao 'apenas' fica sem evidencia lida.",
+   "metodo": "web_fetch",
+   "url_lida": "https://bsky.social/about/blog/7-27-2023-custom-feeds",
+   "nota": "A data 07/12/2023, o efeito no LinkedIn e o comportamento do X nao foram verificados em nenhuma fonte do brief; tratar como nao verificavel, nao como fato."
+  },
+  {
+   "id": "bsky.feeds.reach-model-unverified",
+   "veredito": "confirmada",
+   "evidencia": "we provide an open marketplace of feeds and let users choose which ones they want to use.",
+   "metodo": "web_fetch",
+   "url_lida": "https://bsky.social/about/blog/7-27-2023-custom-feeds",
+   "nota": "O post tambem cita 'posts from accounts near your social graph' e feeds que 'prioritize your local social graph', mas nao mede alcance; 'Following estritamente cronologico em 2026' nao e afirmado no post de 2023. Os itens que o proprio brief marca como nao verificados seguem assim."
+  },
+  {
+   "id": "hook.postel.numero-definicao",
+   "veredito": "confirmada",
+   "evidencia": "Leads with a number a figure, amount or percentage in the opening line\u201conce you turn 30, it becomes almost impossible to get into YC\u201d",
+   "metodo": "web_fetch",
+   "url_lida": "https://www.postel.app/viral/founders",
+   "nota": "Tabela de aberturas lida via espelho de texto (r.jina.ai) do mesmo URL: o fetch direto cortou linhas da tabela. A regra e 'in the opening line', nao 'primeiro token' - o exemplo tem o numero no meio da frase. Regra operacional de 1a linha com numero e fiel."
+  },
+  {
+   "id": "x.postel.nov2026-mediana-277",
+   "veredito": "confirmada",
+   "evidencia": "The median one was 277 characters long, and the biggest, by @jia_seed, got 72.7 times its creator's usual views.",
+   "metodo": "web_fetch",
+   "url_lida": "https://www.postel.app/viral/founders",
+   "nota": "Cabecalho da pagina: 'Nov 2 - Nov 29, 2026 - 61 viral posts - 51 creators' - n=61 confere. A pagina nao detalha a metrica de caracteres (com/sem espacos, com link t.co); 'mediana de 277 caracteres' e o que esta escrito."
+  },
+  {
+   "id": "x.postel.nov2026-link-externo-10pct",
+   "veredito": "confirmada",
+   "evidencia": "69% had a photo or video (23% a video), and 10% linked out.",
+   "metodo": "web_fetch",
+   "url_lida": "https://www.postel.app/viral/founders",
+   "nota": "Frase completa: 'How the 61 viral startup posts opened. 69% had a photo or video (23% a video), and 10% linked out.' 10% de 61 equivale a ~6 posts; a pagina nao publica a contagem absoluta dessa linha."
+  },
+  {
+   "id": "hook.postel.pergunta-3pct",
+   "veredito": "confirmada",
+   "evidencia": "Asks a question the opening line asks a question\u201cthe starter kit is live :) let me know if you want a discuont?\u201d",
+   "metodo": "web_fetch",
+   "url_lida": "https://www.postel.app/viral/founders",
+   "nota": "A celula de participacao da mesma linha traz '3%2 post s' na extracao (HTML achatado; 2 posts de 61 = 3,3%). Exemplo da pagina: @SamuelBeek (o typo 'discuont' e do original)."
+  },
+  {
+   "id": "fmt.x.postel-69-photo-video",
+   "veredito": "confirmada",
+   "evidencia": "33% led with a number and 69% had a photo or video. The median one was 277 characters long",
+   "metodo": "web_fetch",
+   "url_lida": "https://www.postel.app/viral/founders",
+   "nota": "23% video e 10% link vem de '69% had a photo or video (23% a video), and 10% linked out.'; n=61 no cabecalho. Todos os numeros do claim conferem."
+  },
+  {
+   "id": "hook.postel.nov2026-aberturas",
+   "veredito": "confirmada",
+   "evidencia": "No clear hook the opening matches none of the other rows | 39%24 post s",
+   "metodo": "web_fetch",
+   "url_lida": "https://www.postel.app/viral/founders",
+   "nota": "Mesma tabela: numero 33%/20, lista 16%/10, I/we 3%/2, anuncia algo 3%/2, pergunta 3%/2, toma partido 2%/1 - soma 61 = n da pagina. Definicao de lista: 'three or more lines that start with a number, dash, bullet or arrow'."
+  },
+  {
+   "id": "hook.postel.convergencia-sem-controle",
+   "veredito": "confirmada",
+   "evidencia": "Of the 61 startup posts that went viral on X in the four weeks from November 2 to November 29, 2026 and passed Postel's content check, 33% led with a number",
+   "metodo": "web_fetch",
+   "url_lida": "https://www.postel.app/viral/founders",
+   "nota": "Categorias 39%/24, 33%/20, 16%/10, 3%/2 (1a pessoa) todas na tabela. A pagina apresenta composicao, sem grupo de controle nem afirmacao causal - a cautela do claim e metodologicamente correta. O '+19% no LinkedIn' nao esta nesta fonte (vem do manual)."
+  },
+  {
+   "id": "x.postel.viral-criterio",
+   "veredito": "confirmada",
+   "evidencia": "A creator's usual is the median views of their posts over the 60 days before the period ended, leaving out posts younger than three days.",
+   "metodo": "web_fetch",
+   "url_lida": "https://www.postel.app/viral/founders",
+   "nota": "Criterio completo: 'A post counts as viral when it gets at least 3 times its creator's usual views and 10,000 views in all.' A FAQ repete com outra formulacao ('60 days before that week ended (leaving out the last three days)') - inconsistencia interna da pagina; o claim segue o texto principal ('posts younger than three days'), que e o mais preciso."
+  },
+  {
+   "id": "x.postel.janela-movel-coorte",
+   "veredito": "confirmada",
+   "evidencia": "Every Tuesday. It covers the last four full weeks (Monday to Sunday), so a topic has enough posts to show what's working.",
+   "metodo": "web_fetch",
+   "url_lida": "https://www.postel.app/viral/founders",
+   "nota": "Cabecalho: 'Nov 2 - Nov 29, 2026 - 61 viral posts - 51 creators'. Exclusoes literais: 'Brands, news and fan accounts, politicians and aggregators are kept out. This page reads their original English posts from Nov 2 - Nov 29, 2026, leaving out replies and reposts.' 02/11/2026 e segunda e 29/11 domingo (4 semanas completas)."
+  },
+  {
+   "id": "th.rank.recent-signals",
+   "veredito": "confirmada",
+   "evidencia": "the engagement of descendants (e.g. replies, likes) on Text Post App within level 2 (i.e. replies to replies) over the past 6 hours",
+   "metodo": "web_fetch",
+   "url_lida": "https://transparency.meta.com/en-gb/features/explaining-ranking/ig-threads-feed",
+   "nota": "Tambem: 'over the past hour', 'over the past day', 'past week', 'past month', 'the ratio of likes to impressions' e 'the amount of time spent by users'. A pagina lista sinais, sem pesos nem definicao de duracao de 'janela curta' - a parte negativa do claim confere."
+  },
+  {
+   "id": "th.rank.feed-ai-system",
+   "veredito": "confirmada",
+   "evidencia": "The AI system behind Threads Feed automatically determines which content appears in your Feed, and in what order, by predicting what you're most likely to be interested in or engage with.",
+   "metodo": "web_fetch",
+   "url_lida": "https://transparency.meta.com/en-gb/features/explaining-ranking/ig-threads-feed",
+   "nota": "Previsoes no texto: 'How likely you are to create a reply to a post', 'click on a post', 'like a post', 'scroll past a post rather than engage with it'. Nenhuma previsao de repost no texto lido. Pagina 'UPDATED 7 MAR 2025'."
+  }
+ ]
+}

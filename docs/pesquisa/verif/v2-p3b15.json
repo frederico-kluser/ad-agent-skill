@@ -1,0 +1,92 @@
+{
+  "verificador": "V2-P3B15",
+  "pass": 3,
+  "batch": 15,
+  "registros": [
+    {
+      "id": "rd.webdev.showoff-saturday",
+      "veredito": "confirmada",
+      "evidencia": "Sharing your project, portfolio, or any other content that you want to either show off or request feedback on is limited to Showoff Saturday.",
+      "metodo": "web_fetch",
+      "url_lida": "https://web.archive.org/web/2026/https://old.reddit.com/r/webdev/",
+      "nota": "Reddit direto (www e old) devolveu 404 no fetch; o snapshot do Wayback (24/ago/2026) traz as Posting Guidelines literalmente. Também literal: 'Read and follow reddiquette; no excessive self-promotion. Please refer to the Reddit 9:1 rule'. Data de captura desconhecida no brief: o snapshot lido é de 2026-08-24."
+    },
+    {
+      "id": "lex.pt.telemovel-celular-pt-pt",
+      "veredito": "confirmada",
+      "evidencia": "Aparelho portátil com autonomia energética, que funciona em radiofrequência e permite efectuar ligações telefónicas. (Equivalente no português de Portugal: telemóvel.)",
+      "metodo": "urllib",
+      "url_lida": "https://dicionario.priberam.org/celular ; https://pt.wikipedia.org/wiki/Português_brasileiro",
+      "nota": "O texto extraído pelo web_fetch cortava a definição em 'que funciona em'; o HTML (urllib) traz a frase completa, com o parêntese do equivalente. Verbatim da Wikipédia PT: 'Há várias diferenças entre o português europeu e o português brasileiro ... principalmente nas variedades vernáculas; nos textos formais as diferenças também existem, mas são bem menores.' A página 'Língua portuguesa' repete a ideia. O trecho da Wikipédia não está em Priberam: a afirmação mistura as duas fontes."
+    },
+    {
+      "id": "paid.dailydev.managed-plan-no-public-rate-q31b",
+      "veredito": "confirmada",
+      "evidencia": "daily.dev Ads is one managed plan in three sizes: Starter, Growth and Scale, quoted per company rather than from a public rate card.",
+      "metodo": "web_fetch",
+      "url_lida": "https://business.daily.dev/resources/developer-ads-pricing-options-best-channels",
+      "nota": "O corpo confirma cada item: 'verified company page', 'a seat on the daily.dev homepage', 'In-Feed Native Ads or Digest sends scoped by tech stack', 'Sponsored Content is sold with guaranteed distribution and a read-floor commitment', 'Engagement Ads ... ongoing category sponsorships, with a minimum of one full month', 'Newsletter Ads in the Digest run by topical track' e 'Every format can be measured with the conversion pixel'. A página não traz data explícita; o texto se autodenomina de 2026."
+    },
+    {
+      "id": "bsky.alt.fits-x-1000",
+      "veredito": "confirmada",
+      "evidencia": "// Recommended is 100 per: https://www.w3.org/WAI/GL/WCAG20/tests/test3.html\n// but increasing limit per user feedback\nexport const MAX_ALT_TEXT = 2000",
+      "metodo": "web_fetch",
+      "url_lida": "https://raw.githubusercontent.com/bluesky-social/social-app/main/src/lib/constants.ts",
+      "nota": "O limite de 1.000 do X não é tratado nesta fonte nem nesta rodada (Q28 declara-o fora de escopo); o que a afirmação precisa — 1.000 caber em 2.000 — está literal. Constante lida na branch main, sem data no arquivo."
+    },
+    {
+      "id": "fmt.poll-flypost-minus58-n47",
+      "veredito": "parcial",
+      "evidencia": "And polls were the worst thing in the entire study, at 58% down. Only 47 creators qualified for the poll test, so treat that as a strong hint rather than a settled number.",
+      "valor_correto": "Conteúdo confirmado (Flypost, out/2026: enquete −58%, 47 criadores, 'strong hint rather than a settled number', 'nothing in our data recommends a poll'). O que falha é a FONTE do brief: authoredup.com/blog/best-performing-content-on-linkedin não contém 'Flypost', '-58%' nem '47'; é o estudo da AuthoredUp (3 mi de posts). Citar https://www.flypost.io/learn/linkedin-algorithm-study-data.",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.flypost.io/learn/linkedin-algorithm-study-data ; https://authoredup.com/blog/best-performing-content-on-linkedin",
+      "nota": "A página citada no brief (AuthoredUp) foi lida inteira e não trata de enquetes com −58%: dá à enquete 1,78× alcance e 0,37× engajamento, outro método (entre perfis). O número existe na Flypost, para quem a afirmação atribui o dado; a 'fonte' do brief está trocada."
+    },
+    {
+      "id": "fmt.flypost-image-and-carousel",
+      "veredito": "parcial",
+      "evidencia": "The same person's image posts earned 35% more reactions than their own text posts. It worked for 73% of the 1,047 creators we could test this way ... In July the figure was 33%",
+      "valor_correto": "Conteúdo confirmado na Flypost (imagem 1,35×/+35%, 1.047 criadores, 73%, jul/2026 +33%; carrossel 1,11×/+11%, 224 criadores, 55%). O que falha é a FONTE do brief: authoredup.com/blog/best-performing-content-on-linkedin não contém 'Flypost' nem esses números (lá o carrossel é documento: 1,39×/1,30×, 4,88% dos posts). Citar https://www.flypost.io/learn/linkedin-algorithm-study-data.",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.flypost.io/learn/linkedin-algorithm-study-data ; https://authoredup.com/blog/best-performing-content-on-linkedin",
+      "nota": "Os dois estudos têm números diferentes para imagem e carrossel; usar o da Flypost quando a afirmação diz 'Flypost'. O texto da Flypost também ressalva que metade dos criadores se beneficiou no carrossel ('worth trying rather than safe bets')."
+    },
+    {
+      "id": "fmt.authoredup-3m-format-multipliers",
+      "veredito": "confirmada",
+      "evidencia": "Document (carousel) 1.39x 1.30x 4.88% | Image 1.20x 1.33x 57.16% | Poll 1.78x 0.37x 1.16% | Text-only 1.07x 0.78x 11.59% | Video 0.86x 0.93x 10.61%",
+      "metodo": "urllib",
+      "url_lida": "https://authoredup.com/blog/best-performing-content-on-linkedin",
+      "nota": "Tabela do HTML (o web_fetch omitiu as colunas numéricas): cabeçalho 'Reach Multiplier | Engagement Multiplier | Share of All Posts', fonte 'AuthoredUp analysis of 3 million LinkedIn posts, personal profiles only, March 2025–February 2026. Multipliers are relative to each profile's own median performance'. Página publicada 28/jul/2025, atualizada 5/nov/2026. Ressalva do próprio texto: 4.88% aparece como 'of profiles' na prosa, mas a coluna é 'Share of All Posts' e 12,92% dos salvos ÷ 2,6 ≈ 5% fecha com share de conteúdo; o 1,78×/0,37× da enquete é entre perfis, não intra-criador."
+    },
+    {
+      "id": "x.hashtags.spam-threshold",
+      "veredito": "parcial",
+      "evidencia": "using trending or popular hashtags with an intent to subvert or manipulate a conversation or to drive traffic or attention to accounts, websites, products, services, or initiatives",
+      "valor_correto": "A proibição está verbatim na versão ATUAL da política (cabeçalho 'April 2025'), não numa página de 21/nov/2024: a captura de 22/nov/2024 (versão 'November 2024') não exibe as listas 'Not Allowed' com esse item. A recomendação de ≤2 hashtags vem de OUTRA página oficial ('We recommend using no more than 2 hashtags per post as best practice, but you may use as many hashtags in a post as you like'), não da política de Autenticidade. Não há limiar numérico; 'excessive, unrelated hashtags' seguem proibidas.",
+      "metodo": "web_fetch",
+      "url_lida": "https://help.x.com/en/rules-and-policies/authenticity ; https://web.archive.org/web/2026/https://help.x.com/en/using-x/how-to-use-hashtags ; https://web.archive.org/web/20241121000000/https://help.x.com/en/rules-and-policies/authenticity",
+      "nota": "A política atual acrescentou as listas detalhadas em relação à versão de nov/2024; o trecho das hashtags só foi lido na versão de abril/2025. 'Permite quantas quiser' é literal da página de hashtags, mas convive com a proibição de hashtags excessivas e não relacionadas na política de Autenticidade."
+    },
+    {
+      "id": "alt.bluesky.limite-historico",
+      "veredito": "parcial",
+      "evidencia": "Each image gets its own description of up to 2,000 characters, and videos have an ALT option too.",
+      "valor_correto": "Confirmado na fonte citada (out/2026): 2.000 caracteres por imagem e 300 no post. NÃO confirmado ali: o limite de 1.000 em ago/2024 e a elevação 'até jan/2025'. Indícios de terceiros: blog alemão registra 1.000 em jun/2024 e 2.000 em ago/2025; post no Bluesky de 11/jan/2025 já cita 2.000. Nenhum changelog oficial foi lido; o commit que teria elevado a constante não foi localizado.",
+      "metodo": "web_fetch",
+      "url_lida": "https://getskyscraper.com/blog/how-to-add-alt-text-on-bluesky ; https://web-cdn.bsky.app/profile/archonxs.bsky.social/post/3lfg5udtju22v ; https://blindleben.wordpress.com/2025/07/28/bildbeschreibung-mit-stellvertreter-bild/",
+      "nota": "O blog do fornecedor cobre só o estado atual e a razão de haver espaço para transcrever capturas; não menciona 1.000 nem datas de mudança. A frase 'a interface limitava a 1.000 em ago/2024' é plausível (constante MAX_ALT_TEXT=1000 desde abr/2023), mas a data da elevação a 2.000 não foi provada."
+    },
+    {
+      "id": "ai.maxplanck.corpus-versoes",
+      "veredito": "parcial",
+      "evidencia": "we transcribed and analyzed about 280,000 English-language videos of presentations, talks, and speeches from more than 20,000 YouTube channels of academic institutions",
+      "valor_correto": "Os ~280.000 vídeos em inglês de >20.000 canais acadêmicos são do resumo da v1 (3/set/2024), não de jun/2025: a versão de 30/jun/2025 (v2) já traz 740.249 h, 360.445 palestras e 771.591 podcasts — os mesmos números da v3 (8/jul/2025). A v4 é de 16/jul/2026 (e o resumo dela passou a 737.083 h / 824.634 episódios).",
+      "metodo": "web_fetch",
+      "url_lida": "https://arxiv.org/abs/2409.01754v1 ; https://arxiv.org/abs/2409.01754v2 ; https://arxiv.org/html/2409.01754v3 ; https://arxiv.org/abs/2409.01754",
+      "nota": "Afiliação do v3: 'Max-Planck Institute for Human Development, Germany', e-mail @mpib-berlin.mpg.de; o HTML v3 datado '08 Jul 2025' repete 740.249 h / 360.445 / 771.591. O histórico de versões na página abs confirma v1 3/set/2024, v2 30/jun/2025, v3 8/jul/2025 e v4 16/jul/2026 — logo 'resumo inicial citado em jun/2025' não fecha: em junho a versão já era a v2, com os números novos."
+    }
+  ]
+}

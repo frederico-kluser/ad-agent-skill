@@ -1,0 +1,156 @@
+{
+  "verificador": "V2-P2B07",
+  "pass": 2,
+  "batch": 7,
+  "registros": [
+    {
+      "id": "links.utm-chatgpt-openai",
+      "veredito": "confirmada",
+      "evidencia": "ChatGPT may add the UTM parameters utm_source=openai or utm_source=chatgpt.com to URLs that it is using as sources.",
+      "metodo": "web_fetch",
+      "url_lida": "https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing",
+      "nota": "A nota da Wikipédia remete para T387903, não para a FAQ. A FAQ oficial de publishers da OpenAI (help.openai.com, artigo 12627856) confirma a adição automática de utm_source=chatgpt.com; a data 15/10/2026 não consta da página citada."
+    },
+    {
+      "id": "lex.en.era-gpt",
+      "veredito": "confirmada",
+      "evidencia": "Mid-2024 to mid-2025 (GPT-4o): align with, bolstered, crucial, emphasizing, enhance, enduring, fostering, highlighting, pivotal, showcasing, underscore, vibrant",
+      "metodo": "web_fetch",
+      "url_lida": "https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing",
+      "nota": "As listas de GPT-4 (2023–meados/2024) e GPT-5 (meados/2025–meados/2026) batem palavra a palavra; a linha do GPT-5 ressalva '(plus words associated with ...)'."
+    },
+    {
+      "id": "alt.bluesky.adocao.independente",
+      "veredito": "confirmada",
+      "evidencia": "Actually, 19.9%. This is a lot better than Twitter in 2019!",
+      "metodo": "web_fetch",
+      "url_lida": "https://digitalseams.com/blog/image-descriptions-on-bluesky",
+      "nota": "2.851.876 skeets com imagem, 14–21/jul/2025; '80% of image posts in Bluesky today have no image description'; Twitter 2019: 0,1% (Gleason et al.)."
+    },
+    {
+      "id": "lex.pt.telemovel-celular-pt-pt",
+      "veredito": "confirmada",
+      "evidencia": "principalmente nas variedades vernáculas; nos textos formais as diferenças também existem, mas são bem menores.",
+      "metodo": "web_fetch",
+      "url_lida": "https://dicionario.priberam.org/celular | https://pt.wikipedia.org/wiki/Portugu%C3%AAs_brasileiro",
+      "nota": "Priberam regista 'celular' como [Brasil] e 'telemóvel' como [Portugal], com a mesma definição; a tabela da Wikipédia PT traz '(telefone) celular | telemóvel'."
+    },
+    {
+      "id": "exp.hn.show-hn-volume-dilution",
+      "veredito": "parcial",
+      "evidencia": "2025 hit 28,302 posts. That's nearly a 3x increase from the pre-COVID baseline.",
+      "valor_correto": "~200/dia e mediana 2 confirmados; 28.302 posts em 2025 (~3× a base de ~10 mil). O texto não afirma que o volume mensal mais que dobrou em 24 meses.",
+      "metodo": "web_fetch",
+      "url_lida": "https://danfking.github.io/blog/2026/04/23/show-hn-by-the-numbers",
+      "nota": "A frase citada no brief não é literal: o artigo diz 'competing with roughly 200 other Show HN posts on any given day' e '200+ Show HN posts per day in 2026'."
+    },
+    {
+      "id": "exp.hn.github-share-all-show-hn-27pct",
+      "veredito": "parcial",
+      "evidencia": "188,085 posts total, of which 51,338 (27%) link to a GitHub repo.",
+      "valor_correto": "27% (51.338/188.085) confirmado. A comparação com 38,7% (52 semanas; base 35,4%) não está neste artigo nem foi localizada.",
+      "metodo": "web_fetch",
+      "url_lida": "https://danfking.github.io/blog/2026/04/23/show-hn-by-the-numbers",
+      "nota": "A janela do dataset (2012–abril/2026) é realmente muito mais longa que 52 semanas; o número 38,7% não foi verificado."
+    },
+    {
+      "id": "ai.cbs.rotulo-queda-engajamento-q19a",
+      "veredito": "confirmada",
+      "evidencia": "Emotionally driven content - AI-enhanced: approximately 24 percentage points lower emotional engagement - AI-generated: approximately 46 percentage points",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.cbs.dk/en/latest/ai-labels-reduce-social-media-engagement",
+      "nota": "Também 'Rational content: AI-enhanced ~13 pp; AI-generated ~27 pp'."
+    },
+    {
+      "id": "ai.label.cbs-effect-sizes",
+      "veredito": "confirmada",
+      "evidencia": "Rational content - AI-enhanced: approximately 13 percentage points lower emotional engagement - AI-generated: approximately 27 percentage points",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.cbs.dk/en/latest/ai-labels-reduce-social-media-engagement",
+      "nota": "Os quatro valores (-46/-27/-24/-13) constam dos bullets do estudo; emotional: 24/46."
+    },
+    {
+      "id": "ai.label.cbs-timing",
+      "veredito": "confirmada",
+      "evidencia": "When AI-enhanced content was labelled only after users had seen it, the negative effect was reduced by approximately 13 percentage points",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.cbs.dk/en/latest/ai-labels-reduce-social-media-engagement",
+      "nota": "'For fully AI-generated content, timing made no difference and engagement declined to the same extent.'"
+    },
+    {
+      "id": "ai.cbs.desenho-2-experimentos-q19a",
+      "veredito": "confirmada",
+      "evidencia": "The researchers carried out two online experiments involving almost 700 participants",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.cbs.dk/en/latest/ai-labels-reduce-social-media-engagement",
+      "nota": "Autores: Freya Seeger, Michael Wessel e Christiane Lehrer (Department of Digitalization, CBS); publicado na Electronic Markets."
+    },
+    {
+      "id": "ai.label.cbs-design",
+      "veredito": "confirmada",
+      "evidencia": "who viewed posts labelled as either human-created, AI-enhanced or AI-generated. This made it possible to isolate the effect of the label itself.",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.cbs.dk/en/latest/ai-labels-reduce-social-media-engagement",
+      "nota": "O artigo diz que o conteúdo era idêntico ('even though the content itself was identical')."
+    },
+    {
+      "id": "ai.cbs.momento-do-rotulo-q19a",
+      "veredito": "confirmada",
+      "evidencia": "When AI-enhanced content was labelled only after users had seen it, the negative effect was reduced by approximately 13 percentage points",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.cbs.dk/en/latest/ai-labels-reduce-social-media-engagement",
+      "nota": "Para conteúdo 100% gerado por IA, o momento não fez diferença."
+    },
+    {
+      "id": "tool.bytediagram",
+      "veredito": "confirmada",
+      "evidencia": "Free includes unlimited projects, 2 AI credits/month, hard limits.nodes = 30, basic export, and GIF export.",
+      "metodo": "web_fetch",
+      "url_lida": "https://bytediagram.com/blog/best-free-tools-animated-architecture-diagrams.html",
+      "nota": "MP4/vídeo: 'not on Free—it appears on Pro ($9/mo) and Gold/Business ($39/mo)'. Factos verificados em 7/10/2026 (IST); a data de publicação 06/10/2026 não aparece na extração."
+    },
+    {
+      "id": "fmt.x.text-vs-image-tradeoff",
+      "veredito": "parcial",
+      "evidencia": "Text posts lead with a 3.56% median engagement rate, outperforming images (3.40%) by a slim margin",
+      "valor_correto": "3,56% vs 3,40% confirmado. Ordinal (270 mil posts): não-imagem 33.103 impressões vs 13.871 (≈2,4×) e 1,47% vs 1,22% por impressão — não 0,79%/0,68%.",
+      "metodo": "web_fetch",
+      "url_lida": "https://buffer.com/resources/twitter-timeline-algorithm/ | https://www.tryordinal.com/blog/social-media-images",
+      "nota": "Os valores 0,79%/0,68% não foram encontrados na fonte Ordinal indicada pelo brief; a direção 'texto alcança mais, imagem converte mais por impressão' confirma-se."
+    },
+    {
+      "id": "fmt.x.free-accounts-links-near-zero",
+      "veredito": "confirmada",
+      "evidencia": "Since March 2025, link posts from regular accounts have effectively dropped to a 0% engagement rate",
+      "metodo": "web_fetch",
+      "url_lida": "https://buffer.com/resources/twitter-timeline-algorithm/ | https://buffer.com/resources/state-of-social-media-engagement-2026/",
+      "nota": "0,40% (texto), 0,25% (vídeo), Premium 0,28%/0,90%/0,85%, 18,8 M posts/71 mil contas e ~10× alcance constam de buffer.com/resources/twitter-timeline-algorithm/; a URL citada (State of 2026) confirma o 0% e os 18,8 M da análise Premium, mas não os 71 mil contas nem as percentagens por formato."
+    },
+    {
+      "id": "fmt.buffer.sample-52m",
+      "veredito": "parcial",
+      "evidencia": "We analyzed over 52 million posts across 10 platforms to discover the state of social media engagement in 2026.",
+      "valor_correto": "52M+ posts em 10 plataformas, publicado 5/mar/2026, dados até 3/dez/2025 (2025 vs 2024). '200.000+ contas' e jan/2024–dez/2025 são do estudo de Instagram (9,6 M posts); no relatório, 220.000+ contas só na subanálise de respostas.",
+      "metodo": "web_fetch",
+      "url_lida": "https://buffer.com/resources/state-of-social-media-engagement-2026/",
+      "nota": "A lista de 7 redes não bate com as 10 plataformas do relatório."
+    },
+    {
+      "id": "med.buffer.platform-metrics",
+      "veredito": "confirmada",
+      "evidencia": "engagement rate for most platforms, engagement as a percentage of reach for Instagram, total interactions for Bluesky and Mastodon, and views for YouTube",
+      "metodo": "web_fetch",
+      "url_lida": "https://buffer.com/resources/state-of-social-media-engagement-2026/",
+      "nota": "LinkedIn inclui cliques: 'LinkedIn, for example, includes clicks in its engagement rate, while most other platforms don't'."
+    },
+    {
+      "id": "exp.buffer.platform-medians-2025",
+      "veredito": "parcial",
+      "evidencia": "LinkedIn has the highest median engagement rate of any platform in our dataset at ~6.1% in 2025. It dipped slightly from ~6.5% in 2024",
+      "valor_correto": "6,1% (6,5%) e 2,8% (2,0%) constam das secções por plataforma; a tabela 'Typical engagement in 2025' do mesmo relatório diz LinkedIn ~6,2% e X ~2,5% — fonte internamente inconsistente.",
+      "metodo": "web_fetch",
+      "url_lida": "https://buffer.com/resources/state-of-social-media-engagement-2026/",
+      "nota": "X: ~2,0% (2024) → ~2,8% (2025); Threads: ~4,4% → ~3,6% (sem conflito). O gráfico YoY do LinkedIn também dá 6,4% → 6,1%."
+    }
+  ]
+}

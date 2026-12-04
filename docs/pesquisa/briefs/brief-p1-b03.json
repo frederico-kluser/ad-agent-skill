@@ -1,0 +1,160 @@
+{
+ "pass": 1,
+ "batch": 3,
+ "total": 13,
+ "sources": [
+  "bsky-app-profile-bsky-app-post-3mni6hmaff22u",
+  "bsky-app-profile-bsky-app-post-3mnslrkd6ok2g",
+  "bsky-social-about-blog-7-27-2023-custom-feeds",
+  "business-daily-dev-resources-developer-ads-pricing-options-best-channels",
+  "business-reddit-com-advertise-ad-types-image-ads",
+  "camara-leg-br-proposicoesweb-fichadetramitacao-idproposicao-2487262",
+  "carbonads-net-compare",
+  "changelog-com-news-submit"
+ ],
+ "items": [
+  {
+   "id": "bsky.limits.volatility-2026",
+   "claim": "Limites do Bluesky mudaram em 2026: imagem 1→2 MB e 4000x4000 (22/04), galeria anunciada (02/06), vídeo 100→300 MB (04/06) e 10 min (25/08). Há proposta comunitária (#5171) para 2.000 graphemes, mas em 07/04/2026 o time reafirmou o limite de 300.",
+   "value": "revisar a cada release",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "bsky-app-profile-bsky-app-post-3mni6hmaff22u",
+   "fonte_titulo": "Post da conta oficial @bsky.app (04/06/2026): limite de upload de vídeo de 100MB para 300MB",
+   "nivel": "A",
+   "url": "https://bsky.app/profile/bsky.app/post/3mni6hmaff22u"
+  },
+  {
+   "id": "bsky.img.gallery-embed",
+   "claim": "Galeria é outro embed (app.bsky.embed.gallery, campo items): limite suave de 10 itens nas UIs de autoria e teto de schema 20, anunciada em 02/06/2026; o post oficial da v1.123 (08/06/2026) começa com 'You can now attach up to' (número truncado no trecho lido).",
+   "value": "soft 10 / schema 20",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "bsky-app-profile-bsky-app-post-3mnslrkd6ok2g",
+   "fonte_titulo": "Post da conta oficial @bsky.app (08/06/2026): v1.123 is live (trecho truncado)",
+   "nivel": "A",
+   "url": "https://bsky.app/profile/bsky.app/post/3mnslrkd6ok2g"
+  },
+  {
+   "id": "bsky.custom-feeds.descricao-palavra-chave",
+   "claim": "É prática coerente consultar a descrição do Custom Feed do nicho antes de escolher a palavra-gatilho ou hashtag: a API expõe a descrição de cada feed e o blog oficial cita feeds por palavra-chave. Bsky Growth (D) diz que feeds por hashtag exigem a hashtag específica.",
+   "value": "ler a descrição do feed",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "bsky-social-about-blog-7-27-2023-custom-feeds",
+   "fonte_titulo": "Blog do Bluesky sobre Custom Feeds (post de 27/07/2023, conforme a URL)",
+   "nivel": "A",
+   "url": "https://bsky.social/about/blog/7-27-2023-custom-feeds"
+  },
+  {
+   "id": "bsky.custom-feeds.motor-de-descoberta",
+   "claim": "A documentação oficial do Bluesky define Custom Feeds como geradores de feed algorítmicos (o que o usuário vê como timeline), criáveis por qualquer pessoa; o blog oficial (27/07/2023) os descreve como mercado aberto escolhido pelo usuário, usável como 'superpowered hashtags' e por palavras-chave.",
+   "value": "Custom Feeds",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "bsky-social-about-blog-7-27-2023-custom-feeds",
+   "fonte_titulo": "Blog do Bluesky sobre Custom Feeds (post de 27/07/2023, conforme a URL)",
+   "nivel": "A",
+   "url": "https://bsky.social/about/blog/7-27-2023-custom-feeds"
+  },
+  {
+   "id": "exp.hashtags.estrutural-threads-bluesky-exagero",
+   "claim": "Há mecanismo oficial de descoberta por etiqueta no Threads (tag de tópico desde 07/12/2023) e no Bluesky (Custom Feeds por palavra-chave), mas 'apenas' é exagero: o LinkedIn ainda aceita hashtags (efeito nulo a negativo) e o X mantém hashtags em posts comuns.",
+   "value": "Threads + Bluesky (não exclusivo)",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "bsky-social-about-blog-7-27-2023-custom-feeds",
+   "fonte_titulo": "Blog do Bluesky sobre Custom Feeds (post de 27/07/2023, conforme a URL)",
+   "nivel": "A",
+   "url": "https://bsky.social/about/blog/7-27-2023-custom-feeds"
+  },
+  {
+   "id": "bsky.feeds.reach-model-unverified",
+   "claim": "Confirmado: descoberta por Custom Feeds, um mercado aberto de feeds escolhidos pelo usuário (blog oficial, 2023). Não verificados: o papel de reposts e da 'vizinhança social' no alcance e o 'Following estritamente cronológico' em 2026.",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "bsky-social-about-blog-7-27-2023-custom-feeds",
+   "fonte_titulo": "Blog do Bluesky sobre Custom Feeds (post de 27/07/2023, conforme a URL)",
+   "nivel": "A",
+   "url": "https://bsky.social/about/blog/7-27-2023-custom-feeds"
+  },
+  {
+   "id": "paid.dailydev.managed-plan-no-public-rate-q31b",
+   "claim": "A daily.dev Ads não publica tabela: vende plano gerenciado em três tamanhos (Starter, Growth, Scale), 'quoted per company'. O pacote junta página de empresa verificada, vaga na homepage, campanhas In-Feed por stack, conteúdo patrocinado com 'read floor', patrocínios mensais e slots de digest, medidos por um pixel.",
+   "value": "sem tabela; plano Starter/Growth/Scale sob cotação",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "business-daily-dev-resources-developer-ads-pricing-options-best-channels",
+   "fonte_titulo": "Developer ads pricing, options and best channels in 2026 | daily.dev Ads (data na busca: 2026-10-07; oficial só para claims da própria daily.dev)",
+   "nivel": "A",
+   "url": "https://business.daily.dev/resources/developer-ads-pricing-options-best-channels"
+  },
+  {
+   "id": "paid.reddit.image-file-size-3mb-vs-20mb",
+   "claim": "Tamanho máximo de arquivo em anúncio de imagem do Reddit: 3 MB segundo o Learning Hub (27/01/2026), mas a página oficial Image Ads lista JPEG/PNG de até 20 MB (1:1 ou 16:9, 1200×628 px ou mais). Orientar até 3 MB, o valor mais restritivo.",
+   "value": "3 MB (Learning Hub) x 20 MB (Image Ads)",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "business-reddit-com-advertise-ad-types-image-ads",
+   "fonte_titulo": "Image Ads | Reddit for Business",
+   "nivel": "A",
+   "url": "https://www.business.reddit.com/advertise/ad-types/image-ads"
+  },
+  {
+   "id": "cmp.pl2338.status-camara-2026-12",
+   "claim": "PL 2338/2023 (marco legal da IA; origem no Senado): na ficha da Câmara lida em 03/12/2026 a situação é “Aguardando Parecer do(a) Relator(a)” na Comissão Especial. Continua projeto, não é lei. Tramita em regime de prioridade, com comissão especial de 34 titulares (Agência Câmara, 10/06/2025).",
+   "value": "proposta — Aguardando Parecer do(a) Relator(a) (03/12/2026)",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "camara-leg-br-proposicoesweb-fichadetramitacao-idproposicao-2487262",
+   "fonte_titulo": "PL 2338/2023 - ficha de tramitação",
+   "nivel": "A",
+   "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2487262"
+  },
+  {
+   "id": "paid.carbon.format-targeting-q31b",
+   "claim": "Formato da Carbon: um anúncio nativo (imagem pequena + texto) em sites de desenvolvedores e design selecionados. Segmentação por contexto da página e categoria do site, país, sistema operacional e navegador, sem perfil de leitor.",
+   "value": "1 anúncio nativo (imagem pequena + texto); segmentação contextual",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "carbonads-net-compare",
+   "fonte_titulo": "Developer Advertising Networks Compared (2026) | Carbon Ads (data na busca: 2026-11-21; vale como oficial só para claims da própria Carbon, os claims sobre concorrentes são pista)",
+   "nivel": "A",
+   "url": "https://www.carbonads.net/compare"
+  },
+  {
+   "id": "paid.carbon.pricing-quoted-q31b",
+   "claim": "A Carbon Ads cobra por CPM e cota cada campanha, planejada em torno de 1M+ impressões por mês (taxa negociada com a equipe); há opção nativa de pay-per-click. Não há tabela pública nem mínimo em dólares publicado.",
+   "value": "CPM sob cotação; ~1M+ impressões/mês; pay-per-click opcional",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "carbonads-net-compare",
+   "fonte_titulo": "Developer Advertising Networks Compared (2026) | Carbon Ads (data na busca: 2026-11-21; vale como oficial só para claims da própria Carbon, os claims sobre concorrentes são pista)",
+   "nivel": "A",
+   "url": "https://www.carbonads.net/compare"
+  },
+  {
+   "id": "ch.compare.self-promo-tolerance",
+   "claim": "A tolerância à autopromoção varia por canal: o Changelog News aceita o próprio trabalho, mas não produtos/serviços comerciais ('Sponsorship is your path'); o Lobsters tolera <1/4 do histórico e veta nos primeiros 70 dias; o Product Hunt é o lugar do lançamento próprio, mas proíbe pedir upvotes e contas de empresa.",
+   "value": "Changelog News: sim, sem comercial; Lobsters: <1/4; Product Hunt: sim, sem pedir upvote",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "changelog-com-news-submit",
+   "fonte_titulo": "Submit news - Changelog News",
+   "nivel": "A",
+   "url": "https://changelog.com/news/submit"
+  },
+  {
+   "id": "ch.coverage.five-more-global-channels",
+   "claim": "Adaptar o texto a cada canal é confirmado por regras oficiais divergentes (Product Hunt, Lobsters, Changelog News, dev.to, awesome-lists), mas 'seis' é escolha de design: há ≥5 canais globais fora das 6 redes, cada um com formato próprio (ficha do PH, pitch, entrada curada, artigo com aviso de IA, link + tags).",
+   "value": "≥5 canais fora das 6 redes: Product Hunt, Changelog News, awesome-lists, dev.to, Lobsters",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "changelog-com-news-submit",
+   "fonte_titulo": "Submit news - Changelog News",
+   "nivel": "A",
+   "url": "https://changelog.com/news/submit"
+  }
+ ]
+}

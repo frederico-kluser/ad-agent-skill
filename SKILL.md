@@ -46,6 +46,8 @@ Colete (veja `references/consultoria.md` para o roteiro e modelos de fala): nome
 ### 4. Escrever
 `python scripts/ad.py blueprint` lista os 7 moldes (`show-hn`, `post-mortem`, `workflow-in-public`, `benchmark`, `saveable`, `humor`, `case-cliente`); `ad.py blueprint <nome>` mostra a estrutura, exemplos **reais verificados** e ressalvas. Protocolo de redação em `references/escrita.md`: fatos → molde → rascunho → lint → revisão humana. Entregue 2 variações (enxuta e detalhada) por rede, cada uma com a contagem.
 
+Antes de escrever, leia a coluna **"IA no texto"** do `where` (proibida / tolerada / não verificada): onde for **proibida** ou **não verificada**, o agente entrega **roteiro e revisão, não o texto pronto** — o Hacker News, por exemplo, proíbe texto gerado ou editado por IA em posts e comentários.
+
 ### 5. Validar (laço até aprovar)
 ```
 python scripts/ad.py lint rascunho.txt --platform linkedin [--blueprint benchmark] [--kind post|title|comment|thread|alt] [--premium] [--lang pt|en]

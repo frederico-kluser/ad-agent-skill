@@ -1,0 +1,215 @@
+{
+ "pass": 2,
+ "batch": 18,
+ "total": 18,
+ "sources": [
+  "github-com-charmbracelet-vhs",
+  "github-com-nodejsdevbr-vagas",
+  "github-com-pangramlabs-editlens-blob-main-readme-md",
+  "github-com-phpdevbr-vagas",
+  "github-com-rustdevbr-vagas",
+  "github-com-twitter-the-algorithm-blob-main-home-mixer-server-src-main-scala-com-",
+  "github-com-twitter-the-algorithm-ml-blob-78c3235eee5b4e111ccacb7d48e80eca019e480",
+  "github-com-twitter-the-algorithm-ml-blob-main-projects-home-recap-readme-md"
+ ],
+ "items": [
+  {
+   "id": "x.w23.score-weight-times-probability",
+   "claim": "O README do Heavy Ranker define score = soma, por tipo de engajamento, de (peso) × (probabilidade prevista de engajamento): não são contagens brutas. F6 relata o mesmo aviso no código de 2026: os pesos multiplicam a probabilidade prevista, não contagens.",
+   "value": "score = Σ_i peso_i × P(engajamento_i)",
+   "tipo": "codigo-aberto",
+   "confianca": "alta",
+   "fonte": "github-com-twitter-the-algorithm-ml-blob-main-projects-home-recap-readme-md",
+   "fonte_titulo": "the-algorithm-ml/projects/home/recap/README.md (main)",
+   "nivel": "A",
+   "url": "https://github.com/twitter/the-algorithm-ml/blob/main/projects/home/recap/README.md"
+  },
+  {
+   "id": "x.w23.negative-feedback-v2-74",
+   "claim": "−74 é scored_tweets_model_weight_negative_feedback_v2 (2023): probabilidade de reação negativa — pedir 'show less often' no tweet ou autor, bloquear ou silenciar o autor —, não só de silenciar. É peso do Heavy Ranker, não de 2026.",
+   "value": "negative_feedback_v2 = −74,0 (2023)",
+   "tipo": "codigo-aberto",
+   "confianca": "alta",
+   "fonte": "github-com-twitter-the-algorithm-ml-blob-main-projects-home-recap-readme-md",
+   "fonte_titulo": "the-algorithm-ml/projects/home/recap/README.md (main)",
+   "nivel": "A",
+   "url": "https://github.com/twitter/the-algorithm-ml/blob/main/projects/home/recap/README.md"
+  },
+  {
+   "id": "x.w23.report-369-vs-738",
+   "claim": "369/0,5 = 738 vale para os pesos de 2023 (fav 0,5; report −369). Para 2026, F6 (nov/2026) diz que a denúncia vale ~331× um like e que 'uma denúncia cancela 331 likes' também é erro: os pesos multiplicam probabilidades previstas.",
+   "value": "2023: −369/0,5 = 738×; 2026 (F6): ≈331×",
+   "tipo": "codigo-aberto",
+   "confianca": "moderada",
+   "fonte": "github-com-twitter-the-algorithm-ml-blob-main-projects-home-recap-readme-md",
+   "fonte_titulo": "the-algorithm-ml/projects/home/recap/README.md (main)",
+   "nivel": "A",
+   "url": "https://github.com/twitter/the-algorithm-ml/blob/main/projects/home/recap/README.md"
+  },
+  {
+   "id": "x.w23.asymmetry-27x-150x-vs-2026",
+   "claim": "Em 2023: reply 13,5 = 27× o like (0,5) e reply com réplica do autor 75 = 150×. Em 2026, segundo F6 (nov/2026), reply ≈ 7× o like e reply a post original de seguidor mútuo ≈ 28×: a assimetria existe, com razões bem menores.",
+   "value": "2023: 27× e 150×; 2026 (F6): ≈7× e ≈28×",
+   "tipo": "codigo-aberto",
+   "confianca": "moderada",
+   "fonte": "github-com-twitter-the-algorithm-ml-blob-main-projects-home-recap-readme-md",
+   "fonte_titulo": "the-algorithm-ml/projects/home/recap/README.md (main)",
+   "nivel": "A",
+   "url": "https://github.com/twitter/the-algorithm-ml/blob/main/projects/home/recap/README.md"
+  },
+  {
+   "id": "x.w23.heavy-ranker-weight-list",
+   "claim": "README do twitter/the-algorithm-ml: fav 0,5; retweet 1,0; reply 13,5; good_profile_click 12,0; video_playback50 0,005; reply_engaged_by_author 75,0; good_click 11,0; good_click_v2 10,0; negative_feedback_v2 −74,0; report −369,0.",
+   "value": "fav 0,5; retweet 1,0; reply 13,5; good_profile_click 12,0; video_playback50 0,005; reply_engaged_by_author 75,0; good_click 11,0; good_click_v2 10,0; negative_feedback_v2 −74,0; report −369,0",
+   "tipo": "codigo-aberto",
+   "confianca": "alta",
+   "fonte": "github-com-twitter-the-algorithm-ml-blob-main-projects-home-recap-readme-md",
+   "fonte_titulo": "the-algorithm-ml/projects/home/recap/README.md (main)",
+   "nivel": "A",
+   "url": "https://github.com/twitter/the-algorithm-ml/blob/main/projects/home/recap/README.md"
+  },
+  {
+   "id": "x.w23.good-click-v2-not-dwell",
+   "claim": "O +10 do manual é good_click_v2 (2023): probabilidade de clicar na conversa do tweet e ficar ali pelo menos 2 minutos. A 1ª versão do README dizia 11. Em 2026 o peso de 'dwell' foi 0 em 13/ago e 0,05 desde 25/ago/2026 (F6, terceiro).",
+   "value": "good_click_v2 = 10,0 (2023); dwell 0 → 0,05 em 25/ago/2026 (F6)",
+   "tipo": "codigo-aberto",
+   "confianca": "alta",
+   "fonte": "github-com-twitter-the-algorithm-ml-blob-78c3235eee5b4e111ccacb7d48e80eca019e480",
+   "fonte_titulo": "the-algorithm-ml/projects/home/recap/README.md @78c3235 (versão anterior ao commit b852108)",
+   "nivel": "A",
+   "url": "https://github.com/twitter/the-algorithm-ml/blob/78c3235eee5b4e111ccacb7d48e80eca019e480c/projects/home/recap/README.md?plain=1"
+  },
+  {
+   "id": "x.w23.reply-13-5-vs-27",
+   "claim": "13,5 é o scored_tweets_model_weight_reply do README atual do the-algorithm-ml (2023); a 1ª versão (commit 78c3235) listava reply = 27, depois corrigido. Não é valor de 2026: segundo F6 (nov/2026), reply vale ~7× o like.",
+   "value": "reply 13,5 (README atual); 27 (1ª versão)",
+   "tipo": "codigo-aberto",
+   "confianca": "alta",
+   "fonte": "github-com-twitter-the-algorithm-ml-blob-78c3235eee5b4e111ccacb7d48e80eca019e480",
+   "fonte_titulo": "the-algorithm-ml/projects/home/recap/README.md @78c3235 (versão anterior ao commit b852108)",
+   "nivel": "A",
+   "url": "https://github.com/twitter/the-algorithm-ml/blob/78c3235eee5b4e111ccacb7d48e80eca019e480c/projects/home/recap/README.md?plain=1"
+  },
+  {
+   "id": "x.w23.documented-in-readme-not-hardcoded",
+   "claim": "Em 2023 os pesos do Heavy Ranker estão documentados no README do the-algorithm-ml; o commit b852108 esclarece que NÃO estão hardcoded no código. A 1ª versão do README (commit 78c3235) listava reply = 27. Em 2026 o param.rs só foi publicado em 13/ago/2026 (F6); antes não havia constantes (F7).",
+   "value": "",
+   "tipo": "codigo-aberto",
+   "confianca": "moderada",
+   "fonte": "github-com-twitter-the-algorithm-ml-blob-78c3235eee5b4e111ccacb7d48e80eca019e480",
+   "fonte_titulo": "the-algorithm-ml/projects/home/recap/README.md @78c3235 (versão anterior ao commit b852108)",
+   "nivel": "A",
+   "url": "https://github.com/twitter/the-algorithm-ml/blob/78c3235eee5b4e111ccacb7d48e80eca019e480c/projects/home/recap/README.md?plain=1"
+  },
+  {
+   "id": "x.w23.reply-engaged-by-author-75",
+   "claim": "75,0 é o peso de 2023 de scored_tweets_model_weight_reply_engaged_by_author no README do twitter/the-algorithm-ml. Não é peso do Phoenix: o param.rs de 2026, publicado em 13/ago/2026, tem outros valores (ver Q3.1).",
+   "value": "reply_engaged_by_author = 75,0 (2023)",
+   "tipo": "codigo-aberto",
+   "confianca": "alta",
+   "fonte": "github-com-twitter-the-algorithm-ml-blob-78c3235eee5b4e111ccacb7d48e80eca019e480",
+   "fonte_titulo": "the-algorithm-ml/projects/home/recap/README.md @78c3235 (versão anterior ao commit b852108)",
+   "nivel": "A",
+   "url": "https://github.com/twitter/the-algorithm-ml/blob/78c3235eee5b4e111ccacb7d48e80eca019e480c/projects/home/recap/README.md?plain=1"
+  },
+  {
+   "id": "x.div23.discount-formula",
+   "claim": "DiversityDiscountProvider.scala (2023): desconto = (1 − Floor) × Decay^posição + Floor, com Decay 0,5 e Floor 0,25; posição = rank por score entre posts do mesmo autor. Multiplicadores: 1º 100%; 2º 62,5%; 3º 43,75%; 4º 34,4%; 5º ~29,7%; piso 25% (assíntota). Não é '−50% por post' nem 'piso após 4 posts'.",
+   "value": "Decay 0,5; Floor 0,25; 1º 100%, 2º 62,5%, 3º 43,75%, 4º 34,4%, 5º ~29,7%",
+   "tipo": "codigo-aberto",
+   "confianca": "alta",
+   "fonte": "github-com-twitter-the-algorithm-blob-main-home-mixer-server-src-main-scala-com-",
+   "fonte_titulo": "the-algorithm/home-mixer/.../scored_tweets/scorer/DiversityDiscountProvider.scala",
+   "nivel": "A",
+   "url": "https://github.com/twitter/the-algorithm/blob/main/home-mixer/server/src/main/scala/com/twitter/home_mixer/product/scored_tweets/scorer/DiversityDiscountProvider.scala"
+  },
+  {
+   "id": "ch.rustdevbr.vagas-issues-q29c",
+   "claim": "RustDevBr/vagas, no GitHub: espaço para divulgar vagas de desenvolvedores Rust por issue, com título de cidade entre colchetes, vaga e empresa. Vaga sem o nome da empresa contratante não é aceita; issue sem manutenção por mais de 30 dias é fechada automaticamente.",
+   "value": "autopromoção: só vagas (regra para produto/projeto não consta); pré-requisito: nome da empresa; risco: issue fechada em 30 dias sem manutenção; público: não medido",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "github-com-rustdevbr-vagas",
+   "fonte_titulo": "rustdevbr/vagas: Espaço para divulgação de vagas para desenvolvedores Rust",
+   "nivel": "A",
+   "url": "https://github.com/rustdevbr/vagas"
+  },
+  {
+   "id": "ch.l041.channel-culture-adaptation-q29c",
+   "claim": "Confirmado: cada canal BR impõe formato e regra próprios. O r/brdev proíbe divulgar, lançar ou promover produto (mesmo gratuito ou open source); o RustDevBr pede issue com cidade, vaga e empresa; o TDC avalia palestras por trilha, via Call4Papers, com comitê técnico.",
+   "value": "adaptação por canal: confirmada; quantidade 'seis': não verificada",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "github-com-rustdevbr-vagas",
+   "fonte_titulo": "rustdevbr/vagas: Espaço para divulgação de vagas para desenvolvedores Rust",
+   "nivel": "A",
+   "url": "https://github.com/rustdevbr/vagas"
+  },
+  {
+   "id": "ch.phpdevbr.vagas-issues-q29c",
+   "claim": "PHPDevBR/vagas, no GitHub: espaço para divulgar vagas de desenvolvedores PHP. Não aceita vaga sem o nome da empresa contratante; issue sem manutenção por mais de 14 dias é fechada por um moderador do repositório. Licença MIT em nome de PHPDevBR e FrontendBR.",
+   "value": "autopromoção: só vagas (regra para produto/projeto não consta); pré-requisito: nome da empresa; risco: issue fechada por moderador em 14 dias sem manutenção; público: não medido",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "github-com-phpdevbr-vagas",
+   "fonte_titulo": "phpdevbr/vagas: Espaço para divulgação de vagas para desenvolvedores PHP",
+   "nivel": "A",
+   "url": "https://github.com/phpdevbr/vagas"
+  },
+  {
+   "id": "ai.editlens.paper-iclr2026-q19a",
+   "claim": "EditLens (Pangram Labs; arXiv 2510.03154, 03/10/2025; ICLR 2026): regressor que estima o grau de edição por IA, com modelos e dados abertos. F1 de 94,7% (binário) e 90,4% (ternário) reportados no próprio paper.",
+   "value": "F1 94,7% (binário); F1 90,4% (ternário)",
+   "tipo": "estudo-controlado",
+   "confianca": "moderada",
+   "fonte": "github-com-pangramlabs-editlens-blob-main-readme-md",
+   "fonte_titulo": "EditLens README (pangramlabs/EditLens)",
+   "nivel": "A",
+   "url": "https://github.com/pangramlabs/EditLens/blob/main/README.md"
+  },
+  {
+   "id": "ch.nodejsdevbr.vagas-issues-q29c",
+   "claim": "NodeJSDevBR/vagas, no GitHub: repositório exclusivo de vagas Node.js (JavaScript e/ou TypeScript), divulgadas por issues. O result indica o mesmo prazo de 14 dias do PHPDevBR para fechar issue sem manutenção; a Front-End BR é citada como inspiração.",
+   "value": "autopromoção: só vagas (regra para produto/projeto não consta); pré-requisitos: nome da empresa não confirmado; risco: issue sem manutenção fechada em 14 dias; público: não medido",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "github-com-nodejsdevbr-vagas",
+   "fonte_titulo": "nodejsdevbr/vagas: Espaço para divulgação de vagas para desenvolvedores Node.JS",
+   "nivel": "A",
+   "url": "https://github.com/nodejsdevbr/vagas"
+  },
+  {
+   "id": "tool.vhs.tape-minimal",
+   "claim": "Tape mínimo do tutorial oficial (comentários omitidos): terminal 1200x600 com fonte 46, digita um comando, espera 500 ms, dá Enter e segura 5 s. Salvar como demo.tape e rodar `vhs demo.tape`.",
+   "value": "Output demo.gif\nSet FontSize 46\nSet Width 1200\nSet Height 600\nType \"echo 'Welcome to VHS!'\"\nSleep 500ms\nEnter\nSleep 5s",
+   "tipo": "codigo-aberto",
+   "confianca": "alta",
+   "fonte": "github-com-charmbracelet-vhs",
+   "fonte_titulo": "charmbracelet/vhs — página do repositório no GitHub (README renderizado)",
+   "nivel": "A",
+   "url": "https://github.com/charmbracelet/vhs"
+  },
+  {
+   "id": "tool.vhs.tape-structure",
+   "claim": "Em um .tape, Output, Require e todos os Set vão no topo: Set após qualquer comando que não seja Set/Output é ignorado (exceto TypingSpeed). Depois: Type, Sleep (ex.: 500ms, 5s), Enter, Tab, Space, Backspace e Hide/Show (esconde preparação como `clear`).",
+   "value": "Set no topo; TypingSpeed é a exceção",
+   "tipo": "codigo-aberto",
+   "confianca": "alta",
+   "fonte": "github-com-charmbracelet-vhs",
+   "fonte_titulo": "charmbracelet/vhs — página do repositório no GitHub (README renderizado)",
+   "nivel": "A",
+   "url": "https://github.com/charmbracelet/vhs"
+  },
+  {
+   "id": "cap.video.mp4-webm-gif-readme",
+   "claim": "O VHS renderiza MP4 e WebM além de GIF (README oficial); GIF para README é prática descrita (gravar uma só ação; começar em 600–640 px de largura e 10 fps, depois checar legibilidade e tamanho do arquivo). A aceitação de WebM por LinkedIn, X, Threads, Bluesky e Reddit não foi verificada.",
+   "value": "",
+   "tipo": "codigo-aberto",
+   "confianca": "moderada",
+   "fonte": "github-com-charmbracelet-vhs",
+   "fonte_titulo": "charmbracelet/vhs — página do repositório no GitHub (README renderizado)",
+   "nivel": "A",
+   "url": "https://github.com/charmbracelet/vhs"
+  }
+ ]
+}

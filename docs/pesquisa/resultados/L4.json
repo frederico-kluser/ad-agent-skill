@@ -1,0 +1,257 @@
+{
+  "id": "L4",
+  "pergunta": "Qual a distribuição verificável de impressões, engajamento e cliques de posts de contas pequenas em LinkedIn, X, Threads, Bluesky e Reddit?",
+  "estado": "parcial",
+  "confianca": "moderada (alta na estrutura oficial; baixa nos números de painel)",
+  "resposta": "Parcial: a distribuição pedida não existe em fonte aberta. A documentação oficial (lida em 03/12/2026) mostra por que: o X é a única das cinco redes que expõe impressões de posts públicos (public_metrics.impression_count, Bearer Token, 'visible to anyone'), mas cliques em link são non-public e só o autor os vê; no LinkedIn, a API oficial que li só entrega impressionCount/clickCount ao admin da página; o Threads só no Insights do próprio usuário; o Bluesky só tem viewCount aproximado, do autor e omitido abaixo de 100; o Reddit só mostra views/upvotes/shares no Post Insights do autor. Os estudos com método declarado dão médias/medianas por plataforma, não por faixa de seguidores: Buffer (52 mi de posts, 200 mil contas, 2024–2025) traz medianas de engajamento de ~6,1% no LinkedIn (que inclui cliques), ~3,6% no Threads, ~2,5–2,8% no X e ~4 interações/post no Bluesky; no X, conta regular tem mediana de alcance abaixo de 100 impressões/post e 0% de engajamento (ago/2024–ago/2025), contra ~600 (Premium) e >1.550 (Premium+). A Metricool (39,7 mi de posts, 1,06 mi de contas, 2025; números lidos na cobertura da Netinfluencer, pois o PDF é gated) dá médias de 813 impressões e 14,16 interações/post no LinkedIn (1,74%), 2.711 e 42,71 no X (7 cliques em link/post), 1.536 e 24,81 no Threads e 16,38 interações no Bluesky; a única quebra por tamanho lida é <100 mil seguidores (Bluesky 10,32 interações vs X 7,67) e 100 mil–1 mi (Threads 83.374 impressões vs X 12.031). Não há impressões nem cliques de conta pequena por rede; cliques orgânicos de terceiros e impressões do Reddit são inatingíveis. Para 'expect', só o X sustenta uma mediana de alcance de conta sem Premium.",
+  "afirmacoes": [
+    {
+      "texto": "O X é a única das cinco redes com impressões públicas de posts públicos: a documentação classifica Impressions como Public (Bearer Token) e 'visible to anyone', enquanto URL clicks, profile clicks e engagements são Non-public e exigem user context do dono do post.",
+      "fontes": ["F6"],
+      "citacao_literal": "Visible to anyone (impressions, likes, reposts, replies)",
+      "central": true,
+      "tipo_dado": "oficial"
+    },
+    {
+      "texto": "Cliques em link no X são métrica não pública: a documentação exige OAuth com user context 'for posts you own' e limita as métricas non-public, organic e promoted aos posts dos últimos 30 dias.",
+      "fontes": ["F6"],
+      "citacao_literal": "Private metrics (user context) Requires OAuth 1.0a or OAuth 2.0 with user context for posts you own",
+      "central": true,
+      "tipo_dado": "oficial"
+    },
+    {
+      "texto": "No LinkedIn, o Organization Share Statistics só devolve estatísticas orgânicas ao admin da organização (rw_organization_admin) e traz impressionCount, clickCount, engagement e uniqueImpressionsCount; não localizei endpoint público para posts de terceiros.",
+      "fontes": ["F5"],
+      "citacao_literal": "This endpoint returns organic statistics only.",
+      "central": true,
+      "tipo_dado": "oficial"
+    },
+    {
+      "texto": "No Threads, o Insights API lê os dados do próprio usuário: views (quantas vezes o post foi exibido), likes, replies, reposts, quotes e shares; cliques em link são um total do usuário, não um contador público por post.",
+      "fontes": ["F7"],
+      "citacao_literal": "Threads 成效分析 API 支持您读取用户专属 Threads 帖子和主页的成效分析。",
+      "central": true,
+      "tipo_dado": "oficial"
+    },
+    {
+      "texto": "No Bluesky, viewCount é aproximado, só aparece em resposta autenticada ao autor e é omitido quando o post tem menos de 100 views; os contadores públicos seguem sendo likes, reposts, replies, quotes (e bookmarks).",
+      "fontes": ["F8"],
+      "citacao_literal": "Approximate number of times the post has been viewed. Only included in authenticated responses to the post's author when eligible to see the count. Counts less than 100 are omitted.",
+      "central": true,
+      "tipo_dado": "codigo-aberto"
+    },
+    {
+      "texto": "No Reddit, views, upvotes e shares existem no Post Insights do autor; não localizei métrica pública de impressões ou cliques para posts orgânicos de terceiros.",
+      "fontes": ["F9"],
+      "citacao_literal": "Post Insights: Redditors can now see how well their posts are doing, including views, upvotes, shares, and more.",
+      "central": true,
+      "tipo_dado": "oficial"
+    },
+    {
+      "texto": "Buffer 2026 (52 mi de posts, 10 plataformas, 200 mil+ contas, 2024–2025) publica medianas de engajamento por plataforma — ~6,1% no LinkedIn (que inclui cliques), ~3,6% no Threads, ~2,5–2,8% no X — e ~4 interações/post no Bluesky; o próprio relatório diz que são medianas do dataset Buffer, não benchmarks universais, e não traz corte por faixa de seguidores.",
+      "fontes": ["F1"],
+      "citacao_literal": "These medians represent typical performance in Buffer's dataset, rather than universal benchmarks. (We wish universal benchmarks existed. They don't.)",
+      "central": true,
+      "tipo_dado": "estudo-observacional"
+    },
+    {
+      "texto": "No X, Buffer (18,8 mi de posts de 71 mil contas, ago/2024–ago/2025) mede: contas regulares com mediana de alcance abaixo de 100 impressões/post e mediana de engajamento 0% (ao menos metade sem interação visível); Premium ~600 e Premium+ >1.550 impressões; ~10× de alcance para Premium.",
+      "fontes": ["F2"],
+      "citacao_literal": "Regular accounts: typically under 100 impressions per post.",
+      "central": true,
+      "tipo_dado": "estudo-observacional"
+    },
+    {
+      "texto": "Metricool 2026 (39,7 mi de posts, 1,06 mi de contas, 2025) dá médias por post: LinkedIn 813 impressões/14,16 interações (1,74% de engajamento; 1.057/16,60 em 2024), X 2.711/42,71 (1,58%) e 7 cliques em link, Threads 1.536/24,81, Bluesky 16,38 interações — números lidos na cobertura da Netinfluencer porque o PDF é gated.",
+      "fontes": ["F3", "F4"],
+      "citacao_literal": "39 million posts from over a million real accounts",
+      "central": true,
+      "tipo_dado": "estudo-observacional"
+    },
+    {
+      "texto": "A única quebra por tamanho de conta lida é a da Metricool: com menos de 100 mil seguidores, 10,32 interações no Bluesky contra 7,67 no X; na faixa de 100 mil–1 mi, 83.374 impressões no Threads contra 12.031 no X. Não há impressões nem cliques de conta pequena por rede.",
+      "fontes": ["F4"],
+      "citacao_literal": "Small accounts averaged 10.32 interactions on Bluesky versus 7.67 on X.",
+      "central": true,
+      "tipo_dado": "estudo-observacional"
+    },
+    {
+      "texto": "A média e a mediana do X não descrevem a mesma população: Metricool (todas as contas) dá 2.711 impressões/post em 2025, enquanto Buffer (contas regulares, sem Premium) dá mediana abaixo de 100 — a média é puxada por contas grandes; nenhuma das duas é uma distribuição por faixa de seguidores.",
+      "fontes": ["F1", "F2", "F4"],
+      "citacao_literal": "Social performance distributions are heavily skewed — a small number of viral posts and very large accounts can pull averages far from what most people actually experience.",
+      "central": true,
+      "tipo_dado": "inferencia"
+    },
+    {
+      "texto": "O único número de cliques orgânicos lido é do X: média de 10→7 cliques em link/post (-28%) entre 2024 e 2025 (Metricool, todas as contas); LinkedIn e Threads só entregam cliques ao dono e Bluesky/Reddit não têm métrica de clique orgânico.",
+      "fontes": ["F4"],
+      "citacao_literal": "overall link clicks decreased 28% from 10 to 7 per post",
+      "central": false,
+      "tipo_dado": "estudo-observacional"
+    },
+    {
+      "texto": "A taxa de engajamento do LinkedIn inclui cliques, então o ~6,1% não é comparável às taxas das outras redes.",
+      "fontes": ["F1"],
+      "citacao_literal": "LinkedIn, for example, includes clicks in its engagement rate, while most other platforms don't",
+      "central": false,
+      "tipo_dado": "estudo-observacional"
+    },
+    {
+      "texto": "As amostras são autosselecionadas: Buffer mede só posts publicados pelo Buffer e diz que não é uma visão de plataforma inteira; Metricool mede contas conectadas à sua ferramenta. Ambas são globais/anglófonas, sem recorte de devs ou PT-BR.",
+      "fontes": ["F1", "F3"],
+      "citacao_literal": "Buffer users and Buffer-posted content only. It's not a full-platform view of any network, and we don't treat it as one.",
+      "central": true,
+      "tipo_dado": "inferencia"
+    }
+  ],
+  "fontes": [
+    {
+      "ref": "F1",
+      "url": "https://buffer.com/resources/state-of-social-media-engagement-2026/",
+      "titulo": "The State of Social Media Engagement in 2026: 52M+ Posts Analyzed",
+      "nivel": "B",
+      "tipo": "estudo-observacional de fornecedor (52 mi de posts; mediana por plataforma)",
+      "ano": 2026,
+      "lida": "integral",
+      "acesso": "2026-12-03"
+    },
+    {
+      "ref": "F2",
+      "url": "https://buffer.com/resources/x-premium-review",
+      "titulo": "Does X Premium Really Boost Your Reach? An Analysis of 18M+ Posts",
+      "nivel": "B",
+      "tipo": "estudo-observacional de fornecedor (18,8 mi de posts; alcance por tipo de conta)",
+      "ano": 2025,
+      "lida": "integral",
+      "acesso": "2026-12-03"
+    },
+    {
+      "ref": "F3",
+      "url": "https://metricool.com/social-media-study/",
+      "titulo": "Social Media Study 2026: Trends, Real Data and Formats That Work",
+      "nivel": "B",
+      "tipo": "estudo-observacional de fornecedor (39,7 mi de posts; PDF gated)",
+      "ano": 2026,
+      "lida": "integral",
+      "acesso": "2026-12-03"
+    },
+    {
+      "ref": "F4",
+      "url": "https://www.netinfluencer.com/social-media-saturation-reaches-tipping-point-as-content-volume-outpaces-engagement-study-finds/",
+      "titulo": "Social Media Saturation Reaches Tipping Point As Content Volume Outpaces Engagement, Study Finds",
+      "nivel": "C",
+      "tipo": "imprensa/cobertura secundária do estudo Metricool",
+      "ano": 2025,
+      "lida": "trechos",
+      "acesso": "2026-12-03"
+    },
+    {
+      "ref": "F5",
+      "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/organizations/share-statistics?view=li-lms-2025-10",
+      "titulo": "Organization Share Statistics — LinkedIn Marketing API",
+      "nivel": "A",
+      "tipo": "documentacao-oficial (API)",
+      "ano": 2026,
+      "lida": "trechos",
+      "acesso": "2026-12-03"
+    },
+    {
+      "ref": "F6",
+      "url": "https://docs.x.com/x-api/fundamentals/metrics",
+      "titulo": "Metrics — X API v2",
+      "nivel": "A",
+      "tipo": "documentacao-oficial (API)",
+      "ano": 2026,
+      "lida": "trechos",
+      "acesso": "2026-12-03"
+    },
+    {
+      "ref": "F7",
+      "url": "https://developers.facebook.com/docs/threads/insights",
+      "titulo": "Threads Insights API",
+      "nivel": "A",
+      "tipo": "documentacao-oficial (API)",
+      "ano": 2026,
+      "lida": "trechos",
+      "acesso": "2026-12-03"
+    },
+    {
+      "ref": "F8",
+      "url": "https://pub.dev/documentation/bluesky/2.19.0/app_bsky_feed_defs/PostView/PostView.html",
+      "titulo": "PostView — app.bsky.feed.defs (documentação gerada do lexicon oficial)",
+      "nivel": "B",
+      "tipo": "documentacao-gerada do lexicon oficial (pacote bluesky 2.19.0)",
+      "ano": 2026,
+      "lida": "trechos",
+      "acesso": "2026-12-03"
+    },
+    {
+      "ref": "F9",
+      "url": "https://redditinc.com/news/making-reddit-easier-new-tools-for-Engaging-and-Contributing",
+      "titulo": "Making Reddit Easier: New Tools for Engaging and Contributing",
+      "nivel": "A",
+      "tipo": "oficial (anúncio da plataforma)",
+      "ano": 2025,
+      "lida": "integral",
+      "acesso": "2026-12-03"
+    },
+    {
+      "ref": "F10",
+      "url": "https://adaptlypost.com/blog/does-bluesky-have-analytics",
+      "titulo": "Five Engagement Counts: Does Bluesky Have Analytics?",
+      "nivel": "C",
+      "tipo": "blog independente (check de lexicons)",
+      "ano": 2026,
+      "lida": "trechos",
+      "acesso": "2026-12-03"
+    }
+  ],
+  "contradicoes": [
+    {
+      "entre": "AdaptlyPost (check de 10/09/2026, atualizado em 20/10/2026) e a documentação gerada do lexicon do Bluesky (pacote bluesky 2.19.0, consultada em 03/12/2026)",
+      "tipo": "mudança temporal ou check desatualizado, não contradição factual sobre o acesso",
+      "detalhe": "O check independente varreu 404 lexicons oficiais e achou zero ocorrências de viewCount; a documentação do pacote lista viewCount com a descrição 'Only included in authenticated responses to the post's author... Counts less than 100 are omitted'. O campo pode ter sido adicionado depois de 20/10/2026 (o check previa que, se surgisse, apareceria antes no lexicon oficial), ou o check pode estar desatualizado.",
+      "resolucao": "Não tratar viewCount como métrica pública; para conta pequena a conclusão prática é a mesma nos dois cenários: o número não é observável (e, se existir, só o autor o vê e só a partir de 100 views)."
+    },
+    {
+      "entre": "Metricool (média de 2.711 impressões/post no X em 2025, todas as contas) e Buffer (mediana abaixo de 100 impressões/post em contas regulares, ago/2024–ago/2025)",
+      "tipo": "populações e estatísticas diferentes (média vs mediana; todas as contas vs contas sem Premium)",
+      "detalhe": "A média da Metricool é puxada por contas grandes (e a amostra é de contas conectadas à ferramenta); a mediana da Buffer descreve contas regulares, que incluem muitas contas pequenas. Nenhuma das duas é uma distribuição por faixa de seguidores.",
+      "resolucao": "Nunca usar 2.711 como 'típico de conta pequena'; mostrar média e mediana com população e n; para expect, usar a mediana Buffer do X e declarar que é de contas sem Premium."
+    },
+    {
+      "entre": "Metricool (média de 813 impressões/post no LinkedIn, todas as contas) e a faixa da base (exp.linkedin.impressions-per-post-by-followers: <1 mil seguidores ~148–200 impressões)",
+      "tipo": "bases diferentes; a faixa da base é estimativa de fornecedor sem método",
+      "detalhe": "A média Metricool não segmenta conta pequena; a faixa de 148–200 vem de post de LinkedIn que cita TheShieldIndex, sem amostra, período ou método legíveis. O nó da base já a marca como nível D e 'método e amostra não informados'.",
+      "resolucao": "Não apresentar 148–200 como distribuição; se citada, rotular 'estimativa de fornecedor sem método' e manter fora do expect."
+    }
+  ],
+  "lacunas": [
+    "Nenhuma fonte aberta com percentis por faixa de seguidores para as cinco redes: a Metricool diz que faz 'comparações por tamanho de conta', mas o PDF é gated e a cobertura secundária só republica alguns cortes (Bluesky vs X em <100 mil; Threads vs X em 100 mil–1 mi).",
+    "Cliques orgânicos por conta pequena: nenhum dado. O X só tem a média de 7 cliques/post em todas as contas; LinkedIn e Threads entregam cliques apenas ao dono; Bluesky e Reddit não têm métrica de clique orgânico.",
+    "Reddit: sem impressões ou cliques públicos. A página de ajuda oficial (support.reddithelp.com) devolveu HTTP 403 e reddit.com/dev/api serviu um app shell sem os campos; só o anúncio oficial de Post Insights foi lido.",
+    "Threads: só a média geral (1.536 impressões/24,81 interações) e a faixa 100 mil–1 mi (83.374 impressões); nada para contas abaixo de 10 mil.",
+    "LinkedIn: sem benchmark oficial; a média de 813 não segmenta; a API lida cobre páginas de organização, e o painel de perfil pessoal não foi documentado nesta rodada; a faixa <1 mil da base (148–200) é nível D sem método e não foi usada como resposta.",
+    "X: 'conta pequena' foi operacionalizada como conta sem Premium (Buffer), não por faixa de seguidores; não há distribuição publicada por seguidores, embora a API pública permita obter impression_count post a post.",
+    "Amostras autosselecionadas e sem recorte: Buffer só contas que publicam pelo Buffer (200 mil+), Metricool só contas conectadas (1,06 mi), cobertura global/anglófona; nada específico de devs ou PT-BR.",
+    "A taxa-base de primeira página do Show HN (parte da pergunta original do crítico) não foi reexaminada nesta rodada; o L5 já tem mediana de 2 pontos e p99 de 263, mas não o percentual que chega à primeira página.",
+    "O PDF da Metricool não foi lido (formulário/gate) e a página de ajuda do Reddit não abriu (403); os números da Metricool vêm de cobertura secundária."
+  ],
+  "novas_perguntas": [
+    "A Metricool publica as tabelas completas por faixa em página aberta? Se sim, extrair impressões e interações de <2 mil, 2–10 mil e 10–100 mil para LinkedIn, X, Threads e Bluesky.",
+    "O viewCount do Bluesky existe oficialmente e desde quando? O lexicon oficial (lexicons/app/bsky/feed/defs.json) não respondeu 200 nesta rodada; confirmar no repositório e datar a mudança.",
+    "Alguém já publicou distribuição de impressões do X por faixa de seguidores usando impression_count da API pública e uma amostra de contas?",
+    "O Post Insights do Reddit (views) é acessível via API OAuth para o autor? Dá para segmentar por idade da conta ou karma?",
+    "Qual o percentual de Show HN que chega à primeira página, por janela de tempo e por faixa de pontos?"
+  ],
+  "fechada_por": "fontes",
+  "ids_kb_existentes": [
+    "exp.linkedin.impressions-per-post-by-followers",
+    "exp.linkedin.company-page-impressions-socialinsider",
+    "exp.linkedin.impression-to-follower-0-1pct",
+    "x.exp.buffer-baseline",
+    "x.links.buffer-link-engagement",
+    "th.fmt.buffer-engagement-by-format",
+    "exp.gaps.no-benchmark-without-method"
+  ]
+}

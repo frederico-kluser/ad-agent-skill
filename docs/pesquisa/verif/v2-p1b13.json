@@ -1,0 +1,157 @@
+{
+ "verificador": "V2-P1B13",
+ "pass": 1,
+ "batch": 13,
+ "registros": [
+  {
+   "id": "priv.lgpd.public-data-art7",
+   "veredito": "refutada",
+   "evidencia": "§ 2º (Revogado). (Redação dada pela Lei nº 13.853, de 2019) § 7º O tratamento posterior dos dados pessoais a que se referem os §§ 3º e 4º deste artigo",
+   "valor_correto": "No texto compilado lido, o art. 7º traz apenas o caput, os incisos I-X, o §1º e o §2º (revogados) e o §7º: não há §3º, §4º, §5º nem §6º, e a expressão 'dados tornados manifestamente públicos' não aparece em nenhum ponto da página. A dispensa de consentimento para dados manifestamente públicos não está sustentada pela fonte consultada.",
+   "metodo": "web_fetch",
+   "url_lida": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm",
+   "nota": "Página lida integralmente (HTTP 200, sem truncamento no resultado salvo); busca textual por 'manifestamente' e por '§ 4º' do art. 7º retornou zero ocorrências no trecho do art. 7º. O §7º ainda referencia os §§ 3º e 4º, mas eles não constam do compilado. Recomendo conferir o DOU/versão anterior antes de citar o §4º."
+  },
+  {
+   "id": "cmp.lgpd.art7-ix-legitimo-interesse",
+   "veredito": "confirmada",
+   "evidencia": "IX - quando necessário para atender aos interesses legítimos do controlador ou de terceiro, exceto no caso de prevalecerem direitos e liberdades fundamentais do titular",
+   "metodo": "web_fetch",
+   "url_lida": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm",
+   "nota": "Art. 10 confere: caput exige finalidades legítimas; §1º somente os dados estritamente necessários; §2º transparência; §3º a autoridade nacional poderá solicitar relatório de impacto. Lei em vigor (sem revogação do art. 7º, IX nem do art. 10)."
+  },
+  {
+   "id": "priv.lgpd.photo-personal-data",
+   "veredito": "confirmada",
+   "evidencia": "dado pessoal: informação relacionada a pessoa natural identificada ou identificável; Art. 3º Esta Lei aplica-se a qualquer operação de tratamento realizada por pessoa natural ou por pessoa jurídica",
+   "metodo": "web_fetch",
+   "url_lida": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm",
+   "nota": "O enquadramento da foto como dado pessoal é interpretação sobre o art. 5º, I (o texto não menciona imagem/foto); o próprio brief já a apresenta como interpretação."
+  },
+  {
+   "id": "cmp.lgpd.art11-dados-sensiveis",
+   "veredito": "confirmada",
+   "evidencia": "Art. 11. O tratamento de dados pessoais sensíveis somente poderá ocorrer nas seguintes hipóteses: I - ... consentir, de forma específica e destacada, para finalidades específicas",
+   "metodo": "web_fetch",
+   "url_lida": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm",
+   "nota": "Art. 5º, II confere a lista (origem racial ou étnica, convicção religiosa, opinião política, filiação a sindicato ou a organização de caráter religioso, filosófico ou político, saúde, vida sexual, dado genético ou biométrico); o inciso II do art. 11 tem alíneas a-g. O item omite o complemento 'ou a organização de caráter religioso, filosófico ou político' e a ressalva 'quando vinculado a uma pessoa natural', sem prejuízo do núcleo."
+  },
+  {
+   "id": "cmp.cdc.art29-b2b",
+   "veredito": "confirmada",
+   "evidencia": "Art. 29. Para os fins deste Capítulo e do seguinte, equiparam-se aos consumidores todas as pessoas determináveis ou não, expostas às práticas nele previstas.",
+   "metodo": "web_fetch",
+   "url_lida": "https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm",
+   "nota": "Art. 2º confere literalmente: 'Consumidor é toda pessoa física ou jurídica que adquire ou utiliza produto ou serviço como destinatário final.' A expressão legal do art. 29 é 'todas as pessoas determináveis ou não, expostas às práticas nele previstas' (o brief parafraseia 'todas as pessoas expostas a elas'); o núcleo está correto. CDC sem revogação dos arts. 2º e 29."
+  },
+  {
+   "id": "cmp.autoral.foto-autorizacao",
+   "veredito": "confirmada",
+   "evidencia": "VII - as obras fotográficas e as produzidas por qualquer processo análogo ao da fotografia; ... Art. 29. Depende de autorização prévia e expressa do autor a utilização da obra",
+   "metodo": "web_fetch",
+   "url_lida": "https://www.planalto.gov.br/ccivil_03/leis/l9610.htm",
+   "nota": "Art. 44 confere: o prazo de proteção aos direitos patrimoniais sobre obras audiovisuais e fotográficas é de setenta anos, contado de 1º de janeiro do ano subsequente ao de sua divulgação (para fotos o cômputo é da divulgação, não da morte do autor — o art. 41 é a regra geral)."
+  },
+  {
+   "id": "style.burst.def-perplexity",
+   "veredito": "parcial",
+   "evidencia": "If a generative language model can predict the next word easily, the text perplexity is low. On the other hand, if the next word is hard to predict, the text perplexity is high.",
+   "valor_correto": "Confirmado só o núcleo: perplexidade = grau de 'surpresa' do modelo ao prever a próxima palavra, baixa quando o modelo prevê fácil, e LLMs (auto-complete que busca a palavra mais provável) tendem a perplexidade baixa. NÃO sustentado pela fonte citada: (a) a regra de bolso 'perplexidade > 85 = mais provavelmente humana' — o número 85 não aparece no artigo, que cita o GPTZero apenas como referência 8; (b) a afirmação de que a perplexidade é relativa ao modelo e sem escala absoluta, que não é feita no texto.",
+   "metodo": "web_fetch",
+   "url_lida": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10382961",
+   "nota": "O artigo é um comentário (Patterns, 2023;4(7):100779) sobre o preprint de Liang et al.; a frase literal é 'a measure of how surprised or confused a generative language model is when trying to guess the next word'. A regra do 85 precisaria de fonte própria (GPTZero) para entrar como fato."
+  },
+  {
+   "id": "style.burst.news-study-6llms",
+   "veredito": "confirmada",
+   "evidencia": "the models exhibit a higher frequency of sentence generation within the 10 to 30 token range compared to humans, whereas humans tend to produce longer sentences with greater frequency",
+   "metodo": "web_fetch",
+   "url_lida": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11422446",
+   "nota": "Artif Intell Rev 2024;57(10):265, doi 10.1007/s10462-024-10903-2; seis LLMs (Mistral 7B, Falcon 7B, LLaMa 7B/13B/30B/65B), notícias do NYT em inglês. Abstract: 'Human texts exhibit more scattered sentence length distributions'. Apêndice A: 't-test comparing the human and LLM means' para sentence length, arc length e STTR; as Tabelas 10-12 trazem Human vs cada LLM <0,001 (o texto do apêndice diz p<0,05)."
+  },
+  {
+   "id": "tool.vhs.set-size",
+   "veredito": "confirmada",
+   "evidencia": "Set Columns cannot be combined with Set Width — use one or the other to control the terminal's width. ... Set Rows cannot be combined with Set Height",
+   "metodo": "web_fetch",
+   "url_lida": "https://raw.githubusercontent.com/charmbracelet/vhs/main/README.md",
+   "nota": "Tutorial: 'Set up a 1200x600 terminal with 46px font. Set Width 1200 / Set Height 600'; exemplos Set Width 300 e Set Height 1000; Set Columns 100 e Set Rows 40 descritos como 'in columns (character cells)' e 'in rows (character cells)'. O README explica que Columns/Rows derivam o pixel de FontSize/FontFamily/LetterSpacing + Padding/Margin."
+  },
+  {
+   "id": "tool.vhs.output-formats",
+   "veredito": "confirmada",
+   "evidencia": "Output out.gif / Output out.mp4 / Output out.webm / Output frames/ # a directory of frames as a PNG sequence — You can specify more than one output in a tape file which will render them",
+   "metodo": "web_fetch",
+   "url_lida": "https://raw.githubusercontent.com/charmbracelet/vhs/main/README.md",
+   "nota": "A lista não é exaustiva: o README também mostra 'Output golden.ascii' na seção de CI, dizendo que .txt/.ascii geram golden files. Os quatro formatos citados existem e múltiplos Output são renderizados."
+  },
+  {
+   "id": "tool.vhs.set-appearance",
+   "veredito": "parcial",
+   "evidencia": "Set Theme \"Catppuccin Frappe\" ... See the full list by running vhs themes ... Set Margin 60 / Set MarginFill \"#6B50FF\" ... Set BorderRadius 10 ... Set WindowBar Colorful",
+   "valor_correto": "Confirmado: Theme por nome embutido (lista em vhs themes) ou JSON com as 16 cores base + foreground/background; Padding e Margin em pixels; MarginFill com cor (#6B50FF); BorderRadius 10; WindowBar (Colorful, ColorfulRight, Rings, RingsRight). Falta sustentação para 'MarginFill (cor/arquivo)': o README só documenta MarginFill com cor — o uso de arquivo/imagem não aparece na fonte lida.",
+   "metodo": "web_fetch",
+   "url_lida": "https://raw.githubusercontent.com/charmbracelet/vhs/main/README.md",
+   "nota": "Todos os comandos citados existem no README; a única ressalva é a acepção 'arquivo' de MarginFill, que exigiria outra fonte (ex.: vhs manual)."
+  },
+  {
+   "id": "rd.rank.hot-aberto-so-votos-liquidos-e-idade",
+   "veredito": "confirmada",
+   "evidencia": "cpdef long score(long ups, long downs): return ups - downs ... cpdef double hot(long ups, long downs, date): return _hot(ups, downs, epoch_seconds(date))",
+   "metodo": "web_fetch",
+   "url_lida": "https://raw.githubusercontent.com/reddit-archive/reddit/master/r2/r2/lib/db/_sorts.pyx",
+   "nota": "A assinatura de hot() não recebe número de comentários. A razão ups/downs aparece em controversy (balance = downs/ups se ups>downs, senão ups/downs); atenção que _confidence também usa ups/(ups+downs), que é proporção de upvotes, não a razão ups/downs do sorteio 'controversy'."
+  },
+  {
+   "id": "rd.rank.hot-vigencia-2026-best-padrao",
+   "veredito": "parcial",
+   "evidencia": "Some users will start to see sorting options on their Following feeds, like Hot, Top, Best, and New, on desktop and mobile web.",
+   "valor_correto": "Confirmado por fonte oficial só a parte do changelog: em 10/11/2026 a Central de Ajuda mantém Hot entre as opções de sort (Hot, Top, Best, New). Não confirmado por fonte primária: 'best' como padrão da página da comunidade no índice de 28/10/2026 e o outro artigo (05/10/2026) que ainda diria 'hot' — só encontrei relato secundário afirmando a troca de Hot por Best em 28/10/2026. A fonte citada no brief (r2/_sorts.pyx, código de 2006-2015) não trata de UI nem de 2026.",
+   "metodo": "busca",
+   "url_lida": "https://support.reddithelp.com/hc/en-us/articles/55472297340308-Changelog-November-10-2026",
+   "nota": "Secundário: https://www.theredditmarketingagency.com/post/reddit-algorithm-update-october-2026 (atualizado em 29/10/2026) diz que em 28/10/2026 a help page passou a ordenar páginas de comunidade por Best por padrão. Falta a URL da help page primária para fechar o item como confirmada."
+  },
+  {
+   "id": "rd.rank.primeiros-10-votos-correcao",
+   "veredito": "confirmada",
+   "evidencia": "order = log10(max(abs(s), 1)) ... seconds = date - 1134028003 ... return round(sign * order + seconds / 45000, 7)",
+   "metodo": "web_fetch",
+   "url_lida": "https://raw.githubusercontent.com/reddit-archive/reddit/master/r2/r2/lib/db/_sorts.pyx",
+   "nota": "Conferência: 0→10, 10→100 e 100→1.000 somam +1 ponto cada (log10), ou seja 10 = 90 = 900 votos líquidos por ponto; 45.000 s = 12,5 h. A conclusão do item decorre do código; a formulação atribuída a Salihefendic é mesmo imprecisa (10/100/1.000 em vez de 10/90/900)."
+  },
+  {
+   "id": "rd.rank.hot-formula-log10-45000",
+   "veredito": "confirmada",
+   "evidencia": "cdef double hot(long ups, long downs, date): return _hot(ups, downs, epoch_seconds(date)) ... s = score(ups, downs) ... return round(sign * order + seconds / 45000, 7)",
+   "metodo": "web_fetch",
+   "url_lida": "https://raw.githubusercontent.com/reddit-archive/reddit/master/r2/r2/lib/db/_sorts.pyx",
+   "nota": "score() = ups - downs; order = log10(max(abs(s),1)); epoch 1134028003. Cada 10× no score líquido = +1 ponto = 45.000 s = 12,5 h. O termo de tempo cresce com a data; não há decaimento multiplicativo do score — a formulação do item está correta."
+  },
+  {
+   "id": "x.w26.defaults-sync-volatility",
+   "veredito": "parcial",
+   "evidencia": "param!(FavoriteWeight, f64, \"rust_home_mixer_favorite_weight\", 0.5); ... July 24: -    20.0 +    15.0",
+   "valor_correto": "A fonte lida sustenta só: Favorite = 0,5 no diff de 13/jul/2026 e boost de reply bidirecional 20,0 → 15,0 em 24/jul/2026. Não há no documento o valor 0,708, nem qualquer data de 03/12/2026, nem menção a scripts de cron/README que sincronizem defaults com produção (o arquivo é docs/BIDIRECTIONAL_BOOST_CHANGE.md).",
+   "metodo": "web_fetch",
+   "url_lida": "https://raw.githubusercontent.com/xai-org/x-algorithm/main/docs/BIDIRECTIONAL_BOOST_CHANGE.md",
+   "nota": "Para sustentar 0,708 em 03/12/2026 é preciso citar o param.rs (ou o commit) dessa data — o doc de exemplo não cobre dezembro."
+  },
+  {
+   "id": "x.w26.asymmetry-ratios",
+   "veredito": "nao-verificavel",
+   "evidencia": "param!(FavoriteWeight, f64, \"rust_home_mixer_favorite_weight\", 0.5); param!(ReplyWeight, f64, \"rust_home_mixer_reply_weight\", 5.0); param!(RetweetWeight, f64, \"rust_home_mixer_retweet_weight\", 1.0);",
+   "metodo": "web_fetch",
+   "url_lida": "https://raw.githubusercontent.com/xai-org/x-algorithm/main/docs/BIDIRECTIONAL_BOOST_CHANGE.md",
+   "nota": "O documento citado é o diff de 13-24/jul/2026 e traz apenas Favorite 0,5, Reply 5,0, Retweet 1,0, o boost 20→15 e dwell 0,0: não traz Quote, ShareViaDM, FollowAuthor, ShareViaCopyLink, Report, Mute, NotInterested nem Block, nem o snapshot de 03/12/2026. Com os números da fonte, Reply/Favorite = 5,0/0,5 = 10× (não 7,1×); os 7,1× só fecham com Favorite 0,708 (5,0/0,708 ≈ 7,06), valor ausente da fonte lida. Precisa citar o param.rs de 03/12/2026."
+  },
+  {
+   "id": "x.w26.bidirectional-boost-history",
+   "veredito": "parcial",
+   "evidencia": "we set the bidirectional follow reply boost value to 15 instead of 20. ... BidirectionalFollowDwellWeightBoost, f64, ... 0.0",
+   "valor_correto": "Confirmado: A/B em 10/jul/2026 com valores 5, 10, 15 e 20 (maioria em 0); em 13/jul/2026 o valor 20 foi lançado a muitos usuários; em 24/jul/2026 caiu para 15 (param.rs 20,0 → 15,0); o boost de dwell é 0,0. Falta sustentação para 'em 03/12/2026 vale 15,0': o documento não menciona dezembro de 2026 nem estado posterior a 24/jul/2026.",
+   "metodo": "web_fetch",
+   "url_lida": "https://raw.githubusercontent.com/xai-org/x-algorithm/main/docs/BIDIRECTIONAL_BOOST_CHANGE.md",
+   "nota": "O A/B começou em 10/jul/2026 e o lançamento amplo em 13/jul/2026 — o item atribui o teste a 13/jul, o que é impreciso mas não altera o valor."
+  }
+ ]
+}

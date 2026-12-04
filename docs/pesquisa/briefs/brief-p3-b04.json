@@ -1,0 +1,212 @@
+{
+ "pass": 3,
+ "batch": 4,
+ "total": 18,
+ "sources": [
+  "api-github-com-repos-blader-humanizer",
+  "bsky-social-about-blog-7-27-2023-custom-feeds",
+  "help-producthunt-com-en-articles-17834537-4-build-your-product-page",
+  "postel-app-viral-founders",
+  "transparency-meta-com-en-gb-features-explaining-ranking-ig-threads-feed"
+ ],
+ "items": [
+  {
+   "id": "ai.humanizer.repo-stars-forks",
+   "claim": "A API oficial do GitHub mostra 73.545 estrelas e 5.771 forks para blader/humanizer (resposta com updated_at 2026-11-25T20:16:22Z, lida em 2026-12-03), licença MIT, criado em 2026-01-18. Escrever 'cerca de 73 mil estrelas (nov/2026)' ou ler o contador ao vivo.",
+   "value": 73545,
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "api-github-com-repos-blader-humanizer",
+   "fonte_titulo": "GitHub REST API: metadados do repositório blader/humanizer (estrelas, forks, licença, datas)",
+   "nivel": "A",
+   "url": "https://api.github.com/repos/blader/humanizer"
+  },
+  {
+   "id": "ai.humanizer.open-source-and-sources",
+   "claim": "blader/humanizer é open-source (licença MIT). O README declara 'Wikipedia: Signs of AI writing is the source for the pattern list' (mantida pelo WikiProject AI Cleanup) e cita El Attar, Dönmez, Maurer e Falenska (2026) como base da cautela de que a maioria dos sinais muda com o modelo e o tipo de texto.",
+   "value": "MIT",
+   "tipo": "codigo-aberto",
+   "confianca": "alta",
+   "fonte": "api-github-com-repos-blader-humanizer",
+   "fonte_titulo": "GitHub REST API: metadados do repositório blader/humanizer (estrelas, forks, licença, datas)",
+   "nivel": "A",
+   "url": "https://api.github.com/repos/blader/humanizer"
+  },
+  {
+   "id": "ch.product-hunt.text-limits",
+   "claim": "Product Hunt (2026): nome até 40 caracteres (sem tagline nem emoji); tagline até 60 ('say exactly what the product does', sem hype); descrição até 500. O primeiro comentário (Maker comment) fica fixado no topo e aceita até 5.000 caracteres, negrito, listas, links, citações e @menções.",
+   "value": "nome ≤40 / tagline ≤60 / descrição ≤500 / 1º comentário ≤5.000",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "help-producthunt-com-en-articles-17834537-4-build-your-product-page",
+   "fonte_titulo": "4. Build your product page",
+   "nivel": "A",
+   "url": "https://help.producthunt.com/en/articles/17834537-4-build-your-product-page"
+  },
+  {
+   "id": "bsky.custom-feeds.descricao-palavra-chave",
+   "claim": "É prática coerente consultar a descrição do Custom Feed do nicho antes de escolher a palavra-gatilho ou hashtag: a API expõe a descrição de cada feed e o blog oficial cita feeds por palavra-chave. Bsky Growth (D) diz que feeds por hashtag exigem a hashtag específica.",
+   "value": "ler a descrição do feed",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "bsky-social-about-blog-7-27-2023-custom-feeds",
+   "fonte_titulo": "Blog do Bluesky sobre Custom Feeds (post de 27/07/2023, conforme a URL)",
+   "nivel": "A",
+   "url": "https://bsky.social/about/blog/7-27-2023-custom-feeds"
+  },
+  {
+   "id": "bsky.custom-feeds.motor-de-descoberta",
+   "claim": "A documentação oficial do Bluesky define Custom Feeds como geradores de feed algorítmicos (o que o usuário vê como timeline), criáveis por qualquer pessoa; o blog oficial (27/07/2023) os descreve como mercado aberto escolhido pelo usuário, usável como 'superpowered hashtags' e por palavras-chave.",
+   "value": "Custom Feeds",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "bsky-social-about-blog-7-27-2023-custom-feeds",
+   "fonte_titulo": "Blog do Bluesky sobre Custom Feeds (post de 27/07/2023, conforme a URL)",
+   "nivel": "A",
+   "url": "https://bsky.social/about/blog/7-27-2023-custom-feeds"
+  },
+  {
+   "id": "exp.hashtags.estrutural-threads-bluesky-exagero",
+   "claim": "Há mecanismo oficial de descoberta por etiqueta no Threads (tag de tópico desde 07/12/2023) e no Bluesky (Custom Feeds por palavra-chave), mas 'apenas' é exagero: o LinkedIn ainda aceita hashtags (efeito nulo a negativo) e o X mantém hashtags em posts comuns.",
+   "value": "Threads + Bluesky (não exclusivo)",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "bsky-social-about-blog-7-27-2023-custom-feeds",
+   "fonte_titulo": "Blog do Bluesky sobre Custom Feeds (post de 27/07/2023, conforme a URL)",
+   "nivel": "A",
+   "url": "https://bsky.social/about/blog/7-27-2023-custom-feeds"
+  },
+  {
+   "id": "bsky.feeds.reach-model-unverified",
+   "claim": "Confirmado: descoberta por Custom Feeds, um mercado aberto de feeds escolhidos pelo usuário (blog oficial, 2023). Não verificados: o papel de reposts e da 'vizinhança social' no alcance e o 'Following estritamente cronológico' em 2026.",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "bsky-social-about-blog-7-27-2023-custom-feeds",
+   "fonte_titulo": "Blog do Bluesky sobre Custom Feeds (post de 27/07/2023, conforme a URL)",
+   "nivel": "A",
+   "url": "https://bsky.social/about/blog/7-27-2023-custom-feeds"
+  },
+  {
+   "id": "hook.postel.numero-definicao",
+   "claim": "Na Postel (2–29 nov/2026), 'abre com número' é figura, valor ou percentual na linha de abertura; o exemplo da própria página tem o número no meio da frase ('once you turn 30, it becomes almost impossible to get into YC'). Regra operacional: a 1ª linha contém um número.",
+   "value": "número na 1ª linha",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "postel-app-viral-founders",
+   "fonte_titulo": "What's going viral with founders on X (Viral Startup Posts on X: What's Working Right Now)",
+   "nivel": "B",
+   "url": "https://www.postel.app/viral/founders"
+  },
+  {
+   "id": "x.postel.nov2026-mediana-277",
+   "claim": "A mediana dos 61 posts virais de fundadores no X (2–29 nov/2026) foi de 277 caracteres.",
+   "value": 277,
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "postel-app-viral-founders",
+   "fonte_titulo": "What's going viral with founders on X (Viral Startup Posts on X: What's Working Right Now)",
+   "nivel": "B",
+   "url": "https://www.postel.app/viral/founders"
+  },
+  {
+   "id": "x.postel.nov2026-link-externo-10pct",
+   "claim": "Em 2–29 nov/2026, 10% dos 61 posts virais de fundadores no X linkavam para fora.",
+   "value": "10%",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "postel-app-viral-founders",
+   "fonte_titulo": "What's going viral with founders on X (Viral Startup Posts on X: What's Working Right Now)",
+   "nivel": "B",
+   "url": "https://www.postel.app/viral/founders"
+  },
+  {
+   "id": "hook.postel.pergunta-3pct",
+   "claim": "Em 2–29 nov/2026, apenas 3% dos 61 posts virais de fundadores no X abriram com pergunta (2 posts).",
+   "value": "3% (2 de 61)",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "postel-app-viral-founders",
+   "fonte_titulo": "What's going viral with founders on X (Viral Startup Posts on X: What's Working Right Now)",
+   "nivel": "B",
+   "url": "https://www.postel.app/viral/founders"
+  },
+  {
+   "id": "fmt.x.postel-69-photo-video",
+   "claim": "Postel (X): dos 61 posts virais de startups em 2–29/nov/2026, 69% tinham foto ou vídeo (23% vídeo), 10% levavam a link externo e 33% abriam com um número; mediana de 277 caracteres.",
+   "value": "69% foto ou vídeo (23% vídeo); n=61",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "postel-app-viral-founders",
+   "fonte_titulo": "What's going viral with founders on X (Viral Startup Posts on X: What's Working Right Now)",
+   "nivel": "B",
+   "url": "https://www.postel.app/viral/founders"
+  },
+  {
+   "id": "hook.postel.nov2026-aberturas",
+   "claim": "Dos 61 virais de fundadores no X: sem gancho claro 39% (24 posts), número 33% (20), lista 16% (10), I/my/we/our 3% (2), anuncia algo 3% (2), pergunta 3% (2), toma partido 2% (1). 'Lista' = 3+ linhas iniciadas por número, traço, bullet ou seta.",
+   "value": "número 33%; lista 16%; sem gancho 39%",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "postel-app-viral-founders",
+   "fonte_titulo": "What's going viral with founders on X (Viral Startup Posts on X: What's Working Right Now)",
+   "nivel": "B",
+   "url": "https://www.postel.app/viral/founders"
+  },
+  {
+   "id": "hook.postel.convergencia-sem-controle",
+   "claim": "Descrever os percentuais da Postel (2–29 nov/2026) como composição dos 61 virais, sem grupo de controle: não prometer que número ou lista geram alcance, nem 'convergência' com o LinkedIn. Abertura em 1ª pessoa (+19% no LinkedIn, segundo o manual) é só 3% dos virais do X.",
+   "value": "sem gancho 39% | número 33% | lista 16% | 1ª pessoa 3%",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "postel-app-viral-founders",
+   "fonte_titulo": "What's going viral with founders on X (Viral Startup Posts on X: What's Working Right Now)",
+   "nivel": "B",
+   "url": "https://www.postel.app/viral/founders"
+  },
+  {
+   "id": "x.postel.viral-criterio",
+   "claim": "Na biblioteca de fundadores da Postel, um post é 'viral' se tiver ≥3× as views habituais do próprio autor E ≥10.000 views; o 'habitual' é a mediana das views dos posts do autor nos 60 dias anteriores ao fim do período, sem contar posts com menos de 3 dias.",
+   "value": "≥3× habitual e ≥10.000 views",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "postel-app-viral-founders",
+   "fonte_titulo": "What's going viral with founders on X (Viral Startup Posts on X: What's Working Right Now)",
+   "nivel": "B",
+   "url": "https://www.postel.app/viral/founders"
+  },
+  {
+   "id": "x.postel.janela-movel-coorte",
+   "claim": "A página de fundadores da Postel é uma janela móvel das últimas 4 semanas completas (seg–dom), atualizada toda terça; em 03/12/2026 cobria 2–29 nov/2026 (61 posts virais, 51 criadores). Exclui marcas, notícias, fã-contas, políticos e agregadores; só posts originais em inglês, sem respostas nem reposts.",
+   "value": "2–29 nov/2026; 61 posts; 51 criadores",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "postel-app-viral-founders",
+   "fonte_titulo": "What's going viral with founders on X (Viral Startup Posts on X: What's Working Right Now)",
+   "nivel": "B",
+   "url": "https://www.postel.app/viral/founders"
+  },
+  {
+   "id": "th.rank.recent-signals",
+   "claim": "Sinais oficiais do feed do Threads: engajamento recente (respostas e curtidas, até respostas-de-respostas) na última hora e nas últimas 6 h, e também por dia, semana e mês; há ainda tempo gasto e taxa de curtidas por impressão. A Meta não publica pesos nem a duração de uma 'janela curta'.",
+   "value": "janelas de 1 h, 6 h, dia, semana e mês",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "transparency-meta-com-en-gb-features-explaining-ranking-ig-threads-feed",
+   "fonte_titulo": "Instagram Threads Feed | Transparency Center",
+   "nivel": "A",
+   "url": "https://transparency.meta.com/en-gb/features/explaining-ranking/ig-threads-feed"
+  },
+  {
+   "id": "th.rank.feed-ai-system",
+   "claim": "O Transparency Center da Meta descreve o feed do Threads como um sistema de IA que ordena o conteúdo prevendo no que você tem mais chance de se interessar ou engajar; entre as previsões está responder a um post (além de clicar, curtir e rolar sem engajar). Sem previsão de repost nos trechos lidos.",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "transparency-meta-com-en-gb-features-explaining-ranking-ig-threads-feed",
+   "fonte_titulo": "Instagram Threads Feed | Transparency Center",
+   "nivel": "A",
+   "url": "https://transparency.meta.com/en-gb/features/explaining-ranking/ig-threads-feed"
+  }
+ ]
+}

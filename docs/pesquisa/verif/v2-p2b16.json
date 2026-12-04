@@ -1,0 +1,160 @@
+{
+ "verificador": "V2-P2B16",
+ "pass": 2,
+ "batch": 16,
+ "registros": [
+  {
+   "id": "med.linkedin.video.pages",
+   "veredito": "confirmada",
+   "evidencia": "\"Max file size - 5 GB\" | \"Max video duration - 10 minutes\" | \"We no longer support AVI, QuickTime, or MOV files.\" | \"Last updated: 4 years ago\"",
+   "valor_correto": "",
+   "metodo": "web_fetch",
+   "url_lida": "https://www.linkedin.com/help/linkedin/answer/a1311816?lang=en",
+   "nota": "Página em inglês confirma 10 min, 5 GB, mínimo 3 s/75 KB e 'Last updated: 4 years ago'. A locale zh mostrava '1 年前' (tradução), não usar. Os 15 min do desktop para membros vêm de outra página do LinkedIn Help (a521719: 'Maximum duration | 15 minutes (desktop)/ 10 minutes (mobile app)'), vista só em snippet de busca."
+  },
+  {
+   "id": "li.feed.profile-relevance-limiar-viral-q01a",
+   "veredito": "confirmada",
+   "evidencia": "\"contents from Profile Relevance must have received a single viral action (like, comment, or share) from an unconnected member before being recommended\"",
+   "valor_correto": "",
+   "metodo": "web_fetch",
+   "url_lida": "https://www.linkedin.com/blog/engineering/feed/profile-relevance-boosting-feed-relevance-with-llms-at-linkedin",
+   "nota": "Métricas literais na mesma secção: '+0.54% lift in Feed Updates Viewed', '+0.94% increase in viral rate', '-18.8% reduction in hide rate'. A data 09/11/2026 não aparece no corpo da página (só no metadado de busca, como o próprio item declara)."
+  },
+  {
+   "id": "li.ranking.pesos-nao-publicados-q01a",
+   "veredito": "confirmada",
+   "evidencia": "\"your actions (long dwells, likes, comments, shares) are embedded and interleaved with post representations\"",
+   "valor_correto": "",
+   "metodo": "web_fetch",
+   "url_lida": "https://linkedin.com/blog/engineering/feed/engineering-the-next-generation-of-linkedins-feed",
+   "nota": "Nenhum peso numérico de sinal de ranqueamento no texto; os únicos multiplicadores são de infraestrutura (2,6× treino, 2× atenção GRMIS, 30× correlação de popularidade). 'Saves' não aparece: as ações citadas são long dwells, likes, comments, shares (ativas: like, comment, share). Ressalva: o post também descreve features numéricas (contagens em percentis, engagement rates, affinity), mas sem peso publicado. O 'explicador oficial (~mai/2026)' e os 4×–5× de fornecedores não estão nesta página e não foram aqui verificados."
+  },
+  {
+   "id": "li.rank.no-official-weights",
+   "veredito": "confirmada",
+   "evidencia": "\"Instead of scoring each post in isolation, GR processes more than a thousand of your historical interactions to understand temporal patterns\"",
+   "valor_correto": "",
+   "metodo": "web_fetch",
+   "url_lida": "https://linkedin.com/blog/engineering/feed/engineering-the-next-generation-of-linkedins-feed",
+   "nota": "Confirma-se por ausência nos textos oficiais lidos: a página descreve sinais e features, mas não atribui pesos a nenhum. Os '2×, 5×, 15×' do item não aparecem aqui; nesta página '2×' é apenas o speedup do GRMIS sobre o scaled dot-product attention (infra), não peso de ranqueamento. A ausência vale para as fontes lidas — não é prova universal."
+  },
+  {
+   "id": "li.feed.mecanismo-oficial-12mar2026-q01a",
+   "veredito": "confirmada",
+   "evidencia": "\"a unified retrieval system leveraging advances in LLMs to generate a high-quality representation of our members and content\" | \"GR processes more than a thousand of your historical interactions\"",
+   "valor_correto": "",
+   "metodo": "web_fetch",
+   "url_lida": "https://linkedin.com/blog/engineering/feed/engineering-the-next-generation-of-linkedins-feed",
+   "nota": "A data 12/03/2026 não é exibida no corpo da página que li (texto sem data); o '>1.000 interações' e o 'em vez de pontuar cada post isoladamente' estão literais."
+  },
+  {
+   "id": "li.ranking.insumos-perfil-autor-q01a",
+   "veredito": "parcial",
+   "evidencia": "\"For posts, we include format, author information (name, headline, company, industry), engagement counts, article metadata, and post text.\"",
+   "valor_correto": "Leitor: setor, experiência, skills e geografia + histórico (leu, curtiu, comentou, voltou, ignorou) — confirmado. Mas 'perfil do autor: não visto' é falso: o prompt do post inclui 'author information (name, headline, company, industry)' para o recuperador. O que não aparece é o autor como feature explícita do ranqueador GR (lá as features citadas são viewer information, content embeddings, engagement signals e post metadata).",
+   "metodo": "web_fetch",
+   "url_lida": "https://linkedin.com/blog/engineering/feed/engineering-the-next-generation-of-linkedins-feed",
+   "nota": "Corrigir para 'autor entra na representação do post (retrieval), não na lista de features do ranqueador' em vez de 'perfil do autor não visto'."
+  },
+  {
+   "id": "li.rank.feed-2026-03-llm-gr",
+   "veredito": "confirmada",
+   "evidencia": "\"a unified retrieval system leveraging advances in LLMs ... a sequential ranking model\" | \"GR processes more than a thousand of your historical interactions\"",
+   "valor_correto": "",
+   "metodo": "web_fetch",
+   "url_lida": "https://linkedin.com/blog/engineering/feed/engineering-the-next-generation-of-linkedins-feed",
+   "nota": "O prompt do post inclui 'author information (name, headline, company, industry)' e o texto do post, como o item diz. A data 12/03/2026 não é exibida no corpo da página lida."
+  },
+  {
+   "id": "li.hashtags.llm-le-texto-sem-hashtag-q01a",
+   "veredito": "confirmada",
+   "evidencia": "\"a unified retrieval system leveraging advances in LLMs to generate a high-quality representation of our members and content\"",
+   "valor_correto": "",
+   "metodo": "web_fetch",
+   "url_lida": "https://linkedin.com/blog/engineering/feed/engineering-the-next-generation-of-linkedins-feed",
+   "nota": "Ausência confirmada no texto completo: 'hashtag' e '360Brew' não aparecem. A página descreve representação semântica de membros e conteúdo e não afirma nada sobre relevância de hashtags."
+  },
+  {
+   "id": "med.linkedin.image",
+   "veredito": "confirmada",
+   "evidencia": "\"A MultiImage post is a post containing multiple images (minimum of 2 images and maximum of 20 images).\"",
+   "valor_correto": "",
+   "metodo": "web_fetch",
+   "url_lida": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/multiimage-post-api",
+   "nota": "O schema repete: 'Minimum of 2 images and maximum of 20 images' no campo images (Array of Media)."
+  },
+  {
+   "id": "alt.linkedin.botao-alt",
+   "veredito": "confirmada",
+   "evidencia": "\"Click ALT to add alternative text for members using voice-over screen readers\" | API: \"Maximum length is 4,086 characters, recommended length is less than 120\"",
+   "valor_correto": "",
+   "metodo": "web_fetch",
+   "url_lida": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/images-api?view=li-lms-2026-10 ; https://www.linkedin.com/help/linkedin/answer/a527229?lang=en ; https://www.linkedin.com/help/linkedin/answer/a519856?lang=en",
+   "nota": "O botão ALT web+mobile está em a527229 ('Click ALT' no desktop, 'Tap ALT' no celular) e a519856 ('click on Alt.text below the image' / 'tap ALT below the image'), ambos 'for members using voice-over screen readers'. Nenhuma dessas páginas declara limite de caracteres do campo; só a API. O limite de 1.000 que circula em fontes terceiras não é oficial."
+  },
+  {
+   "id": "hn.ai-comments-banned",
+   "veredito": "confirmada",
+   "evidencia": "\"Don't post generated text or AI-edited text. HN is for conversation between humans.\" | \"Please don't put generated text in HN posts.\"",
+   "valor_correto": "",
+   "metodo": "web_fetch",
+   "url_lida": "https://news.ycombinator.com/newsguidelines.html",
+   "nota": "Primeira frase na secção 'In Comments'; segunda na secção 'In Submissions' ('...Write your text yourself—HN is for sharing between humans')."
+  },
+  {
+   "id": "hn.title.site-and-media",
+   "veredito": "confirmada",
+   "evidencia": "\"If the title includes the name of the site, please take it out\" | \"appending [video] or [pdf] to the title\" | \"Please submit the original source.\"",
+   "valor_correto": "",
+   "metodo": "web_fetch",
+   "url_lida": "https://news.ycombinator.com/newsguidelines.html",
+   "nota": "A frase completa acrescenta a razão: 'because the site name will be displayed after the link'."
+  },
+  {
+   "id": "x.reach.official-reply-priority",
+   "veredito": "parcial",
+   "evidencia": "\"reply prioritization\" (Basic) | \"larger reply prioritization\" (Premium) | \"largest reply prioritization\" (Premium+)",
+   "valor_correto": "A ordenação Basic < Premium < Premium+ está literal, mas 'a única declaração oficial de vantagem de visibilidade por tipo de conta' é falso: a mesma página diz 'people on >x< will see a slight preference for replies from verified accounts over other replies' e 'we're currently testing the levels at which we prioritize content from Premium subscribers relative to the other factors we consider in conversation rankings'. Não há multiplicadores de alcance (só 'approximately 50% fewer ads' e 'twice as many organic ... posts between promoted posts', que são densidade de anúncios).",
+   "metodo": "web_fetch",
+   "url_lida": "https://web.archive.org/web/20261203110904/https://help.x.com/en/using-x/x-premium",
+   "nota": "A URL direta devolveu HTTP 404 no endpoint de fetch; li o snapshot Wayback de 2026-12-03 11:09 UTC (mesma data de acesso). Corrigir 'a única' para 'uma das declarações' ou citar também a preferência por respostas verificadas."
+  },
+  {
+   "id": "alt.pratica.sem-imagem-de",
+   "veredito": "confirmada",
+   "evidencia": "\"Don't write 'Photo of' or 'Image of.' ... Do mention if something is a screenshot.\" | \"not include phrases like 'image of ...' or 'graphic of ...'\"",
+   "valor_correto": "",
+   "metodo": "web_fetch",
+   "url_lida": "https://help.x.com/en/using-x/write-image-descriptions ; https://webaim.org/techniques/alttext/",
+   "nota": "X: 'Assistive technology will know it's an image and communicate that to users. Do mention if something is a screenshot.' WebAIM: além de banir 'image of'/'graphic of', diz que mencionar foto/ilustração só é útil 'If the fact that an image is a photograph or illustration, etc. is important content' — exatamente a ressalva do item."
+  },
+  {
+   "id": "alt.threads.transcricao",
+   "veredito": "confirmada",
+   "evidencia": "\"The text alternative for this image is the same as the slogan presented in the image\" (W3C) | \"Do mention if something is a screenshot\" (X)",
+   "valor_correto": "",
+   "metodo": "web_fetch",
+   "url_lida": "https://help.x.com/en/using-x/write-image-descriptions ; https://www.w3.org/WAI/tutorials/images/textual/",
+   "nota": "W3C (Images of Text) demonstra o alt igual ao texto da imagem; X manda 'Write out or summarize text in images' e indicar captura de tela. O W3C exemplifica, não formula a regra em uma frase; a parte de Threads é declarada como não verificada pelo próprio item."
+  },
+  {
+   "id": "alt.pratica.nao-repetir-post",
+   "veredito": "confirmada",
+   "evidencia": "\"Don't repeat information that you write in your post in the image description.\" | \"5.0% of descriptions were exactly the post's text.\"",
+   "valor_correto": "",
+   "metodo": "web_fetch",
+   "url_lida": "https://help.x.com/en/using-x/write-image-descriptions ; https://useagentsky.com/blog/how-to-add-alt-text-on-bluesky",
+   "nota": "A amostra da Agent Sky é do Bluesky, não do X: 14.965 posts com imagem, stream público de 26/out/2026, 4.716 descrições — '5.0% of descriptions were exactly the post's text'. Qualificar a plataforma no texto final."
+  },
+  {
+   "id": "alt.x.sucinto",
+   "veredito": "confirmada",
+   "evidencia": "\"Previously, some assistive technology (such as screen readers) stopped reading at 200-250 characters. While this is no longer the case...\"",
+   "valor_correto": "",
+   "metodo": "web_fetch",
+   "url_lida": "https://help.x.com/en/using-x/write-image-descriptions",
+   "nota": "Continua: '...it's still important to be succinct in your description.' O limite do campo citado na mesma página é 1.000 caracteres."
+  }
+ ]
+}

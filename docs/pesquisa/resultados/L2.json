@@ -1,0 +1,355 @@
+{
+ "id": "L2",
+ "pergunta": "Em cada canal que a skill pode recomendar (HN, Lobsters, TabNews, subreddits, Product Hunt, LinkedIn, X, Threads, Bluesky) o texto gerado ou editado por IA é proibido, tolerado ou exige divulgação — e como a skill, que redige texto, deve se comportar em cada um?",
+ "estado": "respondida",
+ "confianca": "moderada: alta nos 8 canais com fonte oficial lida (4 reconfirmados na base e 4 lidos nesta rodada); nenhuma para Threads; parcial para r/brdev (regras vivas bloqueadas, arquivo de 24/01/2025 sem cláusula de IA)",
+ "resposta": "Matriz completa para os 10 canais: 8 fechados com fonte primária e 2 com 'nao-verificada' documentado (Threads e r/brdev; onde procurei está em 'lacunas'). PROIBIDA: HN (posts e comentários; F1), Lobsters (conteúdo 'created without meaningful human authorship' é motivo de flag de spam; F2/F3) e Product Hunt (comentários, inclusive o primeiro comentário do lançamento; F4 — descrição/tagline do lançamento não verificada). TOLERADA: LinkedIn (IA como apoio, desde que a voz e a perspectiva sejam do autor; F5; rótulo obrigatório só para mídia sintética; F6), X (texto não é proibido; mídia sintética enganosa é proibida e rotulável; F7), TabNews (Termos de Uso e FAQ lidos na íntegra não têm cláusula sobre autoria de IA; 'inteligência artificial' aparece como assunto aceito; F9/F10), Bluesky (Community Guidelines de 19/09/2025 não têm regra de texto de IA; valem autenticidade/spam genéricos; F11) e r/programming (texto de IA não é o alvo; a regra é de tópico — IA/LLM é off-topic salvo implementação profundamente técnica; F8; os outros subreddits variam e não foram lidos). NÃO VERIFICADA: Threads (Termos e Community Guidelines só renderizam no cliente; a página de rótulo de IA da Meta trata de rotulagem de conteúdo, não de proibição de texto; F12/F13) e r/brdev (regras vivas responderam HTTP 403 'Blocked' tanto no web_fetch quanto em urllib; o arquivo Arctic Shift de 24/01/2025 tem 8 regras e nenhuma menciona IA, mas pode faltar regra posterior). Nenhuma política lida exige rótulo para TEXTO de IA; as exigências de rótulo encontradas são para mídia sintética (LinkedIn, X), e a página da Meta sobre conteúdo de IA (Threads) trata de rotulagem, não de proibição de texto. Comportamento da skill: nos canais 'proibida', não entregar texto final — entregar esqueleto, checklist e perguntas para o usuário escrever com fatos próprios e avisar que o texto deve ser dele; nos 'nao-verificada', o mesmo modo coach, com o link da regra viva e aviso antes de qualquer rascunho; nos 'tolerada', pode rascunhar, mas na voz do usuário, sem inventar fatos (LinkedIn exige voz/perspectiva; Bluesky pune decepção/spam; TabNews exige valor concreto e proíbe foco exclusivamente comercial). Nota de escopo: a pergunta Q34.2 é lacunas[1] de critico-b.json; o pedido citou 'índice 2', que é a Q29 (r/brdev/TabNews/eventos BR) — usei a Q34.2.",
+ "afirmacoes": [
+  {
+   "texto": "No Hacker News, as diretrizes oficiais proíbem texto gerado em posts (submissões) e texto gerado ou editado por IA em comentários; a regra alcança o texto que a skill redigiria para uma submissão, um Show HN ou um comentário.",
+   "fontes": [
+    "F1"
+   ],
+   "citacao_literal": "Please don't put generated text in HN posts. Write your text yourself—HN is for sharing between humans. For the same reason, please don't automate posting.",
+   "central": true,
+   "tipo_dado": "oficial"
+  },
+  {
+   "texto": "A seção de comentários do HN repete a proibição com a expressão 'AI-edited': não postar texto gerado nem texto editado por IA.",
+   "fontes": [
+    "F1"
+   ],
+   "citacao_literal": "Don't post generated text or AI-edited text. HN is for conversation between humans.",
+   "central": true,
+   "tipo_dado": "oficial"
+  },
+  {
+   "texto": "No Lobsters, o motivo de flag 'Spam' inclui conteúdo 'created without meaningful human authorship'. A definição aparece duas vezes na página About, na lista de flags de stories e na de comentários: texto totalmente gerado por IA é flaggável como spam.",
+   "fontes": [
+    "F2"
+   ],
+   "citacao_literal": "Spam which should be used for content that either is designed to promote a commercial service or for content that is created without meaningful human authorship.",
+   "central": true,
+   "tipo_dado": "oficial"
+  },
+  {
+   "texto": "O post de moderação que aposentou a tag 'vibecoding' e criou 'ai-tooling' confirma que conteúdo de IA/LLM sem autoria humana significativa cai na definição de spam; discutir IA e usar IA com autoria humana não é proibido.",
+   "fontes": [
+    "F2",
+    "F3"
+   ],
+   "citacao_literal": "Fifth, it was being used in competition to the spam flag, for really low-quality content which was generated via AI/LLM tools but without apparent significant human authorship.",
+   "central": true,
+   "tipo_dado": "oficial"
+  },
+  {
+   "texto": "O Product Hunt proíbe comentários gerados por IA nas Commenting Guidelines ('No LLMs or Chrome extensions please!') e a moderação remove comentários fora das diretrizes, podendo restringir a conta.",
+   "fontes": [
+    "F4"
+   ],
+   "citacao_literal": "Product Hunt is about person-to-person interactions. Our community wants to talk to and hear from real people. No LLMs or Chrome extensions please!",
+   "central": true,
+   "tipo_dado": "oficial"
+  },
+  {
+   "texto": "A regra lida do Product Hunt é escopada a comentários; não foi encontrada regra sobre a descrição/tagline do lançamento, então esse texto permanece não verificado.",
+   "fontes": [
+    "F4"
+   ],
+   "citacao_literal": "Removing comments that do not align with the above guidelines.",
+   "central": false,
+   "tipo_dado": "inferencia"
+  },
+  {
+   "texto": "O LinkedIn permite IA como apoio à escrita, desde que o texto represente a voz e a perspectiva do autor; não há proibição de texto de IA nem exigência de rótulo para texto.",
+   "fontes": [
+    "F5"
+   ],
+   "citacao_literal": "It's ok to use AI to help you write, but your posts and comments need to represent your voice and your perspectives.",
+   "central": true,
+   "tipo_dado": "oficial"
+  },
+  {
+   "texto": "A divulgação obrigatória do LinkedIn é para mídia sintética/manipulada que simula fala ou ação de uma pessoa, não para texto.",
+   "fontes": [
+    "F6"
+   ],
+   "citacao_literal": "Do not share synthetic or manipulated media that depicts a person saying something they did not say or doing something they did not do without clearly disclosing...",
+   "central": true,
+   "tipo_dado": "oficial"
+  },
+  {
+   "texto": "As X Rules não proíbem texto gerado por IA; proíbem mídia sintética ou manipulada enganosa que possa causar dano e permitem que o X rotule posts com esse tipo de mídia.",
+   "fontes": [
+    "F7"
+   ],
+   "citacao_literal": "You may not deceptively share synthetic or manipulated media that are likely to cause harm. In addition, we may label posts containing synthetic and manipulated media...",
+   "central": true,
+   "tipo_dado": "oficial"
+  },
+  {
+   "texto": "Em r/programming a restrição é de tópico, não de autoria: conteúdo sobre IA/LLM é off-topic, exceto conteúdo profundamente técnico sobre implementação; texto gerado por IA não é banido por si.",
+   "fontes": [
+    "F8"
+   ],
+   "citacao_literal": "Content about AI and LLMs are considered off-topic with the sole exclusion of deeply technical content about implementation.",
+   "central": true,
+   "tipo_dado": "oficial"
+  },
+  {
+   "texto": "Os Termos de Uso do TabNews (histórico: criado em 2022-09-11) e o FAQ, lidos na íntegra, não têm cláusula sobre texto gerado/editado por IA nem exigência de rótulo; o FAQ trata 'inteligência artificial' apenas como assunto aceito. A classificação 'tolerada' é inferência da ausência de regra, não uma permissão explícita.",
+   "fontes": [
+    "F9",
+    "F10"
+   ],
+   "citacao_literal": "Alguns exemplos de assuntos diretamente relacionados à tecnologia são: desenvolvimento de software, análise de dados, design, inteligência artificial...",
+   "central": true,
+   "tipo_dado": "inferencia"
+  },
+  {
+   "texto": "As Community Guidelines do Bluesky (última atualização em 19/09/2025), lidas na íntegra, não proíbem texto gerado por IA nem exigem rótulo para texto; valem regras genéricas de autenticidade, spam e fraude. A classificação 'tolerada' é inferência da ausência de regra, não uma permissão explícita.",
+   "fontes": [
+    "F11"
+   ],
+   "citacao_literal": "Be Authentic: We do not allow content intended to misrepresent, defraud, trick, deceive, or mislead.",
+   "central": true,
+   "tipo_dado": "inferencia"
+  },
+  {
+   "texto": "Não foi possível ler uma regra de texto de IA para o Threads: os Termos de Uso e as Community Guidelines respondem HTTP 200 mas só renderizam no cliente (9 caracteres de texto visível), e a página de rótulo de IA da Meta, localizada por busca, trata de rotulagem de conteúdo de IA, não de proibição de texto.",
+   "fontes": [
+    "F12",
+    "F13"
+   ],
+   "citacao_literal": "Content created or modified using AI tools may be identified and labelled to help promote transparency across Meta products.",
+   "central": true,
+   "tipo_dado": "inferencia"
+  },
+  {
+   "texto": "No nível da plataforma, as 8 Reddit Rules não proíbem texto gerado por IA: a regra de participação autêntica/spam é genérica e cada subreddit pode acrescentar regra própria (r/programming acrescentou a restrição de tópico).",
+   "fontes": [
+    "F14"
+   ],
+   "citacao_literal": "Participate authentically in communities where you have a personal interest, and do not spam or engage in disruptive behaviors (including content manipulation)...",
+   "central": true,
+   "tipo_dado": "oficial"
+  }
+ ],
+ "fontes": [
+  {
+   "ref": "F1",
+   "url": "https://news.ycombinator.com/newsguidelines.html",
+   "titulo": "Hacker News Guidelines",
+   "nivel": "A",
+   "tipo": "oficial",
+   "ano": 2026,
+   "lida": "trechos",
+   "acesso": "2026-12-03",
+   "nota": "Citação e escopo já registrados em hn.ai.generated-text (leitura integral em 03/12/2026; reconfirmada por L1). Página não exibe data de publicação."
+  },
+  {
+   "ref": "F2",
+   "url": "https://lobste.rs/about",
+   "url_lida": "https://web.archive.org/web/20261201073309/https://lobste.rs/about",
+   "titulo": "About | Lobsters",
+   "nivel": "A",
+   "tipo": "documentacao",
+   "ano": 2026,
+   "lida": "integral",
+   "acesso": "2026-12-03",
+   "nota": "Página viva respondeu HTTP 504 em duas tentativas via web_fetch; lida na cópia Wayback de 01/12/2026. Página não exibe data de publicação."
+  },
+  {
+   "ref": "F3",
+   "url": "https://lobste.rs/s/h0eate/updates_site_guidelines_ai_llm_tags",
+   "titulo": "Updates to site guidelines and AI/LLM tags | Lobsters",
+   "nivel": "A",
+   "tipo": "oficial",
+   "ano": 2026,
+   "lida": "integral",
+   "acesso": "2026-12-03",
+   "nota": "Post de moderação (355E3B) sobre aposentar 'vibecoding' e criar 'ai-tooling'; não exibe data no texto lido."
+  },
+  {
+   "ref": "F4",
+   "url": "https://help.producthunt.com/en/articles/10030102-commenting-guidelines",
+   "titulo": "Commenting Guidelines | Product Hunt Help Center",
+   "nivel": "A",
+   "tipo": "oficial",
+   "ano": 2025,
+   "lida": "integral",
+   "acesso": "2026-12-03",
+   "nota": "Página não exibe data; o índice de busca a datou em 27/07/2025. O help center via urllib deu 403 Cloudflare; o artigo respondeu 200 via web_fetch."
+  },
+  {
+   "ref": "F5",
+   "url": "https://news.linkedin.com/2026/keeping-conversations-real-on-linkedin",
+   "titulo": "Keeping conversations real on LinkedIn (20/05/2026)",
+   "nivel": "A",
+   "tipo": "oficial",
+   "ano": 2026,
+   "lida": "trechos",
+   "acesso": "2026-12-03",
+   "nota": "Citação e data já registradas em li.policy.ai-assist-ok-voice (fonte primária lida em 03/12/2026)."
+  },
+  {
+   "ref": "F6",
+   "url": "https://www.linkedin.com/legal/professional-community-policies",
+   "titulo": "Professional Community Policies | LinkedIn",
+   "nivel": "A",
+   "tipo": "oficial",
+   "ano": 2026,
+   "lida": "trechos",
+   "acesso": "2026-12-03",
+   "nota": "Citação já registrada em cmp.linkedin.pcp-midia-sintetica; página sem data de publicação."
+  },
+  {
+   "ref": "F7",
+   "url": "https://help.x.com/en/rules-and-policies/x-rules",
+   "titulo": "The X Rules",
+   "nivel": "A",
+   "tipo": "oficial",
+   "ano": 2026,
+   "lida": "trechos",
+   "acesso": "2026-12-03",
+   "nota": "Citação já registrada em cmp.x.rules-midia-sintetica; página sem data de publicação."
+  },
+  {
+   "ref": "F8",
+   "url": "https://www.reddit.com/r/programming/comments/1tlh5aj/announcement_weve_updated_the_rules_and_april_is",
+   "titulo": "We've Updated The Rules, and April Is Finally Over : r/programming (post de mods, 2026)",
+   "nivel": "A",
+   "tipo": "oficial",
+   "ano": 2026,
+   "lida": "trechos",
+   "acesso": "2026-12-03",
+   "nota": "Citação já registrada em rd.programming.ia-llm-fora-de-topico (leitura integral do arquivo do Reddit em 03/12/2026; data exata do post não exibida, posterior a abril/2026)."
+  },
+  {
+   "ref": "F9",
+   "url": "https://www.tabnews.com.br/termos-de-uso",
+   "titulo": "Termos de Uso · TabNews",
+   "nivel": "A",
+   "tipo": "oficial",
+   "ano": 2022,
+   "lida": "integral",
+   "acesso": "2026-12-03",
+   "nota": "Histórico de alterações: criação em 2022-09-11; nenhuma data posterior exibida."
+  },
+  {
+   "ref": "F10",
+   "url": "https://www.tabnews.com.br/faq",
+   "titulo": "FAQ - Perguntas Frequentes · TabNews",
+   "nivel": "A",
+   "tipo": "oficial",
+   "ano": 2026,
+   "lida": "integral",
+   "acesso": "2026-12-03",
+   "nota": "Página não exibe data."
+  },
+  {
+   "ref": "F11",
+   "url": "https://bsky.social/about/support/community-guidelines",
+   "titulo": "Community Guidelines | Bluesky (Last Updated: September 19, 2025)",
+   "nivel": "A",
+   "tipo": "oficial",
+   "ano": 2025,
+   "lida": "integral",
+   "acesso": "2026-12-03"
+  },
+  {
+   "ref": "F12",
+   "url": "https://www.meta.com/en-gb/help/artificial-intelligence/1783222608822690/",
+   "titulo": "How to identify AI content on Meta products",
+   "nivel": "A",
+   "tipo": "oficial",
+   "ano": 2026,
+   "lida": "trechos",
+   "acesso": "2026-12-03",
+   "nota": "Lida apenas por snippet de busca (a página respondeu 400/404 nas tentativas diretas). Trata de rotulagem de conteúdo de IA, não de regra de texto; usada só como contexto do Threads."
+  },
+  {
+   "ref": "F13",
+   "url": "https://www.threads.com/terms-of-use",
+   "titulo": "Threads Terms of Use",
+   "nivel": "A",
+   "tipo": "oficial",
+   "ano": 2026,
+   "lida": "trechos",
+   "acesso": "2026-12-03",
+   "nota": "HTTP 200 com 283.614 bytes, mas o texto visível extraído tem 9 caracteres (renderização no cliente); nenhuma cláusula pôde ser lida."
+  },
+  {
+   "ref": "F14",
+   "url": "https://www.redditinc.com/policies/reddit-rules",
+   "titulo": "Reddit Rules — 8 regras da plataforma (oficial)",
+   "nivel": "A",
+   "tipo": "oficial",
+   "ano": 2026,
+   "lida": "trechos",
+   "acesso": "2026-12-03",
+   "nota": "Citação e leitura integral já registradas em L9 (Q34.1 desta mesma rodada)."
+  },
+  {
+   "ref": "F15",
+   "url": "https://arctic-shift.photon-reddit.com/api/subreddits/rules?subreddits=brdev",
+   "titulo": "Regras do r/brdev no arquivo Arctic Shift (8 regras; retrieved_on 24/01/2025)",
+   "nivel": "B",
+   "tipo": "arquivo-de-plataforma",
+   "ano": 2025,
+   "lida": "integral",
+   "acesso": "2026-12-03",
+   "nota": "Usado só como evidência parcial em r/brdev: created_utc das 8 regras entre 2022 e 2024; nenhuma menciona IA/LLM/texto gerado. As regras vivas não foram lidas (403)."
+  }
+ ],
+ "por_canal": {
+  "hn-show": "proibida (F1: 'Don't post generated text or AI-edited text. HN is for conversation between humans.'; posts e comentários; acessado 03/12/2026)",
+  "lobsters": "proibida (F2/F3: conteúdo 'created without meaningful human authorship' é spam; IA com autoria humana não é proibida; About via Wayback 01/12/2026)",
+  "tabnews": "tolerada (F9/F10: Termos e FAQ lidos na íntegra sem cláusula de IA; 'inteligência artificial' é assunto aceito; ausência de regra, não permissão explícita)",
+  "reddit-tech-subs": "tolerada (F8: texto de IA não é banido; a regra é de tópico — 'Content about AI and LLMs are considered off-topic with the sole exclusion of deeply technical content about implementation.'; só r/programming lido; os demais subs variam)",
+  "reddit-brdev": "nao-verificada (regras vivas em reddit.com/r/brdev/about/rules.json, old.reddit.com e api.reddit.com responderam HTTP 403 'Blocked' em 03/12/2026; F15: arquivo de 24/01/2025 com 8 regras, nenhuma sobre IA — pode faltar regra posterior; ver lacunas)",
+  "product-hunt": "proibida (F4: 'No LLMs or Chrome extensions please!' — comentários, inclusive o 1º do lançamento; descrição/tagline do lançamento: nao-verificada)",
+  "linkedin-posts": "tolerada (F5: 'It's ok to use AI to help you write, but your posts and comments need to represent your voice and your perspectives.'; rótulo só para mídia sintética, F6)",
+  "x-posts": "tolerada (F7: texto não é proibido; 'You may not deceptively share synthetic or manipulated media that are likely to cause harm.' — mídia sintética, não texto)",
+  "threads": "nao-verificada (F12/F13: Termos e Guia só renderizam no cliente; página de rótulo da Meta cobre conteúdo de IA, não proibição de texto; ver lacunas)",
+  "bluesky": "tolerada (F11: Guidelines de 19/09/2025 sem cláusula de IA para texto; 'Be Authentic' genérico; ausência de regra, não permissão explícita)"
+ },
+ "contradicoes": [
+  "O pedido do lead cita 'índice 2' de critico-b.json, mas a pergunta Q34.2 é lacunas[1] (índice 1); lacunas[2] é a Q29 (r/brdev, TabNews, comunidades e eventos BR). Este L2 usa a lacuna de Q34.2 (índice 1) e não invade a Q29.",
+  "data/channels.json (03/12/2026) marcava lobsters, tabnews, product-hunt, threads e bluesky como 'nao-verificada'. Esta rodada lê fonte primária para quatro deles: lobsters passa a 'proibida' (texto sem autoria humana), tabnews a 'tolerada' (sem cláusula), product-hunt a 'proibida' (comentários) e bluesky a 'tolerada' (sem cláusula). O campo ai_text desses quatro está desatualizado; threads segue nao-verificada.",
+  "A nota de product-hunt em channels.json diz que a página de ajuda deu 403 Cloudflare em 03/12/2026; nesta rodada o artigo de Commenting Guidelines respondeu HTTP 200 via web_fetch, enquanto o help center via urllib deu 403 — bloqueio intermitente, não página inexistente.",
+  "A nota de reddit-tech-subs em channels.json chama de 'tolerada' uma regra que é de TÓPICO (IA/LLM off-topic), não de autoria. Para o planner são dimensões diferentes: o texto de IA não é banido, mas o assunto pode ser removido em r/programming."
+ ],
+ "lacunas": [
+  "Threads: nenhuma regra de texto de IA lida. Procurei em https://www.threads.com/terms-of-use e https://www.threads.com/community-guidelines (HTTP 200, 9 caracteres de texto visível — renderização no cliente), https://help.instagram.com/407718162047721 (HTTP 404 via web_fetch), https://business.facebook.com/help/instagram/407718162047721 e https://www.facebook.com/help/instagram/407718162047721 (HTTP 400 via urllib) e https://www.meta.com/en-gb/help/artificial-intelligence/1783222608822690/ (só snippet de busca; a página trata de rotulagem de conteúdo de IA). Não classificar como proibida/tolerada sem ler uma regra de texto.",
+  "r/brdev: as regras vivas não foram lidas. Procurei em https://www.reddit.com/r/brdev/about/rules.json, https://old.reddit.com/r/brdev/about/rules.json, https://api.reddit.com/r/brdev/about/rules e https://www.reddit.com/r/brdev/about/rules.json?raw_json=1 — todos HTTP 403 'Blocked' em 03/12/2026, tanto no web_fetch quanto em urllib; o CDX do Wayback não respondeu. Evidência parcial: o arquivo Arctic Shift (https://arctic-shift.photon-reddit.com/api/subreddits/rules?subreddits=brdev, F15) tem as 8 regras publicadas com created_utc entre 2022 e 2024 (retrieved_on 24/01/2025) e nenhuma menciona IA/LLM/texto gerado — mas pode faltar regra criada depois. A skill deve tratar r/brdev como 'nao-verificada' e mandar o usuário ler as regras vivas antes de postar.",
+  "Product Hunt: a regra lida cobre comentários; não foi lida regra sobre descrição/tagline do lançamento. A busca no help center (https://help.producthunt.com/en/?q=AI) deu HTTP 403; o artigo de comentários foi lido integralmente e não menciona o texto do lançamento.",
+  "Lobsters: a página About não é datada e a versão viva respondeu HTTP 504 em duas tentativas; a leitura foi feita na cópia Wayback de 01/12/2026. O post de moderação também não exibe data no texto lido (a base o registra como 2026).",
+  "Nenhuma política lida trata 'texto editado por IA' separadamente de 'texto gerado', exceto o HN ('AI-edited' só na regra de comentários). Para os demais canais, a distinção não é feita pelo texto oficial."
+ ],
+ "novas_perguntas": [
+  "O Product Hunt tem regra sobre descrição/tagline gerada por IA? Procurar 'posting guidelines' ou 'community guidelines' do Product Hunt por outro caminho (help center deu 403).",
+  "O Threads tem regra específica para texto de IA? Ler a página de AI labeling da Meta em inglês e os Threads Community Guidelines com sessão/cookies de navegador.",
+  "r/brdev tem regra sobre conteúdo gerado por IA? Acessar as regras com conta logada no Reddit ou pedir a um humano com sessão que copie as regras.",
+  "Desde quando o Product Hunt bane comentários de IA? A página não é datada; a data de 27/07/2025 veio do índice de busca, não do HTML lido.",
+  "O Lobsters aplica 'created without meaningful human authorship' a comentários na prática? A página lista o motivo de flag para stories e comentários, mas não foi lido caso de moderação documentado."
+ ],
+ "fechada_por": "fontes",
+ "lacuna_origem": "docs/pesquisa/critico-b.json — lacunas[1], prioridade alta, pai Q34.2",
+ "ids_kb_existentes": [
+  "hn.ai.generated-text",
+  "hn.ai-comments-banned",
+  "li.policy.ai-assist-ok-voice",
+  "cmp.linkedin.pcp-midia-sintetica",
+  "cmp.x.rules-midia-sintetica",
+  "rd.programming.ia-llm-fora-de-topico",
+  "ch.lobsters.invite-spam",
+  "ch.lobsters.self-promo",
+  "ch.lobsters.new-user-limits",
+  "ch.tabnews",
+  "ch.tabnews.faq-commercial-ban",
+  "ch.tabnews.ai-skepticism",
+  "ch.compare.self-promo-tolerance",
+  "ch.br.l041-adaptar-por-canal-sem-fixar-seis"
+ ]
+}

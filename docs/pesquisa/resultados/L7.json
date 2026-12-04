@@ -1,0 +1,220 @@
+{
+  "id": "L7",
+  "pergunta": "Os números de fornecedores (Buffer, Flypost, Postel, Metadata, Brand24, Sprout) valem para posts em PT-BR e para audiência dev brasileira? Existe algum recorte por Brasil ou por audiência de programadores? Qual o escopo real de cada um (amostra, idioma, tamanho de conta, período)?",
+  "estado": "respondida",
+  "confianca": "alta",
+  "resposta": "Nenhum dos seis fornecedores publica recorte por Brasil, por PT-BR ou por audiência de programadores, e nenhum valida os números para posts em português. Dois são explicitamente anglófonos por desenho: a Flypost declara 'English-speaking B2B creators' (1.000–500.000 seguidores, out/2025–set/2026) e a Postel lê 'original English posts' do X (61 virais de 51 criadores, 2–29/nov/2026). A Sprout entrevista consumidores dos EUA, Reino Unido e Austrália (2.000+ no Q1/2026). Buffer, Metadata e Brand24 não declaram idioma nem país em nenhum ponto da metodologia: o rótulo 'base global/anglófona' que o data/benchmarks.json aplica a todos é inferência do dossiê, não declaração do fornecedor. Para 'audiência pequena' só a Flypost tem resposta: publica medianas por faixa de seguidores (5–10 mil: 26 reações; 100–500 mil: 139) e diz que reações+comentários ficam em ~0,4% dos seguidores abaixo de 10 mil, mas o piso da amostra é 1.000 seguidores — a faixa 0–999, única que o benchmarks.json marca 'sem base verificada', está fora de todos os seis. A Buffer mede posts publicados via Buffer (52 mi+, 200 mil+ contas, jan/2024–dez/2025, contas com ≥10 posts/ano em ≥4 semanas) e alterna dois denominadores (artigo: engajamentos÷alcance; página-resumo: engajamentos÷seguidores), o que muda a leitura de conta pequena. A Metadata mede 138 anunciantes B2B que rodaram LinkedIn em 2025 (US$ 57,6 mi de gasto), sem corte por país e segmentando por porte do anunciante, não por tamanho de audiência. A Brand24 conta 228.200 menções em maio/2026 com sentimento automático e não publica frame amostral — inatingivel como método. Regra prática: todo número desses seis sai rotulado 'base anglófona/global, sem recorte Brasil nem dev; não validado para PT-BR'; não existe taxa PT-BR publicada e inventar uma seria fabricação.",
+  "afirmacoes": [
+    {
+      "texto": "Nenhum dos seis fornecedores publica recorte por Brasil, PT-BR ou audiência de programadores; dois são anglófonos por declaração (Flypost, Postel) e um é restrito a EUA/Reino Unido/Austrália (Sprout).",
+      "fontes": ["F3", "F4", "F7"],
+      "citacao_literal": "2,500 English-speaking B2B creators, spread across region (US, UK/CA/AU, EU, rest of world)",
+      "central": true,
+      "tipo_dado": "ausencia-de-recorte"
+    },
+    {
+      "texto": "Flypost: 116 mil+ posts de 2.400+ criadores B2B em 10/2025–09/2026 (segunda rodada; a primeira foi em jul/2026 sobre jul/2025–jul/2026), só pessoas físicas, sem páginas de empresa, reposts excluídos; mede só reações e comentários, nunca impressões.",
+      "fontes": ["F3"],
+      "citacao_literal": "The numbers on this page cover the latest 12 months, October 2025 to September 2026: 116,000+ posts from 2,400+ creators.",
+      "central": true,
+      "tipo_dado": "metodo-de-fornecedor"
+    },
+    {
+      "texto": "O piso de amostra da Flypost é 1.000 seguidores, com cotas por país para nenhum mercado dominar; é o único dos seis que publica medianas por faixa de tamanho de conta.",
+      "fontes": ["F3"],
+      "citacao_literal": "and follower band (1,000–500,000), with country caps so no single market could dominate. Individuals only, no company pages.",
+      "central": true,
+      "tipo_dado": "escopo-de-amostra"
+    },
+    {
+      "texto": "Postel: 61 posts virais de 51 criadores no X em 2–29/nov/2026, apenas posts originais em inglês de indivíduos; viral = ≥3× a mediana de views do próprio criador e ≥10 mil views, o que admite conta pequena mas não publica faixa por tamanho.",
+      "fontes": ["F4"],
+      "citacao_literal": "This page reads their original English posts from Nov 2 – Nov 29, 2026, leaving out replies and reposts.",
+      "central": true,
+      "tipo_dado": "metodo-de-fornecedor"
+    },
+    {
+      "texto": "Buffer: 52 milhões+ de posts de 200 mil+ contas publicados via Buffer (10 plataformas; YouTube/Bluesky/Mastodon por proxy), jan/2024–dez/2025 com dados até 03/12/2025, contas elegíveis com ≥10 posts/ano em ≥4 semanas; a metodologia não tem campo de idioma nem de país.",
+      "fontes": ["F1", "F2"],
+      "citacao_literal": "What this represents: Buffer users and Buffer-posted content only. It's not a full-platform view of any network, and we don't treat it as one.",
+      "central": true,
+      "tipo_dado": "metodo-de-fornecedor"
+    },
+    {
+      "texto": "Buffer usa dois denominadores incompatíveis: o artigo define engajamentos ÷ alcance (impressões/views como substituto) e a página-resumo define (curtidas+comentários+compartilhamentos+salvamentos) ÷ seguidores × 100; para conta pequena as duas fórmulas dão ordens de grandeza diferentes.",
+      "fontes": ["F1", "F2"],
+      "citacao_literal": "Engagement rate calculated as (likes + comments + shares + saves) / followers × 100.",
+      "central": true,
+      "tipo_dado": "contradicao-interna"
+    },
+    {
+      "texto": "No LinkedIn a métrica da Buffer é 'total engagements' e inclui cliques, então a mediana de ~6,1–6,2% não mede só reação e favorece formato que gera clique.",
+      "fontes": ["F1"],
+      "citacao_literal": "LinkedIn, for example, includes clicks in its engagement rate, while most other platforms don't",
+      "central": false,
+      "tipo_dado": "metodo-de-fornecedor"
+    },
+    {
+      "texto": "Metadata: 138 anunciantes B2B que rodaram LinkedIn em 2025 dentro de US$ 57,6 mi de gasto medido; os cortes públicos são filtráveis por porte da empresa, indústria e objetivo de campanha — não há corte por país nem por idioma e nenhum dado do Brasil.",
+      "fontes": ["F5"],
+      "citacao_literal": "Every number below comes from 138 B2B advertisers running LinkedIn in 2025, inside a dataset of $57.6M of measured spend",
+      "central": true,
+      "tipo_dado": "metodo-de-fornecedor"
+    },
+    {
+      "texto": "Metadata segmenta por porte do anunciante, não por tamanho de audiência: o recorte de menos de 200 funcionários tem 29 anunciantes e US$ 30.739 por cliente, o que descreve a empresa que anuncia e não o público alcançado.",
+      "fontes": ["F5"],
+      "citacao_literal": "For companies under 200 employees the picture is different again: $30,739 per customer at a 20.7% close rate",
+      "central": false,
+      "tipo_dado": "escopo-de-amostra"
+    },
+    {
+      "texto": "Brand24: 228.200 menções de conteúdo gerado por IA monitoradas em maio/2026 e classificadas por sentimento automático da própria ferramenta; não é amostra de posts nem de contas e o relatório não publica query, idioma, lista de fontes nem validação do classificador.",
+      "fontes": ["F6"],
+      "citacao_literal": "I tracked 228,200 mentions of AI-generated content in May 2026 using Brand24 media monitoring",
+      "central": true,
+      "tipo_dado": "estimativa-de-fornecedor"
+    },
+    {
+      "texto": "Sprout: o Q1 2026 Pulse Survey ouviu 2.000+ usuários de redes sociais dos EUA, Reino Unido e Austrália — survey de consumidores, não de criadores, devs ou contas pequenas.",
+      "fontes": ["F7"],
+      "citacao_literal": "there were a few interesting storylines from the survey of 2,000+ social media users across the US, UK and Australia",
+      "central": true,
+      "tipo_dado": "metodo-de-fornecedor"
+    },
+    {
+      "texto": "A página pública 'state of social media' do Sprout hoje descreve o Q3 2026 (2.250 consumidores, campo de 11–18/08/2026), não o Q1 2026 de onde vêm os 50%/28% citados no dossiê: quem citar precisa datar o trimestre.",
+      "fontes": ["F8"],
+      "citacao_literal": "we surveyed 2,250 consumers from August 11 to August 18, 2026 for Sprout's Q3 Pulse Survey",
+      "central": false,
+      "tipo_dado": "metodo-de-fornecedor"
+    },
+    {
+      "texto": "A única faixa que o data/benchmarks.json marca 'sem base verificada' (0–999 seguidores) é exatamente a que nenhum dos seis cobre, porque a Flypost começa em 1.000 seguidores; as faixas de 1 mil+ são rotuladas 'global/anglófona' por inferência, não por declaração do fornecedor.",
+      "fontes": ["F3"],
+      "citacao_literal": "and follower band (1,000–500,000)",
+      "central": true,
+      "tipo_dado": "inferencia"
+    }
+  ],
+  "fontes": [
+    {
+      "ref": "F1",
+      "url": "https://buffer.com/resources/state-of-social-media-engagement-2026/",
+      "titulo": "The State of Social Media Engagement in 2026: 52M+ Posts Analyzed (metodologia)",
+      "nivel": "B",
+      "tipo": "blogue",
+      "ano": 2026,
+      "lida": "integral",
+      "acesso": "2026-12-03"
+    },
+    {
+      "ref": "F2",
+      "url": "https://buffer.com/social-media-benchmarks/state-of-social-media-engagement-2026",
+      "titulo": "The State of Social Media Engagement in 2026 — página-resumo de benchmarks (fórmula do denominador)",
+      "nivel": "B",
+      "tipo": "blogue",
+      "ano": 2026,
+      "lida": "integral",
+      "acesso": "2026-12-03"
+    },
+    {
+      "ref": "F3",
+      "url": "https://www.flypost.io/learn/linkedin-algorithm-study-data",
+      "titulo": "How Does the LinkedIn Algorithm Work in 2026? 116,000+ Posts Analysed (metodologia no fim da página)",
+      "nivel": "B",
+      "tipo": "blogue",
+      "ano": 2026,
+      "lida": "integral",
+      "acesso": "2026-12-03"
+    },
+    {
+      "ref": "F4",
+      "url": "https://www.postel.app/viral/founders",
+      "titulo": "What's going viral with founders on X — bloco 'How we count'",
+      "nivel": "B",
+      "tipo": "blogue",
+      "ano": 2026,
+      "lida": "integral",
+      "acesso": "2026-12-03"
+    },
+    {
+      "ref": "F5",
+      "url": "https://metadata.io/linkedin-ads-cost-b2b",
+      "titulo": "LinkedIn ads cost for B2B: CPL, CPC, CPM and the full distribution (método e cortes)",
+      "nivel": "B",
+      "tipo": "blogue",
+      "ano": 2026,
+      "lida": "integral",
+      "acesso": "2026-12-03"
+    },
+    {
+      "ref": "F6",
+      "url": "https://brand24.com/blog/why-people-hate-ai-content-report/",
+      "titulo": "AI-Generated Content Is Killing Brand Trust. 48% of People Hate AI Slop [2026 Study]",
+      "nivel": "B",
+      "tipo": "blogue",
+      "ano": 2026,
+      "lida": "trechos",
+      "acesso": "2026-12-03"
+    },
+    {
+      "ref": "F7",
+      "url": "https://sproutsocial.substack.com/p/less-slop-more-intention-how-2026",
+      "titulo": "Less slop, more intention: How 2026 is shaping up on social media (newsletter do Sprout sobre o Q1 Pulse Survey)",
+      "nivel": "B",
+      "tipo": "oficial",
+      "ano": 2026,
+      "lida": "integral",
+      "acesso": "2026-12-03"
+    },
+    {
+      "ref": "F8",
+      "url": "https://sproutsocial.com/insights/the-state-of-social-media/",
+      "titulo": "The state of social media in 2026: Data from Sprout's latest pulse survey (página viva, hoje Q3 2026)",
+      "nivel": "B",
+      "tipo": "oficial",
+      "ano": 2026,
+      "lida": "integral",
+      "acesso": "2026-12-03"
+    }
+  ],
+  "por_fornecedor": {
+    "Buffer": "amostra: 52 mi+ posts de 200 mil+ contas publicados via Buffer, 10 plataformas (YouTube/Bluesky/Mastodon por proxy, não comparáveis às taxas); idioma: NÃO DECLARADO — a metodologia não tem campo de idioma ou país; tamanho de conta: só contas elegíveis com ≥10 posts/ano em ≥4 semanas, sem faixa publicada (tamanho entra como controle na análise de respostas, e o relatório recusa 'melhor horário' por porte); período: jan/2024–dez/2025, dados até 03/12/2025; ressalva: denominador ambíguo (÷alcance no artigo, ÷seguidores na página-resumo) e LinkedIn inclui cliques [F1][F2]",
+    "Flypost": "amostra: 116 mil+ posts de 2.400+ criadores (2.500 selecionados; indivíduos, sem páginas de empresa, reposts fora); idioma: INGLÊS — 'English-speaking B2B creators'; tamanho de conta: faixa 1.000–500.000 seguidores com cotas por país (nada abaixo de 1.000), medianas por faixa publicadas (5–10 mil: 26 reações; 100–500 mil: 139); período: out/2025–set/2026 (2ª rodada); mede só reações e comentários, nunca impressões [F3]",
+    "Postel": "amostra: 61 posts virais de 51 criadores no X, da biblioteca da Postel (indivíduos, sem marcas/notícias/agregadores; respostas e reposts fora); idioma: INGLÊS — 'original English posts'; tamanho de conta: sem faixa publicada, mas conta pequena entra se o post bater 3× a mediana do próprio criador e 10 mil views; período: 2–29/nov/2026 (janela móvel de 4 semanas, atualizada às terças, não reproduzível depois) [F4]",
+    "Metadata": "amostra: 138 anunciantes B2B que rodaram LinkedIn em 2025 (US$ 57,6 mi de gasto medido; 111 cortes no relatório de 2026); idioma: NÃO DECLARADO; tamanho: corta por porte do anunciante (29 com <200 funcionários: US$ 30.739 por cliente), não por tamanho de audiência; período: 2025; sem corte por país — nenhum dado do Brasil [F5]",
+    "Brand24": "amostra: 228.200 menções de conteúdo de IA monitoradas (população de menções, não amostra de posts nem de contas); idioma: NÃO DECLARADO no relatório; tamanho de conta: não se aplica; período: maio/2026; método de coleta não publicado (query, fontes, idioma e validação do sentimento automático ausentes) — inatingivel como frame amostral [F6]",
+    "Sprout": "amostra: survey com 2.000+ usuários de redes sociais (Q1 2026; a página viva em 03/12/2026 já é o Q3 2026, com 2.250 consumidores e campo de 11–18/08/2026); idioma/países: EUA, Reino Unido e Austrália (anglófono); tamanho de conta: não se aplica (consumidores, não criadores ou contas); período: Q1/2026 sem data de campo publicada no texto acessível; PDF de metodologia em HTTP 404 [F7][F8]"
+  },
+  "contradicoes": [
+    {
+      "onde": "data/benchmarks.json (todos os basis_scope 'base global/anglófona') vs F1/F5/F6",
+      "descricao": "O rótulo 'base global/anglófona; não validada para PT-BR' é aplicado também a Buffer, Metadata e Brand24, mas nenhum dos três declara idioma ou país: a Buffer diz apenas 'Buffer users and Buffer-posted content only', a Metadata agrega 'advertisers who ran LinkedIn in 2025' e a Brand24 conta 'mentions'. 'Anglófona' é inferência do dossiê; só Flypost ('English-speaking'), Postel ('English posts') e Sprout (EUA/UK/AU) declaram o recorte."
+    },
+    {
+      "onde": "F1 (artigo) vs F2 (página-resumo) — Buffer",
+      "descricao": "Duas fórmulas de taxa de engajamento na mesma publicação de 05/03/2026: engajamentos ÷ alcance no artigo e (curtidas+comentários+compartilhamentos+salvamentos) ÷ seguidores × 100 na página-resumo. Para conta pequena, ÷seguidores infla a taxa em relação a ÷alcance; o número ~6,1–6,2% do LinkedIn muda de significado conforme a página citada (já registrado em med.buffer.denominator-ambiguous e reconfirmado nesta leitura)."
+    },
+    {
+      "onde": "F7 (newsletter de 01/04/2026) vs F8 (página viva em 03/12/2026) — Sprout",
+      "descricao": "Os 50% (Gen Z que largou conta por 'AI slop') e 28% (IA sem rótulo como nº 1 quebra de confiança) vêm do Q1 2026 Pulse Survey, mas a página institucional foi reescrita para o Q3 2026 (2.250 consumidores, 11–18/08/2026). Citar 'Sprout 2026' sem trimestre mistura duas ondas e dois n distintos."
+    }
+  ],
+  "lacunas": [
+    "Brand24 não publica frame amostral: a query usada, os idiomas cobertos, a lista de fontes monitoradas e a validação do classificador de sentimento não aparecem no relatório — o escopo do que foi contado é conhecido (228.200 menções em maio/2026), o método não; inatingivel.",
+    "O PDF de metodologia do Q1 2026 da Sprout (https://media.sproutsocial.com/uploads/2026/03/Sprout-Social-Q1-2026-Pulse-Survey-Analysis.pdf) retornou HTTP 404 em 03/12/2026; o n exato, a data de campo e a composição da amostra do Q1 vêm do texto que o próprio Sprout publicou (2.000+ usuários, EUA/UK/AU), não do PDF.",
+    "Metadata não publica corte por país ou idioma: não se sabe que fração dos 138 anunciantes é dos EUA nem se há anunciantes fora do mercado anglófono, então 'sem dado do Brasil' é ausência, não zero medido.",
+    "Nenhum dos seis cobre contas com menos de 1.000 seguidores: o piso da Flypost é 1.000, a Postel não publica faixa, a Buffer não segmenta por porte, a Metadata segmenta por porte do anunciante e Brand24/Sprout não medem contas. A faixa 0–999 do benchmarks.json continua 'sem base verificada' por falta de fornecedor, não por falta de busca.",
+    "Nenhum dos seis tem população de programadores/devs: Buffer são usuários do Buffer, Flypost são criadores B2B, Postel são fundadores/builders no X, Metadata são anunciantes B2B, Brand24 são menções e Sprout são consumidores. Não existe recorte dev em nenhum deles.",
+    "Postel e Flypost são janelas móveis/re-rodadas (Postel de 4 semanas atualizada às terças; Flypost re-rodou em out/2026): os percentuais publicados deixam de existir na página seguinte, o que impede replicação por URL e obriga a datar a leitura.",
+    "Não foi pesquisada nenhuma fonte brasileira (ferramentas de gestão de redes, agências ou plataformas locais) que pudesse publicar benchmark PT-BR: fora do escopo dos seis fornecedores desta lacuna."
+  ],
+  "novas_perguntas": [
+    "Ferramentas brasileiras de gestão de redes (MLabs, Etus, Postgrain e similares) publicam benchmark de engajamento com recorte Brasil/PT-BR e método aberto? Não foi pesquisado aqui.",
+    "Como a skill deve tratar a diferença ÷alcance vs ÷seguidores ao dar expectativa para conta pequena, dado que as duas fórmulas da própria Buffer divergem e a faixa <1.000 seguidores não tem fonte?",
+    "Vale procurar uma fonte primária com faixa <1.000 seguidores (a Flypost começa em 1.000) ou o correto é manter a faixa como 'sem base verificada' e recomendar medição própria?",
+    "O 28% do Sprout (IA sem rótulo como queixa nº 1) se sustenta em amostra brasileira ou latino-americana? Nenhuma das ondas lidas cobre a região."
+  ],
+  "fechada_por": "fontes"
+}

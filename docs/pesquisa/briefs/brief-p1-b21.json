@@ -1,0 +1,193 @@
+{
+ "pass": 1,
+ "batch": 21,
+ "total": 16,
+ "sources": [
+  "flypost-io-learn-linkedin-algorithm-study-data",
+  "flypost-io-learn-types-of-linkedin-posts",
+  "klaviyo-com-marketing-resources-ai-consumer-trends-dclid-cikshdbvrpmdfrkpiakdoew",
+  "localiq-com-blog-search-advertising-benchmarks",
+  "media-sproutsocial-com-uploads-2026-03-sprout-social-q1-2026-pulse-survey-analys",
+  "metadata-io-b2b-advertising-benchmarks",
+  "metadata-io-linkedin-ads-cost-b2b",
+  "mornaaman-com"
+ ],
+ "items": [
+  {
+   "id": "fmt.linkedin.flypost-intra-creator",
+   "claim": "O teste da Flypost compara reações de posts com imagem e posts de texto do mesmo criador (1.047 criadores testáveis) em dados observados; a fonte não relata randomização. Não chamar de 'experimento controlado'.",
+   "value": "intra-criador, observacional",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "flypost-io-learn-linkedin-algorithm-study-data",
+   "fonte_titulo": "How Does the LinkedIn Algorithm Work in 2026? 116,000+ Posts (resultado datado 17/10/2026)",
+   "nivel": "B",
+   "url": "https://www.flypost.io/learn/linkedin-algorithm-study-data"
+  },
+  {
+   "id": "ai.flypost.types-vs-text",
+   "claim": "Flypost, reações vs os textos do mesmo criador: imagem cerca de +35%, vídeo +15%, carrossel +11%, link −11% e enquete −58% (menos da metade das reações de um texto). Recomendação do fornecedor: imagem por padrão e texto quando as palavras são o ponto.",
+   "value": "vídeo +15%; carrossel +11%; link −11%; enquete −58%",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "flypost-io-learn-types-of-linkedin-posts",
+   "fonte_titulo": "The 8 Types of LinkedIn Posts, Ranked by Our Data",
+   "nivel": "B",
+   "url": "https://www.flypost.io/learn/types-of-linkedin-posts"
+  },
+  {
+   "id": "ai.klaviyo.58-ai-holdouts-only",
+   "claim": "Na Klaviyo, 58% dos 'AI Holdouts' (uma das quatro personas de consumidor de IA) perdem confiança se a marca claramente usa conteúdo de IA no marketing. Não é o índice de todos os consumidores, como sugere um post de terceiros que cita a Klaviyo.",
+   "value": "58% dos AI Holdouts",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "klaviyo-com-marketing-resources-ai-consumer-trends-dclid-cikshdbvrpmdfrkpiakdoew",
+   "fonte_titulo": "How Your Customers Use AI to Shop (2026 Trends) — Klaviyo",
+   "nivel": "B",
+   "url": "https://www.klaviyo.com/marketing-resources/ai-consumer-trends?dclid=CIKshdbvrpMDFRkPiAkdOEwbEg"
+  },
+  {
+   "id": "ai.klaviyo.32-generic-ai-trust-less",
+   "claim": "Klaviyo (pesquisa com 8.000+ consumidores globais): cerca de 1 em 5 vê semanalmente conteúdo de IA genérico ou de baixa qualidade vindo de marcas, e 32% dizem que isso os faz confiar menos nas marcas.",
+   "value": "32% confiam menos; ~1 em 5 vê semanalmente",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "klaviyo-com-marketing-resources-ai-consumer-trends-dclid-cikshdbvrpmdfrkpiakdoew",
+   "fonte_titulo": "How Your Customers Use AI to Shop (2026 Trends) — Klaviyo",
+   "nivel": "B",
+   "url": "https://www.klaviyo.com/marketing-resources/ai-consumer-trends?dclid=CIKshdbvrpMDFRkPiAkdOEwbEg"
+  },
+  {
+   "id": "paid.google-search.metadata-b2b-2025-q31c",
+   "claim": "Google Ads busca, B2B (Metadata, 2025, 56 anunciantes): CTR 6,33%, CPC US$ 9,76, 1,9% de clique-para-lead e CPL US$ 524; o CPM de busca (US$ 617,91) não é comparável ao CPM de feed. Difere da média geral por população e definição de lead, não necessariamente por erro.",
+   "value": "CTR 6,33% | CPC US$ 9,76 | CPL US$ 524 | clique→lead 1,9%",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "localiq-com-blog-search-advertising-benchmarks",
+   "fonte_titulo": "Search Advertising Benchmarks for Every Industry [2026 Data]",
+   "nivel": "B",
+   "url": "https://localiq.com/blog/search-advertising-benchmarks"
+  },
+  {
+   "id": "paid.google-search.wordstream-2026-all-industries-q31c",
+   "claim": "WordStream/LocaliQ 2026 (busca, Google e Microsoft Ads; 13.000+ campanhas em 23 indústrias, abr/2025–mar/2026): média de TODAS as indústrias com CTR 6,64%, CPC US$ 5,42, CVR 8,18% e CPL US$ 66,69. Não é recorte de software/tecnologia (linha não extraída). Edição 2025: CVR 7,52%.",
+   "value": "CTR 6,64% | CPC US$ 5,42 | CVR 8,18% | CPL US$ 66,69 (média geral)",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "localiq-com-blog-search-advertising-benchmarks",
+   "fonte_titulo": "Search Advertising Benchmarks for Every Industry [2026 Data]",
+   "nivel": "B",
+   "url": "https://localiq.com/blog/search-advertising-benchmarks"
+  },
+  {
+   "id": "ai.sprout.unlabeled-ai-top-gripe",
+   "claim": "Sprout Pulse Q1 2026: 'postar conteúdo gerado por IA sem rótulos' foi a coisa nº 1 que os consumidores queriam que as marcas parassem de fazer em 2026 (28%). 56% veem AI slop com frequência (often/very often) e 83% ao menos às vezes.",
+   "value": "28% querem que marcas parem de postar IA sem rótulo",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "media-sproutsocial-com-uploads-2026-03-sprout-social-q1-2026-pulse-survey-analys",
+   "fonte_titulo": "Sprout Social Q1 2026 Pulse Survey Analysis",
+   "nivel": "B",
+   "url": "https://media.sproutsocial.com/uploads/2026/03/Sprout-Social-Q1-2026-Pulse-Survey-Analysis.pdf"
+  },
+  {
+   "id": "ai.sprout.unfollow-ai-slop",
+   "claim": "Sprout Pulse Q1 2026: 50% da Geração Z e 44% dos millennials já deixaram de seguir, silenciaram ou bloquearam marca ou criador porque o conteúdo parecia 'AI slop' (baixo esforço ou repetitivo).",
+   "value": "50% Geração Z; 44% millennials",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "media-sproutsocial-com-uploads-2026-03-sprout-social-q1-2026-pulse-survey-analys",
+   "fonte_titulo": "Sprout Social Q1 2026 Pulse Survey Analysis",
+   "nivel": "B",
+   "url": "https://media.sproutsocial.com/uploads/2026/03/Sprout-Social-Q1-2026-Pulse-Survey-Analysis.pdf"
+  },
+  {
+   "id": "paid.all.metadata-cpl-by-platform-q31c",
+   "claim": "Metadata, B2B, 2025 (153 anunciantes; US$ 57,6 mi de gasto): CPL de US$ 138 no Instagram, US$ 145 no Facebook, US$ 202 no LinkedIn (CTR 0,67%) e US$ 524 no Google Ads.",
+   "value": "Instagram US$ 138 | Facebook 145 | LinkedIn 202 | Google Ads 524",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "metadata-io-b2b-advertising-benchmarks",
+   "fonte_titulo": "B2B Advertising Benchmarks 2026",
+   "nivel": "B",
+   "url": "https://metadata.io/b2b-advertising-benchmarks"
+  },
+  {
+   "id": "paid.linkedin.metadata-method-conflict-q31c",
+   "claim": "Método da Metadata: toda cifra é agregado ponderado por gasto de anunciantes que rodaram LinkedIn em 2025; cortes com amostra pequena são suprimidos; o dataset sai sob CC BY 4.0. A Metadata vende plataforma de mídia paga B2B (conflito de interesse).",
+   "value": "ponderado por gasto; n por corte; CC BY 4.0",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "metadata-io-b2b-advertising-benchmarks",
+   "fonte_titulo": "B2B Advertising Benchmarks 2026",
+   "nivel": "B",
+   "url": "https://metadata.io/b2b-advertising-benchmarks"
+  },
+  {
+   "id": "paid.linkedin.cpl-benchmarks-q31c",
+   "claim": "CPL no LinkedIn B2B: US$ 164 (lead de conteúdo) e US$ 343 (pedido de demo), medianas Kiin Labs em Lead Gen Forms (US$ 292 só EUA); Metadata: US$ 202 ponderado por gasto (≈ percentil 26), mas mediana de US$ 376 (88 anunciantes; p10 US$ 109, p25 US$ 196, p75 US$ 658, p90 US$ 1.340).",
+   "value": "US$ 164 (conteúdo) | 343 (demo) | 202 (ponderado) | 376 (mediana)",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "metadata-io-linkedin-ads-cost-b2b",
+   "fonte_titulo": "LinkedIn Ads Cost for B2B in 2026: CPL, CPC, CPM and the Full Distribution",
+   "nivel": "B",
+   "url": "https://metadata.io/linkedin-ads-cost-b2b"
+  },
+  {
+   "id": "paid.linkedin.ctr-benchmarks-q31c",
+   "claim": "CTR no LinkedIn B2B: 0,67% (Metadata, ponderado por gasto, 138 anunciantes, 2025); 0,96% por qualquer clique e 0,23% por clique em landing page (Kiin Labs, mediana); 0,42% para imagem única em B2B SaaS (ZenABM, 2.828 anúncios em 7 empresas, publicado em 2026-02-16).",
+   "value": "0,67% | 0,96% (qualquer clique) | 0,23% (landing page) | 0,42% (imagem única)",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "metadata-io-linkedin-ads-cost-b2b",
+   "fonte_titulo": "LinkedIn Ads Cost for B2B in 2026: CPL, CPC, CPM and the Full Distribution",
+   "nivel": "B",
+   "url": "https://metadata.io/linkedin-ads-cost-b2b"
+  },
+  {
+   "id": "paid.linkedin.metadata-format-cpl-q31c",
+   "claim": "CPL por formato no LinkedIn (Metadata): document ads US$ 142, imagem US$ 200 e vídeo US$ 265; conversation ads são os mais caros, US$ 362.",
+   "value": "document US$ 142 | imagem 200 | vídeo 265 | conversation 362",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "metadata-io-linkedin-ads-cost-b2b",
+   "fonte_titulo": "LinkedIn Ads Cost for B2B in 2026: CPL, CPC, CPM and the Full Distribution",
+   "nivel": "B",
+   "url": "https://metadata.io/linkedin-ads-cost-b2b"
+  },
+  {
+   "id": "paid.linkedin.cpc-no-single-number-q31c",
+   "claim": "CPC no LinkedIn B2B depende da definição: US$ 4,19 (mediana, qualquer clique, Kiin Labs); US$ 9,39 (ponderado por gasto, todos os formatos, Metadata); €5,98 (Dreamdata); US$ 13,23 (mediana, imagem única, 7 empresas B2B SaaS, ZenABM); US$ 17,54 (mediana, clique em landing page, Kiin; US$ 21,68 só EUA).",
+   "value": "US$ 4,19 | 9,39 | €5,98 | 13,23 | 17,54",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "metadata-io-linkedin-ads-cost-b2b",
+   "fonte_titulo": "LinkedIn Ads Cost for B2B in 2026: CPL, CPC, CPM and the Full Distribution",
+   "nivel": "B",
+   "url": "https://metadata.io/linkedin-ads-cost-b2b"
+  },
+  {
+   "id": "ai.pnas2023.deteccao-acaso",
+   "claim": "No PNAS 2023 (Jakesch, Hancock, Naaman), a detecção de linguagem de IA foi 'a toss-up' (comunicado da Cornell, 2023-03-07): as pessoas usaram as mesmas pistas e erraram igual, tomando menções a experiências pessoais e pronomes 'I' por autor humano e fraseado complicado por IA.",
+   "value": "",
+   "tipo": "estudo-controlado",
+   "confianca": "moderada",
+   "fonte": "mornaaman-com",
+   "fonte_titulo": "Mor Naaman | Home",
+   "nivel": "B",
+   "url": "http://www.mornaaman.com"
+  },
+  {
+   "id": "ai.naaman.afiliacao-pnas",
+   "claim": "Mor Naaman é professor no Jacobs Technion-Cornell Institute (Cornell Tech) e de ciência da informação na Cornell Ann S. Bowers College of Computing and Information Science; é coautor, com Jakesch e Hancock, do PNAS 2023 'Human Heuristics for AI-Generated Language Are Flawed'.",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "mornaaman-com",
+   "fonte_titulo": "Mor Naaman | Home",
+   "nivel": "B",
+   "url": "http://www.mornaaman.com"
+  }
+ ]
+}

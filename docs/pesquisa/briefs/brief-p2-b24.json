@@ -1,0 +1,138 @@
+{
+ "pass": 2,
+ "batch": 24,
+ "total": 11,
+ "sources": [
+  "aclanthology-org-2026-emnlp-main-1725-pdf",
+  "aclanthology-org-2026-lrec-1-484-pdf",
+  "aclanthology-org-2026-stygenai-1-5-pdf",
+  "ai-google-dev-gemini-api-docs-image-generation",
+  "alura-com-br-bf-fh-luiz-podcasts",
+  "api-github-com-repos-blader-humanizer",
+  "atproto-com-guides-images-and-video",
+  "blog-cloudflare-com-18-november-2025-outage"
+ ],
+ "items": [
+  {
+   "id": "bp.postmortem.cloudflare.mechanism-and-no-attack",
+   "claim": "O arquivo dobrado foi propagado a todas as máquinas da rede e passou de um limite de tamanho do software de roteamento, que falhou. O post afirma que a falha não foi causada, direta ou indiretamente, por ciberataque ou atividade maliciosa de qualquer tipo.",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "blog-cloudflare-com-18-november-2025-outage",
+   "fonte_titulo": "Cloudflare outage on November 18, 2025",
+   "nivel": "A",
+   "url": "https://blog.cloudflare.com/18-november-2025-outage"
+  },
+  {
+   "id": "bsky.img.size-api-reject-unconfirmed",
+   "claim": "O maxSize 2000000 é do schema e o app o usa, mas o time diz que a validação de lexicon 'has not always included blob size validation': a rejeição de blob maior por API/PDS não é garantida. O app roda compressImage em toda imagem (várias passadas) e o CDN pode servir versões transformadas.",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "atproto-com-guides-images-and-video",
+   "fonte_titulo": "Images and Video - AT Protocol",
+   "nivel": "A",
+   "url": "https://atproto.com/guides/images-and-video"
+  },
+  {
+   "id": "ai.humanizer.repo-stars-forks",
+   "claim": "A API oficial do GitHub mostra 73.545 estrelas e 5.771 forks para blader/humanizer (resposta com updated_at 2026-11-25T20:16:22Z, lida em 2026-12-03), licença MIT, criado em 2026-01-18. Escrever 'cerca de 73 mil estrelas (nov/2026)' ou ler o contador ao vivo.",
+   "value": 73545,
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "api-github-com-repos-blader-humanizer",
+   "fonte_titulo": "GitHub REST API: metadados do repositório blader/humanizer (estrelas, forks, licença, datas)",
+   "nivel": "A",
+   "url": "https://api.github.com/repos/blader/humanizer"
+  },
+  {
+   "id": "ai.humanizer.open-source-and-sources",
+   "claim": "blader/humanizer é open-source (licença MIT). O README declara 'Wikipedia: Signs of AI writing is the source for the pattern list' (mantida pelo WikiProject AI Cleanup) e cita El Attar, Dönmez, Maurer e Falenska (2026) como base da cautela de que a maioria dos sinais muda com o modelo e o tipo de texto.",
+   "value": "MIT",
+   "tipo": "codigo-aberto",
+   "confianca": "alta",
+   "fonte": "api-github-com-repos-blader-humanizer",
+   "fonte_titulo": "GitHub REST API: metadados do repositório blader/humanizer (estrelas, forks, licença, datas)",
+   "nivel": "A",
+   "url": "https://api.github.com/repos/blader/humanizer"
+  },
+  {
+   "id": "ch.alura.podcast-network-q29c",
+   "claim": "A página de podcasts reúne os da Alura, da FIAP e da PM3 e se autodeclara 'o maior ecossistema de ensino tech do Brasil': Hipsters Ponto Tech, Like A Boss, Dev sem Fronteiras, Mesa de Produto, Decode, FIAPCast, IA Sob Controle e Hipsters Ponto Talks.",
+   "value": "autopromoção: regra pública não encontrada; pré-requisitos: não encontrados; público: sem número; risco: 'maior ecossistema' é autodeclarado",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "alura-com-br-bf-fh-luiz-podcasts",
+   "fonte_titulo": "Podcasts Alura, FIAP e PM3 (Hipsters Ponto Tech e outros)",
+   "nivel": "A",
+   "url": "https://www.alura.com.br/bf-FH-LUIZ/podcasts"
+  },
+  {
+   "id": "img.prompt.negative-space-background",
+   "claim": "A doc do Gemini recomenda o template de composição minimalista com espaço negativo para criar fundos (sites, apresentações, material de marketing) onde o texto será sobreposto: assunto num canto do quadro e proporção declarada no prompt.",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "ai-google-dev-gemini-api-docs-image-generation",
+   "fonte_titulo": "Nano Banana image generation",
+   "nivel": "A",
+   "url": "https://ai.google.dev/gemini-api/docs/image-generation"
+  },
+  {
+   "id": "img.prompt.gemini-template",
+   "claim": "Doc do Gemini: 'Create a [image type] for [brand/concept] with the text “[text to render]” in a [font style]. The design should be [style description], with a [color scheme].' Descrever a fonte de modo descritivo. Google Cloud: 'text-first hack', fechar o texto na conversa antes de pedir a imagem.",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "ai-google-dev-gemini-api-docs-image-generation",
+   "fonte_titulo": "Nano Banana image generation",
+   "nivel": "A",
+   "url": "https://ai.google.dev/gemini-api/docs/image-generation"
+  },
+  {
+   "id": "cmp.provenance.generated-images",
+   "claim": "Segundo a OpenAI, imagens do ChatGPT ou da API trazem Content Credentials (C2PA) e marca d'água SynthID; o C2PA se perde com screenshot ou conversão, enquanto a marca d'água resiste a edições leves, recorte e screenshots (não a recorte pesado ou compressão). Segundo o Google, toda imagem do Gemini leva SynthID.",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "ai-google-dev-gemini-api-docs-image-generation",
+   "fonte_titulo": "Nano Banana image generation",
+   "nivel": "A",
+   "url": "https://ai.google.dev/gemini-api/docs/image-generation"
+  },
+  {
+   "id": "style.burst.sentence-length-language-dependent",
+   "claim": "Estudo do ACL 2026 (workshop StyGenAI): em ES (humano 19,6 vs GPT 8,9 palavras/frase) e em PT-Br o GPT escreve frases em média mais curtas que o humano; em EN o GPT tem frases mais longas (12,7 vs 10,2). O sentido da diferença depende do idioma.",
+   "value": "ES: humano 19,6 vs GPT 8,9; EN: GPT 12,7 vs humano 10,2 (palavras/frase)",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "aclanthology-org-2026-stygenai-1-5-pdf",
+   "fonte_titulo": "A Stylometric Study of LLM Generation and Translation",
+   "nivel": "A",
+   "url": "https://aclanthology.org/2026.stygenai-1.5.pdf"
+  },
+  {
+   "id": "ai.maxplanck.humanos-imitam-llm",
+   "claim": "Yakura et al. dão a primeira evidência empírica de que humanos imitam LLMs na fala. No v4 o efeito é unidirecional (palavras preferidas pelo ChatGPT aceleram; as desfavorecidas não declinam) e não monótono (reverte p.ex. para 'delve'). Logo, o léxico sozinho não prova autoria por IA.",
+   "value": "",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "aclanthology-org-2026-lrec-1-484-pdf",
+   "fonte_titulo": "Fully Automated Identification of Lexical Alignment and Preference-Stage Shifts in Large Language Models",
+   "nivel": "A",
+   "url": "https://aclanthology.org/2026.lrec-1.484.pdf"
+  },
+  {
+   "id": "style.burst.stylometric-14-features-2026",
+   "claim": "Em 14 features estilométricas (EMNLP 2026), as mais estáveis para separar IA de humano são diversidade lexical, entropia e burstiness (dispersão de frequência de palavras), todas com coeficiente positivo: IA tem burstiness MAIS alta, efeito pequeno. Tamanho médio de frase: d de Cohen de −0,19 a 0,57 conforme o domínio.",
+   "value": "burstiness d por domínio: 0,29; 0,08; 0,25; −0,17; 0,03; tamanho médio de frase d: −0,19 a 0,57",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "aclanthology-org-2026-emnlp-main-1725-pdf",
+   "fonte_titulo": "AI Writers Have a Consistent Stylometric Footprint, but AI Editors Do ... (título truncado na busca)",
+   "nivel": "A",
+   "url": "https://aclanthology.org/2026.emnlp-main.1725.pdf"
+  }
+ ]
+}

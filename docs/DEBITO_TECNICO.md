@@ -4,6 +4,14 @@ Estado em **03/12/2026** (v0.1.0). Cada tarefa abaixo é um **prompt pronto para
 
 ## 1. Estado atual
 
+> **Nota de execução (03/12/2026, fim do dia):** este documento é o **plano** como estava quando foi escrito. O estado
+> de cada tarefa, com o PR que a fechou, está em [`tarefas.dag.json`](tarefas.dag.json): **44 das 45 tarefas estão
+> `done`**, incluindo a **T27** (teste real do `generate` com chave válida — registro em
+> [`T27-generate-real.md`](T27-generate-real.md)). Só a **T46** segue `blocked`: o parecer jurídico depende de pessoa com
+> formação jurídica; a entrada para ela está em [`parecer-conformidade.md`](parecer-conformidade.md), com a revisão de
+> fidelidade às fontes em [`pesquisa/revisao-fidelidade-conformidade.md`](pesquisa/revisao-fidelidade-conformidade.md).
+> A tabela abaixo é o retrato de antes da execução e serve de linha de base para comparar.
+
 | Área | Estado |
 |---|---|
 | Pacote e dados | `check_skill.py` PASS; 1.242 itens, 671 fontes; 106/106 unidades do manual de origem + 5 gráficos cobertas; manual removido do repositório |
@@ -1453,4 +1461,3 @@ Severidade: **alta** = pode induzir o usuário a erro, vazar dado ou contradizer
 - O manual de origem (`ads-search.md`) saiu do repositório de propósito; todo o conhecimento está em `data/` e `references/`. Cópia local fora do git (só para a T55): `C:\Users\kluse\Agent-Skills\.research\ad-agent-skill\ads-search.md.bak`.
 - A skill **não** escreve texto para o Hacker News (as diretrizes proíbem texto gerado ou editado por IA): entrega roteiro e revisão. É regra de produto.
 - A pontuação do planejador é inferência declarada (`fit_basis`), não probabilidade de sucesso.
-

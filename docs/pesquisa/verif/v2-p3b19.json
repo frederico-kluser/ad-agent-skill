@@ -1,0 +1,153 @@
+{
+ "verificador": "V2-P3B19",
+ "pass": 3,
+ "batch": 19,
+ "registros": [
+  {
+   "id": "fmt.buffer.link-not-always-last",
+   "veredito": "parcial",
+   "evidencia": "LinkedIn: Link posts at 3.81%. Text posts at 3.18%. | Facebook: Images led with 5.20%. Video 4.84%. Text 4.76%. Link posts at 4.43%.",
+   "valor_correto": "Link também fica em último no Facebook (4,43% vs texto 4,76%, vídeo 4,84%, imagem 5,20%); Threads 2,34% e X 2,25% em último, LinkedIn texto 3,18% < link 3,81% e Bluesky link=texto=3 interações conferem",
+   "metodo": "web_fetch",
+   "url_lida": "https://buffer.com/resources/state-of-social-media-engagement-2026/",
+   "nota": "O 'só em Threads e X' é falso: no Facebook o link é o 4º de 4 formatos. Resto do item confere."
+  },
+  {
+   "id": "fmt.linkedin.carousel-lead-unstable",
+   "veredito": "parcial",
+   "evidencia": "Native documents and multi-image posts were LinkedIn's most engaging formats in Q3 2026, both averaging a 6.40% engagement rate by impressions",
+   "valor_correto": "2025: documento 7,00% (> multi-imagem); 2º tri/2026: multi-imagem 6,60% (não 6,90%); 3º tri/2026: documento e multi-imagem empatados em 6,40%, acima de imagem 4,70% e texto 3,50%. O núcleo (dois formatos no topo) confere; os números de 2º tri/2026 divergem da página atual do Socialinsider.",
+   "metodo": "web_fetch",
+   "url_lida": "https://www.socialinsider.io/social-media-benchmarks/linkedin",
+   "nota": "O brief aponta a Buffer, mas os números são do Socialinsider (nomeado no próprio claim); li a página do Socialinsider. 2024 doc 6,10% é compatível com o '+14% YoY' até 7,00%. Página trimestral: o 6,90% pode vir de snapshot anterior; o 6,60% de multi-imagem aparece como valor de Q2."
+  },
+  {
+   "id": "fmt.buffer.year-label",
+   "veredito": "parcial",
+   "evidencia": "Published Mar 5, 2026 ... cross-platform baselines use 2025 data with year-over-year comparisons to 2024. Our most recent data runs through December 3, 2025.",
+   "valor_correto": "Rótulo correto (dados de 2025, publicado em 5/mar/2026). A janela não é declarada como jan/2024–dez/2025: o artigo fala em dados de 2025 com comparação a 2024 e dados mais recentes até 3/dez/2025.",
+   "metodo": "web_fetch",
+   "url_lida": "https://buffer.com/resources/state-of-social-media-engagement-2026/",
+   "nota": "'jan/2024' é inferência da comparação YoY; o fim é 3/dez/2025, não o mês inteiro."
+  },
+  {
+   "id": "th.fmt.buffer-engagement-by-format",
+   "veredito": "confirmada",
+   "evidencia": "Threads: Video led with a median engagement rate of 5.55%. Images weren't far behind at 4.55%. Text posts came in at 2.79%. Link posts sat at 2.34%.",
+   "metodo": "web_fetch",
+   "url_lida": "https://buffer.com/resources/state-of-social-media-engagement-2026/"
+  },
+  {
+   "id": "th.measurement.buffer-engagement-definition",
+   "veredito": "confirmada",
+   "evidencia": "Engagement rate definition (when available): engagements ÷ reach, where reach is the number of unique accounts that saw the post... Where reach isn't available, we use the closest equivalent.",
+   "metodo": "web_fetch",
+   "url_lida": "https://buffer.com/resources/state-of-social-media-engagement-2026/",
+   "nota": "Componentes do Threads: 'likes + reposts + replies + quotes' (batem). O artigo diz 'closest equivalent (like impressions or views)'."
+  },
+  {
+   "id": "fmt.x.ordinal-text-reach",
+   "veredito": "confirmada",
+   "evidencia": "Text-only posts average 35,975 impressions vs. 18,334 for media posts, but media converts harder at 0.79% vs. 0.68%",
+   "metodo": "web_fetch",
+   "url_lida": "https://www.tryordinal.com/blog/twitter-analytics",
+   "nota": "Os números NÃO estão no artigo da Buffer indicado no brief; foram confirmados na fonte nomeada no claim (Ordinal, 87.528 posts, jan/2024–mai/2026). Ordinal diz 'media posts', não só 'imagem' — qualificar no texto final."
+  },
+  {
+   "id": "cmp.reddit.automacao-termos",
+   "veredito": "confirmada",
+   "evidencia": "Use the Services in any manner (automated, including via bots, or otherwise) that could interfere with, disable, disrupt, overburden, or otherwise impair the Services",
+   "metodo": "web_fetch",
+   "url_lida": "https://www.redditinc.com/policies/user-agreement",
+   "nota": "Coleta: 'except as permitted in these Terms or in a separate agreement with Reddit (we conditionally grant permission to crawl the Services in accordance with the parameters set forth in our robots.txt file)'. A proibição é da automação que interfere, não de toda automação."
+  },
+  {
+   "id": "x.w26.defaults-sync-volatility",
+   "veredito": "confirmada",
+   "evidencia": "we run cron scripts that set the defaults in this repository's code to be the primary production values, for example in home-mixer/params/param.rs",
+   "metodo": "web_fetch",
+   "url_lida": "https://raw.githubusercontent.com/xai-org/x-algorithm/main/README.md",
+   "nota": "param.rs: 'last sync 2026-12-02T16:00:30Z' e FavoriteWeight 0.708; o diff de 13/jul/2026 em docs/BIDIRECTIONAL_BOOST_CHANGE.md traz 0.5 e o boost 20.0; o mesmo doc confirma 24/jul 20->15."
+  },
+  {
+   "id": "x.w26.asymmetry-ratios",
+   "veredito": "confirmada",
+   "evidencia": "param!(FavoriteWeight, f64, \"rust_home_mixer_favorite_weight\", 0.708); ... param!(ReportWeight, f64, \"rust_home_mixer_report_weight\", -234.0);",
+   "metodo": "web_fetch",
+   "url_lida": "https://raw.githubusercontent.com/xai-org/x-algorithm/main/home-mixer/params/param.rs",
+   "nota": "Razões: Reply/Quote/DM 5.0/0.708=7.06; CopyLink 20/0.708=28.25; FollowAuthor 4.0/0.708=5.65 (≈5,6× a 1 casa; 5,7× é arredondamento duplo); Report 330.51; Mute 83.05; NotInterested 78.70; Block 44.07."
+  },
+  {
+   "id": "x.w26.bidirectional-boost-history",
+   "veredito": "confirmada",
+   "evidencia": "On July 13, 2026 ... we rolled out a boost value of 20 to many users ... on July 24, 2026 ... we set the bidirectional follow reply boost value to 15 instead of 20.",
+   "metodo": "web_fetch",
+   "url_lida": "https://raw.githubusercontent.com/xai-org/x-algorithm/main/docs/BIDIRECTIONAL_BOOST_CHANGE.md",
+   "nota": "A/B test começou 10/jul/2026 com valores 5, 10, 15 e 20 (maioria em 0); diff do param.rs -20.0/+15.0; valor atual 15.0 e dwell boost 0.0 no param.rs."
+  },
+  {
+   "id": "med.buffer.denominator-ambiguous",
+   "veredito": "parcial",
+   "evidencia": "Engagement rate = total engagements ÷ reach × 100 ... Some tools divide by followers instead of reach",
+   "valor_correto": "engajamentos ÷ alcance (impressões/views como substituto) — confirmado no artigo do relatório (5/mar/2026) e no guia de métricas (5/nov/2026); a 'página-resumo' com (curtidas+comentários+compartilhamentos+salvamentos) ÷ seguidores × 100 não foi localizada, e a Central de Ajuda da Buffer não foi lida",
+   "metodo": "web_fetch",
+   "url_lida": "https://buffer.com/resources/social-media-metrics",
+   "nota": "O guia só admite a variante ÷ seguidores como escolha de 'some tools', não como padrão. A negação 'só a página-resumo cita...' fica sem prova."
+  },
+  {
+   "id": "rd.link-drop-depende-da-comunidade",
+   "veredito": "confirmada",
+   "evidencia": "This weekly thread is the new official home for sharing your new projects (younger than three months) ... Standalone new project posts will be removed",
+   "metodo": "web_fetch",
+   "url_lida": "https://arctic-shift.photon-reddit.com/api/posts/ids?ids=1x6ywou&fields=title,selftext",
+   "nota": "Reddit bloqueia leitura direta (403) e não há snapshot no Wayback; texto lido em espelho da API (thread 1x6ywou, AutoModerator). Regra 2 do Reddit (redditinc.com/policies/content-policy): 'Abide by community rules... do not spam'. r/webdev: 'no excessive self-promotion' e 'Showoff Saturday' (regras citadas em espelhos; reddit.com devolve 403)."
+  },
+  {
+   "id": "alt.pratica.sem-imagem-de",
+   "veredito": "confirmada",
+   "evidencia": "Don't write 'Photo of' or 'Image of.' Assistive technology will know it's an image... Do mention if something is a screenshot.",
+   "metodo": "web_fetch",
+   "url_lida": "https://help.x.com/en/using-x/write-image-descriptions",
+   "nota": "WebAIM (webaim.org/techniques/alttext): 'not include phrases like image of ... or graphic of ...'; incluir foto ou ilustração só se for conteúdo importante. Bate com o claim."
+  },
+  {
+   "id": "alt.threads.transcricao",
+   "veredito": "confirmada",
+   "evidencia": "If there's text in the image, include it in your description. | W3C: ensure that the words in the image text are included in the text alternative",
+   "metodo": "busca",
+   "url_lida": "https://www.w3.org/TR/2018/WD-html53-20180809/semantics-embedded-content.html",
+   "nota": "O tutorial WAI (w3.org/WAI/tutorials/images/text/) devolveu 403 e o Wayback não respondeu; a diretriz foi lida em documento W3C (HTML 5.3 WD), que manda incluir as palavras da imagem no alt junto com a descrição — não literalmente 'as mesmas palavras'. X confere ('Do mention if something is a screenshot'); Threads segue não verificado, como o próprio claim declara."
+  },
+  {
+   "id": "alt.pratica.nao-repetir-post",
+   "veredito": "confirmada",
+   "evidencia": "Don't repeat information that you write in your post in the image description. ... 5.0% of descriptions were exactly the post's text.",
+   "metodo": "web_fetch",
+   "url_lida": "https://help.x.com/en/using-x/write-image-descriptions",
+   "nota": "Os 5,0% vêm da amostra da Agent Sky (14.965 posts com imagem, Bluesky, 26/out/2026) — o claim não diz a plataforma; qualificar. Citação: 'Some alt text is the post copied again. 5.0% of descriptions were exactly the post's text.'"
+  },
+  {
+   "id": "alt.x.sucinto",
+   "veredito": "confirmada",
+   "evidencia": "Previously, some assistive technology (such as screen readers) stopped reading at 200-250 characters. While this is no longer the case, it's still important to be succinct",
+   "metodo": "web_fetch",
+   "url_lida": "https://help.x.com/en/using-x/write-image-descriptions"
+  },
+  {
+   "id": "x.readme.predicted-actions",
+   "veredito": "confirmada",
+   "evidencia": "Engagement favorite · reply · repost · quote · share · share via DM · share via copy link ... Author follow author ... Negative not interested · mute author · block author · report · not dwelled",
+   "metodo": "web_fetch",
+   "url_lida": "https://raw.githubusercontent.com/xai-org/x-algorithm/main/README.md",
+   "nota": "A lista está no README (url_lida), não no param.rs indicado no campo url do brief; conteúdo idêntico ao 'value'."
+  },
+  {
+   "id": "x.rank.score-prob-times-weight",
+   "veredito": "confirmada",
+   "evidencia": "Final Score = Σ (weight_i × P(action_i)) ... they scale the predicted probabilities (or predicted continuous values, e.g. dwell time) — they do not scale the raw engagement counts",
+   "metodo": "web_fetch",
+   "url_lida": "https://raw.githubusercontent.com/xai-org/x-algorithm/main/README.md",
+   "nota": "README também: 'Positive actions carry positive weights, negative actions negative ones'. Comentário equivalente existe no param.rs."
+  }
+ ]
+}

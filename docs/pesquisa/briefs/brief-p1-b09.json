@@ -1,0 +1,160 @@
+{
+ "pass": 1,
+ "batch": 9,
+ "total": 13,
+ "sources": [
+  "help-x-com-en-rules-and-policies-authenticity",
+  "help-x-com-en-rules-and-policies-x-rules",
+  "help-x-com-en-using-x-how-to-post",
+  "help-x-com-en-using-x-how-to-use-hashtags",
+  "help-x-com-en-using-x-write-image-descriptions",
+  "help-x-com-en-using-x-x-premium",
+  "hn-newsguidelines",
+  "learn-microsoft-com-en-us-linkedin-marketing-community-management-shares-images-"
+ ],
+ "items": [
+  {
+   "id": "x.hashtags.spam-threshold",
+   "claim": "Sem limiar oficial: a Central de Ajuda recomenda ≤2 hashtags e permite quantas quiser; a política de Autenticidade (página de 21/nov/2024) proíbe usar hashtags populares ou em alta para manipular conversas ou direcionar tráfego/atenção a contas, sites ou produtos.",
+   "value": "sem limiar oficial",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "help-x-com-en-rules-and-policies-authenticity",
+   "fonte_titulo": "Authenticity | X Help Center",
+   "nivel": "A",
+   "url": "https://help.x.com/en/rules-and-policies/authenticity"
+  },
+  {
+   "id": "cmp.x.rules-manipulacao-spam",
+   "claim": "The X Rules (Platform Manipulation and Spam): “You may not use X's services in a manner intended to artificially amplify or suppress information or engage in behavior that manipulates or disrupts people's experience on X.”",
+   "value": "sem manipulação artificial da plataforma",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "help-x-com-en-rules-and-policies-x-rules",
+   "fonte_titulo": "The X Rules",
+   "nivel": "A",
+   "url": "https://help.x.com/en/rules-and-policies/x-rules"
+  },
+  {
+   "id": "cmp.x.rules-midia-sintetica",
+   "claim": "The X Rules: “You may not deceptively share synthetic or manipulated media that are likely to cause harm. In addition, we may label posts containing synthetic and manipulated media to help people understand their authenticity and to provide additional context.”",
+   "value": "proibido compartilhar de forma enganosa; o X pode rotular",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "help-x-com-en-rules-and-policies-x-rules",
+   "fonte_titulo": "The X Rules",
+   "nivel": "A",
+   "url": "https://help.x.com/en/rules-and-policies/x-rules"
+  },
+  {
+   "id": "x.premium.plans-and-price",
+   "claim": "'About X Premium' fala em Basic, Premium e Premium+, com preço localizado a partir de US$ 3/mês ou US$ 32/ano; 'How to Post' fala em 'The X Subscription' (Plus, Premium, Super, Ultra). O mapeamento entre as nomenclaturas não está documentado nas páginas lidas.",
+   "value": "a partir de US$ 3/mês ou US$ 32/ano",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "help-x-com-en-using-x-how-to-post",
+   "fonte_titulo": "How to Post | X Help Center",
+   "nivel": "A",
+   "url": "https://help.x.com/en/using-x/how-to-post"
+  },
+  {
+   "id": "x.hashtags.still-searchable",
+   "claim": "Para o X, a Central de Ajuda ainda diz que, numa conta pública, quem pesquisar a hashtag pode achar o post; hashtags seguem como funcionalidade padrão. Threads e Bluesky ficam fora do escopo de Q4.",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "help-x-com-en-using-x-how-to-use-hashtags",
+   "fonte_titulo": "How to use hashtags | X Help Center",
+   "nivel": "A",
+   "url": "https://help.x.com/en/using-x/how-to-use-hashtags"
+  },
+  {
+   "id": "alt.pratica.sem-imagem-de",
+   "claim": "Central de Ajuda do X: não escrever 'Photo of' nem 'Image of' (a tecnologia assistiva já anuncia que é imagem), mas mencionar quando for captura de tela. O WebAIM dá a mesma regra para 'image of'/'graphic of'; dizer foto ou ilustração só quando for conteúdo importante.",
+   "value": "sem 'imagem de'; citar 'captura de tela'",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "help-x-com-en-using-x-write-image-descriptions",
+   "fonte_titulo": "How to write great image descriptions | X Help Center",
+   "nivel": "A",
+   "url": "https://help.x.com/en/using-x/write-image-descriptions"
+  },
+  {
+   "id": "alt.threads.transcricao",
+   "claim": "Transcrever no alt o texto de uma captura é diretriz geral do W3C (imagem de texto: o alt deve ter as mesmas palavras) e o X pede indicar quando é captura de tela. Suporte e limite de alt no Threads não foram verificados em Q28.",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "help-x-com-en-using-x-write-image-descriptions",
+   "fonte_titulo": "How to write great image descriptions | X Help Center",
+   "nivel": "A",
+   "url": "https://help.x.com/en/using-x/write-image-descriptions"
+  },
+  {
+   "id": "alt.pratica.nao-repetir-post",
+   "claim": "Central de Ajuda do X: não repita no texto alternativo a informação que já está no post. Na amostra da Agent Sky, 5,0% das descrições eram exatamente o texto do post — informação nula para quem usa leitor de tela.",
+   "value": "não duplicar o texto do post",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "help-x-com-en-using-x-write-image-descriptions",
+   "fonte_titulo": "How to write great image descriptions | X Help Center",
+   "nivel": "A",
+   "url": "https://help.x.com/en/using-x/write-image-descriptions"
+  },
+  {
+   "id": "alt.x.sucinto",
+   "claim": "X (Central de Ajuda): leitores de tela antigos paravam de ler em 200–250 caracteres; isso já não ocorre, mas a sucintez do alt continua importante (acesso 2026-12-03).",
+   "value": "200-250 caracteres (comportamento antigo)",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "help-x-com-en-using-x-write-image-descriptions",
+   "fonte_titulo": "How to write great image descriptions | X Help Center",
+   "nivel": "A",
+   "url": "https://help.x.com/en/using-x/write-image-descriptions"
+  },
+  {
+   "id": "x.reach.official-reply-priority",
+   "claim": "A Central de Ajuda descreve prioridade de respostas crescente por camada (Basic: 'reply prioritization'; Premium: 'larger'; Premium+: 'largest'), a única declaração oficial de vantagem de visibilidade por tipo de conta achada. Não publica multiplicadores de alcance.",
+   "value": "prioridade de respostas: Basic < Premium < Premium+",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "help-x-com-en-using-x-x-premium",
+   "fonte_titulo": "About X Premium | X Help Center",
+   "nivel": "A",
+   "url": "https://help.x.com/en/using-x/x-premium"
+  },
+  {
+   "id": "hn.ai-comments-banned",
+   "claim": "A diretriz do Hacker News proíbe comentários gerados ou editados por IA: 'Don't post generated text or AI-edited text. HN is for conversation between humans.' A mesma página bane texto gerado em posts: 'Please don't put generated text in HN posts'.",
+   "value": "proibido (comentários gerados ou editados por IA)",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "hn-newsguidelines",
+   "fonte_titulo": "Hacker News Guidelines (oficial)",
+   "nivel": "A",
+   "url": "https://news.ycombinator.com/newsguidelines.html"
+  },
+  {
+   "id": "hn.title.site-and-media",
+   "claim": "Se o título inclui o nome do site, as diretrizes pedem para removê-lo (o site já é exibido); para vídeo ou PDF, acrescente [video] ou [pdf] ao título; submeta a fonte original.",
+   "value": "[video] / [pdf]",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "hn-newsguidelines",
+   "fonte_titulo": "Hacker News Guidelines (oficial)",
+   "nivel": "A",
+   "url": "https://news.ycombinator.com/newsguidelines.html"
+  },
+  {
+   "id": "alt.linkedin.botao-alt",
+   "claim": "LinkedIn Help: o texto alternativo é adicionado pelo botão ALT em cada imagem (web e mobile), 'para membros que usam leitores de tela'. O limite do campo no app não consta nas páginas lidas; só a API documenta altText máx. 4.086 e recomendado <120 (versão li-lms-2026-10).",
+   "value": "botão ALT; API: máx. 4086, rec. <120; app: não documentado",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "learn-microsoft-com-en-us-linkedin-marketing-community-management-shares-images-",
+   "fonte_titulo": "Image API - LinkedIn | Microsoft Learn",
+   "nivel": "A",
+   "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/images-api?view=li-lms-2026-10"
+  }
+ ]
+}

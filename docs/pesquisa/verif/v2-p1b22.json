@@ -1,0 +1,156 @@
+{
+  "verificador": "V2-P1B22",
+  "pass": 1,
+  "batch": 22,
+  "registros": [
+    {
+      "id": "proof.primeira-mao.nao-inimitavel",
+      "veredito": "parcial",
+      "evidencia": "However, such language is equally likely to be produced by AI language models.",
+      "valor_correto": "A fonte sustenta a primeira metade: marcas de experiencia pessoal (familia, vivencias, pronomes de 1a pessoa) sao 'equally likely' em texto de IA e nao provam autoria humana. A parte normativa (\"o valor esta em ser verificavel pelo leitor: commit, link, numero\") nao e achado do estudo nem consta desta fonte: e recomendacao de redacao.",
+      "metodo": "web_fetch",
+      "url_lida": "https://news.cornell.edu/stories/2023/03/ai-or-human-written-language-assumptions-mislead",
+      "nota": "Comunicado do Cornell Chronicle (Tom Fleischman) sobre Jakesch, Hancock & Naaman, PNAS, 7/03/2023; 4.600 participantes e 7.600 'verbal self-presentations'."
+    },
+    {
+      "id": "ai.pnas2023.mais-humano-que-humano",
+      "veredito": "confirmada",
+      "evidencia": "AI can exploit people's heuristics to produce text that people more reliably rate as human-written",
+      "metodo": "web_fetch",
+      "url_lida": "https://news.cornell.edu/stories/2023/03/ai-or-human-written-language-assumptions-mislead",
+      "nota": "Trecho completo: 'In three pre-registered validation experiments ... AI can exploit people's heuristics to produce text that people more reliably rate as human-written than actual human-written text.' A frase anterior confirma o 'equally likely': 'However, such language is equally likely to be produced by AI language models.'"
+    },
+    {
+      "id": "visual.nng.relevant-real-images",
+      "veredito": "parcial",
+      "evidencia": "Users pay close attention to photos and other images that contain relevant information but ignore fluffy pictures used to \"jazz up\" web pages.",
+      "valor_correto": "Confirmado: o achado de eyetracking (imagens com informacao relevante, produtos e pessoas reais; decorativas e stock de modelos genericos ignoradas) e as datas (datePublished 2010-11-01, dateModified 2026-08-13). Nao encontrado na pagina: que o NN/g leia 'enquadramento ruim e postura relaxada' como sinal de foto real - 'framing' e 'posture' tem 0 ocorrencias no HTML (126 KB); o texto so pede para nao julgar 'the degree of student slouch'.",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.nngroup.com/articles/photos-as-web-content",
+      "nota": "Datas verificadas no JSON-LD via urllib; resumo do artigo: 'Users pay close attention to photos ... but ignore fluffy pictures'."
+    },
+    {
+      "id": "img.openrouter.billing-units-usage-cost-q32a",
+      "veredito": "parcial",
+      "evidencia": "Pricing units differ too. Some endpoints bill per image, some per megapixel, and some per token, so a longer prompt costs more on a token-priced model and nothing extra on a per-image one.",
+      "valor_correto": "Confirmado: unidades imagem | megapixel | token, custo faturado pode diferir do listado e a pratica recomendada e gerar 1 imagem por modelo e ler usage.cost. Do exemplo so o ~US$ 0,035 se sustenta: em 'Full wine glass' o google/gemini-nano-banana-2.1-20261006 aparece com costUsd 0.035349. Nao achei ~0,040 nem ~0,038 atribuidos ao Nano Banana 2.1: no mesmo prompt 0,038715 e do Nano Banana (Gemini 2.5 Flash Image) e 0,040 aparece em Seedream 4.5, Qwen Image 3 Pro e Recraft V3/V4; a pagina embute apenas esse prompt (61 registros).",
+      "metodo": "web_fetch",
+      "url_lida": "https://openrouter.ai/blog/tutorials/image-generation-models",
+      "nota": "A frase das unidades tambem esta em /blog/insights/image-generation-models-compared; os costUsd do Nano Banana 2.1 vieram do JSON embutido em /benchmarks/media/images (60 modelos no maximo por prompt; os outros dois prompts nao estavam no HTML)."
+    },
+    {
+      "id": "img.openrouter.seedream-5-cost-q32a",
+      "veredito": "confirmada",
+      "evidencia": "| bytedance-seed/seedream-5-0-pro | $0.0900 | 2048x2048 | JPEG | image |",
+      "metodo": "web_fetch",
+      "url_lida": "https://openrouter.ai/blog/insights/image-generation-models-compared",
+      "nota": "Linha irma: '| bytedance-seed/seedream-5-0-lite | $0.0350 | 2048x2048 | JPEG | image |'. A tabela de 20 modelos esta em /blog/insights (publicado 2026-09-18; precos medidos em 11/09/2026), nao em /benchmarks/media/images; a galeria mostra '$0.090' e 123,6 s (Seed) no prompt 'Full wine glass'."
+    },
+    {
+      "id": "img.openrouter.flux2-family-cost-q32a",
+      "veredito": "confirmada",
+      "evidencia": "black-forest-labs/flux.2-flex listed $0.06 per megapixel and billed us $0.05 for a one-megapixel image.",
+      "metodo": "web_fetch",
+      "url_lida": "https://openrouter.ai/blog/insights/image-generation-models-compared",
+      "nota": "Tabela: flux.2-pro $0.0300 (1024x1024, JPEG, megapixel), klein-4b $0.0140, flex $0.0500, max $0.0700 - todos 'megapixel'."
+    },
+    {
+      "id": "img.openrouter.gpt-image-2-cost-q32a",
+      "veredito": "confirmada",
+      "evidencia": "It billed $0.006 on a short prompt and $0.0135 on a longer one, which made it the cheapest model we measured",
+      "metodo": "web_fetch",
+      "url_lida": "https://openrouter.ai/blog/insights/image-generation-models-compared",
+      "nota": "Tabela: 'openai/gpt-image-2 | $0.0060 | 1024x1024 | PNG | token' sem coluna de quality; teste da embalagem de cafe: '$0.0135'; 'On OpenAI models, the quality setting moved the same image from $0.006 to $0.211'."
+    },
+    {
+      "id": "img.openrouter.gemini-image-costs-q32a",
+      "veredito": "confirmada",
+      "evidencia": "| google/gemini-3.1-flash-image | $0.0672 | 1024x1024 | PNG | token |",
+      "metodo": "web_fetch",
+      "url_lida": "https://openrouter.ai/blog/insights/image-generation-models-compared",
+      "nota": "Ultima linha da tabela: '| google/gemini-3-pro-image | $0.1344 | 1024x1024 | PNG | token |' - o maior valor das 20 linhas."
+    },
+    {
+      "id": "img.openrouter.recraft-v4-1-cost-q32a",
+      "veredito": "confirmada",
+      "evidencia": "| recraft/recraft-v4.1 | $0.0350 | 1024x1024 | WebP | image |",
+      "metodo": "web_fetch",
+      "url_lida": "https://openrouter.ai/blog/insights/image-generation-models-compared",
+      "nota": "Variante vetorial: '| recraft/recraft-v4.1-vector | $0.0800 | vector | SVG | image |'."
+    },
+    {
+      "id": "img.openrouter.seed-n-support",
+      "veredito": "confirmada",
+      "evidencia": "n, the number of images you get back from one call, is capped at 1 on FLUX.2, Gemini, Grok, Riverflow, and MAI. seed does not exist on Gemini, Grok, OpenAI, Riverflow, Recraft, or MAI.",
+      "metodo": "web_fetch",
+      "url_lida": "https://openrouter.ai/blog/insights/image-generation-models-compared",
+      "nota": "Complemento literal: 'Where it exists on FLUX.2 Klein, the same seed reproduced the image byte for byte.' A tabela de parametros confirma 'seed: no' para Gemini, Grok, OpenAI, Recraft, Riverflow e MAI."
+    },
+    {
+      "id": "img.openrouter.cost-spread-20-models-q32a",
+      "veredito": "confirmada",
+      "evidencia": "One image at default settings billed between $0.006 and $0.134 across the 20 models we measured, a 22x spread.",
+      "metodo": "web_fetch",
+      "url_lida": "https://openrouter.ai/blog/tutorials/image-generation-models",
+      "nota": "Mesma pagina: 'on OpenAI models the quality setting alone moved the same image from $0.006 to $0.211' e 'No image model carries the :free suffix, so every generation draws on your credit balance. Low-cost models start around a cent per image.'"
+    },
+    {
+      "id": "ai.originality.81pct-jul2026-q19a",
+      "veredito": "confirmada",
+      "evidencia": "In the much larger July analysis, 4,061 of 5,000 posts were Likely AI: 81.2%.",
+      "metodo": "web_fetch",
+      "url_lida": "https://originality.ai/blog/linkedin-ai-study-engagement",
+      "nota": "Metodologia confirmada: 'same continuing study: nine topics, posts of at least 100 words, and Originality.ai's 15% AI Allowance', 5.000 posts em jul/2026; e 'moved from roughly half of sampled long-form posts in late 2024 to well over three-quarters today'."
+    },
+    {
+      "id": "li.slop.button-launch",
+      "veredito": "confirmada",
+      "evidencia": "LinkedIn has confirmed the rollout, although the company has not said whether the option is available globally.",
+      "metodo": "web_fetch",
+      "url_lida": "https://originality.ai/blog/linkedin-ai-study-engagement",
+      "nota": "A pagina e datada de 30/07/2026 (dateModified 2026-07-30, data visivel 'July 30, 2026') e descreve o rollout em curso, o que sustenta a data. As atribuicoes a Gadget Review e a Pressroom ('em agosto') nao aparecem na fonte lida; busca independente corrobora 30/07/2026 (Fast Company 29/07/2026; bright.nl 'sinds 30 juli'; c114 '7月30日')."
+    },
+    {
+      "id": "li.slop.opcao-denunciar-jun-jul2026-q19a",
+      "veredito": "parcial",
+      "evidencia": "It appears inside LinkedIn's three-dot menu, beside \"Not interested\" and \"Report post\" or \"Report ad.\"",
+      "valor_correto": "O periodo 'jun-jul/2026' esta errado no inicio: o rollout comecou em 30/jul/2026 (nao em junho). O resto se confirma: a opcao fica no menu de tres pontos de posts e anuncios, ao lado de 'Not interested' e 'Report post'/'Report ad'; 'agosto de 2026' e 'primeira grande rede' nao sao afirmados pelo LinkedIn; a empresa diz reduzir a distribuicao de 'generic, repetitive content that appears AI-generated'.",
+      "metodo": "web_fetch",
+      "url_lida": "https://originality.ai/blog/linkedin-ai-study-engagement",
+      "nota": "Nenhuma evidencia de junho: a cobertura de lancamento e de 29-30/07/2026 (Fast Company 29/07; Gizmodo 29/07; bright.nl 30/07). Cobertura posterior fala em 'earlier in August', o que explica a versao 'em agosto'."
+    },
+    {
+      "id": "med.postel.nov2026-midia-69pct",
+      "veredito": "confirmada",
+      "evidencia": "69% had a photo or video (23% a video), and 10% linked out.",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.postel.app/viral/founders",
+      "nota": "Trecho no HTML: 'How the 61 viral startup posts opened. 69% had a photo or video (23% a video), and 10% linked out.' - 61 posts, 2-29 nov/2026, confirmados na mesma pagina."
+    },
+    {
+      "id": "hook.postel.coorte-ia-nov2026",
+      "veredito": "refutada",
+      "evidencia": "29% led with a number and 62% had a photo or video. The median one was 264 characters long",
+      "valor_correto": "214 posts de IA (nao 217); periodo 2-29 nov/2026 (nao 26 out-22 nov); 29% abriram com numero (nao 31%); 62% tinham foto ou video, dos quais 33% video (nao 66%); mediana de 264 caracteres (nao 277). O 277 e a mediana dos 61 posts de FUNDADORES, nao dos 214 de IA.",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.postel.app/viral/ai",
+      "nota": "Conferido tambem no HTML bruto: 0 ocorrencias de '217', '31%' e '66%'; 214, 29%, 62% e 264 aparecem nas descricoes da propria pagina."
+    },
+    {
+      "id": "hook.postel.numero-definicao",
+      "veredito": "confirmada",
+      "evidencia": "\"once you turn 30, it becomes almost impossible to get into YC\"",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.postel.app/viral/founders",
+      "nota": "O exemplo esta na pagina com o rotulo '84.2K views · Nov 7 · Leads with a number' e o numero no meio da frase. A definicao literal ('a figure, amount or percentage in the opening line') esta na tabela de aberturas das paginas Postel (ex.: /viral/ai); a tabela de fundadores veio truncada na extracao, mas o exemplo foi achado no HTML."
+    },
+    {
+      "id": "x.postel.nov2026-mediana-277",
+      "veredito": "confirmada",
+      "evidencia": "The median one was 277 characters long",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.postel.app/viral/founders",
+      "nota": "Denominador e intervalo confirmados: '61 startup posts ... from November 2 to November 29, 2026'."
+    }
+  ]
+}

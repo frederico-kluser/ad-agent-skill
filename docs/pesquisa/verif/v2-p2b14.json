@@ -1,0 +1,143 @@
+{
+  "verificador": "V2-P2B14",
+  "pass": 2,
+  "batch": 14,
+  "registros": [
+    {
+      "id": "hn.show-hn.official-rules-q31c",
+      "veredito": "confirmada",
+      "evidencia": "Off topic: blog posts, sign-up pages, newsletters, lists, and other reading material. Those can't be tried out, so can't be Show HNs.",
+      "metodo": "web_fetch",
+      "url_lida": "https://news.ycombinator.com/showhn.html",
+      "nota": "A mesma página confirma o título iniciado por \"Show HN\", \"The project should be non-trivial\", \"Don't post landing pages or fundraisers\", \"Please don't ask friends to upvote or comment\" e \"A major overhaul is probably ok\" (1.3.1 não basta)."
+    },
+    {
+      "id": "hn.show-hn.prefixo-e-escopo",
+      "veredito": "confirmada",
+      "evidencia": "Show HN is for something you've made that other people can play with.",
+      "metodo": "web_fetch",
+      "url_lida": "https://news.ycombinator.com/showhn.html",
+      "nota": "Escopo: \"Off topic: blog posts, sign-up pages, newsletters, lists... Make a regular submission instead\" e \"Don't post landing pages or fundraisers.\" Prefixo: \"To post, submit a story whose title begins with \\\"Show HN\\\".\""
+    },
+    {
+      "id": "hn.show.shownew-threshold",
+      "veredito": "confirmada",
+      "evidencia": "Every Show HN appears on shownew. Once it clears a small points threshold, it will appear on the show page in the top bar.",
+      "metodo": "web_fetch",
+      "url_lida": "https://news.ycombinator.com/showhn.html",
+      "nota": "A frase citada está em showhn.html, NÃO na newsfaq.html indicada no brief; a FAQ confirma o equivalente para Ask/Show (\"a small points threshold before a post makes it to ask or show\") e também não informa o número do limiar."
+    },
+    {
+      "id": "hn.ranking.other-factors",
+      "veredito": "confirmada",
+      "evidencia": "Other factors affecting rank include user flags, anti-abuse software, software which demotes overheated discussions, account or site weighting, and moderator action.",
+      "metodo": "web_fetch",
+      "url_lida": "https://news.ycombinator.com/newsfaq.html",
+      "nota": "FAQ: \"Some votes are dropped by anti-abuse software.\" e \"[flagged]: Users flagged the post as breaking the guidelines or otherwise not belonging on HN.\" A resposta acrescenta que moderadores também podem adicionar [flagged] e às vezes anular flags injustas."
+    },
+    {
+      "id": "hn.ranking.karma-no-effect",
+      "veredito": "confirmada",
+      "evidencia": "Do posts by users with more karma rank higher? No.",
+      "metodo": "web_fetch",
+      "url_lida": "https://news.ycombinator.com/newsfaq.html",
+      "nota": "\"account or site weighting\" consta na lista de fatores; \"Green indicates a new account.\" idem, na mesma FAQ."
+    },
+    {
+      "id": "hn.ranking.points-over-time-power",
+      "veredito": "confirmada",
+      "evidencia": "The basic algorithm divides points by a power of the time since a story was submitted. Comments in threads are ranked the same way.",
+      "metodo": "web_fetch",
+      "url_lida": "https://news.ycombinator.com/newsfaq.html",
+      "nota": "Resposta \"Why is A ranked below B...\": \"You can't derive rank from votes and time alone.\" A fórmula numérica não é divulgada na FAQ."
+    },
+    {
+      "id": "hn.l077-show-ask-prefix-partial-q31b",
+      "veredito": "confirmada",
+      "evidencia": "Ask HN lists questions and other text submissions. Show HN is for sharing your personal work and has special rules.",
+      "metodo": "web_fetch",
+      "url_lida": "https://news.ycombinator.com/newsfaq.html",
+      "nota": "showhn.html sustenta o resto: off-topic blog posts/sign-up pages/newsletters/lists, \"Don't post landing pages or fundraisers\", título iniciado por \"Show HN\". A parte \"não divulgação de produto\" é a inferência declarada no próprio item."
+    },
+    {
+      "id": "hn.show.title-prefix",
+      "veredito": "confirmada",
+      "evidencia": "To post, submit a story whose title begins with \"Show HN\".",
+      "metodo": "web_fetch",
+      "url_lida": "https://news.ycombinator.com/showhn.html",
+      "nota": "Frase literal em showhn.html; o URL do brief (newsfaq.html) não a contém. A FAQ só diz \"Show HN is for sharing your personal work and has special rules\" e cita ainda \"Who Is Hiring?\", sem restringir os prefixos a Show/Ask."
+    },
+    {
+      "id": "hn.ranking.legacy-formula",
+      "veredito": "confirmada",
+      "evidencia": "(let base (- (scorefn s) 1)\n          (if (> base 0) (expt base .8) base))\n        (expt (/ (+ (item-age s) timebase*) 60) gravity))",
+      "metodo": "web_fetch",
+      "url_lida": "https://raw.githubusercontent.com/wting/hackernews/master/news.arc",
+      "nota": "Mesmo arquivo: \"(= gravity* 1.8 timebase* 120 front-threshold* 1\"; scorefn padrão é realscore (= score − sockvotes); o rank completo ainda multiplica nourl-factor*/lightweight-factor*/contro-factor. Confere com a L025 (\"potência 0,8\", \"idade em horas somada a 2\", \"gravidade 1,8\"). O URL do brief (newsfaq) não traz a fórmula."
+    },
+    {
+      "id": "exp.hn.cloudflare-postmortem-1465-916",
+      "veredito": "confirmada",
+      "evidencia": "1465 points by eastdakota on Nov 18, 2025 | past | favorite | 916 comments",
+      "metodo": "web_fetch",
+      "url_lida": "https://news.ycombinator.com/item?id=45973709",
+      "nota": "Contadores lidos na página do item em 2026-12-03. O \"Related: Cloudflare Global Network experiencing issues\" (45963780, 1580 comentários) é outro item."
+    },
+    {
+      "id": "hn.show.supabase.beta-opening-comment",
+      "veredito": "confirmada",
+      "evidencia": "Hey HN, Supabase is an open source Firebase alternative. We're building the features of Firebase using enterprise-grade open source tools.",
+      "metodo": "web_fetch",
+      "url_lida": "https://news.ycombinator.com/item?id=25289254",
+      "nota": "Comentário 25289254 de kiwicopple, primeiro filho da story 25289233 \"Supabase Beta: Auth, SQL Editor, Benchmarks\" (2020-12-03 14:40 UTC; comentário às 14:42 UTC), datas da API oficial do HN (Firebase). É comentário de usuário, não texto institucional."
+    },
+    {
+      "id": "hn.show.plausible.first-comment-and-license",
+      "veredito": "confirmada",
+      "evidencia": "The project is battle-tested running on more than 5,000 sites and we’ve counted 180 million page views in the last three months.",
+      "metodo": "web_fetch",
+      "url_lida": "https://news.ycombinator.com/item?id=24696145",
+      "nota": "Comentário 24696149 de markosaric (autor), 1º da thread (2020-10-06 09:49 UTC): abre com \"Hello HN!\", self-host e 5.000 sites antes da stack Elixir/Phoenix + PostgreSQL + Clickhouse. Licença: pergunta 24700565 (por que MIT) e resposta 24700823: \"wanted as permissive licence as possible\"."
+    },
+    {
+      "id": "hn.show.supabase.founder-replies",
+      "veredito": "confirmada",
+      "evidencia": "Actually we chose Postgres specifically because it is scalable. I had to switch from Firebase in my previous company because we hit some scaling limits.",
+      "metodo": "web_fetch",
+      "url_lida": "https://news.ycombinator.com/item?id=23319901",
+      "nota": "Comentário 23320469 de kiwicopple; timestamp oficial da thread 2020-05-27T06:13:59Z (o cabeçalho da página não veio na extração). Também: \"we haven't yet reached feature parity\" (23320443), \"Right now we're free! But we welcome contributions\" (23320873) e \"completely free right now\" (23319978)."
+    },
+    {
+      "id": "hn.show.title-pattern-observed",
+      "veredito": "confirmada",
+      "evidencia": "Show HN: Plausible – Self-Hosted Google Analytics alternative",
+      "metodo": "web_fetch",
+      "url_lida": "https://hacker-news.firebaseio.com/v0/item/24696145.json",
+      "nota": "Título com 61 caracteres (contados). Os outros dois: \"Excalidraw – a whiteboard tool that lets you sketch hand-drawn diagrams\" e \"Supabase (YC S20) – An open source Firebase alternative\" — nenhum tem exclamação, emoji ou superlativo. O parêntese final com domínio foi observado no item 45973709 (\"... post mortem (cloudflare.com)\"); os cabeçalhos dos três itens não vieram na extração."
+    },
+    {
+      "id": "hn.show.excalidraw.show-hn-exists",
+      "veredito": "confirmada",
+      "evidencia": "Show HN: Excalidraw – Sketch Hand-Drawn Like Diagrams",
+      "metodo": "web_fetch",
+      "url_lida": "https://hacker-news.firebaseio.com/v0/item/22146973.json",
+      "nota": "API oficial do HN: 22146973 por vjeux, 2020-01-25T16:32Z, score 30, descendants 6. 22101381: 2020-01-20T19:21Z, 79 pts, 21 comentários, título sem \"Show HN\". 23525648: 2020-06-15T09:58Z, 241 pts, 54 comentários, \"Excalidraw whiteboard – easily sketch diagrams with a hand-drawn feel\" (sem prefixo)."
+    },
+    {
+      "id": "hn.show.excalidraw.upvote-ask-example",
+      "veredito": "confirmada",
+      "evidencia": "I've always asked people to upvote for the initial submission so that it has a chance to get to the front-page. I'm happy to stop if that's against the rules.",
+      "metodo": "web_fetch",
+      "url_lida": "https://hn.algolia.com/api/v1/items/22101381",
+      "nota": "Comentário 22102001 de vjeux na thread 22101381 (2020-01-20), respondendo à acusação de solicitar upvotes (22101904); o texto começa \"Sorry about that!\"."
+    },
+    {
+      "id": "hn.format.urls-in-submission-text",
+      "veredito": "confirmada",
+      "evidencia": "Urls become links, except in the text field of a submission.",
+      "metodo": "web_fetch",
+      "url_lida": "https://news.ycombinator.com/formatdoc",
+      "nota": "A consequência prática é a da FAQ: \"How do I make a link in a text submission? You can't... If you want to submit a link with comments, just submit the link, then add a regular comment.\""
+    }
+  ]
+}

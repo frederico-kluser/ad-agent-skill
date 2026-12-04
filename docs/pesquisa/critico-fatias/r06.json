@@ -1,0 +1,225 @@
+{
+  "fatia": "f06",
+  "nos": ["Q21", "Q22", "Q23", "Q24"],
+  "lacunas": [
+    {
+      "pergunta": "Qual é a lista PT-BR separada da PT-PT exigida pelo critério 7 do Brief, e quais termos do manual têm fonte em PT-BR (não apenas tradução do inglês)?",
+      "origem": "brief",
+      "prioridade": "alta",
+      "pai": "Q21",
+      "porque": "O critério 7 pede 'lista PT-BR separada de PT-PT' (Q20, Q21, Q22 e Q23) e a fatia só conclui que as listas PT são traduções do inglês, sem corpus PT-BR; Q21.1 separa termos traduzidos, termos de blog sem método e termos sem fonte, mas não diz quais são PT-BR, quais são PT-PT nem quais o manual pode banir. A skill atende um usuário brasileiro e o próprio critério exige separar as duas variantes.",
+      "acao_sugerida_para_a_skill": "Não apresentar a lista PT como verificada: marcar cada termo com variante e proveniência; onde não houver corpus PT-BR, escrever 'não verificado' e manter o linter em densidade/combinação, nunca em palavra isolada."
+    },
+    {
+      "pergunta": "Qual é o denominador, a agregação e a amostra exatos dos números de formato da Buffer (o '52M posts' do título é confirmado?) e a ordem dos formatos se mantém quando se troca denominador/agregação?",
+      "origem": "Q24",
+      "prioridade": "alta",
+      "pai": "Q24",
+      "porque": "A pergunta central de Q24 é reconciliar denominadores; o texto diz que o artigo e a Central de Ajuda da Buffer usam ÷ alcance e a página-resumo usa ÷ seguidores, mas conclui que 'os números conferem' e recomenda comparar a ordem. O 52M do título não aparece na resposta, a agregação (média ou mediana) não é dita e não há demonstração de que a ordem seja invariante a denominador/agregação; o critério 8 está marcado [x] e o critério 3 depende de Q24.",
+      "acao_sugerida_para_a_skill": "Expor denominador, agregação e amostra em cada número; não repetir 52M sem confirmação; comparar formatos só dentro do mesmo estudo/denominador e não afirmar que a ordem é universal."
+    },
+    {
+      "pergunta": "Os rankings de formato (carrossel/PDF no LinkedIn, vídeo no Threads, texto no X) são associação observacional ou há evidência causal de que o formato aumenta o engajamento?",
+      "origem": "Q24",
+      "prioridade": "alta",
+      "pai": "Q24",
+      "porque": "Buffer, Socialinsider, Ordinal e Flypost são dados observacionais de terceiros; Q24 usa 'lidera'/'vence' e recomenda uma ordem sem isolar criador, tema, esforço e alcance. O Brief manda separar correlação de causa e a skill pode transformar a associação em receita de formato.",
+      "acao_sugerida_para_a_skill": "Rotular como associação observacional; recomendar teste A/B e nunca prometer aumento; explicitar confundidores e conflito de interesse."
+    },
+    {
+      "pergunta": "A evidência de CV de comprimento de frase (estudos de 2023, notícias em inglês e resumos da Wikipédia) transfere-se para PT-BR e para modelos de 2026, e existe limiar defensável para o linter?",
+      "origem": "Q22.1",
+      "prioridade": "alta",
+      "pai": "Q22.1",
+      "porque": "A base principal é de 2023 (6 LLMs) e em inglês; a própria fatia registra que em ES/PT-Br as frases do GPT são mais curtas e em EN mais longas. Não há desvio/CV típico dentro de textos nem limiar, e o linter da skill pode reprovar texto humano em PT-BR. Os 6 gaps residuais não estão visíveis na fatia.",
+      "acao_sugerida_para_a_skill": "Manter o sinal como fraco e não numérico; exigir acúmulo com outros sinais; declarar 'sem validação PT-BR/2026'; não publicar limiar."
+    },
+    {
+      "pergunta": "Qual é a linha de base de travessão (em dash) em PT-BR — inclusive o uso em diálogo — e o que o linter pode dizer sem importar as taxas inglesas?",
+      "origem": "Q22.2",
+      "prioridade": "alta",
+      "pai": "Q22.2",
+      "porque": "Os números disponíveis (GPT-4.1 10,62; GPT-5.4 1,43; Llama 0,00; base humana 3,23, faixa 0,33–17,12) são de um preprint em inglês; a fatia não traz nenhuma evidência sobre travessão em PT-BR. Sem isso, a skill pode herdar 'travessão = IA' e produzir falso positivo em texto brasileiro, sobretudo em diálogo.",
+      "acao_sugerida_para_a_skill": "Não usar taxa nem regra de travessão para PT-BR; no máximo sinal fraco combinado; registrar a ausência de linha de base PT-BR."
+    },
+    {
+      "pergunta": "A entrevista original de Mor Naaman ao The Verge foi lida, e quais são exatamente os três sinais e as glosas que o manual atribui a ele?",
+      "origem": "Q23",
+      "prioridade": "alta",
+      "pai": "Q23",
+      "porque": "Q23 está 'respondida'/moderada, mas a primeira lacuna residual diz que a lista exata dos três sinais não foi verificada porque o texto do NaPratica omite a lista; a entrevista ao The Verge, que seria a fonte primária, não aparece lida na fatia. 'Não confirmado' pode virar 'não existe' na skill, e a atribuição a Naaman pode ser repetida ou negada sem base.",
+      "acao_sugerida_para_a_skill": "Ler a entrevista primária ou declarar 'não localizada'; não atribuir a tríade a Naaman; usar 'detalhe verificável' como boa prática sem alegar prova de humanidade; rebaixar a confiança do nó."
+    },
+    {
+      "pergunta": "A medição do Sounday (120 textos de IA vs 720 páginas humanas) tem amostra, origem e método que permitam usá-la como evidência de marcadores lexicais em PT-BR?",
+      "origem": "Q21.1",
+      "prioridade": "media",
+      "pai": "Q21.1",
+      "porque": "É a única medição em português citada, mas a fatia só mostra 120 vs 720 e trunca o resto; origem, variedade e método das páginas humanas não estão visíveis, e é uma fonte única sem revisão. A skill pode citar 120/720 como se fosse corpus representativo.",
+      "acao_sugerida_para_a_skill": "Tratar como anedota/medição isolada, sem regra nem taxa; citar apenas como 'indício não generalizável' e não derivar lista de termos dela."
+    },
+    {
+      "pergunta": "Os +48%/+35%/+40%/+51% do Max Planck têm intervalo de confiança, teste e definição de 'mudança de tendência' que sustentem o 51% citado pelo manual?",
+      "origem": "Q21",
+      "prioridade": "media",
+      "pai": "Q21",
+      "porque": "A fatia corrige o 51% para 'máximo de uma única palavra, estimativa de modelo', mas apresenta quatro pontos sem IC, teste ou método; o manual e a skill podem continuar dizendo '51% dos textos'.",
+      "acao_sugerida_para_a_skill": "Dizer 'estimativa pontual de modelo, sem IC reproduzido na fatia'; não converter em percentual de textos; manter a correção do manual."
+    },
+    {
+      "pergunta": "O preprint arXiv:2603.27006 é revisado por pares, quem é E. M. Freeburg e qual é o método de amostragem (textos por LLM, prompts, corpus humano) por trás de 10,62/1,43/0,00/3,23?",
+      "origem": "Q22.2",
+      "prioridade": "media",
+      "pai": "Q22.2",
+      "porque": "Toda a correção dos números de travessão depende de um único preprint (12 LLMs, ~240 mil palavras), citado pela HumanizeAI e por um detector (SlopDetector); a autoria é 'atribuída' pela secundária e não há peer review nem replicação na fatia.",
+      "acao_sugerida_para_a_skill": "Citar como preprint único, sem peer review; não transformar as taxas em limiar; declarar a proveniência da autoria."
+    },
+    {
+      "pergunta": "O 10,13 de Mark Twain é de Huckleberry Finn ou de um corpus de 5 obras com 702.939 palavras, e qual é o método do SlopDetector?",
+      "origem": "Q22.2",
+      "prioridade": "baixa",
+      "pai": "Q22.2",
+      "porque": "A fatia diz 'contagem própria da SlopDetector (Huckleberry Finn; 702.939 palavras de 5 obras)', o que não deixa claro se a taxa é de uma obra ou de cinco; a correção do manual fica com denominador ambíguo e o método do detector não foi verificado.",
+      "acao_sugerida_para_a_skill": "Explicitar obra/corpus e método; se não houver, apresentar a correção como 'atribuição provável', não como fato."
+    },
+    {
+      "pergunta": "As medianas de interação do Bluesky (vídeo 5, imagem 4, link/texto 3) são por post, por conta ou por impressão, e qual é o tamanho e o viés da amostra?",
+      "origem": "Q24",
+      "prioridade": "media",
+      "pai": "Q24",
+      "porque": "São contagens absolutas de interação, não taxas; sem denominador, a ordem pode refletir alcance/seguidores e não formato. A fatia usa a ordem na mesma resposta em que manda comparar taxas e não misturar valores absolutos.",
+      "acao_sugerida_para_a_skill": "Separar o dado do Bluesky como 'medianas absolutas observadas' e não usá-lo para ranquear formato; buscar taxa por alcance ou omitir."
+    },
+    {
+      "pergunta": "Qual é o tipo de dado e o conflito de interesse de Buffer, Socialinsider, Ordinal e Flypost, e por que Q24 não os rotula como estimativa de fornecedor?",
+      "origem": "Q24",
+      "prioridade": "media",
+      "pai": "Q24",
+      "porque": "O Brief manda rotular tipo e confiança; a síntese (§1.3) já diz que a Flypost vende ferramenta de redação, mas Q24 usa os quatro benchmarks sem essa ressalva e com confiança moderada. A skill pode tratar benchmark de fornecedor como dado independente.",
+      "acao_sugerida_para_a_skill": "Anexar 'estimativa de fornecedor' e o interesse comercial a cada número; rebaixar a confiança quando não houver método."
+    },
+    {
+      "pergunta": "O sinal 'pronomes I / experiências pessoais' do estudo PNAS 2023 transfere-se para PT-BR, língua de sujeito nulo, e para textos de 2026?",
+      "origem": "Q23",
+      "prioridade": "media",
+      "pai": "Q23",
+      "porque": "A evidência é em inglês; em PT-BR o pronome sujeito é frequentemente nulo e o 'eu' explícito é estilisticamente marcado, então pode não funcionar como o 'I' do estudo. A fatia não discute a transferência e a skill pode aplicar a heurística em texto brasileiro.",
+      "acao_sugerida_para_a_skill": "Não usar o sinal em PT-BR sem estudo local; declarar a diferença e manter o sinal só como hipótese."
+    },
+    {
+      "pergunta": "Quais termos do manual ('no tocante a', 'âmbito', 'marco monumental', 'sólida experiência', 'capacitar', 'é importante destacar', 'desbloquear o potencial', 'navegar pelo cenário') não têm nenhuma fonte, e a skill deve mantê-los no linter?",
+      "origem": "Q21.1",
+      "prioridade": "baixa",
+      "pai": "Q21.1",
+      "porque": "A fatia os lista como 'não têm fonte nenhuma nas leituras desta ronda', mas não diz o que a skill faz com eles; se entrarem no linter como marcadores, a ausência de fonte vira regra.",
+      "acao_sugerida_para_a_skill": "Não incluí-los como marcadores; se usados, rótulo 'heurística sem fonte' e peso baixo, sujeito a acúmulo."
+    },
+    {
+      "pergunta": "Qual é a amostra, a janela e a definição de engajamento da Socialinsider (2024/2025), da Ordinal e da Flypost, e por que os números aparecem sem data?",
+      "origem": "Q24",
+      "prioridade": "media",
+      "pai": "Q24",
+      "porque": "Q24 usa 7,00%/6,45%/5,30% (2025) e 6,10%/6,60% (2024) da Socialinsider, medianas da Ordinal e o 'within-creator' da Flypost, mas só a Buffer tem janela e data de relatório; sem amostra e definição, a confiança moderada não se sustenta e o critério 3 fica incompleto.",
+      "acao_sugerida_para_a_skill": "Citar data, amostra e definição de cada fornecedor; sem isso, rebaixar para baixa e usar só como pista de ordem."
+    },
+    {
+      "pergunta": "Há relato de praticante dev/OSS (não fornecedor) sobre qual formato funciona em LinkedIn, X, Threads e Bluesky para público técnico, para contrastar com os benchmarks da Buffer, Socialinsider, Ordinal e Flypost?",
+      "origem": "brief",
+      "prioridade": "media",
+      "pai": "Q24",
+      "porque": "O Brief lista 'Praticante dev/OSS' como perspectiva a cobrir; Q24 é 100% benchmark de terceiros e Q21–Q23 não trazem essa voz para formato visual. Sem ela, a skill não tem contraponto qualitativo aos números.",
+      "acao_sugerida_para_a_skill": "Buscar um ou dois relatos de dev/OSS ou estudo de caso e usá-los como contraponto, não como número; se não houver, declarar a ausência."
+    }
+  ],
+  "afirmacoes_frageis": [
+    {
+      "no": "Q21",
+      "afirmacao": "As listas PT (Wikipédia PT, Correria, humanizartextos) são traduções da lista inglesa, sem corpus PT-BR.",
+      "motivo": "Generaliza sobre listas e termos que Q21.1 classifica de três formas (tradução explícita, lista de blog sem método, sem fonte) e diz que a Wikipédia PT é de palavras em inglês, o que não é o mesmo que tradução; a frase pode virar 'toda lista PT é tradução'.",
+      "acao": "Substituir por tabela termo a termo com proveniência e variante; não atribuir corpus PT-BR a nenhuma lista."
+    },
+    {
+      "no": "Q21",
+      "afirmacao": "O 51% do Max Planck confere só em parte; a mudança em 18 meses foi estimada em +48% (delve), +35% (realm), +40% (meticulous) e +51% (adept).",
+      "motivo": "As quatro taxas são estimativas pontuais de modelo, sem IC nem teste, e a fatia não diz se são comparáveis; o '51%' pode continuar sendo lido como percentual de textos.",
+      "acao": "Expor como estimativa pontual, sem IC; corrigir o manual com essa qualificação e não transformar em percentual de corpus."
+    },
+    {
+      "no": "Q21.1",
+      "afirmacao": "A única medição em português é a do Sounday (120 textos de IA vs 720 páginas humanas).",
+      "motivo": "Fonte única, 120 textos de IA contra 720 páginas humanas e descrição truncada na fatia; além disso, a frase absoluta 'a única medição em português' pode ser lida como 'nenhum estudo em PT', embora Q22.1 cite um estudo com dados ES/PT-Br [S208] sobre outro aspecto (comprimento de frase). O escopo lexical precisa estar na própria frase.",
+      "acao": "Dizer 'única medição lexical localizada' e qualificar; ou remover 'única' e tratar como indício."
+    },
+    {
+      "no": "Q22.1",
+      "afirmacao": "Humanos variam mais o comprimento de frase; as frases dos LLMs se concentram em 10–30 tokens.",
+      "motivo": "Base de 2023, seis LLMs e notícias em inglês; a própria fatia registra que em ES/PT-Br a direção é oposta e que em LLMs maiores a diferença diminui. Não há CV típico dentro de textos nem limiar.",
+      "acao": "Declarar contexto, data e língua; não usar como regra nem como número no linter em PT-BR."
+    },
+    {
+      "no": "Q22.2",
+      "afirmacao": "GPT-4.1 tem 10,62 travessões por 1.000 palavras, GPT-5.4 1,43, Llama 0,00 e a linha de base humana 3,23 (faixa 0,33–17,12).",
+      "motivo": "Tudo vem de um único preprint (12 LLMs, ~240 mil palavras), sem peer review nem replicação, com autoria 'atribuída' pela HumanizeAI; a amostragem não é descrita.",
+      "acao": "Citar como preprint único; não criar limiar nem apresentar como consenso."
+    },
+    {
+      "no": "Q23",
+      "afirmacao": "Os três sinais atribuídos a Naaman não foram confirmados na origem.",
+      "motivo": "O nó está 'respondida'/moderada, mas a lista exata dos três sinais é a primeira lacuna residual e a entrevista ao The Verge não aparece lida na fatia; 'não confirmado' não é o mesmo que 'não existe'.",
+      "acao": "Rebaixar a confiança e escrever 'não localizado'; não atribuir nem negar a tríade."
+    },
+    {
+      "no": "Q23",
+      "afirmacao": "Leitores tomam menções a experiências pessoais e pronomes 'I' por prova de autoria humana.",
+      "motivo": "O estudo PNAS 2023 é em inglês; em PT-BR o sujeito é frequentemente nulo e o 'eu' explícito é marcado, então o sinal pode não transferir; a fatia não discute isso.",
+      "acao": "Marcar como hipótese de língua inglesa; não usar no linter PT-BR sem estudo local."
+    },
+    {
+      "no": "Q24",
+      "afirmacao": "Os números da Buffer conferem na fonte.",
+      "motivo": "O próprio nó registra que o artigo e a Central de Ajuda usam ÷ alcance e a página-resumo usa ÷ seguidores; o 52M do título não é confirmado, a agregação não é dita e não há IC. 'Conferem' significa apenas que a tabela foi reproduzida.",
+      "acao": "Escrever 'reproduzem a tabela' e anexar denominador, agregação e amostra; não tratar como validação independente."
+    },
+    {
+      "no": "Q24",
+      "afirmacao": "A skill deve comparar a ORDEM dos formatos e nunca misturar valores absolutos de estudos diferentes.",
+      "motivo": "Não há demonstração de que a ordem seja invariante a denominador e agregação (média vs mediana); com diferenças pequenas e sem IC, a ordem pode inverter. A regra resolve a comparação por decreto, não por evidência.",
+      "acao": "Comparar só dentro do mesmo estudo/denominador e não generalizar a ordem; mostrar a diferença e a incerteza."
+    },
+    {
+      "no": "Q24",
+      "afirmacao": "LinkedIn carrossel/PDF 21,77% › vídeo 7,35% › imagem 6,52% › link 3,81% › texto 3,18%.",
+      "motivo": "Dados observacionais de fornecedor, sem controle de criador, tema ou esforço e sem IC; a linguagem 'lidera'/'vence' sugere causa e a skill pode prometer resultado.",
+      "acao": "Usar linguagem de associação; nunca prometer aumento; sugerir A/B test e declarar os confundidores."
+    },
+    {
+      "no": "Q24",
+      "afirmacao": "No Bluesky a mediana é vídeo 5 › imagem 4 › link = texto 3 interações.",
+      "motivo": "São contagens absolutas por post/conta, não taxas; sem denominador, a ordem pode refletir alcance ou seguidores, não formato.",
+      "acao": "Apresentar em separado como medianas absolutas; não comparar com percentuais nem usá-las para recomendar formato."
+    }
+  ],
+  "inconsistencias": [
+    {
+      "entre": "Q21 e Q21.1",
+      "descricao": "Q21 afirma que as listas PT (Wikipédia PT, Correria, humanizartextos) são traduções da lista inglesa; Q21.1 mostra três categorias (traduções explícitas, termos de listas de blog sem método, termos sem fonte) e diz que a Wikipédia PT é de palavras em inglês. A generalização de Q21 não se sustenta termo a termo."
+    },
+    {
+      "entre": "Q23 (estado respondida) e a primeira lacuna residual de Q23",
+      "descricao": "A pergunta do nó é a lista exata dos três sinais; a primeira lacuna residual diz que essa lista não foi verificada e que 'não altera a resposta'. Se a lista é o objeto da pergunta, ela não pode ser residual sem tornar o 'respondida' enganoso."
+    },
+    {
+      "entre": "§0 critério 8 [x] e Q24",
+      "descricao": "O critério marca [x] 'Q24–Q28... sem afirmação central nao-verificavel', mas a primeira lacuna residual de Q24 é o denominador exato da tabela da Buffer — exatamente a pergunta central do nó ('como reconciliar os denominadores') — e o texto admite que artigo/ajuda e página-resumo usam denominadores diferentes. A lacuna é central, não residual; o [x] não se sustenta."
+    },
+    {
+      "entre": "Q24 (regra 'comparar a ORDEM') e os dados de 2024/2025 do próprio Q24",
+      "descricao": "A resposta recomenda comparar a ordem dos formatos, mas mostra que a ordem carrossel/PDF vs multi-imagem inverteu entre 2024 (6,10% vs 6,60%) e 2025 (7,00% vs 6,45%) no mesmo fornecedor. Se a ordem não é estável nem dentro de um fornecedor, 'comparar a ordem' não é uma reconciliação válida dos denominadores."
+    },
+    {
+      "entre": "Q24 (regra) e Q24 (dados do Bluesky)",
+      "descricao": "A resposta manda 'comparar a ORDEM' e 'nunca misturar valores absolutos de estudos diferentes', mas põe medianas absolutas de interação do Bluesky (5/4/3) ao lado de taxas percentuais da Buffer/Socialinsider sem dizer que não são comparáveis. A regra e o exemplo não se reconciliam."
+    }
+  ],
+  "veredito": "A fatia é cuidadosa ao datar e relativizar as fontes, mas não fecha o critério 7 (lista PT-BR/PT-PT), mantém como respondidas Q23 e Q24 apesar de suas primeiras lacunas residuais serem justamente a pergunta central (tríade de Naaman e denominador da Buffer) e apoia a recomendação de formato em benchmark observacional de fornecedor sem amostra, agregação ou teste causal."
+}

@@ -1,0 +1,213 @@
+{
+  "id": "L3",
+  "pergunta": "Quais são as regras completas (texto e data), o tamanho e a atividade de r/brdev, TabNews, comunidades (Discord/Telegram/WhatsApp), newsletters e eventos brasileiros, e como LinkedIn, X, Threads e Bluesky se comportam para devs no Brasil?",
+  "estado": "parcial",
+  "confianca": "moderada",
+  "resposta": "Parcialmente fechada com fontes primárias/arquivadas. r/brdev: o arquivo devolve as 8 regras publicadas, com texto integral e created_utc entre 2022 e 2024 (respeito, privacidade, divulgação de vagas, cursos/faculdade, computadores/celulares, política, notícias e humor) — nenhuma delas trata de autopromoção de produto; o sidebar do mesmo registro diz que conteúdo próprio 'é permitido, e até encorajado', com [OC] no título. A restrição documentada e datada é o comunicado de moderação de 28/04/2025 sobre a TAG Projetos: sem autopromoção de portfólio, produto próprio, landing page ou marketing; o projeto deve ser aberto a colaboração e não comercial; posts fora da regra são removidos sem aviso. O post de 09/09/2026 é um canal SAC para discutir remoções/regras, não um texto de regra — a atribuição da regra anti-autopromoção a essa data não se sustenta. Tamanho: 331.398 inscritos no registro do arquivo (data do snapshot não explícita; as regras do mesmo arquivo têm retrieved_on 24/01/2025), com 104.623 posts e 1.535.207 comentários acumulados até 23/11/2026. Atividade: 24 a 78 posts/dia nas contagens diárias do arquivo entre 19/11 e 02/12/2026, média 50,7 e mediana 53,5. TabNews: 45,5 posts/dia (100 posts em 52,3 h, de 01/12/2026 18:15Z a 03/12/2026 22:32Z), 80 autores distintos, 38% com 'Pitch' no título, mediana de 1 TabCoin, 82% sem nenhum comentário (76,3% entre os Pitch); o post mais votado da amostra critica a saturação de pitches (15 TabCoins, 28 comentários). Tamanho/audiência do TabNews não é publicado. Newsletters: a Filipe Deschamps declara 102.596 leitores ativos na página de inscrição; não há regra pública de submissão/patrocínio. Eventos: no TDC 2026 toda palestra é vinculada a uma trilha e avaliada pelo comitê técnico, e convidados e patrocinadores também precisam submeter pelo Call4Papers dentro do prazo; a janela do TDC Stage no Rec'n'Play vai de 11/05/2026 a 28/08/2026. Não fechado: texto vivo das regras do r/brdev e inscritos atuais (Reddit devolveu 403; instâncias Redlib 429/403/502; Wayback sem snapshot de about/rules e timeout na home), comunidades de Discord/Telegram/WhatsApp (regras em canais fixados, não indexáveis), demais newsletters e eventos BR, e o comportamento de LinkedIn/X/Threads/Bluesky para devs no Brasil (não pesquisado nesta rodada; a base anterior só tem alcance publicitário do DataReportal, sem recorte de programadores).",
+  "afirmacoes": [
+    {
+      "texto": "No snapshot do arquivo (retrieved_on 24/01/2025), o r/brdev tinha 8 regras publicadas, com texto integral e created_utc entre 2022 e 2024: respeito à comunidade, privacidade, divulgação de vagas, cursos/faculdade, computadores/celulares, política, notícias e humor. Nenhuma delas trata de autopromoção de produto.",
+      "fontes": ["F1"],
+      "citacao_literal": "Conteúdo humorístico deve ser postado no subreddit dedicado a esse fim, r/ProgrammerHumor.",
+      "central": true,
+      "tipo_dado": "arquivo-de-plataforma"
+    },
+    {
+      "texto": "O sidebar do r/brdev registrado no arquivo permite e encoraja promover o próprio conteúdo, pedindo apenas a marcação [OC] no título.",
+      "fontes": ["F2"],
+      "citacao_literal": "É permitido, e até encorajado, promover seu próprio conteúdo. Por cortesia, pede-se marcar conteúdo próprio com [OC] no título.",
+      "central": true,
+      "tipo_dado": "arquivo-de-plataforma"
+    },
+    {
+      "texto": "O comunicado de moderação de 28/04/2025 restringe a TAG Projetos: sem autopromoção de portfólio, produto próprio, landing page ou marketing pessoal/comercial; o projeto deve estar aberto a colaboração e não pode ser comercial; posts fora da regra são removidos sem aviso prévio.",
+      "fontes": ["F3"],
+      "citacao_literal": "A TAG Projetos não é para divulgar portfólios, produtos próprios, landing pages ou qualquer forma de marketing pessoal ou comercial.",
+      "central": true,
+      "tipo_dado": "forum-oficial"
+    },
+    {
+      "texto": "O post de 09/09/2026 é um espaço SAC para conversar sobre posts removidos, advertências, regras e moderação em geral; ele não enuncia a regra de autopromoção.",
+      "fontes": ["F4"],
+      "citacao_literal": "decidimos abrir esse espaço para conversar sobre posts removidos, advertências, regras e a moderação da comunidade em geral",
+      "central": true,
+      "tipo_dado": "forum-oficial"
+    },
+    {
+      "texto": "O r/brdev tinha 331.398 inscritos no registro do arquivo (data do snapshot não explícita; as regras do mesmo arquivo têm retrieved_on 24/01/2025) e acumulava 104.623 posts e 1.535.207 comentários até 23/11/2026.",
+      "fontes": ["F2"],
+      "citacao_literal": "\"subscribers\":331398",
+      "central": true,
+      "tipo_dado": "arquivo-de-plataforma"
+    },
+    {
+      "texto": "Nas contagens diárias do arquivo entre 19/11 e 02/12/2026, o r/brdev recebeu de 24 a 78 posts por dia, com média de 50,7 e mediana de 53,5 posts/dia.",
+      "fontes": ["F5"],
+      "citacao_literal": "{\"created_utc\":\"2026-12-02T23:00:00.000Z\",\"count\":\"58\"}",
+      "central": true,
+      "tipo_dado": "arquivo-de-plataforma"
+    },
+    {
+      "texto": "O TabNews publicou 100 posts em 52,3 horas (01/12/2026 18:15Z a 03/12/2026 22:32Z), o equivalente a 45,5 posts/dia, de 80 autores distintos.",
+      "fontes": ["F6"],
+      "citacao_literal": "\"created_at\":\"2026-12-01T18:15:45.735Z\"",
+      "central": true,
+      "tipo_dado": "dado-observacional"
+    },
+    {
+      "texto": "Na amostra de 100 posts do TabNews, 38 tinham 'Pitch' no título; a mediana foi de 1 TabCoin e 82% dos posts não tinham nenhum comentário (76,3% entre os Pitch).",
+      "fontes": ["F6"],
+      "citacao_literal": "\"title\":\"Pitch: Criei meu primeiro game de resgate com helicóptero! (Deixe seu feedback)\"",
+      "central": true,
+      "tipo_dado": "dado-observacional"
+    },
+    {
+      "texto": "O post mais votado da amostra (15 TabCoins, 28 comentários, 01/12/2026) argumenta que o TabNews está saturado de pitches com poucos votos e de conteúdo sem ponto de vista.",
+      "fontes": ["F7"],
+      "citacao_literal": "Não porque está cheio de pitches. Alguns até são interessantes. O que me impressiona mais é o fato de pitches interessantes terem uma baixa quantidade de votos.",
+      "central": false,
+      "tipo_dado": "opiniao"
+    },
+    {
+      "texto": "A Newsletter Filipe Deschamps declara 102.596 leitores ativos na página de inscrição (03/12/2026); a página não publica regra de submissão ou de patrocínio.",
+      "fontes": ["F8"],
+      "citacao_literal": "Junte-se à nossa turma de 102.596 leitores ativos",
+      "central": true,
+      "tipo_dado": "oficial-autodeclarado"
+    },
+    {
+      "texto": "No TDC 2026 toda palestra é vinculada a uma trilha e avaliada pelo comitê técnico da trilha.",
+      "fontes": ["F9"],
+      "citacao_literal": "Toda palestra está vinculada a uma trilha específica e será avaliada pelo comitê técnico da trilha",
+      "central": true,
+      "tipo_dado": "oficial"
+    },
+    {
+      "texto": "No TDC 2026 convidados e patrocinadores também precisam submeter propostas pelo Call4Papers dentro do prazo.",
+      "fontes": ["F9"],
+      "citacao_literal": "convidados e patrocinadores devem submeter suas propostas dentro do prazo do Call4Papers.",
+      "central": true,
+      "tipo_dado": "oficial"
+    },
+    {
+      "texto": "A janela de Call4Papers do TDC Stage no Rec'n'Play vai de 11/05/2026 a 28/08/2026.",
+      "fontes": ["F9"],
+      "citacao_literal": "TDC Stage no Rec'n'Play Início: 11/05/2026 Término: 28/08/2026",
+      "central": false,
+      "tipo_dado": "oficial"
+    }
+  ],
+  "fontes": [
+    {
+      "ref": "F1",
+      "url": "https://arctic-shift.photon-reddit.com/api/subreddits/rules?subreddits=brdev",
+      "titulo": "Regras do r/brdev no arquivo Arctic Shift (8 regras; retrieved_on 24/01/2025)",
+      "nivel": "B",
+      "tipo": "arquivo-de-plataforma",
+      "ano": 2025,
+      "lida": "integral",
+      "acesso": "2026-12-03"
+    },
+    {
+      "ref": "F2",
+      "url": "https://arctic-shift.photon-reddit.com/api/subreddits/search?subreddit=brdev",
+      "titulo": "Registro do r/brdev no arquivo Arctic Shift (331.398 inscritos, sidebar, _meta até 23/11/2026)",
+      "nivel": "B",
+      "tipo": "arquivo-de-plataforma",
+      "ano": 2026,
+      "lida": "integral",
+      "acesso": "2026-12-03"
+    },
+    {
+      "ref": "F3",
+      "url": "https://arctic-shift.photon-reddit.com/api/posts/ids?ids=1k9wap7",
+      "titulo": "[Moderação] Sobre o uso da TAG Projetos — r/brdev, 28/04/2025 (via arquivo Arctic Shift)",
+      "nivel": "B",
+      "tipo": "forum-oficial",
+      "ano": 2025,
+      "lida": "integral",
+      "acesso": "2026-12-03"
+    },
+    {
+      "ref": "F4",
+      "url": "https://arctic-shift.photon-reddit.com/api/posts/ids?ids=1wb66i6",
+      "titulo": "[Moderação] SAC do r/brdev — 09/09/2026 (via arquivo Arctic Shift)",
+      "nivel": "B",
+      "tipo": "forum-oficial",
+      "ano": 2026,
+      "lida": "integral",
+      "acesso": "2026-12-03"
+    },
+    {
+      "ref": "F5",
+      "url": "https://arctic-shift.photon-reddit.com/api/posts/search/aggregate?aggregate=created_utc&frequency=day&subreddit=brdev&after=2026-11-19",
+      "titulo": "Contagem diária de posts do r/brdev, 19/11 a 02/12/2026 (via arquivo Arctic Shift)",
+      "nivel": "B",
+      "tipo": "arquivo-de-plataforma",
+      "ano": 2026,
+      "lida": "integral",
+      "acesso": "2026-12-03"
+    },
+    {
+      "ref": "F6",
+      "url": "https://www.tabnews.com.br/api/v1/contents?strategy=new&per_page=100",
+      "titulo": "TabNews API — 100 publicações mais recentes (03/12/2026)",
+      "nivel": "A",
+      "tipo": "oficial-api",
+      "ano": 2026,
+      "lida": "integral",
+      "acesso": "2026-12-03"
+    },
+    {
+      "ref": "F7",
+      "url": "https://www.tabnews.com.br/api/v1/contents/josehypado/as-vezes-abro-o-tabnews-e-tenho-vontade-de-chorar",
+      "titulo": "As vezes abro o TabNews e tenho vontade de chorar — post de 01/12/2026",
+      "nivel": "D",
+      "tipo": "opiniao",
+      "ano": 2026,
+      "lida": "integral",
+      "acesso": "2026-12-03"
+    },
+    {
+      "ref": "F8",
+      "url": "https://filipedeschamps.com.br/newsletter",
+      "titulo": "Newsletter Filipe Deschamps — página de inscrição (102.596 leitores ativos)",
+      "nivel": "A",
+      "tipo": "oficial-autodeclarado",
+      "ano": 2026,
+      "lida": "trechos",
+      "acesso": "2026-12-03"
+    },
+    {
+      "ref": "F9",
+      "url": "https://thedevconf.com/call4papers",
+      "titulo": "#TheDevConf 2026 | Call4Papers",
+      "nivel": "A",
+      "tipo": "oficial",
+      "ano": 2026,
+      "lida": "trechos",
+      "acesso": "2026-12-03"
+    }
+  ],
+  "contradicoes": [
+    "A base (ch.r-brdev.self-promo-rule-q29c e Q29.3) atribui ao r/brdev uma regra de 2026-12-03 ('projetos só para discussão técnica; divulgar produto é proibido') e cita o post de 09/09/2026 como comunicado de regras. O post de 09/09/2026 é um SAC sem regra; as 8 regras arquivadas (retrieved_on 24/01/2025) não têm regra anti-autopromoção e o sidebar do arquivo permite/encoraja conteúdo próprio com [OC]. A única restrição datada e textual é a da TAG Projetos (28/04/2025), mais estreita que 'proibido divulgar produto'.",
+    "A base diz que as regras do r/brdev não foram lidas e que o tamanho é desconhecido; o arquivo permite ler as 8 regras e 331.398 inscritos, mas o snapshot das regras é de 24/01/2025 e a data dos inscritos não é explícita, então isso não prova o estado de dezembro/2026."
+  ],
+  "lacunas": [
+    "r/brdev: o texto vivo de /about/rules não foi lido — reddit.com devolveu 403 'Blocked', old.reddit 403, instâncias Redlib 429/403/502, e o Wayback não tem snapshot de about/rules (a home de 11/10/2026 deu timeout). O texto integral vem do snapshot do Arctic Shift com retrieved_on 24/01/2025; pode faltar regra criada depois.",
+    "r/brdev: contagem atual de inscritos não confirmada; 331.398 é o registro do arquivo, sem data explícita (o agregado de posts está atualizado até 23/11/2026).",
+    "TabNews: não há contagem pública de usuários/audiência — a API /status e /contents e o FAQ/Termos não expõem total; mediu-se atividade e votos, não tamanho de público.",
+    "Comunidades BR de Discord/Telegram/WhatsApp: as regras ficam em canais fixados e não são indexáveis; nenhuma fonte primária foi lida nesta rodada (a cobertura anterior é de canais específicos, Rocketseat e MCP Discord).",
+    "Newsletters: só a Filipe Deschamps tem número público (102.596, autodeclarado); Data Hackers (dado de 2023) e Hipsters.Builders seguem sem tamanho atual e sem regra pública de submissão/patrocínio.",
+    "Eventos: só o TDC 2026 teve regra de Call4Papers lida; Python Brasil, DevFest, meetups e eventos regionais não foram verificados.",
+    "LinkedIn, X, Threads e Bluesky para devs no Brasil: não pesquisados nesta rodada; a base anterior só tem alcance de anúncios (DataReportal), sem recorte de programadores."
+  ],
+  "novas_perguntas": [
+    "Qual é o texto vivo das regras do r/brdev em 2026 e existe regra anti-autopromoção além da restrição à TAG Projetos?",
+    "Qual o número atual de inscritos do r/brdev por uma rota que não a API bloqueada do Reddit?",
+    "O TabNews publica contagem de usuários em algum lugar ou só é possível medir atividade, votos e comentários?",
+    "Quais newsletters brasileiras de tecnologia têm regra pública de submissão/patrocínio e tamanho declarado?",
+    "Quais eventos brasileiros de 2027 têm Call4Papers com regra pública e prazos?"
+  ],
+  "fechada_por": "fontes"
+}

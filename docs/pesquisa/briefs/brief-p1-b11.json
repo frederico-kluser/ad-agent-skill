@@ -1,0 +1,204 @@
+{
+ "pass": 1,
+ "batch": 11,
+ "total": 17,
+ "sources": [
+  "linkedin-com-pulse-updates-linkedin-feed-focusing-authentic-relevant-tim-jurka-u",
+  "lobste-rs-about",
+  "news-linkedin-com-2026-how-linkedin-is-tackling-ai-slop",
+  "news-linkedin-com-2026-keeping-conversations-real-on-linkedin",
+  "news-ycombinator-com-formatdoc",
+  "news-ycombinator-com-item-id-22101381",
+  "news-ycombinator-com-item-id-23319901",
+  "news-ycombinator-com-item-id-24696145"
+ ],
+ "items": [
+  {
+   "id": "li.compliance.pods-automacao-12mar2026-q01a",
+   "claim": "No anúncio de 12/03/2026, Tim Jurka diz que o LinkedIn trabalha para tornar engagement pods ineficazes e frear a automação de comentários, inclusive software de terceiros e extensões de navegador, que 'não são permitidos' no LinkedIn.",
+   "value": "12/03/2026",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "linkedin-com-pulse-updates-linkedin-feed-focusing-authentic-relevant-tim-jurka-u",
+   "fonte_titulo": "Updates to The LinkedIn Feed Focusing on Authentic, Relevant Conversations",
+   "nivel": "A",
+   "url": "https://www.linkedin.com/pulse/updates-linkedin-feed-focusing-authentic-relevant-tim-jurka-umwnc"
+  },
+  {
+   "id": "li.slop.penalizacao-so-linkedin-q01a",
+   "claim": "Confirmado só para o LinkedIn: em 12/03/2026 Tim Jurka prometeu reduzir posts repetitivos e orientados a clique e filtrar engagement bait ('not a popularity contest'); a imprensa diz que há classificadores para posts de IA ou de baixa qualidade. Outras plataformas: fora do escopo.",
+   "value": "12/03/2026",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "linkedin-com-pulse-updates-linkedin-feed-focusing-authentic-relevant-tim-jurka-u",
+   "fonte_titulo": "Updates to The LinkedIn Feed Focusing on Authentic, Relevant Conversations",
+   "nivel": "A",
+   "url": "https://www.linkedin.com/pulse/updates-linkedin-feed-focusing-authentic-relevant-tim-jurka-umwnc"
+  },
+  {
+   "id": "ch.lobsters.ranking-user-activity",
+   "claim": "Lobsters: o ranking de histórias e comentários vem só da atividade dos usuários (votos iguais, sem prioridade ou penalidade por usuário ou domínio); moderadores não sobem nem descem histórias além de votar; há modificadores de hotness por tag, públicos.",
+   "value": "votos iguais; sem prioridade por usuário/domínio",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "lobste-rs-about",
+   "fonte_titulo": "About | Lobsters",
+   "nivel": "A",
+   "url": "https://lobste.rs/about"
+  },
+  {
+   "id": "ch.lobsters.invite-accountability",
+   "claim": "Lobsters: convites servem a controle de spam e ritmo de cadastro; não há limite de convites por usuário nem vetting oficial, e cada usuário responde por quem convida: contas banidas por spam ou sockpuppeting podem custar ao convidante o direito de convidar ou, raramente, o próprio banimento.",
+   "value": "por convite; convidante responde",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "lobste-rs-about",
+   "fonte_titulo": "About | Lobsters",
+   "nivel": "A",
+   "url": "https://lobste.rs/about"
+  },
+  {
+   "id": "li.slop.button-mechanics",
+   "claim": "Os flags do botão são sinais de treino de classificadores, não remoções automáticas (Jurka, 8/out/2026: o feedback treina os sistemas de detecção). Ao sinalizar, o post some para quem sinalizou (404 Media); o autor vê uma dica em Post analytics quando o conteúdo atinge um limiar de feedback.",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "news-linkedin-com-2026-how-linkedin-is-tackling-ai-slop",
+   "fonte_titulo": "How LinkedIn is Continuing to Tackle AI Slop (data do índice: 15/09/2026)",
+   "nivel": "A",
+   "url": "https://news.linkedin.com/2026/how-linkedin-is-tackling-ai-slop"
+  },
+  {
+   "id": "li.slop.button-1m-uses",
+   "claim": "Segundo a Pressroom do LinkedIn, mais de 1 milhão de membros usaram 'Seems like AI slop' nas primeiras DUAS semanas; SMT (8/out) e Gadget Review (24/ago) falam em 'menos de três semanas'/'cerca de três' desde 30/jul. Usar '>1 milhão em 2–3 semanas'; é feedback, não denúncia formal.",
+   "value": ">1 milhão em 2–3 semanas",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "news-linkedin-com-2026-how-linkedin-is-tackling-ai-slop",
+   "fonte_titulo": "How LinkedIn is Continuing to Tackle AI Slop (data do índice: 15/09/2026)",
+   "nivel": "A",
+   "url": "https://news.linkedin.com/2026/how-linkedin-is-tackling-ai-slop"
+  },
+  {
+   "id": "li.slop.views-minus-40",
+   "claim": "O LinkedIn afirma que seus esforços já reduziram em 40% as visualizações de conteúdo classificado por ele como AI slop; o número mede a distribuição do que já foi classificado, não o volume de IA publicado.",
+   "value": "-40% de visualizações",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "news-linkedin-com-2026-how-linkedin-is-tackling-ai-slop",
+   "fonte_titulo": "How LinkedIn is Continuing to Tackle AI Slop (data do índice: 15/09/2026)",
+   "nivel": "A",
+   "url": "https://news.linkedin.com/2026/how-linkedin-is-tackling-ai-slop"
+  },
+  {
+   "id": "li.slop.definition",
+   "claim": "Definição oficial do LinkedIn: AI slop é conteúdo de baixo esforço, provavelmente gerado por IA, que pode soar polido mas não tem ponto de vista claro, perspectiva própria ou substância; vai além do estilo e inclui conteúdo genérico, repetitivo, reciclado ou feito para 'gamar' a atenção.",
+   "value": "sem ponto de vista claro, perspectiva própria ou substância",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "news-linkedin-com-2026-how-linkedin-is-tackling-ai-slop",
+   "fonte_titulo": "How LinkedIn is Continuing to Tackle AI Slop (data do índice: 15/09/2026)",
+   "nivel": "A",
+   "url": "https://news.linkedin.com/2026/how-linkedin-is-tackling-ai-slop"
+  },
+  {
+   "id": "li.slop.detector-94",
+   "claim": "Em 20/mai/2026, Laura Lorenzetti disse que, em testes iniciais, o LinkedIn identificava 'conteúdo genérico' corretamente 94% das vezes; em 8/out/2026, Tim Jurka (VP de Engenharia) citou '94% de precisão' na detecção de AI slop em todos os posts distribuídos além da rede imediata. Autorrelato.",
+   "value": "94%",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "news-linkedin-com-2026-keeping-conversations-real-on-linkedin",
+   "fonte_titulo": "Keeping conversations real on LinkedIn (publicado originalmente por Laura Lorenzetti em 20/05/2026)",
+   "nivel": "A",
+   "url": "https://news.linkedin.com/2026/keeping-conversations-real-on-linkedin"
+  },
+  {
+   "id": "li.slop.policy-2026-05-20",
+   "claim": "Política anunciada em 20/mai/2026: conteúdo que parece gerado por IA e sem perspectiva clara tem menor chance de ser distribuído além da rede imediata; posts sinalizados não são removidos, apenas suprimidos das recomendações.",
+   "value": "menor distribuição além da rede imediata",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "news-linkedin-com-2026-keeping-conversations-real-on-linkedin",
+   "fonte_titulo": "Keeping conversations real on LinkedIn (publicado originalmente por Laura Lorenzetti em 20/05/2026)",
+   "nivel": "A",
+   "url": "https://news.linkedin.com/2026/keeping-conversations-real-on-linkedin"
+  },
+  {
+   "id": "li.policy.ai-assist-ok-voice",
+   "claim": "Orientação oficial do LinkedIn (20/mai/2026): 'It's ok to use AI to help you write, but your posts and comments need to represent your voice and your perspectives.' O risco está em conteúdo genérico e sem perspectiva, não em usar IA como apoio.",
+   "value": "IA como apoio ok; voz e perspectiva próprias",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "news-linkedin-com-2026-keeping-conversations-real-on-linkedin",
+   "fonte_titulo": "Keeping conversations real on LinkedIn (publicado originalmente por Laura Lorenzetti em 20/05/2026)",
+   "nivel": "A",
+   "url": "https://news.linkedin.com/2026/keeping-conversations-real-on-linkedin"
+  },
+  {
+   "id": "hn.format.urls-in-submission-text",
+   "claim": "Formatdoc oficial: “Urls become links, except in the text field of a submission.” Num Show HN/Ask HN com texto, o link principal deve ir no campo URL ou em um comentário, não no texto da submissão.",
+   "value": "link no campo URL ou em comentário",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "news-ycombinator-com-formatdoc",
+   "fonte_titulo": "Formatting Options",
+   "nivel": "A",
+   "url": "https://news.ycombinator.com/formatdoc"
+  },
+  {
+   "id": "hn.show.title-pattern-observed",
+   "claim": "Os títulos reais seguem ‘Nome – o que é/faz’ ancorado numa categoria conhecida (Firebase/Google Analytics alternative; whiteboard). O parêntese final é o domínio do link exibido pelo HN, não um ‘detalhe técnico’. Nenhum dos três tem exclamação, emoji ou superlativo.",
+   "value": "Plausible: 61 caracteres sem o domínio",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "news-ycombinator-com-item-id-22101381",
+   "fonte_titulo": "Excalidraw – a whiteboard tool that lets you sketch hand-drawn diagrams | Hacker News",
+   "nivel": "A",
+   "url": "https://news.ycombinator.com/item?id=22101381"
+  },
+  {
+   "id": "hn.show.excalidraw.show-hn-exists",
+   "claim": "Existe um Show HN do Excalidraw: item 22146973, «Show HN: Excalidraw – Sketch Hand-Drawn Like Diagrams» (vjeux, 25/01/2020; 30 pontos, 6 comentários). Os itens 22101381 (20/01/2020; 79 pts, 21 comentários) e 23525648 (15/06/2020; 241 pts, 54) saíram sem o prefixo 'Show HN'.",
+   "value": "22146973: Show HN, 30 pts / 6 comentários",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "news-ycombinator-com-item-id-22101381",
+   "fonte_titulo": "Excalidraw – a whiteboard tool that lets you sketch hand-drawn diagrams | Hacker News",
+   "nivel": "A",
+   "url": "https://news.ycombinator.com/item?id=22101381"
+  },
+  {
+   "id": "hn.show.excalidraw.upvote-ask-example",
+   "claim": "Na thread do Excalidraw de 20/01/2020 (item 22101381), um comentário admite ter pedido upvotes para a submissão inicial e se oferece a parar se for contra as regras — exemplo do que evitar.",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "news-ycombinator-com-item-id-22101381",
+   "fonte_titulo": "Excalidraw – a whiteboard tool that lets you sketch hand-drawn diagrams | Hacker News",
+   "nivel": "A",
+   "url": "https://news.ycombinator.com/item?id=22101381"
+  },
+  {
+   "id": "hn.show.supabase.founder-replies",
+   "claim": "Na thread de 27/05/2020, kiwicopple explicou a dor vivida (trocou do Firebase na empresa anterior por limites de escala), a decisão (Postgres, por ser escalável), a limitação (ainda sem paridade de recursos com o Firebase) e o preço (‘por ora gratuito’; contribuições bem-vindas).",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "news-ycombinator-com-item-id-23319901",
+   "fonte_titulo": "Supabase (YC S20) – An open source Firebase alternative | Hacker News",
+   "nivel": "A",
+   "url": "https://news.ycombinator.com/item?id=23319901"
+  },
+  {
+   "id": "hn.show.plausible.first-comment-and-license",
+   "claim": "No Show HN do Plausible (06/10/2020), o 1º comentário do autor abre com saudação (‘Hello HN!’), status (self-host disponível) e tração (mais de 5.000 sites) antes da stack (Elixir/Phoenix, PostgreSQL, ClickHouse). A licença virou pergunta; ele disse querer a licença mais permissiva possível.",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "news-ycombinator-com-item-id-24696145",
+   "fonte_titulo": "Show HN: Plausible – Self-Hosted Google Analytics alternative | Hacker News",
+   "nivel": "A",
+   "url": "https://news.ycombinator.com/item?id=24696145"
+  }
+ ]
+}

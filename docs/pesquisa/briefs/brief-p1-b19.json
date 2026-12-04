@@ -1,0 +1,272 @@
+{
+ "pass": 1,
+ "batch": 19,
+ "total": 18,
+ "sources": [
+  "cbs-dk-en-latest-ai-labels-reduce-social-media-engagement",
+  "danfking-github-io-blog-2026-04-23-show-hn-by-the-numbers",
+  "dicionario-priberam-org-celular",
+  "digitalseams-com-blog-image-descriptions-on-bluesky",
+  "en-wikipedia-org-wiki-wikipedia-signs-of-ai-writing",
+  "etsy-com-codeascraft-blameless-postmortems",
+  "flypost-io-learn-ai-generated-linkedin-posts-study",
+  "flypost-io-learn-linkedin-algorithm-study-data"
+ ],
+ "items": [
+  {
+   "id": "ai.label.cbs-design",
+   "claim": "Duas experiências online da CBS (quase 700 participantes; Seeger, Wessel e Lehrer, Electronic Markets) expuseram posts rotulados como humano, 'AI-enhanced' ou 'AI-generated', com conteúdo idêntico: só o rótulo mudou. Afeta a resposta emocional e a disposição de curtir/compartilhar/interagir.",
+   "value": "~700 participantes; 2 experiências",
+   "tipo": "estudo-controlado",
+   "confianca": "moderada",
+   "fonte": "cbs-dk-en-latest-ai-labels-reduce-social-media-engagement",
+   "fonte_titulo": "AI labels reduce social media engagement",
+   "nivel": "B",
+   "url": "https://www.cbs.dk/en/latest/ai-labels-reduce-social-media-engagement"
+  },
+  {
+   "id": "ai.cbs.momento-do-rotulo-q19a",
+   "claim": "Na CBS, rotular o conteúdo AI-enhanced só depois de o usuário vê-lo reduziu o efeito negativo em ~13 pp. Para conteúdo 100% gerado por IA, o momento do rótulo não fez diferença.",
+   "value": "~13 pp (AI-enhanced, rótulo posterior)",
+   "tipo": "estudo-controlado",
+   "confianca": "moderada",
+   "fonte": "cbs-dk-en-latest-ai-labels-reduce-social-media-engagement",
+   "fonte_titulo": "AI labels reduce social media engagement",
+   "nivel": "B",
+   "url": "https://www.cbs.dk/en/latest/ai-labels-reduce-social-media-engagement"
+  },
+  {
+   "id": "exp.hn.show-hn-volume-dilution",
+   "claim": "O volume de Show HN quase triplicou desde 2019 (28.000 posts em 2025; “Your post now competes with ~200 others per day”), diluindo a chance de qualquer limiar; a mediana ficou em 2 pontos mesmo com o volume mensal mais que dobrando em 24 meses.",
+   "value": "~200 Show HN por dia",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "danfking-github-io-blog-2026-04-23-show-hn-by-the-numbers",
+   "fonte_titulo": "Show HN by the Numbers: 188,000 Posts, 14 Years of Data, and What Actually Predicts GitHub Stars",
+   "nivel": "B",
+   "url": "https://danfking.github.io/blog/2026/04/23/show-hn-by-the-numbers"
+  },
+  {
+   "id": "exp.hn.github-share-all-show-hn-27pct",
+   "claim": "No dataset de Daniel King (API Algolia; todos os Show HN de 2012 a abril de 2026), 51.338 de 188.085 posts (27%) ligam a um repositório GitHub. O período é muito mais longo que o do 38,7% (52 semanas, base de 35,4%): a participação do GitHub entre os Show HN depende da janela.",
+   "value": "27% (51.338 de 188.085)",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "danfking-github-io-blog-2026-04-23-show-hn-by-the-numbers",
+   "fonte_titulo": "Show HN by the Numbers: 188,000 Posts, 14 Years of Data, and What Actually Predicts GitHub Stars",
+   "nivel": "B",
+   "url": "https://danfking.github.io/blog/2026/04/23/show-hn-by-the-numbers"
+  },
+  {
+   "id": "lex.pt.telemovel-celular-pt-pt",
+   "claim": "Priberam: 'celular' (Brasil) é o aparelho portátil cujo equivalente no português de Portugal é 'telemóvel'; a Wikipédia PT lembra que, em textos formais, as diferenças entre PT-BR e PT-PT são bem menores que no vernáculo.",
+   "value": {
+    "pt-pt": "telemóvel",
+    "pt-br": "celular"
+   },
+   "tipo": "estudo-observacional",
+   "confianca": "alta",
+   "fonte": "dicionario-priberam-org-celular",
+   "fonte_titulo": "Significado de celular - Dicionário Priberam da Língua Portuguesa",
+   "nivel": "B",
+   "url": "https://dicionario.priberam.org/celular"
+  },
+  {
+   "id": "alt.bluesky.adocao.independente",
+   "claim": "Medição independente (Digital Seams): de 2,8 milhões de posts com imagem do Firehose do Bluesky, coletados de 14 a 21/jul/2025, 19,9% tinham descrição — ou seja, ≈80% sem. No Twitter em 2019 eram 0,1% (Gleason et al.).",
+   "value": "19,9% com alt (≈80% sem)",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "digitalseams-com-blog-image-descriptions-on-bluesky",
+   "fonte_titulo": "Image descriptions on Bluesky — Digital Seams",
+   "nivel": "B",
+   "url": "https://digitalseams.com/blog/image-descriptions-on-bluesky"
+  },
+  {
+   "id": "lex.en.adjetivos-com-fonte",
+   "claim": "Têm fonte: robust, crucial, pivotal, vibrant, intricate, meticulous (Wikipédia EN, 2026) e seamless (softaworks). Crucial, pivotal, vibrant e intricate são de eras anteriores (GPT-4/GPT-4o) e não constam na lista da era GPT-5.",
+   "value": [
+    "robust",
+    "crucial",
+    "pivotal",
+    "vibrant",
+    "intricate",
+    "meticulous",
+    "seamless"
+   ],
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "en-wikipedia-org-wiki-wikipedia-signs-of-ai-writing",
+   "fonte_titulo": "Wikipedia:Signs of AI writing (advice page do WikiProject AI Cleanup; revisão com conteúdo de nov/2026)",
+   "nivel": "B",
+   "url": "https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing"
+  },
+  {
+   "id": "lex.en.foster-underscore-showcase",
+   "claim": "A Wikipédia EN (2026) lista fostering, underscore e showcasing na era GPT-4o (meados/2024–meados/2025); showcasing também consta na era GPT-5 (meados/2025–meados/2026), junto de highlighting, emphasizing e enhance.",
+   "value": [
+    "foster",
+    "underscore",
+    "showcase"
+   ],
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "en-wikipedia-org-wiki-wikipedia-signs-of-ai-writing",
+   "fonte_titulo": "Wikipedia:Signs of AI writing (advice page do WikiProject AI Cleanup; revisão com conteúdo de nov/2026)",
+   "nivel": "B",
+   "url": "https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing"
+  },
+  {
+   "id": "links.utm-chatgpt-openai",
+   "claim": "O ChatGPT pode acrescentar utm_source=openai ou utm_source=chatgpt.com a URLs usadas como fonte (Wikipedia EN, 03/12/2026). Analistas relatam que a FAQ de publishers da OpenAI (15/10/2026) diz que é automático. Apagar o parâmetro dos links antes de publicar.",
+   "value": "utm_source=chatgpt.com; utm_source=openai",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "en-wikipedia-org-wiki-wikipedia-signs-of-ai-writing",
+   "fonte_titulo": "Wikipedia:Signs of AI writing (advice page do WikiProject AI Cleanup; revisão com conteúdo de nov/2026)",
+   "nivel": "B",
+   "url": "https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing"
+  },
+  {
+   "id": "lex.en.era-gpt",
+   "claim": "A Wikipédia EN (2026) separa o léxico por era. GPT-4 (2023–meados/2024): Additionally, delve, tapestry, testament, landscape, intricate, meticulously…; GPT-4o (meados/2024–meados/2025): fostering, showcasing, highlighting…; GPT-5 (meados/2025–meados/2026): só emphasizing, enhance, highlighting, showcasing.",
+   "value": {
+    "gpt4_2023_meados2024": [
+     "Additionally",
+     "boasts",
+     "bolstered",
+     "crucial",
+     "delve",
+     "emphasizing",
+     "enduring",
+     "garner",
+     "intricate/intricacies",
+     "interplay",
+     "key",
+     "landscape",
+     "meticulously",
+     "pivotal",
+     "underscore",
+     "tapestry",
+     "testament",
+     "valuable",
+     "vibrant"
+    ],
+    "gpt4o_meados2024_meados2025": [
+     "align with",
+     "bolstered",
+     "crucial",
+     "emphasizing",
+     "enhance",
+     "enduring",
+     "fostering",
+     "highlighting",
+     "pivotal",
+     "showcasing",
+     "underscore",
+     "vibrant"
+    ],
+    "gpt5_meados2025_meados2026": [
+     "emphasizing",
+     "enhance",
+     "highlighting",
+     "showcasing"
+    ]
+   },
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "en-wikipedia-org-wiki-wikipedia-signs-of-ai-writing",
+   "fonte_titulo": "Wikipedia:Signs of AI writing (advice page do WikiProject AI Cleanup; revisão com conteúdo de nov/2026)",
+   "nivel": "B",
+   "url": "https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing"
+  },
+  {
+   "id": "bp.postmortem.blameless-what-how-nonspecific-respondent",
+   "claim": "PagerDuty recomenda perguntar ‘o quê’ e ‘como’ em vez de ‘quem’ ou ‘por quê’ e abstrair a ação humana para um ‘respondente inespecífico’ (qualquer um poderia ter cometido o mesmo erro).",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "etsy-com-codeascraft-blameless-postmortems",
+   "fonte_titulo": "Blameless PostMortems and a Just Culture (Etsy Engineering)",
+   "nivel": "B",
+   "url": "https://www.etsy.com/codeascraft/blameless-postmortems"
+  },
+  {
+   "id": "ai.flypost-no-claim-linkedin-penalises",
+   "claim": "A Flypost não afirma que o LinkedIn detecta e pune texto de IA: diz que não vê dentro do algoritmo, mas que posts de IA se saem claramente pior em reações. É associação intra-criador, não um mecanismo de punição comprovado.",
+   "value": "",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "flypost-io-learn-ai-generated-linkedin-posts-study",
+   "fonte_titulo": "Does LinkedIn Penalise AI-Generated Posts? A 2026 Study of 2,016 Posts",
+   "nivel": "B",
+   "url": "https://www.flypost.io/learn/ai-generated-linkedin-posts-study"
+  },
+  {
+   "id": "li.hashtags.flypost-faixas-reacoes",
+   "claim": "Estudo intra-criador da Flypost (2026), efeito nas reações típicas do próprio criador: 1–2 hashtags = 1,00× (0%; 907 criadores); 3–5 = 0,92× (−8%; 971); 6+ = 0,94× (−6%; 699). Cerca de um terço dos posts ainda usa hashtags.",
+   "value": "1–2: 1,00× | 3–5: 0,92× | 6+: 0,94×",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "flypost-io-learn-linkedin-algorithm-study-data",
+   "fonte_titulo": "How Does the LinkedIn Algorithm Work in 2026? 116,000+ Posts (resultado datado 17/10/2026)",
+   "nivel": "B",
+   "url": "https://www.flypost.io/learn/linkedin-algorithm-study-data"
+  },
+  {
+   "id": "li.cta.comment-keyword-minus24",
+   "claim": "'Comente PALAVRA': antes de jul/2026 rendia ≈+13% em reações; desde julho, ≈−24% vs os outros posts do mesmo criador (120 criadores; só 36% de quem ainda usa se beneficia). MagicPost: ≈metade das impressões da média do autor (−52%; 684 mil posts) desde a semana de 27/jul/2026.",
+   "value": "+13% → −24% (120 criadores; 36%)",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "flypost-io-learn-linkedin-algorithm-study-data",
+   "fonte_titulo": "How Does the LinkedIn Algorithm Work in 2026? 116,000+ Posts (resultado datado 17/10/2026)",
+   "nivel": "B",
+   "url": "https://www.flypost.io/learn/linkedin-algorithm-study-data"
+  },
+  {
+   "id": "li.style.flypost-concrete-detail-15pct",
+   "claim": "Flypost (out/2026): incluir ao menos um detalhe concreto (número real, empresa ou ferramenta nomeada, exemplo específico) rendeu +15% de reações vs os outros posts do mesmo criador (1.000 criadores; 62% se beneficiaram).",
+   "value": "+15% (1.000 criadores; 62%)",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "flypost-io-learn-linkedin-algorithm-study-data",
+   "fonte_titulo": "How Does the LinkedIn Algorithm Work in 2026? 116,000+ Posts (resultado datado 17/10/2026)",
+   "nivel": "B",
+   "url": "https://www.flypost.io/learn/linkedin-algorithm-study-data"
+  },
+  {
+   "id": "fmt.linkedin.flypost-image-35",
+   "claim": "Flypost (LinkedIn): posts com imagem renderam 35% mais reações que os posts só de texto do próprio criador; funcionou para 73% dos 1.047 criadores testáveis, em todas as regiões e tamanhos de audiência.",
+   "value": "+35% (73% de 1.047 criadores)",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "flypost-io-learn-linkedin-algorithm-study-data",
+   "fonte_titulo": "How Does the LinkedIn Algorithm Work in 2026? 116,000+ Posts (resultado datado 17/10/2026)",
+   "nivel": "B",
+   "url": "https://www.flypost.io/learn/linkedin-algorithm-study-data"
+  },
+  {
+   "id": "li.hashtags.obsoleta-bloco-generico",
+   "claim": "'Obsoleta e contraproducente' é síntese: no LinkedIn, 3+ hashtags custam 6–8% das reações (Flypost, 2026) e 6 caem na pior faixa; 1–2 não mudam nada. 'Bloco genérico = texto automatizado' é opinião sem estudo lido. Sprout e Hootsuite ainda recomendam 3–5, sem dados (mai/2026).",
+   "value": "3+ = −6% a −8% das reações",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "flypost-io-learn-linkedin-algorithm-study-data",
+   "fonte_titulo": "How Does the LinkedIn Algorithm Work in 2026? 116,000+ Posts (resultado datado 17/10/2026)",
+   "nivel": "B",
+   "url": "https://www.flypost.io/learn/linkedin-algorithm-study-data"
+  },
+  {
+   "id": "hook.flypost-opening-question-and-you",
+   "claim": "Flypost (out/2026), reações vs os outros posts do mesmo criador: abrir com pergunta −17% (685 criadores; 31% se beneficiaram), a pior das táticas testadas com >400 criadores; aberturas centradas em 'você/seu' (\"Você precisa parar de...\") −10% (1.382; 35%).",
+   "value": "pergunta na abertura −17%; 'você' −10%",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "flypost-io-learn-linkedin-algorithm-study-data",
+   "fonte_titulo": "How Does the LinkedIn Algorithm Work in 2026? 116,000+ Posts (resultado datado 17/10/2026)",
+   "nivel": "B",
+   "url": "https://www.flypost.io/learn/linkedin-algorithm-study-data"
+  }
+ ]
+}

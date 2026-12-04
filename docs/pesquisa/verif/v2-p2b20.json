@@ -1,0 +1,105 @@
+{
+  "verificador": "V2-P2B20",
+  "pass": 2,
+  "batch": 20,
+  "registros": [
+    {
+      "id": "fmt.dash.alternatives-blader-8",
+      "veredito": "confirmada",
+      "evidencia": "| 8 | **Dashes as the universal connector** (*weak alone*) | ... | Use periods, commas, colons, or parentheses; match a sample that uses dashes",
+      "metodo": "web_fetch",
+      "url_lida": "https://raw.githubusercontent.com/blader/humanizer/main/README.md",
+      "nota": "Número e 'weak alone' conferem. Parte Wikipedia (API action=parse&section=70, Wikipedia:Signs of AI writing): 'uses them in places where humans are more likely to use commas, parentheses, colons, or (misused) hyphens (-) and en dashes'. Ressalva: a página hoje arquiva o travessão em 'Historical indicators (2022–September 2026)' e diz que commas/periods já passaram a ser sinal de IA."
+    },
+    {
+      "id": "fmt.curly-quotes.weak-alone",
+      "veredito": "confirmada",
+      "evidencia": "| 21 | **Curly quotation marks** (*weak alone*) | said “the project” | said \"the project\" |",
+      "metodo": "web_fetch",
+      "url_lida": "https://raw.githubusercontent.com/blader/humanizer/main/README.md",
+      "nota": "Wikipedia §Style (API action=parse&section=24) confirma o marcador: 'Using curly quotation marks (“”) and apostrophes (’) instead of straight ones.'"
+    },
+    {
+      "id": "fmt.blader.policy-weak-alone",
+      "veredito": "parcial",
+      "evidencia": "It edits any of the first five on one sighting, and acts on a pattern marked *weak alone* only when other tells appear in the same passage",
+      "valor_correto": "weak alone são 5 padrões: #8 travessão, #9 qualificadores empilhados, #10 hifens, #11 voz passiva/sujeito ausente e #21 aspas curvas",
+      "metodo": "web_fetch",
+      "url_lida": "https://raw.githubusercontent.com/blader/humanizer/main/README.md",
+      "nota": "Numeração 'do mais forte ao mais fraco', edição de qualquer um dos 5 primeiros numa só ocorrência e a razão ('because a careful writer may use any one of them on purpose') conferem. A lista do campo 'value' omite o padrão #11 'Passive voice and missing subjects (weak alone)'."
+    },
+    {
+      "id": "fmt.chatbot-residue.great-question",
+      "veredito": "confirmada",
+      "evidencia": "| 22 | **Chatbot residue** | \"Great question! ... I hope this helps!\" | Remove the wrapper and keep the content |",
+      "metodo": "web_fetch",
+      "url_lida": "https://raw.githubusercontent.com/blader/humanizer/main/README.md",
+      "nota": "Item #22, sob 'E. Leftovers from the chat and the draft'; número, exemplo e instrução conferem."
+    },
+    {
+      "id": "tool.agg",
+      "veredito": "confirmada",
+      "evidencia": "It uses Kornel Lesiński's excellent gifski library to produce optimized, high quality GIF output with accurate frame timing.",
+      "metodo": "web_fetch",
+      "url_lida": "https://raw.githubusercontent.com/asciinema/agg/main/README.md",
+      "nota": "README: 'input from local files, stdin, or HTTP(S) URLs'; saída só GIF, sem MP4/WebM; uso com dois posicionais (ex.: docker run ... agg demo.cast demo.gif). Release mais recente: tag_name v1.9.0, published_at 2026-05-29T18:13:31Z (https://api.github.com/repos/asciinema/agg/releases/latest)."
+    },
+    {
+      "id": "ai.humanizer.stars",
+      "veredito": "parcial",
+      "evidencia": "\"stargazers_count\": 76709, \"pushed_at\": \"2026-11-19T18:53:14Z\", \"license\": {\"key\": \"mit\", \"spdx_id\": \"MIT\"}",
+      "valor_correto": "76.709 estrelas na leitura de 03/12/2026 (~23:22 UTC); 76.666 não confere",
+      "metodo": "web_fetch",
+      "url_lida": "https://api.github.com/repos/blader/humanizer",
+      "nota": "Licença MIT e último push em 19/11/2026 conferem. A contagem é volátil (o próprio claim diz que cresce rápido); o valor exato do claim não é reproduzível hoje."
+    },
+    {
+      "id": "priv.exif.exiftool-not-guaranteed",
+      "veredito": "confirmada",
+      "evidencia": "ExifTool is not guaranteed to remove metadata completely from a file when attempting to delete all metadata.",
+      "metodo": "urllib",
+      "url_lida": "https://exiftool.org",
+      "nota": "O mesmo parágrafo segue: 'For JPEG images, all APP segments (except Adobe APP14, which is not removed by default) and trailers are removed which effectively removes all metadata, but for other formats the results are less complete: ... TIFF - some EXIF may remain in IFD0 ... PNG - Only XMP, EXIF, ICC_Profile ... PDF - The original metadata is never actually removed.' Confere com o claim, inclusive a ressalva para os demais formatos."
+    },
+    {
+      "id": "tool.excalidraw",
+      "veredito": "confirmada",
+      "evidencia": "您的绘图已保存在您的浏览器存储中。浏览器存储可能会被无意清除。将您的工作定期保存到一个文件，以避免丢失。",
+      "metodo": "web_fetch",
+      "url_lida": "https://excalidraw.com",
+      "nota": "Texto servido por excalidraw.com (localizado): 'Seus desenhos são salvos no armazenamento do navegador. O armazenamento do navegador pode ser limpo sem querer. Salve seu trabalho em um arquivo regularmente para evitar perdas.' MIT/criptografia/colaboração conferidos no README do projeto: 'An open source virtual whiteboard with a hand-drawn style, collaborative and end-to-end encrypted' e 'Free and open source: MIT licensed.'"
+    },
+    {
+      "id": "cmp.gdpr.art7-consentimento",
+      "veredito": "confirmada",
+      "evidencia": "Where processing is based on consent, the controller shall be able to demonstrate that the data subject has consented to processing of his or her personal data.",
+      "metodo": "urllib",
+      "url_lida": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679",
+      "nota": "Art. 7(2): pedido 'clearly distinguishable ... intelligible and easily accessible form, using clear and plain language'; 7(3): 'It shall be as easy to withdraw as to give consent'; 7(4): serviço condicionado a dados não necessários pesa no 'freely given'. Todos os quatro parágrafos conferem."
+    },
+    {
+      "id": "cmp.gdpr.art6-base-legal",
+      "veredito": "confirmada",
+      "evidencia": "Point (f) of the first subparagraph shall not apply to processing carried out by public authorities in the performance of their tasks.",
+      "metodo": "urllib",
+      "url_lida": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679",
+      "nota": "Art. 6(1): 'lawful only if and to the extent that at least one of the following applies: (a) ... (f)'; (f) traz 'except where such interests are overridden by the interests or fundamental rights and freedoms of the data subject'. Lista (a)-(f) e a exclusão de autoridades públicas conferem."
+    },
+    {
+      "id": "paid.ethicalads.examples-q4-2026-q31b",
+      "veredito": "confirmada",
+      "evidencia": "AI / ML Campaign $ 4,500 833k impressions Geo targeting North America, W. Europe, Australia, New Zealand Topic targeting AI / ML Rate $5.40 CPM (10% discount for $3k+) Est. ~1,000 clickthroughs",
+      "metodo": "urllib",
+      "url_lida": "https://www.ethicalads.io/advertisers/pricing",
+      "nota": "Página 'Pricing for Q4 2026'. O outro exemplo confere literalmente: 'English Speaking Campaign $ 1,500 285k impressions Geo targeting US, UK, Canada, Ireland, Australia, New Zealand Topic targeting All developers Rate $5.25 CPM Est. ~340 clickthroughs'."
+    },
+    {
+      "id": "cmp.ftc.endorsement-guides-16cfr255",
+      "veredito": "confirmada",
+      "evidencia": "such connection must be disclosed clearly and conspicuously. Material connections can include a business, family, or personal relationship.",
+      "metodo": "urllib",
+      "url_lida": "https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-16?part=255",
+      "nota": "A página /current/.../part-255 é shell JS; usei o renderer oficial da mesma fonte eCFR. 'Source: 88 FR 48102, July 26, 2023' (revisão de 2023); §255.0(a): 'the Guides address the application of section 5 of the FTC Act, 15 U.S.C. 45'; §255.0(f) define: '\"clear and conspicuous\" means that a disclosure is difficult to miss (i.e., easily noticeable) and easily understandable by ordinary consumers'; §255.5(a) cita 'monetary payment or the provision of free or discounted products'."
+    }
+  ]
+}

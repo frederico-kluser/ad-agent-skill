@@ -1,0 +1,213 @@
+{
+ "pass": 3,
+ "batch": 23,
+ "total": 18,
+ "sources": [
+  "ai-google-dev-gemini-api-docs-image-generation",
+  "blog-cloudflare-com-18-november-2025-outage",
+  "ecfr-gov-current-title-16-chapter-i-subchapter-b-part-255",
+  "github-com-rustdevbr-vagas",
+  "help-x-com-en-using-x-how-to-use-hashtags",
+  "news-ycombinator-com-item-id-24696145"
+ ],
+ "items": [
+  {
+   "id": "img.prompt.negative-space-background",
+   "claim": "A doc do Gemini recomenda o template de composição minimalista com espaço negativo para criar fundos (sites, apresentações, material de marketing) onde o texto será sobreposto: assunto num canto do quadro e proporção declarada no prompt.",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "ai-google-dev-gemini-api-docs-image-generation",
+   "fonte_titulo": "Nano Banana image generation",
+   "nivel": "A",
+   "url": "https://ai.google.dev/gemini-api/docs/image-generation"
+  },
+  {
+   "id": "img.prompt.gemini-template",
+   "claim": "Doc do Gemini: 'Create a [image type] for [brand/concept] with the text “[text to render]” in a [font style]. The design should be [style description], with a [color scheme].' Descrever a fonte de modo descritivo. Google Cloud: 'text-first hack', fechar o texto na conversa antes de pedir a imagem.",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "ai-google-dev-gemini-api-docs-image-generation",
+   "fonte_titulo": "Nano Banana image generation",
+   "nivel": "A",
+   "url": "https://ai.google.dev/gemini-api/docs/image-generation"
+  },
+  {
+   "id": "cmp.provenance.generated-images",
+   "claim": "Segundo a OpenAI, imagens do ChatGPT ou da API trazem Content Credentials (C2PA) e marca d'água SynthID; o C2PA se perde com screenshot ou conversão, enquanto a marca d'água resiste a edições leves, recorte e screenshots (não a recorte pesado ou compressão). Segundo o Google, toda imagem do Gemini leva SynthID.",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "ai-google-dev-gemini-api-docs-image-generation",
+   "fonte_titulo": "Nano Banana image generation",
+   "nivel": "A",
+   "url": "https://ai.google.dev/gemini-api/docs/image-generation"
+  },
+  {
+   "id": "cmp.ftc.endorsement-guides-16cfr255",
+   "claim": "FTC Endorsement Guides (16 CFR Part 255, revisados em 2023): quando há conexão material entre endossante e vendedor — pagamento, produto grátis, relação comercial, familiar ou pessoal — ela deve ser divulgada de forma clara e conspícua; “clara e conspícua” é definida em §255.0(f). Os guias interpretam o §5 do FTC Act.",
+   "value": "divulgar conexão material, clara e conspicuamente",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "ecfr-gov-current-title-16-chapter-i-subchapter-b-part-255",
+   "fonte_titulo": "16 CFR Part 255 — Guides Concerning Use of Endorsements and Testimonials in Advertising (eCFR)",
+   "nivel": "A",
+   "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-B/part-255"
+  },
+  {
+   "id": "ch.rustdevbr.vagas-issues-q29c",
+   "claim": "RustDevBr/vagas, no GitHub: espaço para divulgar vagas de desenvolvedores Rust por issue, com título de cidade entre colchetes, vaga e empresa. Vaga sem o nome da empresa contratante não é aceita; issue sem manutenção por mais de 30 dias é fechada automaticamente.",
+   "value": "autopromoção: só vagas (regra para produto/projeto não consta); pré-requisito: nome da empresa; risco: issue fechada em 30 dias sem manutenção; público: não medido",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "github-com-rustdevbr-vagas",
+   "fonte_titulo": "rustdevbr/vagas: Espaço para divulgação de vagas para desenvolvedores Rust",
+   "nivel": "A",
+   "url": "https://github.com/rustdevbr/vagas"
+  },
+  {
+   "id": "ch.l041.channel-culture-adaptation-q29c",
+   "claim": "Confirmado: cada canal BR impõe formato e regra próprios. O r/brdev proíbe divulgar, lançar ou promover produto (mesmo gratuito ou open source); o RustDevBr pede issue com cidade, vaga e empresa; o TDC avalia palestras por trilha, via Call4Papers, com comitê técnico.",
+   "value": "adaptação por canal: confirmada; quantidade 'seis': não verificada",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "github-com-rustdevbr-vagas",
+   "fonte_titulo": "rustdevbr/vagas: Espaço para divulgação de vagas para desenvolvedores Rust",
+   "nivel": "A",
+   "url": "https://github.com/rustdevbr/vagas"
+  },
+  {
+   "id": "bp.postmortem.measurement-5xx-baseline",
+   "claim": "O post mede o incidente pelo volume de erros HTTP 5xx (o volume anterior a 11:20 é a linha de base esperada, contra o pico) e por horários de recuperação (14:30, 17:06). Latência aparece só qualitativamente (‘elevated latency’ no dashboard); não há CPU nem custo nos trechos lidos.",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "blog-cloudflare-com-18-november-2025-outage",
+   "fonte_titulo": "Cloudflare outage on November 18, 2025",
+   "nivel": "A",
+   "url": "https://blog.cloudflare.com/18-november-2025-outage"
+  },
+  {
+   "id": "bp.postmortem.duration-two-definitions",
+   "claim": "A Cloudflare (19/12/2025) resume a queda de 18/11 como ‘approximately two hours and ten minutes’ de falhas na entrega de tráfego; o post-mortem marca o início por volta de 11:20, tráfego core ‘largamente normal’ às 14:30 (≈3 h 10) e todos os sistemas normais às 17:06 (≈5 h 46).",
+   "value": "≈2 h 10 min (post de 19/12/2025) vs. 14:30 e 17:06 (post-mortem)",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "blog-cloudflare-com-18-november-2025-outage",
+   "fonte_titulo": "Cloudflare outage on November 18, 2025",
+   "nivel": "A",
+   "url": "https://blog.cloudflare.com/18-november-2025-outage"
+  },
+  {
+   "id": "bp.postmortem.cloudflare.published-same-day",
+   "claim": "As falhas começaram por volta de 11:20 de 18/11/2025 e o post-mortem e a sua submissão ao HN são datados de 18/11/2025: publicado no mesmo dia (<24 h), confirmado ao nível de data. A hora exata de publicação não consta nas fontes lidas.",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "blog-cloudflare-com-18-november-2025-outage",
+   "fonte_titulo": "Cloudflare outage on November 18, 2025",
+   "nivel": "A",
+   "url": "https://blog.cloudflare.com/18-november-2025-outage"
+  },
+  {
+   "id": "bp.postmortem.cloudflare.tone-apology-systems",
+   "claim": "O post pede desculpas de forma direta (‘We know we let you down today’) e foca nos sistemas e processos que falharam (‘what systems and processes failed’), sem apontar indivíduos nos trechos lidos.",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "blog-cloudflare-com-18-november-2025-outage",
+   "fonte_titulo": "Cloudflare outage on November 18, 2025",
+   "nivel": "A",
+   "url": "https://blog.cloudflare.com/18-november-2025-outage"
+  },
+  {
+   "id": "bp.postmortem.proof-real-error-message",
+   "claim": "A prova técnica do post da Cloudflare inclui a mensagem de erro real do proxy (‘thread fl2_worker_thread panicked: called Result::unwrap() on an Err value’) e o trecho de código Rust do FL2 que checava o limite de features (arquivo com mais de 200 features).",
+   "value": "thread fl2_worker_thread panicked: called Result::unwrap() on an Err value",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "blog-cloudflare-com-18-november-2025-outage",
+   "fonte_titulo": "Cloudflare outage on November 18, 2025",
+   "nivel": "A",
+   "url": "https://blog.cloudflare.com/18-november-2025-outage"
+  },
+  {
+   "id": "bp.postmortem.fix-operational-no-diff",
+   "claim": "A correção foi operacional: parar a geração e a propagação do arquivo ruim, inserir manualmente um arquivo bom conhecido na fila de distribuição e forçar o reinício do proxy principal. A prova é a mensagem de pânico, o trecho de código que falhou e o gráfico de erros 5xx, não um diff.",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "blog-cloudflare-com-18-november-2025-outage",
+   "fonte_titulo": "Cloudflare outage on November 18, 2025",
+   "nivel": "A",
+   "url": "https://blog.cloudflare.com/18-november-2025-outage"
+  },
+  {
+   "id": "bp.postmortem.safeguards-cloudflare-four",
+   "claim": "O post lista 4 salvaguardas: endurecer a ingestão de arquivos de configuração gerados pela própria Cloudflare como se fossem entrada de usuário; mais kill switches globais; eliminar a possibilidade de core dumps ou relatórios de erro sobrecarregarem recursos; revisar os modos de falha em todos os módulos do proxy.",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "blog-cloudflare-com-18-november-2025-outage",
+   "fonte_titulo": "Cloudflare outage on November 18, 2025",
+   "nivel": "A",
+   "url": "https://blog.cloudflare.com/18-november-2025-outage"
+  },
+  {
+   "id": "bp.postmortem.wrong-hypothesis-ddos-status-page",
+   "claim": "A Cloudflare admite que ‘initially wrongly suspected’ um ataque DDoS em hiperescala. O que quase enganou: a status page caiu por coincidência e parte da equipe passou a crer que um atacante visava sistemas e status page; a oscilação entre arquivo bom e ruim (gerado a cada cinco minutos) confundiu o diagnóstico.",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "blog-cloudflare-com-18-november-2025-outage",
+   "fonte_titulo": "Cloudflare outage on November 18, 2025",
+   "nivel": "A",
+   "url": "https://blog.cloudflare.com/18-november-2025-outage"
+  },
+  {
+   "id": "bp.postmortem.cloudflare.trigger-no-euphemism",
+   "claim": "O post-mortem oficial da Cloudflare sobre a queda de 18/11/2025 atribui o gatilho a uma mudança de permissões num sistema de banco de dados, que fez o banco gerar múltiplas entradas num ‘feature file’ do Bot Management; o arquivo dobrou de tamanho.",
+   "value": "mudança de permissões no banco → ‘feature file’ do Bot Management dobrou de tamanho",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "blog-cloudflare-com-18-november-2025-outage",
+   "fonte_titulo": "Cloudflare outage on November 18, 2025",
+   "nivel": "A",
+   "url": "https://blog.cloudflare.com/18-november-2025-outage"
+  },
+  {
+   "id": "bp.postmortem.cloudflare.mechanism-and-no-attack",
+   "claim": "O arquivo dobrado foi propagado a todas as máquinas da rede e passou de um limite de tamanho do software de roteamento, que falhou. O post afirma que a falha não foi causada, direta ou indiretamente, por ciberataque ou atividade maliciosa de qualquer tipo.",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "blog-cloudflare-com-18-november-2025-outage",
+   "fonte_titulo": "Cloudflare outage on November 18, 2025",
+   "nivel": "A",
+   "url": "https://blog.cloudflare.com/18-november-2025-outage"
+  },
+  {
+   "id": "hn.show.plausible.first-comment-and-license",
+   "claim": "No Show HN do Plausible (06/10/2020), o 1º comentário do autor abre com saudação (‘Hello HN!’), status (self-host disponível) e tração (mais de 5.000 sites) antes da stack (Elixir/Phoenix, PostgreSQL, ClickHouse). A licença virou pergunta; ele disse querer a licença mais permissiva possível.",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "news-ycombinator-com-item-id-24696145",
+   "fonte_titulo": "Show HN: Plausible – Self-Hosted Google Analytics alternative | Hacker News",
+   "nivel": "A",
+   "url": "https://news.ycombinator.com/item?id=24696145"
+  },
+  {
+   "id": "x.hashtags.still-searchable",
+   "claim": "Para o X, a Central de Ajuda ainda diz que, numa conta pública, quem pesquisar a hashtag pode achar o post; hashtags seguem como funcionalidade padrão. Threads e Bluesky ficam fora do escopo de Q4.",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "help-x-com-en-using-x-how-to-use-hashtags",
+   "fonte_titulo": "How to use hashtags | X Help Center",
+   "nivel": "A",
+   "url": "https://help.x.com/en/using-x/how-to-use-hashtags"
+  }
+ ]
+}

@@ -1,0 +1,126 @@
+{
+ "id": "L1",
+ "pergunta": "Qual é o texto exato, datado e com escopo da regra do Hacker News sobre conteúdo gerado ou editado por IA, título sem hipérbole e uso 'principalmente promocional' — e ela vale só para comentários ou também para submissões/Show HN?",
+ "estado": "respondida",
+ "confianca": "alta",
+ "resposta": "Fechada por dados existentes e reconfirmada na fonte primária em 2026-12-03 (newsguidelines.html HTTP 200, lida na íntegra; a página não exibe data de publicação/versão, então 'datado' = data de acesso). Texto exato: (1) In Submissions — \"Please don't put generated text in HN posts. Write your text yourself—HN is for sharing between humans. For the same reason, please don't automate posting.\"; (2) In Comments — \"Don't post generated text or AI-edited text. HN is for conversation between humans.\"; (3) título (In Submissions) — \"Please don't do things to make titles stand out, like using uppercase or exclamation points, or saying how great an article is.\" e \"Otherwise please use the original title, unless it is misleading or linkbait; don't editorialize.\" (a página não usa a palavra 'hipérbole'); (4) promoção (In Submissions) — \"Please don't use HN primarily for promotion. It's ok to post your own stuff part of the time, but the primary use of the site should be for curiosity.\" Escopo: a proibição de IA vale para posts (submissões) e comentários; a palavra 'AI' só aparece na regra de comentários ('AI-edited') — a regra de posts diz apenas 'generated text'. A página showhn.html (lida na íntegra em 2026-12-03) não menciona IA, não repete a regra e não a exime; como Show HN é uma 'story' (post) e sua thread é de comentários, a regra geral alcança título, texto e comentários do Show HN — isso é inferência de escopo, não frase literal. Não há regra de título específica para IA; valem as regras gerais de título. A base já fechava a lacuna com hn.ai.generated-text, hn.title.no-hype e hn.promotion.rule (verificados 2026-12-03; 3/3 verificadores).",
+ "afirmacoes": [
+  {
+   "texto": "As diretrizes oficiais, seção In Submissions, proíbem texto gerado em posts, exigem que a pessoa escreva o próprio texto e proíbem automatizar a postagem.",
+   "fontes": [
+    "F1"
+   ],
+   "citacao_literal": "Please don't put generated text in HN posts. Write your text yourself—HN is for sharing between humans. For the same reason, please don't automate posting.",
+   "central": true,
+   "tipo_dado": "oficial"
+  },
+  {
+   "texto": "Na seção In Comments, a regra proíbe texto gerado ou editado por IA; a expressão 'AI-edited' aparece só nessa seção — a regra de posts diz apenas 'generated text'.",
+   "fontes": [
+    "F1"
+   ],
+   "citacao_literal": "Don't post generated text or AI-edited text. HN is for conversation between humans.",
+   "central": true,
+   "tipo_dado": "oficial"
+  },
+  {
+   "texto": "Título: as diretrizes pedem para não destacar o título com maiúsculas, pontos de exclamação ou elogio ao artigo; a página não usa a palavra 'hipérbole'.",
+   "fontes": [
+    "F1"
+   ],
+   "citacao_literal": "Please don't do things to make titles stand out, like using uppercase or exclamation points, or saying how great an article is.",
+   "central": true,
+   "tipo_dado": "oficial"
+  },
+  {
+   "texto": "Título: usar o título original, salvo se for enganoso ou linkbait, sem editorializar.",
+   "fontes": [
+    "F1"
+   ],
+   "citacao_literal": "Otherwise please use the original title, unless it is misleading or linkbait; don't editorialize.",
+   "central": false,
+   "tipo_dado": "oficial"
+  },
+  {
+   "texto": "Autopromoção: não usar o HN principalmente para promoção; postar o próprio material 'part of the time' é aceitável e o uso principal deve ser a curiosidade.",
+   "fontes": [
+    "F1"
+   ],
+   "citacao_literal": "Please don't use HN primarily for promotion. It's ok to post your own stuff part of the time, but the primary use of the site should be for curiosity.",
+   "central": true,
+   "tipo_dado": "oficial"
+  },
+  {
+   "texto": "A página oficial do Show HN define o formato como algo que a pessoa fez e que outros podem experimentar; ela não menciona IA em nenhuma linha (lida na íntegra em 2026-12-03).",
+   "fontes": [
+    "F2"
+   ],
+   "citacao_literal": "Show HN is for something you've made that other people can play with.",
+   "central": true,
+   "tipo_dado": "oficial"
+  },
+  {
+   "texto": "Show HN rejeita 'quickly-generated one-offs' por trivialidade ('anybody can do that now'), não por uma proibição de texto de IA.",
+   "fontes": [
+    "F2"
+   ],
+   "citacao_literal": "The project should be non-trivial. Don't post quickly-generated one-offs; anybody can do that now. Share something that is deeply personal and interesting to you. Explain how and why.",
+   "central": true,
+   "tipo_dado": "oficial"
+  },
+  {
+   "texto": "Show HN é uma 'story' submetida com título que começa por 'Show HN' — logo é um post, e sua thread é de comentários; a proibição geral de IA alcança título, texto e comentários do Show HN (inferência de escopo, não frase literal).",
+   "fontes": [
+    "F1",
+    "F2"
+   ],
+   "citacao_literal": "To post, submit a story whose title begins with \"Show HN\".",
+   "central": true,
+   "tipo_dado": "inferencia"
+  }
+ ],
+ "fontes": [
+  {
+   "ref": "F1",
+   "url": "https://news.ycombinator.com/newsguidelines.html",
+   "titulo": "Hacker News Guidelines",
+   "nivel": "A",
+   "tipo": "oficial",
+   "ano": 2026,
+   "lida": "integral",
+   "acesso": "2026-12-03"
+  },
+  {
+   "ref": "F2",
+   "url": "https://news.ycombinator.com/showhn.html",
+   "titulo": "Show HN (página oficial de regras)",
+   "nivel": "A",
+   "tipo": "oficial",
+   "ano": 2026,
+   "lida": "integral",
+   "acesso": "2026-12-03"
+  }
+ ],
+ "contradicoes": [
+  "critico-b.json (afirmação frágil 1 e inconsistência 1) diz que a síntese cita [S465] para as três regras do HN; conferido no dossiê: a síntese cita [S466] (Hacker News Guidelines, nível A) e S465 é o repositório xai-org/x-algorithm (param.rs) — a crítica confunde a numeração; não há citação secundária a corrigir.",
+  "O §8 de Q5.1/Q31.2/Q34.2 e os caveats de hn.l077-hashtags-flags-unverified-q31c, hn.l077-show-hn-confirmed-ask-hn-unverified-q31c e hn.show-hn.prefixo-e-escopo dizem que newsguidelines.html falhou 2–3 vezes e não foi lida; em 2026-12-03 a página respondeu HTTP 200 e o texto está na base (3/3 verificadores: V08, V14, V25) — esses trechos estão obsoletos.",
+  "O caveat de hn.ai.generated-text diz 'não há regra própria para títulos'; correto apenas como 'não há regra anti-IA específica para títulos' — a mesma página traz as regras gerais hn.title.no-hype e hn.title.site-and-media."
+ ],
+ "lacunas": [],
+ "novas_perguntas": [
+  "Desde quando a regra de IA está nas diretrizes? A página não é datada; exigiria snapshots Wayback ou anúncio de moderador (não pesquisado nesta rodada).",
+  "O formulário do HN rejeita ou trunca título com mais de 80 caracteres? As diretrizes não citam 80; hn.title.limit-80 só tem fontes D.",
+  "Alguma outra página oficial (FAQ, formatdoc) restringe IA em título/Show HN? Nesta rodada só newsguidelines.html e showhn.html foram lidas; showhn.html não menciona IA."
+ ],
+ "fechada_por": "dados_existentes",
+ "ids_kb_existentes": [
+  "hn.ai.generated-text",
+  "hn.ai-comments-banned",
+  "hn.title.no-hype",
+  "hn.title.site-and-media",
+  "hn.promotion.rule",
+  "hn.show.definition",
+  "hn.show.off-topic",
+  "hn.show-hn.rules-detail-q31b"
+ ]
+}

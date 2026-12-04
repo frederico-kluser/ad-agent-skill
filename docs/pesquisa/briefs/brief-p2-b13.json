@@ -1,0 +1,215 @@
+{
+ "pass": 2,
+ "batch": 13,
+ "total": 18,
+ "sources": [
+  "news-ycombinator-com-showhn-html",
+  "openrouter-ai-collections-image-models",
+  "planalto-gov-br-ccivil-03-ato2015-2018-2018-lei-l13709-htm",
+  "planalto-gov-br-ccivil-03-leis-l8078compilado-htm",
+  "planalto-gov-br-ccivil-03-leis-l9610-htm",
+  "pmc-ncbi-nlm-nih-gov-articles-pmc10382961",
+  "pmc-ncbi-nlm-nih-gov-articles-pmc11422446",
+  "raw-githubusercontent-com-charmbracelet-vhs-main-readme-md"
+ ],
+ "items": [
+  {
+   "id": "tool.vhs.set-size",
+   "claim": "`Set Width`/`Set Height` definem o terminal em pixels (tutorial: 1200 e 600; outros exemplos: 300 e 1000). `Set Columns` (ex.: 100) e `Set Rows` (ex.: 40) definem em células e não se combinam com o Width/Height correspondente.",
+   "value": "Width/Height em px; Columns/Rows em células",
+   "tipo": "codigo-aberto",
+   "confianca": "alta",
+   "fonte": "raw-githubusercontent-com-charmbracelet-vhs-main-readme-md",
+   "fonte_titulo": "charmbracelet/vhs — README (branch main)",
+   "nivel": "A",
+   "url": "https://raw.githubusercontent.com/charmbracelet/vhs/main/README.md"
+  },
+  {
+   "id": "tool.vhs.output-formats",
+   "claim": "O comando Output do VHS aceita GIF (`Output out.gif`), MP4 (`Output out.mp4`), WebM (`Output out.webm`) e uma pasta de frames PNG (`Output frames/`). Um mesmo .tape pode ter várias linhas Output e todas são renderizadas.",
+   "value": "GIF, MP4, WebM, PNG (sequência)",
+   "tipo": "codigo-aberto",
+   "confianca": "alta",
+   "fonte": "raw-githubusercontent-com-charmbracelet-vhs-main-readme-md",
+   "fonte_titulo": "charmbracelet/vhs — README (branch main)",
+   "nivel": "A",
+   "url": "https://raw.githubusercontent.com/charmbracelet/vhs/main/README.md"
+  },
+  {
+   "id": "tool.vhs.set-appearance",
+   "claim": "`Set Theme \"Catppuccin Frappe\"` (tema embutido, ou JSON com as 16 cores base + foreground/background; lista em `vhs themes`); `Set Padding` e `Set Margin` em px; `Set MarginFill \"#6B50FF\"` (cor/arquivo); `Set BorderRadius 10`; `Set WindowBar` (Colorful, ColorfulRight, Rings, RingsRight).",
+   "value": "Theme, Padding, Margin, MarginFill, BorderRadius, WindowBar",
+   "tipo": "codigo-aberto",
+   "confianca": "alta",
+   "fonte": "raw-githubusercontent-com-charmbracelet-vhs-main-readme-md",
+   "fonte_titulo": "charmbracelet/vhs — README (branch main)",
+   "nivel": "A",
+   "url": "https://raw.githubusercontent.com/charmbracelet/vhs/main/README.md"
+  },
+  {
+   "id": "style.burst.news-study-6llms",
+   "claim": "Estudo revisto (Artif Intell Rev, 2024; notícias em inglês; seis LLMs de 2023): textos humanos têm distribuições de comprimento de frase mais dispersas; os LLMs se concentram em 10–30 tokens e geram menos frases longas; a frase humana média é mais longa (teste t, p<0,001 contra cada LLM).",
+   "value": "LLMs concentrados em 10–30 tokens; p<0,001",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "pmc-ncbi-nlm-nih-gov-articles-pmc11422446",
+   "fonte_titulo": "Contrasting Linguistic Patterns in Human and LLM-Generated News Text",
+   "nivel": "A",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11422446"
+  },
+  {
+   "id": "style.burst.def-perplexity",
+   "claim": "Perplexidade é a 'surpresa' de um modelo de linguagem de referência ao prever a próxima palavra: baixa = previsível. LLMs, que buscam a palavra mais provável, tendem a baixa perplexidade. É relativa ao modelo, sem escala absoluta; o GPTZero cita só a regra de bolso 'acima de 85 = mais provavelmente humana'.",
+   "value": "regra de bolso do GPTZero: perplexidade > 85 = mais provavelmente humana",
+   "tipo": "estudo-observacional",
+   "confianca": "alta",
+   "fonte": "pmc-ncbi-nlm-nih-gov-articles-pmc10382961",
+   "fonte_titulo": "GPT detectors are biased against non-native English writers",
+   "nivel": "A",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10382961"
+  },
+  {
+   "id": "cmp.autoral.foto-autorizacao",
+   "claim": "Lei nº 9.610/1998 (Direitos Autorais), art. 7º, VII, e art. 29: obras fotográficas são protegidas e a utilização depende de autorização prévia e expressa do autor, por quaisquer modalidades; a proteção patrimonial dura 70 anos (art. 44). Usar foto de terceiro sem licença não é automaticamente livre. Lei em vigor.",
+   "value": "foto = obra protegida; autorização prévia e expressa",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "planalto-gov-br-ccivil-03-leis-l9610-htm",
+   "fonte_titulo": "Lei nº 9.610, de 19 de fevereiro de 1998 — Lei de Direitos Autorais (texto compilado)",
+   "nivel": "A",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/l9610.htm"
+  },
+  {
+   "id": "cmp.cdc.art29-b2b",
+   "claim": "CDC art. 2º e art. 29: consumidor é a pessoa física ou jurídica que adquire ou usa produto ou serviço como destinatário final; para as práticas comerciais, equiparam-se a consumidores todas as pessoas expostas a elas. Uma empresa pode ser consumidora na publicidade, mas nem toda relação B2B é consumo. Lei em vigor.",
+   "value": "CDC arts. 2º e 29 — lei em vigor",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "planalto-gov-br-ccivil-03-leis-l8078compilado-htm",
+   "fonte_titulo": "Lei nº 8.078/1990 (Código de Defesa do Consumidor) — texto compilado",
+   "nivel": "A",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm"
+  },
+  {
+   "id": "priv.lgpd.sensitive-biometric",
+   "claim": "LGPD art. 5º, II: dado pessoal sensível inclui dado genético ou biométrico vinculado a uma pessoa natural. Art. 11, I: consentimento 'de forma específica e destacada, para finalidades específicas'. Evitar usar fotos de pessoas em reconhecimento facial/biometria sem base própria.",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "planalto-gov-br-ccivil-03-ato2015-2018-2018-lei-l13709-htm",
+   "fonte_titulo": "Lei nº 13.709/2018 (LGPD), texto compilado — extração sem diacríticos; citações restauradas com a grafia oficial",
+   "nivel": "A",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm"
+  },
+  {
+   "id": "cmp.lgpd.art10-3-ripd-interesse-legitimo",
+   "claim": "LGPD, art. 10, §3º: a ANPD pode solicitar ao controlador relatório de impacto à proteção de dados pessoais quando o tratamento se fundar em interesse legítimo. Art. 7º, §7º: o tratamento posterior para novas finalidades exige propósitos legítimos e específicos e preservação dos direitos do titular.",
+   "value": "LGPD art. 10, §3º e art. 7º, §7º — lei em vigor",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "planalto-gov-br-ccivil-03-ato2015-2018-2018-lei-l13709-htm",
+   "fonte_titulo": "Lei nº 13.709/2018 (LGPD), texto compilado — extração sem diacríticos; citações restauradas com a grafia oficial",
+   "nivel": "A",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm"
+  },
+  {
+   "id": "cmp.lgpd.art9-acesso-transparencia",
+   "claim": "LGPD (Lei nº 13.709/2018), art. 9º, caput: o titular tem direito ao acesso facilitado às informações sobre o tratamento, que devem ser claras, adequadas e ostensivas — finalidade, forma e duração, controlador e contato, uso compartilhado, responsáveis e direitos (incisos I a VII). Lei em vigor.",
+   "value": "LGPD art. 9º, caput e I–VII — lei em vigor",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "planalto-gov-br-ccivil-03-ato2015-2018-2018-lei-l13709-htm",
+   "fonte_titulo": "Lei nº 13.709/2018 (LGPD), texto compilado — extração sem diacríticos; citações restauradas com a grafia oficial",
+   "nivel": "A",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm"
+  },
+  {
+   "id": "priv.lgpd.public-data-art7",
+   "claim": "LGPD art. 7º, §4º: dispensa-se o consentimento para dados tornados manifestamente públicos pelo titular, 'resguardados os direitos do titular e os princípios previstos nesta Lei'; a dispensa não afasta as demais obrigações (art. 7º, §6º). Foto de perfil pública não é licença para usar em campanha (inferência).",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "planalto-gov-br-ccivil-03-ato2015-2018-2018-lei-l13709-htm",
+   "fonte_titulo": "Lei nº 13.709/2018 (LGPD), texto compilado — extração sem diacríticos; citações restauradas com a grafia oficial",
+   "nivel": "A",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm"
+  },
+  {
+   "id": "cmp.lgpd.art7-ix-legitimo-interesse",
+   "claim": "LGPD art. 7º, IX: o legítimo interesse do controlador ou de terceiro autoriza o tratamento, salvo se prevalecerem direitos e liberdades fundamentais do titular. O art. 10 limita a finalidades legítimas e dados estritamente necessários, exige transparência e permite à ANPD pedir relatório de impacto (§3º). Lei em vigor.",
+   "value": "LGPD art. 7º, IX + art. 10 — lei em vigor",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "planalto-gov-br-ccivil-03-ato2015-2018-2018-lei-l13709-htm",
+   "fonte_titulo": "Lei nº 13.709/2018 (LGPD), texto compilado — extração sem diacríticos; citações restauradas com a grafia oficial",
+   "nivel": "A",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm"
+  },
+  {
+   "id": "priv.lgpd.photo-personal-data",
+   "claim": "LGPD art. 5º, I: dado pessoal é 'informação relacionada a pessoa natural identificada ou identificável'; uma foto que permite identificar alguém se enquadra (interpretação do texto legal). A lei vale para qualquer tratamento por pessoa natural ou jurídica, de direito público ou privado, nas condições do art. 3º.",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "planalto-gov-br-ccivil-03-ato2015-2018-2018-lei-l13709-htm",
+   "fonte_titulo": "Lei nº 13.709/2018 (LGPD), texto compilado — extração sem diacríticos; citações restauradas com a grafia oficial",
+   "nivel": "A",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm"
+  },
+  {
+   "id": "cmp.lgpd.art11-dados-sensiveis",
+   "claim": "LGPD art. 11: o tratamento de dados sensíveis — art. 5º, II: origem racial ou étnica, convicção religiosa, opinião política, filiação sindical, saúde, vida sexual, dado genético ou biométrico — só pode ocorrer com consentimento específico e destacado (I) ou nas hipóteses do inciso II. Lei em vigor.",
+   "value": "LGPD art. 11, I–II — lei em vigor",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "planalto-gov-br-ccivil-03-ato2015-2018-2018-lei-l13709-htm",
+   "fonte_titulo": "Lei nº 13.709/2018 (LGPD), texto compilado — extração sem diacríticos; citações restauradas com a grafia oficial",
+   "nivel": "A",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm"
+  },
+  {
+   "id": "img.openrouter.prices",
+   "claim": "Preços na OpenRouter: openai/gpt-image-2, o mais barato medido, US$ 0,006 no prompt curto e US$ 0,0135 no longo (cobrado por token), e acertou o texto; Seedream 4.5, US$ 0,04 por imagem, qualquer tamanho; Riverflow V2 Pro, US$ 0,15 por imagem 1K/2K e US$ 0,33 em 4K (fontes via font_inputs: US$ 0,03 cada, máx. 2).",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "openrouter-ai-collections-image-models",
+   "fonte_titulo": "Image Generation Models | OpenRouter",
+   "nivel": "A",
+   "url": "https://openrouter.ai/collections/image-models"
+  },
+  {
+   "id": "img.openrouter.top-models-slugs",
+   "claim": "Coleção de 08/09/2026: top models Nano Banana 2 (Gemini 3.1 Flash Image), GPT Image 2.5 Sunburst e Seedream 5.0 Flash. Slugs confirmados em páginas da OpenRouter: openai/gpt-image-2, bytedance-seed/seedream-4.5, sourceful/riverflow-v2-pro, black-forest-labs/flux.2-klein-4b.",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "openrouter-ai-collections-image-models",
+   "fonte_titulo": "Image Generation Models | OpenRouter",
+   "nivel": "A",
+   "url": "https://openrouter.ai/collections/image-models"
+  },
+  {
+   "id": "hn.l077-show-hn-confirmed-ask-hn-unverified-q31c",
+   "claim": "Parcial: confirmado só para Show HN - o título deve começar com 'Show HN' (showhn.html, lida em 2026-12-03). 'Ask HN' e a proibição de hashtags ('Nunca use #') não foram confirmados: newsguidelines.html falhou no fetch e o orçamento de chamadas acabou.",
+   "value": "Show HN: confirmado | Ask HN e '0 hashtags': não verificados",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "news-ycombinator-com-showhn-html",
+   "fonte_titulo": "Show HN (página oficial de regras)",
+   "nivel": "A",
+   "url": "https://news.ycombinator.com/showhn.html"
+  },
+  {
+   "id": "hn.show-hn.nao-trivial-sem-pedir-votos",
+   "claim": "As regras oficiais do Show HN exigem projeto não trivial ('Don't post quickly-generated one-offs; anybody can do that now') e proíbem pedir a amigos que votem ou comentem ('That's not ok on HN').",
+   "value": "projeto não trivial; sem pedir votos",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "news-ycombinator-com-showhn-html",
+   "fonte_titulo": "Show HN (página oficial de regras)",
+   "nivel": "A",
+   "url": "https://news.ycombinator.com/showhn.html"
+  }
+ ]
+}

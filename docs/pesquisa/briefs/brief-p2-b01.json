@@ -1,0 +1,116 @@
+{
+ "pass": 2,
+ "batch": 1,
+ "total": 9,
+ "sources": [
+  "linkedin-com-pulse-linkedin-adopts-c2pa-standard-patrick-corrigan-kwldf",
+  "meioemensagem-com-br-midia-elon-musk-decreta-fim-das-hashtags-em-anuncios-no-x",
+  "officechai-com-ai-linkedin-now-lets-users-report-posts-as-seems-like-ai-slop",
+  "reddit-com-r-brdev-comments-1k9wap7-modera-c3-a7-c3-a3o-sobre-o-uso-da-tag-proje",
+  "socialmediatoday-com-news-linkedin-cracks-down-on-ai-generated-comments-874707",
+  "techcrunch-com-2026-07-30-linkedin-adds-a-button-to-report-ai-generated-slop",
+  "tryordinal-com-blog-twitter-x-engagement-data-study",
+  "unite-ai-why-ai-slop-beats-humans-for-engagement-on-linkedin"
+ ],
+ "items": [
+  {
+   "id": "ch.r-brdev",
+   "claim": "Comunicados de moderação do r/brdev: é permitido compartilhar projetos pessoais, mas não divulgar produto; a TAG Projetos não é para divulgar portfólios, produtos próprios, landing pages nem qualquer forma de marketing pessoal.",
+   "value": "projeto pessoal: pode; divulgar produto: não",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "reddit-com-r-brdev-comments-1k9wap7-modera-c3-a7-c3-a3o-sobre-o-uso-da-tag-proje",
+   "fonte_titulo": "[Moderação] Sobre o uso da TAG Projetos : r/brdev",
+   "nivel": "D",
+   "url": "https://www.reddit.com/r/brdev/comments/1k9wap7/modera%C3%A7%C3%A3o_sobre_o_uso_da_tag_projetos"
+  },
+  {
+   "id": "ai.linkedin.cr-label-c2pa",
+   "claim": "O LinkedIn exibe o ícone 'Cr' (Content Credentials) em imagens e vídeos que contêm metadados C2PA; ao clicar, o usuário rastreia a origem, a fonte e o histórico da mídia, inclusive se uma ferramenta de IA foi usada e quem criou ou modificou o conteúdo.",
+   "value": "ícone CR = metadados C2PA",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "linkedin-com-pulse-linkedin-adopts-c2pa-standard-patrick-corrigan-kwldf",
+   "fonte_titulo": "LinkedIn Adopts C2PA Standard",
+   "nivel": "D",
+   "url": "https://www.linkedin.com/pulse/linkedin-adopts-c2pa-standard-patrick-corrigan-kwldf"
+  },
+  {
+   "id": "ai.study.cmu-confounders",
+   "claim": "Os pesquisadores atribuem a maior parte do engajamento extra a posts mais longos e a menos links externos; posts assistidos por IA também traziam mais pedidos explícitos para comentar, compartilhar e seguir. O unite.ai ressalva que o estudo não descarta que bots, e não humanos, gerem o engajamento extra.",
+   "value": "mais longos; menos links; mais CTAs",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "unite-ai-why-ai-slop-beats-humans-for-engagement-on-linkedin",
+   "fonte_titulo": "Why AI slop beats humans for engagement on LinkedIn (resumo do estudo liderado pela Carnegie Mellon)",
+   "nivel": "C",
+   "url": "https://www.unite.ai/why-ai-slop-beats-humans-for-engagement-on-linkedin/"
+  },
+  {
+   "id": "ai.study.cmu-engagement-plus-5-6",
+   "claim": "Segundo o unite.ai, o estudo usou o EditLens (open-weight) em 995.629 posts públicos do LinkedIn de 420.288 autores; entre 44.936 autores acompanhados, quem aumentou o uso de IA teve 5,6% mais engajamento por post, postou 10,7% mais e escreveu posts 6,8% mais longos.",
+   "value": "+5,6% por post (44.936 autores)",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "unite-ai-why-ai-slop-beats-humans-for-engagement-on-linkedin",
+   "fonte_titulo": "Why AI slop beats humans for engagement on LinkedIn (resumo do estudo liderado pela Carnegie Mellon)",
+   "nivel": "C",
+   "url": "https://www.unite.ai/why-ai-slop-beats-humans-for-engagement-on-linkedin/"
+  },
+  {
+   "id": "med.ordinal.x-method",
+   "claim": "Ordinal (X): taxa = (curtidas+respostas+reposts+citações) ÷ impressões × 100, sem cliques em perfil ou link; incluí-los pode inflar o número em mais de 50%. Nas mesmas contas e janela, a escolha da fórmula gerou espalhamento de 4,7×.",
+   "value": "4,7× de espalhamento só pela fórmula",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "tryordinal-com-blog-twitter-x-engagement-data-study",
+   "fonte_titulo": "Twitter/X Engagement Data Study: What the Numbers Show",
+   "nivel": "C",
+   "url": "https://www.tryordinal.com/blog/twitter-x-engagement-data-study"
+  },
+  {
+   "id": "cmp.linkedin.slop-classifiers-private-flag",
+   "claim": "O CPO Hari Srinivasan disse ao TechCrunch (30/07/2026) que o LinkedIn introduz classificadores para identificar AI slop ou conteúdo de baixa qualidade e reduzi-lo nas recomendações de fora da rede; passará a sinalizar em privado, no painel de quem posta, conteúdo visto como inautêntico por uso pesado de IA.",
+   "value": "classificadores + sinal privado (não é rótulo público)",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "techcrunch-com-2026-07-30-linkedin-adds-a-button-to-report-ai-generated-slop",
+   "fonte_titulo": "LinkedIn adds a button to report AI-generated 'slop'",
+   "nivel": "C",
+   "url": "https://techcrunch.com/2026/07/30/linkedin-adds-a-button-to-report-ai-generated-slop"
+  },
+  {
+   "id": "cmp.linkedin.slop-comments-20pct-in-testing",
+   "claim": "Em nov/2026 (Social Media Today, 15/11/2026; post de 17/11/2026) o LinkedIn disse: “In testing we're already seeing a >20% reduction in views of slop comments, and they will be rolled out to everyone soon.” Era resultado de teste; o lançamento geral ainda viria.",
+   "value": "> 20% (em teste)",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "socialmediatoday-com-news-linkedin-cracks-down-on-ai-generated-comments-874707",
+   "fonte_titulo": "LinkedIn cracks down on AI-generated comments",
+   "nivel": "C",
+   "url": "https://www.socialmediatoday.com/news/linkedin-cracks-down-on-ai-generated-comments/874707/"
+  },
+  {
+   "id": "li.slop.opcao-seems-like-ai-slop-q01a",
+   "claim": "O LinkedIn adicionou 'Seems like AI slop' aos menus de post e comentário (ao lado de denunciar/ocultar), anunciada pelo CPO Hari Srinivasan por volta de 31/07/2026; as denúncias refinam os classificadores. 'Primeira grande rede' é alegação da imprensa (SMT), não do LinkedIn; um veículo fala em teste.",
+   "value": "~31/07/2026 (imprensa de 31/07 e 01/08/2026)",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "officechai-com-ai-linkedin-now-lets-users-report-posts-as-seems-like-ai-slop",
+   "fonte_titulo": "LinkedIn Now Lets Users Report Posts As “Seems Like AI Slop”",
+   "nivel": "C",
+   "url": "https://officechai.com/ai/linkedin-now-lets-users-report-posts-as-seems-like-ai-slop"
+  },
+  {
+   "id": "x.hashtags.musk-pedido-dez2024-e-anuncios-jun2025",
+   "claim": "Em 17/12/2024 Elon Musk postou 'Please stop using hashtags. The system doesn't need them anymore and they look ugly.' A partir de 27/06/2025, anúncios no X não têm mais hashtags (Meio & Mensagem, 26/06/2025); posts comuns continuam livres para usá-las.",
+   "value": "17/12/2024; 27/06/2025",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "meioemensagem-com-br-midia-elon-musk-decreta-fim-das-hashtags-em-anuncios-no-x",
+   "fonte_titulo": "Elon Musk decreta fim das hashtags em anúncios no X",
+   "nivel": "C",
+   "url": "https://www.meioemensagem.com.br/midia/elon-musk-decreta-fim-das-hashtags-em-anuncios-no-x"
+  }
+ ]
+}

@@ -1,0 +1,147 @@
+{
+ "verificador": "V2-P1B17",
+ "pass": 1,
+ "batch": 17,
+ "registros": [
+  {
+   "id": "ai.maxplanck.v1.adept-51",
+   "veredito": "confirmada",
+   "evidencia": "This suggest an increase of 48%, 35%, 40% and 51%, respectively, over the 18 months observed since ChatGPT’s introduction.",
+   "metodo": "web_fetch",
+   "url_lida": "https://arxiv.org/html/2409.01754v1",
+   "nota": "Lido em HTML v1 (https://arxiv.org/pdf/2409.01754v1 devolveu 404 ao fetcher). ATENÇÃO: fonte/url do brief apontam para o v4, onde a análise foi refeita (delve +44% [22,63]; adept e realm nem aparecem). Os quatro números só existem no v1 (set/2024) — a citação está certa, o ponteiro do brief está errado."
+  },
+  {
+   "id": "exp.hn.stars-launch-effect-ai-tools",
+   "veredito": "confirmada",
+   "evidencia": "repositories gain an average of 121 stars within 24 hours, 189 stars within 48 hours, and 289 stars within a week of HN exposure",
+   "metodo": "web_fetch",
+   "url_lida": "https://arxiv.org/html/2511.04453v1",
+   "nota": "Também literal: '138 repository launches from 2024-2025', 'the median values run much lower, revealing that most launches see moderate growth while a select few go viral and pull the numbers up'. A aritmética do brief confere: 121/288,5 = 41,9%; 188,7/288,5 = 65,4%."
+  },
+  {
+   "id": "fmt.emdash.human-baseline-3-23",
+   "veredito": "confirmada",
+   "evidencia": "the weighted mean across our sample was 3.23 per 1,000 words (median 3.83; range 0.33–17.12)",
+   "metodo": "web_fetch",
+   "url_lida": "https://ar5iv.labs.arxiv.org/html/2603.27006",
+   "nota": "Também literal: 'Human em dash usage varies substantially by genre and author' e 'The finding is therefore not that LLMs uniformly overuse em dashes relative to all human writing'. GPT-5.4 = 1,43 (Tabela 1, não-condicionado). O HTML em arxiv.org truncou antes da §5; o texto completo veio do espelho ar5iv (o PDF deu 404 ao fetcher). Ressalva ausente no brief: a linha de base humana são só 8 ensaios publicados (57.232 palavras)."
+  },
+  {
+   "id": "lex.en.substantivos-com-fonte",
+   "veredito": "confirmada",
+   "evidencia": "Mid-2024 to mid-2025 (GPT-4o): align with, bolstered, crucial, emphasizing, enhance, enduring, fostering, highlighting, pivotal, showcasing, underscore, vibrant",
+   "metodo": "web_fetch",
+   "url_lida": "https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing",
+   "nota": "A lista da era GPT-4 (2023–mid-2024) é 'Additionally, boasts, bolstered, crucial, delve, emphasizing, enduring, garner, intricate/intricacies, interplay, key, landscape, meticulously, pivotal, underscore, tapestry, testament, valuable, vibrant' — contém os quatro; as de GPT-4o e GPT-5 (emphasizing, enhance, highlighting, showcasing) não. 'enduring' está em GPT-4 E GPT-4o e em 'Words to watch' (o brief não afirma o contrário). 'landscape (as an abstract noun)' e 'tapestry (as an abstract noun)' batem com os parênteses do brief. Fonte: Wikipédia EN 'Signs of AI writing' (o brief não dá a URL) + Yakura v1 só para 'realm'. 'softaworks' não foi verificável (sem URL). O url do brief (PDF v1) sustenta apenas 'realm'."
+  },
+  {
+   "id": "ai.maxplanck.v1.metodo",
+   "veredito": "confirmada",
+   "evidencia": "are 0.11 [0.04, 0.18] for ‘delve’, 0.09 [0.03, 0.14] for ‘realm’, 0.10 [0.02, 0.17] for ‘meticulous’, and 0.12 [0.02, 0.22] for ‘adept’",
+   "metodo": "web_fetch",
+   "url_lida": "https://arxiv.org/html/2409.01754v1",
+   "nota": "Também confirmado: 'Fig. 1 shows the prevalence of videos containing words' / 'log(y_w) represents the log frequency of videos containing the word' (prevalência de vídeos, não contagem bruta) e os placebos ('alternative change points set one and two years prior ... demonstrating no comparable trend change'). Lido em HTML v1 porque o PDF deu 404 ao fetcher."
+  },
+  {
+   "id": "fmt.poll-flypost-minus58-n47",
+   "veredito": "confirmada",
+   "evidencia": "Only 47 people had enough polls to test, so this is the thinnest result on the page: treat it as a strong hint rather than a final answer.",
+   "metodo": "web_fetch",
+   "url_lida": "https://www.flypost.io/learn/types-of-linkedin-posts.md",
+   "nota": "FONTE ERRADA NO BRIEF: o url/fonte apontam para a AuthoredUp, que não menciona Flypost nem enquetes a −58%. Os números estão na Flypost: 'Poll | 0.42× | -58% | 47 | 9%', 'Polls were the worst performer in our whole study', 'nothing in our data suggests a poll is a good idea'; no press kit, 'Poll vs text-only | −58% | −69% to −50% | 47 | 9%'. Corrigir a fonte para flypost.io (página verificada em 12/10/2026)."
+  },
+  {
+   "id": "fmt.flypost-image-and-carousel",
+   "veredito": "confirmada",
+   "evidencia": "The same person's image posts earned 35% more reactions than their own text posts. It worked for 73% of the 1,047 creators we could test this way",
+   "metodo": "web_fetch",
+   "url_lida": "https://www.flypost.io/learn/linkedin-algorithm-study-data",
+   "nota": "Imagem: +35%, 1.047 criadores, 73% e 'In July the figure was 33%, so it has held steady' (confirma o '+33% em jul/2026' do brief). Carrossel: 'Use a carousel | 1.11× | +11% | 224 | 55%'. Mesma ressalva de proveniência do item anterior: o url do brief (AuthoredUp) não contém dados da Flypost."
+  },
+  {
+   "id": "fmt.authoredup-3m-format-multipliers",
+   "veredito": "parcial",
+   "evidencia": "Polls generate the highest reach multiplier of any format: 1.78x. They also generate the lowest engagement multiplier: 0.37x.",
+   "valor_correto": "Nada a corrigir nos multiplicadores: documento 1,39×/1,30×, imagem 1,20×/1,33×, texto 1,07×/0,78×, enquete 1,78×/0,37×, vídeo 0,86×/0,93× (3M+ posts, perfis pessoais, mar/2025–fev/2026, vs a mediana de cada perfil). Falta: o '10,61%' de participação do vídeo não está no texto (só no gráfico) e o 4,88% é '% de perfis/criadores que postam documentos regularmente', não '% dos posts' como o brief rotula.",
+   "metodo": "web_fetch",
+   "url_lida": "https://authoredup.com/blog/best-performing-content-on-linkedin",
+   "nota": "Participações confirmadas no texto: imagem 57,16% do conteúdo, texto 11,59%, enquete 1,16%. Publicado 28/07/2025, atualizado 05/11/2026."
+  },
+  {
+   "id": "li.length.authoredup-27pct-best-band",
+   "veredito": "confirmada",
+   "evidencia": "Posts between 1,301 and 2,500 characters generate 27% higher engagement than posts under 400 characters",
+   "metodo": "web_fetch",
+   "url_lida": "https://authoredup.com/blog/linkedin-character-limit",
+   "nota": "Confere 2,10% (<400) e 'highest median engagement rate (2.61–2.67%)' na faixa; 2,62% em 2.501–3.000 'compared to the 2,001–2,500 range'. Aritmética do brief ok: 2,67/2,10 = +27%; 2,61/2,10 = +24%; 2,62/2,10 = +25%. O mapa fino 2,61%→1.301–2.000 e 2,67%→2.001–2.500 é inferido da faixa (exato só no slider). Datas: publicado 02/04/2026, atualizado 11/08/2026 (o brief diz 'atualizada em jul/2026')."
+  },
+  {
+   "id": "li.length.authoredup-bands-table",
+   "veredito": "parcial",
+   "evidencia": "Avoid sub-400-character posts. They underperform across every metric: 2.10% engagement rate, 575 median impressions, 1 median comment.",
+   "valor_correto": "Confirmado no texto: 2,10% e 575 impressões em 1–400; 2,62% em 2.501–3.000; faixa 2,61–2,67% em 1.301–2.500. NÃO legíveis na página (só no gráfico/slider interativo): as medianas de impressão por faixa (825, 964, 1.046, 1.106, 1.174, 1.400) e o mapa exato 2,61%→1.301–2.000 e 2,67%→2.001–2.500.",
+   "metodo": "web_fetch",
+   "url_lida": "https://authoredup.com/blog/linkedin-character-limit",
+   "nota": "A tabela por faixa é componente interativo ('Drag the slider across the seven character ranges'); o HTML entrega só os valores-âncora acima. Nenhuma correção detectada nos números que dá para ler."
+  },
+  {
+   "id": "li.length.authoredup-avoid-short-and-max",
+   "veredito": "parcial",
+   "evidencia": "Avoid sub-400-character posts. They underperform across every metric: 2.10% engagement rate, 575 median impressions, 1 median comment.",
+   "valor_correto": "Núcleo confirmado: <400 = 2,10%/575 impressões/1 comentário; 2.501–3.000 desce para 2,62% 'compared to the 2,001–2,500 range' (2,67%). Falta verificar: 'mediana de impressões maior (1.400)' e 'só 4,3% dos posts nessa faixa' não aparecem no texto — só em gráfico.",
+   "metodo": "web_fetch",
+   "url_lida": "https://authoredup.com/blog/linkedin-character-limit",
+   "nota": "'Don't max out the 3,000 limit. Posts between 2,501–3,000 characters drop slightly to 2.62% engagement rate compared to the 2,001–2,500 range.' Confere com o brief."
+  },
+  {
+   "id": "li.length.authoredup-372k-study",
+   "veredito": "confirmada",
+   "evidencia": "We analyzed 372,126 LinkedIn posts from personal profiles (September 2025 through February 2026, posts with at least 1 impression)",
+   "metodo": "web_fetch",
+   "url_lida": "https://authoredup.com/blog/linkedin-character-limit",
+   "nota": "Número idêntico em duas passagens da página. 'Estudo observacional de fornecedor, sem controle de criador nem de formato' é caracterização editorial compatível com o método descrito (mediana por faixa)."
+  },
+  {
+   "id": "ai.brand24.product-images-trigger",
+   "veredito": "confirmada",
+   "evidencia": "I tracked 228,200 mentions of AI-generated content in May 2026 using Brand24 media monitoring: 48% are negative",
+   "metodo": "web_fetch",
+   "url_lida": "https://brand24.com/blog/why-people-hate-ai-content-report/",
+   "nota": "Literal nos 'Key takeaways': 'They're the most common trigger for negative brand AI mentions across gaming, food, fashion, e-commerce, and sports. Consumers don't read them as a visual shortcut but as a signal about low product quality.' Também 'AI product images kill buyer intent'. Página 'Updated: June 12, 2026' — mai/2026 é a janela de coleta."
+  },
+  {
+   "id": "ai.risk.reputational-documented",
+   "veredito": "confirmada",
+   "evidencia": "Half of Gen Z will block or unfollow an account for posting AI slop, per Sprout’s Q1 2026 Pulse Survey.",
+   "metodo": "busca",
+   "url_lida": "https://brand24.com/blog/why-people-hate-ai-content-report/",
+   "nota": "Brand24 confirmado na própria página (228.200 menções, 48% negativas; imagens de produto como gatilho nº 1; 'AI product images kill buyer intent'). Sprout: a própria Sprout atribui o 'Half of Gen Z...' à Q1 2026 Pulse Survey (sproutsocial.com/insights/brand-trust e /insights/?p=221936); o release oficial de 25/03/2026 destaca 88% e 56%, não o 50%. Klaviyo: 32% 'trust them less' confirmado no relatório 2026 (klaviyo.com/solutions/ai/consumer-trust-in-ai; eMarketer 10/03/2026). A página da Brand24 (26 min) truncou no fetch antes de eventuais menções a Sprout/Klaviyo — os dois números foram checados nas fontes deles."
+  },
+  {
+   "id": "ai.brand24.label-ai-honesty",
+   "veredito": "confirmada",
+   "evidencia": "#aigenerated (564 uses) is almost entirely positive. #aislop (399 uses) is almost entirely negative.",
+   "metodo": "web_fetch",
+   "url_lida": "https://brand24.com/blog/why-people-hate-ai-content-report/",
+   "nota": "'Being honest about using generative AI to create brand content is the strongest driver of positive sentiment' confere. Inconsistência interna da fonte: a lista 'Top hashtags' diz '#aigenerated (1.5k uses)', enquanto o key takeaway e a tabela de hashtags dizem 564 — a afirmação usa o 564."
+  },
+  {
+   "id": "x.links.first-reply-rule",
+   "veredito": "parcial",
+   "evidencia": "Put links in replies instead of the post.",
+   "valor_correto": "O URL citado (Buffer, publicado 14/10/2025) não contém Bier/OpenTweet nem o 1,05×, e recomenda o contrário: 'Put links in replies instead of the post.' O que fontes secundárias mostram: OpenTweet 2026 — 60 contas, posts com link com 1,05× as impressões dos demais (28.124 posts); X/Musk declararam em 29/07/2026 que links não são penalizados há mais de um ano. Não localizei a fonte 'Bier (28/jul/2026)' nem um teste direto de mover o link para a 1ª resposta (a OpenTweet manda testar na própria conta).",
+   "metodo": "busca",
+   "url_lida": "https://buffer.com/resources/links-on-x",
+   "nota": "Proveniência a corrigir: a origem real é OpenTweet/X (jul–out/2026), não a página da Buffer. A Buffer continua ensinando a tática que a afirmação diz ter caducado."
+  },
+  {
+   "id": "x.links.buffer-link-engagement",
+   "veredito": "confirmada",
+   "evidencia": "0% engagement rate on regular accounts",
+   "metodo": "web_fetch",
+   "url_lida": "https://buffer.com/resources/links-on-x",
+   "nota": "Bloco literal completo: 'As of August 2025, Link posts had 0% engagement rate on regular accounts / ~0.28% engagement rate on Premium accounts / Image posts ~0.20% e ~0.42% / Video ~0.25% e ~0.85% / Text ~0.40% e ~0.90%' — bate com as duas camadas do brief. Amostra: '18.8 million X posts from 71,000 accounts'. 'Since March 2025 ... median engagement rates stuck at zero' e 'links are now the weakest format you can publish — especially without Premium' conferem."
+  }
+ ]
+}

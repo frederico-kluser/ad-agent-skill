@@ -1,0 +1,135 @@
+{
+ "pass": 3,
+ "batch": 15,
+ "total": 10,
+ "sources": [
+  "arxiv-org-html-2409-01754v3",
+  "authoredup-com-blog-best-performing-content-on-linkedin",
+  "business-daily-dev-resources-developer-ads-pricing-options-best-channels",
+  "dicionario-priberam-org-celular",
+  "getskyscraper-com-blog-how-to-add-alt-text-on-bluesky",
+  "github-com-bluesky-social-social-app-blob-main-src-lib-constants-ts",
+  "help-x-com-en-rules-and-policies-authenticity",
+  "reddit-com-r-webdev"
+ ],
+ "items": [
+  {
+   "id": "rd.webdev.showoff-saturday",
+   "claim": "Em r/webdev, compartilhar projeto ou portfólio (para mostrar ou pedir feedback) é limitado ao Showoff Saturday; as regras também pedem seguir o reddiquette e evitar autopromoção excessiva.",
+   "value": "Showoff Saturday",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "reddit-com-r-webdev",
+   "fonte_titulo": "r/webdev — regras na barra lateral (trecho de busca; data de captura desconhecida)",
+   "nivel": "A",
+   "url": "https://www.reddit.com/r/webdev"
+  },
+  {
+   "id": "lex.pt.telemovel-celular-pt-pt",
+   "claim": "Priberam: 'celular' (Brasil) é o aparelho portátil cujo equivalente no português de Portugal é 'telemóvel'; a Wikipédia PT lembra que, em textos formais, as diferenças entre PT-BR e PT-PT são bem menores que no vernáculo.",
+   "value": {
+    "pt-pt": "telemóvel",
+    "pt-br": "celular"
+   },
+   "tipo": "estudo-observacional",
+   "confianca": "alta",
+   "fonte": "dicionario-priberam-org-celular",
+   "fonte_titulo": "Significado de celular - Dicionário Priberam da Língua Portuguesa",
+   "nivel": "B",
+   "url": "https://dicionario.priberam.org/celular"
+  },
+  {
+   "id": "paid.dailydev.managed-plan-no-public-rate-q31b",
+   "claim": "A daily.dev Ads não publica tabela: vende plano gerenciado em três tamanhos (Starter, Growth, Scale), 'quoted per company'. O pacote junta página de empresa verificada, vaga na homepage, campanhas In-Feed por stack, conteúdo patrocinado com 'read floor', patrocínios mensais e slots de digest, medidos por um pixel.",
+   "value": "sem tabela; plano Starter/Growth/Scale sob cotação",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "business-daily-dev-resources-developer-ads-pricing-options-best-channels",
+   "fonte_titulo": "Developer ads pricing, options and best channels in 2026 | daily.dev Ads (data na busca: 2026-10-07; oficial só para claims da própria daily.dev)",
+   "nivel": "A",
+   "url": "https://business.daily.dev/resources/developer-ads-pricing-options-best-channels"
+  },
+  {
+   "id": "bsky.alt.fits-x-1000",
+   "claim": "Um alt text de até 1.000 caracteres cabe no limite de 2.000 do app do Bluesky. Para a imagem única nas duas redes, o lado Bluesky está confirmado; o limite de 1.000 do X está fora do escopo de Q8 (Q28).",
+   "value": "<=1000 cabe em 2000",
+   "tipo": "codigo-aberto",
+   "confianca": "moderada",
+   "fonte": "github-com-bluesky-social-social-app-blob-main-src-lib-constants-ts",
+   "fonte_titulo": "social-app: src/lib/constants.ts (branch main)",
+   "nivel": "A",
+   "url": "https://github.com/bluesky-social/social-app/blob/main/src/lib/constants.ts"
+  },
+  {
+   "id": "fmt.poll-flypost-minus58-n47",
+   "claim": "Flypost (out/2026): enquetes renderam −58% de reações vs os outros posts do mesmo criador, a pior tática do estudo, mas só 47 criadores qualificaram: 'indício forte, não número firme'. A Flypost diz que nada em seus dados recomenda enquete.",
+   "value": "−58% (47 criadores)",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "authoredup-com-blog-best-performing-content-on-linkedin",
+   "fonte_titulo": "Best Performing Content on LinkedIn in 2026: What the Data Says",
+   "nivel": "B",
+   "url": "https://authoredup.com/blog/best-performing-content-on-linkedin"
+  },
+  {
+   "id": "fmt.flypost-image-and-carousel",
+   "claim": "Flypost (out/2026): posts com imagem renderam +35% de reações vs os posts de texto do mesmo criador (1.047 criadores; 73% se beneficiaram; em jul/2026 foi +33%); carrossel +11% (224 criadores; 55%).",
+   "value": "imagem +35%; carrossel +11%",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "authoredup-com-blog-best-performing-content-on-linkedin",
+   "fonte_titulo": "Best Performing Content on LinkedIn in 2026: What the Data Says",
+   "nivel": "B",
+   "url": "https://authoredup.com/blog/best-performing-content-on-linkedin"
+  },
+  {
+   "id": "fmt.authoredup-3m-format-multipliers",
+   "claim": "AuthoredUp (3 mi de posts, perfis pessoais, mar/2025–fev/2026; vs a mediana de cada perfil), alcance/engajamento/% dos posts: carrossel 1,39×/1,30×/4,88%; imagem 1,20×/1,33×/57,16%; enquete 1,78×/0,37×/1,16%; texto 1,07×/0,78×/11,59%; vídeo 0,86×/0,93×/10,61%.",
+   "value": "enquete 1,78× alcance / 0,37× engajamento",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "authoredup-com-blog-best-performing-content-on-linkedin",
+   "fonte_titulo": "Best Performing Content on LinkedIn in 2026: What the Data Says",
+   "nivel": "B",
+   "url": "https://authoredup.com/blog/best-performing-content-on-linkedin"
+  },
+  {
+   "id": "x.hashtags.spam-threshold",
+   "claim": "Sem limiar oficial: a Central de Ajuda recomenda ≤2 hashtags e permite quantas quiser; a política de Autenticidade (página de 21/nov/2024) proíbe usar hashtags populares ou em alta para manipular conversas ou direcionar tráfego/atenção a contas, sites ou produtos.",
+   "value": "sem limiar oficial",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "help-x-com-en-rules-and-policies-authenticity",
+   "fonte_titulo": "Authenticity | X Help Center",
+   "nivel": "A",
+   "url": "https://help.x.com/en/rules-and-policies/authenticity"
+  },
+  {
+   "id": "alt.bluesky.limite-historico",
+   "claim": "Bluesky: o alt text pode ter até 2.000 caracteres por imagem (o texto do post tem 300). A interface limitava a 1.000 em ago/2024; o limite foi elevado até jan/2025 para caber o texto de capturas. Um blog de fornecedor repete 2.000 em out/2026.",
+   "value": "2000 caracteres",
+   "tipo": "codigo-aberto",
+   "confianca": "moderada",
+   "fonte": "getskyscraper-com-blog-how-to-add-alt-text-on-bluesky",
+   "fonte_titulo": "How to Add Alt Text on Bluesky: Images, GIFs & Video | Skyscraper",
+   "nivel": "C",
+   "url": "https://getskyscraper.com/blog/how-to-add-alt-text-on-bluesky"
+  },
+  {
+   "id": "ai.maxplanck.corpus-versoes",
+   "claim": "Os ~280.000 vídeos em inglês de >20.000 canais acadêmicos (Max Planck Institute for Human Development, Berlim) vêm do resumo inicial citado em jun/2025; a v3 (08/07/2025) usa 360.445 palestras + 771.591 podcasts (740.249 h); a v4 saiu em 16/07/2026.",
+   "value": {
+    "v1_videos": 280000,
+    "v3_palestras": 360445,
+    "v3_podcasts": 771591,
+    "v3_horas": 740249
+   },
+   "tipo": "estudo-observacional",
+   "confianca": "alta",
+   "fonte": "arxiv-org-html-2409-01754v3",
+   "fonte_titulo": "Empirical evidence of Large Language Model’s influence on human spoken communication (v3)",
+   "nivel": "B",
+   "url": "https://arxiv.org/html/2409.01754v3"
+  }
+ ]
+}

@@ -1,0 +1,212 @@
+{
+ "pass": 3,
+ "batch": 5,
+ "total": 18,
+ "sources": [
+  "alura-com-br-bf-fh-luiz-podcasts",
+  "atproto-com-guides-images-and-video",
+  "digitalseams-com-blog-image-descriptions-on-bluesky",
+  "flypost-io-learn-linkedin-algorithm-study-data",
+  "help-x-com-en-using-x-x-premium"
+ ],
+ "items": [
+  {
+   "id": "x.reach.official-reply-priority",
+   "claim": "A Central de Ajuda descreve prioridade de respostas crescente por camada (Basic: 'reply prioritization'; Premium: 'larger'; Premium+: 'largest'), a única declaração oficial de vantagem de visibilidade por tipo de conta achada. Não publica multiplicadores de alcance.",
+   "value": "prioridade de respostas: Basic < Premium < Premium+",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "help-x-com-en-using-x-x-premium",
+   "fonte_titulo": "About X Premium | X Help Center",
+   "nivel": "A",
+   "url": "https://help.x.com/en/using-x/x-premium"
+  },
+  {
+   "id": "alt.bluesky.adocao.independente",
+   "claim": "Medição independente (Digital Seams): de 2,8 milhões de posts com imagem do Firehose do Bluesky, coletados de 14 a 21/jul/2025, 19,9% tinham descrição — ou seja, ≈80% sem. No Twitter em 2019 eram 0,1% (Gleason et al.).",
+   "value": "19,9% com alt (≈80% sem)",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "digitalseams-com-blog-image-descriptions-on-bluesky",
+   "fonte_titulo": "Image descriptions on Bluesky — Digital Seams",
+   "nivel": "B",
+   "url": "https://digitalseams.com/blog/image-descriptions-on-bluesky"
+  },
+  {
+   "id": "ch.alura.podcast-network-q29c",
+   "claim": "A página de podcasts reúne os da Alura, da FIAP e da PM3 e se autodeclara 'o maior ecossistema de ensino tech do Brasil': Hipsters Ponto Tech, Like A Boss, Dev sem Fronteiras, Mesa de Produto, Decode, FIAPCast, IA Sob Controle e Hipsters Ponto Talks.",
+   "value": "autopromoção: regra pública não encontrada; pré-requisitos: não encontrados; público: sem número; risco: 'maior ecossistema' é autodeclarado",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "alura-com-br-bf-fh-luiz-podcasts",
+   "fonte_titulo": "Podcasts Alura, FIAP e PM3 (Hipsters Ponto Tech e outros)",
+   "nivel": "A",
+   "url": "https://www.alura.com.br/bf-FH-LUIZ/podcasts"
+  },
+  {
+   "id": "bsky.img.size-api-reject-unconfirmed",
+   "claim": "O maxSize 2000000 é do schema e o app o usa, mas o time diz que a validação de lexicon 'has not always included blob size validation': a rejeição de blob maior por API/PDS não é garantida. O app roda compressImage em toda imagem (várias passadas) e o CDN pode servir versões transformadas.",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "atproto-com-guides-images-and-video",
+   "fonte_titulo": "Images and Video - AT Protocol",
+   "nivel": "A",
+   "url": "https://atproto.com/guides/images-and-video"
+  },
+  {
+   "id": "li.hashtags.flypost-faixas-reacoes",
+   "claim": "Estudo intra-criador da Flypost (2026), efeito nas reações típicas do próprio criador: 1–2 hashtags = 1,00× (0%; 907 criadores); 3–5 = 0,92× (−8%; 971); 6+ = 0,94× (−6%; 699). Cerca de um terço dos posts ainda usa hashtags.",
+   "value": "1–2: 1,00× | 3–5: 0,92× | 6+: 0,94×",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "flypost-io-learn-linkedin-algorithm-study-data",
+   "fonte_titulo": "How Does the LinkedIn Algorithm Work in 2026? 116,000+ Posts (resultado datado 17/10/2026)",
+   "nivel": "B",
+   "url": "https://www.flypost.io/learn/linkedin-algorithm-study-data"
+  },
+  {
+   "id": "li.cta.comment-keyword-minus24",
+   "claim": "'Comente PALAVRA': antes de jul/2026 rendia ≈+13% em reações; desde julho, ≈−24% vs os outros posts do mesmo criador (120 criadores; só 36% de quem ainda usa se beneficia). MagicPost: ≈metade das impressões da média do autor (−52%; 684 mil posts) desde a semana de 27/jul/2026.",
+   "value": "+13% → −24% (120 criadores; 36%)",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "flypost-io-learn-linkedin-algorithm-study-data",
+   "fonte_titulo": "How Does the LinkedIn Algorithm Work in 2026? 116,000+ Posts (resultado datado 17/10/2026)",
+   "nivel": "B",
+   "url": "https://www.flypost.io/learn/linkedin-algorithm-study-data"
+  },
+  {
+   "id": "li.style.flypost-concrete-detail-15pct",
+   "claim": "Flypost (out/2026): incluir ao menos um detalhe concreto (número real, empresa ou ferramenta nomeada, exemplo específico) rendeu +15% de reações vs os outros posts do mesmo criador (1.000 criadores; 62% se beneficiaram).",
+   "value": "+15% (1.000 criadores; 62%)",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "flypost-io-learn-linkedin-algorithm-study-data",
+   "fonte_titulo": "How Does the LinkedIn Algorithm Work in 2026? 116,000+ Posts (resultado datado 17/10/2026)",
+   "nivel": "B",
+   "url": "https://www.flypost.io/learn/linkedin-algorithm-study-data"
+  },
+  {
+   "id": "fmt.linkedin.flypost-image-35",
+   "claim": "Flypost (LinkedIn): posts com imagem renderam 35% mais reações que os posts só de texto do próprio criador; funcionou para 73% dos 1.047 criadores testáveis, em todas as regiões e tamanhos de audiência.",
+   "value": "+35% (73% de 1.047 criadores)",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "flypost-io-learn-linkedin-algorithm-study-data",
+   "fonte_titulo": "How Does the LinkedIn Algorithm Work in 2026? 116,000+ Posts (resultado datado 17/10/2026)",
+   "nivel": "B",
+   "url": "https://www.flypost.io/learn/linkedin-algorithm-study-data"
+  },
+  {
+   "id": "li.hashtags.obsoleta-bloco-generico",
+   "claim": "'Obsoleta e contraproducente' é síntese: no LinkedIn, 3+ hashtags custam 6–8% das reações (Flypost, 2026) e 6 caem na pior faixa; 1–2 não mudam nada. 'Bloco genérico = texto automatizado' é opinião sem estudo lido. Sprout e Hootsuite ainda recomendam 3–5, sem dados (mai/2026).",
+   "value": "3+ = −6% a −8% das reações",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "flypost-io-learn-linkedin-algorithm-study-data",
+   "fonte_titulo": "How Does the LinkedIn Algorithm Work in 2026? 116,000+ Posts (resultado datado 17/10/2026)",
+   "nivel": "B",
+   "url": "https://www.flypost.io/learn/linkedin-algorithm-study-data"
+  },
+  {
+   "id": "hook.flypost-opening-question-and-you",
+   "claim": "Flypost (out/2026), reações vs os outros posts do mesmo criador: abrir com pergunta −17% (685 criadores; 31% se beneficiaram), a pior das táticas testadas com >400 criadores; aberturas centradas em 'você/seu' (\"Você precisa parar de...\") −10% (1.382; 35%).",
+   "value": "pergunta na abertura −17%; 'você' −10%",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "flypost-io-learn-linkedin-algorithm-study-data",
+   "fonte_titulo": "How Does the LinkedIn Algorithm Work in 2026? 116,000+ Posts (resultado datado 17/10/2026)",
+   "nivel": "B",
+   "url": "https://www.flypost.io/learn/linkedin-algorithm-study-data"
+  },
+  {
+   "id": "hook.flypost-number-first-line-8pct",
+   "claim": "Flypost: uma 1ª linha com número rendeu ≈+8% de reações no mesmo criador (1.772 criadores); com o número como primeira palavra, nada confiável (288 criadores). MagicPost (entre autores): mediana 35 vs 26 curtidas, mas parte da diferença mede quem escreve esses ganchos.",
+   "value": "+8% (1.772 criadores)",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "flypost-io-learn-linkedin-algorithm-study-data",
+   "fonte_titulo": "How Does the LinkedIn Algorithm Work in 2026? 116,000+ Posts (resultado datado 17/10/2026)",
+   "nivel": "B",
+   "url": "https://www.flypost.io/learn/linkedin-algorithm-study-data"
+  },
+  {
+   "id": "li.style.flypost-generic-advice-minus13",
+   "claim": "Flypost (out/2026): posts sem história e sem detalhe concreto ('conselho genérico') renderam ≈13% menos reações que os outros posts do mesmo criador. MagicPost (40.937 posts, 660 criadores): perda de alcance de 13% a 23% vs a média do autor desde a semana de 27/jul/2026.",
+   "value": "≈−13% (reações); −13% → −23% (alcance, MagicPost)",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "flypost-io-learn-linkedin-algorithm-study-data",
+   "fonte_titulo": "How Does the LinkedIn Algorithm Work in 2026? 116,000+ Posts (resultado datado 17/10/2026)",
+   "nivel": "B",
+   "url": "https://www.flypost.io/learn/linkedin-algorithm-study-data"
+  },
+  {
+   "id": "li.links.roth-no-algorithm-link-rule",
+   "claim": "Segundo a Flypost e Emily Groch (out/2026), Daniel Roth, VP de Conteúdo do LinkedIn, diz que o algoritmo não tem nada sobre links e atribui o efeito a pessoas clicando e saindo em vez de reagir. A Flypost acrescenta que posts com link também tendem a ser mais promocionais e que seus dados não separam os dois.",
+   "value": "sem regra contra links",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "flypost-io-learn-linkedin-algorithm-study-data",
+   "fonte_titulo": "How Does the LinkedIn Algorithm Work in 2026? 116,000+ Posts (resultado datado 17/10/2026)",
+   "nivel": "B",
+   "url": "https://www.flypost.io/learn/linkedin-algorithm-study-data"
+  },
+  {
+   "id": "media.linkedin.flypost-image-content-unknown",
+   "claim": "A Flypost mede se o post tinha imagem, não o que havia nela (print, foto, gráfico): 'imagem única relevante' é inferência do manual. A Flypost sugere que um print, uma foto da coisa descrita ou um gráfico simples já cumprem o critério (opinião do fornecedor).",
+   "value": "mede ter imagem, não o tipo de imagem",
+   "tipo": "estudo-observacional",
+   "confianca": "alta",
+   "fonte": "flypost-io-learn-linkedin-algorithm-study-data",
+   "fonte_titulo": "How Does the LinkedIn Algorithm Work in 2026? 116,000+ Posts (resultado datado 17/10/2026)",
+   "nivel": "B",
+   "url": "https://www.flypost.io/learn/linkedin-algorithm-study-data"
+  },
+  {
+   "id": "li.cta.flypost-end-question-minus7",
+   "claim": "Flypost (out/2026): terminar o post com uma pergunta rendeu −7% de reações vs os outros posts do mesmo criador (924 criadores; 41% se beneficiaram). MagicPost vê a pergunta no fecho no mesmo nível da média do autor desde 27/jul/2026 (métrica exata não confirmada).",
+   "value": "−7% (924 criadores; 41%)",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "flypost-io-learn-linkedin-algorithm-study-data",
+   "fonte_titulo": "How Does the LinkedIn Algorithm Work in 2026? 116,000+ Posts (resultado datado 17/10/2026)",
+   "nivel": "B",
+   "url": "https://www.flypost.io/learn/linkedin-algorithm-study-data"
+  },
+  {
+   "id": "li.hashtags.flypost-observacional-reacoes",
+   "claim": "O estudo da Flypost é observacional e intra-criador (cada criador é o próprio controle; sem randomização), de uma empresa de ferramentas, e mede reações vs posts do próprio criador — não alcance nem impressões. Admite que posts com hashtag podem diferir em tópico ou formato.",
+   "value": "observacional; reações",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "flypost-io-learn-linkedin-algorithm-study-data",
+   "fonte_titulo": "How Does the LinkedIn Algorithm Work in 2026? 116,000+ Posts (resultado datado 17/10/2026)",
+   "nivel": "B",
+   "url": "https://www.flypost.io/learn/linkedin-algorithm-study-data"
+  },
+  {
+   "id": "li.length.flypost-intra-creator",
+   "claim": "Flypost (observacional, mesmo criador e formato): posts ≥1.500 vs <500 caracteres ≈+13–14%, em grande parte por levarem imagem; em posts só de texto (121 criadores) 48% foram melhores longos e 52% melhores curtos. Sem 'número mágico'; post típico ≈1.000 caracteres.",
+   "value": "≈+13–14%; post típico ≈1.000 caracteres",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "flypost-io-learn-linkedin-algorithm-study-data",
+   "fonte_titulo": "How Does the LinkedIn Algorithm Work in 2026? 116,000+ Posts (resultado datado 17/10/2026)",
+   "nivel": "B",
+   "url": "https://www.flypost.io/learn/linkedin-algorithm-study-data"
+  },
+  {
+   "id": "li.links.flypost-13pct-observational",
+   "claim": "Flypost (out/2026; 116.000+ posts de 2.400+ criadores, out/2025–set/2026, reposts excluídos): o mesmo autor teve ≈13% menos reações em posts com link do que sem link; posts que são só manchete + URL: ≈−11% vs texto. Comparação observacional intra-autor, não estudo controlado; mede reações, não alcance.",
+   "value": "≈−13% de reações",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "flypost-io-learn-linkedin-algorithm-study-data",
+   "fonte_titulo": "How Does the LinkedIn Algorithm Work in 2026? 116,000+ Posts (resultado datado 17/10/2026)",
+   "nivel": "B",
+   "url": "https://www.flypost.io/learn/linkedin-algorithm-study-data"
+  }
+ ]
+}

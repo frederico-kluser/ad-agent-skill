@@ -1,0 +1,204 @@
+{
+ "pass": 2,
+ "batch": 16,
+ "total": 17,
+ "sources": [
+  "help-x-com-en-using-x-write-image-descriptions",
+  "help-x-com-en-using-x-x-premium",
+  "hn-newsguidelines",
+  "learn-microsoft-com-en-us-linkedin-marketing-community-management-shares-images-",
+  "learn-microsoft-com-en-us-linkedin-marketing-community-management-shares-multiim",
+  "linkedin-com-blog-engineering-feed-engineering-the-next-generation-of-linkedins-",
+  "linkedin-com-blog-engineering-feed-profile-relevance-boosting-feed-relevance-wit",
+  "linkedin-com-help-linkedin-answer-a1311816"
+ ],
+ "items": [
+  {
+   "id": "med.linkedin.video.pages",
+   "claim": "LinkedIn Páginas e Career Pages: vídeo de até 10 min e 5 GB; AVI, QuickTime e MOV deixaram de ser aceitos (Help atualizado há ~4 anos, acesso 2026-12-03). Difere dos 15 min do desktop para membros.",
+   "value": "10 min; 5 GB (Páginas)",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "linkedin-com-help-linkedin-answer-a1311816",
+   "fonte_titulo": "Video specifications for your LinkedIn Pages and Career Pages | LinkedIn Help (Last updated: 4 years ago)",
+   "nivel": "A",
+   "url": "https://www.linkedin.com/help/linkedin/answer/a1311816"
+  },
+  {
+   "id": "li.feed.profile-relevance-limiar-viral-q01a",
+   "claim": "Blog de engenharia do LinkedIn (09/11/2026, data do metadado de busca): o recuperador Profile Relevance (embeddings de LLM) só recomenda um post depois de uma ação viral (like, comentário ou share) de um membro não conectado; posts relevantes podem alcançar públicos fora da rede.",
+   "value": "limiar: 1 ação viral de não conectado; online: +0,54% Feed Updates Viewed, +0,94% viral rate, -18,8% hide rate",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "linkedin-com-blog-engineering-feed-profile-relevance-boosting-feed-relevance-wit",
+   "fonte_titulo": "Profile Relevance: Boosting Feed Relevance with LLMs at LinkedIn",
+   "nivel": "A",
+   "url": "https://www.linkedin.com/blog/engineering/feed/profile-relevance-boosting-feed-relevance-with-llms-at-linkedin"
+  },
+  {
+   "id": "li.ranking.pesos-nao-publicados-q01a",
+   "claim": "Não apresentar pesos como oficiais: nenhuma fonte oficial lida os publica. O post de 12/03/2026 cita só sinais qualitativos (long dwells, likes, comentários, shares) e o explicador oficial (~mai/2026), engajamento de longo prazo. 'Saves' não aparece em trecho oficial; 4×–5× e 2× são de fornecedores.",
+   "value": "sem pesos oficiais",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "linkedin-com-blog-engineering-feed-engineering-the-next-generation-of-linkedins-",
+   "fonte_titulo": "Engineering the next generation of LinkedIn's Feed (12/03/2026, data conforme Siela)",
+   "nivel": "A",
+   "url": "https://linkedin.com/blog/engineering/feed/engineering-the-next-generation-of-linkedins-feed"
+  },
+  {
+   "id": "li.rank.no-official-weights",
+   "claim": "O LinkedIn não publica pesos exatos de sinais; os multiplicadores que circulam (2×, 5×, 15×) são estimativas de terceiros. Rotular cada número como estimativa de fornecedor, com fonte e data.",
+   "value": "sem pesos oficiais",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "linkedin-com-blog-engineering-feed-engineering-the-next-generation-of-linkedins-",
+   "fonte_titulo": "Engineering the next generation of LinkedIn's Feed (12/03/2026, data conforme Siela)",
+   "nivel": "A",
+   "url": "https://linkedin.com/blog/engineering/feed/engineering-the-next-generation-of-linkedins-feed"
+  },
+  {
+   "id": "li.feed.mecanismo-oficial-12mar2026-q01a",
+   "claim": "Post de engenharia do LinkedIn (12/03/2026): recuperação unificada com LLM gera representação de membros e conteúdo; o ranqueador sequencial (Generative Recommender) processa mais de mil interações históricas do membro, em vez de pontuar cada post isoladamente.",
+   "value": ">1.000 interações históricas",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "linkedin-com-blog-engineering-feed-engineering-the-next-generation-of-linkedins-",
+   "fonte_titulo": "Engineering the next generation of LinkedIn's Feed (12/03/2026, data conforme Siela)",
+   "nivel": "A",
+   "url": "https://linkedin.com/blog/engineering/feed/engineering-the-next-generation-of-linkedins-feed"
+  },
+  {
+   "id": "li.ranking.insumos-perfil-autor-q01a",
+   "claim": "O LinkedIn descreve representações de LLM de membros e conteúdo, sinais profissionais (setor, experiência, skills, geografia), contexto e histórico de engajamento do leitor (leu, curtiu, comentou, reabriu, ignorou). 'Perfil do autor' como insumo de ranking não aparece nos trechos oficiais lidos.",
+   "value": "histórico de engajamento do leitor: oficial; perfil do autor: não visto",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "linkedin-com-blog-engineering-feed-engineering-the-next-generation-of-linkedins-",
+   "fonte_titulo": "Engineering the next generation of LinkedIn's Feed (12/03/2026, data conforme Siela)",
+   "nivel": "A",
+   "url": "https://linkedin.com/blog/engineering/feed/engineering-the-next-generation-of-linkedins-feed"
+  },
+  {
+   "id": "li.rank.feed-2026-03-llm-gr",
+   "claim": "Blog de engenharia do LinkedIn (12/03/2026): retrieval unificado por embeddings de LLM + ranking Generative Recommender, que processa mais de mil interações passadas do leitor em vez de pontuar cada post isoladamente. Segundo a Siela, a descrição do post inclui nome, headline, empresa e setor do autor + texto.",
+   "value": ">1000 interações passadas do leitor",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "linkedin-com-blog-engineering-feed-engineering-the-next-generation-of-linkedins-",
+   "fonte_titulo": "Engineering the next generation of LinkedIn's Feed (12/03/2026, data conforme Siela)",
+   "nivel": "A",
+   "url": "https://linkedin.com/blog/engineering/feed/engineering-the-next-generation-of-linkedins-feed"
+  },
+  {
+   "id": "li.hashtags.llm-le-texto-sem-hashtag-q01a",
+   "claim": "Só o LinkedIn foi checado: o sistema de 12/03/2026 (não o 360Brew) gera representação semântica de membros e conteúdo, e os trechos oficiais lidos não dizem que hashtags sejam irrelevantes. A parte de X/Phoenix/Grok não foi verificada aqui (fora do escopo).",
+   "value": "sem afirmação oficial sobre hashtags",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "linkedin-com-blog-engineering-feed-engineering-the-next-generation-of-linkedins-",
+   "fonte_titulo": "Engineering the next generation of LinkedIn's Feed (12/03/2026, data conforme Siela)",
+   "nivel": "A",
+   "url": "https://linkedin.com/blog/engineering/feed/engineering-the-next-generation-of-linkedins-feed"
+  },
+  {
+   "id": "med.linkedin.image",
+   "claim": "LinkedIn (API de posts, MultiImage): mínimo de 2 e máximo de 20 imagens por post (Microsoft Learn, acesso 2026-12-03).",
+   "value": "2-20 imagens",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "learn-microsoft-com-en-us-linkedin-marketing-community-management-shares-multiim",
+   "fonte_titulo": "MultiImage Post API (LinkedIn Community Management) | Microsoft Learn",
+   "nivel": "A",
+   "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/multiimage-post-api"
+  },
+  {
+   "id": "alt.linkedin.botao-alt",
+   "claim": "LinkedIn Help: o texto alternativo é adicionado pelo botão ALT em cada imagem (web e mobile), 'para membros que usam leitores de tela'. O limite do campo no app não consta nas páginas lidas; só a API documenta altText máx. 4.086 e recomendado <120 (versão li-lms-2026-10).",
+   "value": "botão ALT; API: máx. 4086, rec. <120; app: não documentado",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "learn-microsoft-com-en-us-linkedin-marketing-community-management-shares-images-",
+   "fonte_titulo": "Image API - LinkedIn | Microsoft Learn",
+   "nivel": "A",
+   "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/images-api?view=li-lms-2026-10"
+  },
+  {
+   "id": "hn.ai-comments-banned",
+   "claim": "A diretriz do Hacker News proíbe comentários gerados ou editados por IA: 'Don't post generated text or AI-edited text. HN is for conversation between humans.' A mesma página bane texto gerado em posts: 'Please don't put generated text in HN posts'.",
+   "value": "proibido (comentários gerados ou editados por IA)",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "hn-newsguidelines",
+   "fonte_titulo": "Hacker News Guidelines (oficial)",
+   "nivel": "A",
+   "url": "https://news.ycombinator.com/newsguidelines.html"
+  },
+  {
+   "id": "hn.title.site-and-media",
+   "claim": "Se o título inclui o nome do site, as diretrizes pedem para removê-lo (o site já é exibido); para vídeo ou PDF, acrescente [video] ou [pdf] ao título; submeta a fonte original.",
+   "value": "[video] / [pdf]",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "hn-newsguidelines",
+   "fonte_titulo": "Hacker News Guidelines (oficial)",
+   "nivel": "A",
+   "url": "https://news.ycombinator.com/newsguidelines.html"
+  },
+  {
+   "id": "x.reach.official-reply-priority",
+   "claim": "A Central de Ajuda descreve prioridade de respostas crescente por camada (Basic: 'reply prioritization'; Premium: 'larger'; Premium+: 'largest'), a única declaração oficial de vantagem de visibilidade por tipo de conta achada. Não publica multiplicadores de alcance.",
+   "value": "prioridade de respostas: Basic < Premium < Premium+",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "help-x-com-en-using-x-x-premium",
+   "fonte_titulo": "About X Premium | X Help Center",
+   "nivel": "A",
+   "url": "https://help.x.com/en/using-x/x-premium"
+  },
+  {
+   "id": "alt.pratica.sem-imagem-de",
+   "claim": "Central de Ajuda do X: não escrever 'Photo of' nem 'Image of' (a tecnologia assistiva já anuncia que é imagem), mas mencionar quando for captura de tela. O WebAIM dá a mesma regra para 'image of'/'graphic of'; dizer foto ou ilustração só quando for conteúdo importante.",
+   "value": "sem 'imagem de'; citar 'captura de tela'",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "help-x-com-en-using-x-write-image-descriptions",
+   "fonte_titulo": "How to write great image descriptions | X Help Center",
+   "nivel": "A",
+   "url": "https://help.x.com/en/using-x/write-image-descriptions"
+  },
+  {
+   "id": "alt.threads.transcricao",
+   "claim": "Transcrever no alt o texto de uma captura é diretriz geral do W3C (imagem de texto: o alt deve ter as mesmas palavras) e o X pede indicar quando é captura de tela. Suporte e limite de alt no Threads não foram verificados em Q28.",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "help-x-com-en-using-x-write-image-descriptions",
+   "fonte_titulo": "How to write great image descriptions | X Help Center",
+   "nivel": "A",
+   "url": "https://help.x.com/en/using-x/write-image-descriptions"
+  },
+  {
+   "id": "alt.pratica.nao-repetir-post",
+   "claim": "Central de Ajuda do X: não repita no texto alternativo a informação que já está no post. Na amostra da Agent Sky, 5,0% das descrições eram exatamente o texto do post — informação nula para quem usa leitor de tela.",
+   "value": "não duplicar o texto do post",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "help-x-com-en-using-x-write-image-descriptions",
+   "fonte_titulo": "How to write great image descriptions | X Help Center",
+   "nivel": "A",
+   "url": "https://help.x.com/en/using-x/write-image-descriptions"
+  },
+  {
+   "id": "alt.x.sucinto",
+   "claim": "X (Central de Ajuda): leitores de tela antigos paravam de ler em 200–250 caracteres; isso já não ocorre, mas a sucintez do alt continua importante (acesso 2026-12-03).",
+   "value": "200-250 caracteres (comportamento antigo)",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "help-x-com-en-using-x-write-image-descriptions",
+   "fonte_titulo": "How to write great image descriptions | X Help Center",
+   "nivel": "A",
+   "url": "https://help.x.com/en/using-x/write-image-descriptions"
+  }
+ ]
+}

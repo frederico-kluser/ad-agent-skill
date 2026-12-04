@@ -1,0 +1,520 @@
+{
+  "version": 1,
+  "language": "en",
+  "note": "English output for the ad-agent-skill CLI (--output-lang en). Portuguese remains the source of truth: the message templates live inline in scripts/adlib/lint.py and this file only translates them.",
+  "ai.accumulation": {
+    "message": "Accumulation of AI-text signals: {n} independent families ({families}). Each signal is weak alone; together they matter: frequent LLM readers detected AI text with 92.7% true positives and 3.3% false positives on long articles (ACL 2025; studies in English; non-expert readers were near chance), and posts 'mostly AI' had ≈24% fewer reactions (Flypost, observational) in the within-creator comparison; it does not prove LinkedIn punishes it.",
+    "fix": "Rewrite by hand from your own facts (a real error, a number, a decision), with simple verbs; do not 'humanize' with tricks."
+  },
+  "ai.aphorism": {
+    "message": "Empty aphorism ('At the end of the day, what matters is…') ({n}×){note}",
+    "fix": "Replace the proverb with the technical constraint or the verifiable data."
+  },
+  "ai.chatbot_artifact": {
+    "message": "Chatbot phrase or citation marker in the text: remove it before publishing.",
+    "fix": "Delete the residue and reread the whole post."
+  },
+  "ai.dramatic_closer": {
+    "message": "Dramatic closer/effect fragment ({n}×){note}",
+    "fix": "Delete the effect sentence and end on the last concrete fact.",
+    "variants": {
+      "short_line": {
+        "message": "Short last line of effect ('{candidate}') after a long paragraph: classic dramatic closer.",
+        "fix": "End on the last concrete fact (a number, a limit, the next step)."
+      }
+    }
+  },
+  "ai.negative_parallelism": {
+    "message": "Negative parallelism ('Not just X, but Y' / 'This isn't X. It's Y') ({n}×){note}",
+    "fix": "State directly what the thing is; cut the theatrical negation."
+  },
+  "ai.staged_opener": {
+    "message": "Staged opener ('Let's dive in', 'Here's the truth:') ({n}×){note}",
+    "fix": "Cut the introductory sentence and start on the claim."
+  },
+  "ai.strawman": {
+    "message": "Invented objection ('I'm not saying X, but…') ({n}×){note}",
+    "fix": "Remove the fake objection; answer only the real criticism someone raised."
+  },
+  "alt.text": {
+    "message": "Alt text checks: platform limit, filler prefix, hashtags, minimum length.",
+    "fix": ""
+  },
+  "alt.empty": {
+    "message": "Empty alt text.",
+    "fix": "Describe the main fact in the image."
+  },
+  "alt.max_chars": {
+    "message": "Alt text is {n} characters; the {platform} limit is {limit}.",
+    "fix": "Shorten it."
+  },
+  "alt.filler_prefix": {
+    "message": "Alt text starts with 'image of…': skip it and start with the main fact.",
+    "fix": "E.g. 'Bar chart: p99 latency fell from 200 ms to 84 ms after a local cache'."
+  },
+  "alt.hashtags": {
+    "message": "Hashtags in alt text: do not repeat hashtags or the post text.",
+    "fix": ""
+  },
+  "alt.too_short": {
+    "message": "Alt text too short: transcribe the code/text in the screenshot and the chart's conclusion.",
+    "fix": ""
+  },
+  "blueprint.*": {
+    "message": "[{name}] missing: {label}.",
+    "fix": "Add the missing element to the {name} structure and run the lint again.",
+    "variants": {
+      "missing": {
+        "message": "[{name}] missing: {label}.",
+        "fix": "Add the missing element to the {name} structure and run the lint again."
+      }
+    }
+  },
+  "blueprint.missing": {
+    "message": "Missing required element in the requested blueprint.",
+    "fix": "See ad.py blueprint <name> for the structure."
+  },
+  "close.generic_question": {
+    "message": "Generic close: '{candidate}'. Generic questions sound like filler (ending with a question: −7% of reactions in Flypost's within-creator comparison; observational, small and unreplicated effect).",
+    "fix": "Close on the last concrete fact, or ask ONE specific technical question about a real trade-off in the post."
+  },
+  "close.question": {
+    "message": "The post ends with a question.",
+    "fix": "Specific technical questions invite substantive replies (real discussion increases reach); generic ones do not.",
+    "variants": {
+      "specific": {
+        "message": "The post ends with a question. It looks specific: great if it is a real trade-off."
+      },
+      "generic": {
+        "message": "The post ends with a question. If it is generic, replace it with a fact; keep it only if it is a specific technical question."
+      }
+    }
+  },
+  "cta.engagement_bait": {
+    "message": "Engagement bait ('comment WORD', 'tag someone'): technical audiences reject it.",
+    "fix": "Deliver the value in the post itself; do not require a keyword in the comments."
+  },
+  "draft.placeholder": {
+    "message": "{n} unfilled placeholder(s) in the text: the draft is not publishable yet.",
+    "fix": "Fill it with real project facts (or delete the sentence) and run the lint again."
+  },
+  "fold.blank_line": {
+    "message": "Short or vague hook followed by a blank line: the blank line takes one of the 3 visible lines before the reader learns what the post is about.",
+    "fix": "Join the hook and the second sentence, or make the first line stand on its own (a measured number, a failure, a verdict)."
+  },
+  "fold.hook_cut": {
+    "message": "The first sentence is {n} characters and gets cut at 'see more' (~{mobile} on mobile / ~{desktop} on desktop).",
+    "fix": "Deliver the measured number, the failure or the verdict in the first {mobile} characters."
+  },
+  "fold.preview": {
+    "message": "Preview of what appears before 'see more'.",
+    "fix": ""
+  },
+  "format.broetry": {
+    "message": "{short} of {total} paragraphs are short standalone lines ('broetry'). Manual heuristic: no study we read measures the loss of reach.",
+    "fix": "Group them into breathable 2–3 line paragraphs if the text reads like a staircase."
+  },
+  "format.chatbot_residue": {
+    "message": "Residual chatbot Markdown ('**bold**') in {platform}: it shows up as literal asterisks.",
+    "fix": "Remove the asterisks; use line breaks for hierarchy."
+  },
+  "format.curly_quotes": {
+    "message": "{n} curly quotes (“ ”): chatbots use them; phone keyboards do too. Prefer straight quotes if you are pasting from an AI.",
+    "fix": ""
+  },
+  "format.em_dash": {
+    "message": "{n} em dash(es): a WEAK, dated LLM-text signal (humans use them too); it only counts alongside other signals.",
+    "fix": "Prefer periods, commas, colons and parentheses if the text feels staged.",
+    "variants": {
+      "many": {
+        "message": "{n} em dashes (—) in {words} words: a WEAK, dated LLM-text signal (humans use them too); it only counts alongside other signals."
+      },
+      "single": {
+        "message": "{n} em dash(es): a WEAK, dated LLM-text signal (humans use them too); it only counts alongside other signals."
+      }
+    }
+  },
+  "format.emoji_bullets": {
+    "message": "{n} lines start with an emoji (a '🚀 Topic: description' list): a typical chatbot reply pattern.",
+    "fix": "Use normal sentences or numbers. Emoji only if that is your own style."
+  },
+  "format.markdown": {
+    "message": "Markdown heading ('# …') does not render on this network and gives away a chatbot paste.",
+    "fix": "Write the title as a normal line."
+  },
+  "format.paragraph_wall": {
+    "message": "{n} paragraph(s) over {wall} characters: on mobile it becomes a wall of text.",
+    "fix": "Break it into 2–3 line blocks."
+  },
+  "format.title_case": {
+    "message": "Title Case line: chatbots capitalize every word; use sentence case.",
+    "fix": ""
+  },
+  "hashtags.block_end": {
+    "message": "Block of {n} hashtags at the end: it signals automated text to technical peers and does not help classification.",
+    "fix": "Delete the block; semantic models read the whole text."
+  },
+  "hashtags.count": {
+    "message": "{n} hashtag(s) in {platform}; recommended maximum: {recommended}.",
+    "fix": "Write the exact technical names (PostgreSQL, Rust, Kubernetes) in the text and drop the # block at the end; use 1–2 only if they are very specific.",
+    "variants": {
+      "over": {
+        "message": "{n} hashtag(s) in {platform}; recommended maximum: {recommended}.",
+        "fix": "Write the exact technical names (PostgreSQL, Rust, Kubernetes) in the text and drop the # block at the end; use 1–2 only if they are very specific."
+      },
+      "missing": {
+        "message": "No hashtag/topic: on {platform} the native tag helps discovery (recommended: {recommended}).",
+        "fix": "Add the native topic tag this network uses for discovery."
+      }
+    }
+  },
+  "hashtags.format": {
+    "message": "#{tag} contains characters that are not accepted ({chars}).",
+    "fix": "Use letters and numbers only, no spaces.",
+    "variants": {
+      "too_long": {
+        "message": "#{tag}… is {n} characters (maximum {max}).",
+        "fix": "Use a short tag."
+      },
+      "bad_chars": {
+        "message": "#{tag} contains characters that are not accepted ({chars}).",
+        "fix": "Use letters and numbers only, no spaces."
+      }
+    }
+  },
+  "hn.body": {
+    "message": "{n} paragraphs: on HN prefer 2–4 paragraphs of running prose.",
+    "fix": "",
+    "variants": {
+      "paragraphs": {
+        "message": "{n} paragraphs: on HN prefer 2–4 paragraphs of running prose.",
+        "fix": ""
+      },
+      "markdown": {
+        "message": "Headings/bulleted lists read as corporate and HN does not render Markdown.",
+        "fix": "Write in running prose."
+      },
+      "emoji": {
+        "message": "{n} emoji(s) in the text: on HN emoji reads as marketing and readers are wary.",
+        "fix": "Remove the emojis; the text has to stand on its own."
+      },
+      "hype": {
+        "message": "Hype phrase in the text ('{phrase}'): HN values dry description and measurable facts, not superlatives.",
+        "fix": "Say what the project does and which problem it solves, with a measured number."
+      }
+    }
+  },
+  "hn.title": {
+    "message": "Title without the 'Show HN:' prefix.",
+    "fix": "Use 'Show HN: [Name] – [what it does in programmer terms] ([technical detail])'.",
+    "variants": {
+      "missing_prefix": {
+        "message": "Title without the 'Show HN:' prefix.",
+        "fix": "Use 'Show HN: [Name] – [what it does in programmer terms] ([technical detail])'."
+      },
+      "caps": {
+        "message": "UPPERCASE words in the title ({words}): HN asks for titles without all caps.",
+        "fix": "Use normal capitalization."
+      },
+      "exclamation": {
+        "message": "Exclamation mark in the title: HN discourages it.",
+        "fix": "Remove it."
+      },
+      "emoji": {
+        "message": "Emoji in the title: it reads as marketing on HN.",
+        "fix": "Remove it."
+      },
+      "superlative": {
+        "message": "Superlative/hype in the title ('{word}'): HN penalizes it and readers are wary.",
+        "fix": "Replace it with a measurable fact or a dry description."
+      },
+      "pattern": {
+        "message": "Recommended pattern: 'Show HN: [Name] – [what it does] ([technical detail])'.",
+        "fix": ""
+      }
+    }
+  },
+  "hook.number": {
+    "message": "No number in the first {n} characters. A first line with a number earned ~+8% of reactions (Flypost); on X, ~1/3 of founders' viral posts open with a concrete number.",
+    "fix": "If you have a real number (cost, latency, time, size), bring it into the first line. Do not invent one."
+  },
+  "hook.prescriptive": {
+    "message": "Prescriptive hook ('you should…'): addressing the reader cost ~-10% of reactions (observational, within-creator); telling your own experience tends to work better.",
+    "fix": "Rewrite in the first person: 'I/We did X and measured Y'."
+  },
+  "hook.question": {
+    "message": "Opens with a question: in Flypost's within-creator comparison (observational, B2B creators only), reactions dropped ~17% on LinkedIn.",
+    "fix": "Open with the fact, the number or the verdict; keep the question for a specific technical close."
+  },
+  "hook.unpopular_opinion": {
+    "message": "Opening with 'unpopular opinion': the measured effect is ≈ 0 (a coin flip) and it sounds like a formula.",
+    "fix": "State the opinion directly, with the evidence from your own experience."
+  },
+  "lex.blacklist": {
+    "message": "{n} term(s) from the AI/buzzword list ({categories}; weight {weight}). It is an indication, not proof: the list comes from blogs without method and one small measurement (Sounday, Nov 2026); the vocabulary of LLMs changes per generation and people use several of these terms too.",
+    "fix": "Replace adjectives with measurements, 'serves as' with 'is', connectives with a comma/period; name the concrete object."
+  },
+  "lex.cluster": {
+    "message": "{n} distinct AI-lexicon terms in the SAME paragraph: density (not the isolated word) is the signal.",
+    "fix": "Rewrite that paragraph by hand, with simple verbs (is, has, does, cuts) and numbers."
+  },
+  "limit.bytes": {
+    "message": "Text has {n} UTF-8 bytes; the limit is {limit}.",
+    "fix": "Shorten the text."
+  },
+  "limit.text": {
+    "message": "Text has {n} {unit}; the {platform} limit is {limit}.",
+    "fix": "Cut about 30% of the filler or split it into a thread/first comment.",
+    "variants": {
+      "thread": {
+        "message": "Post {i} of the thread has {n} {unit}; the {platform} limit is {limit} per post.",
+        "fix": "Split or shorten that post."
+      },
+      "near": {
+        "message": "Text has {n} {unit}, at {pct}% of the {limit} limit.",
+        "fix": "Leave headroom: the platform may count emoji and URLs differently."
+      }
+    }
+  },
+  "limit.title": {
+    "message": "Title is {n} characters; the {platform} limit is {limit}.",
+    "fix": "Shorten it: put the core idea in the first 80 characters."
+  },
+  "links.body": {
+    "message": "External link in the post body: the evidence on reach is conflicting.",
+    "fix": "Make the post useful without a click. If the click is the goal, use a clean URL at the end and measure it on your profile.",
+    "variants": {
+      "body": {
+        "message": "External link in the post body: the evidence on reach is conflicting."
+      },
+      "end": {
+        "message": "URL at the end of the post (recommended position). External link in the post body: the evidence on reach is conflicting."
+      },
+      "mid": {
+        "message": "Link in the middle of the text: it interrupts reading and the click takes the reader away from the post. External link in the post body: the evidence on reach is conflicting."
+      }
+    }
+  },
+  "links.count": {
+    "message": "{n} unique links; {platform} accepts up to {limit} per publication.",
+    "fix": "Reduce the links."
+  },
+  "links.first_comment": {
+    "message": "Promises the link 'in the comments'. The claim that the first-comment shortcut was 'fixed' in 2026 comes from vendors, with no method; LinkedIn has not confirmed it, and there are reports that its own VP of Content uses the first comment.",
+    "fix": "Deliver the value in the post; if the click matters, use a clean URL at the end and measure it on your profile."
+  },
+  "links.utm_chatbot": {
+    "message": "Link with a chatbot utm_source: a paste residue that gives away AI-generated text.",
+    "fix": "Remove the utm_source=… parameters from the link."
+  },
+  "privacy.pii": {
+    "message": "Possible personal data ({n}): email, phone, CPF/CNPJ or internal IP.",
+    "fix": "Confirm it is public and that there is consent (LGPD); otherwise, remove it."
+  },
+  "privacy.revenue": {
+    "message": "Revenue number in the text. Founders report caution above ~US$ 10k/month (practice, not a rule); keep identifiable clients, salaries and open vulnerabilities out.",
+    "fix": "Decide consciously what to expose."
+  },
+  "proof.first_hand": {
+    "message": "No first-hand proof detected (a number with a unit, a version, a code snippet, a real error, a cost, p99). Concrete details correlate with more reactions (Flypost, observational); the skill only sees FORM, the truth is yours.",
+    "fix": "Include at least ONE detail only someone who did the work would have: the error message, the diff, the before/after latency, the invoice amount, the limitation still open."
+  },
+  "reddit.disclosure": {
+    "message": "Self-promotion post without declaring affiliation. In several subreddits (e.g. r/LocalLLaMA) disclosure is mandatory; everywhere it helps.",
+    "fix": "Say 'I'm the author' and use the right flair/megathread."
+  },
+  "reddit.title": {
+    "message": "Long title: put the core idea in the first 80–100 characters (the feed cuts it).",
+    "fix": ""
+  },
+  "secrets.leak": {
+    "message": "Possible secret in the text ({n}): key/token/credential.",
+    "fix": "Remove it BEFORE publishing and revoke/rotate the credential if it has already left your machine."
+  },
+  "style.burstiness": {
+    "message": "Low variation in sentence length: {n} sentences, mean {mean} words, CV {cv} (this is not GPTZero's 'burstiness', which measures perplexity variation). Heuristic with NO validated threshold: it only applies to long text and gives false alarms on short technical text and non-native writers.",
+    "fix": "If the text feels monotonous, alternate a dry 4-word sentence with a longer period that details a real constraint."
+  },
+  "style.long_sentence": {
+    "message": "{n} sentence(s) over {max} words.",
+    "fix": "Split them in two."
+  },
+  "style.reading_level": {
+    "message": "Reading level {band} ({index}; {avg} words/sentence). AuthoredUp (vendor estimate, no published method) cites >35% less reach above 10th grade; the index is a triage estimate, not an exact score.",
+    "fix": "Short sentences, everyday vocabulary, no academic padding.",
+    "variants": {
+      "en_text": {
+        "message": "Reading level {band} ({index}; {avg} words/sentence). AuthoredUp (vendor estimate, no published method) cites >35% less reach above 10th grade; the index is a triage estimate, not an exact score."
+      },
+      "pt_text": {
+        "message": "Reading level {band} ({index}; {avg} words/sentence). AuthoredUp (vendor estimate, no published method) cites >35% less reach above 10th grade; the index here is a proxy NOT validated for Portuguese (the US school year has no validated equivalent)."
+      }
+    }
+  },
+  "style.rule_of_three": {
+    "message": "{n} three-adjective list(s) ('fast, secure and scalable'): a forced rule of three, catalogued as an LLM signal (weaker in marketing copy).",
+    "fix": "Use two items when two are enough, or four when there are four; replace adjectives with measurements."
+  },
+  "unicode.bold": {
+    "message": "{n} letters in Unicode bold/italic ({pct}% of the text). The 'Mathematical Alphanumeric Symbols' block is not meant for running text; the effect on search and screen readers is unproven (reports vary), it can become an empty box on old devices and (vendor estimate) counts 2 UTF-16 units per letter. LinkedIn's native bold button is only in a limited test.",
+    "fix": "Build hierarchy with line breaks and numbers. If you use it, only in 1–2 short result sentences (skill heuristic, no study), never in keywords or project names."
+  },
+  "voice.first_person": {
+    "message": "No first person: opening and telling it in the first person ('I', 'We', 'Our') earned ~+19% of reactions; a real story earned ~+33%.",
+    "fix": "Write as the person who builds it (personal profile), not in an institutional voice."
+  },
+  "x.first_tweet_link": {
+    "message": "Link in the first tweet of the thread: X demoted links in the body; put the repo/product link in your first reply.",
+    "fix": ""
+  },
+  "x.thread": {
+    "message": "Thread with {n} tweets: put the substance in the first 2–3 (self-contained); falling engagement on the later ones penalizes the chain.",
+    "fix": "",
+    "variants": {
+      "over": {
+        "message": "Tweet {i} of the thread weighs {n} (> {limit}).",
+        "fix": "Split the tweet."
+      },
+      "info": {
+        "message": "Thread with {n} tweets: put the substance in the first 2–3 (self-contained); falling engagement on the later ones penalizes the chain.",
+        "fix": ""
+      }
+    }
+  },
+  "_checklist": {
+    "1": "Fold test (140 characters / 3 lines)",
+    "2": "Standalone value (zero-click)",
+    "3": "Generic-text patterns (weak signals)",
+    "4": "Lexical purge and burstiness",
+    "5": "First-hand proof",
+    "6": "Formatting audit",
+    "7": "Hashtag and link hygiene",
+    "8": "Visual asset quality and safety",
+    "9": "Dimension and alt-text compliance",
+    "10": "Critical window readiness (15 to 90 minutes)"
+  },
+  "_labels": {
+    "native.chars": "characters",
+    "native.utf16": "UTF-16 units",
+    "native.x_weighted": "X weight (URL = 23, emoji/CJK = 2)",
+    "native.graphemes": "graphemes",
+    "native.threads": "Threads units (emoji = UTF-8 bytes)",
+    "category.adjetivo-hype": "hype adjective",
+    "category.buzzword-marketing": "marketing buzzword",
+    "category.cliche": "cliché",
+    "category.cliche-estilo": "style cliché",
+    "category.conectivo": "connective",
+    "category.muleta-de-modelo": "LLM crutch",
+    "category.substantivo-vazio": "empty noun",
+    "category.verbo-consultoria": "consultancy verb",
+    "category.wikipedia-pt": "Wikipedia (PT) list",
+    "reading.muito fácil": "very easy",
+    "reading.fácil": "easy",
+    "reading.médio": "medium",
+    "reading.difícil (ensino médio)": "hard (high school)",
+    "reading.difícil (acima do 10º ano)": "hard (above 10th grade)",
+    "reading.muito difícil": "very hard",
+    "grade.LGPD (orientação)": "LGPD (guidance)",
+    "grade.acúmulo de sinais (ACL 2025; Flypost)": "signal accumulation (ACL 2025; Flypost)",
+    "grade.alegação de fornecedores": "vendor claim",
+    "grade.boa prática": "good practice",
+    "grade.catálogo (README)": "catalogue (README)",
+    "grade.catálogo (README/Wikipédia)": "catalogue (README/Wikipedia)",
+    "grade.catálogo (Wikipédia)": "catalogue (Wikipedia)",
+    "grade.estimativa de fornecedor": "vendor estimate",
+    "grade.evidência conflitante": "conflicting evidence",
+    "grade.heurística": "heuristic",
+    "grade.heurística do manual (sem estudo)": "manual heuristic (no study)",
+    "grade.heurística sem limiar validado": "heuristic with no validated threshold",
+    "grade.indício": "indication",
+    "grade.indício (léxico muda por geração)": "indication (lexicon changes per generation)",
+    "grade.medição de fornecedores": "vendor measurement",
+    "grade.observacional (Flypost)": "observational (Flypost)",
+    "grade.observacional (Flypost, intra-criador)": "observational (Flypost, within-creator)",
+    "grade.observacional (fonte única)": "observational (single source)",
+    "grade.observacional / oficial por rede": "observational / official per network",
+    "grade.oficial": "official",
+    "grade.oficial (API)": "official (API)",
+    "grade.oficial (diretrizes)": "official (guidelines)",
+    "grade.oficial/boa prática": "official/good practice",
+    "grade.pouco provado": "little proven",
+    "grade.prática": "practice",
+    "grade.regra de comunidade": "community rule",
+    "grade.resíduo objetivo": "objective residue",
+    "grade.sinal fraco": "weak signal",
+    "provenance.documentado em EN": "documented in EN",
+    "provenance.sem fonte": "no source",
+    "provenance.tradução do inglês": "translation from English",
+    "provenance.blog sem método": "blog without method",
+    "provenance.clichê de estilo": "cliché list",
+    "provenance.buzzword de marketing": "marketing list",
+    "provenance.medido em PT-BR": "measured in PT-BR",
+    "provenance.Wikipédia PT": "Wikipedia PT",
+    "suggest.corte": "cut",
+    "suggest.corte (PT-PT arcaico)": "cut (archaic PT-PT)",
+    "suggest.corte a muleta de transição": "cut the transition crutch",
+    "suggest.corte e comece pelo fato": "cut it and start with the fact",
+    "suggest.corte e termine no último fato": "cut it and end on the last fact",
+    "suggest.corte ou use 'além disso' com parcimônia": "cut it or use 'also' sparingly",
+    "suggest.diga o fato direto": "say the fact directly",
+    "suggest.diga o passo concreto": "name the concrete step",
+    "suggest.diga o que faz, com número": "say what it does, with a number",
+    "suggest.diga o que há de novo, com dados": "say what is new, with data",
+    "suggest.diga onde fica, concretamente": "say concretely where it is",
+    "suggest.dê a notícia direto": "give the news directly",
+    "suggest.mostre a diferença com um número": "show the difference with a number",
+    "suggest.nomeie o objeto concreto": "name the concrete object",
+    "suggest.nomeie os meses/etapas reais": "name the real months/steps",
+    "suggest.numere ou use 'depois'; evite fechar toda lista com 'por fim'": "number it or use 'then'; do not close every list with 'finally'",
+    "suggest.troque o gerúndio por uma frase com ponto": "replace the gerund with a full sentence",
+    "suggest.troque por fato": "replace with a fact",
+    "suggest.troque por medição": "replace with a measurement",
+    "suggest.use 'aumentar' com número": "use 'increase' with a number",
+    "suggest.use 'estrutura' ou nomeie": "use 'structure' or name it",
+    "suggest.use 'incentivar' ou corte": "use 'encourage' or cut it",
+    "suggest.use 'mostrar'": "use 'show'",
+    "suggest.use 'permitir'": "use 'allow'",
+    "suggest.use 'também' ou um novo período": "use 'also' or a new sentence",
+    "suggest.use 'tem' ou 'é'": "use 'has' or 'is'",
+    "suggest.use 'usar'": "use 'use'",
+    "suggest.use 'ver', 'abrir', 'olhar'": "use 'see', 'open', 'look'",
+    "suggest.use 'é'": "use 'is'",
+    "suggest.afirme a causa sem a metáfora": "state the cause without the metaphor",
+    "suggest.cite o fato que torna conhecido": "cite the fact that makes it known"
+  },
+  "_ui": {
+    "footer": "Measures form (limits, patterns, residue, secrets). It does not verify facts, authorship or AI detectors.",
+    "verdict.reprovado": "FAILED",
+    "verdict.ajustar": "ADJUST",
+    "verdict.aprovado": "APPROVED",
+    "severity.error": "ERROR",
+    "severity.warn": "WARN",
+    "severity.info": "INFO",
+    "lint.header": "LINT · {platform} · {kind} · language {lang}  →  VERDICT: {verdict}  ({errors} errors · {warnings} warnings · {infos} infos)",
+    "lint.approved_note": " (no form findings)",
+    "lint.hidden": "({n} lower-severity finding(s) hidden by --min-severity)",
+    "lint.stats": "Text: {chars} characters (UTF-16: {utf16}; graphemes: {graphemes}) · {words} words · {paragraphs} paragraphs · {sentences} sentences (mean {mean} words, CV {cv}) · {hashtags} hashtags · {links} links",
+    "lint.native_posts": "Native count ({label}) per post:",
+    "lint.native_post": "  post {post}: {count}/{limit}",
+    "lint.native_count": "Count: {count}/{limit} ({label})",
+    "lint.fold_title": "Fold (what the reader sees before 'see more'):",
+    "lint.fold_mobile": "  mobile   : {text!r}",
+    "lint.fold_desktop": "  desktop  : {text!r}",
+    "lint.grade": "  (evidence: {grade})",
+    "lint.fix": "        Fix: {fix}",
+    "lint.evidence": "        Evidence: {text}",
+    "lint.no_findings": "No findings at this severity.",
+    "lint.checklist_na": "The post checklist does not apply to {kind} (it measures the full post, not the isolated piece).",
+    "lint.checklist_title": "Pre-publication checklist (10 points):",
+    "lint.manual_note": "  (human/agent judgement)",
+    "lint.partial_note": "  (confirm manually / use image-check)",
+    "lint.sources_title": "Sources for the triggered rules:",
+    "imagecheck.header": "IMAGE-CHECK · {file} · {kind} {width}×{height} (ratio {ratio}) · {bytes} bytes · platform {platform} → {verdict} ({errors} errors · {warnings} warnings)",
+    "imagecheck.fix": "\n          Fix: {hint}",
+    "limits.header": "{name} — limits and policies (verified on {verified}; confidence: {confidence})",
+    "limits.fold": "  Fold: ~{mobile} (mobile) / ~{desktop} (desktop) / {lines} lines; a blank line counts",
+    "limits.hashtags": "  Hashtags: recommended {recommended} — {message}",
+    "limits.links": "  Links: {message}",
+    "limits.evidence_title": "  Evidence (value · confidence · type · base item):"
+  }
+}

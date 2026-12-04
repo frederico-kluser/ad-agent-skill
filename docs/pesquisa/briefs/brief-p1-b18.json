@@ -1,0 +1,212 @@
+{
+ "pass": 1,
+ "batch": 18,
+ "total": 18,
+ "sources": [
+  "buffer-com-resources-social-media-metrics",
+  "buffer-com-resources-state-of-social-media-engagement-2026",
+  "buffer-com-resources-twitter-timeline-algorithm",
+  "bytediagram-com-blog-best-free-tools-animated-architecture-diagrams-html",
+  "cbs-dk-en-latest-ai-labels-reduce-social-media-engagement"
+ ],
+ "items": [
+  {
+   "id": "med.buffer.denominator-ambiguous",
+   "claim": "Na Buffer (relatório de 5/mar/2026) a taxa é engajamentos ÷ alcance, com impressões/views como substituto: artigo, Central de Ajuda e guia de métricas concordam. Só a página-resumo do relatório cita (curtidas+comentários+compartilhamentos+salvamentos) ÷ seguidores × 100.",
+   "value": "engajamentos ÷ alcance (impressões/views como substituto)",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "buffer-com-resources-social-media-metrics",
+   "fonte_titulo": "20 Social Media Metrics to Track (With Formulas and Benchmarks)",
+   "nivel": "B",
+   "url": "https://buffer.com/resources/social-media-metrics"
+  },
+  {
+   "id": "fmt.x.free-accounts-links-near-zero",
+   "claim": "Buffer (18,8 M posts de 71 mil contas do X): desde mar/2025 posts com link de contas gratuitas têm ~0% de engajamento (texto ~0,40%, vídeo ~0,25%); em Premium, link ~0,28%, texto ~0,90%, vídeo ~0,85%. Premium tem ~10× mais alcance por post.",
+   "value": "links de contas gratuitas ~0% desde mar/2025",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "buffer-com-resources-state-of-social-media-engagement-2026",
+   "fonte_titulo": "The State of Social Media Engagement in 2026: 52M+ Posts Analyzed",
+   "nivel": "B",
+   "url": "https://buffer.com/resources/state-of-social-media-engagement-2026/"
+  },
+  {
+   "id": "fmt.buffer.sample-52m",
+   "claim": "O relatório da Buffer analisa mais de 52 milhões de posts de 200.000+ contas (Instagram, TikTok, LinkedIn, X, Threads, Facebook e Bluesky), coletados de janeiro/2024 a dezembro/2025 e publicados em 5/mar/2026.",
+   "value": "52+ milhões de posts; 200.000+ contas",
+   "tipo": "estudo-observacional",
+   "confianca": "alta",
+   "fonte": "buffer-com-resources-state-of-social-media-engagement-2026",
+   "fonte_titulo": "The State of Social Media Engagement in 2026: 52M+ Posts Analyzed",
+   "nivel": "B",
+   "url": "https://buffer.com/resources/state-of-social-media-engagement-2026/"
+  },
+  {
+   "id": "med.buffer.platform-metrics",
+   "claim": "Na análise de formatos da Buffer a métrica varia: taxa de engajamento na maioria das redes, % do alcance no Instagram, interações totais no Bluesky e Mastodon, views no YouTube. O LinkedIn inclui cliques na taxa; a maioria das outras redes não.",
+   "value": "LinkedIn inclui cliques",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "buffer-com-resources-state-of-social-media-engagement-2026",
+   "fonte_titulo": "The State of Social Media Engagement in 2026: 52M+ Posts Analyzed",
+   "nivel": "B",
+   "url": "https://buffer.com/resources/state-of-social-media-engagement-2026/"
+  },
+  {
+   "id": "exp.buffer.platform-medians-2025",
+   "claim": "Buffer, mediana geral de engajamento em 2025 (entre parênteses, 2024): LinkedIn ~6,1% (~6,5%), a mais alta do dataset; X ~2,8% (~2,0%); Threads ~3,6% (~4,4%).",
+   "value": "LinkedIn ~6,1%; X ~2,8%; Threads ~3,6%",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "buffer-com-resources-state-of-social-media-engagement-2026",
+   "fonte_titulo": "The State of Social Media Engagement in 2026: 52M+ Posts Analyzed",
+   "nivel": "B",
+   "url": "https://buffer.com/resources/state-of-social-media-engagement-2026/"
+  },
+  {
+   "id": "fmt.buffer.dominant-format-flips",
+   "claim": "Na Buffer (dados de 2025) o formato dominante muda por rede: LinkedIn = carrossel/PDF, Threads = vídeo, X = texto (quase empatado com imagem). Não há formato campeão universal: escolher o formato por plataforma.",
+   "value": "",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "buffer-com-resources-state-of-social-media-engagement-2026",
+   "fonte_titulo": "The State of Social Media Engagement in 2026: 52M+ Posts Analyzed",
+   "nivel": "B",
+   "url": "https://buffer.com/resources/state-of-social-media-engagement-2026/"
+  },
+  {
+   "id": "fmt.buffer.link-not-always-last",
+   "claim": "Link externo fica por último só em Threads (2,34%) e X (2,25%). No LinkedIn o texto puro (3,18%) fica abaixo do link (3,81%); no Bluesky link e texto empatam (mediana de 3 interações). Buffer, dados de 2025, publicado em 5/mar/2026.",
+   "value": "LinkedIn: texto 3,18% < link 3,81%",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "buffer-com-resources-state-of-social-media-engagement-2026",
+   "fonte_titulo": "The State of Social Media Engagement in 2026: 52M+ Posts Analyzed",
+   "nivel": "B",
+   "url": "https://buffer.com/resources/state-of-social-media-engagement-2026/"
+  },
+  {
+   "id": "fmt.linkedin.carousel-lead-unstable",
+   "claim": "No LinkedIn, tratar carrossel/PDF e multi-imagem como empatados no topo, ambos acima de imagem única e texto. O líder do Socialinsider muda: 2024 multi-imagem 6,60% > documento 6,10%; 2025 documento 7,00% > 6,45%; 2º tri/2026 multi-imagem 6,90% > documento 6,60%.",
+   "value": "documento ≈ multi-imagem > imagem única > texto",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "buffer-com-resources-state-of-social-media-engagement-2026",
+   "fonte_titulo": "The State of Social Media Engagement in 2026: 52M+ Posts Analyzed",
+   "nivel": "B",
+   "url": "https://buffer.com/resources/state-of-social-media-engagement-2026/"
+  },
+  {
+   "id": "fmt.buffer.year-label",
+   "claim": "As medianas por formato da Buffer vêm de dados de 2025 (coleta de jan/2024 a dez/2025), publicadas em 5/mar/2026. Rotular 'Buffer, dados de 2025 (publicado em mar/2026)'.",
+   "value": "dados de 2025",
+   "tipo": "estudo-observacional",
+   "confianca": "alta",
+   "fonte": "buffer-com-resources-state-of-social-media-engagement-2026",
+   "fonte_titulo": "The State of Social Media Engagement in 2026: 52M+ Posts Analyzed",
+   "nivel": "B",
+   "url": "https://buffer.com/resources/state-of-social-media-engagement-2026/"
+  },
+  {
+   "id": "th.fmt.buffer-engagement-by-format",
+   "claim": "Buffer (2025, mediana da taxa de engajamento no Threads): vídeo 5,55%; imagem 4,55%; texto 2,79%; link 2,34%. Posts com link ficam em último entre os quatro formatos; fonte única de analytics, correlação e não prova de penalidade.",
+   "value": "vídeo 5,55 / imagem 4,55 / texto 2,79 / link 2,34 (%)",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "buffer-com-resources-state-of-social-media-engagement-2026",
+   "fonte_titulo": "The State of Social Media Engagement in 2026: 52M+ Posts Analyzed",
+   "nivel": "B",
+   "url": "https://buffer.com/resources/state-of-social-media-engagement-2026/"
+  },
+  {
+   "id": "th.measurement.buffer-engagement-definition",
+   "claim": "No Buffer, a taxa de engajamento = engajamentos ÷ alcance (contas únicas que viram o post); sem alcance, usa-se o equivalente mais próximo (impressões ou views). No Threads, engajamentos = curtidas + reposts + respostas + citações.",
+   "value": "engajamentos ÷ alcance",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "buffer-com-resources-state-of-social-media-engagement-2026",
+   "fonte_titulo": "The State of Social Media Engagement in 2026: 52M+ Posts Analyzed",
+   "nivel": "B",
+   "url": "https://buffer.com/resources/state-of-social-media-engagement-2026/"
+  },
+  {
+   "id": "fmt.x.ordinal-text-reach",
+   "claim": "Ordinal (X): posts só de texto têm média de 35.975 impressões contra 18.334 dos posts com imagem (quase o dobro de alcance), mas a imagem converte maior parcela de quem alcança. Resumo da Ordinal: alcance = texto; interação por visualização = imagem.",
+   "value": "35.975 vs 18.334 impressões",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "buffer-com-resources-state-of-social-media-engagement-2026",
+   "fonte_titulo": "The State of Social Media Engagement in 2026: 52M+ Posts Analyzed",
+   "nivel": "B",
+   "url": "https://buffer.com/resources/state-of-social-media-engagement-2026/"
+  },
+  {
+   "id": "fmt.x.text-vs-image-tradeoff",
+   "claim": "No X, 'texto curto e afiado vence' só em parte: texto lidera a taxa mediana na Buffer (3,56% vs imagem 3,40%, quase empate) e tem ~2× as impressões (Ordinal), mas a imagem converte mais por impressão (0,79% vs 0,68%).",
+   "value": "texto: alcance; imagem: taxa por impressão",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "buffer-com-resources-twitter-timeline-algorithm",
+   "fonte_titulo": "Buffer: guia sobre o algoritmo da timeline do X (título não exibido na extração)",
+   "nivel": "B",
+   "url": "https://buffer.com/resources/twitter-timeline-algorithm/"
+  },
+  {
+   "id": "tool.bytediagram",
+   "claim": "ByteDiagram (bytediagram.com) existe. Segundo o próprio fornecedor (blog de 06/10/2026), o plano gratuito inclui GIF (animado e Timeline) e o MP4 está só nos planos pagos. Limites do free em 07/10/2026: projetos ilimitados, 2 créditos de IA/mês e até 30 nós.",
+   "value": "GIF grátis; MP4 pago; free: 30 nós, 2 créditos de IA/mês",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "bytediagram-com-blog-best-free-tools-animated-architecture-diagrams-html",
+   "fonte_titulo": "Best Free Tools for Animated Architecture Diagrams",
+   "nivel": "B",
+   "url": "https://bytediagram.com/blog/best-free-tools-animated-architecture-diagrams.html"
+  },
+  {
+   "id": "ai.cbs.rotulo-queda-engajamento-q19a",
+   "claim": "Efeito causal do rótulo (CBS, 2 experimentos online): com conteúdo idêntico, rotular o post como IA reduz o engajamento emocional. Conteúdo emocional: −24 pp (AI-enhanced) e −46 pp (AI-generated); conteúdo racional: −13 pp e −27 pp. O efeito é do rótulo visível, não de a IA ter escrito.",
+   "value": "emocional −24/−46 pp; racional −13/−27 pp (AI-enhanced/AI-generated)",
+   "tipo": "estudo-controlado",
+   "confianca": "moderada",
+   "fonte": "cbs-dk-en-latest-ai-labels-reduce-social-media-engagement",
+   "fonte_titulo": "AI labels reduce social media engagement",
+   "nivel": "B",
+   "url": "https://www.cbs.dk/en/latest/ai-labels-reduce-social-media-engagement"
+  },
+  {
+   "id": "ai.label.cbs-effect-sizes",
+   "claim": "Com rótulo visível, o engajamento caiu (pp): em conteúdo emocional, 'AI-generated' -46 e 'AI-enhanced' -24; em conteúdo racional, 'AI-generated' -27 e 'AI-enhanced' -13. O efeito é do rótulo (conteúdo idêntico), não de um texto que apenas soa como IA.",
+   "value": "-46 / -27 / -24 / -13 pp",
+   "tipo": "estudo-controlado",
+   "confianca": "moderada",
+   "fonte": "cbs-dk-en-latest-ai-labels-reduce-social-media-engagement",
+   "fonte_titulo": "AI labels reduce social media engagement",
+   "nivel": "B",
+   "url": "https://www.cbs.dk/en/latest/ai-labels-reduce-social-media-engagement"
+  },
+  {
+   "id": "ai.label.cbs-timing",
+   "claim": "Quando conteúdo 'AI-enhanced' foi rotulado só depois de visto, o efeito negativo (em conteúdo emocional) caiu cerca de 13 pontos percentuais; para conteúdo totalmente gerado por IA, o momento do rótulo não fez diferença e a queda de engajamento foi a mesma.",
+   "value": "13 pp (efeito reduzido)",
+   "tipo": "estudo-controlado",
+   "confianca": "moderada",
+   "fonte": "cbs-dk-en-latest-ai-labels-reduce-social-media-engagement",
+   "fonte_titulo": "AI labels reduce social media engagement",
+   "nivel": "B",
+   "url": "https://www.cbs.dk/en/latest/ai-labels-reduce-social-media-engagement"
+  },
+  {
+   "id": "ai.cbs.desenho-2-experimentos-q19a",
+   "claim": "A CBS conduziu duas experiências online com quase 700 participantes, que viram posts rotulados como human-created, AI-enhanced ou AI-generated. O estudo é de Freya Seeger, Michael Wessel e Christiane Lehrer, publicado na revista Electronic Markets.",
+   "value": "2 experimentos; quase 700 participantes",
+   "tipo": "estudo-controlado",
+   "confianca": "moderada",
+   "fonte": "cbs-dk-en-latest-ai-labels-reduce-social-media-engagement",
+   "fonte_titulo": "AI labels reduce social media engagement",
+   "nivel": "B",
+   "url": "https://www.cbs.dk/en/latest/ai-labels-reduce-social-media-engagement"
+  }
+ ]
+}

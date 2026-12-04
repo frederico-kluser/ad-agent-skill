@@ -1,0 +1,233 @@
+{
+  "fatia": "f08",
+  "nos": ["Q29", "Q30", "Q31", "Q32"],
+  "lacunas": [
+    {
+      "pergunta": "Qual é a matriz de canais por tipo de empresa/objetivo (lib OSS, dev tool SaaS, B2B SaaS, app B2C, consultoria/contratação, marca pessoal) — canal primário e secundário, pré-requisito, esforço, faixa esperada e nível de evidência?",
+      "origem": "brief",
+      "prioridade": "alta",
+      "pai": "Q29",
+      "porque": "O critério 9 do Brief pede essa matriz (a metade brasileira está na lacuna seguinte); a fatia traz regras de canal em prosa e números de audiência, mas nenhuma matriz por tipo de empresa/objetivo. Sem ela, o planejador de canais — a função que responde 'onde publicar' — não tem de onde escolher para app B2C, consultoria ou marca pessoal e pode improvisar.",
+      "acao_sugerida_para_a_skill": "Publicar a matriz como tabela versionada (seis tipos × objetivos), com canal primário/secundário, pré-requisito, esforço, faixa de resultado e confiança por célula; células sem evidência entram como 'não verificado', não como recomendação."
+    },
+    {
+      "pergunta": "Quais canais brasileiros (LinkedIn BR, X/Bluesky BR, Threads BR, comunidades Discord/Telegram/WhatsApp/Slack, newsletters, podcasts e eventos) funcionam para cada tipo de empresa/objetivo, com regra de autopromoção, tamanho/atividade e evidência de desempenho 2025-2026?",
+      "origem": "brief",
+      "prioridade": "alta",
+      "pai": "Q29",
+      "porque": "A metade brasileira do critério 9 é a que o próprio §0 declara não pesquisada ('LinkedIn/X/Threads/Bluesky BR não pesquisados'); Q29.1 cobre TabNews e r/brdev por trechos, Q29.3 acrescenta comunidades e podcasts, e ambos listam Bluesky BR, comunidades, newsletters e eventos como não verificados. O usuário-alvo é brasileiro e a skill promete canais BR.",
+      "acao_sugerida_para_a_skill": "Por canal BR: regra lida (com data), tamanho/atividade e um indício de desempenho; onde não houver, dizer 'não verificado' e limitar a recomendação a pré-requisitos e riscos."
+    },
+    {
+      "pergunta": "Qual é o texto completo, datado e com exceções da regra do r/brdev sobre projeto pessoal versus produto, e reenquadrar um lançamento como 'pergunta ou revisão técnica' é permitido pela regra ou é evasão sujeita a remoção/ban?",
+      "origem": "Q29.3",
+      "prioridade": "alta",
+      "pai": "Q29",
+      "porque": "A regra foi lida só por snippet e por comunicados de moderação, mas Q29.3 conclui que o texto 'deve ser enquadrado como pergunta ou revisão técnica, nunca como lançamento' [S308]. Se a intenção continua sendo captar usuários, isso contorna uma proibição explícita; o dossiê já mostra banimento no TabNews por manipulação e sinalização de spam no Lobsters. É o conselho com maior risco de dano direto ao usuário.",
+      "acao_sugerida_para_a_skill": "Ler a regra viva e o histórico de moderação antes de recomendar; proibir o reenquadramento quando o objetivo for divulgar; se a regra permitir discussão técnica sem produto, exigir que o produto não seja o assunto."
+    },
+    {
+      "pergunta": "Qual é a distribuição/taxa-base de resultado (não só casos de sucesso) por canal — percentual de posts/lançamentos que fracassam, mediana e quartis de impressões, cliques, cadastros e estrelas — e o horizonte de tempo de cada um, para LinkedIn, X, Threads, Bluesky, Reddit, Product Hunt e Hacker News?",
+      "origem": "Q30",
+      "prioridade": "alta",
+      "pai": "Q30",
+      "porque": "Q30 é 'respondida/moderada', mas os números de Product Hunt vêm de casos de sucesso (OpenStatus, Documenso, Specify, Dub), os de LinkedIn são uma faixa de fornecedor sem n nem data, e não há faixa para Reddit nem Bluesky; as 11 lacunas do próprio nó incluem 'Reddit: nenhuma fonte confiável lida'. Sem denominador, 'faixas realistas' viram viés de sobrevivência e podem induzir o usuário a superestimar o retorno.",
+      "acao_sugerida_para_a_skill": "Publicar, por canal, mediana/quartis e taxa-base de fracasso quando existirem; separar casos de sucesso de distribuição; onde só houver caso único, rotular 'anedota' e não 'faixa'."
+    },
+    {
+      "pergunta": "Que evidência (canal, regra, número) existe para app B2C, consultoria/contratação e marca pessoal — três dos seis tipos que o nó enumera e que a resposta não cobre?",
+      "origem": "Q29",
+      "prioridade": "media",
+      "pai": "Q29",
+      "porque": "A resposta de Q29 só fundamenta dev tool B2B/OSS (SO Survey, comunidades, docs); não há canal, regra ou número para app B2C, consultoria/contratação ou marca pessoal, e a matriz por tipo depende desses insumos. Sem isso, as células desses tipos ficariam vazias ou preenchidas por analogia.",
+      "acao_sugerida_para_a_skill": "Cobrir os três tipos com pelo menos um canal e um pré-requisito verificados; o que não houver entra como 'não verificado' na matriz, sem inventar correspondência."
+    },
+    {
+      "pergunta": "Quais são as regras oficiais (ou a ausência declarada) de Hashnode, Indie Hackers, YouTube, GitHub Trending/Discussions e Hacker Newsletter, que Q29.2 nomeia mas deixa sem fonte lida?",
+      "origem": "Q29.2",
+      "prioridade": "media",
+      "pai": "Q29",
+      "porque": "O próprio Q29.2 diz que esses canais 'ficaram sem fonte oficial lida (11 de 11 chamadas gastas)'. A resposta é 'respondida/moderada', mas recomenda canais cujos pré-requisitos não foram verificados; o planejador pode tratá-los como equivalentes aos que têm regra lida.",
+      "acao_sugerida_para_a_skill": "Marcar esses canais como 'sem regra verificada' no planejador; não os recomendar sem pré-requisito lido; registrar a ausência em vez de generalizar a partir de Product Hunt/dev.to."
+    },
+    {
+      "pergunta": "Para mídia paga: quando vale e quando não vale (critério de decisão), qual o custo em reais/realidade brasileira e existe benchmark independente para Reddit/X?",
+      "origem": "Q31",
+      "prioridade": "media",
+      "pai": "Q31",
+      "porque": "Q31.3 declara que 'nenhum cobre o Brasil (tudo em US$, EUA/global)' e que não há benchmark independente para Reddit/X; Q31.1 está 'parcial/baixa' e o 'quando vale' não aparece no texto visível. Sem isso, um dev solo brasileiro pode aplicar CPL de US$ 164–376 ou o mínimo de US$ 1.000 da EthicalAds a um orçamento em BRL.",
+      "acao_sugerida_para_a_skill": "Dar regra de decisão explícita (objetivo, orçamento mínimo, custo por resultado versus alternativa orgânica) e converter/rotular moeda e país; para Reddit/X, dizer 'sem benchmark independente'."
+    },
+    {
+      "pergunta": "Como medir resultado por canal na prática — UTM, GitHub referrers/Traffic, star history, canais que removem parâmetros (Lobsters), janela de comparação e limites de atribuição — já que o texto visível de Q30 termina em '[…]' antes dessa parte?",
+      "origem": "Q30",
+      "prioridade": "media",
+      "pai": "Q30",
+      "porque": "O critério 10 do Brief inclui 'método de medição', e Q30 é o nó que promete UTM/referrers/star history; na fatia a resposta é truncada e o §0 não cita essa parte como pendência. Sem método, as faixas não são verificáveis nem comparáveis entre campanhas.",
+      "acao_sugerida_para_a_skill": "Publicar um protocolo mínimo (parâmetro UTM por canal, referrers do GitHub, star history, janelas de 48 h/7 dias/30 dias) e dizer o que cada canal esconde; se o texto completo existir em kb.json, trazê-lo para o dossiê."
+    },
+    {
+      "pergunta": "Quais restrições de política e specs de criativo de LinkedIn Ads, Reddit Ads e X Ads (formatos, limites, aprovação) que Q31.1 promete, mas cujo texto visível termina em '[…]' antes de as apresentar?",
+      "origem": "Q31.1",
+      "prioridade": "baixa",
+      "pai": "Q31",
+      "porque": "O título de Q31.1 lista 'restrições de política relevantes, specs de criativo e quando vale'; a resposta visível cobre preços e mínimos e para em '[…]'. A skill pode recomendar um formato ou segmentação que a plataforma rejeita.",
+      "acao_sugerida_para_a_skill": "Se o conteúdo existir, resumi-lo por plataforma com fonte oficial; se não, marcar 'não verificado' e não aconselhar formato/segmentação específicos."
+    },
+    {
+      "pergunta": "Existe benchmark independente (mais de 1 prompt, mais de 1 modelo, com score numérico de fidelidade de texto) para os modelos de imagem que a skill pode usar, e não apenas o teste de 1 prompt/6 modelos publicado pela OpenRouter?",
+      "origem": "Q32.1",
+      "prioridade": "media",
+      "pai": "Q32",
+      "porque": "Q32.1 é 'parcial/baixa' e o único teste de texto é da própria OpenRouter (1 prompt, 6 modelos, 18/09/2026), fornecedora da rota; as páginas de benchmark não têm score numérico extraível. O critério 11 segue aberto por isso, e a skill não pode prometer texto correto.",
+      "acao_sugerida_para_a_skill": "Manter 'texto pode falhar' e a conferência obrigatória; se não houver benchmark independente, não comparar modelos por fidelidade de texto — só por custo/latência."
+    },
+    {
+      "pergunta": "O que caracteriza 'cara de IA' em ativos não fotorrealistas e que evidência sustenta que as regras de prompt (paleta, negativas, composição) a evitam?",
+      "origem": "Q32",
+      "prioridade": "media",
+      "pai": "Q32",
+      "porque": "A fatia ensina a anatomia do prompt e a evitar fotorrealismo (o §1 diz que a trava anti-fotorrealismo é prudência de produto baseada em um único fornecedor [S407]), mas não define sinais de 'cara de IA' nem mostra evidência de que as negativas/paleta reduzam essa percepção. A skill pode vender gosto como achado.",
+      "acao_sugerida_para_a_skill": "Separar 'evidência' de 'heurística de design': lista curta de sinais rotulada como opinião/prática, sem prometer que evita detecção."
+    },
+    {
+      "pergunta": "Há relatos verificáveis de devs/mantenedores brasileiros que divulgaram em TabNews, r/brdev, LinkedIn BR ou comunidades BR (resultados, recepção à autopromoção e a projeto feito com IA)?",
+      "origem": "brief",
+      "prioridade": "media",
+      "pai": "Q29",
+      "porque": "O Brief lista 'Praticante dev/OSS' e 'Contexto Brasil' entre as perspectivas; a fatia só tem casos dos EUA/indie (Michael Lin, Cronitor, Product Hunt) e números de survey global. A voz de quem já publicou nos canais BR — e o custo reputacional de errar — não aparece.",
+      "acao_sugerida_para_a_skill": "Buscar dois ou três relatos de primeira mão (com link e data) ou declarar a ausência; não extrapolar casos dos EUA para o usuário brasileiro."
+    },
+    {
+      "pergunta": "Quais proporções/tamanhos usar para cada placement (LinkedIn, X, Threads, Bluesky, Reddit, carrossel, capa) ao gerar um ativo, e onde estão as specs oficiais?",
+      "origem": "Q32",
+      "prioridade": "baixa",
+      "pai": "Q32",
+      "porque": "O título de Q32 pede 'formatos e tamanhos por plataforma', mas a resposta visível só dá aspect_ratio da API do OpenRouter (1:1, 4:5, 16:9); não há mapa por plataforma nem remissão a Q26/§4, onde as specs podem estar. O leitor de Q32 não consegue escolher o tamanho.",
+      "acao_sugerida_para_a_skill": "Remeter à matriz de ativos/specs (Q26/§4) e dar, por placement, proporção e px oficiais; onde só houver convenção, rotular."
+    },
+    {
+      "pergunta": "Quais eventos/meetups brasileiros (e regras de submissão de newsletters/podcasts BR) podem ser usados para divulgar, com público e regra de patrocínio/apresentação?",
+      "origem": "Q29.3",
+      "prioridade": "baixa",
+      "pai": "Q29",
+      "porque": "Q29.3 promete eventos/meetups BR, mas o texto visível não cita nenhum evento; newsletters/podcasts aparecem sem regra pública de submissão (Hipsters, Data Hackers). O planejador pode recomendar 'vá a meetups' sem canal, público ou regra.",
+      "acao_sugerida_para_a_skill": "Listar eventos com site/data/call for papers e regra de patrocínio lida; se não houver, dizer 'não verificado' e não usar como canal."
+    }
+  ],
+  "afirmacoes_frageis": [
+    {
+      "no": "Q30",
+      "afirmacao": "No LinkedIn, posts de contas com menos de 1 mil seguidores têm ~150–200 impressões; de 1–5 mil, ~480–500; de 10–25 mil, ~1,2 mil; de 25–50 mil, ~2,1–2,5 mil [S323][S324], com queda de 50–65% nas impressões segundo 'relatórios citados' [S325].",
+      "motivo": "Números de fornecedor sem data, amostra, período ou método; a faixa 5–10 mil some e a queda de 50–65% é atribuída a 'relatórios citados' sem identificação. O nó é 'moderada' e a skill usaria isso como expectativa.",
+      "acao": "Exigir fonte, data e n; rotular 'estimativa de fornecedor' e não prometer; rebaixar a confiança."
+    },
+    {
+      "no": "Q30",
+      "afirmacao": "No X e no Threads só há medianas de engajamento (~2,5% e ~3,6%) [S88].",
+      "motivo": "Uma única fonte para duas redes, sem definição de engajamento (denominador), período ou amostra; 2,5% e 3,6% podem ser métricas diferentes e viram 'expectativa' comparável.",
+      "acao": "Separar por rede, definir a métrica e a fonte; sem isso, não entra como expectativa."
+    },
+    {
+      "no": "Q30",
+      "afirmacao": "Em 138 repositórios de IA a média de estrelas foi 121/189/289 em 24 h/48 h/7 dias, com medianas bem menores [S60].",
+      "motivo": "Só médias, população escolhida (repositórios de IA) e cauda longa; as medianas não são dadas. O 'pulso' de estrelas é generalizado para qualquer projeto.",
+      "acao": "Publicar mediana/quartis e critério de seleção; separar de Show HN; manter confiança baixa."
+    },
+    {
+      "no": "Q30",
+      "afirmacao": "430 mil impressões geraram ~400 seguidores (0,1%) no caso de Michael Lin, ex-Netflix [S12].",
+      "motivo": "n=1, autorrelatado, com audiência prévia (ex-Netflix), sem impressões únicas nem período; pode virar taxa de conversão.",
+      "acao": "Só ilustração; declarar n=1 e que não é taxa; nunca usar em cálculo."
+    },
+    {
+      "no": "Q30",
+      "afirmacao": "O ganho de estrelas de um Show HN é um pulso de ~24 h e 92% termina em 48 h [S59].",
+      "motivo": "Percentual de um único conjunto, sem definição de 'termina' (estrelas, pontos ou visitas), amostra ou período; vira horizonte de 24–48 h para qualquer canal.",
+      "acao": "Definir a métrica e a amostra ou trocar por 'pulso curto' sem percentual."
+    },
+    {
+      "no": "Q29.1",
+      "afirmacao": "Na home do TabNews em 03/12/2026, os 6 posts 'Pitch:' tinham 1–5 TabCoins e 0–2 comentários, enquanto um tutorial técnico tinha 13 TabCoins e 16 comentários [S295].",
+      "motivo": "n=6 num único dia, sem idade do post, autor ou tema; a comparação observacional vira conclusão de desempenho (correlação como causa).",
+      "acao": "Usar como indício, não benchmark; ampliar a janela e controlar idade/tema."
+    },
+    {
+      "no": "Q29.1",
+      "afirmacao": "O LinkedIn tem no Brasil +20,0 milhões de alcance de anúncios em 2026, ≈110 milhões por derivação (67,0% da população 18+; membros registrados, não MAU) [S292].",
+      "motivo": "Duas magnitudes (20 milhões e 110 milhões) para o mesmo indicador, sem dizer qual é alcance e qual é membros; a frase não permite saber o tamanho que o planejador usaria.",
+      "acao": "Reescrever com um único número e a definição (alcance de anúncios, membros ou MAU), citando a página do DataReportal."
+    },
+    {
+      "no": "Q29",
+      "afirmacao": "'Para devs o alcance passa por GitHub, YouTube e documentação, não só pelas 6 redes', com o SO Survey 2025 (84%/67%/61%) e o de 2026 (docs 58,9%).",
+      "motivo": "Uso de plataforma não é eficácia de divulgação; a amostra é global e enviesada para respondentes do Stack Overflow, sem recorte Brasil. A inferência vira recomendação de canal.",
+      "acao": "Rotular 'evidência indireta de uso'; o planejador não cita percentuais como prova de canal."
+    },
+    {
+      "no": "Q29.2",
+      "afirmacao": "Uma medição achou 6 milhões de estrelas suspeitas de serem falsas no GitHub [S306].",
+      "motivo": "Número de fonte secundária/fornecedor sem método, período ou definição de 'suspeita'; é usado para desqualificar estrelas como métrica.",
+      "acao": "Citar o estudo com método ou substituir por 'estrelas podem ser infladas' sem número."
+    },
+    {
+      "no": "Q31.1",
+      "afirmacao": "LinkedIn B2B 2026: CPC de US$5,59 (média DemandSense) a US$13,23 (mediana ZenABM) e US$21,68 (mediana EUA do painel Kiin Labs); CPM de ~US$30–91; CPL de ~US$75–300 (mediana US$292).",
+      "motivo": "Mistura média e mediana de populações diferentes (global e EUA) numa 'faixa' única; 5,59 é uma média (DemandSense) e 13,23/21,68 são medianas de outros dois painéis. O leitor toma o piso como típico.",
+      "acao": "Tabela por fonte com estatística (média/mediana), recorte e n; nunca colapsar em uma faixa só."
+    },
+    {
+      "no": "Q29.3",
+      "afirmacao": "O Data Hackers tinha em 2023 mais de 40 mil membros e newsletter com mais de 15 mil inscritos [S315].",
+      "motivo": "Dado de 2023 num dossiê de dezembro de 2026, sem nota de que é o mais recente; o Brief prefere 2025-2026 e o número pode estar defasado.",
+      "acao": "Marcar como desatualizado (2023) e não usar como tamanho atual; buscar dado novo."
+    },
+    {
+      "no": "Q31.3",
+      "afirmacao": "O painel Kiin Labs (899 contas, set/2025–set/2026, lido via agregador) dá CPC mediano de US$17,54 por clique em landing page contra US$4,19 por qualquer clique, e CPL de US$164 (conteúdo) a US$343 (demo) [S332].",
+      "motivo": "Agregador é pista, não fonte primária (restrição do Brief), e a metodologia do painel não foi lida; ainda assim Q31.3 é 'moderada'.",
+      "acao": "Rebaixar para baixa ou ler o original; declarar 'via agregador' na citação."
+    },
+    {
+      "no": "Q32",
+      "afirmacao": "Texto em imagem melhorou, mas não é garantido: no teste da OpenRouter (18/09/2026; 1 prompt, 6 modelos) 5 acertaram e o FLUX.2 Klein 4B escreveu 'SINGLE ORISION' [S367].",
+      "motivo": "Um prompt e dois trechos, publicado pela própria OpenRouter; 'melhorou' é tendência sem série temporal e 5/6 não mede fidelidade em textos longos.",
+      "acao": "Dizer apenas 'não é garantido' e exigir conferência; não afirmar melhora sem série."
+    }
+  ],
+  "inconsistencias": [
+    {
+      "entre": "Q29 (resposta: 'no HN a diretriz é não usar o site principalmente para promoção (citada em threads; página oficial não lida)') × Q31.2 (lacuna: 'a newsguidelines.html foi lida na íntegra em 03/12/2026') × §0 status ('os nós Q5.1, Q31.2 e Q34.2 foram reconciliados com a fonte oficial do HN')",
+      "descricao": "A mesma página oficial do HN é declarada não lida em Q29 e lida na íntegra em Q31.2 (e no status da fatia). Se a leitura ocorreu, Q29 deveria citar a fonte oficial em vez de threads e a regra de promoção estaria verificada; se não ocorreu, Q31.2 e o status estão errados. A contradição atinge o plano de canais (Q29) e a base da regra de título/promoção do HN; o bloco de lacunas de Q31.2 começa justamente com essa nota do HN, fora do escopo de anúncios nativos. O status da fatia avisa que os resumos por nó são anteriores às correções e que os valores vigentes estão em kb.json, mas mantém as duas versões contraditórias sem remissão — o leitor não sabe qual vale."
+    },
+    {
+      "entre": "Q29 (Origem: 'a skill rotula o resultado como não verificado e nenhuma regra depende dele') × §0 Brief ('receber onde publicar') × §1 ('o planejador de canais explica pré-requisitos e riscos, inclusive canais brasileiros')",
+      "descricao": "O rebaixamento de Q29/Q29.3 para prioridade média se justifica dizendo que nenhuma regra depende do resultado, mas o Brief e a síntese dizem que o planejador de canais — a função 'onde publicar' — usa exatamente esse resultado; além disso Q29.1 (o nó BR) segue prioridade alta. A justificativa é circular e contradiz o produto, então a prioridade deveria ser reavaliada, não usada para fechar o critério."
+    },
+    {
+      "entre": "§0 critério 9 ('r/brdev só por arquivo e comunicados; LinkedIn/X/Threads/Bluesky BR não pesquisados; textos do Threads e do r/brdev ilegíveis') × Q29.1 (DataReportal: X 18,6 milhões e LinkedIn +20,0 milhões/≈110 milhões) × Q29.3 (não menciona Threads; lista Bluesky BR e comunidades como não verificados)",
+      "descricao": "O motivo declarado para o critério seguir aberto não bate com a fatia: X e LinkedIn BR têm números de audiência (só não têm regra/desempenho), Threads não aparece em nenhum dos nós BR, e o texto 'ilegível' é o do r/brdev (snippet/arquivo), não o do Threads. Do jeito que está, o lead não sabe se falta tamanho, regra ou desempenho — e pode mandar pesquisar o que já existe ou ignorar o que falta."
+    },
+    {
+      "entre": "§0 critério 10 ('preços de mídia paga só de fornecedores/agências, sem fonte independente') × Q31.3 (título 'Benchmarks INDEPENDENTES', estado respondida/moderada) e a resposta de Q31.3 (Metadata é fornecedora com conflito; Kiin lido via agregador; WordStream/LocaliQ é fornecedora)",
+      "descricao": "O critério diz que não há fonte independente; Q31.3 se apresenta como benchmarks independentes e é moderada, mas nenhuma base é independente — o que existe é método publicado. Ou o critério está certo e Q31.3 está mal rotulada (deveria ser baixa), ou 'independente' significa apenas 'com método'. O lead pode marcar o critério confiando no título."
+    },
+    {
+      "entre": "Q31.1 (CPL ~US$75–300, mediana US$292; CPC de US$5,59 a US$13,23 e US$21,68) × Q31.3 (CPL mediano US$376; Kiin CPL US$164–343; CPC US$17,54 por clique em landing page contra US$4,19 por qualquer clique)",
+      "descricao": "As faixas do mesmo recorte (LinkedIn B2B 2025-2026) não fecham: o CPL mediano de 376 fica fora da faixa 75–300; o CPC de 21,68 é mediana EUA, o de 17,54 é mediana de clique em landing page e o de 4,19 é de qualquer clique. Sem dizer qual clique/lead e qual estatística (média ou mediana), a faixa única induz orçamento errado."
+    },
+    {
+      "entre": "Q31.2 (compra mínima de US$1.000; CPM US$5,25 e US$5,40; ~340 e ~1.000 cliques estimados) × Q31.2 (CTR ≈0,12% e CPC implícito ≈US$4,4–4,5)",
+      "descricao": "Se os cliques estimados forem da compra mínima de US$1.000, a US$5,25, 340 cliques dão CTR ≈0,18% e CPC ≈US$2,94; a US$5,40, 1.000 cliques dão ≈0,54% e ≈US$1,00. O par 0,12%/US$4,4–4,5 só fecha se o gasto dos exemplos for ~US$1.488 e ~US$4.500, base que o texto não declara. A frase mistura projeções de bases diferentes e o número pode ser citado como se fosse benchmark medido."
+    },
+    {
+      "entre": "§1 ('dados de campanhas de fornecedores nunca passam de «baixa»') × Q31.3 (moderada, com Metadata/Kiin/WordStream) × Q29.2 (moderada, com TLDR 8M+/52x ROI e Console.dev 68%)",
+      "descricao": "A política de confiança que a síntese anuncia é violada dentro da própria fatia: números de fornecedor aparecem em nós 'moderada'. Quem lê só a síntese acredita que esses dados são 'baixa'; a skill herda a confiança do nó. É preciso reconciliar a política ou rebaixar os nós."
+    },
+    {
+      "entre": "Q29.1 ('No r/brdev ... comunicados de moderação dizem que se pode compartilhar projeto pessoal mas não divulgar produto', respondida/moderada) × Q29.3 ('projetos só podem ser postados quando o objetivo é discussão ... publicações para divulgar ... são proibidas', parcial/baixa, 'regra lida só por snippet')",
+      "descricao": "A mesma regra do r/brdev, lida das mesmas fontes parciais (comunicados/snippet, texto integral não extraído), recebe confiança moderada em Q29.1 e baixa em Q29.3. Não fica claro qual leitura a skill deve usar — e a leitura moderada de Q29.1 é a que dá base à recomendação de Q29.3 de reenquadrar o lançamento."
+    }
+  ],
+  "veredito": "A fatia cobre bem regras públicas e custos de imagem, mas as três decisões do Brief que ela deveria fechar — matriz de canais por tipo de empresa, ecossistema BR e faixas de expectativa — seguem sem resposta auditável: a matriz não aparece na fatia, o quadro BR é declarado não pesquisado apesar de números soltos, as faixas de Q30/Q31 vêm de casos isolados e fornecedores que a própria síntese manda tratar como baixa, e recomendações de risco (reenquadrar lançamento no r/brdev, contas de Q31.2 que não fecham) podem induzir o usuário a erro."
+}

@@ -17,6 +17,101 @@ from .errors import AdError
 SEVERITIES = ("error", "warn", "info")
 PLATFORM_KINDS = {"post", "title", "comment", "thread", "alt"}
 FOOTER = "Mede forma (limites, padrões, resíduos, segredos). Não verifica fatos, autoria nem detectores de IA."
+OUTPUT_LANGS = ("pt", "en", "auto")
+
+
+# --------------------------------------------------------------------------- saída em inglês
+
+
+_MESSAGES_EN: dict | None = None
+
+
+def messages_en() -> dict:
+    """Camada de tradução da saída (`data/messages.en.json`); o português continua sendo a fonte."""
+    global _MESSAGES_EN
+    if _MESSAGES_EN is None:
+        try:
+            _MESSAGES_EN = kb.load("messages.en")
+        except AdError:
+            _MESSAGES_EN = {}
+    return _MESSAGES_EN
+
+
+def _format_en(template: str, params: dict) -> str:
+    try:
+        return template.format(**params)
+    except (KeyError, IndexError, ValueError):
+        return ""
+
+
+def ui_text(key: str, default: str, **params) -> str:
+    """Texto de interface em inglês; sem tradução, cai para o português com o prefixo `[pt]`."""
+    block = messages_en().get("_ui")
+    text = block.get(key) if isinstance(block, dict) else None
+    if not isinstance(text, str):
+        return "[pt] " + default
+    rendered = _format_en(text, params)
+    return rendered if rendered else "[pt] " + default
+
+
+def checklist_titles_en() -> dict[str, str]:
+    block = messages_en().get("_checklist")
+    return {str(k): v for k, v in block.items() if isinstance(v, str)} if isinstance(block, dict) else {}
+
+
+def _native_label_en(method: str, default: str) -> str:
+    block = messages_en().get("_labels")
+    text = block.get("native." + method) if isinstance(block, dict) else None
+    return text if isinstance(text, str) else "[pt] " + default
+
+
+def _category_en(category: str) -> str:
+    block = messages_en().get("_labels")
+    text = block.get("category." + category) if isinstance(block, dict) else None
+    return text if isinstance(text, str) else category
+
+
+def _reading_band_en(band: str) -> str:
+    block = messages_en().get("_labels")
+    text = block.get("reading." + band) if isinstance(block, dict) else None
+    return text if isinstance(text, str) else band
+
+
+def _grade_en(grade: str) -> str:
+    block = messages_en().get("_labels")
+    text = block.get("grade." + grade) if isinstance(block, dict) else None
+    return text if isinstance(text, str) else grade
+
+
+def _label_en(prefix: str, value: str) -> str:
+    block = messages_en().get("_labels")
+    text = block.get(prefix + value) if isinstance(block, dict) else None
+    return text if isinstance(text, str) else value
+
+
+def _localize(findings: list["Finding"]) -> None:
+    """Troca mensagem/correção pela tradução quando a saída pedida é inglês (fallback `[pt]`)."""
+    data = messages_en()
+    for f in findings:
+        entry = data.get(f.en_id or f.id)
+        chosen = entry if isinstance(entry, dict) else {}
+        variants = chosen.get("variants")
+        if f.en_variant and isinstance(variants, dict) and isinstance(variants.get(f.en_variant), dict):
+            chosen = {**chosen, **variants[f.en_variant]}
+        if f.en_message:
+            f.message = f.en_message
+        else:
+            text = chosen.get("message")
+            rendered = _format_en(text, f.en_params) if isinstance(text, str) else ""
+            f.message = rendered or "[pt] " + f.message
+        if not f.fix:
+            continue
+        if f.en_fix:
+            f.fix = f.en_fix
+            continue
+        text = chosen.get("fix")
+        rendered = _format_en(text, f.en_params) if isinstance(text, str) else ""
+        f.fix = rendered or "[pt] " + f.fix
 
 
 # --------------------------------------------------------------------------- modelos
@@ -33,6 +128,11 @@ class Finding:
     src: list[str] = field(default_factory=list)
     category: str = ""
     grade: str = ""
+    en_id: str = ""  # regra usada na tradução (blueprint.* é dinâmico; o resto usa o próprio id)
+    en_variant: str = ""
+    en_params: dict = field(default_factory=dict)
+    en_message: str = ""
+    en_fix: str = ""
 
     def to_dict(self) -> dict:
         return {
@@ -55,6 +155,8 @@ class Ctx:
     platform: str
     kind: str
     lang: str
+    out_lang: str
+    lex_lang: str
     premium: bool
     pcfg: dict
     lex: dict
@@ -171,6 +273,30 @@ def rule(*ids: str):
 
 _CACHE: dict[int, dict] = {}
 
+_EN_WORDS = {
+    "the", "of", "and", "to", "in", "is", "that", "for", "it", "with", "as", "was", "on", "are", "this", "be", "by", "at",
+    "or", "from", "have", "an", "not", "but", "we", "you", "i", "my", "our", "they", "what", "which", "when", "how", "can",
+    "will", "would", "if", "about", "into", "than", "them", "has", "had", "been", "were", "your", "just", "so", "its",
+}
+_PT_WORDS = {
+    "de", "que", "e", "o", "a", "os", "as", "um", "uma", "para", "com", "não", "nao", "em", "do", "da", "dos", "das", "no",
+    "na", "é", "foi", "por", "mais", "como", "mas", "se", "eu", "nós", "nos", "você", "voce", "seu", "sua", "ao", "ou", "já",
+    "ja", "quando", "muito", "também", "tambem", "só", "so", "pela", "pelo", "isso", "esse", "essa", "isto", "tem", "são",
+    "ser", "ter", "fazer", "entre", "depois", "sem", "mesmo", "até", "onde", "meu", "minha", "nosso", "nossa", "vamos",
+}
+
+
+def _fallback_lang(text: str) -> str:
+    """Idioma para filtrar o léxico quando o detector devolve `und` (texto curto): PT é o padrão do produto,
+    mas um texto curto cheio de palavras funcionais inglesas conta como inglês (era o furo do `_lang_ok`)."""
+    lang = tu.detect_lang(text)
+    if lang in ("pt", "en"):
+        return lang
+    toks = re.findall(r"[^\W\d_]+", text.lower())
+    en = sum(1 for w in toks if w in _EN_WORDS)
+    pt = sum(1 for w in toks if w in _PT_WORDS)
+    return "en" if en > pt else "pt"
+
 
 def _compiled(lex: dict) -> dict:
     key = id(lex)
@@ -202,7 +328,11 @@ def _compiled(lex: dict) -> dict:
 
 
 def _lang_ok(entry_lang: str, lang: str) -> bool:
-    return entry_lang in ("both", lang) or lang == "und"
+    """Entrada `both` vale sempre; entrada de um idioma só vale quando o texto está naquele idioma.
+
+    Idioma indefinido (`und`) NÃO libera entradas específicas de PT ou EN: era por aí que um texto em
+    inglês curto (o detector devolve `und`) recebia regras do léxico português."""
+    return entry_lang == "both" or entry_lang == lang
 
 
 def _variant_ok(variant: str | None, lang: str) -> bool:
@@ -249,6 +379,12 @@ def _native_count(ctx: Ctx, text: str) -> tuple[int, str]:
     return len(text), "caracteres"
 
 
+def _native_unit_en(ctx: Ctx) -> str:
+    """Nome da unidade nativa em inglês (o rótulo em pt continua sendo o padrão da saída)."""
+    method = ctx.pcfg.get("text", {}).get("count_method", "chars")
+    return _native_label_en(method, _native_count(ctx, "")[1])
+
+
 @rule("limit.text", "limit.bytes", "limit.title")
 def r_limits(ctx: Ctx) -> list[Finding]:
     """Limites de texto por plataforma (post, título, bytes)."""
@@ -260,7 +396,8 @@ def r_limits(ctx: Ctx) -> list[Finding]:
         mx = t.get("title_max_chars")
         if mx and len(text.strip()) > mx:
             out.append(Finding("limit.title", "error", f"Título com {len(text.strip())} caracteres; o limite em {ctx.pcfg['name']} é {mx}.",
-                               "Reescreva mais curto: ideia central nos primeiros 80 caracteres.", src=src))
+                               "Reescreva mais curto: ideia central nos primeiros 80 caracteres.", src=src,
+                               en_params={"n": len(text.strip()), "platform": ctx.pcfg["name"], "limit": mx}))
         return out
     if ctx.kind == "thread":
         # thread: o limite vale por post (separadores: linha '---', '***', '===' ou numeração '1/', '2.', '3)'); o X já é checado por x.thread
@@ -272,7 +409,8 @@ def r_limits(ctx: Ctx) -> list[Finding]:
             for i, p in enumerate(parts, 1):
                 n, _label = _native_count(ctx, p)
                 if mxp and n > mxp:
-                    out.append(Finding("limit.text", "error", f"Post {i} da thread com {n} unidades; o limite em {ctx.pcfg['name']} é {mxp} por post.", "Divida ou encurte esse post.", [p[:80]], src=src))
+                    out.append(Finding("limit.text", "error", f"Post {i} da thread com {n} unidades; o limite em {ctx.pcfg['name']} é {mxp} por post.", "Divida ou encurte esse post.", [p[:80]], src=src,
+                                       en_variant="thread", en_params={"i": i, "n": n, "unit": _native_unit_en(ctx), "platform": ctx.pcfg["name"], "limit": mxp}))
             return out
     n, label = _native_count(ctx, text)
     if ctx.premium and t.get("premium_max_chars"):
@@ -281,13 +419,16 @@ def r_limits(ctx: Ctx) -> list[Finding]:
         mx = t.get("max_chars")
     if mx and n > mx:
         out.append(Finding("limit.text", "error", f"Texto com {n} {label}; o limite em {ctx.pcfg['name']} é {mx}.",
-                           "Corte ~30% das palavras supérfluas ou divida em thread/primeiro comentário.", src=src))
+                           "Corte ~30% das palavras supérfluas ou divida em thread/primeiro comentário.", src=src,
+                           en_params={"n": n, "unit": _native_unit_en(ctx), "platform": ctx.pcfg["name"], "limit": mx}))
     elif mx and n > 0.92 * mx:
         out.append(Finding("limit.text", "warn", f"Texto com {n} {label}, a {round(100 * n / mx)}% do limite de {mx}.",
-                           "Deixe folga: a contagem real da rede pode diferir (emojis, URLs).", src=src))
+                           "Deixe folga: a contagem real da rede pode diferir (emojis, URLs).", src=src,
+                           en_variant="near", en_params={"n": n, "unit": _native_unit_en(ctx), "pct": round(100 * n / mx), "limit": mx}))
     mb = t.get("max_bytes")
     if mb and tu.utf8_len(text) > mb:
-        out.append(Finding("limit.bytes", "error", f"Texto com {tu.utf8_len(text)} bytes UTF-8; o limite é {mb}.", "Encurte o texto.", src=src))
+        out.append(Finding("limit.bytes", "error", f"Texto com {tu.utf8_len(text)} bytes UTF-8; o limite é {mb}.", "Encurte o texto.", src=src,
+                           en_params={"n": tu.utf8_len(text), "limit": mb}))
     return out
 
 
@@ -310,7 +451,8 @@ def r_fold(ctx: Ctx) -> list[Finding]:
         sev = "warn"
         out.append(Finding("fold.hook_cut", sev, f"A primeira frase tem {pv['first_sentence_len']} caracteres e é cortada no 'ver mais' "
                            f"(~{fold['mobile_chars']} no celular / ~{fold['desktop_chars']} no desktop).",
-                           "Entregue o número medido, a falha ou o veredito nos primeiros 140 caracteres.", [pv["mobile_text"] + " [corte]"], src=src))
+                           "Entregue o número medido, a falha ou o veredito nos primeiros 140 caracteres.", [pv["mobile_text"] + " [corte]"], src=src,
+                           en_params={"n": pv["first_sentence_len"], "mobile": fold["mobile_chars"], "desktop": fold["desktop_chars"]}))
     return out
 
 
@@ -335,7 +477,7 @@ def r_hook(ctx: Ctx) -> list[Finding]:
                            "Diga a opinião diretamente, com a evidência da sua experiência.", [first_line[:120]], src=src))
     pres = ctx.lex.get("second_person_prescriptive", {})
     for lang_key, rx in pres.items():
-        if _lang_ok(lang_key, ctx.lang):
+        if _lang_ok(lang_key, ctx.lex_lang):
             m = re.search(rx, kb.fold_text(first), re.IGNORECASE)
             if m:
                 out.append(Finding("hook.prescriptive", "info", "Gancho prescritivo ('você deveria…'): dirigir-se ao leitor deu ~-10% de reações (observacional, intra-criador); contar experiência própria tende a funcionar melhor.",
@@ -344,12 +486,13 @@ def r_hook(ctx: Ctx) -> list[Finding]:
     fm = ctx.th.get("hook_number_chars", 140)
     if ctx.kind == "post" and not re.search(r"\d", ctx.text[:fm]):
         out.append(Finding("hook.number", "info", f"Nenhum número nos primeiros {fm} caracteres. Primeira linha com número rendeu ~+8% de reações (Flypost); em X, ~1/3 dos posts virais de fundadores abre com número concreto.",
-                           "Se houver um dado real (custo, latência, tempo, tamanho), traga-o para a primeira linha. Não invente número.", src=["flypost-linkedin-study", "postel-founder-viral-x"]))
+                           "Se houver um dado real (custo, latência, tempo, tamanho), traga-o para a primeira linha. Não invente número.", src=["flypost-linkedin-study", "postel-founder-viral-x"],
+                           en_params={"n": fm}))
     fp = ctx.lex.get("first_person", {})
     if ctx.kind == "post" and len(ctx.text) > 140:
         has = False
         for lang_key, rx in fp.items():
-            if _lang_ok(lang_key, ctx.lang) and re.search(rx, ctx.text.lower(), re.IGNORECASE):
+            if _lang_ok(lang_key, ctx.lex_lang) and re.search(rx, ctx.text.lower(), re.IGNORECASE):
                 has = True
         if not has:
             out.append(Finding("voice.first_person", "info", "Sem 1ª pessoa: abrir e contar na 1ª pessoa ('Eu', 'Nós', 'O nosso') deu ~+19% de reações; história real deu ~+33%.",
@@ -371,17 +514,18 @@ def r_close(ctx: Ctx) -> list[Finding]:
     for cand in (last_sents[-2:] if len(last_sents) >= 2 else [tail]):
         fcand = kb.fold_text(cand)
         for x, rx in comp["closers"]:
-            if _lang_ok(x["lang"], ctx.lang) and rx.search(fcand):
+            if _lang_ok(x["lang"], ctx.lex_lang) and rx.search(fcand):
                 out.append(Finding("close.generic_question", "warn", f"Fecho genérico: '{cand.strip()[:100]}'. Perguntas genéricas soam a enchimento (terminar com pergunta: −7% das reações na comparação intra-criador da Flypost; observacional, efeito pequeno e não replicado).",
                                    "Feche no último fato concreto, ou faça UMA pergunta técnica específica sobre um trade-off real do post.", [cand.strip()[:120]],
-                                   src=["flypost-linkedin-study"]))
+                                   src=["flypost-linkedin-study"], en_params={"candidate": cand.strip()[:100]}))
                 return out
     if tail.strip().endswith("?"):
         specific = bool(re.search(r"\d|`|\b(vs|versus|ou)\b", tail)) and len(tu.words(tail)) >= 8
         out.append(Finding("close.question", "info", "O post termina com pergunta. " + ("Parece específica: ótimo se for um trade-off real." if specific else
                            "Se for genérica, troque por um fato; só mantenha se for uma pergunta técnica específica."),
                            "Perguntas técnicas específicas convidam resposta substantiva (discussão real eleva alcance); genéricas não.", [tail.strip()[:120]],
-                           src=["flypost-linkedin-study", "authoredup-linkedin-algorithm"]))
+                           src=["flypost-linkedin-study", "authoredup-linkedin-algorithm"],
+                           en_variant="specific" if specific else "generic"))
     return out
 
 
@@ -394,7 +538,7 @@ def r_cta(ctx: Ctx) -> list[Finding]:
     comp = _compiled(ctx.lex)
     taken: list[tuple[int, int]] = []
     for x, rx in comp["bait"]:
-        if not _lang_ok(x["lang"], ctx.lang):
+        if not _lang_ok(x["lang"], ctx.lex_lang):
             continue
         plats = x.get("platforms")
         if plats and ctx.platform not in plats:
@@ -403,7 +547,9 @@ def r_cta(ctx: Ctx) -> list[Finding]:
         if m and not any(a < m.end() and m.start() < b for a, b in taken):
             taken.append((m.start(), m.end()))
             out.append(Finding("cta.engagement_bait", x.get("severity", "warn"), x["msg"], x.get("fix", "Entregue o valor no próprio post; não exija palavra-chave nos comentários."),
-                               [tu.snippet(ctx.text, m.start(), m.end())], src=x.get("src", ["flypost-linkedin-study"])))
+                               [tu.snippet(ctx.text, m.start(), m.end())], src=x.get("src", ["flypost-linkedin-study"]),
+                               en_message=x.get("msg_en") or (x["msg"] if x.get("lang") == "en" else ""),
+                               en_fix=x.get("fix_en") or (x.get("fix", "") if x.get("lang") == "en" else "")))
     return out
 
 
@@ -433,10 +579,12 @@ def r_hashtags(ctx: Ctx) -> list[Finding]:
     if sev:
         out.append(Finding("hashtags.count", sev, f"{n} hashtag(s) em {name}. {pol.get('message', '')}".strip(),
                            pol.get("fix", "Escreva os nomes técnicos naturalmente no texto e elimine o bloco de hashtags."),
-                           [("#" + t["tag"]) for t in tags[:6]], count=n, src=src))
+                           [("#" + t["tag"]) for t in tags[:6]], count=n, src=src,
+                           en_variant="over", en_params={"n": n, "platform": name, "recommended": pol.get("recommended", "?")}))
     elif n == 0 and pol.get("recommended_min", 0) > 0:
         out.append(Finding("hashtags.count", "info", f"Sem hashtag/tópico: em {name} {pol.get('missing_message', 'a etiqueta nativa ajuda a descoberta.')}",
-                           pol.get("missing_fix", ""), src=src))
+                           pol.get("missing_fix", ""), src=src,
+                           en_variant="missing", en_params={"platform": name, "recommended": pol.get("recommended", "?")}))
     # bloco de hashtags no final
     if tags and pol.get("block_end_severity") and ctx.paragraphs:
         last = ctx.paragraphs[-1]
@@ -444,15 +592,18 @@ def r_hashtags(ctx: Ctx) -> list[Finding]:
         rest = re.sub(r"#\S+", "", last).strip()
         if len(lt) >= 2 and not rest:
             out.append(Finding("hashtags.block_end", pol["block_end_severity"], f"Bloco de {len(lt)} hashtags no rodapé: comunica texto automatizado a pares técnicos e não ajuda a classificação.",
-                               "Apague o bloco; modelos semânticos leem o texto inteiro.", [last[:120]], src=src))
+                               "Apague o bloco; modelos semânticos leem o texto inteiro.", [last[:120]], src=src,
+                               en_params={"n": len(lt)}))
     # formato (Threads Topic Tag / Bluesky tamanho)
     max_len = pol.get("max_tag_len")
     bad_chars = pol.get("forbidden_chars")
     for t in tags:
         if max_len and len(t["tag"]) > max_len:
-            out.append(Finding("hashtags.format", "warn", f"#{t['tag'][:20]}… tem {len(t['tag'])} caracteres (máximo {max_len}).", "Use uma etiqueta curta.", src=src))
+            out.append(Finding("hashtags.format", "warn", f"#{t['tag'][:20]}… tem {len(t['tag'])} caracteres (máximo {max_len}).", "Use uma etiqueta curta.", src=src,
+                               en_variant="too_long", en_params={"tag": t["tag"][:20], "n": len(t["tag"]), "max": max_len}))
         if bad_chars and re.search("[" + re.escape(bad_chars) + "]", t["tag"]):
-            out.append(Finding("hashtags.format", "warn", f"#{t['tag']} contém caracteres não aceitos ({bad_chars}).", "Use só letras e números, sem espaços.", src=src))
+            out.append(Finding("hashtags.format", "warn", f"#{t['tag']} contém caracteres não aceitos ({bad_chars}).", "Use só letras e números, sem espaços.", src=src,
+                               en_variant="bad_chars", en_params={"tag": t["tag"], "chars": bad_chars}))
     return out
 
 
@@ -473,22 +624,27 @@ def r_links(ctx: Ctx) -> list[Finding]:
         uniq = {l["url"].lower().rstrip("/") for l in links}
         mx = pol.get("max_links")
         if mx and len(uniq) > mx:
-            out.append(Finding("links.count", "error", f"{len(uniq)} links únicos; {ctx.pcfg['name']} aceita até {mx} por publicação.", "Reduza os links.", [l["url"][:80] for l in links[:4]], count=len(uniq), src=src))
+            out.append(Finding("links.count", "error", f"{len(uniq)} links únicos; {ctx.pcfg['name']} aceita até {mx} por publicação.", "Reduza os links.", [l["url"][:80] for l in links[:4]], count=len(uniq), src=src,
+                               en_params={"n": len(uniq), "platform": ctx.pcfg["name"], "limit": mx}))
         sev = pol.get("in_body")
         if sev and ctx.kind != "title":
             msg, fix = pol.get("message", "Link externo no corpo do post."), pol.get("fix", "")
+            position = "body"
             if ctx.platform == "linkedin":
                 at_end = links[-1]["end"] >= len(ctx.text.rstrip()) - 2
                 if at_end:
                     msg = "URL no final do post (posição recomendada). " + msg
+                    position = "end"
                 else:
                     sev = "warn"
                     msg = "Link no meio do texto: interrompe a leitura e o clique tira o leitor do post. " + msg
-            out.append(Finding("links.body", sev, msg, fix, [l["url"][:100] for l in links[:3]], count=len(links), src=src))
+                    position = "mid"
+            out.append(Finding("links.body", sev, msg, fix, [l["url"][:100] for l in links[:3]], count=len(links), src=src,
+                               en_variant=position, en_params={"platform": ctx.pcfg["name"]}))
     comp = ctx.lex.get("first_comment_link", {})
     if comp and ctx.platform == "linkedin":
         for lang_key, rx in comp.items():
-            if _lang_ok(lang_key, ctx.lang):
+            if _lang_ok(lang_key, ctx.lex_lang):
                 m = re.search(rx, ctx.folded, re.IGNORECASE)
                 if m:
                     out.append(Finding("links.first_comment", "info", "Promete o link 'nos comentários'. A afirmação de que o atalho do 1º comentário foi 'corrigido' em 2026 vem de fornecedores, sem método; o LinkedIn não confirmou, e há relatos de que o próprio VP de Conteúdo usa o 1º comentário.",
@@ -510,7 +666,8 @@ def r_unicode_bold(ctx: Ctx) -> list[Finding]:
                     f"o efeito na busca e em leitores de tela é pouco provado (relatos variam), pode virar caixa vazia em aparelhos antigos e (estimativa de fornecedor) conta 2 unidades UTF-16 por letra. "
                     f"O botão de negrito nativo do LinkedIn está só em teste restrito.",
                     "Crie hierarquia com quebras de linha e números. Se usar, só em 1–2 frases curtas de resultado (heurística da skill, sem estudo), nunca em palavras-chave nem nomes de projeto.",
-                    ["".join(styled[:30])], count=len(styled), src=["linkedin-unicode-bold"])]
+                    ["".join(styled[:30])], count=len(styled), src=["linkedin-unicode-bold"],
+                    en_params={"n": len(styled), "pct": round(100 * ratio)})]
 
 
 # --------------------------------------------------------------------------- 4. formatação "de chatbot" e ritmo
@@ -529,7 +686,8 @@ def r_format(ctx: Ctx) -> list[Finding]:
         m = re.search(r"\*\*[^*\n]{1,80}\*\*|__[^_\n]{1,80}__", t)
         if m:
             out.append(Finding("format.chatbot_residue", "error", f"Markdown residual de chatbot ('**negrito**') em {ctx.pcfg['name']}: aparece como asteriscos literais.",
-                               "Remova os asteriscos; use quebras de linha para hierarquia.", [_ev(ctx, m)], src=["wikipedia-signs-of-ai-writing"]))
+                               "Remova os asteriscos; use quebras de linha para hierarquia.", [_ev(ctx, m)], src=["wikipedia-signs-of-ai-writing"],
+                               en_params={"platform": ctx.pcfg["name"]}))
         m = re.search(r"^\s{0,3}#{1,6}\s+\S", t, re.MULTILINE)
         if m and plat != "hn":
             out.append(Finding("format.markdown", "warn", "Título Markdown ('# …') não renderiza nesta rede e denuncia colagem de chatbot.", "Escreva o título como uma linha normal.", [_ev(ctx, m)], src=["wikipedia-signs-of-ai-writing"]))
@@ -537,7 +695,8 @@ def r_format(ctx: Ctx) -> list[Finding]:
     emoji_lines = [l for l in ctx.lines if l.strip() and tu._is_pict(l.strip()[0]) and ord(l.strip()[0]) > 0x2000]
     if len(emoji_lines) >= ctx.th.get("emoji_bullet_lines", 3):
         out.append(Finding("format.emoji_bullets", "warn", f"{len(emoji_lines)} linhas começam com emoji (lista '🚀 Tópico: descrição'): padrão típico de resposta de chatbot.",
-                           "Use frases normais ou números. Emoji só se for do seu jeito.", [l.strip()[:60] for l in emoji_lines[:3]], count=len(emoji_lines), src=["wikipedia-signs-of-ai-writing"]))
+                           "Use frases normais ou números. Emoji só se for do seu jeito.", [l.strip()[:60] for l in emoji_lines[:3]], count=len(emoji_lines), src=["wikipedia-signs-of-ai-writing"],
+                           en_params={"n": len(emoji_lines)}))
     # travessões
     dashes = len(re.findall(r"\u2014|(?<=\s)\u2013(?=\s)|(?<=\s)--(?=\s)", t))
     nwords = max(1, len(tu.words(t)))
@@ -545,11 +704,13 @@ def r_format(ctx: Ctx) -> list[Finding]:
         many = dashes >= ctx.th.get("em_dash_many", 3)
         out.append(Finding("format.em_dash", "info", (f"{dashes} travessões (—) em {nwords} palavras: " if many else f"{dashes} travessão(ões): ") +
                            "é um sinal FRACO e datado de texto de LLM (humanos também usam); só pesa junto com outros sinais.",
-                           "Prefira pontos finais, vírgulas, dois-pontos e parênteses se o texto soar encenado.", [], count=dashes, src=["wikipedia-signs-of-ai-writing", "humanizeai-signs"]))
+                           "Prefira pontos finais, vírgulas, dois-pontos e parênteses se o texto soar encenado.", [], count=dashes, src=["wikipedia-signs-of-ai-writing", "humanizeai-signs"],
+                           en_variant="many" if many else "single", en_params={"n": dashes, "words": nwords}))
     # aspas curvas duplas
     curly = len(re.findall(r"[\u201c\u201d]", t))
     if curly >= ctx.th.get("curly_quotes_info", 2):
-        out.append(Finding("format.curly_quotes", "info", f"{curly} aspas curvas (“ ”): chatbots as usam; teclados de celular também. Prefira aspas retas se estiver colando de IA.", "", count=curly, src=["wikipedia-signs-of-ai-writing"]))
+        out.append(Finding("format.curly_quotes", "info", f"{curly} aspas curvas (“ ”): chatbots as usam; teclados de celular também. Prefira aspas retas se estiver colando de IA.", "", count=curly, src=["wikipedia-signs-of-ai-writing"],
+                           en_params={"n": curly}))
     # Title Case (EN)
     if ctx.lang == "en":
         small = {"a", "an", "the", "of", "in", "on", "and", "or", "to", "for", "with", "at", "by", "vs"}
@@ -563,12 +724,14 @@ def r_format(ctx: Ctx) -> list[Finding]:
     short_single = [p for p in paras if "\n" not in p and len(tu.words(p)) <= ctx.th.get("broetry_words", 14)]
     if len(paras) >= ctx.th.get("broetry_min_paragraphs", 6) and len(short_single) / len(paras) >= ctx.th.get("broetry_ratio", 0.75):
         out.append(Finding("format.broetry", "info", f"{len(short_single)} de {len(paras)} parágrafos são frases isoladas curtas ('broetry'). Heurística do manual: não há estudo lido que meça a perda de tração.",
-                           "Agrupe em parágrafos respiráveis de 2 a 3 linhas se o texto soar como escadinha.", src=[]))
+                           "Agrupe em parágrafos respiráveis de 2 a 3 linhas se o texto soar como escadinha.", src=[],
+                           en_params={"short": len(short_single), "total": len(paras)}))
     # paredes de texto
     wall = ctx.th.get("wall_chars", 700)
     walls = [p for p in paras if len(p) > wall]
     if walls and plat in ("linkedin", "threads", "bluesky", "x"):
-        out.append(Finding("format.paragraph_wall", "info", f"{len(walls)} parágrafo(s) com mais de {wall} caracteres: no celular vira muro de texto.", "Quebre em blocos de 2–3 linhas.", [walls[0][:80] + "…"], count=len(walls)))
+        out.append(Finding("format.paragraph_wall", "info", f"{len(walls)} parágrafo(s) com mais de {wall} caracteres: no celular vira muro de texto.", "Quebre em blocos de 2–3 linhas.", [walls[0][:80] + "…"], count=len(walls),
+                           en_params={"n": len(walls), "wall": wall}))
     return out
 
 
@@ -580,11 +743,12 @@ def r_chatbot(ctx: Ctx) -> list[Finding]:
     out: list[Finding] = []
     comp = _compiled(ctx.lex)
     for x, rx in comp["chatbot"]:
-        if not _lang_ok(x["lang"], ctx.lang):
+        if not _lang_ok(x["lang"], ctx.lex_lang):
             continue
         m = rx.search(ctx.text)
         if m:
-            out.append(Finding("ai.chatbot_artifact", "error", x["msg"], "Apague o resíduo e releia o post inteiro.", [_ev(ctx, m)], src=["wikipedia-signs-of-ai-writing"]))
+            out.append(Finding("ai.chatbot_artifact", "error", x["msg"], "Apague o resíduo e releia o post inteiro.", [_ev(ctx, m)], src=["wikipedia-signs-of-ai-writing"],
+                               en_message=x.get("msg_en") or (x["msg"] if x.get("lang") == "en" else "")))
     return out
 
 
@@ -594,7 +758,7 @@ def _pattern_rule(ctx: Ctx, rule_id: str, severity: str, msg: str, fix: str, src
     strong: list[tuple[int, int]] = []
     weak: list[tuple[int, int]] = []
     for p, rx in comp["patterns"].get(rule_id, []):
-        if not _lang_ok(p["lang"], ctx.lang):
+        if not _lang_ok(p["lang"], ctx.lex_lang):
             continue
         bucket = weak if p.get("grade") == "heuristic" else strong
         for m in rx.finditer(ctx.folded):
@@ -604,10 +768,18 @@ def _pattern_rule(ctx: Ctx, rule_id: str, severity: str, msg: str, fix: str, src
         return []
     sev = severity if strong else "info"
     note = "" if strong else " — heurística: extensão/tradução de padrão documentado em inglês; a frequência em português não foi validada"
+    if strong:
+        note_en = ""
+    elif ctx.lang == "pt":
+        note_en = " — heuristic: pattern catalogued in English and translated; frequency in Portuguese has not been validated"
+    else:
+        note_en = " — heuristic: frequency in English has not been validated"
     if ctx.lang == "pt" and rule_id in ("ai.negative_parallelism", "ai.dramatic_closer"):
         note += (" (padrão catalogado em inglês e traduzido; frequência em português não validada; "
                  "kb: ai.wikipedia.pt-translation-not-frequency)")
-    return [Finding(rule_id, sev, f"{msg} ({len(hits)}×){note}", fix, [tu.snippet(ctx.text, a, b) for a, b in hits[:4]], count=len(hits), src=src)]
+        note_en += " (kb: ai.wikipedia.pt-translation-not-frequency)"
+    return [Finding(rule_id, sev, f"{msg} ({len(hits)}×){note}", fix, [tu.snippet(ctx.text, a, b) for a, b in hits[:4]], count=len(hits), src=src,
+                    en_params={"n": len(hits), "note": note_en})]
 
 
 @rule("ai.negative_parallelism")
@@ -630,7 +802,8 @@ def r_dc(ctx: Ctx) -> list[Finding]:
         if 1 <= len(lw) <= ctx.th.get("dramatic_closer_words", 5) and "\n" not in last and not re.search(r"\d|https?://|`", last) and not last.endswith("?") and len(tu.words(prev)) >= 12 \
                 and not any(f.id == "ai.dramatic_closer" for f in out):
             out.append(Finding("ai.dramatic_closer", "warn", f"Última linha curta de efeito ('{last[:60]}') depois de um parágrafo longo: fecho dramático clássico.",
-                               "Termine no último fato concreto (número, limite, próximo passo).", [last[:80]], src=["blader-humanizer"]))
+                               "Termine no último fato concreto (número, limite, próximo passo).", [last[:80]], src=["blader-humanizer"],
+                               en_variant="short_line", en_params={"candidate": last[:60]}))
     return out
 
 
@@ -663,7 +836,7 @@ def r_lex(ctx: Ctx) -> list[Finding]:
     comp = _compiled(ctx.lex)
     hits: list[tuple[int, int, dict]] = []
     for v, rx, ex in comp["vocab"]:
-        if not _lang_ok(v["lang"], ctx.lang):
+        if not _lang_ok(v["lang"], ctx.lex_lang):
             continue
         for m in rx.finditer(ctx.folded):
             if ex:
@@ -680,23 +853,31 @@ def r_lex(ctx: Ctx) -> list[Finding]:
     for _, _, v in hits:
         cats[v["category"]] = cats.get(v["category"], 0) + 1
     prov = ctx.lex.get("provenance", {})
+    en = ctx.out_lang == "en"
 
     def tag(v: dict) -> str:
         label = prov.get(v.get("provenance", ""), {}).get("short", "")
-        parts = [v["category"]] + ([label] if label else []) + ([v["model"]] if v.get("model") else [])
+        category = _category_en(v["category"]) if en else v["category"]
+        if en and label:
+            label = _label_en("provenance.", label)
+        parts = [category] + ([label] if label else []) + ([v["model"]] if v.get("model") else [])
         return " · ".join(parts)
 
-    ev = [f"{tu.snippet(ctx.text, a, b, 18)}  [{tag(v)}] → {v.get('suggest', '')}".rstrip(" →") for a, b, v in hits[:5]]
+    ev = [f"{tu.snippet(ctx.text, a, b, 18)}  [{tag(v)}] → {_label_en('suggest.', v.get('suggest', '')) if en else v.get('suggest', '')}".rstrip(" →")
+          for a, b, v in hits[:5]]
     if total_weight >= ctx.th.get("lex_warn_total", 4):
         sev = "warn"
     elif total_weight >= ctx.th.get("lex_info_total", 2):
         sev = "info"
     else:
         return []
-    out.append(Finding("lex.blacklist", sev, f"{len(hits)} termo(s) da lista de indícios de IA/buzzwords ({', '.join(f'{k}: {n}' for k, n in sorted(cats.items()))}; peso {round(total_weight, 1)}). "
+    cats_pt = ", ".join(f"{k}: {n}" for k, n in sorted(cats.items()))
+    cats_en = ", ".join(f"{_category_en(k)}: {n}" for k, n in sorted(cats.items()))
+    out.append(Finding("lex.blacklist", sev, f"{len(hits)} termo(s) da lista de indícios de IA/buzzwords ({cats_pt}; peso {round(total_weight, 1)}). "
                        "É indício, não prova: não existe corpus revisto em português (a lista vem de tradução do inglês, de blogs sem método e de uma única medição pequena, Sounday nov/2026); o vocabulário de LLM muda por geração e pessoas também usam vários desses termos.",
                        "Troque adjetivo por medição, 'serve como' por 'é', conectivo por vírgula/ponto; nomeie o objeto concreto.", ev, count=len(hits),
-                       src=["wikipedia-signs-of-ai-writing", "max-planck-llm-words", "dailydev-style-guide"]))
+                       src=["wikipedia-signs-of-ai-writing", "max-planck-llm-words", "dailydev-style-guide"],
+                       en_params={"n": len(hits), "categories": cats_en, "weight": round(total_weight, 1)}))
     offs = []
     pos = 0
     for p in ctx.paragraphs:
@@ -713,7 +894,8 @@ def r_lex(ctx: Ctx) -> list[Finding]:
     if worst >= ctx.th.get("lex_cluster_info", 2):
         sev = "warn" if worst >= ctx.th.get("lex_cluster_warn", 3) else "info"
         out.append(Finding("lex.cluster", sev, f"{worst} termos distintos do léxico de IA no MESMO parágrafo: a densidade (não a palavra isolada) é o sinal.",
-                           "Reescreva esse parágrafo à mão, com verbos simples (é, tem, faz, corta) e números.", [worst_snip + "…"], count=worst, src=["wikipedia-signs-of-ai-writing"]))
+                           "Reescreva esse parágrafo à mão, com verbos simples (é, tem, faz, corta) e números.", [worst_snip + "…"], count=worst, src=["wikipedia-signs-of-ai-writing"],
+                           en_params={"n": worst}))
     return out
 
 
@@ -727,7 +909,8 @@ def r_style(ctx: Ctx) -> list[Finding]:
     stats = tu.sentence_stats(sents)
     if stats["count"] >= ctx.th.get("burstiness_min_sentences", 6) and stats["cv"] < ctx.th.get("burstiness_cv_min", 0.30):
         out.append(Finding("style.burstiness", "info", f"Variação baixa do comprimento de frase: {stats['count']} frases, média {stats['mean']} palavras, CV {stats['cv']} (não é a 'burstiness' do GPTZero, que mede a variação da perplexidade). Heurística SEM limiar validado: só vale em texto longo e dá falso alarme em texto técnico curto e em escritores não nativos.",
-                           "Se o texto soar monótono, alterne uma frase seca de 4 palavras com um período mais longo que detalhe uma restrição real.", src=["burstiness-explainer"]))
+                           "Se o texto soar monótono, alterne uma frase seca de 4 palavras com um período mais longo que detalhe uma restrição real.", src=["burstiness-explainer"],
+                           en_params={"n": stats["count"], "mean": stats["mean"], "cv": stats["cv"]}))
     # regra de três
     trip = re.compile(r"\b([a-zà-ú]{3,14}), ([a-zà-ú]{3,14}),? (?:e|and|ou|or|&) ([a-zà-ú]{3,14})\b")
     hype = set(ctx.lex.get("hype_adjectives", {}).get("pt", []) + ctx.lex.get("hype_adjectives", {}).get("en", []))
@@ -743,7 +926,8 @@ def r_style(ctx: Ctx) -> list[Finding]:
     if n3:
         sev = "warn" if n3 >= ctx.th.get("triplet_warn", 2) else "info"
         out.append(Finding("style.rule_of_three", sev, f"{n3} lista(s) de três adjetivos ('rápido, seguro e escalável'): regra de três forçada, catalogada como sinal de LLM (mais fraca em texto de marketing).",
-                           "Use dois itens quando bastarem dois, ou quatro quando existirem quatro; troque adjetivos por medições.", ex[:3], count=n3, src=["wikipedia-signs-of-ai-writing"]))
+                           "Use dois itens quando bastarem dois, ou quatro quando existirem quatro; troque adjetivos por medições.", ex[:3], count=n3, src=["wikipedia-signs-of-ai-writing"],
+                           en_params={"n": n3}))
     # legibilidade
     if len(ctx.text) >= ctx.th.get("reading_min_chars", 400):
         rd = tu.readability(ctx.text, ctx.lang if ctx.lang in ("pt", "en") else None)
@@ -751,10 +935,14 @@ def r_style(ctx: Ctx) -> list[Finding]:
             idx = f"Flesch PT {rd.get('flesch_pt')}" if rd["lang"] == "pt" else f"nível FK {rd.get('fk_grade')}"
             out.append(Finding("style.reading_level", "info", f"Leitura {rd['band']} ({idx}; {rd['avg_sentence_words']} palavras/frase). A AuthoredUp (estimativa de fornecedor, sem método divulgado) cita >35% menos alcance acima do 10º ano; "
                                "o índice usado aqui é um proxy NÃO validado para o português (o ano escolar dos EUA não tem equivalente validado).",
-                               "Frases curtas, vocabulário do dia a dia, sem empolação acadêmica.", src=["authoredup-linkedin-algorithm"]))
+                               "Frases curtas, vocabulário do dia a dia, sem empolação acadêmica.", src=["authoredup-linkedin-algorithm"],
+                               en_variant="pt_text" if rd["lang"] == "pt" else "en_text",
+                               en_params={"band": _reading_band_en(rd["band"]), "index": f"Flesch PT {rd.get('flesch_pt')}" if rd["lang"] == "pt" else f"FK grade {rd.get('fk_grade')}",
+                                          "avg": rd["avg_sentence_words"]}))
     long_s = [s for s in sents if len(tu.words(s)) > ctx.th.get("long_sentence_words", 35)]
     if long_s:
-        out.append(Finding("style.long_sentence", "info", f"{len(long_s)} frase(s) com mais de {ctx.th.get('long_sentence_words', 35)} palavras.", "Quebre em duas.", [long_s[0][:100] + "…"], count=len(long_s)))
+        out.append(Finding("style.long_sentence", "info", f"{len(long_s)} frase(s) com mais de {ctx.th.get('long_sentence_words', 35)} palavras.", "Quebre em duas.", [long_s[0][:100] + "…"], count=len(long_s),
+                           en_params={"n": len(long_s), "max": ctx.th.get("long_sentence_words", 35)}))
     return out
 
 
@@ -865,7 +1053,8 @@ def r_placeholder(ctx: Ctx) -> list[Finding]:
     if not hits:
         return []
     return [Finding("draft.placeholder", "error", f"{len(hits)} marcador(es) não preenchido(s) no texto: o rascunho ainda não é publicável.",
-                    "Preencha com fatos reais do projeto (ou apague a frase) e rode o lint de novo.", [h.group(0)[:60] for h in hits[:4]], count=len(hits), src=[])]
+                    "Preencha com fatos reais do projeto (ou apague a frase) e rode o lint de novo.", [h.group(0)[:60] for h in hits[:4]], count=len(hits), src=[],
+                    en_params={"n": len(hits)})]
 
 
 @rule("secrets.leak", "privacy.pii")
@@ -878,14 +1067,16 @@ def r_secrets(ctx: Ctx) -> list[Finding]:
         ev.append(f"{name}: {_mask(ctx.text[a:b]) if exact else '[segredo mascarado]'}")
     if ev:
         out.append(Finding("secrets.leak", "error", f"Possível segredo no texto ({len(ev)}): chave/token/credencial.",
-                           "Remova ANTES de publicar e revogue/rotacione a credencial se ela já saiu da sua máquina.", ev[:4], count=len(ev), src=[]))
+                           "Remova ANTES de publicar e revogue/rotacione a credencial se ela já saiu da sua máquina.", ev[:4], count=len(ev), src=[],
+                           en_params={"n": len(ev)}))
     ev = []
     for x, rx in comp["pii"]:
         for m in rx.finditer(ctx.text):
             ev.append(f"{x['name']}: {_mask(m.group(0))}")
     if ev:
         out.append(Finding("privacy.pii", "warn", f"Possíveis dados pessoais ({len(ev)}): e-mail, telefone, CPF/CNPJ ou IP interno.",
-                           "Confirme que são públicos e que há consentimento (LGPD); caso contrário, remova.", ev[:4], count=len(ev), src=["lgpd"]))
+                           "Confirme que são públicos e que há consentimento (LGPD); caso contrário, remova.", ev[:4], count=len(ev), src=["lgpd"],
+                           en_params={"n": len(ev)}))
     m = re.search(r"\b(mrr|arr|receita|faturamento|revenue)\b[^.\n]{0,40}\d", ctx.folded)
     if m:
         out.append(Finding("privacy.revenue", "info", "Número de receita no texto. Fundadores relatam cautela acima de ~US$ 10 mil/mês (prática, não regra); mantenha fora clientes identificáveis, salários e vulnerabilidades abertas.",
@@ -923,10 +1114,12 @@ def r_x_thread(ctx: Ctx) -> list[Finding]:
     for i, p in enumerate(parts, 1):
         n = tu.x_weighted_len(p)
         if n > mx and not ctx.premium:
-            out.append(Finding("x.thread", "error", f"Tweet {i} da thread tem peso {n} (> {mx}).", "Divida o tweet.", [p[:80]], src=ctx.pcfg.get("sources", [])))
+            out.append(Finding("x.thread", "error", f"Tweet {i} da thread tem peso {n} (> {mx}).", "Divida o tweet.", [p[:80]], src=ctx.pcfg.get("sources", []),
+                               en_variant="over", en_params={"i": i, "n": n, "limit": mx}))
     if tu.find_links(parts[0]):
         out.append(Finding("x.first_tweet_link", "warn", "Link no primeiro tweet da thread: o X rebaixou links no corpo; ponha o link do repositório/produto na primeira resposta própria.", "", src=ctx.pcfg.get("sources", [])))
-    out.append(Finding("x.thread", "info", f"Thread com {len(parts)} tweets: concentre a substância nos 2–3 primeiros (autônomos); queda de interação nos seguintes penaliza a cadeia.", "", src=ctx.pcfg.get("sources", [])))
+    out.append(Finding("x.thread", "info", f"Thread com {len(parts)} tweets: concentre a substância nos 2–3 primeiros (autônomos); queda de interação nos seguintes penaliza a cadeia.", "", src=ctx.pcfg.get("sources", []),
+                       en_variant="info", en_params={"n": len(parts)}))
     return out
 
 
@@ -940,40 +1133,50 @@ def r_hn(ctx: Ctx) -> list[Finding]:
     if ctx.kind == "title":
         t = ctx.text.strip()
         if not re.match(r"^(show|ask|tell) hn:", t, re.IGNORECASE) and ctx.blueprint == "show-hn":
-            out.append(Finding("hn.title", "error", "Título sem o prefixo 'Show HN:'.", "Use 'Show HN: [Nome] – [o que faz em termos de programador] ([detalhe técnico])'.", [t[:80]], src=src))
+            out.append(Finding("hn.title", "error", "Título sem o prefixo 'Show HN:'.", "Use 'Show HN: [Nome] – [o que faz em termos de programador] ([detalhe técnico])'.", [t[:80]], src=src,
+                               en_variant="missing_prefix"))
         caps = [w for w in re.findall(r"\b[A-Z]{5,}\b", t) if w not in set(ctx.lex.get("allowed_caps", []))]
         if caps:
-            out.append(Finding("hn.title", "warn", f"Palavras em MAIÚSCULAS no título ({', '.join(caps[:3])}): o HN pede títulos sem caixa alta.", "Use capitalização normal.", [t[:80]], src=src))
+            out.append(Finding("hn.title", "warn", f"Palavras em MAIÚSCULAS no título ({', '.join(caps[:3])}): o HN pede títulos sem caixa alta.", "Use capitalização normal.", [t[:80]], src=src,
+                               en_variant="caps", en_params={"words": ", ".join(caps[:3])}))
         if "!" in t:
-            out.append(Finding("hn.title", "warn", "Ponto de exclamação no título: o HN desaconselha.", "Remova.", [t[:80]], src=src))
+            out.append(Finding("hn.title", "warn", "Ponto de exclamação no título: o HN desaconselha.", "Remova.", [t[:80]], src=src,
+                               en_variant="exclamation"))
         if any(tu._is_pict(c) and ord(c) > 0x2000 for c in t):
-            out.append(Finding("hn.title", "warn", "Emoji no título: soa a marketing no HN.", "Remova.", [t[:80]], src=src))
+            out.append(Finding("hn.title", "warn", "Emoji no título: soa a marketing no HN.", "Remova.", [t[:80]], src=src,
+                               en_variant="emoji"))
         comp = _compiled(ctx.lex)
         for x, rx in comp["superlatives"]:
             m = rx.search(kb.fold_text(t))
             if m:
-                out.append(Finding("hn.title", "warn", f"Superlativo/hype no título ('{t[m.start():m.end()]}'): o HN penaliza e os leitores desconfiam.", "Troque por um fato mensurável ou por uma descrição seca.", [t[:80]], src=src))
+                out.append(Finding("hn.title", "warn", f"Superlativo/hype no título ('{t[m.start():m.end()]}'): o HN penaliza e os leitores desconfiam.", "Troque por um fato mensurável ou por uma descrição seca.", [t[:80]], src=src,
+                                   en_variant="superlative", en_params={"word": t[m.start():m.end()]}))
                 break
         if re.match(r"^show hn:", t, re.IGNORECASE) and not re.search(r"\s[–—-]\s|:\s|\(", t[8:]):
-            out.append(Finding("hn.title", "info", "Padrão recomendado: 'Show HN: [Nome] – [o que faz] ([detalhe técnico])'.", "", [t[:80]], src=src))
+            out.append(Finding("hn.title", "info", "Padrão recomendado: 'Show HN: [Nome] – [o que faz] ([detalhe técnico])'.", "", [t[:80]], src=src,
+                               en_variant="pattern"))
     else:
         npar = len(ctx.paragraphs)
         mn, mxp = ctx.th.get("hn_body_paragraphs", [2, 4])
         if npar > mxp + 1 or npar < 1:
-            out.append(Finding("hn.body", "info", f"{npar} parágrafos: no HN prefira 2–4 parágrafos de prosa corrida.", "", src=src))
+            out.append(Finding("hn.body", "info", f"{npar} parágrafos: no HN prefira 2–4 parágrafos de prosa corrida.", "", src=src,
+                               en_variant="paragraphs", en_params={"n": npar}))
         if re.search(r"^\s*(#{1,6}\s|[-*•]\s)", ctx.text, re.MULTILINE):
-            out.append(Finding("hn.body", "warn", "Cabeçalhos/listas com marcadores soam corporativos e o HN não renderiza Markdown.", "Escreva em prosa corrida.", src=src))
+            out.append(Finding("hn.body", "warn", "Cabeçalhos/listas com marcadores soam corporativos e o HN não renderiza Markdown.", "Escreva em prosa corrida.", src=src,
+                               en_variant="markdown"))
         if ctx.kind in ("post", "comment"):
             emojis = [c for c in ctx.text if tu._is_pict(c) and ord(c) > 0x2000]
             if emojis:
                 out.append(Finding("hn.body", "warn", f"{len(emojis)} emoji(s) no texto: no HN emoji soa a marketing e os leitores desconfiam.",
-                                   "Remova os emojis; o texto tem de se sustentar sozinho.", ["".join(emojis[:8])], count=len(emojis), src=src))
+                                   "Remova os emojis; o texto tem de se sustentar sozinho.", ["".join(emojis[:8])], count=len(emojis), src=src,
+                                   en_variant="emoji", en_params={"n": len(emojis)}))
             comp = _compiled(ctx.lex)
             for rx in comp["hn_hype"]:
                 m = rx.search(ctx.folded)
                 if m:
                     out.append(Finding("hn.body", "warn", f"Frase de hype no texto ('{ctx.text[m.start():m.end()]}'): o HN valoriza descrição seca e fatos mensuráveis, não superlativo.",
-                                       "Diga o que o projeto faz e qual problema resolve, com número medido.", [tu.snippet(ctx.text, m.start(), m.end())], src=src))
+                                       "Diga o que o projeto faz e qual problema resolve, com número medido.", [tu.snippet(ctx.text, m.start(), m.end())], src=src,
+                                       en_variant="hype", en_params={"phrase": ctx.text[m.start():m.end()]}))
                     break
     return out
 
@@ -1009,7 +1212,8 @@ def r_alt(ctx: Ctx) -> list[Finding]:
         out.append(Finding("alt.empty", "warn", "Alt text vazio.", "Descreva o fato principal da imagem.", src=src))
         return out
     if mx and len(alt) > mx:
-        out.append(Finding("alt.max_chars", "error", f"Alt text com {len(alt)} caracteres; o limite em {ctx.pcfg['name']} é {mx}.", "Encurte.", src=src))
+        out.append(Finding("alt.max_chars", "error", f"Alt text com {len(alt)} caracteres; o limite em {ctx.pcfg['name']} é {mx}.", "Encurte.", src=src,
+                           en_params={"n": len(alt), "platform": ctx.pcfg["name"], "limit": mx}))
     if re.match(r"\s*(imagem|foto|print|captura|screenshot|image|picture|photo)\s+(de|do|da|of)\b", ctx.folded):
         out.append(Finding("alt.filler_prefix", "warn", "Alt text começa com 'imagem de…': dispense e comece pelo fato principal.", "Ex.: 'Gráfico de barras: latência p99 caiu de 200 ms para 84 ms após cache local'.", [alt[:80]], src=src))
     if tu.find_hashtags(alt):
@@ -1053,7 +1257,8 @@ def r_blueprint(ctx: Ctx) -> list[Finding]:
         if not ok and el.get("small_sample") and _small_sample_ok(el["small_sample"], ctx.folded):
             ok = True
         if not ok:
-            out.append(Finding(f"blueprint.{ctx.blueprint}.{el['id']}", el.get("severity", "warn"), f"[{bp['name']}] falta: {el['label']}.", el.get("hint", ""), src=src))
+            out.append(Finding(f"blueprint.{ctx.blueprint}.{el['id']}", el.get("severity", "warn"), f"[{bp['name']}] falta: {el['label']}.", el.get("hint", ""), src=src,
+                               en_id="blueprint.*", en_variant="missing", en_params={"name": bp["name"], "label": el["label"]}))
     return out
 
 
@@ -1064,14 +1269,21 @@ def _checklist_items() -> list[tuple[int, str, list[str], str, list[str]]]:
     return [(i["n"], i["title"], i["rules"], i["mode"], i.get("platforms") or []) for i in kb.load("checklist")["items"]]
 
 
-def _build_ctx(text: str, platform: str, kind: str, lang: str, premium: bool, blueprint: str | None) -> Ctx:
+def _build_ctx(text: str, platform: str, kind: str, lang: str, premium: bool, blueprint: str | None, output_lang: str = "pt") -> Ctx:
     if not isinstance(text, str) or not text.strip():
+        if output_lang == "en":
+            raise AdError("empty text", hint="pass the text as a file or via stdin: ad.py lint draft.txt --platform linkedin")
         raise AdError("texto vazio", hint="passe o texto por arquivo ou stdin: ad.py lint rascunho.txt --platform linkedin")
     text = text.replace("\r\n", "\n").replace("\r", "\n")
     if kind not in PLATFORM_KINDS:
+        if output_lang == "en":
+            raise AdError(f"invalid kind: {kind}", hint="use: " + ", ".join(sorted(PLATFORM_KINDS)))
         raise AdError(f"kind inválido: {kind}", hint="use: " + ", ".join(sorted(PLATFORM_KINDS)))
     pcfg = kb.platform(platform)
-    lang_eff = lang if lang in ("pt", "en") else tu.detect_lang(text)
+    detected_lang = tu.detect_lang(text)
+    lang_eff = lang if lang in ("pt", "en") else detected_lang
+    lex_lang = lang_eff if lang_eff in ("pt", "en") else _fallback_lang(text)
+    out_lang = ctx_output_lang(output_lang, lang_eff)
     lex = kb.load("lexicon")
     cfg = kb.load("lint_config")
     return Ctx(
@@ -1080,6 +1292,8 @@ def _build_ctx(text: str, platform: str, kind: str, lang: str, premium: bool, bl
         platform=next((k for k, v in kb.load("platforms")["platforms"].items() if v is pcfg), platform),
         kind=kind,
         lang=lang_eff,
+        out_lang=out_lang,
+        lex_lang=lex_lang,
         premium=premium,
         pcfg=pcfg,
         lex=lex,
@@ -1089,6 +1303,15 @@ def _build_ctx(text: str, platform: str, kind: str, lang: str, premium: bool, bl
         lines=tu.split_lines(text),
         blueprint=blueprint,
     )
+
+
+def ctx_output_lang(output_lang: str, text_lang: str) -> str:
+    """Idioma da SAÍDA: `auto` segue o idioma detectado do texto (indefinido cai para português)."""
+    if output_lang == "en":
+        return "en"
+    if output_lang == "auto" and text_lang == "en":
+        return "en"
+    return "pt"
 
 
 def _scrub(d: dict, redact: Callable[[str], str]) -> dict:
@@ -1116,22 +1339,30 @@ def _accumulation(findings: list[Finding], ctx: Ctx) -> list[Finding]:
     if ctx.kind in ("alt", "title"):
         return []
     traps = {"ai.negative_parallelism", "ai.dramatic_closer", "ai.aphorism", "ai.staged_opener", "ai.strawman"}
-    names = {"negative_parallelism": "paralelismo negativo", "dramatic_closer": "fecho dramático", "aphorism": "aforismo vago",
-             "staged_opener": "arranque encenado", "strawman": "espantalho"}
+    if ctx.out_lang == "en":
+        names = {"negative_parallelism": "negative parallelism", "dramatic_closer": "dramatic closer", "aphorism": "vague aphorism",
+                 "staged_opener": "staged opener", "strawman": "strawman"}
+        lexicon_name, triplet_name, emoji_name, dash_name, chatbot_name = (
+            "AI lexicon", "rule of three", "emoji bullets", "em dashes in a row", "chatbot residue")
+    else:
+        names = {"negative_parallelism": "paralelismo negativo", "dramatic_closer": "fecho dramático", "aphorism": "aforismo vago",
+                 "staged_opener": "arranque encenado", "strawman": "espantalho"}
+        lexicon_name, triplet_name, emoji_name, dash_name, chatbot_name = (
+            "léxico de IA", "regra de três", "emojis como marcadores", "travessões em série", "resíduo de chatbot")
     fam: list[str] = []
     for f in findings:
         if f.id in traps and f.severity in ("warn", "error"):
             fam.append(names.get(f.id.split(".", 1)[1], f.id))
     if any(f.id in ("lex.cluster", "lex.blacklist") and f.severity == "warn" for f in findings):
-        fam.append("léxico de IA")
+        fam.append(lexicon_name)
     if any(f.id == "style.rule_of_three" and f.severity in ("warn", "error") for f in findings):
-        fam.append("regra de três")
+        fam.append(triplet_name)
     if any(f.id == "format.emoji_bullets" for f in findings):
-        fam.append("emojis como marcadores")
+        fam.append(emoji_name)
     if any(f.id == "format.em_dash" and f.count >= ctx.th.get("em_dash_many", 3) for f in findings):
-        fam.append("travessões em série")
+        fam.append(dash_name)
     if any(f.id == "ai.chatbot_artifact" for f in findings):
-        fam.append("resíduo de chatbot")
+        fam.append(chatbot_name)
     n = len(fam)
     if n < ctx.th.get("ai_accumulation_warn", 2):
         return []
@@ -1139,7 +1370,8 @@ def _accumulation(findings: list[Finding], ctx: Ctx) -> list[Finding]:
     return [Finding("ai.accumulation", sev, f"Acúmulo de sinais de texto de IA: {n} famílias independentes ({', '.join(fam)}). Cada sinal é fraco sozinho; juntos pesam: leitores frequentes de LLM detectaram texto de IA com 92,7% de verdadeiros positivos e 3,3% de falsos positivos em artigos longos (ACL 2025; estudos em inglês; leitores não especialistas ficaram perto do acaso), "
                     "e posts 'majoritariamente IA' tiveram ≈24% menos reações (Flypost, observacional) na comparação intra-criador; não prova que o LinkedIn puna.",
                     "Reescreva à mão a partir dos seus fatos (erro real, número, decisão), com verbos simples; não 'humanize' com truques.", fam[:6], count=n,
-                    src=["acl2025-human-detectors", "flypost-linkedin-study"])]
+                    src=["acl2025-human-detectors", "flypost-linkedin-study"],
+                    en_params={"n": n, "families": ", ".join(fam)})]
 
 
 def redact_text(s: str) -> str:
@@ -1188,9 +1420,12 @@ def _redactor(lex: dict) -> Callable[[str], str]:
     return red
 
 
-def lint_text(text: str, platform: str = "linkedin", kind: str = "post", lang: str = "auto", premium: bool = False, blueprint: str | None = None) -> dict:
+def lint_text(text: str, platform: str = "linkedin", kind: str = "post", lang: str = "auto", premium: bool = False, blueprint: str | None = None,
+              output_lang: str = "pt") -> dict:
     """Roda todas as regras e devolve {verdict, counts, findings, checklist, stats, fold}. Segredos nunca são ecoados na saída."""
-    ctx = _build_ctx(text, platform, kind, lang, premium, blueprint)
+    if output_lang not in OUTPUT_LANGS:
+        raise AdError(f"output-lang inválido: {output_lang}", hint="use: " + ", ".join(OUTPUT_LANGS))
+    ctx = _build_ctx(text, platform, kind, lang, premium, blueprint, output_lang)
     redact = _redactor(ctx.lex)
     findings: list[Finding] = []
     for _rid, fn in RULES:
@@ -1201,13 +1436,19 @@ def lint_text(text: str, platform: str = "linkedin", kind: str = "post", lang: s
     findings.extend(_accumulation(findings, ctx))
     for f in findings:
         f.grade = f.grade or GRADES.get(f.id, "")
+        if ctx.out_lang == "en" and f.grade:
+            f.grade = _grade_en(f.grade)
     order = {"error": 0, "warn": 1, "info": 2}
     findings.sort(key=lambda f: (order[f.severity], f.id))
+    if ctx.out_lang == "en":
+        _localize(findings)
     counts = {s: sum(1 for f in findings if f.severity == s) for s in SEVERITIES}
     verdict = "reprovado" if counts["error"] else "ajustar" if counts["warn"] else "aprovado"
     ids = {f.id for f in findings}
     checklist = []
     for n, title, rule_ids, mode, platforms in _checklist_items():
+        if ctx.out_lang == "en":
+            title = checklist_titles_en().get(str(n)) or "[pt] " + title
         if platforms and ctx.platform not in platforms:
             checklist.append({"n": n, "title": title, "status": "n/a", "rules": [], "mode": mode})
             continue
@@ -1225,19 +1466,24 @@ def lint_text(text: str, platform: str = "linkedin", kind: str = "post", lang: s
     stats.pop("lengths", None)
     if ctx.kind == "thread":
         parts = _split_thread(ctx.text)
+        native_label = _native_count(ctx, "")[1]
+        if ctx.out_lang == "en":
+            native_label = _native_label_en(ctx.pcfg.get("text", {}).get("count_method", "chars"), native_label)
         out_native = {
-            "label": _native_count(ctx, "")[1],
+            "label": native_label,
             "posts": [{"post": i, "count": _native_count(ctx, p)[0], "limit": ctx.pcfg.get("text", {}).get("max_chars")}
                       for i, p in enumerate(parts, 1)],
         }
     else:
         n, label = _native_count(ctx, ctx.text)
+        if ctx.out_lang == "en":
+            label = _native_label_en(ctx.pcfg.get("text", {}).get("count_method", "chars"), label)
         out_native = {"count": n, "limit": _native_limit(ctx), "label": label}
     out = {
         "platform": ctx.platform,
         "kind": ctx.kind,
         "lang": ctx.lang,
-        "footer": FOOTER,
+        "footer": ui_text("footer", FOOTER) if ctx.out_lang == "en" else FOOTER,
         "verdict": verdict,
         "counts": counts,
         "findings": [_scrub(f.to_dict(), redact) for f in findings],

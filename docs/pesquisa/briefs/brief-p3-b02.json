@@ -1,0 +1,215 @@
+{
+ "pass": 3,
+ "batch": 2,
+ "total": 18,
+ "sources": [
+  "arxiv-org-abs-2501-16450",
+  "buffer-com-resources-links-on-x",
+  "conar-wpenginepowered-com-wp-content-uploads-2026-05-260525-guia-influenciadores",
+  "developers-facebook-com-threads-text-attachments",
+  "linkedscore-app-blog-how-to-bold-text-on-linkedin",
+  "metadata-io-b2b-advertising-benchmarks",
+  "openrouter-ai-blog-insights-image-generation-models-compared",
+  "w3-org-wai-eo-drafts-tutorials-images"
+ ],
+ "items": [
+  {
+   "id": "th.limit.text-attachment-10k",
+   "claim": "O Threads aceita um text_attachment de até 10.000 caracteres em posts ou respostas, só em posts só de texto; não vale com enquete e o link do próprio anexo conta no limite de 5 links.",
+   "value": "10.000 caracteres (so posts de texto)",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "developers-facebook-com-threads-text-attachments",
+   "fonte_titulo": "Meta for Developers — Threads API: Text attachments",
+   "nivel": "A",
+   "url": "https://developers.facebook.com/documentation/threads/create-posts/text-attachments"
+  },
+  {
+   "id": "fmt.linkedin-native-bold-button-test",
+   "claim": "Botão B nativo no compositor: só teste em poucas contas, registrado desde 29/out/2026 (Thoman Gaiswinkler, via pettauer.net) e no iOS desde 25/nov/2026 (Radu Oncescu, via LinkedScore); só negrito, só em posts. Sem anúncio nem data de liberação; a Ajuda do LinkedIn não lista negrito (checado em 30/11/2026).",
+   "value": "teste restrito; sem data de liberação",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "linkedscore-app-blog-how-to-bold-text-on-linkedin",
+   "fonte_titulo": "How to Bold Text on LinkedIn in 2026: A Native Button Is in Testing",
+   "nivel": "C",
+   "url": "https://www.linkedscore.app/blog/how-to-bold-text-on-linkedin"
+  },
+  {
+   "id": "alt.pratica.captura-texto",
+   "claim": "W3C: texto em imagens deve ser evitado; se imagens de texto forem usadas, o alt deve conter as mesmas palavras da imagem. Em capturas, transcrever dentro de 1.000 caracteres (X) ou 2.000 (Bluesky).",
+   "value": "mesmas palavras; ≤1000 (X) / ≤2000 (Bluesky)",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "w3-org-wai-eo-drafts-tutorials-images",
+   "fonte_titulo": "Images Concepts • Images • WAI Web Accessibility Tutorials",
+   "nivel": "A",
+   "url": "https://www.w3.org/WAI/EO/Drafts/tutorials/images"
+  },
+  {
+   "id": "paid.all.metadata-cpl-by-platform-q31c",
+   "claim": "Metadata, B2B, 2025 (153 anunciantes; US$ 57,6 mi de gasto): CPL de US$ 138 no Instagram, US$ 145 no Facebook, US$ 202 no LinkedIn (CTR 0,67%) e US$ 524 no Google Ads.",
+   "value": "Instagram US$ 138 | Facebook 145 | LinkedIn 202 | Google Ads 524",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "metadata-io-b2b-advertising-benchmarks",
+   "fonte_titulo": "B2B Advertising Benchmarks 2026",
+   "nivel": "B",
+   "url": "https://metadata.io/b2b-advertising-benchmarks"
+  },
+  {
+   "id": "paid.linkedin.metadata-method-conflict-q31c",
+   "claim": "Método da Metadata: toda cifra é agregado ponderado por gasto de anunciantes que rodaram LinkedIn em 2025; cortes com amostra pequena são suprimidos; o dataset sai sob CC BY 4.0. A Metadata vende plataforma de mídia paga B2B (conflito de interesse).",
+   "value": "ponderado por gasto; n por corte; CC BY 4.0",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "metadata-io-b2b-advertising-benchmarks",
+   "fonte_titulo": "B2B Advertising Benchmarks 2026",
+   "nivel": "B",
+   "url": "https://metadata.io/b2b-advertising-benchmarks"
+  },
+  {
+   "id": "cmp.conar.guia-autopromocao-conexao-material",
+   "claim": "A “conexão material” pode abranger a divulgação de marcas de titularidade do próprio influenciador e vínculos de embaixador, parceiro, trabalho ou emprego; estímulos, programas de criação de conteúdo, hashtags sugeridas ou suporte de produção da empresa podem configurar natureza comercial (análise pelo contexto).",
+   "value": "marca própria e vínculos = conexão material",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "conar-wpenginepowered-com-wp-content-uploads-2026-05-260525-guia-influenciadores",
+   "fonte_titulo": "Guia de Marketing e Publicidade por Influenciadores Digitais (PDF v6, arquivo 260525_GUIA_INFLUENCIADORES_CONAR_v6)",
+   "nivel": "A",
+   "url": "https://conar.wpenginepowered.com/wp-content/uploads/2026/05/260525_GUIA_INFLUENCIADORES_CONAR_v6.pdf"
+  },
+  {
+   "id": "cmp.conar.guia-video-live",
+   "claim": "Em vídeo, a identificação publicitária deve aparecer “no início do vídeo ou no momento em que ocorre o endosso publicitário pelo influenciador”. Em lives, deve ser apresentada em texto e/ou áudio, “mantido ao longo da transmissão ou com repetição periódica”.",
+   "value": "vídeo: início ou endosso | live: texto/áudio contínuo ou repetido",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "conar-wpenginepowered-com-wp-content-uploads-2026-05-260525-guia-influenciadores",
+   "fonte_titulo": "Guia de Marketing e Publicidade por Influenciadores Digitais (PDF v6, arquivo 260525_GUIA_INFLUENCIADORES_CONAR_v6)",
+   "nivel": "A",
+   "url": "https://conar.wpenginepowered.com/wp-content/uploads/2026/05/260525_GUIA_INFLUENCIADORES_CONAR_v6.pdf"
+  },
+  {
+   "id": "cmp.conar.guia-definicao-contrapartida",
+   "claim": "Pela definição do Guia, são conteúdos publicitários as menções que, cumulativamente, (a) promovem marcas, produtos, serviços, empresas ou sinais associados e (b) são divulgadas no âmbito de compromissos recíprocos (contrato ou arranjo não instrumentalizado) vinculados a contrapartida ou pagamento.",
+   "value": "promove marca + compromisso recíproco (contrapartida)",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "conar-wpenginepowered-com-wp-content-uploads-2026-05-260525-guia-influenciadores",
+   "fonte_titulo": "Guia de Marketing e Publicidade por Influenciadores Digitais (PDF v6, arquivo 260525_GUIA_INFLUENCIADORES_CONAR_v6)",
+   "nivel": "A",
+   "url": "https://conar.wpenginepowered.com/wp-content/uploads/2026/05/260525_GUIA_INFLUENCIADORES_CONAR_v6.pdf"
+  },
+  {
+   "id": "cmp.conar.publi-proprio-projeto",
+   "claim": "Guia CONAR 2026: publicidade por influenciador é conteúdo de terceiro com contrapartida; sem caráter comercial evidente, exige #publi/#publicidade. Compartilhar conteúdo de usuário nos canais do próprio anunciante é “divulgação de primeira parte”, sujeita às normas de publicidade. Em vigor desde 1º/06/2026.",
+   "value": "#publi para terceiro; 1ª parte no perfil do projeto",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "conar-wpenginepowered-com-wp-content-uploads-2026-05-260525-guia-influenciadores",
+   "fonte_titulo": "Guia de Marketing e Publicidade por Influenciadores Digitais (PDF v6, arquivo 260525_GUIA_INFLUENCIADORES_CONAR_v6)",
+   "nivel": "A",
+   "url": "https://conar.wpenginepowered.com/wp-content/uploads/2026/05/260525_GUIA_INFLUENCIADORES_CONAR_v6.pdf"
+  },
+  {
+   "id": "cmp.conar.guia-como-identificar",
+   "claim": "Se o caráter publicitário não está evidente no contexto, o Guia exige menção explícita: pela funcionalidade de conteúdo pago da plataforma (“parceria paga”, “contém promoção paga”, “contém conteúdo promocional”) ou por “#publicidade”, “#publi” ou equivalente, em vocábulo compreensível para a audiência.",
+   "value": "#publicidade | #publi | 'parceria paga' (ferramenta da plataforma)",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "conar-wpenginepowered-com-wp-content-uploads-2026-05-260525-guia-influenciadores",
+   "fonte_titulo": "Guia de Marketing e Publicidade por Influenciadores Digitais (PDF v6, arquivo 260525_GUIA_INFLUENCIADORES_CONAR_v6)",
+   "nivel": "A",
+   "url": "https://conar.wpenginepowered.com/wp-content/uploads/2026/05/260525_GUIA_INFLUENCIADORES_CONAR_v6.pdf"
+  },
+  {
+   "id": "img.openrouter.flux2-family-cost-q32a",
+   "claim": "Tabela de 20 modelos do OpenRouter (2026-09-18): FLUX.2 pro faturou US$ 0,0300 por imagem 1024x1024 JPEG (cobrança por megapixel); na mesma tabela, klein-4b US$ 0,0140, flex US$ 0,0500 e max US$ 0,0700. A página do provedor lista o flex a US$ 0,06 por megapixel, diferente do faturado.",
+   "value": "klein-4b US$ 0,014 | pro 0,030 | flex 0,050 | max 0,070",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "openrouter-ai-blog-insights-image-generation-models-compared",
+   "fonte_titulo": "Image Generation Models Compared: Cost, Edit, Quality",
+   "nivel": "B",
+   "url": "https://openrouter.ai/blog/insights/image-generation-models-compared"
+  },
+  {
+   "id": "img.openrouter.gpt-image-2-cost-q32a",
+   "claim": "Tabela de 20 modelos do OpenRouter (2026-09-18): openai/gpt-image-2 foi o mais barato, US$ 0,0060 por imagem 1024x1024 PNG, cobrança por token (quality não declarado). No teste de texto da embalagem de café o mesmo modelo faturou US$ 0,0135; só o quality move o custo de US$ 0,006 a US$ 0,211.",
+   "value": "US$ 0,0060 (tabela) | US$ 0,0135 (teste de texto) | até US$ 0,211 (quality)",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "openrouter-ai-blog-insights-image-generation-models-compared",
+   "fonte_titulo": "Image Generation Models Compared: Cost, Edit, Quality",
+   "nivel": "B",
+   "url": "https://openrouter.ai/blog/insights/image-generation-models-compared"
+  },
+  {
+   "id": "img.openrouter.gemini-image-costs-q32a",
+   "claim": "Tabela de 20 modelos do OpenRouter (2026-09-18), 1024x1024 PNG, cobrança por token: google/gemini-3.1-flash-image faturou US$ 0,0672 por imagem e google/gemini-3-pro-image, o mais caro da tabela, US$ 0,1344.",
+   "value": "3.1 Flash US$ 0,0672 | 3 Pro US$ 0,1344 (1024x1024)",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "openrouter-ai-blog-insights-image-generation-models-compared",
+   "fonte_titulo": "Image Generation Models Compared: Cost, Edit, Quality",
+   "nivel": "B",
+   "url": "https://openrouter.ai/blog/insights/image-generation-models-compared"
+  },
+  {
+   "id": "img.openrouter.recraft-v4-1-cost-q32a",
+   "claim": "Tabela de 20 modelos do OpenRouter (2026-09-18): recraft/recraft-v4.1 faturou US$ 0,0350 por imagem 1024x1024 WebP, cobrança por imagem; a variante recraft-v4.1-vector custou US$ 0,0800 (SVG).",
+   "value": "US$ 0,0350 (WebP) | US$ 0,0800 (SVG, vetor)",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "openrouter-ai-blog-insights-image-generation-models-compared",
+   "fonte_titulo": "Image Generation Models Compared: Cost, Edit, Quality",
+   "nivel": "B",
+   "url": "https://openrouter.ai/blog/insights/image-generation-models-compared"
+  },
+  {
+   "id": "img.openrouter.seed-n-support",
+   "claim": "OpenRouter: não existe seed em Gemini, Grok, OpenAI, Riverflow, Recraft e MAI (e n é limitado a 1 em FLUX.2, Gemini, Grok, Riverflow e MAI). No FLUX.2 Klein o mesmo seed reproduziu a imagem byte a byte. Consistência de série em Gemini/OpenAI não pode contar com seed.",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "openrouter-ai-blog-insights-image-generation-models-compared",
+   "fonte_titulo": "Image Generation Models Compared: Cost, Edit, Quality",
+   "nivel": "B",
+   "url": "https://openrouter.ai/blog/insights/image-generation-models-compared"
+  },
+  {
+   "id": "rank.linkedin-360brew.150b-confirmed",
+   "claim": "O paper arXiv 2501.16450 apresenta o 360Brew V1.0 como 'a 150B parameter, decoder-only model': os 150 mil milhões de parâmetros do manual conferem.",
+   "value": "150B parâmetros, decoder-only (confere)",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "arxiv-org-abs-2501-16450",
+   "fonte_titulo": "360Brew: A Decoder-only Foundation Model for Personalized Ranking and Recommendation (arXiv 2501.16450, página de resumo; título conforme lista da Siela)",
+   "nivel": "B",
+   "url": "https://arxiv.org/abs/2501.16450"
+  },
+  {
+   "id": "li.360brew.inferencia-texto-sem-hashtags",
+   "claim": "O 360Brew V1.0 (arXiv 2501.16450, jan/2025) é um modelo decoder-only de 150B, 'pre-production', com interface em linguagem natural que verbaliza comportamentos do membro e dispensa feature engineering; o resumo não menciona hashtags.",
+   "value": "150B parâmetros; sem menção a hashtags",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "arxiv-org-abs-2501-16450",
+   "fonte_titulo": "360Brew: A Decoder-only Foundation Model for Personalized Ranking and Recommendation (arXiv 2501.16450, página de resumo; título conforme lista da Siela)",
+   "nivel": "B",
+   "url": "https://arxiv.org/abs/2501.16450"
+  },
+  {
+   "id": "x.links.first-reply-rule",
+   "claim": "Bier (28/jul/2026): não é mais preciso pôr links em respostas; OpenTweet (60 contas, 2026): 1,05× de impressões com link e nenhum ganho ao mover o link. Sugestão: link no post principal quando for o objetivo, comparar no próprio perfil e só mover para a 1ª resposta se o alcance cair.",
+   "value": "teste A/B no próprio perfil",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "buffer-com-resources-links-on-x",
+   "fonte_titulo": "Do Posts with Links Affect Content Performance on X?",
+   "nivel": "B",
+   "url": "http://buffer.com/resources/links-on-x"
+  }
+ ]
+}

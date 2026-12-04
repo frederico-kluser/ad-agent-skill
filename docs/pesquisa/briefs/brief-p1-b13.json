@@ -1,0 +1,215 @@
+{
+ "pass": 1,
+ "batch": 13,
+ "total": 18,
+ "sources": [
+  "planalto-gov-br-ccivil-03-ato2015-2018-2018-lei-l13709-htm",
+  "planalto-gov-br-ccivil-03-leis-l8078compilado-htm",
+  "planalto-gov-br-ccivil-03-leis-l9610-htm",
+  "pmc-ncbi-nlm-nih-gov-articles-pmc10382961",
+  "pmc-ncbi-nlm-nih-gov-articles-pmc11422446",
+  "raw-githubusercontent-com-charmbracelet-vhs-main-readme-md",
+  "raw-githubusercontent-com-reddit-archive-reddit-master-r2-r2-lib-db-sorts-pyx",
+  "raw-githubusercontent-com-xai-org-x-algorithm-main-docs-bidirectional-boost-chan"
+ ],
+ "items": [
+  {
+   "id": "priv.lgpd.public-data-art7",
+   "claim": "LGPD art. 7º, §4º: dispensa-se o consentimento para dados tornados manifestamente públicos pelo titular, 'resguardados os direitos do titular e os princípios previstos nesta Lei'; a dispensa não afasta as demais obrigações (art. 7º, §6º). Foto de perfil pública não é licença para usar em campanha (inferência).",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "planalto-gov-br-ccivil-03-ato2015-2018-2018-lei-l13709-htm",
+   "fonte_titulo": "Lei nº 13.709/2018 (LGPD), texto compilado — extração sem diacríticos; citações restauradas com a grafia oficial",
+   "nivel": "A",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm"
+  },
+  {
+   "id": "cmp.lgpd.art7-ix-legitimo-interesse",
+   "claim": "LGPD art. 7º, IX: o legítimo interesse do controlador ou de terceiro autoriza o tratamento, salvo se prevalecerem direitos e liberdades fundamentais do titular. O art. 10 limita a finalidades legítimas e dados estritamente necessários, exige transparência e permite à ANPD pedir relatório de impacto (§3º). Lei em vigor.",
+   "value": "LGPD art. 7º, IX + art. 10 — lei em vigor",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "planalto-gov-br-ccivil-03-ato2015-2018-2018-lei-l13709-htm",
+   "fonte_titulo": "Lei nº 13.709/2018 (LGPD), texto compilado — extração sem diacríticos; citações restauradas com a grafia oficial",
+   "nivel": "A",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm"
+  },
+  {
+   "id": "priv.lgpd.photo-personal-data",
+   "claim": "LGPD art. 5º, I: dado pessoal é 'informação relacionada a pessoa natural identificada ou identificável'; uma foto que permite identificar alguém se enquadra (interpretação do texto legal). A lei vale para qualquer tratamento por pessoa natural ou jurídica, de direito público ou privado, nas condições do art. 3º.",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "planalto-gov-br-ccivil-03-ato2015-2018-2018-lei-l13709-htm",
+   "fonte_titulo": "Lei nº 13.709/2018 (LGPD), texto compilado — extração sem diacríticos; citações restauradas com a grafia oficial",
+   "nivel": "A",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm"
+  },
+  {
+   "id": "cmp.lgpd.art11-dados-sensiveis",
+   "claim": "LGPD art. 11: o tratamento de dados sensíveis — art. 5º, II: origem racial ou étnica, convicção religiosa, opinião política, filiação sindical, saúde, vida sexual, dado genético ou biométrico — só pode ocorrer com consentimento específico e destacado (I) ou nas hipóteses do inciso II. Lei em vigor.",
+   "value": "LGPD art. 11, I–II — lei em vigor",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "planalto-gov-br-ccivil-03-ato2015-2018-2018-lei-l13709-htm",
+   "fonte_titulo": "Lei nº 13.709/2018 (LGPD), texto compilado — extração sem diacríticos; citações restauradas com a grafia oficial",
+   "nivel": "A",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm"
+  },
+  {
+   "id": "cmp.cdc.art29-b2b",
+   "claim": "CDC art. 2º e art. 29: consumidor é a pessoa física ou jurídica que adquire ou usa produto ou serviço como destinatário final; para as práticas comerciais, equiparam-se a consumidores todas as pessoas expostas a elas. Uma empresa pode ser consumidora na publicidade, mas nem toda relação B2B é consumo. Lei em vigor.",
+   "value": "CDC arts. 2º e 29 — lei em vigor",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "planalto-gov-br-ccivil-03-leis-l8078compilado-htm",
+   "fonte_titulo": "Lei nº 8.078/1990 (Código de Defesa do Consumidor) — texto compilado",
+   "nivel": "A",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm"
+  },
+  {
+   "id": "cmp.autoral.foto-autorizacao",
+   "claim": "Lei nº 9.610/1998 (Direitos Autorais), art. 7º, VII, e art. 29: obras fotográficas são protegidas e a utilização depende de autorização prévia e expressa do autor, por quaisquer modalidades; a proteção patrimonial dura 70 anos (art. 44). Usar foto de terceiro sem licença não é automaticamente livre. Lei em vigor.",
+   "value": "foto = obra protegida; autorização prévia e expressa",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "planalto-gov-br-ccivil-03-leis-l9610-htm",
+   "fonte_titulo": "Lei nº 9.610, de 19 de fevereiro de 1998 — Lei de Direitos Autorais (texto compilado)",
+   "nivel": "A",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/l9610.htm"
+  },
+  {
+   "id": "style.burst.def-perplexity",
+   "claim": "Perplexidade é a 'surpresa' de um modelo de linguagem de referência ao prever a próxima palavra: baixa = previsível. LLMs, que buscam a palavra mais provável, tendem a baixa perplexidade. É relativa ao modelo, sem escala absoluta; o GPTZero cita só a regra de bolso 'acima de 85 = mais provavelmente humana'.",
+   "value": "regra de bolso do GPTZero: perplexidade > 85 = mais provavelmente humana",
+   "tipo": "estudo-observacional",
+   "confianca": "alta",
+   "fonte": "pmc-ncbi-nlm-nih-gov-articles-pmc10382961",
+   "fonte_titulo": "GPT detectors are biased against non-native English writers",
+   "nivel": "A",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10382961"
+  },
+  {
+   "id": "style.burst.news-study-6llms",
+   "claim": "Estudo revisto (Artif Intell Rev, 2024; notícias em inglês; seis LLMs de 2023): textos humanos têm distribuições de comprimento de frase mais dispersas; os LLMs se concentram em 10–30 tokens e geram menos frases longas; a frase humana média é mais longa (teste t, p<0,001 contra cada LLM).",
+   "value": "LLMs concentrados em 10–30 tokens; p<0,001",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "pmc-ncbi-nlm-nih-gov-articles-pmc11422446",
+   "fonte_titulo": "Contrasting Linguistic Patterns in Human and LLM-Generated News Text",
+   "nivel": "A",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11422446"
+  },
+  {
+   "id": "tool.vhs.set-size",
+   "claim": "`Set Width`/`Set Height` definem o terminal em pixels (tutorial: 1200 e 600; outros exemplos: 300 e 1000). `Set Columns` (ex.: 100) e `Set Rows` (ex.: 40) definem em células e não se combinam com o Width/Height correspondente.",
+   "value": "Width/Height em px; Columns/Rows em células",
+   "tipo": "codigo-aberto",
+   "confianca": "alta",
+   "fonte": "raw-githubusercontent-com-charmbracelet-vhs-main-readme-md",
+   "fonte_titulo": "charmbracelet/vhs — README (branch main)",
+   "nivel": "A",
+   "url": "https://raw.githubusercontent.com/charmbracelet/vhs/main/README.md"
+  },
+  {
+   "id": "tool.vhs.output-formats",
+   "claim": "O comando Output do VHS aceita GIF (`Output out.gif`), MP4 (`Output out.mp4`), WebM (`Output out.webm`) e uma pasta de frames PNG (`Output frames/`). Um mesmo .tape pode ter várias linhas Output e todas são renderizadas.",
+   "value": "GIF, MP4, WebM, PNG (sequência)",
+   "tipo": "codigo-aberto",
+   "confianca": "alta",
+   "fonte": "raw-githubusercontent-com-charmbracelet-vhs-main-readme-md",
+   "fonte_titulo": "charmbracelet/vhs — README (branch main)",
+   "nivel": "A",
+   "url": "https://raw.githubusercontent.com/charmbracelet/vhs/main/README.md"
+  },
+  {
+   "id": "tool.vhs.set-appearance",
+   "claim": "`Set Theme \"Catppuccin Frappe\"` (tema embutido, ou JSON com as 16 cores base + foreground/background; lista em `vhs themes`); `Set Padding` e `Set Margin` em px; `Set MarginFill \"#6B50FF\"` (cor/arquivo); `Set BorderRadius 10`; `Set WindowBar` (Colorful, ColorfulRight, Rings, RingsRight).",
+   "value": "Theme, Padding, Margin, MarginFill, BorderRadius, WindowBar",
+   "tipo": "codigo-aberto",
+   "confianca": "alta",
+   "fonte": "raw-githubusercontent-com-charmbracelet-vhs-main-readme-md",
+   "fonte_titulo": "charmbracelet/vhs — README (branch main)",
+   "nivel": "A",
+   "url": "https://raw.githubusercontent.com/charmbracelet/vhs/main/README.md"
+  },
+  {
+   "id": "rd.rank.hot-aberto-so-votos-liquidos-e-idade",
+   "claim": "Na função hot do código aberto, o único insumo de votos é score = ups − downs e a assinatura hot(ups, downs, date) não recebe nº de comentários; a proporção ups/downs só é usada na função 'controversy'.",
+   "value": "score = ups − downs; sem comentários",
+   "tipo": "codigo-aberto",
+   "confianca": "alta",
+   "fonte": "raw-githubusercontent-com-reddit-archive-reddit-master-r2-r2-lib-db-sorts-pyx",
+   "fonte_titulo": "reddit/r2/r2/lib/db/_sorts.pyx at master · reddit-archive/reddit (funções hot e controversy; copyright 2006–2015)",
+   "nivel": "A",
+   "url": "https://raw.githubusercontent.com/reddit-archive/reddit/master/r2/r2/lib/db/_sorts.pyx"
+  },
+  {
+   "id": "rd.rank.hot-vigencia-2026-best-padrao",
+   "claim": "Usar a fórmula Hot como modelo mental, não promessa: a Central de Ajuda diz que a página da comunidade é ordenada por 'best' por padrão (índice de 28/10/2026), outro artigo ainda diz 'hot' (05/10/2026) e o changelog de 10/11/2026 mantém Hot como sort selecionável.",
+   "value": "best (padrão, 28/10/2026)",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "raw-githubusercontent-com-reddit-archive-reddit-master-r2-r2-lib-db-sorts-pyx",
+   "fonte_titulo": "reddit/r2/r2/lib/db/_sorts.pyx at master · reddit-archive/reddit (funções hot e controversy; copyright 2006–2015)",
+   "nivel": "A",
+   "url": "https://raw.githubusercontent.com/reddit-archive/reddit/master/r2/r2/lib/db/_sorts.pyx"
+  },
+  {
+   "id": "rd.rank.primeiros-10-votos-correcao",
+   "claim": "Pela fórmula Hot aberta (log10), os 10 primeiros votos líquidos pesam o mesmo que os 90 seguintes (até 100) e os 900 seguintes (até 1.000); cada 10× no score líquido = +1 ponto = 12,5 h. 'Os 10 primeiros = os 100 seguintes = os 1.000 seguintes' é formulação imprecisa de Salihefendic.",
+   "value": "10 = 90 = 900 votos líquidos",
+   "tipo": "codigo-aberto",
+   "confianca": "moderada",
+   "fonte": "raw-githubusercontent-com-reddit-archive-reddit-master-r2-r2-lib-db-sorts-pyx",
+   "fonte_titulo": "reddit/r2/r2/lib/db/_sorts.pyx at master · reddit-archive/reddit (funções hot e controversy; copyright 2006–2015)",
+   "nivel": "A",
+   "url": "https://raw.githubusercontent.com/reddit-archive/reddit/master/r2/r2/lib/db/_sorts.pyx"
+  },
+  {
+   "id": "rd.rank.hot-formula-log10-45000",
+   "claim": "No código aberto do Reddit (reddit-archive/reddit, _sorts.pyx): hot = sinal·log10(max(|ups−downs|,1)) + (t − 1134028003)/45000. Cada 10× no score líquido equivale a 45.000 s = 12,5 h de idade; o score não decai com o tempo, mas posts mais novos ganham mais pontos de tempo.",
+   "value": "45.000 s = 12,5 h por 10× de score líquido",
+   "tipo": "codigo-aberto",
+   "confianca": "alta",
+   "fonte": "raw-githubusercontent-com-reddit-archive-reddit-master-r2-r2-lib-db-sorts-pyx",
+   "fonte_titulo": "reddit/r2/r2/lib/db/_sorts.pyx at master · reddit-archive/reddit (funções hot e controversy; copyright 2006–2015)",
+   "nivel": "A",
+   "url": "https://raw.githubusercontent.com/reddit-archive/reddit/master/r2/r2/lib/db/_sorts.pyx"
+  },
+  {
+   "id": "x.w26.defaults-sync-volatility",
+   "claim": "Segundo o README, scripts de cron ajustam os defaults do param.rs para os valores de produção. Favorite era 0,5 no diff de 13/jul/2026 e é 0,708 em 03/12/2026; o boost de reply bidirecional caiu de 20 para 15 em 24/jul/2026. Datar todo peso citado.",
+   "value": "Favorite 0,5 → 0,708; boost 20 → 15",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "raw-githubusercontent-com-xai-org-x-algorithm-main-docs-bidirectional-boost-chan",
+   "fonte_titulo": "Example algorithm diff: bidirectional follow boost (docs/BIDIRECTIONAL_BOOST_CHANGE.md)",
+   "nivel": "A",
+   "url": "https://raw.githubusercontent.com/xai-org/x-algorithm/main/docs/BIDIRECTIONAL_BOOST_CHANGE.md"
+  },
+  {
+   "id": "x.w26.asymmetry-ratios",
+   "claim": "Com Favorite 0,708 (03/12/2026): Reply, Quote e ShareViaDM ≈ 7,1× like; FollowAuthor ≈ 5,7×; ShareViaCopyLink ≈ 28,2×. Negativos: Report ≈ −330,5×; Mute ≈ −83,1×; NotInterested ≈ −78,7×; Block ≈ −44,1×. Cálculo próprio sobre param.rs.",
+   "value": "Reply ≈7,1× like; ShareViaCopyLink ≈28,2×; Report ≈−330,5×",
+   "tipo": "codigo-aberto",
+   "confianca": "alta",
+   "fonte": "raw-githubusercontent-com-xai-org-x-algorithm-main-docs-bidirectional-boost-chan",
+   "fonte_titulo": "Example algorithm diff: bidirectional follow boost (docs/BIDIRECTIONAL_BOOST_CHANGE.md)",
+   "nivel": "A",
+   "url": "https://raw.githubusercontent.com/xai-org/x-algorithm/main/docs/BIDIRECTIONAL_BOOST_CHANGE.md"
+  },
+  {
+   "id": "x.w26.bidirectional-boost-history",
+   "claim": "Em 13/jul/2026, após teste A/B (valores 5, 10, 15 e 20; maioria dos usuários em 0), o boost de reply bidirecional de 20 foi lançado a muitos usuários; em 24/jul/2026 caiu para 15 (param.rs 20,0 → 15,0). Em 03/12/2026 vale 15,0; o boost de dwell é 0,0.",
+   "value": "13/jul/2026: 20; 24/jul/2026: 15; 03/12/2026: 15,0",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "raw-githubusercontent-com-xai-org-x-algorithm-main-docs-bidirectional-boost-chan",
+   "fonte_titulo": "Example algorithm diff: bidirectional follow boost (docs/BIDIRECTIONAL_BOOST_CHANGE.md)",
+   "nivel": "A",
+   "url": "https://raw.githubusercontent.com/xai-org/x-algorithm/main/docs/BIDIRECTIONAL_BOOST_CHANGE.md"
+  }
+ ]
+}

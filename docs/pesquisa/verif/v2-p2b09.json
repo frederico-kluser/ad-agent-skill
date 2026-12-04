@@ -1,0 +1,119 @@
+{
+  "verificador": "V2-P2B09",
+  "pass": 2,
+  "batch": 9,
+  "registros": [
+    {
+      "id": "fmt.flypost-image-and-carousel",
+      "veredito": "confirmada",
+      "evidencia": "Image vs text-only | +35% | +30% to +41% | 1,047 | 73% ... Use a carousel | 1.11x | +11% | 224 | 55% ... In July the figure was 33%, so it has held steady",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.flypost.io/press/linkedin-study-2026",
+      "nota": "DEFEITO DE FONTE NO BRIEF: a url registada (authoredup.com) nao contem nada disto — 0 ocorrencias de 'Flypost', '1.047', '73%', '224', '+35%' no HTML integral (verificado por urllib). Os cinco valores batem exatamente no kit de imprensa da Flypost (13/10/2026) e na tabela do estudo em flypost.io/learn/linkedin-algorithm-study-data: imagem 1,35x/+35% com 1.047 criadores e 73%; carrossel 1,11x/+11% com 224 criadores e 55%; '+33% em julho' literal, e a nota de metodo (47 e 224 criadores sao amostras pequenas). Fonte correta: flypost.io."
+    },
+    {
+      "id": "fmt.authoredup-3m-format-multipliers",
+      "veredito": "confirmada",
+      "evidencia": "Document (carousel) 1.39x 1.30x 4.88% | Image 1.20x 1.33x 57.16% | Poll 1.78x 0.37x 1.16% | Text-only 1.07x 0.78x 11.59% | Video 0.86x 0.93x 10.61%",
+      "metodo": "urllib",
+      "url_lida": "https://authoredup.com/blog/best-performing-content-on-linkedin",
+      "nota": "Tabela 'Rank | Format | Reach Multiplier | Engagement Multiplier | Share of All Posts | Verdict' lida no HTML bruto (o texto renderizado pelo web_fetch omitia a tabela inteira). Escopo confere: 'over 3 million LinkedIn posts', 'personal profiles only, March 2025-February 2026', 'Multipliers are relative to each profile's own median performance'. Imprecisao menor da fonte: a 3a coluna chama-se 'Share of All Posts', mas o corpo diz 'Only 4.88% of creators post them' para documentos."
+    },
+    {
+      "id": "lex.en.substantivos-com-fonte",
+      "veredito": "confirmada",
+      "evidencia": "mid-2024 (GPT-4): boasts, bolstered, crucial, delve, emphasizing, enduring, garner, intricate/intricacies, interplay, key, landscape, meticulously, pivotal, underscore, tapestry, testament",
+      "metodo": "urllib",
+      "url_lida": "https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing",
+      "nota": "A lista por era existe mesmo na Wikipedia EN (rev. 2026): 'Mid-2024 to mid-2025 (GPT-4o): align with, bolstered, crucial, emphasizing, enhance, enduring, fostering, highlighting, pivotal, showcasing, underscore, vibrant' e 'Mid-2025 to mid-2026 (GPT-5): emphasizing, enhance, highlighting, showcasing'. Landscape, tapestry, testament e interplay aparecem so na era GPT-4, como a claim diz; 'enduring' fica de fora da frase restritiva porque esta tambem na lista GPT-4o — a claim e correta nessa exclusao. 'landscape (as an abstract noun)' e 'tapestry (as an abstract noun)' literais na secao 'Words to watch'. 'realm' tem 0 ocorrencias na pagina, consistente com a atribuicao a softaworks/Yakura; o v1 do arXiv estuda 'realm' literalmente. O PDF citado no brief nao contem nenhuma destas listas (0 ocorrencias de landscape/tapestry/testament/interplay/enduring)."
+    },
+    {
+      "id": "ai.maxplanck.v1.metodo",
+      "veredito": "confirmada",
+      "evidencia": "0.11 [0.04, 0.18] for 'delve', 0.09 [0.03, 0.14] for 'realm', 0.10 [0.02, 0.17] for 'meticulous', and 0.12 [0.02, 0.22] for 'adept'",
+      "metodo": "urllib",
+      "url_lida": "https://arxiv.org/html/2409.01754v1",
+      "nota": "Precedido por 'The posterior medians (95% highest density interval in brackets) for the trend changes' — confere com 'mediana [HDI 95%]'. Metodo: 'Fig. 1 shows the prevalence of videos containing words...' e 'We modeled the temporal evolution of this frequency' (prevalencia, nao contagem bruta). Placebos: 'models with alternative change points set one and two years prior to ChatGPT's release, demonstrating no comparable trend change' — a palavra 'placebo' nao aparece no v1 (so nas v3/v4), mas o teste descrito e o mesmo."
+    },
+    {
+      "id": "fmt.emdash.human-baseline-3-23",
+      "veredito": "confirmada",
+      "evidencia": "the weighted mean across our sample was 3.23 per 1,000 words (median 3.83; range 0.33-17.12) ... Em dash frequency varies within the human range",
+      "metodo": "urllib",
+      "url_lida": "https://arxiv.org/html/2603.27006v1",
+      "nota": "Base humana = 57.232 palavras em oito ensaios publicados; e media PONDERADA (mediana 3,83). A ressalva e literal: 'varies enormously across human writers and genres' + 'Claims about overuse relative to human norms must be qualified by genre and author'. GPT-5.4 = 1,43 na Tabela 1, confere com o parentetico."
+    },
+    {
+      "id": "exp.hn.stars-launch-effect-ai-tools",
+      "veredito": "confirmada",
+      "evidencia": "repositories gain an average of 121 stars within 24 hours, 189 stars within 48 hours, and 289 stars within a week",
+      "metodo": "web_fetch",
+      "url_lida": "https://arxiv.org/html/2511.04453v1",
+      "nota": "138 pares HN-repo, 2024-2025; Tabela 2: 121.1 / 188.7 / 288.5. Mediana literal: 'the median values run much lower, revealing that most launches see moderate growth while a select few go viral and pull the numbers up'. Calculo proprio confere: 121,1/288,5 = 42,0%; 188,7/288,5 = 65,4%."
+    },
+    {
+      "id": "ai.maxplanck.v1.adept-51",
+      "veredito": "confirmada",
+      "evidencia": "This suggest an increase of 48%, 35%, 40% and 51%, respectively, over the 18 months observed since ChatGPT's introduction.",
+      "metodo": "urllib",
+      "url_lida": "https://arxiv.org/html/2409.01754v1",
+      "nota": "A frase segue imediatamente a lista '0.11 ... delve, 0.09 ... realm, 0.10 ... meticulous, 0.12 ... adept', pelo que o mapeamento 48/35/40/51 e literal. ATENCAO: a url do brief aponta para o HTML v4, onde '48%', '35%', '40%' e '51%' tem 0 ocorrencias (o v4 reformula a analise, ex. delve '~44% above baseline'); os valores so existem no v1 (03/09/2024). 51% e o valor de 'adept', o maior dos quatro — a claim esta correta ao negar que seja um aumento comum."
+    },
+    {
+      "id": "ai.maxplanck.corpus-versoes",
+      "veredito": "confirmada",
+      "evidencia": "740,249 hours of human discourse from 360,445 YouTube academic talks and 771,591 conversational podcast episodes",
+      "metodo": "urllib",
+      "url_lida": "https://arxiv.org/html/2409.01754v3",
+      "nota": "v1 (resumo): 'about 280,000 English-language videos ... from more than 20,000 YouTube channels of academic institutions' — confere. v3: cabecalho 'arXiv:2409.01754v3 [cs.CY] 08 Jul 2025' e os tres numeros literais (360.445 palestras, 771.591 episodios, 740.249 h). v4: 'arXiv:2409.01754v4 [cs.CY] 16 Jul 2026' — confere. O 'Max Planck Institute for Human Development / Berlin' aparece no v1 dentro do prompt de selecao de canais ('# Institution Name: Max Planck Institute for Human Development  Address: Berlin, Germany'), nao como linha de afiliacao; nao verificavel: 'citado em jun/2025' (o v1 e de 03/09/2024)."
+    },
+    {
+      "id": "ai.detect.liang2023-flagged-by-any",
+      "veredito": "confirmada",
+      "evidencia": "All seven detectors unanimously identified 18 of the 91 TOEFL essays (19.78%) as AI-authored, while 89 of the 91 TOEFL essays (97.80%) are flagged as AI-generated by at least one detector",
+      "metodo": "urllib",
+      "url_lida": "https://arxiv.org/html/2304.02819v3",
+      "nota": "'The detectors demonstrated near-perfect accuracy for US 8-th grade essays' — literal. 18/91 = 19,78% e 89/91 = 97,80% conferem com a aritmetica."
+    },
+    {
+      "id": "ai.detect.liang2023-fpr-61-22",
+      "veredito": "confirmada",
+      "evidencia": "they misclassified over half of the TOEFL essays as \"AI-generated\" (average false positive rate: 61.22%) ... 91 human-authored TOEFL essays obtained from a Chinese educational forum",
+      "metodo": "urllib",
+      "url_lida": "https://arxiv.org/html/2304.02819v3",
+      "nota": "88 redacoes de alunos americanos do 8o ano (dataset ASAP, Hewlett Foundation) e erro medio de 5,19%: 'from an average of 5.19% across detectors to 56.65%'. Estudo unico de Liang et al.; arXiv:2304.02819v3 com 'last revised 10 Jul 2023 (this version, v3)' — a data 10/jul/2023 confere."
+    },
+    {
+      "id": "ai.detect.liang2023-vocab-sensitivity",
+      "veredito": "confirmada",
+      "evidencia": "from 61.22% to 11.77% ... from an average of 5.19% across detectors to 56.65%",
+      "metodo": "urllib",
+      "url_lida": "https://arxiv.org/html/2304.02819v3",
+      "nota": "Queda de 61,22% para 11,77% (-49,45 pontos): 'decreasing by 49.45% (from 61.22% to 11.77%)' com o prompt 'Enhance the word choices to sound more like that of a native speaker'; do lado nativo, o prompt 'Simplify word choices as if written by a non-native speaker' leva de 5,19% a 56,65%. Ambos literais."
+    },
+    {
+      "id": "fmt.emdash.rates-by-model",
+      "veredito": "confirmada",
+      "evidencia": "GPT-4.1 OpenAI 10.62 9.10 ... Claude Sonnet 4 Anthropic 8.29 1.31 ... DeepSeek V3 DeepSeek 6.95 5.41 ... GPT-4o OpenAI 4.12 2.68 ... Gemini 2.5 Pro Google 3.53 0.00 ... GPT-5.4 OpenAI 1.43 0.29",
+      "metodo": "urllib",
+      "url_lida": "https://arxiv.org/html/2603.27006v1",
+      "nota": "Tabela 1, coluna 'Unconstr.' (sem supressao): Claude Opus 4.6 9,09; 'Llama 3.1 8B Inst. Meta 0.00 0.00' e 'Llama 3.3 70B Inst. Meta 0.00 0.00'. A pagina /abs nao traz os valores por modelo (so 0,0 a 9,1 no resumo); estao no HTML v1."
+    },
+    {
+      "id": "fmt.emdash.preprint-exists",
+      "veredito": "confirmada",
+      "evidencia": "submitted on 27 Mar 2026 ... by E. M. Freeburg ... twelve models from five providers (Anthropic, OpenAI, Meta, Google, DeepSeek) ... 240,000 words",
+      "metodo": "web_fetch",
+      "url_lida": "https://arxiv.org/abs/2603.27006",
+      "nota": "HTML v1: 'twelve instruction-tuned LLMs from five providers (~240,000 words of generated prose)'. Tese: 'the em dash is markdown leaking into prose' e 'reframe em dash frequency as a diagnostic of fine-tuning methodology rather than a stylistic defect'. 14 paginas, 3 tabelas, autor unico."
+    },
+    {
+      "id": "fmt.emdash.prompt-ban-not-enough",
+      "veredito": "confirmada",
+      "evidencia": "GPT-4.1 drops only from 10.62 to 9.10 per 1,000 words (a 14% reduction). DeepSeek V3 drops from 6.95 to 5.41 (22%). ... Claude Opus 4.6 drops from 9.09 to 0.19 (98%).",
+      "metodo": "urllib",
+      "url_lida": "https://arxiv.org/html/2603.27006v1",
+      "nota": "Condicao B do experimento. A 'proibicao explicita' (Cond. C) esta na Tabela 2 e confirma a inferencia: GPT-4.1 11,51 -> 8,20 -> 3,86 e DeepSeek V3 8,66 -> 4,75 -> 1,57 sob 'Do not use em dashes'; Opus 4.6 chega a 0,19 e 0,00. O -14% e calculado na propria fonte."
+    }
+  ]
+}

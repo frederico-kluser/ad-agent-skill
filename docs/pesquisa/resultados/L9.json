@@ -1,0 +1,285 @@
+{
+  "id": "L9",
+  "pergunta": "Quais fontes oficiais críticas ficaram bloqueadas (newsguidelines do HN, Reddit rules/Reddiquette, post de engenharia do LinkedIn de 12/03/2026, Help do LinkedIn sobre imagens/C2PA, cards do developer.x.com, PDF do guia de cookies da ANPD) e podem ser lidas por outra rota?",
+  "estado": "respondida",
+  "confianca": "alta — cada estado abaixo foi confirmado por leitura própria em 03/12/2026, com código HTTP e trecho literal; a única exceção são as páginas de regras de subreddit, não retestadas nesta tarefa (orçamento de 12 chamadas esgotado)",
+  "resposta": "Diagnóstico fechado: 7 das 9 fontes críticas nomeadas no brief/pai são legíveis hoje, 1 é alcançável mas não extraível e 1 não foi localizada. (1) HN newsguidelines: HTTP 200, lida integral — confirma 'Please don't put generated text in HN posts... please don't automate posting' e, em comentários, 'Don't post generated text or AI-edited text'; o 'sem hipérbole' da síntese corresponde a 'saying how great an article is' e ao 'gratuitous number', não à palavra hipérbole. (2) Reddit Rules: 200, 8 regras lidas — nenhuma proíbe texto de IA na plataforma, o que derruba a premissa de 'regra global de IA do Reddit' e mantém o 9:1 apenas como 'rule of thumb' da Reddiquette. (3) Reddiquette: 200 em support.reddithelp.com (rota que evita o reddit.com, registrado com 403 pelo time em 03/12/2026). (4) Post de engenharia do LinkedIn 12/03/2026: 200, integral — 'GR processes more than a thousand of your historical interactions'; no texto não ocorrem 'saves' nem '360Brew'. (5) X Help: 200, integral — 25.000 caracteres no desktop e 4.000 no iOS/Android na MESMA página, logo a 'divergência 25.000/4.000' é intra-página. (6) Product Hunt Help: 200, integral, e o Wayback também responde 200 (snapshot 20261203122545) — o 403 'Cf-Mitigated: challenge' era da ferramenta de fetch, não indisponibilidade do site. (7) LinkedIn Help Content Credentials/C2PA (answer/a6282984): 200, integral. Restam duas: cards do X (developer.x.com devolve 200 mas só um shell JS; docs.x.com/x-for-websites/cards/overview/abouts-cards devolve HTTP 404; a seção 'Cards' não aparece no índice docs.x.com/llms.txt de 03/12/2026 — não lida, rota: varrer llms-full.txt e confirmar descontinuação) e o PDF da ANPD (HTTP 200, mas o fetch devolve apenas a ficha do arquivo de 6,99 MB, criado 28/11/2024 e modificado 23/01/2025 — rota: baixar e extrair localmente com pdftotext e decidir qual arquivo é o guia vigente, 'guia-orientativo-...' ou 'processo-guia-orientativo-...'). Higiene a fazer: vários caveats do KB ainda dizem '403', 'fetch falhou' ou 'página não obtida' para páginas que hoje respondem 200 (HN, Reddiquette, X Help, Product Hunt, LinkedIn C2PA); os de subreddit continuam sem rota (lista em contradicoes).",
+  "afirmacoes": [
+    {
+      "texto": "As newsguidelines do HN proíbem texto gerado ou editado por IA em submissões e em comentários, e proíbem automação de postagem — texto oficial lido na fonte primária.",
+      "fontes": ["F1"],
+      "citacao_literal": "Please don't put generated text in HN posts. Write your text yourself—HN is for sharing between humans. For the same reason, please don't automate posting.",
+      "central": true,
+      "tipo_dado": "oficial"
+    },
+    {
+      "texto": "A regra de 'sem hipérbole' no título não existe com esse nome: o texto oficial manda não fazer o título sobressair, com exemplos de caixa alta, exclamação e 'saying how great an article is'; a síntese parafraseia.",
+      "fontes": ["F1"],
+      "citacao_literal": "Please don't do things to make titles stand out, like using uppercase or exclamation points, or saying how great an article is.",
+      "central": true,
+      "tipo_dado": "oficial"
+    },
+    {
+      "texto": "A regra de uso 'principalmente promocional' está confirmada literalmente nas newsguidelines, junto com a permissão de postar o próprio trabalho 'part of the time'.",
+      "fontes": ["F1"],
+      "citacao_literal": "Please don't use HN primarily for promotion. It's ok to post your own stuff part of the time, but the primary use of the site should be for curiosity.",
+      "central": true,
+      "tipo_dado": "oficial"
+    },
+    {
+      "texto": "As Reddit Rules da plataforma são 8 e nenhuma delas proíbe texto gerado por IA; a regra 2 trata de participação autêntica e manipulação de conteúdo, e a regra 5 de não enganar — não há 'regra global de IA' no nível da plataforma.",
+      "fontes": ["F2"],
+      "citacao_literal": "Participate authentically in communities where you have a personal interest, and do not spam or engage in disruptive behaviors (including content manipulation)…",
+      "central": true,
+      "tipo_dado": "oficial"
+    },
+    {
+      "texto": "A Reddiquette oficial é legível no Reddit Help Center (support.reddithelp.com), rota que contorna o reddit.com (403 registrado em 03/12/2026), e o 9:1 é apresentado ali como 'rule of thumb', não como regra numérica da plataforma.",
+      "fontes": ["F3"],
+      "citacao_literal": "A widely used rule of thumb is the 9:1 ratio, i.e. only 1 out of every 10 of your submissions should be your own content.",
+      "central": true,
+      "tipo_dado": "documentacao"
+    },
+    {
+      "texto": "A Reddiquette manda ler as regras da comunidade antes de submeter — base textual para o planner não recomendar canal sem ler a regra viva.",
+      "fontes": ["F3"],
+      "citacao_literal": "Read the rules of a community before making a submission. These are usually found in the sidebar.",
+      "central": false,
+      "tipo_dado": "documentacao"
+    },
+    {
+      "texto": "O post de engenharia do LinkedIn de 12/03/2026 foi lido na íntegra: o Generative Recommender processa mais de mil interações históricas e os sinais citados são dwell, like, comment e share.",
+      "fontes": ["F4"],
+      "citacao_literal": "GR processes more than a thousand of your historical interactions to understand temporal patterns and long-term interests.",
+      "central": true,
+      "tipo_dado": "oficial"
+    },
+    {
+      "texto": "No texto integral lido hoje não ocorrem as palavras 'saves' nem '360Brew' — a conclusão por silêncio do dossiê passa a ter base verificável (leitura integral), não apenas trechos.",
+      "fontes": ["F4"],
+      "citacao_literal": "",
+      "central": true,
+      "tipo_dado": "inferencia"
+    },
+    {
+      "texto": "A 'divergência' de limite do X é intra-página: o mesmo How to Post diz 25.000 no desktop e 4.000 no iOS/Android; não é conflito entre duas páginas de ajuda.",
+      "fontes": ["F5"],
+      "citacao_literal": "up to 4,000 characters",
+      "central": true,
+      "tipo_dado": "oficial"
+    },
+    {
+      "texto": "O Help Center do Product Hunt responde 200 e confirma 12:01 AM PT, conta pessoal com e-mail verificado, proibição de conta de empresa/marca e proibição de pagar ou pedir upvote.",
+      "fontes": ["F6"],
+      "citacao_literal": "Every launch goes live at 12:01 AM Pacific Time on the day you schedule.",
+      "central": true,
+      "tipo_dado": "oficial"
+    },
+    {
+      "texto": "O Wayback Machine está acessível nesta rede em 03/12/2026: o snapshot do artigo 1 do Product Hunt responde 200 com data 20261203122545 — os caveats 'web.archive.org está inacessível' ficaram obsoletos.",
+      "fontes": ["F7"],
+      "citacao_literal": "The Wayback Machine - https://web.archive.org/web/20261203122545/https://help.producthunt.com/en/articles/17734306-1-how-product-hunt-works",
+      "central": true,
+      "tipo_dado": "pratica"
+    },
+    {
+      "texto": "O Help do LinkedIn sobre Content Credentials (C2PA) foi lido: ícone C2PA em mídia assinada e, em 'select countries', auto-atestação opcional de que a mídia foi criada com IA.",
+      "fontes": ["F8"],
+      "citacao_literal": "In select countries, when you upload media that does not already have valid authenticity information, you will have the option to self-attest that the media was created using AI.",
+      "central": true,
+      "tipo_dado": "documentacao"
+    },
+    {
+      "texto": "O próprio Help do LinkedIn admite que o selo não cobre toda IA ('not yet possible to identify and label all AI-generated and modified content'), logo o ícone C2PA não serve como prova de ausência de IA.",
+      "fontes": ["F8"],
+      "citacao_literal": "Although it's not yet possible to identify and label all AI-generated and modified content",
+      "central": true,
+      "tipo_dado": "documentacao"
+    },
+    {
+      "texto": "O PDF da ANPD responde 200 mas não entrega texto ao fetch: devolve só a ficha do arquivo (6,99 MB), o que explica o caveat 'apenas metadados lidos'.",
+      "fontes": ["F9"],
+      "citacao_literal": "Processo - Guia orientativo Cookies e proteção de dados pessoais.pdf",
+      "central": true,
+      "tipo_dado": "oficial"
+    },
+    {
+      "texto": "Os cards do X não foram lidos: developer.x.com serve 200 com shell JavaScript sem conteúdo, docs.x.com/x-for-websites/cards/overview/abouts-cards devolve 404 e a seção 'Cards' não consta do índice docs.x.com/llms.txt (03/12/2026).",
+      "fontes": ["F10", "F11"],
+      "citacao_literal": "",
+      "central": true,
+      "tipo_dado": "pratica"
+    },
+    {
+      "texto": "O padrão do diagnóstico é falha de ferramenta (urllib sem UA de navegador, challenge Cloudflare por cliente) ou bloqueio transitório — não indisponibilidade das fontes: das 9 listadas, 8 abriram com HTTP 200 e 7 entregaram texto na mesma sessão.",
+      "fontes": ["F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8"],
+      "citacao_literal": "",
+      "central": true,
+      "tipo_dado": "inferencia"
+    }
+  ],
+  "fontes": [
+    {
+      "ref": "F1",
+      "url": "https://news.ycombinator.com/newsguidelines.html",
+      "titulo": "Hacker News Guidelines (oficial)",
+      "nivel": "A",
+      "tipo": "oficial",
+      "ano": 2026,
+      "lida": "integral",
+      "acesso": "2026-12-03"
+    },
+    {
+      "ref": "F2",
+      "url": "https://www.redditinc.com/policies/reddit-rules",
+      "titulo": "Reddit Rules — 8 regras da plataforma (oficial)",
+      "nivel": "A",
+      "tipo": "oficial",
+      "ano": 2026,
+      "lida": "integral",
+      "acesso": "2026-12-03"
+    },
+    {
+      "ref": "F3",
+      "url": "https://support.reddithelp.com/hc/en-us/articles/205926439-Reddiquette",
+      "titulo": "Reddiquette — Reddit Help Center (oficial; versão canônica em inglês)",
+      "nivel": "A",
+      "tipo": "documentacao",
+      "ano": 2026,
+      "lida": "integral",
+      "acesso": "2026-12-03"
+    },
+    {
+      "ref": "F4",
+      "url": "https://www.linkedin.com/blog/engineering/feed/engineering-the-next-generation-of-linkedins-feed",
+      "titulo": "Engineering the next generation of LinkedIn's Feed (post de engenharia de 12/03/2026)",
+      "nivel": "A",
+      "tipo": "oficial",
+      "ano": 2026,
+      "lida": "integral",
+      "acesso": "2026-12-03"
+    },
+    {
+      "ref": "F5",
+      "url": "https://help.x.com/en/using-x/how-to-post",
+      "titulo": "How to Post — X Help Center (oficial)",
+      "nivel": "A",
+      "tipo": "oficial",
+      "ano": 2026,
+      "lida": "integral",
+      "acesso": "2026-12-03"
+    },
+    {
+      "ref": "F6",
+      "url": "https://help.producthunt.com/en/articles/17734306-1-how-product-hunt-works",
+      "titulo": "1. How Product Hunt works — Help Center (oficial, 2026)",
+      "nivel": "A",
+      "tipo": "oficial",
+      "ano": 2026,
+      "lida": "integral",
+      "acesso": "2026-12-03"
+    },
+    {
+      "ref": "F7",
+      "url": "https://web.archive.org/web/20261203122545/https://help.producthunt.com/en/articles/17734306-1-how-product-hunt-works",
+      "titulo": "Snapshot Wayback (20261203122545) do artigo 1 do Product Hunt",
+      "nivel": "B",
+      "tipo": "arquivo",
+      "ano": 2026,
+      "lida": "integral",
+      "acesso": "2026-12-03"
+    },
+    {
+      "ref": "F8",
+      "url": "https://www.linkedin.com/help/linkedin/answer/a6282984?lang=en",
+      "titulo": "Content credentials — LinkedIn Help (C2PA; 'last updated: 3 weeks ago')",
+      "nivel": "A",
+      "tipo": "documentacao",
+      "ano": 2026,
+      "lida": "integral",
+      "acesso": "2026-12-03"
+    },
+    {
+      "ref": "F9",
+      "url": "https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/processo-guia-orientativo-cookies-e-protecao-de-dados-pessoais.pdf",
+      "titulo": "Processo - Guia orientativo Cookies e proteção de dados pessoais.pdf (ANPD; ficha do arquivo: criado 28/11/2024, modificado 23/01/2025)",
+      "nivel": "A",
+      "tipo": "oficial",
+      "ano": 2022,
+      "lida": "trechos",
+      "acesso": "2026-12-03"
+    },
+    {
+      "ref": "F10",
+      "url": "https://developer.x.com/en/docs/x-for-websites/cards/overview/abouts-cards",
+      "titulo": "X for Websites — Cards (developer.x.com devolve shell JS; docs.x.com/x-for-websites/cards/overview/abouts-cards devolve 404)",
+      "nivel": "A",
+      "tipo": "documentacao",
+      "ano": 2026,
+      "lida": "trechos",
+      "acesso": "2026-12-03"
+    },
+    {
+      "ref": "F11",
+      "url": "https://docs.x.com/llms.txt",
+      "titulo": "Índice oficial da documentação do X (03/12/2026; sem seção Cards/X for Websites)",
+      "nivel": "A",
+      "tipo": "documentacao",
+      "ano": 2026,
+      "lida": "integral",
+      "acesso": "2026-12-03"
+    }
+  ],
+  "por_fonte": {
+    "HN newsguidelines": "lida 03/12/2026 (HTTP 200, integral) — regras de IA em submissões e comentários, automação e promoção confirmadas; itens hn.show-hn.prefixo-e-escopo, hn.l077-hashtags-flags-unverified-q31b e hn.l077-show-ask-prefix-partial-q31b ainda carregam caveat 'newsguidelines.html falhou 2x / falhou ao ser lida'",
+    "Reddit rules": "lida 03/12/2026 (HTTP 200, integral, 8 regras) — nenhuma regra de IA na plataforma; fecha a parte 'Reddit Rules' de rd.regras-plataforma-2-e-5 e desfaz a premissa de 'regra global de IA do Reddit'",
+    "Reddiquette": "lida 03/12/2026 (HTTP 200, integral, em support.reddithelp.com/hc/en-us/articles/205926439-Reddiquette) — a rota reddit.com está registrada com 403 em 03/12/2026; o 9:1 é 'rule of thumb' da Reddiquette, não regra da plataforma",
+    "LinkedIn post de engenharia 12/03/2026": "lida integral 03/12/2026 (HTTP 200) — 'GR processes more than a thousand of your historical interactions'; sem 'saves' e sem '360Brew' no texto; confirma li.feed.mecanismo-oficial-12mar2026-q01a",
+    "X help": "lida integral 03/12/2026 (HTTP 200 em help.x.com/en/using-x/how-to-post) — 25.000 desktop e 4.000 iOS/Android na MESMA página; o caveat 'Página viva: 403 Cloudflare; Wayback inacessível' de x.limit.premium-long é falso hoje, e o 4.000 móvel agora foi relido",
+    "Product Hunt Help": "lida integral 03/12/2026 (HTTP 200) + Wayback 200 (snapshot 20261203122545) — o 'HTTP 403 Cloudflare (Cf-Mitigated: challenge)' dos itens ch.product-hunt.* e rank.l009 era da ferramenta de fetch: o mesmo host responde 200 hoje",
+    "LinkedIn Help imagem/C2PA": "lida integral 03/12/2026 (HTTP 200 em linkedin.com/help/linkedin/answer/a6282984) — ícone C2PA, auto-atestação de IA em 'select countries', 'not yet possible to identify and label all AI-generated'; fecha a lacuna de Q25",
+    "developer.x.com cards": "NÃO lida: developer.x.com responde 200 mas só com shell JS (sem conteúdo); docs.x.com/x-for-websites/cards/overview/abouts-cards responde HTTP 404; 'Cards' não aparece no índice docs.x.com/llms.txt (03/12/2026); nenhuma fonte de nível A registrada em data/sources.json",
+    "PDF do guia de cookies da ANPD": "ilegível por extração: HTTP 200 mas devolve apenas a ficha do arquivo (6,99 MB; criado 28/11/2024 16:10, modificado 23/01/2025 10:46); o texto do guia não é extraído por fetch",
+    "Reddit — páginas de subreddit (/about/rules)": "não retestadas hoje (orçamento de 12 chamadas esgotado); o registro vigente é 403 em reddit.com, old.reddit e API (snooserv) e ausência de snapshot do r/brdev no Wayback — continuam sendo o único grupo realmente bloqueado"
+  },
+  "contradicoes": [
+    {
+      "onde": "KB: li.c2pa.ajuda-oficial-q01a e cmp.c2pa.linkedin-icon (integrais) vs ai.linkedin.cr-metadata-iptc-xmp-exif, img.l140-cr-badge-metadata-disclosure-q32a, cmp.linkedin.cr-icon-c2pa-d-level e cmp.linkedin.cr-socialnexis-only-claims",
+      "descricao": "A mesma URL (linkedin.com/help/linkedin/answer/a6282984) está marcada como lida na íntegra em dois itens e como 'a página oficial de ajuda do LinkedIn não foi recuperada/obtida' em outros quatro.",
+      "correcao": "Atualizar o caveat dos quatro itens para citar a leitura integral de 03/12/2026 (e manter o que segue sendo só da SocialNexis: IPTC/XMP/EXIF e ausência de penalização)."
+    },
+    {
+      "onde": "x.limit.premium-long (caveat do próprio item) e med.x.gif",
+      "descricao": "'Página viva: 403 Cloudflare; web.archive.org inacessível' e 'Ajuda do X: 403' estão obsoletos: help.x.com respondeu 200 hoje e o Wayback também; e o 4.000 não é 'passos móveis' de outra página, é o limite de iOS/Android da mesma.",
+      "correcao": "Reescrever o caveat: página viva 200; 25.000 no desktop e 4.000 em iOS/Android na mesma página; o que falta é a página de GIFs (med.x.gif)."
+    },
+    {
+      "onde": "ch.product-hunt.account-prerequisites / text-limits / schedule-1201-pt / pre-launch-engagement e rank.l009-decay-analog-channels",
+      "descricao": "Cinco itens justificam 'trechos' com 'HTTP 403 Cloudflare (Cf-Mitigated: challenge)' e 'web.archive.org inacessível', mas o Help Center responde 200 hoje e o snapshot do Wayback também.",
+      "correcao": "Reler os artigos 4 e 8 (não lidos hoje por orçamento) e trocar o motivo do 'trechos' para o que de fato falta."
+    },
+    {
+      "onde": "hn.show-hn.prefixo-e-escopo, hn.l077-hashtags-flags-unverified-q31b, hn.l077-show-ask-prefix-partial-q31b vs hn.ai.generated-text",
+      "descricao": "Três itens dizem que newsguidelines.html 'falhou 2x e não foi lida' enquanto um quarto item do mesmo KB a declara lida na íntegra em 03/12/2026.",
+      "correcao": "Para hashtag -> flag, o veredito 'não verificado' continua válido, mas por outro motivo: a página foi lida e não contém regra sobre hashtags."
+    },
+    {
+      "onde": "hn.ai.generated-text (caveat)",
+      "descricao": "'não há regra própria para títulos' pode ser lido como 'não há regra de título'; as newsguidelines têm, sim, regras de título (sem caixa alta/exclamação, sem 'saying how great an article is', sem número gratuito) — o que não existe é regra de título específica para IA.",
+      "correcao": "Precisar o caveat: 'não há regra de título específica para IA; as regras gerais de título existem e foram lidas'."
+    },
+    {
+      "onde": "data/kb.json (metadados ANPD) vs data/sources.json",
+      "descricao": "O caveat do KB diz que do guia da ANPD 'só os metadados foram lidos' (criado 18/10/2022, modificado 23/01/2025), mas sources.json registra o PDF como 'conteúdo lido', read 'trechos'; hoje o fetch devolve apenas a ficha de um arquivo criado em 28/11/2024 e a URL canônica nem é a mesma (guia-orientativo-... vs processo-guia-orientativo-...).",
+      "correcao": "Baixar os dois PDFs, extrair o texto localmente, decidir qual é o guia vigente e alinhar 'read' do sources.json ao que foi de fato lido."
+    },
+    {
+      "onde": "critico-b (lacuna 2) vs Reddit Rules lidas",
+      "descricao": "A lacuna supõe uma 'regra global de IA do Reddit' a verificar; as 8 regras da plataforma não têm nenhuma cláusula de IA (o que existe é regra por subreddit e a Reddiquette).",
+      "correcao": "Trocar a pergunta: não é 'qual é a regra global de IA', é 'quais subreddits têm regra de IA e qual o texto' — o nível de plataforma está respondido."
+    }
+  ],
+  "lacunas": ["Cards do X ('X for Websites'): developer.x.com serve só shell JS, o caminho novo em docs.x.com devolve 404 e o índice llms.txt não lista a seção. Rota: Varrer https://docs.x.com/llms-full.txt (ou tentar .md em páginas candidatas) e, se não houver, registrar que as specs de card/imagem do X (1600x900, 1080x1080, cartão de link) não têm mais fonte oficial localizável. Bloqueia: Q27 (specs oficiais de imagem/cartão do X) e qualquer linha do manual que dependa delas.", "Texto do guia de cookies da ANPD: o fetch devolve 200 mas só a ficha do arquivo (6,99 MB); não se sabe qual PDF é o vigente. Rota: Baixar os dois arquivos (guia-orientativo-... e processo-guia-orientativo-...), extrair com pdftotext e conferir data/versão antes de citar. Bloqueia: Q34.1 (UTM/analytics/pixel/formulário) e a lacuna 11 do crítico.", "Artigos 4 e 8 do Help do Product Hunt não foram relidos hoje (só o artigo 1), apesar de a rota agora funcionar. Rota: Reler help.producthunt.com/en/articles/17834537-4-... e /17734646-8-... na mesma sessão; se falhar, o Wayback responde 200. Bloqueia: ch.product-hunt.text-limits, ch.product-hunt.schedule-1201-pt.", "Help do LinkedIn sobre specs de imagem (peso, pixels, alt text no app) não foi tentado hoje: a rota do Help Center funciona (a6282984 abriu). Rota: Procurar a resposta equivalente em linkedin.com/help/linkedin (mesmo padrão answer/aNNNNNNN) e, se necessário, o .md/print. Bloqueia: Q27/Q28 (specs de imagem e alt text do LinkedIn).", "Regras de subreddit (r/brdev, r/webdev /about/rules) continuam sem rota: reddit.com/old.reddit/API devolvem 403 e o r/brdev não tem snapshot no Wayback (registro do KB, não retestado hoje). Rota: Testar (a) snapshot Wayback de r/webdev já citado, (b) a versão JSON pública do subreddit via outro cliente, (c) regra citada em fonte secundária marcada como tal; o 9:1 agora tem fonte primária (Reddiquette). Bloqueia: ch.r-brdev.self-promo-rule-q29c, ch.r-brdev.framing-technical-inference-q29c, rd.flair.*, rd.link-drop-depende-da-comunidade.", "O que os termos de LinkedIn, X, Threads e Bluesky dizem sobre automação de postagem/comentário e comentário gerado por IA não foi tocado por nenhuma destas rotas. Rota: Usar a rota que funcionou para o X (help.x.com) e o Help Center do LinkedIn para as páginas de automação/API; Threads e Bluesky pelos docs oficiais (docs.bsky.app já é aberto). Bloqueia: Q34.2 (automação e IA por canal)."],
+  "novas_perguntas": ["O X descontinuou os Cards ('X for Websites')? Se sim, as specs de cartão de link e de imagem 1600x900/1080x1080 ficam sem fonte oficial e o item correspondente do KB precisa de 'não verificável'.", "Qual PDF da ANPD é o guia vigente: o 'guia-orientativo-cookies-e-protecao-de-dados-pessoais.pdf' (citado em sources.json) ou o 'processo-guia-orientativo-...pdf' que a busca devolve e cuja ficha é de 28/11/2024?", "A auto-atestação de IA do LinkedIn ('in select countries') inclui o Brasil? A página não lista os países.", "A versão pt-BR da Reddiquette (link [pt-br] na página) é oficial e equivalente à canônica em inglês? A própria página diz que a inglesa é a canônica.", "A regra 'hashtag -> flag' no HN tem alguma fonte (moderador, comentário oficial) ou o item deve ser fechado como 'sem fonte' em vez de 'não verificado'?"],
+  "fechada_por": "fontes"
+}

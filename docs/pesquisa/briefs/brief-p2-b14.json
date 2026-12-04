@@ -1,0 +1,204 @@
+{
+ "pass": 2,
+ "batch": 14,
+ "total": 17,
+ "sources": [
+  "news-ycombinator-com-formatdoc",
+  "news-ycombinator-com-item-id-22101381",
+  "news-ycombinator-com-item-id-23319901",
+  "news-ycombinator-com-item-id-24696145",
+  "news-ycombinator-com-item-id-25289254",
+  "news-ycombinator-com-item-id-45973709",
+  "news-ycombinator-com-newsfaq-html",
+  "news-ycombinator-com-showhn-html"
+ ],
+ "items": [
+  {
+   "id": "hn.show-hn.official-rules-q31c",
+   "claim": "Show HN (oficial): título começa com 'Show HN'; só para algo que se possa testar (blog posts, cadastros, newsletters e listas são submissão comum); sem landing pages, fundraisers nem trabalho não pronto; projeto não trivial; não pedir upvote a amigos; versão menor não basta (grande reformulação provavelmente sim).",
+   "value": "título 'Show HN'; testável; não trivial; sem pedir upvote",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "news-ycombinator-com-showhn-html",
+   "fonte_titulo": "Show HN (página oficial de regras)",
+   "nivel": "A",
+   "url": "https://news.ycombinator.com/showhn.html"
+  },
+  {
+   "id": "hn.show-hn.prefixo-e-escopo",
+   "claim": "Na página oficial do HN, o título deve começar com 'Show HN' e só vale para algo que as pessoas possam experimentar: posts de blog, páginas de cadastro, newsletters, landing pages e captação de fundos não valem (use submissão comum).",
+   "value": "Show HN",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "news-ycombinator-com-showhn-html",
+   "fonte_titulo": "Show HN (página oficial de regras)",
+   "nivel": "A",
+   "url": "https://news.ycombinator.com/showhn.html"
+  },
+  {
+   "id": "hn.show.shownew-threshold",
+   "claim": "Oficial: “Every Show HN appears on shownew. Once it clears a small points threshold, it will appear on the show page in the top bar.” O mesmo vale para Ask HN/asknew. A página não informa o número do limiar.",
+   "value": "pequeno limiar de pontos (valor não informado)",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "news-ycombinator-com-newsfaq-html",
+   "fonte_titulo": "Hacker News FAQ",
+   "nivel": "A",
+   "url": "https://news.ycombinator.com/newsfaq.html"
+  },
+  {
+   "id": "hn.ranking.other-factors",
+   "claim": "FAQ oficial: “Other factors affecting rank include user flags, anti-abuse software, software which demotes overheated discussions, account or site weighting, and moderator action.” O antiabuso descarta alguns votos; [flagged] = usuários marcaram o post como violação das diretrizes ou por não pertencer ao HN.",
+   "value": "flags | antiabuso | rebaixa 'overheated' | peso de conta/site | moderação",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "news-ycombinator-com-newsfaq-html",
+   "fonte_titulo": "Hacker News FAQ",
+   "nivel": "A",
+   "url": "https://news.ycombinator.com/newsfaq.html"
+  },
+  {
+   "id": "hn.ranking.karma-no-effect",
+   "claim": "FAQ oficial: “Do posts by users with more karma rank higher? No.” A FAQ cita “account or site weighting” entre os fatores, sem detalhar; contas novas aparecem com o nome em verde (“Green indicates a new account.”).",
+   "value": "karma não ranqueia",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "news-ycombinator-com-newsfaq-html",
+   "fonte_titulo": "Hacker News FAQ",
+   "nivel": "A",
+   "url": "https://news.ycombinator.com/newsfaq.html"
+  },
+  {
+   "id": "hn.ranking.points-over-time-power",
+   "claim": "FAQ oficial: “The basic algorithm divides points by a power of the time since a story was submitted. Comments in threads are ranked the same way.” Mas “You can't derive rank from votes and time alone.”",
+   "value": "pontos ÷ (tempo desde a submissão)^potência",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "news-ycombinator-com-newsfaq-html",
+   "fonte_titulo": "Hacker News FAQ",
+   "nivel": "A",
+   "url": "https://news.ycombinator.com/newsfaq.html"
+  },
+  {
+   "id": "hn.l077-show-ask-prefix-partial-q31b",
+   "claim": "Parcial: para divulgar projeto o prefixo oficial é 'Show HN' (título começa com 'Show HN'), mas só vale para algo que o público possa testar; blog posts, cadastros, newsletters, listas e landing pages/fundraisers não são Show HN. 'Ask HN' lista perguntas e outros textos (FAQ), não divulgação de produto (inferência).",
+   "value": "Show HN: só algo testável; 'apenas Show/Ask HN' incompleto (Tell HN, Launch HN não verificados)",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "news-ycombinator-com-newsfaq-html",
+   "fonte_titulo": "Hacker News FAQ",
+   "nivel": "A",
+   "url": "https://news.ycombinator.com/newsfaq.html"
+  },
+  {
+   "id": "hn.show.title-prefix",
+   "claim": "Oficial: “To post, submit a story whose title begins with \"Show HN\".” O prefixo 'Ask HN' também existe (FAQ). As páginas lidas não dizem que só existam esses dois prefixos.",
+   "value": "título iniciado por \"Show HN\"",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "news-ycombinator-com-newsfaq-html",
+   "fonte_titulo": "Hacker News FAQ",
+   "nivel": "A",
+   "url": "https://news.ycombinator.com/newsfaq.html"
+  },
+  {
+   "id": "hn.ranking.legacy-formula",
+   "claim": "No news.arc legado (espelho wting/hackernews) o rank usa gravity 1.8 e timebase 120: numerador (pontos−1)^0,8 e denominador ((idade_min+120)/60)^1,8 = (idade em horas + 2)^1,8. Confere com a L025 do manual.",
+   "value": "(pontos−1)^0,8 ÷ (idade_h+2)^1,8",
+   "tipo": "codigo-aberto",
+   "confianca": "moderada",
+   "fonte": "news-ycombinator-com-newsfaq-html",
+   "fonte_titulo": "Hacker News FAQ",
+   "nivel": "A",
+   "url": "https://news.ycombinator.com/newsfaq.html"
+  },
+  {
+   "id": "exp.hn.cloudflare-postmortem-1465-916",
+   "claim": "O item 45973709 do HN (‘Cloudflare outage on November 18, 2025 post mortem’), submetido por eastdakota em 18/11/2025, exibia 1.465 pontos e 916 comentários em 03/12/2026.",
+   "value": "1465 pontos; 916 comentários",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "news-ycombinator-com-item-id-45973709",
+   "fonte_titulo": "Cloudflare outage on November 18, 2025 post mortem (cloudflare.com) — página do item no Hacker News (métrica primária da plataforma; comentários de usuários = nível D)",
+   "nivel": "A",
+   "url": "https://news.ycombinator.com/item?id=45973709"
+  },
+  {
+   "id": "hn.show.supabase.beta-opening-comment",
+   "claim": "Na thread ‘Supabase Beta: Auth, SQL Editor, Benchmarks’ (03/12/2020), o comentário de abertura do fundador começa com uma frase seca sobre o que o produto é: ‘Hey HN, Supabase is an open source Firebase alternative. We're building the features of Firebase using enterprise-grade open source tools.’",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "news-ycombinator-com-item-id-25289254",
+   "fonte_titulo": "Comentário de kiwicopple na thread ‘Supabase Beta: Auth, SQL Editor, Benchmarks’ (03/12/2020) | Hacker News",
+   "nivel": "A",
+   "url": "https://news.ycombinator.com/item?id=25289254"
+  },
+  {
+   "id": "hn.show.plausible.first-comment-and-license",
+   "claim": "No Show HN do Plausible (06/10/2020), o 1º comentário do autor abre com saudação (‘Hello HN!’), status (self-host disponível) e tração (mais de 5.000 sites) antes da stack (Elixir/Phoenix, PostgreSQL, ClickHouse). A licença virou pergunta; ele disse querer a licença mais permissiva possível.",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "news-ycombinator-com-item-id-24696145",
+   "fonte_titulo": "Show HN: Plausible – Self-Hosted Google Analytics alternative | Hacker News",
+   "nivel": "A",
+   "url": "https://news.ycombinator.com/item?id=24696145"
+  },
+  {
+   "id": "hn.show.supabase.founder-replies",
+   "claim": "Na thread de 27/05/2020, kiwicopple explicou a dor vivida (trocou do Firebase na empresa anterior por limites de escala), a decisão (Postgres, por ser escalável), a limitação (ainda sem paridade de recursos com o Firebase) e o preço (‘por ora gratuito’; contribuições bem-vindas).",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "news-ycombinator-com-item-id-23319901",
+   "fonte_titulo": "Supabase (YC S20) – An open source Firebase alternative | Hacker News",
+   "nivel": "A",
+   "url": "https://news.ycombinator.com/item?id=23319901"
+  },
+  {
+   "id": "hn.show.title-pattern-observed",
+   "claim": "Os títulos reais seguem ‘Nome – o que é/faz’ ancorado numa categoria conhecida (Firebase/Google Analytics alternative; whiteboard). O parêntese final é o domínio do link exibido pelo HN, não um ‘detalhe técnico’. Nenhum dos três tem exclamação, emoji ou superlativo.",
+   "value": "Plausible: 61 caracteres sem o domínio",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "news-ycombinator-com-item-id-22101381",
+   "fonte_titulo": "Excalidraw – a whiteboard tool that lets you sketch hand-drawn diagrams | Hacker News",
+   "nivel": "A",
+   "url": "https://news.ycombinator.com/item?id=22101381"
+  },
+  {
+   "id": "hn.show.excalidraw.show-hn-exists",
+   "claim": "Existe um Show HN do Excalidraw: item 22146973, «Show HN: Excalidraw – Sketch Hand-Drawn Like Diagrams» (vjeux, 25/01/2020; 30 pontos, 6 comentários). Os itens 22101381 (20/01/2020; 79 pts, 21 comentários) e 23525648 (15/06/2020; 241 pts, 54) saíram sem o prefixo 'Show HN'.",
+   "value": "22146973: Show HN, 30 pts / 6 comentários",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "news-ycombinator-com-item-id-22101381",
+   "fonte_titulo": "Excalidraw – a whiteboard tool that lets you sketch hand-drawn diagrams | Hacker News",
+   "nivel": "A",
+   "url": "https://news.ycombinator.com/item?id=22101381"
+  },
+  {
+   "id": "hn.show.excalidraw.upvote-ask-example",
+   "claim": "Na thread do Excalidraw de 20/01/2020 (item 22101381), um comentário admite ter pedido upvotes para a submissão inicial e se oferece a parar se for contra as regras — exemplo do que evitar.",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "news-ycombinator-com-item-id-22101381",
+   "fonte_titulo": "Excalidraw – a whiteboard tool that lets you sketch hand-drawn diagrams | Hacker News",
+   "nivel": "A",
+   "url": "https://news.ycombinator.com/item?id=22101381"
+  },
+  {
+   "id": "hn.format.urls-in-submission-text",
+   "claim": "Formatdoc oficial: “Urls become links, except in the text field of a submission.” Num Show HN/Ask HN com texto, o link principal deve ir no campo URL ou em um comentário, não no texto da submissão.",
+   "value": "link no campo URL ou em comentário",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "news-ycombinator-com-formatdoc",
+   "fonte_titulo": "Formatting Options",
+   "nivel": "A",
+   "url": "https://news.ycombinator.com/formatdoc"
+  }
+ ]
+}

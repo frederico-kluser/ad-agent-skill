@@ -1,0 +1,213 @@
+{
+ "pass": 3,
+ "batch": 6,
+ "total": 18,
+ "sources": [
+  "flypost-io-learn-linkedin-algorithm-study-data",
+  "github-com-bluesky-social-atproto-discussions-4832",
+  "github-com-nodejsdevbr-vagas",
+  "github-com-pangramlabs-editlens-blob-main-readme-md",
+  "linkedin-com-help-linkedin-answer-a1340567",
+  "news-ycombinator-com-item-id-22101381"
+ ],
+ "items": [
+  {
+   "id": "fmt.linkedin.flypost-carousel-video",
+   "claim": "Flypost (reações vs o próprio criador): carrossel 1,11× (+11%; 224 criadores; 55% beneficiados), vídeo 1,15× (+15%; 618; 60%), contra imagem +35% (1.047; 73%). A Flypost trata carrossel e vídeo como 'vale testar', não como aposta segura.",
+   "value": "carrossel +11%; vídeo +15%; imagem +35%",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "flypost-io-learn-linkedin-algorithm-study-data",
+   "fonte_titulo": "How Does the LinkedIn Algorithm Work in 2026? 116,000+ Posts (resultado datado 17/10/2026)",
+   "nivel": "B",
+   "url": "https://www.flypost.io/learn/linkedin-algorithm-study-data"
+  },
+  {
+   "id": "li.links.flypost-link-minus13",
+   "claim": "Flypost (out/2026): posts com link renderam −13% de reações vs os outros posts do mesmo criador (1.366 criadores; 40% se beneficiaram); um post que é basicamente compartilhamento de link (manchete + URL) rende ≈−11% vs os posts de texto do mesmo criador.",
+   "value": "−13% (1.366 criadores; 40%)",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "flypost-io-learn-linkedin-algorithm-study-data",
+   "fonte_titulo": "How Does the LinkedIn Algorithm Work in 2026? 116,000+ Posts (resultado datado 17/10/2026)",
+   "nivel": "B",
+   "url": "https://www.flypost.io/learn/linkedin-algorithm-study-data"
+  },
+  {
+   "id": "exp.flypost-study-design",
+   "claim": "Flypost (1ª execução em jul/2026, reexecução em out/2026): >116 mil posts de >2.400 criadores B2B; cada criador é comparado com os próprios posts (≥3 de cada lado; ≥4 para primeiras linhas), com medianas, só posts com ≥14 dias e só reações e comentários (nunca impressões).",
+   "value": ">116.000 posts / >2.400 criadores B2B",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "flypost-io-learn-linkedin-algorithm-study-data",
+   "fonte_titulo": "How Does the LinkedIn Algorithm Work in 2026? 116,000+ Posts (resultado datado 17/10/2026)",
+   "nivel": "B",
+   "url": "https://www.flypost.io/learn/linkedin-algorithm-study-data"
+  },
+  {
+   "id": "ai.flypost.image-35-any-image",
+   "claim": "Flypost (divulgado em 13/10/2026; 116 mil posts; 2.400+ criadores B2B; out/2025–set/2026): posts com qualquer imagem tiveram +35% de reações vs os textos do próprio criador; 73% dos 1.047 criadores testáveis melhoraram.",
+   "value": "+35% de reações (73% de 1.047 criadores)",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "flypost-io-learn-linkedin-algorithm-study-data",
+   "fonte_titulo": "How Does the LinkedIn Algorithm Work in 2026? 116,000+ Posts (resultado datado 17/10/2026)",
+   "nivel": "B",
+   "url": "https://www.flypost.io/learn/linkedin-algorithm-study-data"
+  },
+  {
+   "id": "hook.flypost-first-person-19pct",
+   "claim": "Flypost (out/2026): usar 'eu', 'meu' ou 'nós' na 1ª linha rendeu +19% de reações vs os outros posts do mesmo criador (1.734 criadores testados; 69% se beneficiaram, igual a jul/2026). Não é imagem nem comprimento disfarçados.",
+   "value": "+19% (1.734 criadores; 69%)",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "flypost-io-learn-linkedin-algorithm-study-data",
+   "fonte_titulo": "How Does the LinkedIn Algorithm Work in 2026? 116,000+ Posts (resultado datado 17/10/2026)",
+   "nivel": "B",
+   "url": "https://www.flypost.io/learn/linkedin-algorithm-study-data"
+  },
+  {
+   "id": "ai.flypost.reactions-not-impressions",
+   "claim": "A Flypost declara medir só reações e comentários e nunca impressões ('ninguém fora do LinkedIn consegue'; estudos que dizem o contrário estão estimando). O '~30% menos alcance' da SocialNexis é estimativa e não é diretamente comparável ao +35% de reações.",
+   "value": "só reações e comentários",
+   "tipo": "estudo-observacional",
+   "confianca": "alta",
+   "fonte": "flypost-io-learn-linkedin-algorithm-study-data",
+   "fonte_titulo": "How Does the LinkedIn Algorithm Work in 2026? 116,000+ Posts (resultado datado 17/10/2026)",
+   "nivel": "B",
+   "url": "https://www.flypost.io/learn/linkedin-algorithm-study-data"
+  },
+  {
+   "id": "hook.flypost-unpopular-opinion-no-effect",
+   "claim": "O gancho 'Opinião impopular...' dá −2% (0,98×) em reações, que a Flypost trata como 'sem diferença' (398 criadores; 47% se beneficiaram: 'cara ou coroa', out/2026). Dizer 'sem efeito mensurável', não 'pior'.",
+   "value": "−2% (sem diferença; 398 criadores; 47%)",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "flypost-io-learn-linkedin-algorithm-study-data",
+   "fonte_titulo": "How Does the LinkedIn Algorithm Work in 2026? 116,000+ Posts (resultado datado 17/10/2026)",
+   "nivel": "B",
+   "url": "https://www.flypost.io/learn/linkedin-algorithm-study-data"
+  },
+  {
+   "id": "li.style.flypost-personal-story-33pct",
+   "claim": "Flypost (out/2026): contar uma história pessoal rendeu +33% de reações vs os outros posts do mesmo criador (1.549 criadores testados; 75% se beneficiaram), o segundo maior efeito da tabela, atrás só de imagem (+35%).",
+   "value": "+33% (1.549 criadores; 75%)",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "flypost-io-learn-linkedin-algorithm-study-data",
+   "fonte_titulo": "How Does the LinkedIn Algorithm Work in 2026? 116,000+ Posts (resultado datado 17/10/2026)",
+   "nivel": "B",
+   "url": "https://www.flypost.io/learn/linkedin-algorithm-study-data"
+  },
+  {
+   "id": "frame.2024-formulas",
+   "claim": "Do conjunto citado pelo manual: 3+ hashtags (−8%/−6% de reações, Flypost) e 'Comente PALAVRA' (−24%) têm medição intra-criador; link no corpo tem evidência conflitante; render fotorrealista de IA tem só fornecedor; 'broetry' não tem estudo lido.",
+   "value": "hashtags −8%/−6% | 'comente' −24% | link −13% | broetry sem estudo",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "flypost-io-learn-linkedin-algorithm-study-data",
+   "fonte_titulo": "How Does the LinkedIn Algorithm Work in 2026? 116,000+ Posts (resultado datado 17/10/2026)",
+   "nivel": "B",
+   "url": "https://www.flypost.io/learn/linkedin-algorithm-study-data"
+  },
+  {
+   "id": "exp.flypost-chart-reading",
+   "claim": "Cada barra compara medianas de reações de posts COM a tática vs os OUTROS posts do mesmo criador (imagem: vs os posts de texto dele; só posts com ≥14 dias; out/2026), não médias; 'história' é vs os outros posts, não vs 'conselho'. A linha de IA (−25%) vem de estudo separado.",
+   "value": "medianas; vs outros posts do mesmo criador",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "flypost-io-learn-linkedin-algorithm-study-data",
+   "fonte_titulo": "How Does the LinkedIn Algorithm Work in 2026? 116,000+ Posts (resultado datado 17/10/2026)",
+   "nivel": "B",
+   "url": "https://www.flypost.io/learn/linkedin-algorithm-study-data"
+  },
+  {
+   "id": "fmt.linkedin.flypost-intra-creator",
+   "claim": "O teste da Flypost compara reações de posts com imagem e posts de texto do mesmo criador (1.047 criadores testáveis) em dados observados; a fonte não relata randomização. Não chamar de 'experimento controlado'.",
+   "value": "intra-criador, observacional",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "flypost-io-learn-linkedin-algorithm-study-data",
+   "fonte_titulo": "How Does the LinkedIn Algorithm Work in 2026? 116,000+ Posts (resultado datado 17/10/2026)",
+   "nivel": "B",
+   "url": "https://www.flypost.io/learn/linkedin-algorithm-study-data"
+  },
+  {
+   "id": "cmp.linkedin.automacao-comentario-dm",
+   "claim": "Contrato do Usuário do LinkedIn (8.2): é proibido usar bots ou métodos automatizados não autorizados para enviar ou redirecionar mensagens, comentar, curtir, compartilhar ou impulsionar engajamento inautêntico. A Ajuda do LinkedIn diz que software ou extensão que automatiza atividade não é permitido e viola o Contrato.",
+   "value": "bots/automação para comentar e enviar mensagem: proibidos",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "linkedin-com-help-linkedin-answer-a1340567",
+   "fonte_titulo": "Automated activity on LinkedIn (LinkedIn Help)",
+   "nivel": "A",
+   "url": "https://www.linkedin.com/help/linkedin/answer/a1340567?lang=en"
+  },
+  {
+   "id": "ch.nodejsdevbr.vagas-issues-q29c",
+   "claim": "NodeJSDevBR/vagas, no GitHub: repositório exclusivo de vagas Node.js (JavaScript e/ou TypeScript), divulgadas por issues. O result indica o mesmo prazo de 14 dias do PHPDevBR para fechar issue sem manutenção; a Front-End BR é citada como inspiração.",
+   "value": "autopromoção: só vagas (regra para produto/projeto não consta); pré-requisitos: nome da empresa não confirmado; risco: issue sem manutenção fechada em 14 dias; público: não medido",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "github-com-nodejsdevbr-vagas",
+   "fonte_titulo": "nodejsdevbr/vagas: Espaço para divulgação de vagas para desenvolvedores Node.JS",
+   "nivel": "A",
+   "url": "https://github.com/nodejsdevbr/vagas"
+  },
+  {
+   "id": "ai.editlens.paper-iclr2026-q19a",
+   "claim": "EditLens (Pangram Labs; arXiv 2510.03154, 03/10/2025; ICLR 2026): regressor que estima o grau de edição por IA, com modelos e dados abertos. F1 de 94,7% (binário) e 90,4% (ternário) reportados no próprio paper.",
+   "value": "F1 94,7% (binário); F1 90,4% (ternário)",
+   "tipo": "estudo-controlado",
+   "confianca": "moderada",
+   "fonte": "github-com-pangramlabs-editlens-blob-main-readme-md",
+   "fonte_titulo": "EditLens README (pangramlabs/EditLens)",
+   "nivel": "A",
+   "url": "https://github.com/pangramlabs/EditLens/blob/main/README.md"
+  },
+  {
+   "id": "hn.show.title-pattern-observed",
+   "claim": "Os títulos reais seguem ‘Nome – o que é/faz’ ancorado numa categoria conhecida (Firebase/Google Analytics alternative; whiteboard). O parêntese final é o domínio do link exibido pelo HN, não um ‘detalhe técnico’. Nenhum dos três tem exclamação, emoji ou superlativo.",
+   "value": "Plausible: 61 caracteres sem o domínio",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "news-ycombinator-com-item-id-22101381",
+   "fonte_titulo": "Excalidraw – a whiteboard tool that lets you sketch hand-drawn diagrams | Hacker News",
+   "nivel": "A",
+   "url": "https://news.ycombinator.com/item?id=22101381"
+  },
+  {
+   "id": "hn.show.excalidraw.show-hn-exists",
+   "claim": "Existe um Show HN do Excalidraw: item 22146973, «Show HN: Excalidraw – Sketch Hand-Drawn Like Diagrams» (vjeux, 25/01/2020; 30 pontos, 6 comentários). Os itens 22101381 (20/01/2020; 79 pts, 21 comentários) e 23525648 (15/06/2020; 241 pts, 54) saíram sem o prefixo 'Show HN'.",
+   "value": "22146973: Show HN, 30 pts / 6 comentários",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "news-ycombinator-com-item-id-22101381",
+   "fonte_titulo": "Excalidraw – a whiteboard tool that lets you sketch hand-drawn diagrams | Hacker News",
+   "nivel": "A",
+   "url": "https://news.ycombinator.com/item?id=22101381"
+  },
+  {
+   "id": "hn.show.excalidraw.upvote-ask-example",
+   "claim": "Na thread do Excalidraw de 20/01/2020 (item 22101381), um comentário admite ter pedido upvotes para a submissão inicial e se oferece a parar se for contra as regras — exemplo do que evitar.",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "news-ycombinator-com-item-id-22101381",
+   "fonte_titulo": "Excalidraw – a whiteboard tool that lets you sketch hand-drawn diagrams | Hacker News",
+   "nivel": "A",
+   "url": "https://news.ycombinator.com/item?id=22101381"
+  },
+  {
+   "id": "med.all.crop-recompress",
+   "claim": "Recorte: o Help do X só garante foto única inteira entre 3:4 e 2:1; o cliente do Bluesky redimensiona/comprime para caber em 4000 px e 2.000.000 bytes. Acima do limite, as docs lidas descrevem limite/validação (X: 'photos can be up to 5MB'), não 'recompressão agressiva'.",
+   "value": "X sem corte 3:4–2:1; Bluesky 4000 px/2000000 bytes",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "github-com-bluesky-social-atproto-discussions-4832",
+   "fonte_titulo": "Increasing Bluesky Post Image Size Limit (Discussion #4832, Dev Announcements)",
+   "nivel": "A",
+   "url": "https://github.com/bluesky-social/atproto/discussions/4832"
+  }
+ ]
+}
