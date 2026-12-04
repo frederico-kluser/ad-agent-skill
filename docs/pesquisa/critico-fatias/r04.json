@@ -1,0 +1,209 @@
+{
+  "fatia": "f04",
+  "nos": ["Q13", "Q14", "Q15", "Q16"],
+  "lacunas": [
+    {
+      "pergunta": "Existe evidência observacional (não a opinião de um fornecedor) de que workflow-in-public supera performance-in-public, com período e amostra?",
+      "origem": "Q13",
+      "prioridade": "alta",
+      "pai": "Q13",
+      "porque": "O blueprint 3 se apoia num único guia de fornecedor (buildinpublic.so, nível D) que, segundo o próprio nó, 'afirma o declínio do primeiro sem apresentar dados medidos'; pela regra de dados do projeto fonte única de nível D equivale a confiança baixa, mas o nó está rotulado 'moderada'. O critério do Brief exige evidência rastreada para os seis blueprints.",
+      "acao_sugerida_para_a_skill": "Abrir pergunta filha por dado observacional de formato (comparação de contas, estudo de plataforma) e, até existir, servir a oposição workflow×performance como opinião de fornecedor rotulada baixa, sem apresentá-la como tendência de 2026."
+    },
+    {
+      "pergunta": "Quais limiares de MRR/clientes para parar de divulgar existem de fato, e algum tem fonte primária recuperável?",
+      "origem": "Q13",
+      "prioridade": "alta",
+      "pai": "Q13",
+      "porque": "A heurística dos ~US$10K/~US$30K vem de um tuíte de 06/02/2025 que 'não foi recuperado' e que o próprio FAQ do guia contradiz (neutro entre US$10K e US$30K; parar só acima de US$30K). Se virar regra da skill, o usuário leva um número que ninguém consegue conferir.",
+      "acao_sugerida_para_a_skill": "Marcar o limiar como 'atribuição não verificada', não como regra; orientar por critérios qualitativos (receita, clientes, assuntos jurídicos em andamento) e, se citar número, dizer que é heurística de terceiro sem fonte primária."
+    },
+    {
+      "pergunta": "O 'declínio do performance-in-public' não seria confundido com a queda geral de alcance orgânico no LinkedIn em 2026?",
+      "origem": "Q13",
+      "prioridade": "media",
+      "pai": "Q13",
+      "porque": "O nó aceita a tese do fornecedor sem discutir confundidores (alcance da plataforma, mudança de feed, sazonalidade), e o Brief exige a perspetiva 'Crítico/cético: confundidores, correlação vs. causa'.",
+      "acao_sugerida_para_a_skill": "Apresentar a tese como hipótese com confundidores explícitos; nenhuma regra da skill deve depender dela."
+    },
+    {
+      "pergunta": "Que limites de divulgação e que formatos de build-in-public praticantes brasileiros e de OSS recomendam?",
+      "origem": "brief",
+      "prioridade": "media",
+      "pai": "Q13",
+      "porque": "O Brief pede 'Praticante dev/OSS' e 'Contexto Brasil'; Q13–Q16 não trazem uma única fonte brasileira nem relato de praticante que tenha lançado algo — é material de fornecedor em inglês.",
+      "acao_sugerida_para_a_skill": "Buscar contraponto de praticante (post-mortem, entrevista) e checar canais BR (TabNews, LinkedIn BR) para o mesmo blueprint antes de generalizar."
+    },
+    {
+      "pergunta": "O experimento de 2026 que mede p99 ~22–36× pior em laço fechado publica amostra, cenário e método? O resultado se traduz em métrica de campanha?",
+      "origem": "Q14",
+      "prioridade": "media",
+      "pai": "Q14",
+      "porque": "O número entra na resposta sem n, sem descrição de cenário e de fonte única; e o blueprint 4 é sobre defender números num post, não sobre latência de carga — falta a ponte entre o achado e o uso na skill.",
+      "acao_sugerida_para_a_skill": "Rotular como um experimento único em cenário específico (não generalizável) ou substituir por formulação sem número; explicitar como o critério se aplica a relatar resultados de campanha."
+    },
+    {
+      "pergunta": "Qual a edição e o ano exatos de 'The Case of the Clumsy Kernel' e a formulação literal da frase de Gregg?",
+      "origem": "Q14",
+      "prioridade": "baixa",
+      "pai": "Q14",
+      "porque": "A resposta usa 'slides de 2014' como fato, mas a lacuna declara que 'c. 2014' é inferência da bio e que o nome da revista (;login:) não foi confirmado; sem isso a citação não tem referência bibliográfica completa.",
+      "acao_sugerida_para_a_skill": "Fixar a citação com edição/ano e URL da fonte primária antes de publicá-la; até lá, citar 'c. 2014 (inferido)'."
+    },
+    {
+      "pergunta": "Existem preços oficiais da Anthropic que confirmem '150 assentos a US$60k' e '151 assentos a US$1,36m'?",
+      "origem": "Q15",
+      "prioridade": "media",
+      "pai": "Q15",
+      "porque": "Os números são 'alegação do autor, sem confirmação em tabela oficial da Anthropic nesta pesquisa'; usados como exemplo de matriz de decisão B2B, podem ser repetidos como fato pelo usuário.",
+      "acao_sugerida_para_a_skill": "Usar o post só como exemplo de formato/estrutura, com aviso explícito de que os valores não foram confirmados; buscar pricing oficial Team/Enterprise antes de citar cifras."
+    },
+    {
+      "pergunta": "Qual o método, a amostra, o período e a fórmula de legibilidade por trás de '35% menos alcance acima do 10º ano'?",
+      "origem": "Q15",
+      "prioridade": "alta",
+      "pai": "Q15",
+      "porque": "É número de fornecedor sem fórmula, linha de base nem período — o Brief restringe analytics de fornecedor a método descrito — e ele sustenta uma recomendação de nível de leitura para os textos que a skill gera.",
+      "acao_sugerida_para_a_skill": "Rebaixar a estimativa AuthoredUp com o aviso; recomendar 'linguagem simples' como princípio de forma sem citar a percentagem, ou citá-la apenas como dado de fornecedor não reproduzível."
+    },
+    {
+      "pergunta": "O sucesso do humor/memes da Supabase generaliza para contas sem audiência pré-existente, ou é confundido pela marca já conhecida?",
+      "origem": "Q15",
+      "prioridade": "media",
+      "pai": "Q15",
+      "porque": "A análise da markepear é qualitativa e sem dados de alcance (3–4 meses de feed); atribuir resultado à tática 'link + meme' confunde marca consolidada com eficácia do formato.",
+      "acao_sugerida_para_a_skill": "Formular como hipótese a testar, com o confundidor explícito; não vender o formato como comprovado."
+    },
+    {
+      "pergunta": "Qual é a política real do LinkedIn sobre links no corpo e no 1º comentário, e o texto original de Daniel Roth pode ser lido na fonte?",
+      "origem": "Q16",
+      "prioridade": "alta",
+      "pai": "Q16",
+      "porque": "Q16 está 'contestada' e é o que mantém o critério do Brief (negrito/links confirmados) marcado como não cumprido; a posição atual é citação de segunda mão via Flypost e Emily Groch, e o comentário original não foi lido.",
+      "acao_sugerida_para_a_skill": "Buscar o post/comentário original e a documentação do LinkedIn; até lá, apresentar como 'declaração reportada', não como regra, e não afirmar neutralidade de links."
+    },
+    {
+      "pergunta": "A skill deve recomendar, tolerar ou desaconselhar o negrito Unicode? Existe benefício medido que compense o risco de acessibilidade e de busca?",
+      "origem": "Q16",
+      "prioridade": "media",
+      "pai": "Q16",
+      "porque": "A resposta lista riscos (leitor de tela, caixas vazias em aparelhos sem fonte, 2 unidades UTF-16) e nenhum benefício medido; sem postura definida, a skill pode induzir o usuário a usar o truque.",
+      "acao_sugerida_para_a_skill": "Definir postura padrão (desaconselhar; alternativa = texto normal + estrutura) e listar os riscos com as fontes já reunidas."
+    },
+    {
+      "pergunta": "O efeito dos caracteres estilizados em leitores de tela tem mais de uma demonstração (n>1) ou pesquisa de acessibilidade que o sustente?",
+      "origem": "Q16",
+      "prioridade": "media",
+      "pai": "Q16",
+      "porque": "A evidência é uma demo com NVDA da tollwerk, relata por pettauer; 'leitores de tela variam' é generalização de n=1, e o Brief exige a perspetiva 'Acessibilidade e privacidade'.",
+      "acao_sugerida_para_a_skill": "Buscar teste original, diretriz de acessibilidade ou estudo HCI; até lá, reduzir a afirmação a 'uma demo mostrou que parte do texto estilizado foi pulada'."
+    },
+    {
+      "pergunta": "Qual a contagem oficial de caracteres/graphemes do LinkedIn para letras do bloco Mathematical Alphanumeric Symbols?",
+      "origem": "Q16",
+      "prioridade": "baixa",
+      "pai": "Q16",
+      "porque": "O custo de 2 unidades UTF-16 por letra vem de um contador de terceiros que diz que o LinkedIn 'parece' medir assim; errar isso faz o usuário cortar texto no limite errado.",
+      "acao_sugerida_para_a_skill": "Testar contra o contador oficial do LinkedIn e rotular como estimativa de terceiros enquanto não houver número oficial."
+    },
+    {
+      "pergunta": "Quais valores de Q13–Q16 e da §1 já foram alterados pelas correções da verificação adversarial, e quais seguem vigentes em data/kb.json?",
+      "origem": "brief",
+      "prioridade": "media",
+      "pai": "Q15",
+      "porque": "O cabeçalho avisa que 'os resumos por nó são anteriores às correções' e manda usar data/kb.json, mas nenhum nó desta fatia marca o que mudou; o leitor pode usar número velho (Q15 é o caso mais exposto: preços e alcance).",
+      "acao_sugerida_para_a_skill": "Anexar a cada nó o valor vigente e a data da correção (campo 'corrigido em') e reescrever a §1 a partir do kb.json."
+    }
+  ],
+  "afirmacoes_frageis": [
+    {
+      "no": "Q13",
+      "afirmacao": "O guia afirma o declínio do performance-in-public em favor do workflow-in-public.",
+      "motivo": "Fonte única, de fornecedor de ferramentas de build-in-public (nível D), e o próprio nó diz que a afirmação vem 'sem apresentar dados medidos'; a confiança 'moderada' do nó fica acima do que a regra de fonte única de nível D permite.",
+      "acao": "Rotular como opinião/posição de fornecedor (baixa), não como tendência; procurar dado observacional antes de virar regra."
+    },
+    {
+      "no": "Q13",
+      "afirmacao": "Parar de compartilhar MRR acima de ~US$10K/mês e tirar o produto da bio acima de ~US$30K.",
+      "motivo": "A fonte primária é um tuíte de 06/02/2025 'que não foi recuperado'; a atribuição foi reconstruída por páginas do mesmo fornecedor, cujo FAQ ainda se contradiz (neutro entre US$10K e US$30K). Número sem fonte primária e sem amostra.",
+      "acao": "Declarar não verificado; retirar da lista de regras e, se mantido, citar como heurística de terceiro sem base recuperável."
+    },
+    {
+      "no": "Q13",
+      "afirmacao": "O guia manda manter fora também discussões de aquisição, 'que o manual omitiu'.",
+      "motivo": "Afirmação sobre omissão do manual ads-search.md sem citar a linha L* correspondente; omissão é difícil de provar e não foi rastreada na resposta.",
+      "acao": "Citar a faixa de linhas do manual verificada (ou dizer que a varredura cobriu L001–L186) antes de afirmar omissão."
+    },
+    {
+      "no": "Q14",
+      "afirmacao": "Em slides de 2014, Gregg diz que 'a maioria' dos benchmarks é enganosa.",
+      "motivo": "O ano '2014' é inferência — a lacuna diz que edição/ano não aparecem no texto lido e que 'c. 2014' vem da bio — mas o corpo da resposta o apresenta como fato.",
+      "acao": "Marcar 'c. 2014 (inferido)' ou confirmar a data do slide na fonte."
+    },
+    {
+      "no": "Q14",
+      "afirmacao": "O p99 de ferramentas de laço fechado sai ~22–36× melhor que o de taxa constante no cenário testado.",
+      "motivo": "Número de um único experimento de 2026, sem n, sem descrição de cenário e sem indicação de generalização; a resposta não mostra o método.",
+      "acao": "Anexar cenário/amostra ou rebaixar para 'um experimento em cenário específico'."
+    },
+    {
+      "no": "Q15",
+      "afirmacao": "Posts com nível de leitura acima do 10º ano têm mais de 35% menos alcance (meta: 4º ano).",
+      "motivo": "Estatística de fornecedor (AuthoredUp) sem fórmula de legibilidade, linha de base nem período, citada pelo manual via Foundera (referência não lida); a resposta admite que 'maximiza a leitura completa' não consta na fonte.",
+      "acao": "Tratar como estimativa de fornecedor não reproduzível; a skill recomenda linguagem simples sem percentagem."
+    },
+    {
+      "no": "Q15",
+      "afirmacao": "150 people on the Team plan pay $60k annually; ... 151 people now pay $1.36m, como exemplo de matriz de decisão.",
+      "motivo": "Números são 'alegação do autor' no X/LinkedIn (28/11/2026), sem confirmação em tabela oficial da Anthropic; a precisão de três algarismos sugere dado oficial que não foi verificado.",
+      "acao": "Usar só como formato, com aviso; não citar valores como preço da Anthropic."
+    },
+    {
+      "no": "Q15",
+      "afirmacao": "A tática 'link do artigo + meme relacionado' explica o desempenho da conta da Supabase.",
+      "motivo": "A fonte (markepear) é análise qualitativa de 3–4 meses do feed, 'sem dados de alcance'; trata correlação (marca conhecida + memes) como causa, sem controlar a audiência prévia.",
+      "acao": "Apresentar como hipótese com confundidor; não incluir como blueprint comprovado."
+    },
+    {
+      "no": "Q16",
+      "afirmacao": "Cada letra estilizada custa 2 unidades UTF-16 na contagem do LinkedIn.",
+      "motivo": "Único respaldo é um contador de terceiros que diz que o LinkedIn 'parece' medir assim; linguagem hedged usada como base de número.",
+      "acao": "Rotular como estimativa; testar no contador oficial antes de virar regra."
+    },
+    {
+      "no": "Q16",
+      "afirmacao": "Leitores de tela variam e pulam boa parte do texto estilizado.",
+      "motivo": "Uma única demo com NVDA (tollwerk, via pettauer), relato secundário; n=1 generalizado para 'leitores de tela'.",
+      "acao": "Reduzir a 'uma demo mostrou' e procurar segunda fonte ou diretriz de acessibilidade."
+    },
+    {
+      "no": "Q16",
+      "afirmacao": "Daniel Roth (LinkedIn) diz que o algoritmo não tem regra contra links; a queda vem de as pessoas clicarem e saírem.",
+      "motivo": "Declaração de executivo obtida via Flypost e Emily Groch, com o comentário original não lido (lacuna declarada); ausência de regra é difícil de provar e a explicação causal (clique e saída) não foi testada.",
+      "acao": "Citar como 'declaração reportada', não como política, e não derivar regra de links daí."
+    }
+  ],
+  "inconsistencias": [
+    {
+      "entre": "§0, critério 4 marcado [x] ('Q11–Q15 ... sem afirmação central nao-verificavel') × respostas de Q13 e Q15",
+      "descricao": "A justificativa do [x] afirma ausência de afirmação central não-verificável, mas Q13 apoia o limiar central num tuíte 'que não foi recuperado' e Q15 admite que os valores da Anthropic são 'alegação do autor, sem confirmação em tabela oficial'. Ou essas afirmações não são centrais — e a justificativa deveria dizer quais exclui — ou o critério deveria ficar aberto, como manda a regra de marcação do próprio §0."
+    },
+    {
+      "entre": "Cabeçalho do dossiê ('resumos por nó anteriores às correções; valores vigentes em data/kb.json') × §1 e Q13–Q16",
+      "descricao": "Os números da §1 (Flypost, 35% AuthoredUp, 22–36×) e dos nós são apresentados sem indicar quais já foram corrigidos pela verificação adversarial; o aviso do cabeçalho transfere ao leitor um trabalho de reconciliação que a fatia não faz nem sinaliza por nó."
+    },
+    {
+      "entre": "§1 ('em todos os casos a skill expõe as duas posições') × Q16",
+      "descricao": "Para links no LinkedIn não há duas posições documentadas: a posição de Roth é de segunda mão (Flypost e Emily Groch) e o texto original não foi lido, como a própria lacuna declara; a §1 promete um equilíbrio que Q16 não entrega."
+    },
+    {
+      "entre": "Q14 — corpo ('em slides de 2014') × Q14 — lacuna ('c. 2014 é inferência')",
+      "descricao": "O corpo usa o ano como fato e a lacuna do mesmo nó diz que edição e ano não aparecem no texto lido e que 'c. 2014' foi inferido da bio; a mesma data aparece com dois estatutos dentro do nó."
+    },
+    {
+      "entre": "Rótulos 'Confiança: moderada' de Q13, Q15 e Q16 × evidência efetiva",
+      "descricao": "Q13 tem fonte única nível D e fonte primária perdida; Q15 tem estatística de fornecedor sem método e preços não confirmados; Q16 tem demo n=1, contagem hedged e política de links de segunda mão. Pela regra de fonte única de nível D = baixa, os três rótulos precisam de justificativa explícita ou de rebaixamento."
+    }
+  ],
+  "veredito": "A fatia é honesta sobre as próprias fraquezas, mas marca [x] o critério dos seis blueprints com fonte única de nível D e números de fornecedor sem método (Q13, Q15) e deixa Q16 contestada sem a fonte primária, de modo que os dois critérios do Brief ligados a estes nós não têm resposta confiável."
+}

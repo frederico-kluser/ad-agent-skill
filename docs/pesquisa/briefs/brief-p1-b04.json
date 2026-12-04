@@ -1,0 +1,204 @@
+{
+ "pass": 1,
+ "batch": 4,
+ "total": 17,
+ "sources": [
+  "cleanshot-com",
+  "conar-org-br-codigos",
+  "conar-wpenginepowered-com-wp-content-uploads-2026-05-260525-guia-influenciadores",
+  "cookbook-openai-com-examples-multimodal-image-gen-models-prompting-guide",
+  "dcc-ufmg-br-mtov-pub-2018-ieee-computer-pdf",
+  "dev-reddithelp-com",
+  "developers-facebook-com-docs-threads-overview",
+  "developers-facebook-com-docs-threads-posts"
+ ],
+ "items": [
+  {
+   "id": "tool.cleanshot",
+   "claim": "O site oficial usa o nome 'CleanShot' (não 'CleanShot X'): app 'Designed exclusively for macOS' que exporta vídeo MP4 ou GIF, com zooms automáticos, editor de vídeo e reconhecimento de texto embutidos.",
+   "value": "só macOS; MP4/GIF",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "cleanshot-com",
+   "fonte_titulo": "CleanShot — site oficial",
+   "nivel": "A",
+   "url": "https://cleanshot.com"
+  },
+  {
+   "id": "cmp.conar.terceiros-ostensiva",
+   "claim": "Segundo a página “Códigos” do CONAR, a natureza publicitária de conteúdo divulgado por terceiro (influenciador, afiliado, “embaixador”, parceiro ou congêneres) “deverá ser ostensiva e distinguível do conteúdo editorial circundante”, seguindo o Guia de influenciadores.",
+   "value": "ostensivo e distinguível do conteúdo editorial",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "conar-org-br-codigos",
+   "fonte_titulo": "Códigos | CONAR (Código Brasileiro de Autorregulamentação Publicitária)",
+   "nivel": "A",
+   "url": "https://www.conar.org.br/codigos"
+  },
+  {
+   "id": "cmp.conar.guia-autopromocao-conexao-material",
+   "claim": "A “conexão material” pode abranger a divulgação de marcas de titularidade do próprio influenciador e vínculos de embaixador, parceiro, trabalho ou emprego; estímulos, programas de criação de conteúdo, hashtags sugeridas ou suporte de produção da empresa podem configurar natureza comercial (análise pelo contexto).",
+   "value": "marca própria e vínculos = conexão material",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "conar-wpenginepowered-com-wp-content-uploads-2026-05-260525-guia-influenciadores",
+   "fonte_titulo": "Guia de Marketing e Publicidade por Influenciadores Digitais (PDF v6, arquivo 260525_GUIA_INFLUENCIADORES_CONAR_v6)",
+   "nivel": "A",
+   "url": "https://conar.wpenginepowered.com/wp-content/uploads/2026/05/260525_GUIA_INFLUENCIADORES_CONAR_v6.pdf"
+  },
+  {
+   "id": "cmp.conar.guia-video-live",
+   "claim": "Em vídeo, a identificação publicitária deve aparecer “no início do vídeo ou no momento em que ocorre o endosso publicitário pelo influenciador”. Em lives, deve ser apresentada em texto e/ou áudio, “mantido ao longo da transmissão ou com repetição periódica”.",
+   "value": "vídeo: início ou endosso | live: texto/áudio contínuo ou repetido",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "conar-wpenginepowered-com-wp-content-uploads-2026-05-260525-guia-influenciadores",
+   "fonte_titulo": "Guia de Marketing e Publicidade por Influenciadores Digitais (PDF v6, arquivo 260525_GUIA_INFLUENCIADORES_CONAR_v6)",
+   "nivel": "A",
+   "url": "https://conar.wpenginepowered.com/wp-content/uploads/2026/05/260525_GUIA_INFLUENCIADORES_CONAR_v6.pdf"
+  },
+  {
+   "id": "cmp.conar.guia-definicao-contrapartida",
+   "claim": "Pela definição do Guia, são conteúdos publicitários as menções que, cumulativamente, (a) promovem marcas, produtos, serviços, empresas ou sinais associados e (b) são divulgadas no âmbito de compromissos recíprocos (contrato ou arranjo não instrumentalizado) vinculados a contrapartida ou pagamento.",
+   "value": "promove marca + compromisso recíproco (contrapartida)",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "conar-wpenginepowered-com-wp-content-uploads-2026-05-260525-guia-influenciadores",
+   "fonte_titulo": "Guia de Marketing e Publicidade por Influenciadores Digitais (PDF v6, arquivo 260525_GUIA_INFLUENCIADORES_CONAR_v6)",
+   "nivel": "A",
+   "url": "https://conar.wpenginepowered.com/wp-content/uploads/2026/05/260525_GUIA_INFLUENCIADORES_CONAR_v6.pdf"
+  },
+  {
+   "id": "cmp.conar.publi-proprio-projeto",
+   "claim": "Guia CONAR 2026: publicidade por influenciador é conteúdo de terceiro com contrapartida; sem caráter comercial evidente, exige #publi/#publicidade. Compartilhar conteúdo de usuário nos canais do próprio anunciante é “divulgação de primeira parte”, sujeita às normas de publicidade. Em vigor desde 1º/06/2026.",
+   "value": "#publi para terceiro; 1ª parte no perfil do projeto",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "conar-wpenginepowered-com-wp-content-uploads-2026-05-260525-guia-influenciadores",
+   "fonte_titulo": "Guia de Marketing e Publicidade por Influenciadores Digitais (PDF v6, arquivo 260525_GUIA_INFLUENCIADORES_CONAR_v6)",
+   "nivel": "A",
+   "url": "https://conar.wpenginepowered.com/wp-content/uploads/2026/05/260525_GUIA_INFLUENCIADORES_CONAR_v6.pdf"
+  },
+  {
+   "id": "cmp.conar.guia-como-identificar",
+   "claim": "Se o caráter publicitário não está evidente no contexto, o Guia exige menção explícita: pela funcionalidade de conteúdo pago da plataforma (“parceria paga”, “contém promoção paga”, “contém conteúdo promocional”) ou por “#publicidade”, “#publi” ou equivalente, em vocábulo compreensível para a audiência.",
+   "value": "#publicidade | #publi | 'parceria paga' (ferramenta da plataforma)",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "conar-wpenginepowered-com-wp-content-uploads-2026-05-260525-guia-influenciadores",
+   "fonte_titulo": "Guia de Marketing e Publicidade por Influenciadores Digitais (PDF v6, arquivo 260525_GUIA_INFLUENCIADORES_CONAR_v6)",
+   "nivel": "A",
+   "url": "https://conar.wpenginepowered.com/wp-content/uploads/2026/05/260525_GUIA_INFLUENCIADORES_CONAR_v6.pdf"
+  },
+  {
+   "id": "img.prompt.negatives-diverge",
+   "claim": "As orientações divergem: o guia Google/Gemini pede enquadramento positivo ('empty street' em vez de 'no cars'); a BFL diz que o FLUX.2 não tem prompt negativo; o cookbook da OpenAI manda declarar exclusões (texto, logos ou marcas d'água indesejados) e usar 'no extra text'.",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "cookbook-openai-com-examples-multimodal-image-gen-models-prompting-guide",
+   "fonte_titulo": "Guia de prompting dos modelos de imagem da OpenAI (título pelo URL)",
+   "nivel": "A",
+   "url": "https://cookbook.openai.com/examples/multimodal/image-gen-models-prompting-guide"
+  },
+  {
+   "id": "img.prompt.openai-exact-text",
+   "claim": "Cookbook da OpenAI: pôr as palavras entre aspas com posição e tipografia; soletrar palavras incomuns ou marcas letra a letra se preciso; pedir 'sem texto extra' e conferir ortografia e legibilidade. Para texto pequeno, denso ou com várias fontes, comparar qualidade média e alta; dizer quantas vezes o texto aparece.",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "cookbook-openai-com-examples-multimodal-image-gen-models-prompting-guide",
+   "fonte_titulo": "Guia de prompting dos modelos de imagem da OpenAI (título pelo URL)",
+   "nivel": "A",
+   "url": "https://cookbook.openai.com/examples/multimodal/image-gen-models-prompting-guide"
+  },
+  {
+   "id": "img.check.diagram-labels-facts",
+   "claim": "Cookbook da OpenAI: nomear o processo, o público e a informação que a imagem deve comunicar; para diagramas e infográficos, verificar rótulos e relações factuais além da aparência do resultado gerado.",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "cookbook-openai-com-examples-multimodal-image-gen-models-prompting-guide",
+   "fonte_titulo": "Guia de prompting dos modelos de imagem da OpenAI (título pelo URL)",
+   "nivel": "A",
+   "url": "https://cookbook.openai.com/examples/multimodal/image-gen-models-prompting-guide"
+  },
+  {
+   "id": "exp.hn.stars-order-of-magnitude",
+   "claim": "Um post de HN bem-sucedido rende dezenas a poucas centenas de estrelas, não milhares: média de 121–289 em até 7 dias (138 lançamentos de IA, 2024–2025) e mediana de 74 (3 dias antes) → 138 (3 dias depois) nos 100 projetos mais estrelados (Borges & Valente, 2019).",
+   "value": "74 → 138 estrelas (mediana, 3 dias antes → 3 dias depois); 121–289 (média, 24 h–7 d)",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "dcc-ufmg-br-mtov-pub-2018-ieee-computer-pdf",
+   "fonte_titulo": "How Do Developers Promote Open Source Projects? (IEEE Computer, 2019)",
+   "nivel": "A",
+   "url": "https://www.dcc.ufmg.br/~mtov/pub/2018-ieee-computer.pdf"
+  },
+  {
+   "id": "rd.flair.obrigatoria-varia-por-sub",
+   "claim": "A flair obrigatória é configurável por moderador (is_flair_required na API) e varia por subreddit; Showoff Saturday é confirmado em r/webdev, mas 'Showcase' não aparece em nenhuma regra lida.",
+   "value": "is_flair_required",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "dev-reddithelp-com",
+   "fonte_titulo": "reddit.com: api documentation (POST /api/submit; requisitos de submissão por moderador)",
+   "nivel": "A",
+   "url": "https://dev.reddithelp.com"
+  },
+  {
+   "id": "rd.mod.requisitos-configuraveis",
+   "claim": "Pela documentação oficial da API, moderadores podem ativar requisitos por subreddit: comprimento mín./máx. do título, strings obrigatórias ou bloqueadas, flair obrigatória e whitelist/blacklist de domínios.",
+   "value": "is_flair_required; domain_whitelist/blacklist; strings; título mín./máx.",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "dev-reddithelp-com",
+   "fonte_titulo": "reddit.com: api documentation (POST /api/submit; requisitos de submissão por moderador)",
+   "nivel": "A",
+   "url": "https://dev.reddithelp.com"
+  },
+  {
+   "id": "th.api.rate-250",
+   "claim": "Perfis do Threads são limitados a 250 posts publicados via API em uma janela móvel de 24 h; um carrossel conta como 1 post.",
+   "value": 250,
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "developers-facebook-com-docs-threads-overview",
+   "fonte_titulo": "Threads API overview | Meta for Developers (Updated: Dec 22, 2025)",
+   "nivel": "A",
+   "url": "https://developers.facebook.com/docs/threads/overview"
+  },
+  {
+   "id": "th.topic.forbidden-chars",
+   "claim": "A Topic Tag do Threads não pode conter ponto (.) nem e-comercial (&) (documentação de publicação da Meta); a lista oficial só proíbe esses dois.",
+   "value": "proibidos: . e &",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "developers-facebook-com-docs-threads-posts",
+   "fonte_titulo": "Threads posts | Meta for Developers",
+   "nivel": "A",
+   "url": "https://developers.facebook.com/docs/threads/posts"
+  },
+  {
+   "id": "th.links.link-attachment-text-only",
+   "claim": "O card de pré-visualização de link (link_attachment) do Threads só funciona em posts só de texto; não funciona com imagem, vídeo ou carrossel.",
+   "value": "só posts de texto",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "developers-facebook-com-docs-threads-posts",
+   "fonte_titulo": "Threads posts | Meta for Developers",
+   "nivel": "A",
+   "url": "https://developers.facebook.com/docs/threads/posts"
+  },
+  {
+   "id": "med.all.table-status",
+   "claim": "A maioria dos limites de arquivo/duração confere com fontes oficiais, mas há erros: Threads carrossel é 20 (não 10); X vídeo é 512 MB/140 s ou 16 GB (não 1 GB); X GIF de 15 MB só na web. Muitos pixels recomendados não têm fonte oficial (2026-12-03).",
+   "value": "3 correções; pixels sem fonte",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "developers-facebook-com-docs-threads-posts",
+   "fonte_titulo": "Threads posts | Meta for Developers",
+   "nivel": "A",
+   "url": "https://developers.facebook.com/docs/threads/posts"
+  }
+ ]
+}

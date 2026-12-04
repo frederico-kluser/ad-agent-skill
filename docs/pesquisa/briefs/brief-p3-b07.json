@@ -1,0 +1,212 @@
+{
+ "pass": 3,
+ "batch": 7,
+ "total": 18,
+ "sources": [
+  "aclanthology-org-2025-acl-long-267-pdf",
+  "developers-facebook-com-docs-threads-reference-publishing",
+  "news-ycombinator-com-item-id-23319901",
+  "nngroup-com-articles-photos-as-web-content",
+  "unite-ai-why-ai-slop-beats-humans-for-engagement-on-linkedin"
+ ],
+ "items": [
+  {
+   "id": "ai.study.cmu-confounders",
+   "claim": "Os pesquisadores atribuem a maior parte do engajamento extra a posts mais longos e a menos links externos; posts assistidos por IA também traziam mais pedidos explícitos para comentar, compartilhar e seguir. O unite.ai ressalva que o estudo não descarta que bots, e não humanos, gerem o engajamento extra.",
+   "value": "mais longos; menos links; mais CTAs",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "unite-ai-why-ai-slop-beats-humans-for-engagement-on-linkedin",
+   "fonte_titulo": "Why AI slop beats humans for engagement on LinkedIn (resumo do estudo liderado pela Carnegie Mellon)",
+   "nivel": "C",
+   "url": "https://www.unite.ai/why-ai-slop-beats-humans-for-engagement-on-linkedin/"
+  },
+  {
+   "id": "ai.study.cmu-engagement-plus-5-6",
+   "claim": "Segundo o unite.ai, o estudo usou o EditLens (open-weight) em 995.629 posts públicos do LinkedIn de 420.288 autores; entre 44.936 autores acompanhados, quem aumentou o uso de IA teve 5,6% mais engajamento por post, postou 10,7% mais e escreveu posts 6,8% mais longos.",
+   "value": "+5,6% por post (44.936 autores)",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "unite-ai-why-ai-slop-beats-humans-for-engagement-on-linkedin",
+   "fonte_titulo": "Why AI slop beats humans for engagement on LinkedIn (resumo do estudo liderado pela Carnegie Mellon)",
+   "nivel": "C",
+   "url": "https://www.unite.ai/why-ai-slop-beats-humans-for-engagement-on-linkedin/"
+  },
+  {
+   "id": "th.alt.alt-text-1000",
+   "claim": "A API oficial do Threads aceita texto alternativo (alt_text) de até 1.000 caracteres em imagens e vídeos. Transcrever o texto das capturas de tela no alt é boa prática, não regra.",
+   "value": 1000,
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "developers-facebook-com-docs-threads-reference-publishing",
+   "fonte_titulo": "Publish with the Threads API | Meta for Developers",
+   "nivel": "A",
+   "url": "https://developers.facebook.com/docs/threads/reference/publishing"
+  },
+  {
+   "id": "hn.show.supabase.founder-replies",
+   "claim": "Na thread de 27/05/2020, kiwicopple explicou a dor vivida (trocou do Firebase na empresa anterior por limites de escala), a decisão (Postgres, por ser escalável), a limitação (ainda sem paridade de recursos com o Firebase) e o preço (‘por ora gratuito’; contribuições bem-vindas).",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "news-ycombinator-com-item-id-23319901",
+   "fonte_titulo": "Supabase (YC S20) – An open source Firebase alternative | Hacker News",
+   "nivel": "A",
+   "url": "https://news.ycombinator.com/item?id=23319901"
+  },
+  {
+   "id": "visual.nng.relevant-real-images",
+   "claim": "NN/g (eyetracking em sites, 2010; revisto em 13/08/2026): usuários examinam fotos e imagens com informação relevante, inclusive de produtos e de pessoas reais, e ignoram imagens decorativas e fotos de banco de imagens de pessoas genéricas. O NN/g lê enquadramento ruim e postura relaxada como sinal de foto real.",
+   "value": "",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "nngroup-com-articles-photos-as-web-content",
+   "fonte_titulo": "Photos as Web Content",
+   "nivel": "B",
+   "url": "https://www.nngroup.com/articles/photos-as-web-content"
+  },
+  {
+   "id": "ai.detect.acl2025-humanized-robust",
+   "claim": "Na condição mais difícil (artigos do o1-pro 'humanizados'), o voto majoritário dos experts teve TPR 100% e FPR 0%, enquanto Binoculars (6,7%) e Fast-DetectGPT (23,3%) caíram.",
+   "value": "TPR 100%; FPR 0%",
+   "tipo": "estudo-controlado",
+   "confianca": "alta",
+   "fonte": "aclanthology-org-2025-acl-long-267-pdf",
+   "fonte_titulo": "People who frequently use ChatGPT for writing tasks are accurate and robust detectors of AI-generated text",
+   "nivel": "A",
+   "url": "https://aclanthology.org/2025.acl-long.267.pdf"
+  },
+  {
+   "id": "ai.detect.acl2025-stories-pilot",
+   "claim": "No piloto com contos (Tabela 16, apêndice), os 5 anotadores iniciais (4 não experts + expert #1) tiveram TPR média 69,3% e FPR média 81,3% (expert #1: 96,7%/93,3%): rotulavam quase tudo como IA. O '92,7% e 1 em 300' vale para não ficção.",
+   "value": "TPR 69,3%; FPR 81,3%",
+   "tipo": "estudo-controlado",
+   "confianca": "moderada",
+   "fonte": "aclanthology-org-2025-acl-long-267-pdf",
+   "fonte_titulo": "People who frequently use ChatGPT for writing tasks are accurate and robust detectors of AI-generated text",
+   "nivel": "A",
+   "url": "https://aclanthology.org/2025.acl-long.267.pdf"
+  },
+  {
+   "id": "ai.detect.acl2025-nonexperts-near-chance",
+   "claim": "Os 4 não experts (raramente ou nunca usam LLM) tiveram TPR média 56,7% e FPR 51,7% — perto do acaso — contra 92,7% e 4,0% dos experts (Tabela 1); deram confiança alta (4,03 vs 4,39 dos experts) e superestimam a própria habilidade.",
+   "value": "TPR 56,7%; FPR 51,7%",
+   "tipo": "estudo-controlado",
+   "confianca": "alta",
+   "fonte": "aclanthology-org-2025-acl-long-267-pdf",
+   "fonte_titulo": "People who frequently use ChatGPT for writing tasks are accurate and robust detectors of AI-generated text",
+   "nivel": "A",
+   "url": "https://aclanthology.org/2025.acl-long.267.pdf"
+  },
+  {
+   "id": "ai.detect.acl2025-expert-criterion",
+   "claim": "No ACL 2025, 'expert' = quem usa LLMs (não só o ChatGPT) com frequência em TAREFAS DE ESCRITA (edição, copywriting, escrita criativa); nas linhas 4 e 5 da Tabela 4 a frequência é 'Weekly' (semanal), não diária.",
+   "value": "Weekly (Tabela 4, linhas 4–5)",
+   "tipo": "estudo-controlado",
+   "confianca": "moderada",
+   "fonte": "aclanthology-org-2025-acl-long-267-pdf",
+   "fonte_titulo": "People who frequently use ChatGPT for writing tasks are accurate and robust detectors of AI-generated text",
+   "nivel": "A",
+   "url": "https://aclanthology.org/2025.acl-long.267.pdf"
+  },
+  {
+   "id": "ai.detect.acl2025-expert-cues",
+   "claim": "As explicações escritas dos experts mostram que eles detectam IA por vocabulário e estrutura de frases, mas também por propriedades mais complexas, como originalidade e tom — não só por pistas de vocabulário e estrutura.",
+   "value": "vocabulário; estrutura; originalidade; tom",
+   "tipo": "estudo-controlado",
+   "confianca": "moderada",
+   "fonte": "aclanthology-org-2025-acl-long-267-pdf",
+   "fonte_titulo": "People who frequently use ChatGPT for writing tasks are accurate and robust detectors of AI-generated text",
+   "nivel": "A",
+   "url": "https://aclanthology.org/2025.acl-long.267.pdf"
+  },
+  {
+   "id": "ai.detect.acl2025-annotators-cost",
+   "claim": "9 anotadores (4 não experts + 5 experts; o expert #1 veio do grupo inicial de 5), pagos US$2 por texto (≈US$15–30/h): 1740 anotações por US$4,9 mil. Cada um leu artigos de não ficção, rotulou humano/IA e escreveu uma explicação de um parágrafo.",
+   "value": "9 anotadores; US$2/texto; 1740 anotações",
+   "tipo": "estudo-controlado",
+   "confianca": "moderada",
+   "fonte": "aclanthology-org-2025-acl-long-267-pdf",
+   "fonte_titulo": "People who frequently use ChatGPT for writing tasks are accurate and robust detectors of AI-generated text",
+   "nivel": "A",
+   "url": "https://aclanthology.org/2025.acl-long.267.pdf"
+  },
+  {
+   "id": "ai.detect.acl2025-ties-pangram",
+   "claim": "Não afirmar que leitores experts são 'o melhor detector existente': na Tabela 2 do ACL 2025 o voto de 5 experts (TPR 99,3%, FPR 0%) apenas EMPATA com o detector comercial Pangram (TPR 99,3%, FPR 2,7%) e supera quase todos os demais.",
+   "value": "Pangram: TPR 99,3%; FPR 2,7%",
+   "tipo": "estudo-controlado",
+   "confianca": "alta",
+   "fonte": "aclanthology-org-2025-acl-long-267-pdf",
+   "fonte_titulo": "People who frequently use ChatGPT for writing tasks are accurate and robust detectors of AI-generated text",
+   "nivel": "A",
+   "url": "https://aclanthology.org/2025.acl-long.267.pdf"
+  },
+  {
+   "id": "ai.detect.acl2025-majority-vote-1-in-300",
+   "claim": "O voto majoritário (≥3 de 5) dos experts errou o rótulo de apenas 1 dos 300 artigos: na Tabela 2, TPR geral 99,3% e FPR 0%; a única imperfeição é a coluna o1-pro (TPR 96,7% = 1 artigo de IA tomado por humano).",
+   "value": "1/300",
+   "tipo": "estudo-controlado",
+   "confianca": "alta",
+   "fonte": "aclanthology-org-2025-acl-long-267-pdf",
+   "fonte_titulo": "People who frequently use ChatGPT for writing tasks are accurate and robust detectors of AI-generated text",
+   "nivel": "A",
+   "url": "https://aclanthology.org/2025.acl-long.267.pdf"
+  },
+  {
+   "id": "ai.detect.acl2025-individual-experts",
+   "claim": "Na coluna OVERALL da Tabela 2, o anotador 3 tem TPR 59,3% (16,7% em o1-pro; 0% em o1-pro humanizado) e os demais 88,0–97,3%; TPR média dos 5 ≈86,9% e FPR ≈5,6% (cálculo do verificador), contra 99,3%/0% do voto de 5.",
+   "value": "anotador 3: TPR 59,3%",
+   "tipo": "estudo-controlado",
+   "confianca": "moderada",
+   "fonte": "aclanthology-org-2025-acl-long-267-pdf",
+   "fonte_titulo": "People who frequently use ChatGPT for writing tasks are accurate and robust detectors of AI-generated text",
+   "nivel": "A",
+   "url": "https://aclanthology.org/2025.acl-long.267.pdf"
+  },
+  {
+   "id": "ai.detect.acl2025-detector-table",
+   "claim": "Tabela 2 (TPR geral/FPR, 300 artigos): voto dos 5 experts 99,3%/0%; Pangram base 98,0%/2,0%; GPTZero 85,3%/0,7%; Fast-DetectGPT (limiar FPR 5%) 80,0%/7,2%; Binoculars 66,7%/1,3% (modo baixo-FPR 40,0%/0%); RADAR 15,3%/2,0%.",
+   "value": "experts 99,3% vs detectores 15,3–98,0%",
+   "tipo": "estudo-controlado",
+   "confianca": "alta",
+   "fonte": "aclanthology-org-2025-acl-long-267-pdf",
+   "fonte_titulo": "People who frequently use ChatGPT for writing tasks are accurate and robust detectors of AI-generated text",
+   "nivel": "A",
+   "url": "https://aclanthology.org/2025.acl-long.267.pdf"
+  },
+  {
+   "id": "ai.detect.acl2025-paraphrase-robust",
+   "claim": "Num terceiro conjunto de 60 artigos (30 de IA com uma rodada extra de paráfrase), os experts mantiveram TPR alta e FPR baixa; o voto majoritário teve TPR 100% e FPR 0% nessa coluna da Tabela 2 (GPT-4o parafraseado).",
+   "value": "TPR 100%; FPR 0%",
+   "tipo": "estudo-controlado",
+   "confianca": "alta",
+   "fonte": "aclanthology-org-2025-acl-long-267-pdf",
+   "fonte_titulo": "People who frequently use ChatGPT for writing tasks are accurate and robust detectors of AI-generated text",
+   "nivel": "A",
+   "url": "https://aclanthology.org/2025.acl-long.267.pdf"
+  },
+  {
+   "id": "ai.detect.acl2025-citation",
+   "claim": "Fonte primária: 'People who frequently use ChatGPT for writing tasks are accurate and robust detectors of AI-generated text', ACL 2025 (artigo longo, ACL Anthology 2025.acl-long.267, revisto por pares). Autores citados pelo manual: Jenna Russell, Marzena Karpinska e Mohit Iyyer.",
+   "value": "2025.acl-long.267",
+   "tipo": "estudo-controlado",
+   "confianca": "alta",
+   "fonte": "aclanthology-org-2025-acl-long-267-pdf",
+   "fonte_titulo": "People who frequently use ChatGPT for writing tasks are accurate and robust detectors of AI-generated text",
+   "nivel": "A",
+   "url": "https://aclanthology.org/2025.acl-long.267.pdf"
+  },
+  {
+   "id": "ai.detect.acl2025-expert-tpr-fpr",
+   "claim": "No Experimento 1 do ACL 2025 (60 artigos: 30 humanos + 30 GPT-4o), os 5 anotadores 'expert' (usuários frequentes de LLM para escrever) tiveram TPR média de 92,7% e FPR média de 3,3%, sem treino nem feedback sobre os erros.",
+   "value": "TPR 92,7%; FPR 3,3%",
+   "tipo": "estudo-controlado",
+   "confianca": "alta",
+   "fonte": "aclanthology-org-2025-acl-long-267-pdf",
+   "fonte_titulo": "People who frequently use ChatGPT for writing tasks are accurate and robust detectors of AI-generated text",
+   "nivel": "A",
+   "url": "https://aclanthology.org/2025.acl-long.267.pdf"
+  }
+ ]
+}

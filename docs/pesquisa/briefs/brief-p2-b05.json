@@ -1,0 +1,212 @@
+{
+ "pass": 2,
+ "batch": 5,
+ "total": 18,
+ "sources": [
+  "flypost-io-learn-linkedin-algorithm-study-data",
+  "flypost-io-learn-types-of-linkedin-posts",
+  "klaviyo-com-marketing-resources-ai-consumer-trends-dclid-cikshdbvrpmdfrkpiakdoew",
+  "localiq-com-blog-search-advertising-benchmarks",
+  "media-sproutsocial-com-uploads-2026-03-sprout-social-q1-2026-pulse-survey-analys"
+ ],
+ "items": [
+  {
+   "id": "ai.sprout.unlabeled-ai-top-gripe",
+   "claim": "Sprout Pulse Q1 2026: 'postar conteúdo gerado por IA sem rótulos' foi a coisa nº 1 que os consumidores queriam que as marcas parassem de fazer em 2026 (28%). 56% veem AI slop com frequência (often/very often) e 83% ao menos às vezes.",
+   "value": "28% querem que marcas parem de postar IA sem rótulo",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "media-sproutsocial-com-uploads-2026-03-sprout-social-q1-2026-pulse-survey-analys",
+   "fonte_titulo": "Sprout Social Q1 2026 Pulse Survey Analysis",
+   "nivel": "B",
+   "url": "https://media.sproutsocial.com/uploads/2026/03/Sprout-Social-Q1-2026-Pulse-Survey-Analysis.pdf"
+  },
+  {
+   "id": "ai.sprout.unfollow-ai-slop",
+   "claim": "Sprout Pulse Q1 2026: 50% da Geração Z e 44% dos millennials já deixaram de seguir, silenciaram ou bloquearam marca ou criador porque o conteúdo parecia 'AI slop' (baixo esforço ou repetitivo).",
+   "value": "50% Geração Z; 44% millennials",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "media-sproutsocial-com-uploads-2026-03-sprout-social-q1-2026-pulse-survey-analys",
+   "fonte_titulo": "Sprout Social Q1 2026 Pulse Survey Analysis",
+   "nivel": "B",
+   "url": "https://media.sproutsocial.com/uploads/2026/03/Sprout-Social-Q1-2026-Pulse-Survey-Analysis.pdf"
+  },
+  {
+   "id": "paid.google-search.metadata-b2b-2025-q31c",
+   "claim": "Google Ads busca, B2B (Metadata, 2025, 56 anunciantes): CTR 6,33%, CPC US$ 9,76, 1,9% de clique-para-lead e CPL US$ 524; o CPM de busca (US$ 617,91) não é comparável ao CPM de feed. Difere da média geral por população e definição de lead, não necessariamente por erro.",
+   "value": "CTR 6,33% | CPC US$ 9,76 | CPL US$ 524 | clique→lead 1,9%",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "localiq-com-blog-search-advertising-benchmarks",
+   "fonte_titulo": "Search Advertising Benchmarks for Every Industry [2026 Data]",
+   "nivel": "B",
+   "url": "https://localiq.com/blog/search-advertising-benchmarks"
+  },
+  {
+   "id": "paid.google-search.wordstream-2026-all-industries-q31c",
+   "claim": "WordStream/LocaliQ 2026 (busca, Google e Microsoft Ads; 13.000+ campanhas em 23 indústrias, abr/2025–mar/2026): média de TODAS as indústrias com CTR 6,64%, CPC US$ 5,42, CVR 8,18% e CPL US$ 66,69. Não é recorte de software/tecnologia (linha não extraída). Edição 2025: CVR 7,52%.",
+   "value": "CTR 6,64% | CPC US$ 5,42 | CVR 8,18% | CPL US$ 66,69 (média geral)",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "localiq-com-blog-search-advertising-benchmarks",
+   "fonte_titulo": "Search Advertising Benchmarks for Every Industry [2026 Data]",
+   "nivel": "B",
+   "url": "https://localiq.com/blog/search-advertising-benchmarks"
+  },
+  {
+   "id": "ai.klaviyo.58-ai-holdouts-only",
+   "claim": "Na Klaviyo, 58% dos 'AI Holdouts' (uma das quatro personas de consumidor de IA) perdem confiança se a marca claramente usa conteúdo de IA no marketing. Não é o índice de todos os consumidores, como sugere um post de terceiros que cita a Klaviyo.",
+   "value": "58% dos AI Holdouts",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "klaviyo-com-marketing-resources-ai-consumer-trends-dclid-cikshdbvrpmdfrkpiakdoew",
+   "fonte_titulo": "How Your Customers Use AI to Shop (2026 Trends) — Klaviyo",
+   "nivel": "B",
+   "url": "https://www.klaviyo.com/marketing-resources/ai-consumer-trends?dclid=CIKshdbvrpMDFRkPiAkdOEwbEg"
+  },
+  {
+   "id": "ai.klaviyo.32-generic-ai-trust-less",
+   "claim": "Klaviyo (pesquisa com 8.000+ consumidores globais): cerca de 1 em 5 vê semanalmente conteúdo de IA genérico ou de baixa qualidade vindo de marcas, e 32% dizem que isso os faz confiar menos nas marcas.",
+   "value": "32% confiam menos; ~1 em 5 vê semanalmente",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "klaviyo-com-marketing-resources-ai-consumer-trends-dclid-cikshdbvrpmdfrkpiakdoew",
+   "fonte_titulo": "How Your Customers Use AI to Shop (2026 Trends) — Klaviyo",
+   "nivel": "B",
+   "url": "https://www.klaviyo.com/marketing-resources/ai-consumer-trends?dclid=CIKshdbvrpMDFRkPiAkdOEwbEg"
+  },
+  {
+   "id": "ai.flypost.types-vs-text",
+   "claim": "Flypost, reações vs os textos do mesmo criador: imagem cerca de +35%, vídeo +15%, carrossel +11%, link −11% e enquete −58% (menos da metade das reações de um texto). Recomendação do fornecedor: imagem por padrão e texto quando as palavras são o ponto.",
+   "value": "vídeo +15%; carrossel +11%; link −11%; enquete −58%",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "flypost-io-learn-types-of-linkedin-posts",
+   "fonte_titulo": "The 8 Types of LinkedIn Posts, Ranked by Our Data",
+   "nivel": "B",
+   "url": "https://www.flypost.io/learn/types-of-linkedin-posts"
+  },
+  {
+   "id": "li.hashtags.flypost-faixas-reacoes",
+   "claim": "Estudo intra-criador da Flypost (2026), efeito nas reações típicas do próprio criador: 1–2 hashtags = 1,00× (0%; 907 criadores); 3–5 = 0,92× (−8%; 971); 6+ = 0,94× (−6%; 699). Cerca de um terço dos posts ainda usa hashtags.",
+   "value": "1–2: 1,00× | 3–5: 0,92× | 6+: 0,94×",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "flypost-io-learn-linkedin-algorithm-study-data",
+   "fonte_titulo": "How Does the LinkedIn Algorithm Work in 2026? 116,000+ Posts (resultado datado 17/10/2026)",
+   "nivel": "B",
+   "url": "https://www.flypost.io/learn/linkedin-algorithm-study-data"
+  },
+  {
+   "id": "li.cta.comment-keyword-minus24",
+   "claim": "'Comente PALAVRA': antes de jul/2026 rendia ≈+13% em reações; desde julho, ≈−24% vs os outros posts do mesmo criador (120 criadores; só 36% de quem ainda usa se beneficia). MagicPost: ≈metade das impressões da média do autor (−52%; 684 mil posts) desde a semana de 27/jul/2026.",
+   "value": "+13% → −24% (120 criadores; 36%)",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "flypost-io-learn-linkedin-algorithm-study-data",
+   "fonte_titulo": "How Does the LinkedIn Algorithm Work in 2026? 116,000+ Posts (resultado datado 17/10/2026)",
+   "nivel": "B",
+   "url": "https://www.flypost.io/learn/linkedin-algorithm-study-data"
+  },
+  {
+   "id": "li.style.flypost-concrete-detail-15pct",
+   "claim": "Flypost (out/2026): incluir ao menos um detalhe concreto (número real, empresa ou ferramenta nomeada, exemplo específico) rendeu +15% de reações vs os outros posts do mesmo criador (1.000 criadores; 62% se beneficiaram).",
+   "value": "+15% (1.000 criadores; 62%)",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "flypost-io-learn-linkedin-algorithm-study-data",
+   "fonte_titulo": "How Does the LinkedIn Algorithm Work in 2026? 116,000+ Posts (resultado datado 17/10/2026)",
+   "nivel": "B",
+   "url": "https://www.flypost.io/learn/linkedin-algorithm-study-data"
+  },
+  {
+   "id": "fmt.linkedin.flypost-image-35",
+   "claim": "Flypost (LinkedIn): posts com imagem renderam 35% mais reações que os posts só de texto do próprio criador; funcionou para 73% dos 1.047 criadores testáveis, em todas as regiões e tamanhos de audiência.",
+   "value": "+35% (73% de 1.047 criadores)",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "flypost-io-learn-linkedin-algorithm-study-data",
+   "fonte_titulo": "How Does the LinkedIn Algorithm Work in 2026? 116,000+ Posts (resultado datado 17/10/2026)",
+   "nivel": "B",
+   "url": "https://www.flypost.io/learn/linkedin-algorithm-study-data"
+  },
+  {
+   "id": "li.hashtags.obsoleta-bloco-generico",
+   "claim": "'Obsoleta e contraproducente' é síntese: no LinkedIn, 3+ hashtags custam 6–8% das reações (Flypost, 2026) e 6 caem na pior faixa; 1–2 não mudam nada. 'Bloco genérico = texto automatizado' é opinião sem estudo lido. Sprout e Hootsuite ainda recomendam 3–5, sem dados (mai/2026).",
+   "value": "3+ = −6% a −8% das reações",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "flypost-io-learn-linkedin-algorithm-study-data",
+   "fonte_titulo": "How Does the LinkedIn Algorithm Work in 2026? 116,000+ Posts (resultado datado 17/10/2026)",
+   "nivel": "B",
+   "url": "https://www.flypost.io/learn/linkedin-algorithm-study-data"
+  },
+  {
+   "id": "hook.flypost-opening-question-and-you",
+   "claim": "Flypost (out/2026), reações vs os outros posts do mesmo criador: abrir com pergunta −17% (685 criadores; 31% se beneficiaram), a pior das táticas testadas com >400 criadores; aberturas centradas em 'você/seu' (\"Você precisa parar de...\") −10% (1.382; 35%).",
+   "value": "pergunta na abertura −17%; 'você' −10%",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "flypost-io-learn-linkedin-algorithm-study-data",
+   "fonte_titulo": "How Does the LinkedIn Algorithm Work in 2026? 116,000+ Posts (resultado datado 17/10/2026)",
+   "nivel": "B",
+   "url": "https://www.flypost.io/learn/linkedin-algorithm-study-data"
+  },
+  {
+   "id": "hook.flypost-number-first-line-8pct",
+   "claim": "Flypost: uma 1ª linha com número rendeu ≈+8% de reações no mesmo criador (1.772 criadores); com o número como primeira palavra, nada confiável (288 criadores). MagicPost (entre autores): mediana 35 vs 26 curtidas, mas parte da diferença mede quem escreve esses ganchos.",
+   "value": "+8% (1.772 criadores)",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "flypost-io-learn-linkedin-algorithm-study-data",
+   "fonte_titulo": "How Does the LinkedIn Algorithm Work in 2026? 116,000+ Posts (resultado datado 17/10/2026)",
+   "nivel": "B",
+   "url": "https://www.flypost.io/learn/linkedin-algorithm-study-data"
+  },
+  {
+   "id": "li.style.flypost-generic-advice-minus13",
+   "claim": "Flypost (out/2026): posts sem história e sem detalhe concreto ('conselho genérico') renderam ≈13% menos reações que os outros posts do mesmo criador. MagicPost (40.937 posts, 660 criadores): perda de alcance de 13% a 23% vs a média do autor desde a semana de 27/jul/2026.",
+   "value": "≈−13% (reações); −13% → −23% (alcance, MagicPost)",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "flypost-io-learn-linkedin-algorithm-study-data",
+   "fonte_titulo": "How Does the LinkedIn Algorithm Work in 2026? 116,000+ Posts (resultado datado 17/10/2026)",
+   "nivel": "B",
+   "url": "https://www.flypost.io/learn/linkedin-algorithm-study-data"
+  },
+  {
+   "id": "li.links.roth-no-algorithm-link-rule",
+   "claim": "Segundo a Flypost e Emily Groch (out/2026), Daniel Roth, VP de Conteúdo do LinkedIn, diz que o algoritmo não tem nada sobre links e atribui o efeito a pessoas clicando e saindo em vez de reagir. A Flypost acrescenta que posts com link também tendem a ser mais promocionais e que seus dados não separam os dois.",
+   "value": "sem regra contra links",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "flypost-io-learn-linkedin-algorithm-study-data",
+   "fonte_titulo": "How Does the LinkedIn Algorithm Work in 2026? 116,000+ Posts (resultado datado 17/10/2026)",
+   "nivel": "B",
+   "url": "https://www.flypost.io/learn/linkedin-algorithm-study-data"
+  },
+  {
+   "id": "media.linkedin.flypost-image-content-unknown",
+   "claim": "A Flypost mede se o post tinha imagem, não o que havia nela (print, foto, gráfico): 'imagem única relevante' é inferência do manual. A Flypost sugere que um print, uma foto da coisa descrita ou um gráfico simples já cumprem o critério (opinião do fornecedor).",
+   "value": "mede ter imagem, não o tipo de imagem",
+   "tipo": "estudo-observacional",
+   "confianca": "alta",
+   "fonte": "flypost-io-learn-linkedin-algorithm-study-data",
+   "fonte_titulo": "How Does the LinkedIn Algorithm Work in 2026? 116,000+ Posts (resultado datado 17/10/2026)",
+   "nivel": "B",
+   "url": "https://www.flypost.io/learn/linkedin-algorithm-study-data"
+  },
+  {
+   "id": "li.cta.flypost-end-question-minus7",
+   "claim": "Flypost (out/2026): terminar o post com uma pergunta rendeu −7% de reações vs os outros posts do mesmo criador (924 criadores; 41% se beneficiaram). MagicPost vê a pergunta no fecho no mesmo nível da média do autor desde 27/jul/2026 (métrica exata não confirmada).",
+   "value": "−7% (924 criadores; 41%)",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "flypost-io-learn-linkedin-algorithm-study-data",
+   "fonte_titulo": "How Does the LinkedIn Algorithm Work in 2026? 116,000+ Posts (resultado datado 17/10/2026)",
+   "nivel": "B",
+   "url": "https://www.flypost.io/learn/linkedin-algorithm-study-data"
+  }
+ ]
+}

@@ -1,0 +1,155 @@
+{
+  "verificador": "V2-P1B01",
+  "pass": 1,
+  "batch": 1,
+  "registros": [
+    {
+      "id": "style.burst.larger-llms-closer-to-humans",
+      "veredito": "confirmada",
+      "evidencia": "From several such examples, we infer that larger and more complex LLMs gave similar burstiness scores as humans.",
+      "metodo": "urllib",
+      "url_lida": "https://aclanthology.org/2023.emnlp-main.136.pdf",
+      "nota": "Tabela 4 (OPT, GPT-2, XLNet): 'less distinction in the standard deviation of burstiness scores between AI-generated and human text for OPT', diferença mais pronunciada no XLNet; 'as the size or complexity of the models increases, the deviation in burstiness scores diminishes'. Abstract: 'larger LLMs, such as GPT-3+, closely resemble human-generated text'."
+    },
+    {
+      "id": "ai.detect.acl2025-humanized-robust",
+      "veredito": "confirmada",
+      "evidencia": "the expert majority vote is perfect (true positive rate of 100%), while open-source methods such as Binoculars (6.7%) and Fast-DetectGPT (23.3%) struggle",
+      "metodo": "urllib",
+      "url_lida": "https://aclanthology.org/2025.acl-long.267.pdf",
+      "nota": "Tabela 2, coluna O1-PRO HUMANIZED: EXPERT MAJORITY VOTE 100 (0); BINOCULARS (ACCURACY) 6.67 (0); FAST-DETECTGPT 23.3 (3.3)."
+    },
+    {
+      "id": "ai.detect.acl2025-stories-pilot",
+      "veredito": "confirmada",
+      "evidencia": "Nonexpert Annotator 1 73.3 76.7 / Annotator 2 43.3 80.0 / Annotator 3 66.7 80.0 / Expert Annotator 1 96.7 93.3 / Annotator 4 66.7 76.7 / Average 69.3 81.3 (Table 16)",
+      "metodo": "urllib",
+      "url_lida": "https://aclanthology.org/2025.acl-long.267.pdf",
+      "nota": "Tabela 16 (p. 5366): 'Story performance of initial 5 annotators, which included 4 nonexpert annotators and expert annotator #1'. Médias recomputadas: TPR 69,34% e FPR 81,34%. FPR 81,3% = rotulavam ~81% dos contos humanos como IA."
+    },
+    {
+      "id": "ai.detect.acl2025-nonexperts-near-chance",
+      "veredito": "confirmada",
+      "evidencia": "METRIC NONEXPERTS EXPERTS / Avg. TPR 56.7 92.7 / Avg. FPR 51.7 4.0 / Avg. Confidence 4.03 4.39 (Table 1)",
+      "metodo": "urllib",
+      "url_lida": "https://aclanthology.org/2025.acl-long.267.pdf",
+      "nota": "O texto do corpo diz 'average TPR of 56.7% and FPR of 52.5% (Table 1)', mas a Tabela 1 traz 51.7 — o valor do brief (51.7) é o da tabela. Um dos 4 não experts usa LLM 'Daily' (Finance/Operations, tarefa não escrita); a frase do artigo é 'not using LLMs at all, or using LLMs only for non-writing tasks'."
+    },
+    {
+      "id": "ai.detect.acl2025-expert-criterion",
+      "veredito": "parcial",
+      "evidencia": "Expert Annotator1 ... Daily; Annotator2 ... Weekly; Annotator3 ... Daily; Annotator4 ... Weekly; Annotator5 ... Weekly (Table 4)",
+      "valor_correto": "Definição ok ('five high-performing annotators who frequently use LLMs for writing tasks'), mas na Tabela 4 os 'Weekly' são os experts 2, 4 e 5 (não só 4–5); experts 1 e 3 são 'Daily'; as 4 primeiras linhas da tabela são não-experts sem numeração ('Never', 'Few times', 'Daily').",
+      "metodo": "urllib",
+      "url_lida": "https://aclanthology.org/2025.acl-long.267.pdf",
+      "nota": "Se 'linhas 4 e 5' for lido como as linhas físicas da Tabela 4, seriam um não-expert ('Never') e o Expert Annotator 1 ('Daily'); a leitura que salva a afirmação é 'Annotators 4 e 5'."
+    },
+    {
+      "id": "ai.detect.acl2025-expert-cues",
+      "veredito": "confirmada",
+      "evidencia": "they pick up on not just vocabulary and sentence structure-related clues but also more complex properties like originality and tone",
+      "metodo": "urllib",
+      "url_lida": "https://aclanthology.org/2025.acl-long.267.pdf",
+      "nota": "Trecho da Conclusão; Fig. 3 e §D.3 detalham as categorias (vocabulary, sentence structure, originality, tone) nas explicações."
+    },
+    {
+      "id": "ai.detect.acl2025-annotators-cost",
+      "veredito": "confirmada",
+      "evidencia": "They were compensated $2 per candidate text, resulting in an hourly rate of about $15-$30 USD. Ultimately, we collect 1740 annotations from 9 annotators at a total cost of $4.9K USD.",
+      "metodo": "urllib",
+      "url_lida": "https://aclanthology.org/2025.acl-long.267.pdf",
+      "nota": "Inconsistência interna do artigo: a introdução diz 'we collect 1790 annotations on 300 unique articles at a total cost of $4.9K USD'; os métodos dizem 1740. Tabela 4 confirma 4 não-experts + 5 experts = 9 e que o Expert Annotator#1 veio dos 5 iniciais."
+    },
+    {
+      "id": "ai.detect.acl2025-ties-pangram",
+      "veredito": "parcial",
+      "evidencia": "EXPERT MAJORITY VOTE ... 99.3 (0) / PANGRAM HUMANIZERS ... 99.3 (2.7) / PANGRAM ... 98.0 (2)",
+      "valor_correto": "Pangram Humanizers: TPR 99,3% / FPR 2,7% (linha que empata em TPR com o voto dos experts); Pangram (modelo base): TPR 98,0% / FPR 2,0%.",
+      "metodo": "urllib",
+      "url_lida": "https://aclanthology.org/2025.acl-long.267.pdf",
+      "nota": "Tabela 2 rotula a linha 99,3 (2,7) como 'PANGRAM HUMANIZERS' (modelo novo treinado para distinguir texto humanizado, §E.1); a legenda diz 'ties Pangram Humanizers for highest overall TPR (99.3)'. O brief juntou o TPR de uma linha com o FPR dela sob o nome 'Pangram'."
+    },
+    {
+      "id": "ai.detect.acl2025-majority-vote-1-in-300",
+      "veredito": "confirmada",
+      "evidencia": "EXPERT MAJORITY VOTE 100 (0) 100 (0) 100 (0) 96.7 (0) 100 (0) 99.3 (0) — Table 14: 'The one article the majority of annotators did not detect correctly, generated from O1-PRO'",
+      "metodo": "urllib",
+      "url_lida": "https://aclanthology.org/2025.acl-long.267.pdf",
+      "nota": "96,7% na coluna O1-PRO = 29/30 artigos de IA; FPR 0% nas 5 colunas => 1 erro em 300. O voto majoritário é 'at least three out of five agreed'."
+    },
+    {
+      "id": "ai.detect.acl2025-individual-experts",
+      "veredito": "confirmada",
+      "evidencia": "ANNOTATOR 3 86.7 (6.7) 100 (0) 93.3 (0) 16.7 (0) 0 (3.3) 59.3 (2)",
+      "metodo": "urllib",
+      "url_lida": "https://aclanthology.org/2025.acl-long.267.pdf",
+      "nota": "OVERALL dos outros: 96.7, 88.0, 97.3, 93.3 (faixa 88,0–97,3). Médias recomputadas: TPR 434,6/5 = 86,92%; FPR 28,0/5 = 5,6%. Voto de 5: 99,3/0."
+    },
+    {
+      "id": "ai.detect.acl2025-detector-table",
+      "veredito": "confirmada",
+      "evidencia": "PANGRAM 98.0 (2); GPTZERO 85.3 (0.7); FAST-DETECTGPT (FPR=0.05) 80.0 (7.2); BINOCULARS (ACCURACY) 66.7 (1.3); BINOCULARS (LOW FPR) 40.0 (0); RADAR (FPR=0.05) 15.3 (2)",
+      "metodo": "urllib",
+      "url_lida": "https://aclanthology.org/2025.acl-long.267.pdf",
+      "nota": "Todos os pares TPR/FPR da Tabela 2 conferem; voto dos 5 experts 99,3/0."
+    },
+    {
+      "id": "ai.detect.acl2025-paraphrase-robust",
+      "veredito": "confirmada",
+      "evidencia": "a third set of 60 articles, where the 30 AI-generated articles go through an additional round of paraphrasing ... the majority vote among the five experts again correctly detects the labels of all 60",
+      "metodo": "urllib",
+      "url_lida": "https://aclanthology.org/2025.acl-long.267.pdf",
+      "nota": "Coluna GPT-4O PARAPHRASED da Tabela 2: voto majoritário 100 (0). Individuais mantêm TPR alta (86,7–100) com FPR 0–10%."
+    },
+    {
+      "id": "ai.detect.acl2025-citation",
+      "veredito": "confirmada",
+      "evidencia": "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), pages 5342-5373 ... Jenna Russell, Marzena Karpinska, Mohit Iyyer",
+      "metodo": "urllib",
+      "url_lida": "https://aclanthology.org/2025.acl-long.267.pdf",
+      "nota": "Título exato na p. 5342 e na URL 2025.acl-long.267; afiliações UMD / Microsoft / UMass Amherst."
+    },
+    {
+      "id": "ai.detect.acl2025-expert-tpr-fpr",
+      "veredito": "confirmada",
+      "evidencia": "the five annotators who have significant experience with using LLMs for writing-related tasks ... achieving a TPR of 92.7% ... The average FPR for this population of annotators was 3.3%",
+      "metodo": "urllib",
+      "url_lida": "https://aclanthology.org/2025.acl-long.267.pdf",
+      "nota": "Coluna GPT-4O da Tabela 2: médias recomputadas 92,68% e 3,34% (30 humanos + 30 GPT-4o, Tabela 6). 'Untrained at this detection task ... improve ... if provided with feedback on their errors' (§D.3)."
+    },
+    {
+      "id": "ai.detect.acl2025-corpus",
+      "veredito": "confirmada",
+      "evidencia": "Table 6: Exp 1 GPT-4O 652.5/625.1; 2 Claude 793.1/710.8; 3 GPT-4O paraphrased 777.8/654.9; 4 O1-PRO 728.4/813.8; 5 O1-PRO humanized 739.0/815.6",
+      "metodo": "urllib",
+      "url_lida": "https://aclanthology.org/2025.acl-long.267.pdf",
+      "nota": "Tabela 6 = média (desvio) em palavras, com n=30 humano + n=30 IA por experimento (5x60 = 300 únicos; 'Overall, we collect 1790 annotations on 300 unique articles'). Faixa das médias 625,1–815,6 => '~625–816' ok (arredondamento). 'Minimal pairs' confirmado: 'we create minimal pairs that allow direct comparisons'."
+    },
+    {
+      "id": "style.burst.stylometric-14-features-2026",
+      "veredito": "parcial",
+      "evidencia": "F.4 Cohen's d by Editing Category and Domain: Tables 17 and 18 report Cohen's d between human-written seeds and their edited counterparts, broken down by editing category and domain",
+      "valor_correto": "Os d citados (burstiness 0,29/0,08/0,25/−0,17/0,03; tamanho médio de frase −0,19 a 0,57) são da Tabela 18 = efeito da EDIÇÃO por IA sobre texto humano (edited vs human seeds), não da comparação IA-vs-humano na geração. Para geração o artigo reporta coeficientes logísticos estáveis e positivos (C.5), sem d por domínio.",
+      "metodo": "urllib",
+      "url_lida": "https://aclanthology.org/2026.emnlp-main.1725.pdf",
+      "nota": "14 features ok (Table 6) e 'the most stable features include lexical diversity, entropy, and burstiness, all of which consistently receive positive coefficients' (C.5) ok; mas §5.3 diz que burstiness 'does not remain consistently important across domains and LLM generators'. 'Efeito pequeno' é compatível com os d de edição (0,03–0,29)."
+    },
+    {
+      "id": "ai.maxplanck.humanos-imitam-llm",
+      "veredito": "parcial",
+      "evidencia": "Across the GPT-score distribution the effect is unidirectional: ChatGPT-preferred words accelerate in spoken use, but ChatGPT-disfavored words do not show a corresponding decline",
+      "valor_correto": "O achado não está na fonte citada (LREC 2026, Juzek et al.): está em Yakura et al. 2024, arXiv:2409.01754v4 (16/07/2026), que diz 'we provide complementary empirical evidence', não 'primeira evidência'. O trecho 'not monotone ... adoption reverses ... The word delve ... drops sharply' consta do v4.",
+      "metodo": "urllib",
+      "url_lida": "https://aclanthology.org/2026.lrec-1.484.pdf",
+      "nota": "Li também https://arxiv.org/pdf/2409.01754 (v4). O LREC 2026 (Juzek, Ming, Hernandez) é sobre enviesamento lexical do lado do modelo e só cita Yakura em Related Work; diz explicitamente 'our work does not establish adoption directly'. 'v4' = versão arXiv v4."
+    },
+    {
+      "id": "style.burst.sentence-length-language-dependent",
+      "veredito": "confirmada",
+      "evidencia": "Human: 19.6 vs. GPT: 8.9 words ... In EN, however, the GPT original is slightly longer-sentenced than the human original (GPT: 12.7 vs. Human: 10.2 words)",
+      "metodo": "urllib",
+      "url_lida": "https://aclanthology.org/2026.stygenai-1.5.pdf",
+      "nota": "'GPT originals are systematically shorter-sentenced than human originals in two of three languages: ES and PT-Br'. ChatGPT-4o, corpus EN/PT-Br/ES. Título real: 'The Style of Machines: A Stylometric Study of LLM Generation and Translation' (o brief truncou o título)."
+    }
+  ]
+}

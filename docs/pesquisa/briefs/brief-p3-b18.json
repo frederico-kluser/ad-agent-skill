@@ -1,0 +1,246 @@
+{
+ "pass": 3,
+ "batch": 18,
+ "total": 18,
+ "sources": [
+  "arxiv-org-html-2409-01754v4",
+  "arxiv-org-pdf-2409-01754v1",
+  "buffer-com-resources-state-of-social-media-engagement-2026",
+  "cleanshot-com",
+  "github-com-charmbracelet-vhs",
+  "savvyshot-app-tools-image-converter"
+ ],
+ "items": [
+  {
+   "id": "tool.cleanshot",
+   "claim": "O site oficial usa o nome 'CleanShot' (não 'CleanShot X'): app 'Designed exclusively for macOS' que exporta vídeo MP4 ou GIF, com zooms automáticos, editor de vídeo e reconhecimento de texto embutidos.",
+   "value": "só macOS; MP4/GIF",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "cleanshot-com",
+   "fonte_titulo": "CleanShot — site oficial",
+   "nivel": "A",
+   "url": "https://cleanshot.com"
+  },
+  {
+   "id": "tool.savvyshot",
+   "claim": "Savvyshot é um app desktop para Windows e macOS que captura e embeleza screenshots (gradientes e mockups de dispositivo) e exporta, com plano gratuito e sem exigir conta, segundo o site do próprio fornecedor.",
+   "value": "Windows e macOS; plano gratuito; sem conta",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "savvyshot-app-tools-image-converter",
+   "fonte_titulo": "Free Image Converter - Convert PNG, JPG, WebP Online | Savvyshot",
+   "nivel": "B",
+   "url": "https://savvyshot.app/tools/image-converter"
+  },
+  {
+   "id": "ai.maxplanck.v1.adept-51",
+   "claim": "No preprint v1 (arXiv, 2024), a mudança de tendência estimada em 18 meses após o ChatGPT foi +48% (delve), +35% (realm), +40% (meticulous) e +51% (adept): 51% é o máximo de uma única palavra, não um aumento comum a todas.",
+   "value": {
+    "delve": 48,
+    "realm": 35,
+    "meticulous": 40,
+    "adept": 51
+   },
+   "tipo": "estudo-observacional",
+   "confianca": "alta",
+   "fonte": "arxiv-org-html-2409-01754v4",
+   "fonte_titulo": "Empirical Evidence of Large Language Model’s Influence on Human Spoken Communication (v4)",
+   "nivel": "B",
+   "url": "https://arxiv.org/html/2409.01754v4"
+  },
+  {
+   "id": "lex.en.substantivos-com-fonte",
+   "claim": "Têm fonte: landscape e tapestry (substantivos abstratos), testament, interplay, enduring (Wikipédia EN, 2026) e realm (softaworks; Yakura et al.). Landscape, tapestry, testament e interplay só constam na lista da era GPT-4 (2023–meados/2024), não nas de GPT-4o/GPT-5.",
+   "value": [
+    "landscape",
+    "tapestry",
+    "realm",
+    "testament",
+    "interplay",
+    "enduring"
+   ],
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "arxiv-org-pdf-2409-01754v1",
+   "fonte_titulo": "Empirical evidence of Large Language Model’s influence on human spoken communication (v1)",
+   "nivel": "B",
+   "url": "https://arxiv.org/pdf/2409.01754v1"
+  },
+  {
+   "id": "ai.maxplanck.v1.metodo",
+   "claim": "O v1 modela a prevalência de vídeos com a palavra (não contagem bruta). Mudança de tendência, mediana [HDI 95%]: delve 0,11 [0,04; 0,18], realm 0,09 [0,03; 0,14], meticulous 0,10 [0,02; 0,17], adept 0,12 [0,02; 0,22]. Placebos 1 e 2 anos antes não mostram mudança comparável.",
+   "value": {
+    "delve": [
+     0.11,
+     0.04,
+     0.18
+    ],
+    "realm": [
+     0.09,
+     0.03,
+     0.14
+    ],
+    "meticulous": [
+     0.1,
+     0.02,
+     0.17
+    ],
+    "adept": [
+     0.12,
+     0.02,
+     0.22
+    ]
+   },
+   "tipo": "estudo-observacional",
+   "confianca": "alta",
+   "fonte": "arxiv-org-pdf-2409-01754v1",
+   "fonte_titulo": "Empirical evidence of Large Language Model’s influence on human spoken communication (v1)",
+   "nivel": "B",
+   "url": "https://arxiv.org/pdf/2409.01754v1"
+  },
+  {
+   "id": "tool.vhs.tape-minimal",
+   "claim": "Tape mínimo do tutorial oficial (comentários omitidos): terminal 1200x600 com fonte 46, digita um comando, espera 500 ms, dá Enter e segura 5 s. Salvar como demo.tape e rodar `vhs demo.tape`.",
+   "value": "Output demo.gif\nSet FontSize 46\nSet Width 1200\nSet Height 600\nType \"echo 'Welcome to VHS!'\"\nSleep 500ms\nEnter\nSleep 5s",
+   "tipo": "codigo-aberto",
+   "confianca": "alta",
+   "fonte": "github-com-charmbracelet-vhs",
+   "fonte_titulo": "charmbracelet/vhs — página do repositório no GitHub (README renderizado)",
+   "nivel": "A",
+   "url": "https://github.com/charmbracelet/vhs"
+  },
+  {
+   "id": "tool.vhs.tape-structure",
+   "claim": "Em um .tape, Output, Require e todos os Set vão no topo: Set após qualquer comando que não seja Set/Output é ignorado (exceto TypingSpeed). Depois: Type, Sleep (ex.: 500ms, 5s), Enter, Tab, Space, Backspace e Hide/Show (esconde preparação como `clear`).",
+   "value": "Set no topo; TypingSpeed é a exceção",
+   "tipo": "codigo-aberto",
+   "confianca": "alta",
+   "fonte": "github-com-charmbracelet-vhs",
+   "fonte_titulo": "charmbracelet/vhs — página do repositório no GitHub (README renderizado)",
+   "nivel": "A",
+   "url": "https://github.com/charmbracelet/vhs"
+  },
+  {
+   "id": "cap.video.mp4-webm-gif-readme",
+   "claim": "O VHS renderiza MP4 e WebM além de GIF (README oficial); GIF para README é prática descrita (gravar uma só ação; começar em 600–640 px de largura e 10 fps, depois checar legibilidade e tamanho do arquivo). A aceitação de WebM por LinkedIn, X, Threads, Bluesky e Reddit não foi verificada.",
+   "value": "",
+   "tipo": "codigo-aberto",
+   "confianca": "moderada",
+   "fonte": "github-com-charmbracelet-vhs",
+   "fonte_titulo": "charmbracelet/vhs — página do repositório no GitHub (README renderizado)",
+   "nivel": "A",
+   "url": "https://github.com/charmbracelet/vhs"
+  },
+  {
+   "id": "tool.vhs.wait",
+   "claim": "No VHS, `Wait` espera uma expressão regular aparecer na tela; `Wait+Line` e `Wait+Screen` limitam o escopo e `@10ms` ajusta o intervalo de checagem. O timeout padrão é 15 s. Em vez de um Sleep fixo depois de um comando longo, use `Wait+Line /[$#%>][ ]*$/` (prompt do shell voltou).",
+   "value": "Wait+Line /[$#%>][ ]*$/ (timeout 15 s)",
+   "tipo": "codigo-aberto",
+   "confianca": "alta",
+   "fonte": "github-com-charmbracelet-vhs",
+   "fonte_titulo": "charmbracelet/vhs — página do repositório no GitHub (README renderizado)",
+   "nivel": "A",
+   "url": "https://github.com/charmbracelet/vhs"
+  },
+  {
+   "id": "tool.vhs.fontsize-46-example",
+   "claim": "O '~46 px' do manual vem do tutorial oficial do VHS: terminal de 1200x600 com `Set FontSize 46`. É só valor de exemplo; os outros exemplos do README usam `Set FontSize` 10, 20 e 40. O README não prescreve um tamanho ideal de fonte.",
+   "value": "Set FontSize 46 (exemplo; outros: 10, 20, 40)",
+   "tipo": "codigo-aberto",
+   "confianca": "alta",
+   "fonte": "github-com-charmbracelet-vhs",
+   "fonte_titulo": "charmbracelet/vhs — página do repositório no GitHub (README renderizado)",
+   "nivel": "A",
+   "url": "https://github.com/charmbracelet/vhs"
+  },
+  {
+   "id": "tool.vhs.set-timing",
+   "claim": "`Set TypingSpeed` (atraso por tecla; exemplos 500ms, 1s, 0.1 = 100 ms), sobrescrevível com `Type@500ms \"texto\"`; `Set PlaybackSpeed` (0.5 = 2× mais lento; 1.0 normal, o padrão; 2.0 = 2× mais rápido); `Set Framerate 60`; `Set LoopOffset 5` ou `50%` (frame inicial do loop do GIF).",
+   "value": "TypingSpeed, PlaybackSpeed (padrão 1.0), Framerate, LoopOffset",
+   "tipo": "codigo-aberto",
+   "confianca": "alta",
+   "fonte": "github-com-charmbracelet-vhs",
+   "fonte_titulo": "charmbracelet/vhs — página do repositório no GitHub (README renderizado)",
+   "nivel": "A",
+   "url": "https://github.com/charmbracelet/vhs"
+  },
+  {
+   "id": "tool.vhs.overview",
+   "claim": "O VHS (Charm) descreve a gravação do terminal como código: um arquivo .tape de texto (versionável no Git) roda com `vhs demo.tape`. O README o apresenta como 'Write terminal GIFs as code for integration testing and demoing your CLI tools'.",
+   "value": "vhs demo.tape",
+   "tipo": "codigo-aberto",
+   "confianca": "alta",
+   "fonte": "github-com-charmbracelet-vhs",
+   "fonte_titulo": "charmbracelet/vhs — página do repositório no GitHub (README renderizado)",
+   "nivel": "A",
+   "url": "https://github.com/charmbracelet/vhs"
+  },
+  {
+   "id": "tool.vhs.install",
+   "claim": "Instalação do VHS pelo README: macOS/Linux `brew install vhs`; Arch `pacman -S vhs`; Nix `nix-env -iA nixpkgs.vhs`; Windows `scoop install vhs`. Também há imagem Docker com as dependências incluídas. Depois: `vhs demo.tape`.",
+   "value": "brew | pacman | nix-env | scoop | Docker",
+   "tipo": "codigo-aberto",
+   "confianca": "alta",
+   "fonte": "github-com-charmbracelet-vhs",
+   "fonte_titulo": "charmbracelet/vhs — página do repositório no GitHub (README renderizado)",
+   "nivel": "A",
+   "url": "https://github.com/charmbracelet/vhs"
+  },
+  {
+   "id": "fmt.x.free-accounts-links-near-zero",
+   "claim": "Buffer (18,8 M posts de 71 mil contas do X): desde mar/2025 posts com link de contas gratuitas têm ~0% de engajamento (texto ~0,40%, vídeo ~0,25%); em Premium, link ~0,28%, texto ~0,90%, vídeo ~0,85%. Premium tem ~10× mais alcance por post.",
+   "value": "links de contas gratuitas ~0% desde mar/2025",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "buffer-com-resources-state-of-social-media-engagement-2026",
+   "fonte_titulo": "The State of Social Media Engagement in 2026: 52M+ Posts Analyzed",
+   "nivel": "B",
+   "url": "https://buffer.com/resources/state-of-social-media-engagement-2026/"
+  },
+  {
+   "id": "fmt.buffer.sample-52m",
+   "claim": "O relatório da Buffer analisa mais de 52 milhões de posts de 200.000+ contas (Instagram, TikTok, LinkedIn, X, Threads, Facebook e Bluesky), coletados de janeiro/2024 a dezembro/2025 e publicados em 5/mar/2026.",
+   "value": "52+ milhões de posts; 200.000+ contas",
+   "tipo": "estudo-observacional",
+   "confianca": "alta",
+   "fonte": "buffer-com-resources-state-of-social-media-engagement-2026",
+   "fonte_titulo": "The State of Social Media Engagement in 2026: 52M+ Posts Analyzed",
+   "nivel": "B",
+   "url": "https://buffer.com/resources/state-of-social-media-engagement-2026/"
+  },
+  {
+   "id": "med.buffer.platform-metrics",
+   "claim": "Na análise de formatos da Buffer a métrica varia: taxa de engajamento na maioria das redes, % do alcance no Instagram, interações totais no Bluesky e Mastodon, views no YouTube. O LinkedIn inclui cliques na taxa; a maioria das outras redes não.",
+   "value": "LinkedIn inclui cliques",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "buffer-com-resources-state-of-social-media-engagement-2026",
+   "fonte_titulo": "The State of Social Media Engagement in 2026: 52M+ Posts Analyzed",
+   "nivel": "B",
+   "url": "https://buffer.com/resources/state-of-social-media-engagement-2026/"
+  },
+  {
+   "id": "exp.buffer.platform-medians-2025",
+   "claim": "Buffer, mediana geral de engajamento em 2025 (entre parênteses, 2024): LinkedIn ~6,1% (~6,5%), a mais alta do dataset; X ~2,8% (~2,0%); Threads ~3,6% (~4,4%).",
+   "value": "LinkedIn ~6,1%; X ~2,8%; Threads ~3,6%",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "buffer-com-resources-state-of-social-media-engagement-2026",
+   "fonte_titulo": "The State of Social Media Engagement in 2026: 52M+ Posts Analyzed",
+   "nivel": "B",
+   "url": "https://buffer.com/resources/state-of-social-media-engagement-2026/"
+  },
+  {
+   "id": "fmt.buffer.dominant-format-flips",
+   "claim": "Na Buffer (dados de 2025) o formato dominante muda por rede: LinkedIn = carrossel/PDF, Threads = vídeo, X = texto (quase empatado com imagem). Não há formato campeão universal: escolher o formato por plataforma.",
+   "value": "",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "buffer-com-resources-state-of-social-media-engagement-2026",
+   "fonte_titulo": "The State of Social Media Engagement in 2026: 52M+ Posts Analyzed",
+   "nivel": "B",
+   "url": "https://buffer.com/resources/state-of-social-media-engagement-2026/"
+  }
+ ]
+}

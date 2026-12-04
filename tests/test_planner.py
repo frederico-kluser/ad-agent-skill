@@ -461,6 +461,64 @@ class AskTests(unittest.TestCase):
                 self.assertFalse(any("No Brasil" in text for text in channel.get(field, [])), (cid, field))
 
 
+NEW_CHANNELS = (
+    "this-week-in-rust", "postgres-weekly", "google-ads", "stackoverflow", "mcp-community", "mcp-registry",
+    "openai-dev-community", "google-ai-forum", "hashnode", "cursor-forum", "rocketseat-discord",
+    "devopsdays-brasil", "pgconf-brasil", "pythonbrasil",
+)
+
+
+class ChannelsV2Tests(unittest.TestCase):
+    """T44: canal novo só entra com fonte primária de nível A/B sobre regra ou audiência."""
+
+    def test_new_channels_have_a_primary_source(self):
+        fontes = kb.load("sources")["sources"]
+        itens = {i["id"]: i for i in kb.load("kb")["items"]}
+        canais = kb.load("channels")["channels"]
+        for cid in NEW_CHANNELS:
+            self.assertIn(cid, canais)
+            self.assertTrue(canais[cid]["kb"], cid)
+            tiers = {fontes[s]["tier"] for kid in canais[cid]["kb"] for s in itens[kid]["sources"]}
+            self.assertTrue(tiers & {"A", "B"}, f"{cid}: nenhuma fonte A/B em {sorted(tiers)}")
+
+    def test_new_channels_carry_ai_text_with_an_existing_kb_item(self):
+        ids = {i["id"] for i in kb.load("kb")["items"]}
+        canais = kb.load("channels")["channels"]
+        for cid in NEW_CHANNELS:
+            ai = canais[cid]["ai_text"]
+            self.assertIn(ai["status"], ("proibida", "tolerada", "nao-verificada"), cid)
+            self.assertEqual(ai["checked"], "2026-12-03", cid)
+            if ai["status"] != "nao-verificada":
+                self.assertIn(ai["kb"], ids, cid)
+
+    def test_ecosystem_channels_appear_for_the_example_personas(self):
+        casos = {
+            "profile-oss-br.json": {"this-week-in-rust", "postgres-weekly", "pgconf-brasil"},
+            "profile-b2b-saas.json": {"google-ads", "postgres-weekly"},
+            "profile-solo-dev-en.json": {"hashnode", "stackoverflow", "cursor-forum"},
+        }
+        for nome, esperados in casos.items():
+            perfil = planner.load_profile(args(profile=str(ROOT / "examples" / nome)))
+            r = planner.recommend(perfil)
+            visiveis = {x["id"] for x in r["ranked"]} | {x["id"] for x in r["excluded"]}
+            self.assertTrue(esperados <= visiveis, f"{nome}: faltam {sorted(esperados - visiveis)}")
+
+    def test_google_ads_is_paid_and_has_a_campaign_without_an_official_minimum(self):
+        from adlib import expect
+
+        canal = kb.load("channels")["channels"]["google-ads"]
+        self.assertTrue(canal["paid"])
+        self.assertEqual(canal["kind"], "paid")
+        self.assertEqual(canal["expect_campaign"], "google-ads")
+        self.assertIsNone(canal["min_budget_usd_month"])
+        self.assertTrue(expect.describe("google-ads")["paid"])
+        calc = expect.campaigns()["google-ads"]["calc"]
+        self.assertTrue(calc["cpc"] and calc["cpl"])
+        orcamento = expect.budget_plan("google-ads", 500)
+        self.assertTrue(orcamento["available"])
+        self.assertTrue(orcamento["clicks"] and orcamento["leads"])
+
+
 class WhereCliTests(unittest.TestCase):
     """CLI do `where`: perguntas sem perfil, erro claro de rede e orçamento abaixo do mínimo."""
 

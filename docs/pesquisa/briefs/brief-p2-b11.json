@@ -1,0 +1,105 @@
+{
+ "pass": 2,
+ "batch": 11,
+ "total": 8,
+ "sources": [
+  "redditinc-com-policies-user-agreement",
+  "screen-studio",
+  "sre-google-sre-book-postmortem-culture",
+  "support-apple-com-guide-personal-safety-manage-location-metadata-in-photos-ips0d",
+  "support-reddithelp-com-hc-en-us-articles-19695706914196-what-filters-and-sorts-a",
+  "support-reddithelp-com-hc-en-us-articles-23511859482388-reddit-s-approach-to-con",
+  "support-reddithelp-com-hc-en-us-articles-360045989712-why-can-t-i-see-my-post",
+  "thedevconf-com-call4papers"
+ ],
+ "items": [
+  {
+   "id": "ch.tdc.call4papers-q29c",
+   "claim": "TDC (The Developer's Conference): palestras entram pelo Call4Papers; cada uma é ligada a uma trilha e avaliada pelo comitê técnico dela. O site abre a qualquer pessoa sugerir trilha ou submeter palestra; o call for papers ocorre a cada edição (vídeo de lançamento de 2026-01-12, nível D).",
+   "value": "autopromoção: não é anúncio, é palestra técnica avaliada por comitê; pré-requisito: submissão no Call4Papers ligada a uma trilha; público: ver ch.tdc.audience-self-declared-q29c; risco: aceite depende do comitê",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "thedevconf-com-call4papers",
+   "fonte_titulo": "#TheDevConf 2026 | Call4Papers",
+   "nivel": "A",
+   "url": "https://thedevconf.com/call4papers"
+  },
+  {
+   "id": "rd.spam-filter.karma-historico",
+   "claim": "Contas novas ou com pouco karma podem ser pegas pelo filtro de spam do Reddit; ganhar um pouco de karma comentando em outro post da mesma comunidade ajuda a passar pelo filtro (Central de Ajuda, índice de 05/10/2026).",
+   "value": "karma baixo → filtro de spam",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "support-reddithelp-com-hc-en-us-articles-360045989712-why-can-t-i-see-my-post",
+   "fonte_titulo": "Why can't I see my post? – Reddit Help (índice de 05/10/2026)",
+   "nivel": "A",
+   "url": "https://support.reddithelp.com/hc/en-us/articles/360045989712-Why-can-t-I-see-my-post"
+  },
+  {
+   "id": "rd.rank.sinais-oficiais-de-recomendacao",
+   "claim": "A Central de Ajuda do Reddit (índice de 28/10/2026) descreve a recomendação em etapas (candidatos, filtros de spam, modelos preditivos) e lista como sinais do conteúdo: upvotes e downvotes, comunidade, histórico de comentários do post, tipo, idade e flair.",
+   "value": "votos, comunidade, comentários, tipo, idade, flair",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "support-reddithelp-com-hc-en-us-articles-23511859482388-reddit-s-approach-to-con",
+   "fonte_titulo": "Reddit’s Approach to Content Recommendations – Reddit Help (índice de 28/10/2026)",
+   "nivel": "A",
+   "url": "https://support.reddithelp.com/hc/en-us/articles/23511859482388-Reddit-s-Approach-to-Content-Recommendations"
+  },
+  {
+   "id": "rd.rank.hot-na-busca-inclui-comentarios",
+   "claim": "Na busca, a Central de Ajuda (índice de 27/03/2026) define o sort Hot como o que prioriza posts que receberam upvotes, comentários etc. recentemente — mais amplo que a fórmula aberta, que não usa comentários.",
+   "value": "Hot (busca): upvotes, comentários, recência",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "support-reddithelp-com-hc-en-us-articles-19695706914196-what-filters-and-sorts-a",
+   "fonte_titulo": "What filters and sorts are available? – Reddit Help (sorts de busca; índice de 27/03/2026)",
+   "nivel": "A",
+   "url": "https://support.reddithelp.com/hc/en-us/articles/19695706914196-What-filters-and-sorts-are-available"
+  },
+  {
+   "id": "priv.exif.location-off-howto",
+   "claim": "iPhone/iPad: a localização só entra nos metadados se a Câmera tiver acesso aos Serviços de Localização (Ajustes > Privacidade e Segurança > Serviços de Localização > Câmera > Nunca); ao compartilhar, Opções > Localização desligada. Mac, app Fotos: Imagem > Localização > Ocultar Localização.",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "support-apple-com-guide-personal-safety-manage-location-metadata-in-photos-ips0d",
+   "fonte_titulo": "Manage location metadata in Photos — Personal Safety User Guide",
+   "nivel": "A",
+   "url": "https://support.apple.com/guide/personal-safety/manage-location-metadata-in-photos-ips0d7a5df82/web"
+  },
+  {
+   "id": "bp.postmortem.blameless-definition",
+   "claim": "Google SRE: um postmortem blameless foca nas causas contribuintes ‘without indicting any individual or team’. PagerDuty: foca em como o erro foi cometido, não em quem o cometeu. O Etsy é citado como pioneiro da prática.",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "sre-google-sre-book-postmortem-culture",
+   "fonte_titulo": "Google SRE - Blameless Postmortem for System Resilience (capítulo 'postmortem-culture' do SRE Book)",
+   "nivel": "A",
+   "url": "https://sre.google/sre-book/postmortem-culture"
+  },
+  {
+   "id": "tool.screen-studio",
+   "claim": "Gravador de tela só para Mac (macOS 13.1+ recomendado) que cuida de zooms, movimento, som e enquadramento; exporta até 4K a 60 fps, com todos os recursos em todos os planos. Assinatura: Yearly US$ 9/mês ('Save 69%') e outro plano US$ 29/mês; licença única não é mais vendida a novos compradores.",
+   "value": "US$ 9/mês (Yearly) ou US$ 29/mês; só macOS; até 4K a 60 fps",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "screen-studio",
+   "fonte_titulo": "Screen Studio — site oficial (produto e preços)",
+   "nivel": "A",
+   "url": "https://www.screen.studio"
+  },
+  {
+   "id": "cmp.reddit.automacao-termos",
+   "claim": "Contrato do Usuário do Reddit: é proibido usar os serviços de modo automatizado (inclusive bots) que interfira, desative, perturbe ou sobrecarregue o serviço; coleta automatizada de dados só como permitido nos termos ou no robots.txt. Não é uma proibição de toda automação.",
+   "value": "automação que interfere/sobrecarrega: proibida",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "redditinc-com-policies-user-agreement",
+   "fonte_titulo": "Reddit User Agreement (automação e coleta de dados)",
+   "nivel": "A",
+   "url": "https://www.redditinc.com/policies/user-agreement"
+  }
+ ]
+}

@@ -1,0 +1,96 @@
+{
+  "verificador": "V2-P3B21",
+  "pass": 3,
+  "batch": 21,
+  "registros": [
+    {
+      "id": "cmp.aiact.art50-2-marcacao-provedores",
+      "veredito": "confirmada",
+      "evidencia": "Providers must ensure the AI system's outputs are marked in a machine-readable format and detectable as artificially generated or manipulated",
+      "metodo": "web_fetch",
+      "url_lida": "https://eur-lex.europa.eu/eli/C/2026/6005/oj",
+      "nota": "A página do brief (digital-strategy.ec.europa.eu) confirma o art. 50 e a vigência em 02/08/2026; o detalhe da carência está nas próprias Diretrizes (OJ C/2026/6005, 12.11.2026, §153: 'transitional period to bring their systems in conformity by 2 December 2026' para sistemas do art. 50(2) colocados no mercado antes de 02/08/2026) e a tabela do §6 exige soluções 'effective, interoperable, robust and reliable'. A nota 16 confirma a referência explícita a sistemas de uso geral (GPAI)."
+    },
+    {
+      "id": "cmp.cdc.art29-b2b",
+      "veredito": "confirmada",
+      "evidencia": "Art. 2° Consumidor é toda pessoa física ou jurídica que adquire ou utiliza produto ou serviço como destinatário final.",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm",
+      "nota": "Art. 29 literal: 'equiparam-se aos consumidores todas as pessoas determináveis ou não, expostas às práticas nele previstas'. Texto compilado e atualizado (traz MPs de 2026). A parte 'nem toda relação B2B é consumo' é interpretação doutrinária, não texto legal."
+    },
+    {
+      "id": "style.burst.def-perplexity",
+      "veredito": "confirmada",
+      "evidencia": "There isn't an absolute scale for perplexity, but generally, a perplexity above 85 is more likely than not from a human source.",
+      "metodo": "web_fetch",
+      "url_lida": "https://support.gptzero.me/articles/9585228410-how-do-i-interpret-burstiness-or-perplexity",
+      "nota": "A definição ('surprised or confused... trying to guess the next word', baixa perplexidade = previsível; GPTs escolhem a palavra mais provável) está na fonte do brief, PMC10382961, que NÃO cita o limiar 85 (só referencia o GPTZero na ref. 8). O 85 e a ausência de escala absoluta estão na página de suporte do GPTZero, que ressalva que desde o outono de 2023 não usa mais perplexidade/burstiness."
+    },
+    {
+      "id": "cmp.linkedin.slop-comments-20pct-in-testing",
+      "veredito": "parcial",
+      "evidencia": "\"In testing we're already seeing a >20% reduction in views of slop comments, and they will be rolled out to everyone soon.\"",
+      "valor_correto": "cotação e '>20% em teste' confirmados; datas erradas: artigo do Social Media Today é de 14/11/2026 (15/11 em JST) e o post de Srinivasan é anterior a ele — não 17/11/2026",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.socialmediatoday.com/news/linkedin-cracks-down-on-ai-generated-comments/874707/",
+      "nota": "Cotação literal atribuída ao CPO Hari Srinivasan; o texto confirma o enquadramento de teste ('rather than eliminating... re-rank them'). A página não exibe data no texto extraído; a sindicação Yahoo traz 2026-11-14T16:00Z, um agregador japonês cita 'Social Media Today de 15/11/2026' (JST) e o post indexado de Srinivasan marca 2026-11-12 — logo o post não pode ser de 17/11."
+    },
+    {
+      "id": "th.api.rate-250",
+      "veredito": "confirmada",
+      "evidencia": "Threads 主页在连续 24 小时内仅能通过 API 发布 250 个帖子。轮播算作单个帖子。",
+      "metodo": "web_fetch",
+      "url_lida": "https://developers.facebook.com/docs/threads/overview",
+      "nota": "Página servida em chinês ('更新时间: 2025年12月22日'): 'um perfil do Threads só pode publicar 250 posts via API em 24 h contínuas; carrossel conta como um post'. O exemplo de resposta traz quota_total: 250 e quota_duration: 86400. Tentei ?locale=en_US e a página continuou em chinês."
+    },
+    {
+      "id": "img.openrouter.cost-spread-20-models-q32a",
+      "veredito": "confirmada",
+      "evidencia": "One image at default settings billed between $0.006 and $0.134 across the 20 models in our comparison, a 22x spread",
+      "metodo": "web_fetch",
+      "url_lida": "https://openrouter.ai/blog/tutorials/image-generation-models",
+      "nota": "Trecho seguinte, literal: 'and on OpenAI models the quality setting alone moved the same image from $0.006 to $0.211'. Também literais: 'No image model carries the :free suffix' e 'Low-cost models start around a cent per image'."
+    },
+    {
+      "id": "style.burst.news-study-6llms",
+      "veredito": "confirmada",
+      "evidencia": "the models exhibit a higher frequency of sentence generation within the 10 to 30 token range compared to humans, whereas humans tend to produce longer sentences with greater frequency",
+      "metodo": "web_fetch",
+      "url_lida": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11422446",
+      "nota": "Artif Intell Rev 57(10):265 (2024), 6 LLMs (Mistral 7B, Falcon 7B, LLaMa 7B/13B/30B/65B), notícias do NYT em inglês. Resumo: 'Human texts exhibit more scattered sentence length distributions'. 'While human-generated sentences, on average, surpass the length of those generated by LLMs'. Apêndice A: t-test das médias (comprimento de frase, arco e TTR); Tabela 10 dá p<0,001 humano vs cada LLM."
+    },
+    {
+      "id": "cmp.linkedin.pcp-engajamento-artificial",
+      "veredito": "confirmada",
+      "evidencia": "Don't do things to artificially increase engagement with your content. Respond authentically to others' content and don't agree with others ahead of time to like or re-share each other's content.",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.linkedin.com/legal/professional-community-policies",
+      "nota": "Trecho contíguo da seção 'Be professional'; na página os apóstrofos são tipográficos."
+    },
+    {
+      "id": "cmp.linkedin.pcp-spam-promocional",
+      "veredito": "confirmada",
+      "evidencia": "We don't allow untargeted, irrelevant, obviously unwanted, unauthorized, inappropriate commercial or promotional, or gratuitously repetitive messages or similar content.",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.linkedin.com/legal/professional-community-policies",
+      "nota": "A frase é precedida, no mesmo parágrafo de 'Be professional', por 'Do not spam members or the platform.'"
+    },
+    {
+      "id": "cmp.linkedin.pcp-sorteios",
+      "veredito": "confirmada",
+      "evidencia": "You may not use LinkedIn to hold lotteries, contests, sweepstakes, or giveaways.",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.linkedin.com/legal/professional-community-policies",
+      "nota": "Frase contígua na seção 'Be safe', no parágrafo sobre bens e serviços restritos."
+    },
+    {
+      "id": "cmp.linkedin.pcp-midia-sintetica",
+      "veredito": "confirmada",
+      "evidencia": "Do not share synthetic or manipulated media that depicts a person saying something they did not say or doing something they did not do without clearly disclosing the fake or altered nature",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.linkedin.com/legal/professional-community-policies",
+      "nota": "Trecho contíguo de 'Be Trustworthy'; a frase termina em '...of the material.' na página."
+    }
+  ]
+}

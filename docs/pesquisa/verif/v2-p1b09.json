@@ -1,0 +1,111 @@
+{
+ "verificador": "V2-P1B09",
+ "pass": 1,
+ "batch": 9,
+ "registros": [
+  {
+   "id": "x.hashtags.spam-threshold",
+   "veredito": "confirmada",
+   "evidencia": "Recomendamos usar no máximo 2 hashtags por post como prática recomendada, mas você pode usar quantas hashtags quiser em um post.",
+   "metodo": "web_fetch",
+   "url_lida": "https://help.x.com/pt/using-x/how-to-use-hashtags ; https://help.x.com/en/rules-and-policies/authenticity",
+   "nota": "A página EN devolveu 404/403 ao fetch; li a versão oficial em português do mesmo artigo. Bullet da Autenticidade: \"using trending or popular hashtags with an intent to subvert or manipulate a conversation or to drive traffic or attention to accounts, websites, products, services, or initiatives\". A página viva da Autenticidade está marcada \"April 2025\" (a data 21/nov/2024 deve corresponder ao snapshot usado na pesquisa), e o bullet de hashtags permanece no texto."
+  },
+  {
+   "id": "cmp.x.rules-manipulacao-spam",
+   "veredito": "confirmada",
+   "evidencia": "You may not use >x<’s services in a manner intended to artificially amplify or suppress information or engage in behavior that manipulates or disrupts people’s experience on >x<.",
+   "metodo": "web_fetch",
+   "url_lida": "https://help.x.com/en/rules-and-policies/x-rules",
+   "nota": "O Help Center serve o nome da plataforma como o marcador \">x<\" no HTML; descontado isso, a citação é literal e está sob \"Platform Manipulation and Spam\"."
+  },
+  {
+   "id": "cmp.x.rules-midia-sintetica",
+   "veredito": "confirmada",
+   "evidencia": "You may not deceptively share synthetic or manipulated media that are likely to cause harm. In addition, we may label posts containing synthetic and manipulated media...",
+   "metodo": "web_fetch",
+   "url_lida": "https://help.x.com/en/rules-and-policies/x-rules",
+   "nota": "Trecho literal sob \"Synthetic and Manipulated Media\"; a segunda frase completa termina \"...to help people understand their authenticity and to provide additional context.\" O mesmo marcador \">x<\" aparece no restante da página."
+  },
+  {
+   "id": "x.premium.plans-and-price",
+   "veredito": "confirmada",
+   "evidencia": "Basic: Starts at $3/month or $32/year on web (or your local pricing and any applicable tax) || Plus, Premium, Super, and Ultra plans on The X Subscription",
+   "metodo": "web_fetch",
+   "url_lida": "https://help.x.com/en/using-x/x-premium-faq ; https://help.x.com/en/using-x/how-to-post ; https://help.x.com/en/using-x/x-premium",
+   "nota": "Os três tiers e o preço localizado foram lidos no snippet da \"About X Premium\" (a URL devolveu 404/403 no fetch direto; as versões ko/de da mesma página trazem \"$3/month or $32/year\" / \"ab 3 $/Monat oder 32 $/Jahr\") e o valor literal também está no X Premium FAQ. O how-to-post traz literalmente \"the Plus, Premium, Super, and Ultra plans on The X Subscription\". O FAQ mapeia parcialmente os tiers legados aos planos da X Subscription (ex.: \"Legacy X Premium and X Subscription Plus\"), mas isso não está nas duas páginas citadas."
+  },
+  {
+   "id": "x.hashtags.still-searchable",
+   "veredito": "confirmada",
+   "evidencia": "Se você postar com uma hashtag em uma conta pública, qualquer pessoa que fizer uma busca por essa hashtag poderá encontrar seu post.",
+   "metodo": "web_fetch",
+   "url_lida": "https://help.x.com/pt/using-x/how-to-use-hashtags",
+   "nota": "Página EN bloqueada (404/403); a versão oficial pt do mesmo artigo confirma a busca por hashtag em conta pública e descreve hashtags como função criada no X (\"Hashtags podem ser incluídas em qualquer parte de um post\"). A frase sobre Threads/Bluesky fora do escopo de Q4 é delimitação de escopo, não fato de plataforma verificável."
+  },
+  {
+   "id": "alt.pratica.sem-imagem-de",
+   "veredito": "confirmada",
+   "evidencia": "Don't write \"Photo of\" or \"Image of.\" Assistive technology will know it's an image and communicate that to users. Do mention if something is a screenshot.",
+   "metodo": "web_fetch",
+   "url_lida": "https://help.x.com/en/using-x/write-image-descriptions ; https://webaim.org/techniques/alttext/",
+   "nota": "WebAIM: \"not include phrases like 'image of ...' or 'graphic of ...', etc. This would be redundant since screen readers already announce 'graphic'... If the fact that an image is a photograph or illustration, etc. is important content, it may be useful to include this in alternative text.\" Bate com a paráfrase do claim."
+  },
+  {
+   "id": "alt.threads.transcricao",
+   "veredito": "confirmada",
+   "evidencia": "The text alternative for this image is the same as the slogan presented in the image: “Your access to the city”.",
+   "metodo": "web_fetch",
+   "url_lida": "https://www.w3.org/WAI/tutorials/images/textual/ ; https://help.x.com/en/using-x/write-image-descriptions",
+   "nota": "O tutorial W3C \"Images of Text\" demonstra a regra com o exemplo (mesmas palavras da imagem); o X pede \"Do mention if something is a screenshot\". A parte sobre Threads ser não verificada em Q28 é uma lacuna declarada, não uma afirmação factual."
+  },
+  {
+   "id": "alt.pratica.nao-repetir-post",
+   "veredito": "confirmada",
+   "evidencia": "Don't repeat information that you write in your post in the image description. || Some alt text is the post copied again. 5.0% of descriptions were exactly the post's text.",
+   "metodo": "web_fetch",
+   "url_lida": "https://help.x.com/en/using-x/write-image-descriptions ; https://useagentsky.com/blog/how-to-add-alt-text-on-bluesky",
+   "nota": "A estatística é da amostra da Agent Sky (14:31–15:01 UTC de 26/out/2026, 14.965 posts com imagem, 4.716 descrições): \"5.0% of descriptions were exactly the post's text. That tells a screen reader user nothing new.\" A orientação do X está na recomendação 8."
+  },
+  {
+   "id": "alt.x.sucinto",
+   "veredito": "confirmada",
+   "evidencia": "Previously, some assistive technology (such as screen readers) stopped reading at 200-250 characters. While this is no longer the case, it’s still important to be succinct in your description.",
+   "metodo": "web_fetch",
+   "url_lida": "https://help.x.com/en/using-x/write-image-descriptions",
+   "nota": "Recomendação 2 da página, que também fixa o limite de 1.000 caracteres do alt no X. O claim diz \"leitores de tela antigos\"; a fonte diz \"some assistive technology (such as screen readers)\"."
+  },
+  {
+   "id": "x.reach.official-reply-priority",
+   "veredito": "confirmada",
+   "evidencia": "Basic: ... reply prioritization ... Premium: ... larger reply prioritization ... Premium+: ... largest reply prioritization",
+   "metodo": "busca",
+   "url_lida": "https://help.x.com/en/using-x/x-premium",
+   "nota": "A URL devolveu 404/403 no fetch direto e no urllib; o trecho veio do snippet indexado da própria página \"About X Premium\" (resultado de busca). O FAQ confirma os três tiers e não publica multiplicadores de alcance; \"a única declaração oficial achada\" é delimitação da pesquisa, não fato exaustivo verificável."
+  },
+  {
+   "id": "hn.ai-comments-banned",
+   "veredito": "confirmada",
+   "evidencia": "Don't post generated text or AI-edited text. HN is for conversation between humans. || Please don't put generated text in HN posts.",
+   "metodo": "web_fetch",
+   "url_lida": "https://news.ycombinator.com/newsguidelines.html",
+   "nota": "Ambas as frases são literais: a primeira em \"In Comments\", a segunda em \"In Submissions\" (seguida de \"Write your text yourself—HN is for sharing between humans.\")."
+  },
+  {
+   "id": "hn.title.site-and-media",
+   "veredito": "confirmada",
+   "evidencia": "If the title includes the name of the site, please take it out || If you submit a video or pdf, please warn us by appending [video] or [pdf] to the title || Please submit the original source.",
+   "metodo": "web_fetch",
+   "url_lida": "https://news.ycombinator.com/newsguidelines.html",
+   "nota": "As três regras estão em \"In Submissions\"; a primeira continua \"...because the site name will be displayed after the link.\""
+  },
+  {
+   "id": "alt.linkedin.botao-alt",
+   "veredito": "confirmada",
+   "evidencia": "The alternate text of this thumbnail. Used for screen reader accessibility. Maximum length is 4,086 characters, recommended length is less than 120 characters.",
+   "metodo": "web_fetch",
+   "url_lida": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/images-api?view=li-lms-2026-10 ; https://www.linkedin.com/help/linkedin/answer/a519856",
+   "nota": "A API (versão li-lms-2026-10) traz o campo altText com máx. 4.086 e recomendação <120. A página de ajuda do LinkedIn foi servida em chinês (tradução automática): confirma adicionar a descrição abaixo de cada imagem no desktop e no mobile, \"para membros que usam leitores de tela\", sem documentar limite do campo no app."
+  }
+ ]
+}

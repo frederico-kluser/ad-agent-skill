@@ -1,0 +1,213 @@
+{
+ "pass": 3,
+ "batch": 14,
+ "total": 18,
+ "sources": [
+  "aclanthology-org-2023-emnlp-main-136-pdf",
+  "aclanthology-org-2026-lrec-1-484-pdf",
+  "authoredup-com-blog-linkedin-character-limit",
+  "cookbook-openai-com-examples-multimodal-image-gen-models-prompting-guide",
+  "github-com-blader-humanizer-blob-main-readme-md",
+  "media-sproutsocial-com-uploads-2026-03-sprout-social-q1-2026-pulse-survey-analys"
+ ],
+ "items": [
+  {
+   "id": "ai.sprout.unlabeled-ai-top-gripe",
+   "claim": "Sprout Pulse Q1 2026: 'postar conteúdo gerado por IA sem rótulos' foi a coisa nº 1 que os consumidores queriam que as marcas parassem de fazer em 2026 (28%). 56% veem AI slop com frequência (often/very often) e 83% ao menos às vezes.",
+   "value": "28% querem que marcas parem de postar IA sem rótulo",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "media-sproutsocial-com-uploads-2026-03-sprout-social-q1-2026-pulse-survey-analys",
+   "fonte_titulo": "Sprout Social Q1 2026 Pulse Survey Analysis",
+   "nivel": "B",
+   "url": "https://media.sproutsocial.com/uploads/2026/03/Sprout-Social-Q1-2026-Pulse-Survey-Analysis.pdf"
+  },
+  {
+   "id": "ai.sprout.unfollow-ai-slop",
+   "claim": "Sprout Pulse Q1 2026: 50% da Geração Z e 44% dos millennials já deixaram de seguir, silenciaram ou bloquearam marca ou criador porque o conteúdo parecia 'AI slop' (baixo esforço ou repetitivo).",
+   "value": "50% Geração Z; 44% millennials",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "media-sproutsocial-com-uploads-2026-03-sprout-social-q1-2026-pulse-survey-analys",
+   "fonte_titulo": "Sprout Social Q1 2026 Pulse Survey Analysis",
+   "nivel": "B",
+   "url": "https://media.sproutsocial.com/uploads/2026/03/Sprout-Social-Q1-2026-Pulse-Survey-Analysis.pdf"
+  },
+  {
+   "id": "ai.humanizer.label-not-in-readme",
+   "claim": "A hierarquia se confirma no README (os 5 primeiros dos 26 padrões são os 'most common signs' e são editados 'on one sighting'), mas 'armadilhas retóricas de morte instantânea' e 'vícios primários' são termos do manual: o README não os usa.",
+   "value": "",
+   "tipo": "codigo-aberto",
+   "confianca": "alta",
+   "fonte": "github-com-blader-humanizer-blob-main-readme-md",
+   "fonte_titulo": "humanizer/README.md at main · blader/humanizer",
+   "nivel": "A",
+   "url": "https://github.com/blader/humanizer/blob/main/README.md"
+  },
+  {
+   "id": "ai.humanizer.not-for-detectors",
+   "claim": "O README declara que o Humanizer 'edits for human readers. It does not try to get past AI detectors, and detectors still flag most of its output'. A Wikipédia EN diz que detectores têm taxas de erro não triviais e cita um estudo de 2025 em que humanos não distinguiram texto de LLM melhor que o acaso.",
+   "value": "não tenta passar por detectores",
+   "tipo": "codigo-aberto",
+   "confianca": "alta",
+   "fonte": "github-com-blader-humanizer-blob-main-readme-md",
+   "fonte_titulo": "humanizer/README.md at main · blader/humanizer",
+   "nivel": "A",
+   "url": "https://github.com/blader/humanizer/blob/main/README.md"
+  },
+  {
+   "id": "ai.pattern.not-x-but-y.pt-adaptation",
+   "claim": "O padrão está no README #1 ('It's not just a feature, it's a shift.'), mas 'Não é apenas uma biblioteca, é uma mudança de paradigma' é adaptação do manual, sem ocorrência literal na fonte. Equivalentes PT na Wikipédia PT: 'não apenas... mas...', 'não é só..., é...', 'não é..., é...', 'nem..., nem..., apenas...'.",
+   "value": "não apenas... mas... | não é só..., é... | não é..., é... | nem..., nem..., apenas...",
+   "tipo": "codigo-aberto",
+   "confianca": "moderada",
+   "fonte": "github-com-blader-humanizer-blob-main-readme-md",
+   "fonte_titulo": "humanizer/README.md at main · blader/humanizer",
+   "nivel": "A",
+   "url": "https://github.com/blader/humanizer/blob/main/README.md"
+  },
+  {
+   "id": "ai.humanizer.catalog-names",
+   "claim": "Catálogo do README (#1 a #26), do mais forte ao mais fraco: #1 Not X but Y, #2 fechos de uma linha e fragmentos, #3 ditados que soam profundos, #4 abertura encenada, #5 argumentar contra ninguém; #8, #9, #10, #11 e #21 são 'weak alone'. Lista completa em value.",
+   "value": "1 Not X but Y; 2 fechos de uma linha e fragmentos dramáticos; 3 ditados que soam profundos; 4 abertura encenada antes do ponto; 5 argumentar contra ninguém; 6 tríades forçadas; 7 aberturas de frase repetidas; 8 travessões como conector universal (weak alone); 9 qualificadores empilhados (weak alone); 10 pares hifenizados em todo lugar (weak alone); 11 voz passiva e sujeito ausente (weak alone); 12 palavras de IA superusadas; 13 significância inflada; 14 conexão ou associação vaga; 15 frases em -ing rasas; 16 linguagem de vendas; 17 autoridade emprestada; 18 evitar is/are/has; 19 negrito como decoração; 20 títulos decorativos; 21 aspas curvas (weak alone); 22 resíduo de chatbot; 23 avisos de limite de conhecimento e palpites; 24 título repetido na primeira frase; 25 escrever sobre o documento em vez do assunto; 26 reexplicar o que o leitor já sabe",
+   "tipo": "codigo-aberto",
+   "confianca": "alta",
+   "fonte": "github-com-blader-humanizer-blob-main-readme-md",
+   "fonte_titulo": "humanizer/README.md at main · blader/humanizer",
+   "nivel": "A",
+   "url": "https://github.com/blader/humanizer/blob/main/README.md"
+  },
+  {
+   "id": "ai.pattern.staged-openers.aqui-vai-a-verdade",
+   "claim": "O README exemplifica a abertura encenada com 'Here's the thing.' (≈ 'O ponto é este.'), 'Honestly?' e 'The hard part is...'; 'Here's the truth' ('Aqui vai a verdade:') não aparece na fonte lida: tratar 'Aqui vai a verdade:' como adaptação do manual.",
+   "value": "Here's the thing.",
+   "tipo": "codigo-aberto",
+   "confianca": "moderada",
+   "fonte": "github-com-blader-humanizer-blob-main-readme-md",
+   "fonte_titulo": "humanizer/README.md at main · blader/humanizer",
+   "nivel": "A",
+   "url": "https://github.com/blader/humanizer/blob/main/README.md"
+  },
+  {
+   "id": "ai.humanizer.catalog-26-top5-on-sight",
+   "claim": "O README do blader/humanizer (branch main, lido em 2026-12-03) cataloga 26 padrões numerados do mais forte e comum ao mais fraco e reescreve qualquer um dos 5 primeiros 'on one sighting' (à primeira ocorrência); eles são os 'most common signs' de escrita de IA.",
+   "value": "26 padrões; 5 primeiros à primeira ocorrência",
+   "tipo": "codigo-aberto",
+   "confianca": "alta",
+   "fonte": "github-com-blader-humanizer-blob-main-readme-md",
+   "fonte_titulo": "humanizer/README.md at main · blader/humanizer",
+   "nivel": "A",
+   "url": "https://github.com/blader/humanizer/blob/main/README.md"
+  },
+  {
+   "id": "ai.pattern.dramatic-closers.sem-atalhos",
+   "claim": "O README cita 'No prior. No nostalgia.' como fragmento dramático; 'Sem nostalgia' corresponde a 'No nostalgia', mas 'Sem atalhos' ('No shortcuts') não aparece na fonte lida: tratar 'Sem atalhos. Sem nostalgia.' como adaptação parcial do manual.",
+   "value": "No prior. No nostalgia.",
+   "tipo": "codigo-aberto",
+   "confianca": "moderada",
+   "fonte": "github-com-blader-humanizer-blob-main-readme-md",
+   "fonte_titulo": "humanizer/README.md at main · blader/humanizer",
+   "nivel": "A",
+   "url": "https://github.com/blader/humanizer/blob/main/README.md"
+  },
+  {
+   "id": "li.length.authoredup-27pct-best-band",
+   "claim": "O '+27%' (1.301–2.500 vs <400) é a MEDIANA da taxa de engajamento por post na melhor faixa: 2,67% (2.001–2.500) vs 2,10% (≈+0,5 p.p.). 1.301–2.000 dá 2,61% (≈+24%) e 2.501–3.000 dá 2,62% (≈+25%). Perfis pessoais, set/2025–fev/2026; observacional.",
+   "value": "+27% (2,67% vs 2,10%)",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "authoredup-com-blog-linkedin-character-limit",
+   "fonte_titulo": "LinkedIn Character Limits 2026: All Limits + Best Post Length Data (resultado datado 02/04/2026; 'atualizada em jul/2026' segundo F8)",
+   "nivel": "B",
+   "url": "https://authoredup.com/blog/linkedin-character-limit"
+  },
+  {
+   "id": "li.length.authoredup-bands-table",
+   "claim": "AuthoredUp, mediana por faixa (engajamento; impressões): 1–400: 2,10%; 575 · 401–700: 2,24%; 825 · 701–1.000: 2,31%; 964 · 1.001–1.300: 2,44%; 1.046 · 1.301–2.000: 2,61%; 1.106 · 2.001–2.500: 2,67%; 1.174 · 2.501–3.000: 2,62%; 1.400.",
+   "value": "575→1.400 impressões; 2,10%→2,67% engajamento",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "authoredup-com-blog-linkedin-character-limit",
+   "fonte_titulo": "LinkedIn Character Limits 2026: All Limits + Best Post Length Data (resultado datado 02/04/2026; 'atualizada em jul/2026' segundo F8)",
+   "nivel": "B",
+   "url": "https://authoredup.com/blog/linkedin-character-limit"
+  },
+  {
+   "id": "li.length.authoredup-avoid-short-and-max",
+   "claim": "AuthoredUp: posts <400 caracteres são o pior grupo (2,10% de engajamento mediano, 575 impressões, 1 comentário); encostar nos 3.000 não ajuda: 2,62% em 2.501–3.000 vs 2,67% em 2.001–2.500, embora a mediana de impressões seja a maior (1.400); só 4,3% dos posts ficam nessa faixa.",
+   "value": "<400: 2,10%; 2.501–3.000: 2,62%",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "authoredup-com-blog-linkedin-character-limit",
+   "fonte_titulo": "LinkedIn Character Limits 2026: All Limits + Best Post Length Data (resultado datado 02/04/2026; 'atualizada em jul/2026' segundo F8)",
+   "nivel": "B",
+   "url": "https://authoredup.com/blog/linkedin-character-limit"
+  },
+  {
+   "id": "li.length.authoredup-372k-study",
+   "claim": "A AuthoredUp analisou 372.126 posts de perfis pessoais (set/2025 a fev/2026, só posts com ≥1 impressão) e mediu a taxa de engajamento por faixa de caracteres. Estudo observacional de fornecedor, sem controle de criador nem de formato.",
+   "value": 372126,
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "authoredup-com-blog-linkedin-character-limit",
+   "fonte_titulo": "LinkedIn Character Limits 2026: All Limits + Best Post Length Data (resultado datado 02/04/2026; 'atualizada em jul/2026' segundo F8)",
+   "nivel": "B",
+   "url": "https://authoredup.com/blog/linkedin-character-limit"
+  },
+  {
+   "id": "ai.maxplanck.humanos-imitam-llm",
+   "claim": "Yakura et al. dão a primeira evidência empírica de que humanos imitam LLMs na fala. No v4 o efeito é unidirecional (palavras preferidas pelo ChatGPT aceleram; as desfavorecidas não declinam) e não monótono (reverte p.ex. para 'delve'). Logo, o léxico sozinho não prova autoria por IA.",
+   "value": "",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "aclanthology-org-2026-lrec-1-484-pdf",
+   "fonte_titulo": "Fully Automated Identification of Lexical Alignment and Preference-Stage Shifts in Large Language Models",
+   "nivel": "A",
+   "url": "https://aclanthology.org/2026.lrec-1.484.pdf"
+  },
+  {
+   "id": "img.prompt.negatives-diverge",
+   "claim": "As orientações divergem: o guia Google/Gemini pede enquadramento positivo ('empty street' em vez de 'no cars'); a BFL diz que o FLUX.2 não tem prompt negativo; o cookbook da OpenAI manda declarar exclusões (texto, logos ou marcas d'água indesejados) e usar 'no extra text'.",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "cookbook-openai-com-examples-multimodal-image-gen-models-prompting-guide",
+   "fonte_titulo": "Guia de prompting dos modelos de imagem da OpenAI (título pelo URL)",
+   "nivel": "A",
+   "url": "https://cookbook.openai.com/examples/multimodal/image-gen-models-prompting-guide"
+  },
+  {
+   "id": "img.prompt.openai-exact-text",
+   "claim": "Cookbook da OpenAI: pôr as palavras entre aspas com posição e tipografia; soletrar palavras incomuns ou marcas letra a letra se preciso; pedir 'sem texto extra' e conferir ortografia e legibilidade. Para texto pequeno, denso ou com várias fontes, comparar qualidade média e alta; dizer quantas vezes o texto aparece.",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "cookbook-openai-com-examples-multimodal-image-gen-models-prompting-guide",
+   "fonte_titulo": "Guia de prompting dos modelos de imagem da OpenAI (título pelo URL)",
+   "nivel": "A",
+   "url": "https://cookbook.openai.com/examples/multimodal/image-gen-models-prompting-guide"
+  },
+  {
+   "id": "img.check.diagram-labels-facts",
+   "claim": "Cookbook da OpenAI: nomear o processo, o público e a informação que a imagem deve comunicar; para diagramas e infográficos, verificar rótulos e relações factuais além da aparência do resultado gerado.",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "cookbook-openai-com-examples-multimodal-image-gen-models-prompting-guide",
+   "fonte_titulo": "Guia de prompting dos modelos de imagem da OpenAI (título pelo URL)",
+   "nivel": "A",
+   "url": "https://cookbook.openai.com/examples/multimodal/image-gen-models-prompting-guide"
+  },
+  {
+   "id": "style.burst.larger-llms-closer-to-humans",
+   "claim": "Em vários LLMs testados (ex.: OPT, XLNet), a diferença de burstiness lexical entre IA e humano diminui com o tamanho e a complexidade do modelo: LLMs maiores e mais complexos deram scores de burstiness semelhantes aos de humanos (EMNLP 2023).",
+   "value": "",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "aclanthology-org-2023-emnlp-main-136-pdf",
+   "fonte_titulo": "Counter Turing Test (CT2): AI-Generated Text Detection is Not as ... (título truncado na busca)",
+   "nivel": "A",
+   "url": "https://aclanthology.org/2023.emnlp-main.136.pdf"
+  }
+ ]
+}

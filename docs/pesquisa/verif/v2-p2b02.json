@@ -1,0 +1,81 @@
+{
+  "verificador": "V2-P2B02",
+  "pass": 2,
+  "batch": 2,
+  "registros": [
+    {
+      "id": "fmt.linkedin-native-bold-button-test",
+      "veredito": "confirmada",
+      "evidencia": "On October 29, 2026, pettauer.net reported that a LinkedIn post by Thoman Gaiswinkler showed a \"B\" button in the post composer.",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.linkedscore.app/blog/how-to-bold-text-on-linkedin",
+      "nota": "Confirma o iOS em 25/11/2026 (Radu Oncescu), so negrito (sem italico/sublinhado), sem anuncio, data de liberacao 'unconfirmed' e 'Help article ... lists no bold control' com 'Last checked: November 30, 2026'. Os sightings do botao sao so no compositor de posts; a propria pagina lembra que artigos e edicoes de newsletter ja tem negrito documentado, o que nao contradiz o teste do botao."
+    },
+    {
+      "id": "x.rank.diversity-scorer-atenua",
+      "veredito": "confirmada",
+      "evidencia": "Prevents a single author from dominating the feed: multiplier(position) = (1 - floor) × decay^position + floor",
+      "metodo": "web_fetch",
+      "url_lida": "https://github.com/richeshgupta/x-algorithm-docs/blob/main/07-scoring-and-ranking.md",
+      "nota": "A doc descreve a atenuacao por posicao do autor (rank por score entre os posts do mesmo autor) e diz que o resultado vai para candidate.score. O quantificador 'quatro analises' nao e contavel na pagina, mas o dossie do projeto lista quatro leituras de terceiros que tratam do scorer (S35, S42, S115, S116); nenhuma contradiz a atenuacao."
+    },
+    {
+      "id": "x.rank.diversity-formula",
+      "veredito": "confirmada",
+      "evidencia": "private val Decay = 0.5; private val Floor = 0.25; override def discount(position: Int): Double = (1 - Floor) * Math.pow(Decay, position) + Floor",
+      "metodo": "web_fetch",
+      "url_lida": "https://github.com/twitter/the-algorithm/blob/main/home-mixer/server/src/main/scala/com/twitter/home_mixer/product/scored_tweets/scorer/DiversityDiscountProvider.scala",
+      "nota": "O codigo oficial confirma decay 0,5 e floor 0,25; a aritmetica da 1,0; 0,625; 0,4375; 0,34375; ... piso 0,25. A doc de terceiros citada no brief traz a mesma formula, mas usa floor 0,1 no exemplo (2º post x0,55); o valor do codigo e 0,25. O rotulo 'valores de ago/2026' nao data a pagina do codigo (repo de 2023)."
+    },
+    {
+      "id": "alt.bluesky.limite-historico",
+      "veredito": "confirmada",
+      "evidencia": "The alt text limit was increased to 2000 characters so that all of the text in text-heavy screenshots can be included.",
+      "metodo": "web_fetch",
+      "url_lida": "https://api.github.com/repos/bluesky-social/social-app/issues/7454/comments",
+      "nota": "O comentario de surfdude29 (CONTRIBUTOR) e de 17/01/2025 e confirma a elevacao para 2.000 e a razao (capturas com muito texto). O limite anterior de 1.000 aparece no commit 'Increase alt text limit to 1000 (#521)' e num relato de 6/2024 com 1.000; logo ago/2024 estava em 1.000. O blog getskyscraper confirma 2.000 por imagem (out/2026) e 300 no post."
+    },
+    {
+      "id": "lex.pt.ademais-outrossim-formal-br",
+      "veredito": "parcial",
+      "evidencia": "Ademais é sinônimo de: demais, além de",
+      "valor_correto": "Uso formal de 'outrossim' e 'ademais' esta atestado no Dicio com exemplos de Folha de S.Paulo e Migalhas, mas o Dicio NAO os registra como sinonimos entre si: a pagina de 'ademais' lista apenas 'demais, além de' e a de 'outrossim' nao traz secao de sinonimos. A entrada do Wikcionario lida nao cita O Estado de S. Paulo (31/08/2008). 'Textos formais diferem pouco entre PT-BR e PT-PT' nao tem fonte nas paginas lidas.",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.dicio.com.br/ademais",
+      "nota": "Tambem lidas: https://www.dicio.com.br/outrossim e https://pt.wiktionary.org/wiki/outrossim. Nenhuma das tres lista as palavras como 'marca de IA' (ausencia, nao prova)."
+    },
+    {
+      "id": "x.hashtags.musk-stop-2024-12",
+      "veredito": "confirmada",
+      "evidencia": "Please stop using hashtags. The system doesn’t need them anymore and they look ugly.",
+      "metodo": "web_fetch",
+      "url_lida": "https://thenationaldesk.com/news/from-the-desk/they-look-ugly-elon-musk-asks-x-users-to-stop-using-hashtags-social-media-platform-billionaire-tesla-donald-trump-electric-car-manufacturer-tesla-spacex-technology-company-brain-link-company-neuralink-xai-tunneling-operator-boring-co",
+      "nota": "A pagina transcreve a frase literal e diz que o pedido foi feito 'on Tuesday'. A data 17/12/2024 (terca-feira) aparece no embed do tweet citado por watch.impress (https://www.watch.impress.co.jp/docs/news/1648783.html: 'Elon Musk (@elonmusk) December 17, 2024') e em varias reproducoes datadas de 17/12/2024. A fonte do brief (BusinessToday) so diz 'December 2024'."
+    },
+    {
+      "id": "x.hashtags.ads-ban-2025-06",
+      "veredito": "confirmada",
+      "evidencia": "The restriction subsequently became part of X's advertising quality guidelines, although hashtags remain available in regular posts.",
+      "metodo": "web_fetch",
+      "url_lida": "https://bestmediainfo.com/mediainfo/mediainfo-digital/elon-musk-says-x-will-bar-advertisers-from-ugly-misleading-ads-12688366",
+      "nota": "Confirma o ban em anuncios, o 'aesthetic nightmare', a entrada nas diretrizes de qualidade e as hashtags livres em posts organicos. O dia 27/06/2025 vem da reportagem de 26/06/2025 do BusinessToday ('Starting tomorrow ... banned from ads'); a BestMediaInfo nao repete a data exata."
+    },
+    {
+      "id": "alt.bluesky.adocao.agentsky",
+      "veredito": "confirmada",
+      "evidencia": "Image posts with no alt text at all | 74.3% (11,117); Image posts with alt text on every image | 25.6% (3,831 of 14,965); alt text on some images | 0.1% (17)",
+      "metodo": "web_fetch",
+      "url_lida": "https://useagentsky.com/blog/how-to-add-alt-text-on-bluesky",
+      "nota": "A pagina detalha a metodologia: replay do Jetstream em 26/10/2026, 14:31-15:01 UTC (30 min), 91.451 posts novos, 14.965 com imagem. Os tres percentuais e as tres contagens conferem exatamente."
+    },
+    {
+      "id": "fmt.socialinsider.linkedin-q2-2026",
+      "veredito": "parcial",
+      "evidencia": "Multi-image posts maintained a high engagement rate in Q2 2026, climbing to 6.90% from 6.80% in the previous quarter.",
+      "valor_correto": "Percentuais de engajamento do T2/2026 confirmados na versao arquivada (10/08/2026): multi-imagem 6,90% (T1 6,80%), documento nativo 6,60% (T1 6,90%) e texto puro 3,95%. A tabela de curtidas citada e anual (dados de 2025, nao do T2/2026): 10-50K = multi-imagem 65 vs documento nativo 30. 'Mais curtidas em todas as faixas' vale contra documento nativo, mas nao contra todos os formatos: em 100K-1M a imagem unica tem 185 vs 180 do multi-imagem (e em 10-50K ha empate 65x65 com imagem).",
+      "metodo": "web_fetch",
+      "url_lida": "https://web.archive.org/web/20260810091842/https://www.socialinsider.io/social-media-benchmarks/linkedin",
+      "nota": "A pagina ao vivo ja foi atualizada para o T3/2026 (multi-imagem 6,40%, texto 3,50%), por isso os numeros do T2 so aparecem no snapshot de 10/08/2026 e em https://www.xavierdegraux.be/pages-linkedin-taux-engagement-t2-2026-socialinsider/ (6,90/6,80; 6,60/6,90; 3,95). A tabela de curtidas esta em https://www.technmarketing.fr/chiffres-linkedin-2026/ (10-50K: doc 30, multi 65) e e de 2025."
+    }
+  ]
+}

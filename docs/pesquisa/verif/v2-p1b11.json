@@ -1,0 +1,145 @@
+{
+ "verificador": "V2-P1B11",
+ "pass": 1,
+ "batch": 11,
+ "registros": [
+  {
+   "id": "li.compliance.pods-automacao-12mar2026-q01a",
+   "veredito": "confirmada",
+   "evidencia": "working to make engagement pods ineffective and curb comment automation, including the use of third party software or browser extensions, which are not allowed on LinkedIn",
+   "metodo": "urllib",
+   "url_lida": "https://www.linkedin.com/pulse/updates-linkedin-feed-focusing-authentic-relevant-tim-jurka-umwnc",
+   "nota": "Artigo de Tim Jurka 'Published Mar 12, 2026'; trecho literal da seção 'Taking Action on Automated Conversations and Comments'."
+  },
+  {
+   "id": "li.slop.penalizacao-so-linkedin-q01a",
+   "veredito": "confirmada",
+   "evidencia": "reduce repetitive, click-driven posts and filter out engagement bait, so your Feed feels more relevant to your interests, and not a popularity contest",
+   "metodo": "urllib",
+   "url_lida": "https://www.linkedin.com/pulse/updates-linkedin-feed-focusing-authentic-relevant-tim-jurka-umwnc",
+   "nota": "Data e frases literais confirmadas. A menção a classificadores é da Pressroom de 15/09/2026 ('We've built backend content classifiers'), não do artigo de 12/03; atribuí-la à 'imprensa' é impreciso, mas a substância procede."
+  },
+  {
+   "id": "ch.lobsters.ranking-user-activity",
+   "veredito": "confirmada",
+   "evidencia": "All story and comment ranking on this site comes from user activity. All users have equal votes, with no special priorities or penalties for specific users or domains.",
+   "metodo": "urllib",
+   "url_lida": "https://lobste.rs/about",
+   "nota": "Na sequência da seção 'Ranking': 'Moderators have no ability to raise or lower the rankings of stories or comments (besides voting like any user)' e 'Per-tag hotness modifiers affect all stories with those tags; these modifiers (and changes to them) are public'."
+  },
+  {
+   "id": "ch.lobsters.invite-accountability",
+   "veredito": "confirmada",
+   "evidencia": "There's no limit on how many invitations a user can send (though we might at some point, to manage growth). There's also no official vetting process for new users",
+   "metodo": "urllib",
+   "url_lida": "https://lobste.rs/about",
+   "nota": "Convites são 'a mechanism for spam-control, to slow registrations'; sobre banidos: 'moderators will consider disabling their inviter's ability to send invitations or, rarely, also ban them'. Novos usuários (70 dias) não podem convidar."
+  },
+  {
+   "id": "li.slop.button-mechanics",
+   "veredito": "confirmada",
+   "evidencia": "If a specific piece of content reaches a threshold of feedback from other members, you will see a tip in your Post analytics.",
+   "metodo": "web_fetch",
+   "url_lida": "https://news.linkedin.com/2026/how-linkedin-is-tackling-ai-slop",
+   "nota": "A página confirma 'These reports help inform our classifiers' e a dica em Post analytics. O detalhe 'post some para quem sinalizou' é da 404 Media (artigo parcialmente pago; b9.com.br/TNW reproduzem 'vê o post sumir do feed'); a não remoção é dita por SocialDay ('not removed from the platform'), e a atribuição a Jurka em 8/10 é corroborada por Social Media Today/Inc., sem link primário no brief."
+  },
+  {
+   "id": "li.slop.button-1m-uses",
+   "veredito": "confirmada",
+   "evidencia": "Within the first two weeks after launching the “Seems like AI slop” feedback option in August, more than one million members have used it",
+   "metodo": "web_fetch",
+   "url_lida": "https://news.linkedin.com/2026/how-linkedin-is-tackling-ai-slop",
+   "nota": "A Pressroom diz 'first two weeks' e 'rolled it out in August'; a 404 Media datou o botão em 30/07/2026 e a Social Media Today fala em 'less than three weeks' — daí o '2–3 semanas'. O texto de Gadget Review (24/08) não foi lido; o valor agregado não depende dele."
+  },
+  {
+   "id": "li.slop.views-minus-40",
+   "veredito": "confirmada",
+   "evidencia": "Recent efforts have already helped reduce views of content classified as AI slop by 40%",
+   "metodo": "web_fetch",
+   "url_lida": "https://news.linkedin.com/2026/how-linkedin-is-tackling-ai-slop",
+   "nota": "O número é sobre visualizações do conteúdo já classificado como AI slop, não sobre o volume total de conteúdo gerado por IA — a ressalva da afirmação está correta."
+  },
+  {
+   "id": "li.slop.definition",
+   "veredito": "confirmada",
+   "evidencia": "“AI slop” includes low-effort, likely AI-generated content that may sound polished on the surface but lacks a clear point of view, unique perspective, or substance.",
+   "metodo": "web_fetch",
+   "url_lida": "https://news.linkedin.com/2026/how-linkedin-is-tackling-ai-slop",
+   "nota": "Segue literalmente: 'It goes beyond style to include content that feels generic, repetitive, recycled, or designed primarily to game attention rather than add to a meaningful conversation.'"
+  },
+  {
+   "id": "li.slop.detector-94",
+   "veredito": "parcial",
+   "evidencia": "In our initial testing, we're correctly identifying generic content 94% of the time.",
+   "valor_correto": "Os 94% de 20/05/2026 (conteúdo genérico, testes iniciais) estão literais. Falta fonte primária para a citação de Jurka em 8/10/2026: não está na página citada (que é de 04/06/2026, republicando artigo de 20/05) nem tem link no brief; a cobertura secundária (SocialDay, Social Media Today, Inc.) fala em '94% precision at detecting generic content' em todos os posts além da rede imediata, mas o post primário não foi lido.",
+   "metodo": "urllib",
+   "url_lida": "https://news.linkedin.com/2026/keeping-conversations-real-on-linkedin",
+   "nota": "A segunda metade muda 'conteúdo genérico' para 'AI slop' — a formulação de SocialDay é 'generic content'."
+  },
+  {
+   "id": "li.slop.policy-2026-05-20",
+   "veredito": "parcial",
+   "evidencia": "When content appears to be generated by AI and lacks clear perspective, it is less likely to be widely distributed beyond a person's immediate network",
+   "valor_correto": "A política de 20/05/2026 só afirma menor distribuição além da rede imediata; não menciona 'posts sinalizados' — o botão 'Seems like AI slop' só apareceu em julho/2026 (404 Media, 30/07/2026). A não remoção/supressão sem banimento é do sistema de sinalização posterior (Jurka, 8/10/2026; SocialDay: 'suppressed in recommendations ... not removed from the platform'), não do anúncio de maio.",
+   "metodo": "urllib",
+   "url_lida": "https://news.linkedin.com/2026/keeping-conversations-real-on-linkedin",
+   "nota": "A data de 20/05/2026 está correta (artigo original de Laura Lorenzetti, republicado em 04/06/2026); só a segunda metade é anacrônica."
+  },
+  {
+   "id": "li.policy.ai-assist-ok-voice",
+   "veredito": "confirmada",
+   "evidencia": "It's ok to use AI to help you write, but your posts and comments need to represent your voice and your perspectives.",
+   "metodo": "urllib",
+   "url_lida": "https://news.linkedin.com/2026/keeping-conversations-real-on-linkedin",
+   "nota": "Trecho literal. O artigo contrapõe 'AI can be a helpful tool for refining language' ao 'AI slop' e diz que 'the ultimate value comes from the human behind the tool'."
+  },
+  {
+   "id": "hn.format.urls-in-submission-text",
+   "veredito": "confirmada",
+   "evidencia": "Urls become links, except in the text field of a submission.",
+   "metodo": "web_fetch",
+   "url_lida": "https://news.ycombinator.com/formatdoc",
+   "nota": "Frase literal do Formatdoc. A regra operacional da segunda frase (link no campo URL ou em comentário) é inferência direta: o Formatdoc não prescreve onde pôr o link, só diz que no texto da submissão a URL não vira link."
+  },
+  {
+   "id": "hn.show.title-pattern-observed",
+   "veredito": "confirmada",
+   "evidencia": "Show HN: Plausible – Self-Hosted Google Analytics alternative (plausible.io)",
+   "metodo": "urllib",
+   "url_lida": "https://news.ycombinator.com/item?id=24696145",
+   "nota": "Título exibido: 61 caracteres sem o sitebit '(plausible.io)' (conferido). Os outros dois títulos: 'Excalidraw – a whiteboard tool that lets you sketch hand-drawn diagrams' e 'Supabase (YC S20) – An open source Firebase alternative'; nenhum tem '!', emoji ou superlativo. O parêntese final é o sitebit do HN, não detalhe técnico."
+  },
+  {
+   "id": "hn.show.excalidraw.show-hn-exists",
+   "veredito": "confirmada",
+   "evidencia": "Show HN: Excalidraw – Sketch Hand-Drawn Like Diagrams (github.com/excalidraw) | 30 points by vjeux on Jan 25, 2020 | 6 comments",
+   "metodo": "urllib",
+   "url_lida": "https://news.ycombinator.com/item?id=22146973 ; https://news.ycombinator.com/item?id=22101381 ; https://news.ycombinator.com/item?id=23525648",
+   "nota": "22101381: 79 pontos, 21 comentários, título 'Excalidraw – a whiteboard tool...', sem 'Show HN'; 23525648: 241 pontos, 54 comentários, título 'Excalidraw whiteboard – ...', também sem 'Show HN' (datas 20/01/2020 e 15/06/2020, API/página do HN)."
+  },
+  {
+   "id": "hn.show.excalidraw.upvote-ask-example",
+   "veredito": "confirmada",
+   "evidencia": "I've always asked people to upvote for the initial submission so that it has a chance to get to the front-page. I'm happy to stop if that's against the rules.",
+   "metodo": "urllib",
+   "url_lida": "https://news.ycombinator.com/item?id=22101381",
+   "nota": "Comentário de vjeux (autor) em 20/01/2020, na thread 22101381, respondendo ao comentário de capableweb que apontou o tweet de solicitação de upvotes."
+  },
+  {
+   "id": "hn.show.supabase.founder-replies",
+   "veredito": "confirmada",
+   "evidencia": "Actually we chose Postgres specifically because it is scalable. I had to switch from Firebase in my previous company because we hit some scaling limits.",
+   "metodo": "urllib",
+   "url_lida": "https://news.ycombinator.com/item?id=23319901",
+   "nota": "Também de kiwicopple na mesma thread (27/05/2020): 'we haven't yet reached feature parity' e 'Right now we're free! But we welcome contributions'."
+  },
+  {
+   "id": "hn.show.plausible.first-comment-and-license",
+   "veredito": "confirmada",
+   "evidencia": "Hello HN! We started developing Plausible early last year, launched our SaaS business and you can now self-host Plausible on your server too!",
+   "metodo": "urllib",
+   "url_lida": "https://news.ycombinator.com/item?id=24696145",
+   "nota": "1º comentário de markosaric (06/10/2020); segue 'running on more than 5,000 sites' e a stack 'Elixir/Phoenix ... PostgreSQL ... Clickhouse'. Licença: vimes656 perguntou por que MIT; markosaric respondeu 'wanted as permissive licence as possible'."
+  }
+ ]
+}

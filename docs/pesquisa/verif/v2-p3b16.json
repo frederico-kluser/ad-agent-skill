@@ -1,0 +1,89 @@
+{
+  "verificador": "V2-P3B16",
+  "pass": 3,
+  "batch": 16,
+  "registros": [
+    {
+      "id": "exp.hn.stars-order-of-magnitude",
+      "veredito": "parcial",
+      "evidencia": "On the median, the projects covered by successful posts gained 74 stars in the first three days before their appearance on Hacker News",
+      "valor_correto": "mediana 74 -> 138 estrelas GANHAS nos 3 dias antes -> 3 dias depois, para projetos cobertos por posts de sucesso de HN (subconjunto, nao 'os 100 mais estrelados'); a 'media de 121-289 em 24 h-7 d (138 lancamentos de IA, 2024-2025)' nao existe neste PDF",
+      "metodo": "urllib",
+      "url_lida": "https://www.dcc.ufmg.br/~mtov/pub/2018-ieee-computer.pdf",
+      "nota": "PDF baixado (216569 bytes) e texto extraido por descompressao dos streams; buscas por '121', '289' e 'average' nao retornam nada. Trecho seguinte do artigo: 'gained 138 stars'."
+    },
+    {
+      "id": "cmp.linkedin.promoted-rotulo",
+      "veredito": "confirmada",
+      "evidencia": "When you see an ad, we look to make it clear that it is an advertisement by adding an “ad”, “promoted” or “sponsored” label onto it",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.linkedin.com/help/sales-navigator/answer/a7162175",
+      "nota": "Segundo trecho: 'Sponsored Content can be identified by terms such as “Promoted” or “Sponsored” that appear in the upper left corner of the post, under the company name.' Pagina em ingles, como a afirmacao declara."
+    },
+    {
+      "id": "ai.flypost-no-claim-linkedin-penalises",
+      "veredito": "confirmada",
+      "evidencia": "So the safe claim is that AI-written posts get fewer reactions, not that AI costs you reactions.",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.flypost.io/learn/ai-generated-linkedin-posts-study",
+      "nota": "Abre com 'We can't see inside the algorithm, but AI-written posts clearly do worse'; compara cada criador consigo mesmo (236 de 336) e diz 'Our data can't tell whether the gap... comes from LinkedIn showing these posts to fewer people, or from readers scrolling past them'."
+    },
+    {
+      "id": "x.readme.author-diversity",
+      "veredito": "confirmada",
+      "evidencia": "Author Diversity: each post after an author's first is multiplied by a decaying factor, down to a floor.",
+      "metodo": "web_fetch",
+      "url_lida": "https://raw.githubusercontent.com/xai-org/x-algorithm/main/README.md",
+      "nota": "O README nao publica o fator nem o piso numericos; a ressalva da afirmacao esta correta."
+    },
+    {
+      "id": "x.readme.phoenix-oct2026",
+      "veredito": "confirmada",
+      "evidencia": "October 8th, 2026 — Ranking predicts time spent much better. The Phoenix ranking model now does a better job of estimating how long you'll spend on each post",
+      "metodo": "web_fetch",
+      "url_lida": "https://raw.githubusercontent.com/xai-org/x-algorithm/main/README.md",
+      "nota": "13/out/2026: 'Retrieval trained to surface posts people read all the way through.'"
+    },
+    {
+      "id": "tool.excalidraw",
+      "veredito": "confirmada",
+      "evidencia": "An open source virtual whiteboard with a hand-drawn style, collaborative and end-to-end encrypted.",
+      "metodo": "web_fetch",
+      "url_lida": "https://raw.githubusercontent.com/excalidraw/excalidraw/master/README.md",
+      "nota": "excalidraw.com so devolve o shell JS (em chines), mas traz o aviso: 'O seu desenho esta guardado no armazenamento do navegador. O armazenamento do navegador pode ser limpo sem querer. Guarde o seu trabalho num ficheiro regularmente'. Licenca MIT e E2E vieram do README oficial: 'Free and open source: MIT licensed.' / 'End-to-end encryption: the server can't read what you draw.'"
+    },
+    {
+      "id": "ch.compare.self-promo-tolerance",
+      "veredito": "parcial",
+      "evidencia": "Submitting other people's work is encouraged. Submitting your own work is also encouraged.",
+      "valor_correto": "So a parte do Changelog News se confirma ('Commercial products/services. Sponsorship is your path.'); as regras do Lobsters (<1/4 do historico, veto nos primeiros 70 dias) e do Product Hunt (proibicao de pedir upvotes e de contas de empresa) nao aparecem nesta pagina",
+      "metodo": "web_fetch",
+      "url_lida": "https://changelog.com/news/submit",
+      "nota": "A pagina lista exclusoes (how-tos, produtos/servicos comerciais, sites hostis ao leitor, episodios de podcast) e pede um pitch em Markdown; nao cita Lobsters nem Product Hunt."
+    },
+    {
+      "id": "ch.coverage.five-more-global-channels",
+      "veredito": "nao-verificavel",
+      "evidencia": "The golden rule: if your fellow devs will find it interesting, submit it.",
+      "metodo": "web_fetch",
+      "url_lida": "https://changelog.com/news/submit",
+      "nota": "A pagina documenta so o formato do Changelog News (pitch em Markdown, trabalho proprio aceito, comercial vetado). Nao menciona Product Hunt, Lobsters, dev.to nem awesome-lists: o '>=5 canais' e os cinco formatos nao sao verificaveis nesta fonte."
+    },
+    {
+      "id": "ch.selfhosted.megathread",
+      "veredito": "confirmada",
+      "evidencia": "This weekly thread is the new official home for sharing your new projects (younger than three months) with the community.",
+      "metodo": "busca",
+      "url_lida": "https://arctic-shift.photon-reddit.com/api/posts/ids?ids=1tdcr03",
+      "nota": "reddit.com e old.reddit.com bloqueiam (403) e o fetch direto falha; o post citado (id 1tdcr03, 'New Project Megathread - Week of 14 May 2026', 14/05/2026) foi lido pelo arquivo publico do Reddit. Texto inclui 'A new thread will be posted every Friday' e 'Standalone new project posts will be removed'. As edicoes de 30/07, 15/10 e 26/11/2026 nao foram abertas uma a uma (todas caem em quinta-feira, coerente com a serie semanal)."
+    },
+    {
+      "id": "fmt.socialinsider.linkedin-2025",
+      "veredito": "confirmada",
+      "evidencia": "Native document 6.10% 7.00% Multi image 6.60% 6.45% Video 5.60% 6.00% Image 4.85% 5.30% Text 4.00% 4.50% Poll 4.40% 4.20% Link 3.30% 3.25%",
+      "metodo": "urllib",
+      "url_lida": "https://www.socialinsider.io/social-media-benchmarks/linkedin?year=2025",
+      "nota": "Tabela 'Content format | Avg Eng Rate 2024 | Avg Eng Rate 2025' da pagina de benchmarks (a URL citada, /blog/linkedin-benchmarks, redireciona para ela). Metodologia: taxa = (reacoes+comentarios+compartilhamentos)/impressoes, amostra so organica, 2.45 M posts / 26 mil paginas."
+    }
+  ]
+}

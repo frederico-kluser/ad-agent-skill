@@ -1,0 +1,214 @@
+{
+ "pass": 2,
+ "batch": 3,
+ "total": 18,
+ "sources": [
+  "openrouter-ai-blog-tutorials-image-generation-models",
+  "originality-ai-blog-linkedin-ai-study-engagement",
+  "postel-app-viral-ai",
+  "postel-app-viral-founders",
+  "reddit-com-r-selfhosted-comments-1tdcr03-new-project-megathread-week-of-14-may-2",
+  "savvyshot-app-tools-image-converter",
+  "socialinsider-io-blog-linkedin-benchmarks"
+ ],
+ "items": [
+  {
+   "id": "fmt.socialinsider.linkedin-2025",
+   "claim": "Socialinsider, LinkedIn 2025 (média por post, por impressão, só orgânico): documento nativo 7,00% > multi-imagem 6,45% > vídeo 6,00% > imagem única 5,30% > texto 4,50% > enquete 4,20% > link 3,25%. Em 2024: documento 6,10%, multi-imagem 6,60%.",
+   "value": "documento 7,00; multi-imagem 6,45; vídeo 6,00; imagem 5,30; texto 4,50",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "socialinsider-io-blog-linkedin-benchmarks",
+   "fonte_titulo": "LinkedIn Organic Benchmarks 2026 (versão em blog; mesmo estudo de F7)",
+   "nivel": "B",
+   "url": "https://www.socialinsider.io/blog/linkedin-benchmarks"
+  },
+  {
+   "id": "tool.savvyshot",
+   "claim": "Savvyshot é um app desktop para Windows e macOS que captura e embeleza screenshots (gradientes e mockups de dispositivo) e exporta, com plano gratuito e sem exigir conta, segundo o site do próprio fornecedor.",
+   "value": "Windows e macOS; plano gratuito; sem conta",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "savvyshot-app-tools-image-converter",
+   "fonte_titulo": "Free Image Converter - Convert PNG, JPG, WebP Online | Savvyshot",
+   "nivel": "B",
+   "url": "https://savvyshot.app/tools/image-converter"
+  },
+  {
+   "id": "ch.selfhosted.megathread",
+   "claim": "r/selfhosted: o 'New Project Megathread' semanal é a 'casa oficial' para projetos com menos de três meses; edições confirmadas em 14/05/2026 e 30/07/2026, com a mesma estrutura em 15/10 e 26/11/2026.",
+   "value": "projetos <3 meses -> megathread semanal",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "reddit-com-r-selfhosted-comments-1tdcr03-new-project-megathread-week-of-14-may-2",
+   "fonte_titulo": "New Project Megathread - Week of 14 May 2026 : r/selfhosted (post semanal oficial do subreddit; regra publicada pelos moderadores, lida via trecho de busca porque o Reddit não é extraível)",
+   "nivel": "B",
+   "url": "https://reddit.com/r/selfhosted/comments/1tdcr03/new_project_megathread_week_of_14_may_2026"
+  },
+  {
+   "id": "hook.postel.numero-definicao",
+   "claim": "Na Postel (2–29 nov/2026), 'abre com número' é figura, valor ou percentual na linha de abertura; o exemplo da própria página tem o número no meio da frase ('once you turn 30, it becomes almost impossible to get into YC'). Regra operacional: a 1ª linha contém um número.",
+   "value": "número na 1ª linha",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "postel-app-viral-founders",
+   "fonte_titulo": "What's going viral with founders on X (Viral Startup Posts on X: What's Working Right Now)",
+   "nivel": "B",
+   "url": "https://www.postel.app/viral/founders"
+  },
+  {
+   "id": "x.postel.nov2026-mediana-277",
+   "claim": "A mediana dos 61 posts virais de fundadores no X (2–29 nov/2026) foi de 277 caracteres.",
+   "value": 277,
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "postel-app-viral-founders",
+   "fonte_titulo": "What's going viral with founders on X (Viral Startup Posts on X: What's Working Right Now)",
+   "nivel": "B",
+   "url": "https://www.postel.app/viral/founders"
+  },
+  {
+   "id": "x.postel.nov2026-link-externo-10pct",
+   "claim": "Em 2–29 nov/2026, 10% dos 61 posts virais de fundadores no X linkavam para fora.",
+   "value": "10%",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "postel-app-viral-founders",
+   "fonte_titulo": "What's going viral with founders on X (Viral Startup Posts on X: What's Working Right Now)",
+   "nivel": "B",
+   "url": "https://www.postel.app/viral/founders"
+  },
+  {
+   "id": "hook.postel.pergunta-3pct",
+   "claim": "Em 2–29 nov/2026, apenas 3% dos 61 posts virais de fundadores no X abriram com pergunta (2 posts).",
+   "value": "3% (2 de 61)",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "postel-app-viral-founders",
+   "fonte_titulo": "What's going viral with founders on X (Viral Startup Posts on X: What's Working Right Now)",
+   "nivel": "B",
+   "url": "https://www.postel.app/viral/founders"
+  },
+  {
+   "id": "fmt.x.postel-69-photo-video",
+   "claim": "Postel (X): dos 61 posts virais de startups em 2–29/nov/2026, 69% tinham foto ou vídeo (23% vídeo), 10% levavam a link externo e 33% abriam com um número; mediana de 277 caracteres.",
+   "value": "69% foto ou vídeo (23% vídeo); n=61",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "postel-app-viral-founders",
+   "fonte_titulo": "What's going viral with founders on X (Viral Startup Posts on X: What's Working Right Now)",
+   "nivel": "B",
+   "url": "https://www.postel.app/viral/founders"
+  },
+  {
+   "id": "hook.postel.nov2026-aberturas",
+   "claim": "Dos 61 virais de fundadores no X: sem gancho claro 39% (24 posts), número 33% (20), lista 16% (10), I/my/we/our 3% (2), anuncia algo 3% (2), pergunta 3% (2), toma partido 2% (1). 'Lista' = 3+ linhas iniciadas por número, traço, bullet ou seta.",
+   "value": "número 33%; lista 16%; sem gancho 39%",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "postel-app-viral-founders",
+   "fonte_titulo": "What's going viral with founders on X (Viral Startup Posts on X: What's Working Right Now)",
+   "nivel": "B",
+   "url": "https://www.postel.app/viral/founders"
+  },
+  {
+   "id": "hook.postel.convergencia-sem-controle",
+   "claim": "Descrever os percentuais da Postel (2–29 nov/2026) como composição dos 61 virais, sem grupo de controle: não prometer que número ou lista geram alcance, nem 'convergência' com o LinkedIn. Abertura em 1ª pessoa (+19% no LinkedIn, segundo o manual) é só 3% dos virais do X.",
+   "value": "sem gancho 39% | número 33% | lista 16% | 1ª pessoa 3%",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "postel-app-viral-founders",
+   "fonte_titulo": "What's going viral with founders on X (Viral Startup Posts on X: What's Working Right Now)",
+   "nivel": "B",
+   "url": "https://www.postel.app/viral/founders"
+  },
+  {
+   "id": "x.postel.viral-criterio",
+   "claim": "Na biblioteca de fundadores da Postel, um post é 'viral' se tiver ≥3× as views habituais do próprio autor E ≥10.000 views; o 'habitual' é a mediana das views dos posts do autor nos 60 dias anteriores ao fim do período, sem contar posts com menos de 3 dias.",
+   "value": "≥3× habitual e ≥10.000 views",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "postel-app-viral-founders",
+   "fonte_titulo": "What's going viral with founders on X (Viral Startup Posts on X: What's Working Right Now)",
+   "nivel": "B",
+   "url": "https://www.postel.app/viral/founders"
+  },
+  {
+   "id": "x.postel.janela-movel-coorte",
+   "claim": "A página de fundadores da Postel é uma janela móvel das últimas 4 semanas completas (seg–dom), atualizada toda terça; em 03/12/2026 cobria 2–29 nov/2026 (61 posts virais, 51 criadores). Exclui marcas, notícias, fã-contas, políticos e agregadores; só posts originais em inglês, sem respostas nem reposts.",
+   "value": "2–29 nov/2026; 61 posts; 51 criadores",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "postel-app-viral-founders",
+   "fonte_titulo": "What's going viral with founders on X (Viral Startup Posts on X: What's Working Right Now)",
+   "nivel": "B",
+   "url": "https://www.postel.app/viral/founders"
+  },
+  {
+   "id": "med.postel.nov2026-midia-69pct",
+   "claim": "Em 2–29 nov/2026, 69% dos 61 posts virais de fundadores no X tinham foto ou vídeo (23% vídeo).",
+   "value": "69%",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "postel-app-viral-ai",
+   "fonte_titulo": "Viral AI Posts on X: What's Working Right Now",
+   "nivel": "B",
+   "url": "https://www.postel.app/viral/ai"
+  },
+  {
+   "id": "hook.postel.coorte-ia-nov2026",
+   "claim": "Nos 217 posts virais de IA no X (26 out–22 nov/2026), 31% abriram com número, 66% tinham foto ou vídeo e a mediana foi de 277 caracteres: padrão parecido com o dos virais de fundadores.",
+   "value": "31% número; 66% mídia; mediana 277",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "postel-app-viral-ai",
+   "fonte_titulo": "Viral AI Posts on X: What's Working Right Now",
+   "nivel": "B",
+   "url": "https://www.postel.app/viral/ai"
+  },
+  {
+   "id": "ai.originality.81pct-jul2026-q19a",
+   "claim": "Originality.AI (atualização de jul/2026): 4.061 de 5.000 posts públicos do LinkedIn (≥100 palavras, 9 tópicos, limiar de 15% de 'AI Allowance') eram 'Likely AI': 81,2%, contra pouco mais da metade no fim de 2024. Estudo observacional.",
+   "value": "4.061/5.000 = 81,2% Likely AI (jul/2026)",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "originality-ai-blog-linkedin-ai-study-engagement",
+   "fonte_titulo": "LinkedIn AI Content Study: 81% of Long-Form Posts Are Likely AI - 'Seems Like AI Slop' Feature Rolling Out (30/07/2026; mesma página em /blog/ai-content-published-linkedin)",
+   "nivel": "B",
+   "url": "https://originality.ai/blog/linkedin-ai-study-engagement"
+  },
+  {
+   "id": "li.slop.button-launch",
+   "claim": "A opção 'Seems like AI slop' (sinal de feedback no menu de três pontos; não é denúncia formal nem remoção automática) começou a ser liberada em 30/jul/2026 (Gadget Review, Originality.AI); a Pressroom diz 'em agosto'. O LinkedIn não disse se está disponível globalmente.",
+   "value": "30/jul/2026",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "originality-ai-blog-linkedin-ai-study-engagement",
+   "fonte_titulo": "LinkedIn AI Content Study: 81% of Long-Form Posts Are Likely AI - 'Seems Like AI Slop' Feature Rolling Out (30/07/2026; mesma página em /blog/ai-content-published-linkedin)",
+   "nivel": "B",
+   "url": "https://originality.ai/blog/linkedin-ai-study-engagement"
+  },
+  {
+   "id": "li.slop.opcao-denunciar-jun-jul2026-q19a",
+   "claim": "A opção 'Seems like AI slop' existe: fica no menu de três pontos de posts e anúncios, ao lado de 'Not interested' e 'Report post/ad', em rollout já em jun–jul/2026. 'Agosto de 2026' e 'primeira grande rede' não foram confirmados. O LinkedIn diz reduzir a distribuição de conteúdo genérico e repetitivo que parece IA.",
+   "value": "rollout jun–jul/2026",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "originality-ai-blog-linkedin-ai-study-engagement",
+   "fonte_titulo": "LinkedIn AI Content Study: 81% of Long-Form Posts Are Likely AI - 'Seems Like AI Slop' Feature Rolling Out (30/07/2026; mesma página em /blog/ai-content-published-linkedin)",
+   "nivel": "B",
+   "url": "https://originality.ai/blog/linkedin-ai-study-engagement"
+  },
+  {
+   "id": "img.openrouter.cost-spread-20-models-q32a",
+   "claim": "Comparativo do OpenRouter (1 prompt, 20 modelos, configuração padrão): a mesma imagem foi faturada entre US$ 0,006 e US$ 0,134 (22x). Só o parâmetro quality dos modelos da OpenAI moveu a imagem de US$ 0,006 a US$ 0,211. Não há modelo de imagem ':free'; os baratos começam em cerca de 1 centavo de dólar.",
+   "value": "US$ 0,006–0,134 (padrão) | OpenAI quality: US$ 0,006–0,211",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "openrouter-ai-blog-tutorials-image-generation-models",
+   "fonte_titulo": "Image Generation Models: Choosing One, Fixing Errors",
+   "nivel": "B",
+   "url": "https://openrouter.ai/blog/tutorials/image-generation-models"
+  }
+ ]
+}

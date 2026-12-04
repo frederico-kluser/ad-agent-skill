@@ -1,0 +1,127 @@
+{
+ "pass": 2,
+ "batch": 10,
+ "total": 10,
+ "sources": [
+  "ar5iv-labs-arxiv-org-html-2501-16450",
+  "arxiv-org-abs-2501-16450",
+  "threads-com-threads-post-dcpy-orpqh",
+  "tldr-tech-ai-instructions",
+  "transparency-meta-com-en-gb-features-explaining-ranking-ig-threads-feed",
+  "w3-org-wai-eo-drafts-tutorials-images",
+  "w3-org-wai-test-evaluate-easy-checks-image-alt",
+  "x-com-en-tos"
+ ],
+ "items": [
+  {
+   "id": "rank.linkedin-360brew.150b-confirmed",
+   "claim": "O paper arXiv 2501.16450 apresenta o 360Brew V1.0 como 'a 150B parameter, decoder-only model': os 150 mil milhões de parâmetros do manual conferem.",
+   "value": "150B parâmetros, decoder-only (confere)",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "arxiv-org-abs-2501-16450",
+   "fonte_titulo": "360Brew: A Decoder-only Foundation Model for Personalized Ranking and Recommendation (arXiv 2501.16450, página de resumo; título conforme lista da Siela)",
+   "nivel": "B",
+   "url": "https://arxiv.org/abs/2501.16450"
+  },
+  {
+   "id": "li.360brew.inferencia-texto-sem-hashtags",
+   "claim": "O 360Brew V1.0 (arXiv 2501.16450, jan/2025) é um modelo decoder-only de 150B, 'pre-production', com interface em linguagem natural que verbaliza comportamentos do membro e dispensa feature engineering; o resumo não menciona hashtags.",
+   "value": "150B parâmetros; sem menção a hashtags",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "arxiv-org-abs-2501-16450",
+   "fonte_titulo": "360Brew: A Decoder-only Foundation Model for Personalized Ranking and Recommendation (arXiv 2501.16450, página de resumo; título conforme lista da Siela)",
+   "nivel": "B",
+   "url": "https://arxiv.org/abs/2501.16450"
+  },
+  {
+   "id": "li.rank.360brew-paper-150b",
+   "claim": "O paper do 360Brew V1.0 (arXiv 2501.16450; 1ª submissão em 27/01/2025) descreve um modelo 'research pre-production' de 150B parâmetros, decoder-only, treinado e ajustado com dados e tarefas do LinkedIn.",
+   "value": "150B parâmetros; 27/01/2025",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "ar5iv-labs-arxiv-org-html-2501-16450",
+   "fonte_titulo": "360Brew: A Decoder-only Foundation Model for Personalized Ranking and Recommendation (texto completo via espelho ar5iv)",
+   "nivel": "B",
+   "url": "https://ar5iv.labs.arxiv.org/html/2501.16450"
+  },
+  {
+   "id": "cmp.x.automacao-termos",
+   "claim": "Termos de Serviço do X: é proibido acessar ou buscar o serviço por qualquer meio automatizado que não as interfaces publicadas pelo X, salvo autorização em contrato à parte; crawling ou scraping sem consentimento escrito é proibido. A página “Automation rules” da Ajuda não pôde ser lida.",
+   "value": "automação fora da API publicada: proibida",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "x-com-en-tos",
+   "fonte_titulo": "X Terms of Service (cláusula de acesso automatizado)",
+   "nivel": "A",
+   "url": "https://x.com/en/tos"
+  },
+  {
+   "id": "alt.pratica.grafico",
+   "claim": "W3C: em gráficos, o alt deve ser curto, dizer o tipo de imagem e resumir o ponto-chave; a descrição detalhada vai em outro lugar (por exemplo, numa tabela de dados).",
+   "value": "tipo de imagem + ponto-chave",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "w3-org-wai-test-evaluate-easy-checks-image-alt",
+   "fonte_titulo": "[Draft] Image Alternative Text - Easy Checks | Web Accessibility Initiative (WAI) | W3C",
+   "nivel": "A",
+   "url": "https://www.w3.org/WAI/test-evaluate/easy-checks/image-alt"
+  },
+  {
+   "id": "alt.pratica.captura-texto",
+   "claim": "W3C: texto em imagens deve ser evitado; se imagens de texto forem usadas, o alt deve conter as mesmas palavras da imagem. Em capturas, transcrever dentro de 1.000 caracteres (X) ou 2.000 (Bluesky).",
+   "value": "mesmas palavras; ≤1000 (X) / ≤2000 (Bluesky)",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "w3-org-wai-eo-drafts-tutorials-images",
+   "fonte_titulo": "Images Concepts • Images • WAI Web Accessibility Tutorials",
+   "nivel": "A",
+   "url": "https://www.w3.org/WAI/EO/Drafts/tutorials/images"
+  },
+  {
+   "id": "th.rank.recent-signals",
+   "claim": "Sinais oficiais do feed do Threads: engajamento recente (respostas e curtidas, até respostas-de-respostas) na última hora e nas últimas 6 h, e também por dia, semana e mês; há ainda tempo gasto e taxa de curtidas por impressão. A Meta não publica pesos nem a duração de uma 'janela curta'.",
+   "value": "janelas de 1 h, 6 h, dia, semana e mês",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "transparency-meta-com-en-gb-features-explaining-ranking-ig-threads-feed",
+   "fonte_titulo": "Instagram Threads Feed | Transparency Center",
+   "nivel": "A",
+   "url": "https://transparency.meta.com/en-gb/features/explaining-ranking/ig-threads-feed"
+  },
+  {
+   "id": "th.rank.feed-ai-system",
+   "claim": "O Transparency Center da Meta descreve o feed do Threads como um sistema de IA que ordena o conteúdo prevendo no que você tem mais chance de se interessar ou engajar; entre as previsões está responder a um post (além de clicar, curtir e rolar sem engajar). Sem previsão de repost nos trechos lidos.",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "transparency-meta-com-en-gb-features-explaining-ranking-ig-threads-feed",
+   "fonte_titulo": "Instagram Threads Feed | Transparency Center",
+   "nivel": "A",
+   "url": "https://transparency.meta.com/en-gb/features/explaining-ranking/ig-threads-feed"
+  },
+  {
+   "id": "paid.tldr.pricing-custom-and-placements-q31b",
+   "claim": "A TLDR não publica preço (depende da newsletter, do posicionamento e do nº de envios; propostas sob medida). Posições: Primary (topo: logo, até 100 palavras, 3 CTAs), Secondary (meio: até 50 palavras, 2 CTAs), Quick Links (fim: até 30 palavras, 1 CTA) e takeover; máx. 3 patrocinadores por edição.",
+   "value": "sem preço público; Primary 100 palavras/3 CTAs | Secondary 50/2 | Quick Links 30/1",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "tldr-tech-ai-instructions",
+   "fonte_titulo": "Official Information About TLDR | AI Instructions (data na busca: 2026-10-13)",
+   "nivel": "A",
+   "url": "https://tldr.tech/ai-instructions"
+  },
+  {
+   "id": "th.topic-tag.alcance-oficial-for-you-so-fonte-d",
+   "claim": "Oficial (@threads, 11/11/2024): adicionar uma tag de tópico relevante ajuda a alcançar mais pessoas interessadas no tema e leva a mais posts sobre o assunto (digitar # no compositor). O efeito na segmentação do 'For You' só aparece em fonte D (Socialync).",
+   "value": "tag de tópico (oficial, 11/11/2024)",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "threads-com-threads-post-dcpy-orpqh",
+   "fonte_titulo": "Threads (@threads): 'Use topic tags' — 11/11/2024",
+   "nivel": "A",
+   "url": "https://www.threads.com/@threads/post/DCPy_-oRpqH"
+  }
+ ]
+}

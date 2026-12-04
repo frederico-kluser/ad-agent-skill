@@ -1,0 +1,209 @@
+{
+ "pass": 2,
+ "batch": 9,
+ "total": 14,
+ "sources": [
+  "arxiv-org-abs-2603-27006",
+  "arxiv-org-html-2304-02819v3",
+  "arxiv-org-html-2409-01754v3",
+  "arxiv-org-html-2409-01754v4",
+  "arxiv-org-html-2511-04453v1",
+  "arxiv-org-html-2603-27006v1",
+  "arxiv-org-pdf-2409-01754v1",
+  "authoredup-com-blog-best-performing-content-on-linkedin"
+ ],
+ "items": [
+  {
+   "id": "fmt.flypost-image-and-carousel",
+   "claim": "Flypost (out/2026): posts com imagem renderam +35% de reações vs os posts de texto do mesmo criador (1.047 criadores; 73% se beneficiaram; em jul/2026 foi +33%); carrossel +11% (224 criadores; 55%).",
+   "value": "imagem +35%; carrossel +11%",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "authoredup-com-blog-best-performing-content-on-linkedin",
+   "fonte_titulo": "Best Performing Content on LinkedIn in 2026: What the Data Says",
+   "nivel": "B",
+   "url": "https://authoredup.com/blog/best-performing-content-on-linkedin"
+  },
+  {
+   "id": "fmt.authoredup-3m-format-multipliers",
+   "claim": "AuthoredUp (3 mi de posts, perfis pessoais, mar/2025–fev/2026; vs a mediana de cada perfil), alcance/engajamento/% dos posts: carrossel 1,39×/1,30×/4,88%; imagem 1,20×/1,33×/57,16%; enquete 1,78×/0,37×/1,16%; texto 1,07×/0,78×/11,59%; vídeo 0,86×/0,93×/10,61%.",
+   "value": "enquete 1,78× alcance / 0,37× engajamento",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "authoredup-com-blog-best-performing-content-on-linkedin",
+   "fonte_titulo": "Best Performing Content on LinkedIn in 2026: What the Data Says",
+   "nivel": "B",
+   "url": "https://authoredup.com/blog/best-performing-content-on-linkedin"
+  },
+  {
+   "id": "lex.en.substantivos-com-fonte",
+   "claim": "Têm fonte: landscape e tapestry (substantivos abstratos), testament, interplay, enduring (Wikipédia EN, 2026) e realm (softaworks; Yakura et al.). Landscape, tapestry, testament e interplay só constam na lista da era GPT-4 (2023–meados/2024), não nas de GPT-4o/GPT-5.",
+   "value": [
+    "landscape",
+    "tapestry",
+    "realm",
+    "testament",
+    "interplay",
+    "enduring"
+   ],
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "arxiv-org-pdf-2409-01754v1",
+   "fonte_titulo": "Empirical evidence of Large Language Model’s influence on human spoken communication (v1)",
+   "nivel": "B",
+   "url": "https://arxiv.org/pdf/2409.01754v1"
+  },
+  {
+   "id": "ai.maxplanck.v1.metodo",
+   "claim": "O v1 modela a prevalência de vídeos com a palavra (não contagem bruta). Mudança de tendência, mediana [HDI 95%]: delve 0,11 [0,04; 0,18], realm 0,09 [0,03; 0,14], meticulous 0,10 [0,02; 0,17], adept 0,12 [0,02; 0,22]. Placebos 1 e 2 anos antes não mostram mudança comparável.",
+   "value": {
+    "delve": [
+     0.11,
+     0.04,
+     0.18
+    ],
+    "realm": [
+     0.09,
+     0.03,
+     0.14
+    ],
+    "meticulous": [
+     0.1,
+     0.02,
+     0.17
+    ],
+    "adept": [
+     0.12,
+     0.02,
+     0.22
+    ]
+   },
+   "tipo": "estudo-observacional",
+   "confianca": "alta",
+   "fonte": "arxiv-org-pdf-2409-01754v1",
+   "fonte_titulo": "Empirical evidence of Large Language Model’s influence on human spoken communication (v1)",
+   "nivel": "B",
+   "url": "https://arxiv.org/pdf/2409.01754v1"
+  },
+  {
+   "id": "fmt.emdash.human-baseline-3-23",
+   "claim": "Linha de base humana do preprint: média de 3,23 travessões por 1.000 palavras, faixa 0,33–17,12. O texto diz que a frequência varia enormemente entre autores e gêneros humanos e que o achado não é que LLMs 'exagerem' frente a todo texto humano (GPT-5.4: 1,43).",
+   "value": "média 3,23; faixa 0,33–17,12",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "arxiv-org-html-2603-27006v1",
+   "fonte_titulo": "The Last Fingerprint: How Markdown Training Shapes LLM Prose (HTML v1; mesmo preprint que F1)",
+   "nivel": "B",
+   "url": "https://arxiv.org/html/2603.27006v1"
+  },
+  {
+   "id": "exp.hn.stars-launch-effect-ai-tools",
+   "claim": "Em 138 lançamentos de ferramentas de IA no HN (2024–2025), a média foi de 121 estrelas em 24 h, 189 em 48 h e 289 em 7 dias; as medianas são bem menores (poucos virais puxam a média). Cálculo próprio: 24 h ≈ 42% e 48 h ≈ 65% da média de 7 dias.",
+   "value": "121 / 189 / 289 estrelas (24 h / 48 h / 7 d; média)",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "arxiv-org-html-2511-04453v1",
+   "fonte_titulo": "Launch-Day Diffusion: Tracking Hacker News Impact on GitHub Stars for AI Tools",
+   "nivel": "B",
+   "url": "https://arxiv.org/html/2511.04453v1"
+  },
+  {
+   "id": "ai.maxplanck.v1.adept-51",
+   "claim": "No preprint v1 (arXiv, 2024), a mudança de tendência estimada em 18 meses após o ChatGPT foi +48% (delve), +35% (realm), +40% (meticulous) e +51% (adept): 51% é o máximo de uma única palavra, não um aumento comum a todas.",
+   "value": {
+    "delve": 48,
+    "realm": 35,
+    "meticulous": 40,
+    "adept": 51
+   },
+   "tipo": "estudo-observacional",
+   "confianca": "alta",
+   "fonte": "arxiv-org-html-2409-01754v4",
+   "fonte_titulo": "Empirical Evidence of Large Language Model’s Influence on Human Spoken Communication (v4)",
+   "nivel": "B",
+   "url": "https://arxiv.org/html/2409.01754v4"
+  },
+  {
+   "id": "ai.maxplanck.corpus-versoes",
+   "claim": "Os ~280.000 vídeos em inglês de >20.000 canais acadêmicos (Max Planck Institute for Human Development, Berlim) vêm do resumo inicial citado em jun/2025; a v3 (08/07/2025) usa 360.445 palestras + 771.591 podcasts (740.249 h); a v4 saiu em 16/07/2026.",
+   "value": {
+    "v1_videos": 280000,
+    "v3_palestras": 360445,
+    "v3_podcasts": 771591,
+    "v3_horas": 740249
+   },
+   "tipo": "estudo-observacional",
+   "confianca": "alta",
+   "fonte": "arxiv-org-html-2409-01754v3",
+   "fonte_titulo": "Empirical evidence of Large Language Model’s influence on human spoken communication (v3)",
+   "nivel": "B",
+   "url": "https://arxiv.org/html/2409.01754v3"
+  },
+  {
+   "id": "ai.detect.liang2023-flagged-by-any",
+   "claim": "Dos 7 detectores, todos marcaram como IA 18 das 91 redações TOEFL (19,78%) e pelo menos um marcou 89 das 91 (97,80%); nas redações de alunos americanos do 8º ano a acurácia foi quase perfeita.",
+   "value": "97,80% (≥1 detector); 19,78% (todos)",
+   "tipo": "estudo-controlado",
+   "confianca": "alta",
+   "fonte": "arxiv-org-html-2304-02819v3",
+   "fonte_titulo": "GPT detectors are biased against non-native English writers",
+   "nivel": "B",
+   "url": "https://arxiv.org/html/2304.02819v3"
+  },
+  {
+   "id": "ai.detect.liang2023-fpr-61-22",
+   "claim": "Os 61,22% são a média da FPR de 7 detectores de 2023 sobre 91 redações TOEFL de não nativos (fórum educacional chinês): um estudo único (Liang et al., arXiv v3, 10/jul/2023), não 'sínteses de avaliações'. Controle: 88 redações de alunos americanos do 8º ano, erro médio 5,19%.",
+   "value": 61.22,
+   "tipo": "estudo-controlado",
+   "confianca": "alta",
+   "fonte": "arxiv-org-html-2304-02819v3",
+   "fonte_titulo": "GPT detectors are biased against non-native English writers",
+   "nivel": "B",
+   "url": "https://arxiv.org/html/2304.02819v3"
+  },
+  {
+   "id": "ai.detect.liang2023-vocab-sensitivity",
+   "claim": "Pedir ao ChatGPT para enriquecer o vocabulário das redações TOEFL reduziu a FPR média de 61,22% para 11,77%; simplificar o vocabulário de redações de nativos (8º ano) elevou a taxa média de erro de 5,19% para 56,65%.",
+   "value": "61,22%→11,77%; 5,19%→56,65%",
+   "tipo": "estudo-controlado",
+   "confianca": "alta",
+   "fonte": "arxiv-org-html-2304-02819v3",
+   "fonte_titulo": "GPT detectors are biased against non-native English writers",
+   "nivel": "B",
+   "url": "https://arxiv.org/html/2304.02819v3"
+  },
+  {
+   "id": "fmt.emdash.rates-by-model",
+   "claim": "No preprint de mar/2026, travessões por 1.000 palavras: GPT-4.1 10,62; Claude Opus 4.6 9,09; Claude Sonnet 4 8,29; DeepSeek V3 6,95; GPT-4o 4,12; Gemini 2.5 Pro 3,53; GPT-5.4 1,43; Llama 3.1 8B e 3.3 70B Instruct 0,00. A taxa depende do modelo e da geração: não é traço universal de IA.",
+   "value": "GPT-4.1 10,62; Opus 4.6 9,09; Sonnet 4 8,29; DeepSeek V3 6,95; GPT-4o 4,12; Gemini 2.5 Pro 3,53; GPT-5.4 1,43; Llama 0,00",
+   "tipo": "estudo-controlado",
+   "confianca": "moderada",
+   "fonte": "arxiv-org-abs-2603-27006",
+   "fonte_titulo": "The Last Fingerprint: How Markdown Training Shapes LLM Prose",
+   "nivel": "B",
+   "url": "https://arxiv.org/abs/2603.27006"
+  },
+  {
+   "id": "fmt.emdash.preprint-exists",
+   "claim": "O preprint citado pela HumanizeAI existe: arXiv:2603.27006, 'The Last Fingerprint: How Markdown Training Shapes LLM Prose' (mar/2026), atribuído a E. M. Freeburg; 12 LLMs instruct de 5 provedores, ~240 mil palavras. Tese: o travessão é 'markdown vazando para a prosa', diagnóstico do fine-tuning, não defeito de estilo.",
+   "value": "arXiv:2603.27006; 12 LLMs; ~240.000 palavras",
+   "tipo": "estudo-controlado",
+   "confianca": "moderada",
+   "fonte": "arxiv-org-abs-2603-27006",
+   "fonte_titulo": "The Last Fingerprint: How Markdown Training Shapes LLM Prose",
+   "nivel": "B",
+   "url": "https://arxiv.org/abs/2603.27006"
+  },
+  {
+   "id": "fmt.emdash.prompt-ban-not-enough",
+   "claim": "No preprint, instruído a evitar markdown o GPT-4.1 cai só de 10,62 para 9,10 por 1.000 palavras (−14%); DeepSeek V3 vai de 6,95 a 5,41 e Claude Opus 4.6 de 9,09 a 0,19. Mesmo a proibição explícita falha em alguns modelos: lintar o texto final, não só instruir o modelo.",
+   "value": "GPT-4.1 10,62 → 9,10 (−14%); DeepSeek V3 6,95 → 5,41; Opus 4.6 9,09 → 0,19",
+   "tipo": "estudo-controlado",
+   "confianca": "moderada",
+   "fonte": "arxiv-org-abs-2603-27006",
+   "fonte_titulo": "The Last Fingerprint: How Markdown Training Shapes LLM Prose",
+   "nivel": "B",
+   "url": "https://arxiv.org/abs/2603.27006"
+  }
+ ]
+}

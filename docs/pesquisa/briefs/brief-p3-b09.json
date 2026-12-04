@@ -1,0 +1,204 @@
+{
+ "pass": 3,
+ "batch": 9,
+ "total": 17,
+ "sources": [
+  "carbonads-net-compare",
+  "exiftool-org",
+  "github-com-blader-humanizer",
+  "github-com-twitter-the-algorithm-ml-blob-78c3235eee5b4e111ccacb7d48e80eca019e480",
+  "help-x-com-en-using-x-how-to-post",
+  "news-ycombinator-com-formatdoc",
+  "news-ycombinator-com-item-id-45973709",
+  "screen-studio"
+ ],
+ "items": [
+  {
+   "id": "x.w23.good-click-v2-not-dwell",
+   "claim": "O +10 do manual é good_click_v2 (2023): probabilidade de clicar na conversa do tweet e ficar ali pelo menos 2 minutos. A 1ª versão do README dizia 11. Em 2026 o peso de 'dwell' foi 0 em 13/ago e 0,05 desde 25/ago/2026 (F6, terceiro).",
+   "value": "good_click_v2 = 10,0 (2023); dwell 0 → 0,05 em 25/ago/2026 (F6)",
+   "tipo": "codigo-aberto",
+   "confianca": "alta",
+   "fonte": "github-com-twitter-the-algorithm-ml-blob-78c3235eee5b4e111ccacb7d48e80eca019e480",
+   "fonte_titulo": "the-algorithm-ml/projects/home/recap/README.md @78c3235 (versão anterior ao commit b852108)",
+   "nivel": "A",
+   "url": "https://github.com/twitter/the-algorithm-ml/blob/78c3235eee5b4e111ccacb7d48e80eca019e480c/projects/home/recap/README.md?plain=1"
+  },
+  {
+   "id": "x.w23.reply-13-5-vs-27",
+   "claim": "13,5 é o scored_tweets_model_weight_reply do README atual do the-algorithm-ml (2023); a 1ª versão (commit 78c3235) listava reply = 27, depois corrigido. Não é valor de 2026: segundo F6 (nov/2026), reply vale ~7× o like.",
+   "value": "reply 13,5 (README atual); 27 (1ª versão)",
+   "tipo": "codigo-aberto",
+   "confianca": "alta",
+   "fonte": "github-com-twitter-the-algorithm-ml-blob-78c3235eee5b4e111ccacb7d48e80eca019e480",
+   "fonte_titulo": "the-algorithm-ml/projects/home/recap/README.md @78c3235 (versão anterior ao commit b852108)",
+   "nivel": "A",
+   "url": "https://github.com/twitter/the-algorithm-ml/blob/78c3235eee5b4e111ccacb7d48e80eca019e480c/projects/home/recap/README.md?plain=1"
+  },
+  {
+   "id": "x.w23.documented-in-readme-not-hardcoded",
+   "claim": "Em 2023 os pesos do Heavy Ranker estão documentados no README do the-algorithm-ml; o commit b852108 esclarece que NÃO estão hardcoded no código. A 1ª versão do README (commit 78c3235) listava reply = 27. Em 2026 o param.rs só foi publicado em 13/ago/2026 (F6); antes não havia constantes (F7).",
+   "value": "",
+   "tipo": "codigo-aberto",
+   "confianca": "moderada",
+   "fonte": "github-com-twitter-the-algorithm-ml-blob-78c3235eee5b4e111ccacb7d48e80eca019e480",
+   "fonte_titulo": "the-algorithm-ml/projects/home/recap/README.md @78c3235 (versão anterior ao commit b852108)",
+   "nivel": "A",
+   "url": "https://github.com/twitter/the-algorithm-ml/blob/78c3235eee5b4e111ccacb7d48e80eca019e480c/projects/home/recap/README.md?plain=1"
+  },
+  {
+   "id": "x.w23.reply-engaged-by-author-75",
+   "claim": "75,0 é o peso de 2023 de scored_tweets_model_weight_reply_engaged_by_author no README do twitter/the-algorithm-ml. Não é peso do Phoenix: o param.rs de 2026, publicado em 13/ago/2026, tem outros valores (ver Q3.1).",
+   "value": "reply_engaged_by_author = 75,0 (2023)",
+   "tipo": "codigo-aberto",
+   "confianca": "alta",
+   "fonte": "github-com-twitter-the-algorithm-ml-blob-78c3235eee5b4e111ccacb7d48e80eca019e480",
+   "fonte_titulo": "the-algorithm-ml/projects/home/recap/README.md @78c3235 (versão anterior ao commit b852108)",
+   "nivel": "A",
+   "url": "https://github.com/twitter/the-algorithm-ml/blob/78c3235eee5b4e111ccacb7d48e80eca019e480c/projects/home/recap/README.md?plain=1"
+  },
+  {
+   "id": "paid.carbon.format-targeting-q31b",
+   "claim": "Formato da Carbon: um anúncio nativo (imagem pequena + texto) em sites de desenvolvedores e design selecionados. Segmentação por contexto da página e categoria do site, país, sistema operacional e navegador, sem perfil de leitor.",
+   "value": "1 anúncio nativo (imagem pequena + texto); segmentação contextual",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "carbonads-net-compare",
+   "fonte_titulo": "Developer Advertising Networks Compared (2026) | Carbon Ads (data na busca: 2026-11-21; vale como oficial só para claims da própria Carbon, os claims sobre concorrentes são pista)",
+   "nivel": "A",
+   "url": "https://www.carbonads.net/compare"
+  },
+  {
+   "id": "paid.carbon.pricing-quoted-q31b",
+   "claim": "A Carbon Ads cobra por CPM e cota cada campanha, planejada em torno de 1M+ impressões por mês (taxa negociada com a equipe); há opção nativa de pay-per-click. Não há tabela pública nem mínimo em dólares publicado.",
+   "value": "CPM sob cotação; ~1M+ impressões/mês; pay-per-click opcional",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "carbonads-net-compare",
+   "fonte_titulo": "Developer Advertising Networks Compared (2026) | Carbon Ads (data na busca: 2026-11-21; vale como oficial só para claims da própria Carbon, os claims sobre concorrentes são pista)",
+   "nivel": "A",
+   "url": "https://www.carbonads.net/compare"
+  },
+  {
+   "id": "hn.format.urls-in-submission-text",
+   "claim": "Formatdoc oficial: “Urls become links, except in the text field of a submission.” Num Show HN/Ask HN com texto, o link principal deve ir no campo URL ou em um comentário, não no texto da submissão.",
+   "value": "link no campo URL ou em comentário",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "news-ycombinator-com-formatdoc",
+   "fonte_titulo": "Formatting Options",
+   "nivel": "A",
+   "url": "https://news.ycombinator.com/formatdoc"
+  },
+  {
+   "id": "priv.exif.exiftool-not-guaranteed",
+   "claim": "ExifTool avisa que não garante remover metadados por completo. Em JPEG remove todos os segmentos APP (exceto Adobe APP14, que não sai por padrão) e os trailers, o que na prática apaga todos os metadados; para os demais formatos a documentação ressalva (trecho truncado na leitura): conferir o arquivo final.",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "exiftool-org",
+   "fonte_titulo": "ExifTool by Phil Harvey",
+   "nivel": "A",
+   "url": "https://exiftool.org"
+  },
+  {
+   "id": "fmt.emoji.bullets-decorative-headings",
+   "claim": "blader/humanizer #20 (títulos decorativos) manda usar sentence case e remover emojis e setas ('🚀 Launch Phase:'); #19 manda remover o negrito decorativo. A Wikipedia lista emoji no início de títulos ou itens de lista, listas verticais com cabeçalho em linha e excesso de negrito.",
+   "value": "",
+   "tipo": "codigo-aberto",
+   "confianca": "moderada",
+   "fonte": "github-com-blader-humanizer",
+   "fonte_titulo": "blader/humanizer (README)",
+   "nivel": "A",
+   "url": "https://github.com/blader/humanizer"
+  },
+  {
+   "id": "fmt.triads.forced-triads",
+   "claim": "O blader/humanizer lista 'Forced triads' (#6: 'innovation, inspiration, and insights'; três exemplos mais uma lição) e manda usar o número de itens que o sentido pede. A Wikipedia diz que LLMs a usam em excesso para parecer mais completos, e que o sinal é mais forte onde ninguém acrescentaria floreios.",
+   "value": "",
+   "tipo": "codigo-aberto",
+   "confianca": "moderada",
+   "fonte": "github-com-blader-humanizer",
+   "fonte_titulo": "blader/humanizer (README)",
+   "nivel": "A",
+   "url": "https://github.com/blader/humanizer"
+  },
+  {
+   "id": "fmt.dash.alternatives-blader-8",
+   "claim": "blader/humanizer #8 ('Dashes as the universal connector', weak alone): trocar travessões por pontos, vírgulas, dois-pontos ou parênteses, ou imitar uma amostra do autor que usa travessões. A Wikipedia aponta vírgulas, parênteses e dois-pontos como o que humanos usariam no lugar.",
+   "value": "",
+   "tipo": "codigo-aberto",
+   "confianca": "moderada",
+   "fonte": "github-com-blader-humanizer",
+   "fonte_titulo": "blader/humanizer (README)",
+   "nivel": "A",
+   "url": "https://github.com/blader/humanizer"
+  },
+  {
+   "id": "fmt.curly-quotes.weak-alone",
+   "claim": "O blader/humanizer (#21) marca 'Curly quotation marks' como 'weak alone' (só age com outros indícios no trecho) e corrige para aspas retas; a Wikipedia lista aspas e apóstrofos curvos em vez de retos como marcador.",
+   "value": "",
+   "tipo": "codigo-aberto",
+   "confianca": "moderada",
+   "fonte": "github-com-blader-humanizer",
+   "fonte_titulo": "blader/humanizer (README)",
+   "nivel": "A",
+   "url": "https://github.com/blader/humanizer"
+  },
+  {
+   "id": "fmt.blader.policy-weak-alone",
+   "claim": "Política do blader/humanizer: padrões numerados do mais forte ao mais fraco; edita qualquer um dos 5 primeiros numa só ocorrência e só age em padrões 'weak alone' (travessão, aspas curvas, qualificadores empilhados, hifens) quando há outros indícios no mesmo trecho, porque um autor cuidadoso pode usá-los de propósito.",
+   "value": "weak alone: travessão, aspas curvas, qualificadores empilhados, hifens",
+   "tipo": "codigo-aberto",
+   "confianca": "moderada",
+   "fonte": "github-com-blader-humanizer",
+   "fonte_titulo": "blader/humanizer (README)",
+   "nivel": "A",
+   "url": "https://github.com/blader/humanizer"
+  },
+  {
+   "id": "fmt.chatbot-residue.great-question",
+   "claim": "O blader/humanizer (#22, 'Chatbot residue') lista frases como 'Great question! ... I hope this helps!' e manda remover o invólucro e manter o conteúdo.",
+   "value": "",
+   "tipo": "codigo-aberto",
+   "confianca": "moderada",
+   "fonte": "github-com-blader-humanizer",
+   "fonte_titulo": "blader/humanizer (README)",
+   "nivel": "A",
+   "url": "https://github.com/blader/humanizer"
+  },
+  {
+   "id": "tool.screen-studio",
+   "claim": "Gravador de tela só para Mac (macOS 13.1+ recomendado) que cuida de zooms, movimento, som e enquadramento; exporta até 4K a 60 fps, com todos os recursos em todos os planos. Assinatura: Yearly US$ 9/mês ('Save 69%') e outro plano US$ 29/mês; licença única não é mais vendida a novos compradores.",
+   "value": "US$ 9/mês (Yearly) ou US$ 29/mês; só macOS; até 4K a 60 fps",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "screen-studio",
+   "fonte_titulo": "Screen Studio — site oficial (produto e preços)",
+   "nivel": "A",
+   "url": "https://www.screen.studio"
+  },
+  {
+   "id": "exp.hn.cloudflare-postmortem-1465-916",
+   "claim": "O item 45973709 do HN (‘Cloudflare outage on November 18, 2025 post mortem’), submetido por eastdakota em 18/11/2025, exibia 1.465 pontos e 916 comentários em 03/12/2026.",
+   "value": "1465 pontos; 916 comentários",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "news-ycombinator-com-item-id-45973709",
+   "fonte_titulo": "Cloudflare outage on November 18, 2025 post mortem (cloudflare.com) — página do item no Hacker News (métrica primária da plataforma; comentários de usuários = nível D)",
+   "nivel": "A",
+   "url": "https://news.ycombinator.com/item?id=45973709"
+  },
+  {
+   "id": "x.premium.plans-and-price",
+   "claim": "'About X Premium' fala em Basic, Premium e Premium+, com preço localizado a partir de US$ 3/mês ou US$ 32/ano; 'How to Post' fala em 'The X Subscription' (Plus, Premium, Super, Ultra). O mapeamento entre as nomenclaturas não está documentado nas páginas lidas.",
+   "value": "a partir de US$ 3/mês ou US$ 32/ano",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "help-x-com-en-using-x-how-to-post",
+   "fonte_titulo": "How to Post | X Help Center",
+   "nivel": "A",
+   "url": "https://help.x.com/en/using-x/how-to-post"
+  }
+ ]
+}

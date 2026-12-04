@@ -1,0 +1,148 @@
+{
+  "verificador": "V2-P1B04",
+  "pass": 1,
+  "batch": 4,
+  "registros": [
+    {
+      "id": "tool.cleanshot",
+      "veredito": "confirmada",
+      "evidencia": "\"Designed exclusively for macOS\" | \"Record as MP4 H.264 Video\" | \"Record as GIF\" | \"Add smart zooms\" | \"## Video editor\" | \"## Text recognition (OCR)\"",
+      "metodo": "web_fetch",
+      "url_lida": "https://cleanshot.com ; https://cleanshot.com/features",
+      "nota": "A home usa sempre 'CleanShot' (só um depoimento de usuário cita 'CleanShot X'). MP4/GIF, Smart Zooms, editor de vídeo e OCR (on-device) estão na página de features."
+    },
+    {
+      "id": "cmp.conar.terceiros-ostensiva",
+      "veredito": "confirmada",
+      "evidencia": "\"A natureza publicitária de conteúdo divulgado por um terceiro (influenciador, afiliado, “embaixador”, parceiro ou congêneres) deverá ser ostensiva e distinguível do conteúdo editorial circundante\"",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.conar.org.br/codigos",
+      "nota": "Trecho literal, mas está no item 2 do Anexo “X” – Apostas do CBAP (contexto de publicidade de apostas), não na parte geral; o princípio geral de identificação publicitária é o art. 28. A citação em si é fiel."
+    },
+    {
+      "id": "cmp.conar.guia-autopromocao-conexao-material",
+      "veredito": "confirmada",
+      "evidencia": "\"a conexão material poderá abranger a divulgação de marcas de titularidade do Influenciador, a divulgação como fruto de vinculação do Influenciador como embaixador, parceiro\"",
+      "metodo": "urllib",
+      "url_lida": "https://conar.wpenginepowered.com/wp-content/uploads/2026/05/260525_GUIA_INFLUENCIADORES_CONAR_v6.pdf",
+      "nota": "Continua: “...vinculações jurídicas, comerciais, profissionais, de trabalho e/ou emprego com a empresa Anunciante. Nota-se que, em geral, a análise da natureza do conteúdo de tais parceiros requer a avaliação do contexto. Por exemplo, elementos como os estímulos, programas de criação de conteúdo, hashtags sugeridas, ou suporte de produção fornecido pela empresa anunciante ao funcionário ou parceiro... poderão contribuir na configuração de sua natureza comercial.” PDF de 27 páginas, texto extraído com pypdf."
+    },
+    {
+      "id": "cmp.conar.guia-video-live",
+      "veredito": "confirmada",
+      "evidencia": "\"no início do vídeo ou no momento em que ocorre o endosso publicitário pelo influenciador\" | \"em texto e/ou áudio, mantido ao longo da transmissão ou com repetição periódica\"",
+      "metodo": "urllib",
+      "url_lida": "https://conar.wpenginepowered.com/wp-content/uploads/2026/05/260525_GUIA_INFLUENCIADORES_CONAR_v6.pdf",
+      "nota": "Trechos literais da seção 1.1 (Transparência e Identificação Publicitária). A frase completa da live: “nos conteúdos exibidos ao vivo, a identificação publicitária deverá ser apresentada em texto e/ou áudio, mantido ao longo da transmissão ou com repetição periódica, de forma que fique suficientemente claro à audiência”."
+    },
+    {
+      "id": "cmp.conar.guia-definicao-contrapartida",
+      "veredito": "confirmada",
+      "evidencia": "\"todas as menções ou conteúdos que, cumulativamente: a) promovam marcas, produtos, serviços, empresas ou sinais a eles associados; e b) sejam divulgados no âmbito de compromissos recíprocos\"",
+      "metodo": "urllib",
+      "url_lida": "https://conar.wpenginepowered.com/wp-content/uploads/2026/05/260525_GUIA_INFLUENCIADORES_CONAR_v6.pdf",
+      "nota": "Continua: “mediante a celebração de contrato ou, ainda, por meio de arranjos não instrumentalizados, estando a divulgação desses conteúdos vinculada a contrapartida, pagamento...” — cobre os dois elementos cumulativos da afirmação."
+    },
+    {
+      "id": "cmp.conar.publi-proprio-projeto",
+      "veredito": "parcial",
+      "evidencia": "\"passará a configurar divulgação de primeira parte, ficando esta postagem, por conseguinte, sujeita às normas aplicáveis à publicidade\" | \"efeitos a partir de 1º de junho de 2026\"",
+      "metodo": "urllib",
+      "url_lida": "https://conar.wpenginepowered.com/wp-content/uploads/2026/05/260525_GUIA_INFLUENCIADORES_CONAR_v6.pdf",
+      "valor_correto": "Corretos: conteúdo de terceiro a partir de compromissos recíprocos, “divulgação de primeira parte” para conteúdo de usuário compartilhado nos canais do anunciante e vigência com efeitos em 1º/06/2026. Falta: a identificação não exige necessariamente #publi/#publicidade — vale também a “ativação de funcionalidade disponibilizada pela plataforma para a identificação da presença de conteúdo pago” (ex.: “parceria paga”), e o item 1.1.1 trata as funcionalidades da plataforma como recomendação principal e a menção explícita como alternativa.",
+      "nota": "A definição de publicidade por influenciador (“conteúdo de terceiro... a partir de compromissos recíprocos entre Anunciantes... e os Influenciadores”) está no Guia, seção de definições."
+    },
+    {
+      "id": "cmp.conar.guia-como-identificar",
+      "veredito": "confirmada",
+      "evidencia": "\"as indicações de “parceria paga”, “contém promoção paga” ou “contém conteúdo promocional”\" | \"expressões de identificação como “#publicidade”, “#publi” ou outra equivalente\"",
+      "metodo": "urllib",
+      "url_lida": "https://conar.wpenginepowered.com/wp-content/uploads/2026/05/260525_GUIA_INFLUENCIADORES_CONAR_v6.pdf",
+      "nota": "A seção 1.1 diz: “Quando não estiver evidente no contexto, é necessária a menção explícita da identificação publicitária... por meio da ativação de funcionalidade disponibilizada pela plataforma para a identificação da presença de conteúdo pago, ou por meio do uso das expressões... considerando o vocábulo que for compreensível para a audiência impactada.”"
+    },
+    {
+      "id": "img.prompt.negatives-diverge",
+      "veredito": "parcial",
+      "evidencia": "\"State exclusions such as unwanted text, logos, or watermarks.\" | \"No extra text, no watermarks, no unrelated logos.\"",
+      "metodo": "web_fetch",
+      "url_lida": "https://cookbook.openai.com/examples/multimodal/image-gen-models-prompting-guide (versão .md)",
+      "valor_correto": "Só a perna OpenAI é verificável nesta fonte (declarar exclusões: texto, logos, marcas d'água; e pedir “No extra text”). O guia Google/Gemini (“empty street” em vez de “no cars”) e a posição da BFL de que o FLUX.2 não tem prompt negativo não são citados nessa página (0 ocorrências de FLUX, Gemini, Imagen, “empty street”, “no cars”), e os respectivos URLs não constam deste brief — a divergência em si fica não verificada.",
+      "nota": "A página hoje é o guia do GPT-Image-2.6 (o título do brief, “título pelo URL”, é antigo)."
+    },
+    {
+      "id": "img.prompt.openai-exact-text",
+      "veredito": "confirmada",
+      "evidencia": "\"Put required wording in quotes and describe its position and typography. Spell unusual words or brand names letter by letter when needed.\" | \"Ask for no extra text, then check spelling\"",
+      "metodo": "web_fetch",
+      "url_lida": "https://cookbook.openai.com/examples/multimodal/image-gen-models-prompting-guide (versão .md)",
+      "nota": "Transcrição literal do item 5 de “Prompting fundamentals”, mais “Compare medium or high quality for small text, dense information, or multiple fonts” e, na seção “Render exact text”, “tell the model how many times it should appear”."
+    },
+    {
+      "id": "img.check.diagram-labels-facts",
+      "veredito": "confirmada",
+      "evidencia": "\"Name the process, audience, and information the image should communicate. For diagrams and information graphics, verify labels and factual relationships as well as appearance.\"",
+      "metodo": "web_fetch",
+      "url_lida": "https://cookbook.openai.com/examples/multimodal/image-gen-models-prompting-guide (versão .md)",
+      "nota": "A seção “Check the result” repete a checagem: “Are diagram labels and relationships correct?”."
+    },
+    {
+      "id": "exp.hn.stars-order-of-magnitude",
+      "veredito": "parcial",
+      "evidencia": "\"gained 74 stars in the first three days before their appearance on Hacker News; in the first three days after the publication, the projects gained 138 stars\"",
+      "metodo": "urllib",
+      "url_lida": "https://www.dcc.ufmg.br/~mtov/pub/2018-ieee-computer.pdf",
+      "valor_correto": "O artigo confirma 74 → 138 (mediana de estrelas ganhas nos 3 dias antes/depois) para projetos cobertos por “successful posts” (top-10% em upvotes, ≥132) entre os 100 projetos mais estrelados. NÃO confirma “média de 121–289 em até 7 dias (138 lançamentos de IA, 2024–2025)”: não há nenhuma ocorrência de 121 ou 289 no PDF, que analisou 3.019 posts de 96 projetos (dados ~2018) e não trata de lançamentos de IA. Essa faixa precisa de fonte própria.",
+      "nota": "Termo do artigo: “On the median, the projects covered by successful posts gained 74 stars in the first three days before their appearance on Hacker News; in the first three days after the publication, the projects gained 138 stars.”"
+    },
+    {
+      "id": "rd.flair.obrigatoria-varia-por-sub",
+      "veredito": "parcial",
+      "evidencia": "\"is_flair_required: Boolean. If True, flair must be set at submission time.\" | \"A non-exhaustive list of possible requirements a moderator may enable\"",
+      "metodo": "web_fetch",
+      "url_lida": "https://dev.reddithelp.com",
+      "valor_correto": "Confirmado que a flair obrigatória é um requisito que o moderador pode ativar (is_flair_required) e que os requisitos variam por subreddit. A parte específica de r/webdev (Showoff Saturday; “Showcase” ausente das regras lidas) não está nesta fonte e não pôde ser lida — reddit.com/r/webdev/about/rules.json devolveu HTTP 403 — precisa de fonte própria.",
+      "nota": "Documentação autogerada da API Reddit, seção de requisitos de submissão por subreddit (anterior ao POST /api/submit)."
+    },
+    {
+      "id": "rd.mod.requisitos-configuraveis",
+      "veredito": "confirmada",
+      "evidencia": "\"domain_whitelist: List of strings. Users submissions MUST be from one of these domains\" | \"is_flair_required: Boolean. If True, flair must be set at submission time.\"",
+      "metodo": "web_fetch",
+      "url_lida": "https://dev.reddithelp.com",
+      "nota": "A lista também traz body_blacklisted_strings, body_restriction_policy, domain_blacklist, title_blacklisted_strings, title_required_strings, title_text_max_length e title_text_min_length — cobre todos os itens da afirmação."
+    },
+    {
+      "id": "th.api.rate-250",
+      "veredito": "confirmada",
+      "evidencia": "\"Threads 主页在连续 24 小时内仅能通过 API 发布 250 个帖子。轮播算作单个帖子。\"",
+      "metodo": "web_fetch",
+      "url_lida": "https://developers.facebook.com/docs/threads/overview",
+      "nota": "Página servida em chinês pela Meta (tradução automática): “Um perfil do Threads só pode publicar, via API, 250 posts em 24 horas consecutivas. O carrossel conta como um único post.” A mesma regra está na página de posts: “连续 24 小时内，主页最多只能发布 250 篇帖子。发布的轮播帖子算作单个帖子。” O exemplo da API confirma quota_total=250 e quota_duration=86400."
+    },
+    {
+      "id": "th.topic.forbidden-chars",
+      "veredito": "confirmada",
+      "evidencia": "\"话题标记不得少于 1 个字符，不得超过 50 个字符。不支持以下字符：句号 (.) / & 符号\"",
+      "metodo": "web_fetch",
+      "url_lida": "https://developers.facebook.com/docs/threads/posts",
+      "nota": "Tradução: “A topic tag deve ter no mínimo 1 e no máximo 50 caracteres. Não são suportados: ponto (.) e &.” Ressalva: a lista de 2 caracteres vale para o parâmetro topic_tag; para hashtags dentro do texto, a mesma página lista mais terminadores (espaço/tab/quebra, ., &, @, !, ?, vírgula, ponto e vírgula, dois-pontos), então “só proíbe esses dois” é verdadeiro apenas para o parâmetro."
+    },
+    {
+      "id": "th.links.link-attachment-text-only",
+      "veredito": "confirmada",
+      "evidencia": "\"此功能仅适用于纯文字帖，该功能不适用于图片帖、视频帖或轮播帖。\"",
+      "metodo": "web_fetch",
+      "url_lida": "https://developers.facebook.com/docs/threads/posts",
+      "nota": "Tradução: “Este recurso só se aplica a posts de texto puro; não se aplica a posts de imagem, vídeo ou carrossel.” A tabela do parâmetro repete: “仅可用于 media_type=TEXT 帖子” (“só pode ser usado em posts media_type=TEXT”)."
+    },
+    {
+      "id": "med.all.table-status",
+      "veredito": "parcial",
+      "evidencia": "\"轮播帖子中，图片和/或视频总数不得超过 20\"",
+      "metodo": "web_fetch+busca",
+      "url_lida": "https://developers.facebook.com/docs/threads/posts ; https://skedsocial.com/blog/twitter-post-size-guide ; https://help.twitter.com/en/using-x/premium-longer-videos ; https://docs.x.com/x-api/media/introduction",
+      "valor_correto": "Threads carrossel = 20 confirmado (não 10). X: 512 MB/140 s vale para conta sem Premium; 16 GB é o teto de vídeos longos do Premium (<4 h) — mas a API de mídia documenta outro envelope (20 min/8 GB padrão; 125 min/16 GB Premium), então “512 MB/140 s ou 16 GB” é simplificado. GIF 15 MB: aparece como limite web (5 MB no mobile) em fonte secundária; a página oficial de vídeos não abriu (help.x.com → 404 no fetch). “Muitos pixels recomendados sem fonte oficial” é meta-afirmação do próprio levantamento, não verificável por URL.",
+      "nota": "Nenhum dos números da X está na URL citada no brief (página do Threads), que só sustenta a correção do carrossel."
+    }
+  ]
+}

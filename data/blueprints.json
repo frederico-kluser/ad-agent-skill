@@ -15,7 +15,7 @@
    "structure": [
     {
      "label": "Título",
-     "guidance": "'Show HN: [Nome] – [o que faz em termos de programador] ([detalhe técnico])'. Sem MAIÚSCULAS, '!', elogios ou nome do site; o limite de 80 caracteres é imposto pelo formulário. Link direto para o repositório ou demo (sem landing page nem cadastro)."
+     "guidance": "'Show HN: [Nome] – [o que faz em termos de programador]'. Sem MAIÚSCULAS, '!', elogios ou nome do site; o limite de 80 caracteres é imposto pelo formulário. Link direto para o repositório ou demo (sem landing page nem cadastro). O parêntese final que o HN exibe é o domínio do link (ex.: '(plausible.io)'), não um detalhe técnico."
     },
     {
      "label": "1º comentário do autor (publique em até minutos)",
@@ -43,7 +43,7 @@
    ],
    "verified_examples": [
     "Supabase foi postado por um terceiro como «Supabase (YC S20) – An open source Firebase alternative (supabase.io)»: 1.120 pontos, 366 comentários, 27/05/2020 — NÃO era um 'Show HN'.",
-    "Plausible: «Show HN: Plausible – Self-Hosted Google Analytics alternative» — 351 pontos, 139 comentários, 06/10/2020.",
+    "Plausible: «Show HN: Plausible – Self-Hosted Google Analytics alternative (plausible.io)» — 351 pontos, 139 comentários, 06/10/2020.",
     "Excalidraw: «Show HN: Excalidraw – Sketch Hand-Drawn Like Diagrams» — 30 pontos, 6 comentários, 25/01/2020, postado pelo próprio criador (vjeux); as threads de 20/01/2020 (79 pts) e 15/06/2020 (241 pts) saíram sem o prefixo."
    ],
    "caveats": [

@@ -1,0 +1,193 @@
+{
+ "pass": 1,
+ "batch": 10,
+ "total": 16,
+ "sources": [
+  "learn-microsoft-com-en-us-linkedin-marketing-community-management-shares-multiim",
+  "linkedin-com-blog-engineering-feed-engineering-the-next-generation-of-linkedins-",
+  "linkedin-com-blog-engineering-feed-profile-relevance-boosting-feed-relevance-wit",
+  "linkedin-com-help-linkedin-answer-a1311816",
+  "linkedin-com-help-linkedin-answer-a1340567",
+  "linkedin-com-help-sales-navigator-answer-a7162175",
+  "linkedin-com-legal-professional-community-policies",
+  "linkedin-com-posts-timjurka-the-linkedin-feed-is-where-professionals-activity-74"
+ ],
+ "items": [
+  {
+   "id": "med.linkedin.image",
+   "claim": "LinkedIn (API de posts, MultiImage): mínimo de 2 e máximo de 20 imagens por post (Microsoft Learn, acesso 2026-12-03).",
+   "value": "2-20 imagens",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "learn-microsoft-com-en-us-linkedin-marketing-community-management-shares-multiim",
+   "fonte_titulo": "MultiImage Post API (LinkedIn Community Management) | Microsoft Learn",
+   "nivel": "A",
+   "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/multiimage-post-api"
+  },
+  {
+   "id": "li.ranking.pesos-nao-publicados-q01a",
+   "claim": "Não apresentar pesos como oficiais: nenhuma fonte oficial lida os publica. O post de 12/03/2026 cita só sinais qualitativos (long dwells, likes, comentários, shares) e o explicador oficial (~mai/2026), engajamento de longo prazo. 'Saves' não aparece em trecho oficial; 4×–5× e 2× são de fornecedores.",
+   "value": "sem pesos oficiais",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "linkedin-com-blog-engineering-feed-engineering-the-next-generation-of-linkedins-",
+   "fonte_titulo": "Engineering the next generation of LinkedIn's Feed (12/03/2026, data conforme Siela)",
+   "nivel": "A",
+   "url": "https://linkedin.com/blog/engineering/feed/engineering-the-next-generation-of-linkedins-feed"
+  },
+  {
+   "id": "li.rank.no-official-weights",
+   "claim": "O LinkedIn não publica pesos exatos de sinais; os multiplicadores que circulam (2×, 5×, 15×) são estimativas de terceiros. Rotular cada número como estimativa de fornecedor, com fonte e data.",
+   "value": "sem pesos oficiais",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "linkedin-com-blog-engineering-feed-engineering-the-next-generation-of-linkedins-",
+   "fonte_titulo": "Engineering the next generation of LinkedIn's Feed (12/03/2026, data conforme Siela)",
+   "nivel": "A",
+   "url": "https://linkedin.com/blog/engineering/feed/engineering-the-next-generation-of-linkedins-feed"
+  },
+  {
+   "id": "li.feed.mecanismo-oficial-12mar2026-q01a",
+   "claim": "Post de engenharia do LinkedIn (12/03/2026): recuperação unificada com LLM gera representação de membros e conteúdo; o ranqueador sequencial (Generative Recommender) processa mais de mil interações históricas do membro, em vez de pontuar cada post isoladamente.",
+   "value": ">1.000 interações históricas",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "linkedin-com-blog-engineering-feed-engineering-the-next-generation-of-linkedins-",
+   "fonte_titulo": "Engineering the next generation of LinkedIn's Feed (12/03/2026, data conforme Siela)",
+   "nivel": "A",
+   "url": "https://linkedin.com/blog/engineering/feed/engineering-the-next-generation-of-linkedins-feed"
+  },
+  {
+   "id": "li.ranking.insumos-perfil-autor-q01a",
+   "claim": "O LinkedIn descreve representações de LLM de membros e conteúdo, sinais profissionais (setor, experiência, skills, geografia), contexto e histórico de engajamento do leitor (leu, curtiu, comentou, reabriu, ignorou). 'Perfil do autor' como insumo de ranking não aparece nos trechos oficiais lidos.",
+   "value": "histórico de engajamento do leitor: oficial; perfil do autor: não visto",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "linkedin-com-blog-engineering-feed-engineering-the-next-generation-of-linkedins-",
+   "fonte_titulo": "Engineering the next generation of LinkedIn's Feed (12/03/2026, data conforme Siela)",
+   "nivel": "A",
+   "url": "https://linkedin.com/blog/engineering/feed/engineering-the-next-generation-of-linkedins-feed"
+  },
+  {
+   "id": "li.rank.feed-2026-03-llm-gr",
+   "claim": "Blog de engenharia do LinkedIn (12/03/2026): retrieval unificado por embeddings de LLM + ranking Generative Recommender, que processa mais de mil interações passadas do leitor em vez de pontuar cada post isoladamente. Segundo a Siela, a descrição do post inclui nome, headline, empresa e setor do autor + texto.",
+   "value": ">1000 interações passadas do leitor",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "linkedin-com-blog-engineering-feed-engineering-the-next-generation-of-linkedins-",
+   "fonte_titulo": "Engineering the next generation of LinkedIn's Feed (12/03/2026, data conforme Siela)",
+   "nivel": "A",
+   "url": "https://linkedin.com/blog/engineering/feed/engineering-the-next-generation-of-linkedins-feed"
+  },
+  {
+   "id": "li.hashtags.llm-le-texto-sem-hashtag-q01a",
+   "claim": "Só o LinkedIn foi checado: o sistema de 12/03/2026 (não o 360Brew) gera representação semântica de membros e conteúdo, e os trechos oficiais lidos não dizem que hashtags sejam irrelevantes. A parte de X/Phoenix/Grok não foi verificada aqui (fora do escopo).",
+   "value": "sem afirmação oficial sobre hashtags",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "linkedin-com-blog-engineering-feed-engineering-the-next-generation-of-linkedins-",
+   "fonte_titulo": "Engineering the next generation of LinkedIn's Feed (12/03/2026, data conforme Siela)",
+   "nivel": "A",
+   "url": "https://linkedin.com/blog/engineering/feed/engineering-the-next-generation-of-linkedins-feed"
+  },
+  {
+   "id": "li.feed.profile-relevance-limiar-viral-q01a",
+   "claim": "Blog de engenharia do LinkedIn (09/11/2026, data do metadado de busca): o recuperador Profile Relevance (embeddings de LLM) só recomenda um post depois de uma ação viral (like, comentário ou share) de um membro não conectado; posts relevantes podem alcançar públicos fora da rede.",
+   "value": "limiar: 1 ação viral de não conectado; online: +0,54% Feed Updates Viewed, +0,94% viral rate, -18,8% hide rate",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "linkedin-com-blog-engineering-feed-profile-relevance-boosting-feed-relevance-wit",
+   "fonte_titulo": "Profile Relevance: Boosting Feed Relevance with LLMs at LinkedIn",
+   "nivel": "A",
+   "url": "https://www.linkedin.com/blog/engineering/feed/profile-relevance-boosting-feed-relevance-with-llms-at-linkedin"
+  },
+  {
+   "id": "med.linkedin.video.pages",
+   "claim": "LinkedIn Páginas e Career Pages: vídeo de até 10 min e 5 GB; AVI, QuickTime e MOV deixaram de ser aceitos (Help atualizado há ~4 anos, acesso 2026-12-03). Difere dos 15 min do desktop para membros.",
+   "value": "10 min; 5 GB (Páginas)",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "linkedin-com-help-linkedin-answer-a1311816",
+   "fonte_titulo": "Video specifications for your LinkedIn Pages and Career Pages | LinkedIn Help (Last updated: 4 years ago)",
+   "nivel": "A",
+   "url": "https://www.linkedin.com/help/linkedin/answer/a1311816"
+  },
+  {
+   "id": "cmp.linkedin.automacao-comentario-dm",
+   "claim": "Contrato do Usuário do LinkedIn (8.2): é proibido usar bots ou métodos automatizados não autorizados para enviar ou redirecionar mensagens, comentar, curtir, compartilhar ou impulsionar engajamento inautêntico. A Ajuda do LinkedIn diz que software ou extensão que automatiza atividade não é permitido e viola o Contrato.",
+   "value": "bots/automação para comentar e enviar mensagem: proibidos",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "linkedin-com-help-linkedin-answer-a1340567",
+   "fonte_titulo": "Automated activity on LinkedIn (LinkedIn Help)",
+   "nivel": "A",
+   "url": "https://www.linkedin.com/help/linkedin/answer/a1340567?lang=en"
+  },
+  {
+   "id": "cmp.linkedin.promoted-rotulo",
+   "claim": "Ajuda do LinkedIn (Marketing Solutions): para deixar claro que um conteúdo é anúncio, o LinkedIn adiciona o rótulo “ad”, “promoted” ou “sponsored”; o Sponsored Content é identificado por “Promoted” ou “Sponsored” no canto superior do post, sob o nome da empresa. A versão em português da página não foi lida.",
+   "value": "rótulo 'Promoted'/'Sponsored' = anúncio pago",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "linkedin-com-help-sales-navigator-answer-a7162175",
+   "fonte_titulo": "Ad types in LinkedIn Ads (LinkedIn Marketing Solutions Help)",
+   "nivel": "A",
+   "url": "https://www.linkedin.com/help/sales-navigator/answer/a7162175"
+  },
+  {
+   "id": "cmp.linkedin.pcp-engajamento-artificial",
+   "claim": "Professional Community Policies: “Don't do things to artificially increase engagement with your content. Respond authentically to others' content and don't agree with others ahead of time to like or re-share each other's content.” Vale para pods de engajamento.",
+   "value": "sem engajamento artificial nem combinado",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "linkedin-com-legal-professional-community-policies",
+   "fonte_titulo": "Professional Community Policies",
+   "nivel": "A",
+   "url": "https://www.linkedin.com/legal/professional-community-policies"
+  },
+  {
+   "id": "cmp.linkedin.pcp-spam-promocional",
+   "claim": "Professional Community Policies: “Do not spam members or the platform. We don't allow untargeted, irrelevant, obviously unwanted, unauthorized, inappropriate commercial or promotional, or gratuitously repetitive messages or similar content.”",
+   "value": "sem spam comercial/promocional",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "linkedin-com-legal-professional-community-policies",
+   "fonte_titulo": "Professional Community Policies",
+   "nivel": "A",
+   "url": "https://www.linkedin.com/legal/professional-community-policies"
+  },
+  {
+   "id": "cmp.linkedin.pcp-sorteios",
+   "claim": "Professional Community Policies: “You may not use LinkedIn to hold lotteries, contests, sweepstakes, or giveaways.”",
+   "value": "sem sorteios, concursos ou giveaways",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "linkedin-com-legal-professional-community-policies",
+   "fonte_titulo": "Professional Community Policies",
+   "nivel": "A",
+   "url": "https://www.linkedin.com/legal/professional-community-policies"
+  },
+  {
+   "id": "cmp.linkedin.pcp-midia-sintetica",
+   "claim": "Professional Community Policies do LinkedIn: “Do not share synthetic or manipulated media that depicts a person saying something they did not say or doing something they did not do without clearly disclosing the fake or altered nature of the material.”",
+   "value": "mídia sintética: divulgar a natureza falsa/alterada",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "linkedin-com-legal-professional-community-policies",
+   "fonte_titulo": "Professional Community Policies",
+   "nivel": "A",
+   "url": "https://www.linkedin.com/legal/professional-community-policies"
+  },
+  {
+   "id": "li.feed.explicador-oficial-mai2026-q01a",
+   "claim": "Explicador oficial de Tim Jurka (~mai/2026): o Feed usa recuperação por LLM e generative recommenders e aprende com engajamento de longo prazo (o que o membro lê a fundo, reabre, engaja ou ignora de forma consistente), inclusive trazendo conteúdo de fora da rede imediata.",
+   "value": "data estimada: ~mai/2026",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "linkedin-com-posts-timjurka-the-linkedin-feed-is-where-professionals-activity-74",
+   "fonte_titulo": "LinkedIn Feed Updates for More Relevant Content",
+   "nivel": "A",
+   "url": "https://www.linkedin.com/posts/timjurka_the-linkedin-feed-is-where-professionals-activity-7457822308880134144-iYXb"
+  }
+ ]
+}

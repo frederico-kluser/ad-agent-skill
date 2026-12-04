@@ -1,0 +1,175 @@
+{
+ "pass": 3,
+ "batch": 13,
+ "total": 14,
+ "sources": [
+  "buffer-com-resources-twitter-timeline-algorithm",
+  "businesstoday-in-amp-technology-news-story-esthetic-nightmare-elon-musk-says-has",
+  "linkedin-com-pulse-linkedin-adopts-c2pa-standard-patrick-corrigan-kwldf",
+  "lobste-rs-about",
+  "mornaaman-com",
+  "news-cornell-edu-stories-2023-03-ai-or-human-written-language-assumptions-mislea",
+  "news-ycombinator-com-showhn-html",
+  "techcrunch-com-2026-07-30-linkedin-adds-a-button-to-report-ai-generated-slop"
+ ],
+ "items": [
+  {
+   "id": "ai.pnas2023.deteccao-acaso",
+   "claim": "No PNAS 2023 (Jakesch, Hancock, Naaman), a detecção de linguagem de IA foi 'a toss-up' (comunicado da Cornell, 2023-03-07): as pessoas usaram as mesmas pistas e erraram igual, tomando menções a experiências pessoais e pronomes 'I' por autor humano e fraseado complicado por IA.",
+   "value": "",
+   "tipo": "estudo-controlado",
+   "confianca": "moderada",
+   "fonte": "mornaaman-com",
+   "fonte_titulo": "Mor Naaman | Home",
+   "nivel": "B",
+   "url": "http://www.mornaaman.com"
+  },
+  {
+   "id": "ai.naaman.afiliacao-pnas",
+   "claim": "Mor Naaman é professor no Jacobs Technion-Cornell Institute (Cornell Tech) e de ciência da informação na Cornell Ann S. Bowers College of Computing and Information Science; é coautor, com Jakesch e Hancock, do PNAS 2023 'Human Heuristics for AI-Generated Language Are Flawed'.",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "mornaaman-com",
+   "fonte_titulo": "Mor Naaman | Home",
+   "nivel": "B",
+   "url": "http://www.mornaaman.com"
+  },
+  {
+   "id": "proof.primeira-mao.nao-inimitavel",
+   "claim": "Recomende o detalhe de primeira mão como boa prática de redação, não como algo 'impossível de um modelo gerar' nem prova de autoria humana (PNAS 2023: marcas de experiência pessoal são igualmente prováveis em IA). O valor está em ser verificável pelo leitor: commit, link, número.",
+   "value": [
+    "commit",
+    "link",
+    "número"
+   ],
+   "tipo": "estudo-controlado",
+   "confianca": "moderada",
+   "fonte": "news-cornell-edu-stories-2023-03-ai-or-human-written-language-assumptions-mislea",
+   "fonte_titulo": "AI- or human-written language? Assumptions mislead (comunicado institucional sobre Jakesch, Hancock & Naaman, PNAS 2023)",
+   "nivel": "B",
+   "url": "https://news.cornell.edu/stories/2023/03/ai-or-human-written-language-assumptions-mislead"
+  },
+  {
+   "id": "ai.pnas2023.mais-humano-que-humano",
+   "claim": "Menções a família e vida pessoal e pronomes de 1ª pessoa, tomados como sinal humano, são 'equally likely' em texto de IA; em três experimentos de validação pré-registrados, a IA explorou essas heurísticas e foi avaliada como humana com mais confiabilidade que texto humano real.",
+   "value": "",
+   "tipo": "estudo-controlado",
+   "confianca": "moderada",
+   "fonte": "news-cornell-edu-stories-2023-03-ai-or-human-written-language-assumptions-mislea",
+   "fonte_titulo": "AI- or human-written language? Assumptions mislead (comunicado institucional sobre Jakesch, Hancock & Naaman, PNAS 2023)",
+   "nivel": "B",
+   "url": "https://news.cornell.edu/stories/2023/03/ai-or-human-written-language-assumptions-mislead"
+  },
+  {
+   "id": "ai.linkedin.cr-label-c2pa",
+   "claim": "O LinkedIn exibe o ícone 'Cr' (Content Credentials) em imagens e vídeos que contêm metadados C2PA; ao clicar, o usuário rastreia a origem, a fonte e o histórico da mídia, inclusive se uma ferramenta de IA foi usada e quem criou ou modificou o conteúdo.",
+   "value": "ícone CR = metadados C2PA",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "linkedin-com-pulse-linkedin-adopts-c2pa-standard-patrick-corrigan-kwldf",
+   "fonte_titulo": "LinkedIn Adopts C2PA Standard",
+   "nivel": "D",
+   "url": "https://www.linkedin.com/pulse/linkedin-adopts-c2pa-standard-patrick-corrigan-kwldf"
+  },
+  {
+   "id": "cmp.linkedin.slop-classifiers-private-flag",
+   "claim": "O CPO Hari Srinivasan disse ao TechCrunch (30/07/2026) que o LinkedIn introduz classificadores para identificar AI slop ou conteúdo de baixa qualidade e reduzi-lo nas recomendações de fora da rede; passará a sinalizar em privado, no painel de quem posta, conteúdo visto como inautêntico por uso pesado de IA.",
+   "value": "classificadores + sinal privado (não é rótulo público)",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "techcrunch-com-2026-07-30-linkedin-adds-a-button-to-report-ai-generated-slop",
+   "fonte_titulo": "LinkedIn adds a button to report AI-generated 'slop'",
+   "nivel": "C",
+   "url": "https://techcrunch.com/2026/07/30/linkedin-adds-a-button-to-report-ai-generated-slop"
+  },
+  {
+   "id": "fmt.x.text-vs-image-tradeoff",
+   "claim": "No X, 'texto curto e afiado vence' só em parte: texto lidera a taxa mediana na Buffer (3,56% vs imagem 3,40%, quase empate) e tem ~2× as impressões (Ordinal), mas a imagem converte mais por impressão (0,79% vs 0,68%).",
+   "value": "texto: alcance; imagem: taxa por impressão",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "buffer-com-resources-twitter-timeline-algorithm",
+   "fonte_titulo": "Buffer: guia sobre o algoritmo da timeline do X (título não exibido na extração)",
+   "nivel": "B",
+   "url": "https://buffer.com/resources/twitter-timeline-algorithm/"
+  },
+  {
+   "id": "ch.lobsters.ranking-user-activity",
+   "claim": "Lobsters: o ranking de histórias e comentários vem só da atividade dos usuários (votos iguais, sem prioridade ou penalidade por usuário ou domínio); moderadores não sobem nem descem histórias além de votar; há modificadores de hotness por tag, públicos.",
+   "value": "votos iguais; sem prioridade por usuário/domínio",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "lobste-rs-about",
+   "fonte_titulo": "About | Lobsters",
+   "nivel": "A",
+   "url": "https://lobste.rs/about"
+  },
+  {
+   "id": "ch.lobsters.invite-accountability",
+   "claim": "Lobsters: convites servem a controle de spam e ritmo de cadastro; não há limite de convites por usuário nem vetting oficial, e cada usuário responde por quem convida: contas banidas por spam ou sockpuppeting podem custar ao convidante o direito de convidar ou, raramente, o próprio banimento.",
+   "value": "por convite; convidante responde",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "lobste-rs-about",
+   "fonte_titulo": "About | Lobsters",
+   "nivel": "A",
+   "url": "https://lobste.rs/about"
+  },
+  {
+   "id": "hn.l077-show-hn-confirmed-ask-hn-unverified-q31c",
+   "claim": "Parcial: confirmado só para Show HN - o título deve começar com 'Show HN' (showhn.html, lida em 2026-12-03). 'Ask HN' e a proibição de hashtags ('Nunca use #') não foram confirmados: newsguidelines.html falhou no fetch e o orçamento de chamadas acabou.",
+   "value": "Show HN: confirmado | Ask HN e '0 hashtags': não verificados",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "news-ycombinator-com-showhn-html",
+   "fonte_titulo": "Show HN (página oficial de regras)",
+   "nivel": "A",
+   "url": "https://news.ycombinator.com/showhn.html"
+  },
+  {
+   "id": "hn.show-hn.nao-trivial-sem-pedir-votos",
+   "claim": "As regras oficiais do Show HN exigem projeto não trivial ('Don't post quickly-generated one-offs; anybody can do that now') e proíbem pedir a amigos que votem ou comentem ('That's not ok on HN').",
+   "value": "projeto não trivial; sem pedir votos",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "news-ycombinator-com-showhn-html",
+   "fonte_titulo": "Show HN (página oficial de regras)",
+   "nivel": "A",
+   "url": "https://news.ycombinator.com/showhn.html"
+  },
+  {
+   "id": "hn.show-hn.official-rules-q31c",
+   "claim": "Show HN (oficial): título começa com 'Show HN'; só para algo que se possa testar (blog posts, cadastros, newsletters e listas são submissão comum); sem landing pages, fundraisers nem trabalho não pronto; projeto não trivial; não pedir upvote a amigos; versão menor não basta (grande reformulação provavelmente sim).",
+   "value": "título 'Show HN'; testável; não trivial; sem pedir upvote",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "news-ycombinator-com-showhn-html",
+   "fonte_titulo": "Show HN (página oficial de regras)",
+   "nivel": "A",
+   "url": "https://news.ycombinator.com/showhn.html"
+  },
+  {
+   "id": "hn.show-hn.prefixo-e-escopo",
+   "claim": "Na página oficial do HN, o título deve começar com 'Show HN' e só vale para algo que as pessoas possam experimentar: posts de blog, páginas de cadastro, newsletters, landing pages e captação de fundos não valem (use submissão comum).",
+   "value": "Show HN",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "news-ycombinator-com-showhn-html",
+   "fonte_titulo": "Show HN (página oficial de regras)",
+   "nivel": "A",
+   "url": "https://news.ycombinator.com/showhn.html"
+  },
+  {
+   "id": "x.hashtags.musk-stop-2024-12",
+   "claim": "Em 17/dez/2024 Elon Musk postou 'Please stop using hashtags. The system doesn't need them anymore and they look ugly.' (relatado por Meio & Mensagem, Economic Times e BusinessToday).",
+   "value": "17/dez/2024",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "businesstoday-in-amp-technology-news-story-esthetic-nightmare-elon-musk-says-has",
+   "fonte_titulo": "'Esthetic nightmare': Elon Musk says hashtags will be banned on X ads starting tomorrow",
+   "nivel": "C",
+   "url": "https://www.businesstoday.in/amp/technology/news/story/esthetic-nightmare-elon-musk-says-hashtags-will-be-banned-on-x-ads-starting-tomorrow-481950-2025-06-26"
+  }
+ ]
+}

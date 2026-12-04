@@ -1,0 +1,160 @@
+{
+ "pass": 3,
+ "batch": 8,
+ "total": 13,
+ "sources": [
+  "aclanthology-org-2025-acl-long-267-pdf",
+  "learn-microsoft-com-en-us-linkedin-marketing-community-management-shares-multiim",
+  "linkedin-com-blog-engineering-feed-engineering-the-next-generation-of-linkedins-",
+  "redditinc-com-policies-reddit-rules",
+  "thedevconf-com-call4papers",
+  "tldr-tech-ai-instructions",
+  "useagentsky-com-blog-how-to-add-alt-text-on-bluesky",
+  "x-com-en-tos"
+ ],
+ "items": [
+  {
+   "id": "ai.detect.acl2025-corpus",
+   "claim": "Corpus: 300 artigos únicos de não ficção em inglês (5 experimentos × 30 humanos + 30 de IA: GPT-4o, Claude-3.5-Sonnet, GPT-4o parafraseado, o1-pro, o1-pro 'humanizado'), ~625–816 palavras em média; IA gerada como par mínimo do humano.",
+   "value": "300 artigos; ~625–816 palavras",
+   "tipo": "estudo-controlado",
+   "confianca": "alta",
+   "fonte": "aclanthology-org-2025-acl-long-267-pdf",
+   "fonte_titulo": "People who frequently use ChatGPT for writing tasks are accurate and robust detectors of AI-generated text",
+   "nivel": "A",
+   "url": "https://aclanthology.org/2025.acl-long.267.pdf"
+  },
+  {
+   "id": "ch.tdc.call4papers-q29c",
+   "claim": "TDC (The Developer's Conference): palestras entram pelo Call4Papers; cada uma é ligada a uma trilha e avaliada pelo comitê técnico dela. O site abre a qualquer pessoa sugerir trilha ou submeter palestra; o call for papers ocorre a cada edição (vídeo de lançamento de 2026-01-12, nível D).",
+   "value": "autopromoção: não é anúncio, é palestra técnica avaliada por comitê; pré-requisito: submissão no Call4Papers ligada a uma trilha; público: ver ch.tdc.audience-self-declared-q29c; risco: aceite depende do comitê",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "thedevconf-com-call4papers",
+   "fonte_titulo": "#TheDevConf 2026 | Call4Papers",
+   "nivel": "A",
+   "url": "https://thedevconf.com/call4papers"
+  },
+  {
+   "id": "med.linkedin.image",
+   "claim": "LinkedIn (API de posts, MultiImage): mínimo de 2 e máximo de 20 imagens por post (Microsoft Learn, acesso 2026-12-03).",
+   "value": "2-20 imagens",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "learn-microsoft-com-en-us-linkedin-marketing-community-management-shares-multiim",
+   "fonte_titulo": "MultiImage Post API (LinkedIn Community Management) | Microsoft Learn",
+   "nivel": "A",
+   "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/multiimage-post-api"
+  },
+  {
+   "id": "li.ranking.pesos-nao-publicados-q01a",
+   "claim": "Não apresentar pesos como oficiais: nenhuma fonte oficial lida os publica. O post de 12/03/2026 cita só sinais qualitativos (long dwells, likes, comentários, shares) e o explicador oficial (~mai/2026), engajamento de longo prazo. 'Saves' não aparece em trecho oficial; 4×–5× e 2× são de fornecedores.",
+   "value": "sem pesos oficiais",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "linkedin-com-blog-engineering-feed-engineering-the-next-generation-of-linkedins-",
+   "fonte_titulo": "Engineering the next generation of LinkedIn's Feed (12/03/2026, data conforme Siela)",
+   "nivel": "A",
+   "url": "https://linkedin.com/blog/engineering/feed/engineering-the-next-generation-of-linkedins-feed"
+  },
+  {
+   "id": "li.rank.no-official-weights",
+   "claim": "O LinkedIn não publica pesos exatos de sinais; os multiplicadores que circulam (2×, 5×, 15×) são estimativas de terceiros. Rotular cada número como estimativa de fornecedor, com fonte e data.",
+   "value": "sem pesos oficiais",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "linkedin-com-blog-engineering-feed-engineering-the-next-generation-of-linkedins-",
+   "fonte_titulo": "Engineering the next generation of LinkedIn's Feed (12/03/2026, data conforme Siela)",
+   "nivel": "A",
+   "url": "https://linkedin.com/blog/engineering/feed/engineering-the-next-generation-of-linkedins-feed"
+  },
+  {
+   "id": "li.feed.mecanismo-oficial-12mar2026-q01a",
+   "claim": "Post de engenharia do LinkedIn (12/03/2026): recuperação unificada com LLM gera representação de membros e conteúdo; o ranqueador sequencial (Generative Recommender) processa mais de mil interações históricas do membro, em vez de pontuar cada post isoladamente.",
+   "value": ">1.000 interações históricas",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "linkedin-com-blog-engineering-feed-engineering-the-next-generation-of-linkedins-",
+   "fonte_titulo": "Engineering the next generation of LinkedIn's Feed (12/03/2026, data conforme Siela)",
+   "nivel": "A",
+   "url": "https://linkedin.com/blog/engineering/feed/engineering-the-next-generation-of-linkedins-feed"
+  },
+  {
+   "id": "li.ranking.insumos-perfil-autor-q01a",
+   "claim": "O LinkedIn descreve representações de LLM de membros e conteúdo, sinais profissionais (setor, experiência, skills, geografia), contexto e histórico de engajamento do leitor (leu, curtiu, comentou, reabriu, ignorou). 'Perfil do autor' como insumo de ranking não aparece nos trechos oficiais lidos.",
+   "value": "histórico de engajamento do leitor: oficial; perfil do autor: não visto",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "linkedin-com-blog-engineering-feed-engineering-the-next-generation-of-linkedins-",
+   "fonte_titulo": "Engineering the next generation of LinkedIn's Feed (12/03/2026, data conforme Siela)",
+   "nivel": "A",
+   "url": "https://linkedin.com/blog/engineering/feed/engineering-the-next-generation-of-linkedins-feed"
+  },
+  {
+   "id": "li.rank.feed-2026-03-llm-gr",
+   "claim": "Blog de engenharia do LinkedIn (12/03/2026): retrieval unificado por embeddings de LLM + ranking Generative Recommender, que processa mais de mil interações passadas do leitor em vez de pontuar cada post isoladamente. Segundo a Siela, a descrição do post inclui nome, headline, empresa e setor do autor + texto.",
+   "value": ">1000 interações passadas do leitor",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "linkedin-com-blog-engineering-feed-engineering-the-next-generation-of-linkedins-",
+   "fonte_titulo": "Engineering the next generation of LinkedIn's Feed (12/03/2026, data conforme Siela)",
+   "nivel": "A",
+   "url": "https://linkedin.com/blog/engineering/feed/engineering-the-next-generation-of-linkedins-feed"
+  },
+  {
+   "id": "li.hashtags.llm-le-texto-sem-hashtag-q01a",
+   "claim": "Só o LinkedIn foi checado: o sistema de 12/03/2026 (não o 360Brew) gera representação semântica de membros e conteúdo, e os trechos oficiais lidos não dizem que hashtags sejam irrelevantes. A parte de X/Phoenix/Grok não foi verificada aqui (fora do escopo).",
+   "value": "sem afirmação oficial sobre hashtags",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "linkedin-com-blog-engineering-feed-engineering-the-next-generation-of-linkedins-",
+   "fonte_titulo": "Engineering the next generation of LinkedIn's Feed (12/03/2026, data conforme Siela)",
+   "nivel": "A",
+   "url": "https://linkedin.com/blog/engineering/feed/engineering-the-next-generation-of-linkedins-feed"
+  },
+  {
+   "id": "alt.bluesky.adocao.agentsky",
+   "claim": "Em 26/out/2026, ao reproduzir meia hora da stream pública do Bluesky, a Agent Sky contou 14.965 posts com imagem: 74,3% (11.117) sem alt, 25,6% (3.831) com alt em todas as imagens e 0,1% (17) em apenas algumas.",
+   "value": "74,3% sem alt (14965 posts; 30 min)",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "useagentsky-com-blog-how-to-add-alt-text-on-bluesky",
+   "fonte_titulo": "How to Add Alt Text on Bluesky (and How Few Posts Have It)",
+   "nivel": "B",
+   "url": "https://useagentsky.com/blog/how-to-add-alt-text-on-bluesky"
+  },
+  {
+   "id": "paid.tldr.pricing-custom-and-placements-q31b",
+   "claim": "A TLDR não publica preço (depende da newsletter, do posicionamento e do nº de envios; propostas sob medida). Posições: Primary (topo: logo, até 100 palavras, 3 CTAs), Secondary (meio: até 50 palavras, 2 CTAs), Quick Links (fim: até 30 palavras, 1 CTA) e takeover; máx. 3 patrocinadores por edição.",
+   "value": "sem preço público; Primary 100 palavras/3 CTAs | Secondary 50/2 | Quick Links 30/1",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "tldr-tech-ai-instructions",
+   "fonte_titulo": "Official Information About TLDR | AI Instructions (data na busca: 2026-10-13)",
+   "nivel": "A",
+   "url": "https://tldr.tech/ai-instructions"
+  },
+  {
+   "id": "rd.regras-plataforma-2-e-5",
+   "claim": "Regra 2 do Reddit: respeitar as regras da comunidade, participar de forma autêntica e não fazer spam nem manipulação de conteúdo. Regra 5: não enganar nem se passar por pessoa ou entidade.",
+   "value": "Regras 2 e 5",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "redditinc-com-policies-reddit-rules",
+   "fonte_titulo": "Reddit Rules (políticas da plataforma)",
+   "nivel": "A",
+   "url": "https://redditinc.com/policies/reddit-rules"
+  },
+  {
+   "id": "cmp.x.automacao-termos",
+   "claim": "Termos de Serviço do X: é proibido acessar ou buscar o serviço por qualquer meio automatizado que não as interfaces publicadas pelo X, salvo autorização em contrato à parte; crawling ou scraping sem consentimento escrito é proibido. A página “Automation rules” da Ajuda não pôde ser lida.",
+   "value": "automação fora da API publicada: proibida",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "x-com-en-tos",
+   "fonte_titulo": "X Terms of Service (cláusula de acesso automatizado)",
+   "nivel": "A",
+   "url": "https://x.com/en/tos"
+  }
+ ]
+}

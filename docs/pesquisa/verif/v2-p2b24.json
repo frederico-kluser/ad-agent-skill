@@ -1,0 +1,100 @@
+{
+  "verificador": "V2-P2B24",
+  "pass": 2,
+  "batch": 24,
+  "registros": [
+    {
+      "id": "bp.postmortem.cloudflare.mechanism-and-no-attack",
+      "veredito": "confirmada",
+      "evidencia": "The issue was not caused, directly or indirectly, by a cyber attack or malicious activity of any kind.",
+      "metodo": "web_fetch",
+      "url_lida": "https://blog.cloudflare.com/18-november-2025-outage",
+      "nota": "O post também diz que o feature file dobrou de tamanho e foi propagado a todas as máquinas da rede, e que o software de roteamento tinha um limite de tamanho abaixo do tamanho dobrado, o que o fez falhar."
+    },
+    {
+      "id": "bsky.img.size-api-reject-unconfirmed",
+      "veredito": "parcial",
+      "evidencia": "CDNs may serve transformed (resized, transcoded, etc) versions of the original blob",
+      "metodo": "web_fetch",
+      "url_lida": "https://atproto.com/guides/images-and-video",
+      "nota": "A parte do CDN está literal no guia; o resto da afirmação não está na fonte citada e não foi confirmado em fonte primária.",
+      "valor_correto": "A doc citada confirma apenas que CDNs podem servir versões transformadas do blob. Ela não menciona maxSize 2000000, não fala de compressImage e não contém a frase do time sobre blob size validation. Indícios externos: post de bnewbold no atmosphere.community (abr/2026) diz que o lexicon limitava 1 MByte e seria elevado a 2 MByte; a discussion #2845 do atproto (2024) mostra o AppView aceitando blobs acima do maxSize."
+    },
+    {
+      "id": "ai.humanizer.repo-stars-forks",
+      "veredito": "parcial",
+      "evidencia": "\"stargazers_count\": 76709, \"forks_count\": 6042",
+      "metodo": "web_fetch",
+      "url_lida": "https://api.github.com/repos/blader/humanizer",
+      "nota": "A recomendação de escrever cerca de 73 mil estrelas (nov/2026) envelheceu: em 03/12/2026 o valor vivo já é ~76,7 mil e 6.042 forks.",
+      "valor_correto": "API lida em 2026-12-03 (UTC): stargazers_count 76.709, forks_count 6.042, license MIT, created_at 2026-01-18T05:30:15Z, updated_at 2026-12-03T23:22:25Z. Os valores do brief (73.545 estrelas, 5.771 forks, updated_at 2026-11-25T20:16:22Z) não se reproduzem agora; o contador cresce rápido."
+    },
+    {
+      "id": "ai.humanizer.open-source-and-sources",
+      "veredito": "confirmada",
+      "evidencia": "Wikipedia: Signs of AI writing is the source for the pattern list.",
+      "metodo": "web_fetch",
+      "url_lida": "https://raw.githubusercontent.com/blader/humanizer/main/README.md",
+      "nota": "README: WikiProject AI Cleanup mantém a página; cita El Attar, Dönmez, Maurer e Falenska (arXiv 2606.04177, 2026) como fonte da cautela de que os sinais mudam com modelo e tipo de texto; licença MIT confirmada na API do GitHub (license.spdx_id MIT)."
+    },
+    {
+      "id": "ch.alura.podcast-network-q29c",
+      "veredito": "confirmada",
+      "evidencia": "Conecte-se aos podcasts da Alura, da FIAP e da PM3 que, juntas, formam o maior ecossistema de ensino tech do Brasil.",
+      "metodo": "urllib",
+      "url_lida": "https://www.alura.com.br/bf-FH-LUIZ/podcasts",
+      "nota": "Frase literal na meta description e no texto. O HTML tem 8 botões data-podcast: decode, devsemfronteiras, fiapcast, hipsterstalks, hipsterstech, iasobcontrole, likeaboss, mesadeproduto, com aria-label Mostrar episódios de Hipsters Ponto Talks, Hipsters Ponto Tech, Like A Boss, Dev sem Fronteiras, IA Sob Controle, Mesa de Produto, Decode e FIAPCast. Maior ecossistema é autodeclarado, como o brief registra."
+    },
+    {
+      "id": "img.prompt.negative-space-background",
+      "veredito": "confirmada",
+      "evidencia": "Excellent for creating backgrounds for websites, presentations, or marketing materials where text will be overlaid.",
+      "metodo": "web_fetch",
+      "url_lida": "https://ai.google.dev/gemini-api/docs/image-generation",
+      "nota": "Seção 5, Minimalist & negative space design: template com assunto posicionado num canto do quadro (bottom-right/top-left) e [Aspect ratio] declarada no fim."
+    },
+    {
+      "id": "img.prompt.gemini-template",
+      "veredito": "parcial",
+      "evidencia": "Create a [image type] for [brand/concept] with the text \"[text to render]\" in a [font style]. The design should be [style description], with a [color scheme].",
+      "metodo": "web_fetch",
+      "url_lida": "https://ai.google.dev/gemini-api/docs/image-generation",
+      "nota": "A substância (template, fonte descritiva, texto antes da imagem) está confirmada; só a etiqueta e a atribuição Google Cloud ficaram sem fonte.",
+      "valor_correto": "O template está literal na seção Accurate text in images e a doc diz Be clear about the text, the font style (descriptively). A doc também diz When generating text for an image, Gemini works best if you first generate the text and then ask for an image with the text. O que não se confirma é o rótulo text-first hack atribuído ao Google Cloud: não aparece nesta página (ai.google.dev) nem na busca."
+    },
+    {
+      "id": "cmp.provenance.generated-images",
+      "veredito": "confirmada",
+      "evidencia": "Images generated with ChatGPT or the OpenAI API include both signals.",
+      "metodo": "web_fetch",
+      "url_lida": "https://help.openai.com/en/articles/8912793-provenance-signals-in-content-processed-by-openai-tools",
+      "nota": "OpenAI: Content Credentials podem se perder com screenshot ou conversão de arquivo; SynthID foi feito para resistir a light edits, copying and pasting, cropping e screenshots, mas heavy image cropping e file compression podem torná-lo indetectável. Google: a doc do Gemini repete All generated images include a SynthID watermark."
+    },
+    {
+      "id": "style.burst.sentence-length-language-dependent",
+      "veredito": "confirmada",
+      "evidencia": "The ES contrast is particularly striking: the human original has a mean sentence length nearly 2.2 times that of the GPT original (Human: 19.6 vs. GPT: 8.9 words).",
+      "metodo": "urllib",
+      "url_lida": "https://aclanthology.org/2026.stygenai-1.5.pdf",
+      "nota": "O PDF também diz que os GPT originals são sistematicamente mais curtos que os humanos em duas das três línguas (ES e PT-Br) e que em EN o GPT é ligeiramente mais longo (GPT 12.7 vs humano 10.2 palavras). Publicado pela EAMT no primeiro workshop StyGenAI (jun/2026), hospedado no ACL Anthology; não é conferência ACL."
+    },
+    {
+      "id": "ai.maxplanck.humanos-imitam-llm",
+      "veredito": "parcial",
+      "evidencia": "Across the GPT-score distribution the effect is unidirectional: ChatGPT-preferred words accelerate in spoken use, but ChatGPT-disfavored words do not show a corresponding decline",
+      "metodo": "web_fetch",
+      "url_lida": "https://arxiv.org/html/2409.01754v4",
+      "nota": "A citação do brief aponta para o paper errado: os resultados são do v4 do arXiv, não do LREC.",
+      "valor_correto": "O conteúdo confere com Yakura et al., arXiv:2409.01754v4 (16/07/2026): efeito unidirecional, trajetória não monótona e reversão de delve. Mas o paper citado no brief (2026.lrec-1.484) é de Juzek, Ming e Hernandez e só cita Yakura et al. 2024 como trabalho relacionado, dizendo que a atribuição causal permanece incompleta; o v4 fala em complementary empirical evidence, não em primeira evidência."
+    },
+    {
+      "id": "style.burst.stylometric-14-features-2026",
+      "veredito": "refutada",
+      "evidencia": "entropy and lexical diversity have the highest feature stability score, and their mean permutation importance across conditions is significantly higher than that of all other features.",
+      "metodo": "urllib",
+      "url_lida": "https://aclanthology.org/2026.emnlp-main.1725.pdf",
+      "nota": "Erro central: números da Tabela 18 (edição) apresentados como geração, e burstiness incluída entre as features mais estáveis, o que o texto nega.",
+      "valor_correto": "O paper usa 14 features, mas diz que entropia e diversidade lexical têm o maior feature stability score (LD em 13 de 14 condições; entropia em 12 de 14); burstiness é a 3a em importância de permutação no Global, porém não se mantém consistente entre domínios e geradores e é menos estável que entropia e diversidade lexical. Os valores 0,29/0,08/0,25/−0,17/0,03 (burstiness) e a faixa −0,19 a 0,57 (tamanho médio de frase) estão na Tabela 18 (Cohen d por domínio) da análise de EDIÇÃO por IA, não da geração, e incluem coeficiente negativo (−0,17). A geração se caracteriza pelo aumento conjunto de diversidade lexical e entropia."
+    }
+  ]
+}

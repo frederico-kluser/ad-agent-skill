@@ -1,0 +1,140 @@
+{
+ "verificador": "V2-P1B21",
+ "pass": 1,
+ "batch": 21,
+ "registros": [
+  {
+   "id": "fmt.linkedin.flypost-intra-creator",
+   "veredito": "confirmada",
+   "evidencia": "The same person's image posts earned 35% more reactions than their own text posts. It worked for 73% of the 1,047 creators we could test this way",
+   "metodo": "web_fetch",
+   "url_lida": "https://www.flypost.io/learn/linkedin-algorithm-study-data",
+   "nota": "Metodologia explicita: cada claim compara o criador com os proprios posts, >=3 posts de cada lado; nao ha randomizacao nem atribuicao aleatoria de formato - so posts publicados observados. 'Observacional intra-criador' e a descricao correta; 'experimento controlado' seria errado."
+  },
+  {
+   "id": "ai.flypost.types-vs-text",
+   "veredito": "confirmada",
+   "evidencia": "Image 1.35x +35% | Video 1.15x +15% | Document carousel 1.11x +11% | Link 0.89x -11% | Poll 0.42x -58%",
+   "metodo": "web_fetch",
+   "url_lida": "https://www.flypost.io/learn/types-of-linkedin-posts",
+   "nota": "Tabela do teste justo (mesmo criador) traz os cinco numeros; a recomendacao literal 'Use an image by default, text when the words are the point' tambem consta. Enquete 0,42x = 'menos da metade', como diz a claim."
+  },
+  {
+   "id": "ai.klaviyo.58-ai-holdouts-only",
+   "veredito": "confirmada",
+   "evidencia": "The AI Holdout: low trust, low frequency ... 58% say they trust brands less for using AI-generated content.",
+   "metodo": "web_fetch",
+   "url_lida": "https://www.klaviyo.com/solutions/ai/consumer-trust-in-ai",
+   "nota": "A URL do brief (ai-consumer-trends) confirma as 4 personas mas nao traz o 58%; o numero esta na pagina Klaviyo da mesma pesquisa 2026 e e atribuido so aos AI Holdouts. Skeptics = 36%, Enthusiasts = 39%, logo o 58% nao e indice geral de consumidores - a ressalva da claim procede."
+  },
+  {
+   "id": "ai.klaviyo.32-generic-ai-trust-less",
+   "veredito": "confirmada",
+   "evidencia": "Nearly 1 in 5 consumers told us that they see low-quality or generic AI content from brands weekly ... 32% say it makes them trust brands less.",
+   "metodo": "web_fetch",
+   "url_lida": "https://www.klaviyo.com/marketing-resources/ai-consumer-trends?dclid=CIKshdbvrpMDFRkPiAkdOEwbEg",
+   "nota": "Trecho replicado tambem em klaviyo.com/solutions/ai/consumer-trust-in-ai. Amostra '8,000+ global consumers' declarada na propria pagina do brief."
+  },
+  {
+   "id": "paid.google-search.metadata-b2b-2025-q31c",
+   "veredito": "confirmada",
+   "evidencia": "Google Ads | 56 | 6.33% | $9.76 | $617.91 | 1.9% | $524 ... Google Ads' $617.91 CPM is not 'ten times worse' than LinkedIn's $63.19",
+   "metodo": "web_fetch",
+   "url_lida": "https://metadata.io/b2b-advertising-benchmarks",
+   "nota": "DEFEITO DE FONTE NO BRIEF: a url/fonte registada (localiq) nao contem nenhum destes numeros. Os cinco valores (56 anunciantes, CTR 6,33%, CPC US$ 9,76, clique->lead 1,9%, CPL US$ 524, CPM US$ 617,91) batem exatamente em metadata.io/b2b-advertising-benchmarks, que deve ser a fonte citada. A ressalva sobre CPM de busca x feed e literal da fonte."
+  },
+  {
+   "id": "paid.google-search.wordstream-2026-all-industries-q31c",
+   "veredito": "parcial",
+   "evidencia": "The average CPC for search advertising across all industries in 2026 is $5.42. ... the average CTR ... is 6.64% ... The average CPL ... is $66.69 ... conversion rate ... 8.18%.",
+   "valor_correto": "Os quatro valores estao exatos (CTR 6,64%, CPC US$ 5,42, CVR 8,18%, CPL US$ 66,69) e as 23 industrias conferem, mas '13.000+ campanhas' e 'abr/2025-mar/2026' NAO constam da fonte primaria (a pagina diz apenas 'thousands of our customers' advertising campaigns'). Secundarios repetem 13.000+/23 industrias/abr-2025-mar-2026, porem a Search Engine Land fala em 'more than 16,000 campaigns' para a mesma edicao - o tamanho da amostra e contestado. A CVR de 7,52% da edicao 2025 e corroborada por secundarios (16.446 campanhas, abr/24-mar/25).",
+   "metodo": "web_fetch",
+   "url_lida": "https://localiq.com/blog/search-advertising-benchmarks",
+   "nota": "Confirmado tambem que a tabela de 23 industrias nao tem linha de software/tecnologia."
+  },
+  {
+   "id": "ai.sprout.unlabeled-ai-top-gripe",
+   "veredito": "confirmada",
+   "evidencia": "The top grievance (28%) is posting AI-generated content without a clear label. ... Over half (56%) of users report seeing AI slop 'often' or 'very often,' with 83% encountering it at least sometimes.",
+   "metodo": "web_fetch",
+   "url_lida": "https://sproutsocial.substack.com/p/less-slop-more-intention-how-2026",
+   "nota": "28% e 56% confirmados no canal oficial da Sprout; 83% 'at least sometimes' aparece tambem no Stat Library da Sprout (sproutsocial.com/insights/stats) e o 56% no press release de 25/03/2026. O PDF indicado no brief esta inacessivel (404 no fetch direto; o snapshot Wayback nao devolve texto), mas os tres numeros foram lidos em fontes oficiais da propria Sprout."
+  },
+  {
+   "id": "ai.sprout.unfollow-ai-slop",
+   "veredito": "parcial",
+   "evidencia": "50% of Gen Z have already blocked, muted, or unfollowed a brand or creator because their content felt like AI slop.",
+   "valor_correto": "Os 50% da Gen Z estao confirmados (press release e Substack oficiais da Sprout). Os 44% dos millennials NAO aparecem em nenhuma publicacao oficial da Sprout que consegui ler: o unico '44%' nas fontes oficiais e outra coisa - '44% of Gen X discovering news on social' -, e o PDF primario do brief esta inacessivel (404). O 44% de millennials para este comportamento so foi visto em secundarios (que listam 50% Gen Z / 44% millennials / 38% Gen X / 29% boomers).",
+   "metodo": "web_fetch",
+   "url_lida": "https://www.globenewswire.com/news-release/2026/03/25/3262239/0/en/Social-Media-is-Now-the-Top-Source-for-Breaking-News-New-Sprout-Social-Research-Finds.html",
+   "nota": "Amostra da pesquisa (declarada no release): 2.250 usuarios de redes sociais nos EUA, Reino Unido e Australia, campo de 5 a 9/02/2026."
+  },
+  {
+   "id": "paid.all.metadata-cpl-by-platform-q31c",
+   "veredito": "confirmada",
+   "evidencia": "Across 153 B2B advertisers and $57.6M of 2025 spend: LinkedIn costs $202 per lead at a 0.67% click-through rate, Facebook $145, Instagram $138 and Google Ads $524.",
+   "metodo": "web_fetch",
+   "url_lida": "https://metadata.io/b2b-advertising-benchmarks",
+   "nota": "Tabela por canal: LinkedIn n=138 CTR 0,67% CPL 202; Facebook n=71 CPL 145; Instagram n=49 CPL 138; Google Ads n=56 CPL 524. Populacao e gasto (153 anunciantes, US$ 57,6 mi) batem."
+  },
+  {
+   "id": "paid.linkedin.metadata-method-conflict-q31c",
+   "veredito": "confirmada",
+   "evidencia": "Figures are spend-weighted aggregates, not averages of advertiser averages. A cut is published only with at least 5 advertisers, $50,000 of spend, and no single advertiser above half of it.",
+   "metodo": "web_fetch",
+   "url_lida": "https://metadata.io/b2b-advertising-benchmarks",
+   "nota": "'the dataset is a CSV under CC BY 4.0' e 'anonymized dataset, 111 published cuts, CC BY 4.0' confirmam a licenca; 'Cuts that fail those thresholds are absent rather than zeroed' confirma a supressao. Populacao: 153 anunciantes que rodaram midia paga via Metadata em 2025 (corte LinkedIn n=138). 'Vende plataforma de midia paga B2B' e inferencia sustentada pela propria fonte, nao um numero."
+  },
+  {
+   "id": "paid.linkedin.cpl-benchmarks-q31c",
+   "veredito": "parcial",
+   "evidencia": "The weighted $202 sits at the 26th percentile. The advertiser in the middle of the market pays $376 ... p10 | $109 | p25 | $196 | Median | $376 | p75 | $658 | p90 | $1,340",
+   "valor_correto": "A parte Metadata esta exata (US$ 202 ponderado = percentil 26; mediana 376; p10 109; p25 196; p75 658; p90 1.340), mas a pagina diz '138 advertisers' e nao informa '88 anunciantes' para a distribuicao. Os valores da Kiin Labs (US$ 164 lead de conteudo / US$ 343 pedido de demo) nao estao nesta pagina: sao de outra fonte (Kiin Labs, relatorio de Lead Gen Forms, 489 anunciantes) e so foram corroborados por secundarios; 'US$ 292 so EUA' nao foi localizado em nenhuma fonte lida.",
+   "metodo": "web_fetch",
+   "url_lida": "https://metadata.io/linkedin-ads-cost-b2b",
+   "nota": "A claim agrega fontes diferentes sob uma unica fonte/url (metadata.io), que nao contem as cifras de Kiin Labs."
+  },
+  {
+   "id": "paid.linkedin.ctr-benchmarks-q31c",
+   "veredito": "parcial",
+   "evidencia": "Click-through rate is 0.67% and 5.9% of clicks convert. Across 138 advertisers, 2025.",
+   "valor_correto": "0,67% (ponderado por gasto, 138 anunciantes, 2025) esta exato. Mas 0,96% 'qualquer clique' e 0,23% 'landing page' (Kiin Labs) NAO estao na pagina citada e nao foram localizados em fonte Kiin lida; e o 0,42% de imagem unica da ZenABM aparece em secundarios (mediana ZenABM), porem com populacao diferente da descrita: a ZenABM declara 161.256 anuncios em 211 empresas no relatorio 2026, nao '2.828 anuncios em 7 empresas'.",
+   "metodo": "web_fetch",
+   "url_lida": "https://metadata.io/linkedin-ads-cost-b2b",
+   "nota": "A pagina Metadata so traz cifras proprias; os cortes Kiin/ZenABM da claim vem de outras publicacoes, e o denominador da ZenABM conflita com o que a propria ZenABM publica."
+  },
+  {
+   "id": "paid.linkedin.metadata-format-cpl-q31c",
+   "veredito": "confirmada",
+   "evidencia": "Document ads, at $142 per lead against $200 for image and $265 for video. ... Conversation ads are the most expensive at $362.",
+   "metodo": "web_fetch",
+   "url_lida": "https://metadata.io/linkedin-ads-cost-b2b",
+   "nota": "Tabela de formato: Document 142, Image 200, Video 265, Conversation 362 - os quatro valores exatos."
+  },
+  {
+   "id": "paid.linkedin.cpc-no-single-number-q31c",
+   "veredito": "parcial",
+   "evidencia": "A B2B lead from LinkedIn costs $202 on a spend-weighted basis, at $9.39 per click and $63.19 per thousand impressions.",
+   "valor_correto": "So o US$ 9,39 (ponderado por gasto, todos os formatos, Metadata) esta na pagina citada. Os demais vem de fora: US$ 4,19 e US$ 17,54 (Kiin Labs) aparecem em secundarios como ~US$ 4 'por qualquer clique' e ~US$ 18 'por clique que chega ao site' (medianas); US$ 13,23 (ZenABM, imagem unica) aparece em secundarios que reproduzem a mediana ZenABM; os EUR 5,98 da Dreamdata nao foram verificados em nenhuma fonte lida.",
+   "metodo": "web_fetch",
+   "url_lida": "https://metadata.io/linkedin-ads-cost-b2b",
+   "nota": "A tese da claim (CPC depende da definicao; nao ha numero unico) e sustentada pelos dados, mas a atribuicao de todas as cifras a metadata.io e incorreta."
+  },
+  {
+   "id": "ai.pnas2023.deteccao-acaso",
+   "veredito": "confirmada",
+   "evidencia": "proficiency at detecting AI-generated language was a toss-up across the board ... erroneously assuming that mentions of personal experiences and the use of 'I' pronouns indicated human authors",
+   "metodo": "web_fetch",
+   "url_lida": "https://news.cornell.edu/stories/2023/03/ai-or-human-written-language-assumptions-mislead",
+   "nota": "O texto 'a toss-up', as mesmas pistas e o erro simetrico estao literais no comunicado da Cornell Chronicle; o release diz que o artigo saiu 'March 7' na PNAS (PNAS: publicado online 07/03/2023, vol. 120 n. 11). A URL do brief (mornaaman.com) nao contem esse texto - a fonte real da claim e o comunicado da Cornell."
+  },
+  {
+   "id": "ai.naaman.afiliacao-pnas",
+   "veredito": "confirmada",
+   "evidencia": "Mor Naaman, professor at the Jacobs Technion-Cornell Institute at Cornell Tech and of information science at the Cornell Ann S. Bowers College of Computing and Information Science",
+   "metodo": "web_fetch",
+   "url_lida": "https://news.cornell.edu/stories/2023/03/ai-or-human-written-language-assumptions-mislead",
+   "nota": "A afiliacao completa e o PNAS 2023 com Jakesch (lead author) e Hancock (co-autor) estao literais nesse comunicado. A URL do brief (mornaaman.com) confirma apenas 'Professor of Information Science, Cornell Tech' e lista o artigo 'Human Heuristics for AI-Generated Language Are Flawed' (PNAS, 2023) - os nomes exatos do instituto e da faculdade nao estao la."
+  }
+ ]
+}

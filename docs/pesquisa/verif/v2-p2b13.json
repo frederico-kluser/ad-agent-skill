@@ -1,0 +1,153 @@
+{
+ "verificador": "V2-P2B13",
+ "pass": 2,
+ "batch": 13,
+ "registros": [
+  {
+   "id": "tool.vhs.set-size",
+   "veredito": "confirmada",
+   "evidencia": "`Set Columns` cannot be combined with `Set Width` — use one or the other to control the terminal's width.",
+   "metodo": "web_fetch",
+   "url_lida": "https://raw.githubusercontent.com/charmbracelet/vhs/main/README.md",
+   "nota": "Tutorial: 'Set up a 1200x600 terminal with 46px font' (Set Width 1200 / Set Height 600); exemplos isolados 'Set Width 300' e 'Set Height 1000'; Set Columns = colunas (character cells) com exemplo 100 e Set Rows = linhas com exemplo 40, cada um 'cannot be combined' com o Width/Height correspondente. O README nao escreve literalmente 'pixels' nas secoes Width/Height, mas o tutorial (1200x600 com fonte de 46px) e a derivacao do px a partir de Columns sustentam a leitura."
+  },
+  {
+   "id": "tool.vhs.output-formats",
+   "veredito": "confirmada",
+   "evidencia": "You can specify more than one output in a tape file which will render them to the respective locations.",
+   "metodo": "web_fetch",
+   "url_lida": "https://raw.githubusercontent.com/charmbracelet/vhs/main/README.md",
+   "nota": "Bloco literal do README: 'Output out.gif', 'Output out.mp4', 'Output out.webm' e 'Output frames/ # a directory of frames as a PNG sequence'."
+  },
+  {
+   "id": "tool.vhs.set-appearance",
+   "veredito": "confirmada",
+   "evidencia": "Set the type of window bar (Colorful, ColorfulRight, Rings, RingsRight) on the terminal window with the `Set WindowBar` command.",
+   "metodo": "web_fetch",
+   "url_lida": "https://raw.githubusercontent.com/charmbracelet/vhs/main/README.md",
+   "nota": "Tambem confirmados: 'Set Theme \"Catppuccin Frappe\"' (tema por nome, lista em 'vhs themes') e tema por JSON com 'base 16 colors and foreground + background'; Padding e Margin 'in pixels'; 'Set MarginFill \"#6B50FF\"'; 'Set BorderRadius 10'. Ressalva: o README so documenta MarginFill como cor; a variante 'arquivo' nao aparece no texto lido."
+  },
+  {
+   "id": "style.burst.news-study-6llms",
+   "veredito": "confirmada",
+   "evidencia": "the models exhibit a higher frequency of sentence generation within the 10 to 30 token range compared to humans, whereas humans tend to produce longer sentences with greater frequency",
+   "metodo": "web_fetch",
+   "url_lida": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11422446",
+   "nota": "Artif Intell Rev 57(10):265, 2024 (doi 10.1007/s10462-024-10903-2); seis LLMs de 2023 (LLaMa 7/13/30/65B, Falcon 7B, Mistral 7B); abstract: 'Human texts exhibit more scattered sentence length distributions'. Teste t: 'differences between the humans and each of the LLMs for these metrics are all statistically significant (p-values < 0.05, see Tables 10, 11, 12)'; na Tabela 10 (sentence length) a linha Human traz <0.001 contra os seis."
+  },
+  {
+   "id": "style.burst.def-perplexity",
+   "veredito": "confirmada",
+   "evidencia": "There isn't an absolute scale for perplexity, but generally, a perplexity above 85 is more likely than not from a human source.",
+   "metodo": "web_fetch",
+   "url_lida": "https://support.gptzero.me/articles/9585228410-how-do-i-interpret-burstiness-or-perplexity",
+   "nota": "A definicao ('surprised'/'confused' ao prever a proxima palavra; previsivel = baixa perplexidade) e a explicacao de que LLMs, 'looking for the most probable word to write next', geram baixa perplexidade estao em PMC10382961. A regra dos 85 e a ausencia de escala absoluta estao no artigo de suporte do GPTZero, nao no PMC. Ressalva: o GPTZero declara que desde o outono de 2023 nao usa mais perplexidade/burstiness (migrou para classificador deep-learning), entao a regra e interpretativa/historica."
+  },
+  {
+   "id": "cmp.autoral.foto-autorizacao",
+   "veredito": "confirmada",
+   "evidencia": "Depende de autorização prévia e expressa do autor a utilização da obra, por quaisquer modalidades",
+   "metodo": "web_fetch",
+   "url_lida": "https://www.planalto.gov.br/ccivil_03/leis/l9610.htm",
+   "nota": "Art. 7º, VII: 'as obras fotográficas e as produzidas por qualquer processo análogo ao da fotografia'; art. 29 caput como citado; art. 44: 'O prazo de proteção aos direitos patrimoniais sobre obras audiovisuais e fotográficas será de setenta anos, a contar de 1° de janeiro do ano subseqüente ao de sua divulgação'; o art. 46 lista as limitacoes (nao ha licenca geral para foto de terceiro). Texto compilado vigente."
+  },
+  {
+   "id": "cmp.cdc.art29-b2b",
+   "veredito": "confirmada",
+   "evidencia": "Consumidor é toda pessoa física ou jurídica que adquire ou utiliza produto ou serviço como destinatário final.",
+   "metodo": "web_fetch",
+   "url_lida": "https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm",
+   "nota": "Art. 29: 'equiparam-se aos consumidores todas as pessoas determináveis ou não, expostas às práticas nele previstas' (Capitulo V, praticas comerciais). A conclusao 'nem toda relacao B2B e consumo' decorre do requisito 'destinatario final' do art. 2º."
+  },
+  {
+   "id": "priv.lgpd.sensitive-biometric",
+   "veredito": "confirmada",
+   "evidencia": "consentir, de forma específica e destacada, para finalidades específicas",
+   "metodo": "web_fetch",
+   "url_lida": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm",
+   "nota": "Art. 5º, II inclui 'dado genético ou biométrico, quando vinculado a uma pessoa natural'. Art. 11, I = consentimento especifico e destacado; art. 11, II = hipoteses sem consentimento."
+  },
+  {
+   "id": "cmp.lgpd.art10-3-ripd-interesse-legitimo",
+   "veredito": "confirmada",
+   "evidencia": "A autoridade nacional poderá solicitar ao controlador relatório de impacto à proteção de dados pessoais, quando o tratamento tiver como fundamento seu interesse legítimo",
+   "metodo": "web_fetch",
+   "url_lida": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm",
+   "nota": "Art. 7º, §7º (incluido pela Lei 13.853/2019): 'desde que observados os propósitos legítimos e específicos para o novo tratamento e a preservação dos direitos do titular'."
+  },
+  {
+   "id": "cmp.lgpd.art9-acesso-transparencia",
+   "veredito": "confirmada",
+   "evidencia": "O titular tem direito ao acesso facilitado às informações sobre o tratamento de seus dados, que deverão ser disponibilizadas de forma clara, adequada e ostensiva",
+   "metodo": "web_fetch",
+   "url_lida": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm",
+   "nota": "Incisos I a VII conferem: finalidade especifica, forma e duracao, identificacao do controlador, contato, uso compartilhado e finalidade, responsabilidades dos agentes e direitos do titular (com remissao ao art. 18)."
+  },
+  {
+   "id": "priv.lgpd.public-data-art7",
+   "veredito": "confirmada",
+   "evidencia": "É dispensada a exigência do consentimento previsto no caput deste artigo para os dados tornados manifestamente públicos pelo titular, resguardados os direitos do titular",
+   "metodo": "web_fetch",
+   "url_lida": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm",
+   "nota": "Art. 7º, §6º: 'A eventual dispensa da exigência do consentimento não desobriga os agentes de tratamento das demais obrigações previstas nesta Lei'. A copia l13709.htm servida hoje omite os §§ 3º a 6º na renderizacao; a versao l13709compilado.htm traz o texto integral, por isso a url_lida e a compilada. A ultima frase (foto de perfil publica nao e licenca) e inferencia assumida pelo proprio brief."
+  },
+  {
+   "id": "cmp.lgpd.art7-ix-legitimo-interesse",
+   "veredito": "confirmada",
+   "evidencia": "quando necessário para atender aos interesses legítimos do controlador ou de terceiro, exceto no caso de prevalecerem direitos e liberdades fundamentais do titular",
+   "metodo": "web_fetch",
+   "url_lida": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm",
+   "nota": "Art. 10 caput (finalidades legitimas), §1º (somente dados estritamente necessarios), §2º (transparencia) e §3º (relatorio de impacto a pedido da ANPD)."
+  },
+  {
+   "id": "priv.lgpd.photo-personal-data",
+   "veredito": "confirmada",
+   "evidencia": "dado pessoal: informação relacionada a pessoa natural identificada ou identificável",
+   "metodo": "web_fetch",
+   "url_lida": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm",
+   "nota": "O alcance 'por pessoa natural ou por pessoa jurídica de direito público ou privado' esta no art. 1º; o art. 3º traz as condicoes de aplicacao. 'Foto que permite identificar alguem' e interpretacao do texto legal, como o proprio brief sinaliza."
+  },
+  {
+   "id": "cmp.lgpd.art11-dados-sensiveis",
+   "veredito": "confirmada",
+   "evidencia": "O tratamento de dados pessoais sensíveis somente poderá ocorrer nas seguintes hipóteses",
+   "metodo": "web_fetch",
+   "url_lida": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm",
+   "nota": "Art. 5º, II lista origem racial/etnica, conviccao religiosa, opiniao politica, filiacao a sindicato ou a organizacao de carater religioso, filosofico ou politico, saude, vida sexual, dado genetico ou biometrico. A afirmacao encurta a lista ('filiacao sindical') sem contradizer. Art. 11, I e II conferem."
+  },
+  {
+   "id": "img.openrouter.prices",
+   "veredito": "parcial",
+   "evidencia": "\"billable\":\"output_image\",\"unit\":\"image\",\"cost_usd\":0.04",
+   "valor_correto": "Seedream 4.5: US$0,04 por imagem (tarifa unica, sem variacao por resolucao). Riverflow V2 Pro: US$0,15 por imagem em 1K e em 2K, US$0,33 em 4K, font_inputs US$0,03 cada. gpt-image-2: cobranca por token (output_image US$0,00003/token, input_text US$0,000005/token, input_image US$0,000008/token) — os totais de US$0,006 e US$0,0135 sao medicao de tokens por geracao, nao tarifa de tabela, e nao se confirmam na API; 'max. 2 fontes' nao consta nos endpoints.",
+   "metodo": "web_fetch",
+   "url_lida": "https://openrouter.ai/api/v1/images/models/bytedance-seed/seedream-4.5/endpoints",
+   "nota": "Tambem lidos: /sourceful/riverflow-v2-pro/endpoints (0.15 base, 0.15 variant 2k, 0.33 variant 4k, input_font 0.03) e /openai/gpt-image-2/endpoints (tarifas por token). A pagina da colecao (collections/image-models) nao exibe preco algum; a pagina do modelo openai/gpt-image-2 e JS e devolveu conteudo irrelevante."
+  },
+  {
+   "id": "img.openrouter.top-models-slugs",
+   "veredito": "parcial",
+   "evidencia": "The current top models are Nano Banana 2.1, Nano Banana 2 (Gemini 3.1 Flash Image), and GPT Image 2.5 Sunburst.",
+   "valor_correto": "Top 3 na pagina em 2026-12-03: Nano Banana 2.1; Nano Banana 2 (Gemini 3.1 Flash Image); GPT Image 2.5 Sunburst. Seedream 5.0 Flash nao aparece no top 3 (existe no catalogo como bytedance-seed/seedream-5-0-flash). Os quatro slugs citados existem: openai/gpt-image-2, bytedance-seed/seedream-4.5, sourceful/riverflow-v2-pro, black-forest-labs/flux.2-klein-4b.",
+   "metodo": "web_fetch",
+   "url_lida": "https://openrouter.ai/collections/image-models",
+   "nota": "Ranking e por tokens das ultimas 7 dias e muda com o tempo; nao ha data 08/09/2026 visivel na pagina. A colecao identifica Nano Banana 2 como 'Gemini 3.1 Flash Image' (catalogo: google/gemini-3.1-flash-image-preview)."
+  },
+  {
+   "id": "hn.l077-show-hn-confirmed-ask-hn-unverified-q31c",
+   "veredito": "confirmada",
+   "evidencia": "To post, submit a story whose title begins with \"Show HN\".",
+   "metodo": "web_fetch",
+   "url_lida": "https://news.ycombinator.com/showhn.html",
+   "nota": "Agora newsguidelines.html carregou (HTTP 200) e tambem nao traz regra de 'Ask HN' nem proibicao de '#', entao os dois pontos seguem sem apoio nas paginas oficiais lidas, como a afirmacao diz. Ambas lidas em 2026-12-03."
+  },
+  {
+   "id": "hn.show-hn.nao-trivial-sem-pedir-votos",
+   "veredito": "confirmada",
+   "evidencia": "The project should be non-trivial. Don't post quickly-generated one-offs; anybody can do that now.",
+   "metodo": "web_fetch",
+   "url_lida": "https://news.ycombinator.com/showhn.html",
+   "nota": "Pedido de votos tambem literal: 'Please don't ask friends to upvote or comment. That's not ok on HN.'"
+  }
+ ]
+}

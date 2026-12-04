@@ -1656,7 +1656,9 @@
    "msg": "'Comente PALAVRA para receber…': a fórmula rendia ≈+13% de reações e passou a ≈−24% desde jul/2026 (Flypost, n=120, observacional); a reversão é medida, o motivo não está comprovado.",
    "src": [
     "flypost-linkedin-study"
-   ]
+   ],
+   "msg_en": "'Comment WORD to get…': the formula earned ≈+13% of reactions and fell to ≈−24% since July 2026 (Flypost, n=120, observational); the reversal is measured, the reason is not proven.",
+   "fix_en": "Deliver the value in the post itself; do not require a keyword in the comments."
   },
   {
    "id": "bait.comment_word.pt2",
@@ -1669,7 +1671,9 @@
    "msg": "'Comente \"PALAVRA\"': a fórmula rendia ≈+13% de reações e passou a ≈−24% desde jul/2026 (Flypost, n=120, observacional).",
    "src": [
     "flypost-linkedin-study"
-   ]
+   ],
+   "msg_en": "'Comment \"WORD\"': the formula earned ≈+13% of reactions and fell to ≈−24% since July 2026 (Flypost, n=120, observational).",
+   "fix_en": "Deliver the value in the post itself; do not require a keyword in the comments."
   },
   {
    "id": "bait.comment_word.en",
@@ -1682,7 +1686,8 @@
    "msg": "'Comment WORD to get…': the formula went from ≈+13% to ≈−24% reactions after July 2026 (Flypost, n=120, observational).",
    "src": [
     "flypost-linkedin-study"
-   ]
+   ],
+   "fix": "Deliver the value in the post itself; do not require a keyword in the comments."
   },
   {
    "id": "bait.tag",
@@ -1690,7 +1695,9 @@
    "severity": "warn",
    "regex": "marque\\s+(?:um|uma|alguem|seu|sua)\\b",
    "msg": "Pedido de marcação ('marque alguém'): isca de engajamento que a audiência técnica rejeita.",
-   "fix": "Entregue valor; deixe a marcação acontecer sozinha."
+   "fix": "Entregue valor; deixe a marcação acontecer sozinha.",
+   "msg_en": "Request to tag someone ('tag a friend'): engagement bait that technical audiences reject.",
+   "fix_en": "Deliver value; let tagging happen on its own."
   },
   {
    "id": "bait.tag.en",
@@ -1706,7 +1713,9 @@
    "severity": "warn",
    "regex": "curta\\s+se|compartilhe\\s+se|me\\s+siga\\s+para\\s+mais|segue\\s+para\\s+mais",
    "msg": "Pedido de curtida/compartilhamento/follow: isca de engajamento.",
-   "fix": "Remova."
+   "fix": "Remova.",
+   "msg_en": "Like/share/follow request: engagement bait.",
+   "fix_en": "Remove it."
   },
   {
    "id": "bait.like.en",
@@ -1721,32 +1730,38 @@
   {
    "lang": "pt",
    "regex": "^\\s*(?:claro|certamente|com certeza|otima pergunta|excelente pergunta)[!,.:]",
-   "msg": "Abertura típica de chatbot ('Claro!', 'Ótima pergunta!')."
+   "msg": "Abertura típica de chatbot ('Claro!', 'Ótima pergunta!').",
+   "msg_en": "Typical chatbot opening ('Sure!', 'Great question!')."
   },
   {
    "lang": "pt",
    "regex": "^\\s*aqui\\s+(?:esta|vai|estao)\\s+(?:o|um|uma|seu|sua|a)\\s+(?:post|texto|rascunho|versao|sugestao)",
-   "msg": "Frase de entrega de chatbot ('Aqui está o seu post')."
+   "msg": "Frase de entrega de chatbot ('Aqui está o seu post').",
+   "msg_en": "Chatbot delivery phrase ('Here's your post')."
   },
   {
    "lang": "pt",
    "regex": "^\\s*segue(?:\\s+abaixo)?\\s+(?:o|um|uma)\\s+(?:post|texto|rascunho)",
-   "msg": "Frase de entrega de chatbot ('Segue o post')."
+   "msg": "Frase de entrega de chatbot ('Segue o post').",
+   "msg_en": "Chatbot delivery phrase ('Here is the post')."
   },
   {
    "lang": "pt",
    "regex": "como\\s+(?:um\\s+)?(?:modelo\\s+de\\s+linguagem|assistente\\s+de\\s+ia)",
-   "msg": "'Como modelo de linguagem…' no texto."
+   "msg": "'Como modelo de linguagem…' no texto.",
+   "msg_en": "'As a language model…' in the text."
   },
   {
    "lang": "pt",
    "regex": "espero\\s+que\\s+(?:isso\\s+)?(?:ajude|tenha\\s+ajudado)",
-   "msg": "Fecho de chatbot ('Espero que isso ajude')."
+   "msg": "Fecho de chatbot ('Espero que isso ajude').",
+   "msg_en": "Chatbot closing ('I hope this helps')."
   },
   {
    "lang": "pt",
    "regex": "(?:se|caso)\\s+(?:precisar|quiser|desejar)\\s+(?:de\\s+)?(?:mais\\s+)?(?:alguma\\s+)?(?:ajuda|ajustes|alteracoes|outra\\s+versao)",
-   "msg": "Fecho de chatbot oferecendo ajustes."
+   "msg": "Fecho de chatbot oferecendo ajustes.",
+   "msg_en": "Chatbot closing offering edits."
   },
   {
    "lang": "en",
@@ -1781,22 +1796,26 @@
   {
    "lang": "both",
    "regex": ":?contentreference\\[oaicite",
-   "msg": "Marcador de citação de ferramenta (contentReference/oaicite) colado."
+   "msg": "Marcador de citação de ferramenta (contentReference/oaicite) colado.",
+   "msg_en": "Tool citation marker (contentReference/oaicite) pasted in."
   },
   {
    "lang": "both",
    "regex": "oaicite:\\d+",
-   "msg": "Marcador de citação de ferramenta (oaicite) colado."
+   "msg": "Marcador de citação de ferramenta (oaicite) colado.",
+   "msg_en": "Tool citation marker (oaicite) pasted in."
   },
   {
    "lang": "both",
    "regex": "turn\\d+(?:search|view|news)\\d+",
-   "msg": "Marcador de citação de ferramenta (turnNsearchN) colado."
+   "msg": "Marcador de citação de ferramenta (turnNsearchN) colado.",
+   "msg_en": "Tool citation marker (turnNsearchN) pasted in."
   },
   {
    "lang": "both",
    "regex": "\\u3010\\d+\\u2020[^\\u3011]*\\u3011",
-   "msg": "Marcador de citação de fonte (【n†source】) colado."
+   "msg": "Marcador de citação de fonte (【n†source】) colado.",
+   "msg_en": "Source citation marker (【n†source】) pasted in."
   }
  ],
  "superlatives": [

@@ -1,0 +1,191 @@
+{
+  "fatia": "f02",
+  "nos": ["Q5", "Q6", "Q7", "Q8"],
+  "lacunas": [
+    {
+      "pergunta": "Quais são as regras vigentes de r/LocalLLaMA e r/SideProject (e o detalhe de r/selfhosted, que só aparece na §1) para divulgar projeto próprio, já que o título de Q6 promete os cinco subreddits e a resposta cobre apenas r/webdev e r/programming?",
+      "origem": "Q6",
+      "prioridade": "alta",
+      "pai": "Q6",
+      "porque": "Q6 é o nó que a skill usa para decidir onde um dev pode anunciar; r/SideProject é justamente o sub de lançamento de projeto e r/LocalLLaMA concentra OSS de IA. Sem as regras desses dois, a skill pode recomendar post promocional onde ele é removido e o usuário perde o lançamento. A lacuna declarada fala em «regras completas de cada subreddit», mas §8 não está nesta fatia: o que falta não tem nome nem prioridade.",
+      "acao_sugerida_para_a_skill": "Pesquisar a página/wiki de regras de cada sub (old.reddit, wiki, endpoint público) com data de leitura; até lá a skill responde «regra não verificada — confirme no sub» e não lista r/SideProject nem r/LocalLLaMA como canais seguros para autopromoção."
+    },
+    {
+      "pergunta": "Em 2026 um post novo aparece para a comunidade ordenado por «best» (modelos preditivos) ou por «hot», e em que momento? A «janela inicial de votos» que o título de Q6 pressupõe existe nessa ordenação?",
+      "origem": "Q6",
+      "prioridade": "alta",
+      "pai": "Q6",
+      "porque": "A resposta mostra a própria Central de Ajuda dizendo «best» por padrão (28/10/2026) enquanto outro artigo ainda diz «hot», e não resolve qual vale para um post recém-criado. Todos os conselhos de primeiros 15–30 min dependem de o post estar numa lista ordenada por votos; se a lista é preditiva e personalizada, o conselho de horário é chute e o usuário trabalha na janela errada.",
+      "acao_sugerida_para_a_skill": "Não publicar horário/janela para Reddit. Registrar as duas leituras oficiais com data e dizer que a ordenação de post novo não foi determinada; se o usuário quiser medir, enquadrar como teste dele, não como regra."
+    },
+    {
+      "pergunta": "O que a skill deve prescrever sobre links no Threads quando a «penalidade de 2024» e sua «atenuação» seguem não comprovadas — basta o limite oficial de 5 links?",
+      "origem": "Q7",
+      "prioridade": "alta",
+      "pai": "Q7",
+      "porque": "O critério 1 do Brief exige política de links por plataforma confirmada ou marcada como não confirmada; Q7 marca, mas deixa a skill sem regra operacional — e o vazio é onde o folclore («link no comentário para não perder alcance») entra. Sem decisão explícita, o usuário recebe conselho de link de nível D disfarçado de prática.",
+      "acao_sugerida_para_a_skill": "Declarar «política de links do Threads: sem evidência verificada em 2026» e entregar só o que é oficial (até 5 URLs únicas por post); não prescrever mover link para comentário nem prometer alcance — pedir que o usuário meça o próprio post."
+    },
+    {
+      "pergunta": "Quais são os limites de imagem do Threads (dimensões, proporção, formatos, tamanho máximo) e o comportamento de alt text? O nó cobre vídeo e carrossel, não imagem.",
+      "origem": "Q7",
+      "prioridade": "media",
+      "pai": "Q7",
+      "porque": "O Brief pede specs de mídia por plataforma (critério 1) e a skill gera instrução de imagem; sem o spec de imagem do Threads ela pode mandar produzir um arquivo que a plataforma rejeita ou corta. A §1 vende «imagem 4,55%» sem dizer o formato aceito na plataforma em que o número foi medido.",
+      "acao_sugerida_para_a_skill": "Buscar na documentação oficial da Meta os limites de imagem do Threads e registrá-los com data; se não houver página oficial, marcar nao-verificavel e mandar o usuário validar no app antes de produzir a peça."
+    },
+    {
+      "pergunta": "O limite de 80 caracteres do título do Hacker News existe em 2026 — é rejeição do formulário, truncamento na listagem, ou nenhum dos dois?",
+      "origem": "brief",
+      "prioridade": "media",
+      "pai": "Q5",
+      "porque": "O critério 1 lista Q5 entre os limites que precisam estar confirmados ou marcados; Q5.1 só prova que o número não está na página de diretrizes e que as fontes que o repetem são D. Como a skill escreve títulos, «não está nas diretrizes» não é o mesmo que «não existe»: sem saber se o formulário corta, o usuário pode publicar um título truncado na primeira página.",
+      "acao_sugerida_para_a_skill": "Manter «80 caracteres» como nao-verificavel e nunca citá-lo como regra oficial; instruir título curto e sem hype (isso é oficial) e sugerir conferir o texto no formulário antes de submeter."
+    },
+    {
+      "pergunta": "A vantagem de 1,2–1,7× da janela 11–17 UTC é efeito de horário ou confundidor (dia da semana, tipo de projeto, audiência, fontes que medem métricas diferentes)?",
+      "origem": "Q5.2",
+      "prioridade": "media",
+      "pai": "Q5",
+      "porque": "A própria resposta junta cinco fontes que discordam entre si e admite «só correlação», mas fecha com «serve de desempate» e uma faixa em hora de Brasília — isso converte correlação em prescrição, exatamente o que a perspectiva crítico/cético do Brief manda separar.",
+      "acao_sugerida_para_a_skill": "Apresentar horário como hipótese de baixa confiança, sem número de ganho; se o usuário quiser usar, enquadrar como teste A/B com uma variável por vez, e nunca prometer 1,2–1,7×."
+    },
+    {
+      "pergunta": "Quantas imagens o Bluesky aceita numa galeria em 2026 — 4 (embed padrão), 10 («limite suave») ou 20 (teto do schema)?",
+      "origem": "Q8",
+      "prioridade": "media",
+      "pai": "Q8",
+      "porque": "O nó admite que o post oficial da v1.123 está truncado no trecho lido e que o número não foi confirmado, mas mantém 10 no corpo como «limite suave» e o nó inteiro com confiança alta; um usuário que siga 10 pode ter o post rejeitado ou perder imagens.",
+      "acao_sugerida_para_a_skill": "Usar 4 (embed padrão, oficial) como regra; marcar galeria como nao-verificavel com as três hipóteses e mandar conferir no app antes de montar o post."
+    },
+    {
+      "pergunta": "Existe alguma evidência de adoção ou audiência de Threads e Bluesky no Brasil que sustente recomendá-los a um dev brasileiro?",
+      "origem": "brief",
+      "prioridade": "media",
+      "pai": "Q8",
+      "porque": "O Brief exige a perspectiva «Contexto Brasil» e Q7/Q8 são 100% limites técnicos; a §1 admite que LinkedIn/X/Threads/Bluesky BR não foram pesquisados e a matriz de canais (Q29) está parcial/baixa. A skill pode recomendar um canal sem nenhum dado de que há audiência brasileira nele — o tipo de promessa que o Brief proíbe.",
+      "acao_sugerida_para_a_skill": "Não prometer alcance BR em Threads/Bluesky; declarar «sem dado de audiência brasileira» e limitar a recomendação ao que é oficial (limites e formato), pedindo que o usuário cheque a própria audiência."
+    },
+    {
+      "pergunta": "O que diz quem realmente lançou projeto ou thread no Reddit, Threads e Bluesky — a perspectiva do praticante dev/OSS?",
+      "origem": "brief",
+      "prioridade": "media",
+      "pai": "Q6",
+      "porque": "O Brief lista «Praticante dev/OSS» entre as perspectivas obrigatórias; em Q6–Q8 só entraram documentação oficial e blogs de marketing/ferramenta (Socialync, Buffer). Sem relato de praticante não há como calibrar o que a regra oficial significa na prática, e o usuário fica com a letra da regra sem o atrito real.",
+      "acao_sugerida_para_a_skill": "Buscar 1–2 relatos de devs com números autorrelatados e rotulá-los «opiniao»/«pratica»; usar como contexto, nunca como regra nem como expectativa."
+    },
+    {
+      "pergunta": "Tell HN e Launch HN seguem as regras do Show HN (título, autopromoção, texto de IA)? Podem ser usados para lançar?",
+      "origem": "Q5.1",
+      "prioridade": "baixa",
+      "pai": "Q5",
+      "porque": "Q5.1 declara Tell HN/Launch HN como não verificados; são formatos que um dev encontra ao lançar e a skill pode citá-los como canal sem saber se as regras de Show HN se aplicam — risco de o usuário tratar Launch HN como vitrine.",
+      "acao_sugerida_para_a_skill": "Marcar nao-verificavel e não citar Tell HN/Launch HN como canal de lançamento; se o usuário perguntar, dizer que a regra oficial só foi verificada para Show HN."
+    },
+    {
+      "pergunta": "O limite de 2.000 caracteres de alt text resolve acessibilidade — o que um leitor de tela precisa e qual é a convenção de alt text útil no Bluesky?",
+      "origem": "brief",
+      "prioridade": "baixa",
+      "pai": "Q8",
+      "porque": "O Brief exige a perspectiva «Acessibilidade e privacidade»; Q8 só entrega o teto técnico do alt text, sem nenhuma evidência de acessibilidade. A skill diz «sempre alt text» e o usuário pode escrever 2.000 caracteres inúteis achando que cumpriu.",
+      "acao_sugerida_para_a_skill": "Separar limite técnico de boa prática: alt text curto e descritivo, sem repetir legenda; registrar que a convenção vem de guias de acessibilidade, não do limite da plataforma."
+    }
+  ],
+  "afirmacoes_frageis": [
+    {
+      "no": "Q5",
+      "afirmacao": "Q5.1: «não há Markdown, só parágrafos por linha em branco, itálico com asteriscos, código com 2+ espaços e URLs que não viram link no campo de texto da submissão» [S58].",
+      "motivo": "Fonte única e afirmações negativas sobre comportamento de UI sem data; o escopo «campo de submissão» não cobre comentários, onde a regra pode ser outra. Se errar, o post sai com asteriscos literais.",
+      "acao": "Datar a observação, restringir explicitamente à submissão e validar num preview antes de transformar em regra do linter de texto."
+    },
+    {
+      "no": "Q5",
+      "afirmacao": "Q5.2: «A melhor janela diverge conforme a métrica (Myriade, arXiv, King, Syften, blog do 38,7%) ... com ganhos de ~1,2–1,7× e só correlação, serve de desempate (11–17 UTC ≈ 8h–14h em Brasília)».",
+      "motivo": "Os ganhos são correlação declarada, sem amostra nem controle descritos no nó, e uma das fontes (arXiv) contradiz o fim de semana; transformar isso em «desempate» com faixa em hora de Brasília é prescrição disfarçada de achado.",
+      "acao": "Rebaixar a heurística para «horário não é alavanca comprovada», sem número de ganho na saída da skill."
+    },
+    {
+      "no": "Q5",
+      "afirmacao": "Q5.2: «804 Show HN com 100+ pontos ... dos quais 38,7% ligavam ao GitHub contra 35,4% de todos os Show HN», concluindo que o link ao repositório é «comum, não requisito comprovado».",
+      "motivo": "Blog único (ref. [25]); a diferença de 3,3 pontos percentuais vem sem teste de significância nem intervalo, a base de comparação (49.681) é outro universo amostral e o «27% em 2012–abr/2026» mede outro período. Número sem método é o que o Brief manda não tratar como fato.",
+      "acao": "Não usar GitHub como sinal de desempenho; se citar, dizer que o estudo não demonstra diferença estatística e informar o n e o período."
+    },
+    {
+      "no": "Q5",
+      "afirmacao": "Q5.2: «Efeito em estrelas: ~1,4 por ponto em 48 h, quase tudo no 1º dia» [S59].",
+      "motivo": "Fonte única e amostra não descrita no nó; a §1 descreve o mesmo efeito como «ordem de dezenas a centenas (baixa; amostra de ferramentas de IA)» citando [S60] — dois números e duas fontes para o mesmo achado.",
+      "acao": "Escolher uma formulação com n e método, ou publicar faixa rotulada «baixa»; não usar «1,4 estrela por ponto» como expectativa."
+    },
+    {
+      "no": "Q6",
+      "afirmacao": "Q6: «10× no score líquido equivale a 45.000 s = 12,5 h de idade», a partir da fórmula Hot do reddit-archive (copyright 2006–2015).",
+      "motivo": "A fórmula é de repositório arquivado e o próprio nó diz que o Reddit de 2026 usa modelos preditivos; a equivalência matemática do código antigo é a única alavanca numérica do nó e pode ser lida como previsão de ranking.",
+      "acao": "Manter como modelo mental explícito (código de 2006–2015), sem números na resposta da skill; se citar, dizer que não prevê o ranking atual."
+    },
+    {
+      "no": "Q6",
+      "afirmacao": "Q6: «r/programming trata IA/LLM como fora de tópico salvo conteúdo profundamente técnico sobre implementação, após o teste de proibição de abril» [S82][S83].",
+      "motivo": "«Profundamente técnico» é julgamento do moderador, não critério objetivo; a regra veio de leitura por trecho (o Reddit bloqueia o extract, admitido na lacuna) e não há data de vigência — a §1 admite que isso limita a confiança das regras de subreddit.",
+      "acao": "Publicar com data de leitura e volatilidade alta («regra de moderador, pode mudar»); nunca prometer que um post passa."
+    },
+    {
+      "no": "Q6",
+      "afirmacao": "Q6: «r/webdev restringe projeto/portfólio ao Showoff Saturday e remete à regra 9:1» [S80][S81].",
+      "motivo": "Fonte única (página de regras do sub) lida por trecho, sem data de vigência; a skill trata a restrição como fato operacional e o usuário pode ser removido por postar no dia errado.",
+      "acao": "Citar data e link, marcar volatilidade alta e recomendar conferir a regra no sub antes de postar."
+    },
+    {
+      "no": "Q7",
+      "afirmacao": "Q7: «Buffer (medianas de taxa de engajamento de 2025): vídeo 5,55%, imagem 4,55%, texto 2,79%, link 2,34%» [S88].",
+      "motivo": "Fonte única de analytics; o nó não traz n, recorte nem método, e medianas comparando formatos são correlação. O próprio texto diz «não prova de penalidade», mas as porcentagens ficam no corpo como se fossem ranking de formato.",
+      "acao": "Rotular como estimativa de fornecedor (medianas das contas dele, 2025), sem casa decimal, e proibir uso como meta ou previsão na skill."
+    },
+    {
+      "no": "Q8",
+      "afirmacao": "Q8: «galerias são outro embed (app.bsky.embed.gallery) com limite suave de 10 e teto de schema 20, anunciado em 02/06/2026».",
+      "motivo": "O próprio texto registra que o post oficial da v1.123 está truncado no trecho lido e que o número não foi confirmado; «limite suave» não tem evidência de enforcement e o 10 fica no corpo como se fosse regra.",
+      "acao": "Marcar o número como nao-verificavel, usar 4 (embed padrão) e mandar o usuário conferir no app."
+    },
+    {
+      "no": "Q8",
+      "afirmacao": "Q8: «alt text vai até 2.000 caracteres no app e hashtag (facet) até 64 graphemes».",
+      "motivo": "São limites do app/código, não do protocolo — o próprio nó faz a distinção app × protocolo para links e não a faz para alt text e hashtag, e não há versão nem data para cada limite.",
+      "acao": "Separar app × protocolo na resposta e datar; a skill escreve alt text curto de qualquer forma."
+    },
+    {
+      "no": "Q8",
+      "afirmacao": "Q8: «o app v1.121 liberou 2 MB e 4000x4000 px em 22/04/2026 e as constantes do app oficial usam maxSize 2000000 e maxDimension 4000» [S97][S98][S92][S93], com confiança alta no nó.",
+      "motivo": "A cadeia passa por espelho (Lexicon Garden, nível B) porque o JSON oficial deu 404, admitido na lacuna; a confiança alta do nó não distingue o item com fonte oficial (release do app, constantes) do item que só tem espelho.",
+      "acao": "Ancorar 2.000.000 nas constantes/release oficiais como fonte primária e usar o espelho só como apoio; declarar confiança por item, não por nó."
+    },
+    {
+      "no": "Q8",
+      "afirmacao": "§1 (Achado 1): «esses limites [do Bluesky] mudaram quatro vezes em 2026, o que exige reverificação» [S97].",
+      "motivo": "A contagem «quatro vezes» não é atribuída a um changelog — [S97] é a página de limites — e Q8 enumera mudanças de naturezas diferentes (imagem, galeria, tamanho do vídeo, duração do vídeo); número sem a lista das quatro ocorrências é frágil.",
+      "acao": "Trocar o «quatro vezes» por lista datada de mudanças com link de release (ou remover a contagem) e usar essa lista como gatilho de reverificação."
+    }
+  ],
+  "inconsistencias": [
+    {
+      "entre": "§1 (Achado 5) × Q5.2",
+      "descricao": "O mesmo efeito de estrelas aparece como «ordem de dezenas a centenas (baixa; amostra de ferramentas de IA) [S60]» na síntese e como «~1,4 por ponto em 48 h, quase tudo no 1º dia [S59]» em Q5.2: duas fontes e duas grandezas para um achado só, justamente no texto que o leitor lê primeiro."
+    },
+    {
+      "entre": "§1 (Achado 1) × Q8",
+      "descricao": "O vídeo do Bluesky é citado na §1 como [S259] e em Q8 como [S95][S96][S107] (300 MB desde 04/06/2026 e 10 min desde 25/08/2026); o mesmo fato com IDs de fonte que não se cruzam quebra o rastreio que o Brief exige de cada número."
+    },
+    {
+      "entre": "Q5 (raiz) × Q5.1/Q5.2",
+      "descricao": "Q5 está «respondida» com confiança moderada, mas o campo Resposta é uma nota de processo («a investigação estourou o contexto do investigador e foi dividida em sub-perguntas») e não responde o que as regras oficiais exigem; quem consulta o nó raiz na §2 não recebe resposta nenhuma."
+    },
+    {
+      "entre": "Q6 × §1 (Achado 6)",
+      "descricao": "A §1 apresenta r/selfhosted com evidência própria (megathread semanal, [S286]) e Q6 — cujo título promete «regras reais de autopromoção em ... r/selfhosted, r/LocalLLaMA e r/SideProject» — não traz nenhum dos três, só r/webdev e r/programming: a evidência existe na síntese e não chegou ao nó."
+    },
+    {
+      "entre": "Q8 (confiança alta) × Q8 (lacunas)",
+      "descricao": "O nó se declara «alta» enquanto a primeira lacuna registra que o JSON oficial dos lexicons deu 404 e que se usou o espelho Lexicon Garden (nível B); um leitor de §2 vê «alta» sem ver que parte dos limites vem de espelho, não de fonte primária."
+    }
+  ],
+  "veredito": "Fatia forte onde há documentação oficial (limites de Threads, Bluesky e HN), mas ainda não liberável: Q6 deixa três dos cinco subreddits sem regra e a ordenação padrão do post novo em aberto, Q5.2 converte correlação de horário em «desempate» operacional e a §1 dá dois números e duas fontes para o efeito em estrelas — resolva as três lacunas de prioridade alta e as duas inconsistências de rastreio antes de a skill consumir estes nós."
+}

@@ -2,7 +2,8 @@
 """Verificações offline do pacote da skill (não é um validador YAML/spec genérico).
 
 Confere: arquivos obrigatórios, frontmatter do SKILL.md, JSON/Python válidos, links internos, formato (BOM, espaços no fim),
-workflows (permissions + actions fixadas por SHA), integridade dos dados (fontes citadas existem; cobertura do manual de origem),
+workflows (permissions + actions fixadas por SHA), integridade dos dados (fontes citadas existem; invariantes de evidência;
+cobertura do manual de origem),
 ausência de segredos e de imports de rede fora do módulo permitido. Uso: python scripts/check_skill.py"""
 
 from __future__ import annotations
@@ -39,6 +40,9 @@ SECRET_PATTERNS = (
     re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----"),
 )
 TEXT_SUFFIXES = {".md", ".py", ".json", ".yml", ".yaml", ".txt", ".tape", ".toml"}
+LOW_CONFIDENCE = {"baixa", "muito-baixa"}
+EVIDENCE_TYPE_REQUIRES_A = {"oficial", "codigo-aberto"}
+EVIDENCE_TIERS_FOR_HIGH = {"A", "B"}
 
 
 def check_frontmatter(root: Path, errors: list[str]) -> None:
@@ -129,6 +133,30 @@ def check_files(root: Path, errors: list[str]) -> None:
                     errors.append(f"action sem SHA: {relative}: {match.group(1)}")
 
 
+def evidence_errors(items: list[dict], sources: dict) -> list[str]:
+    """Invariantes de evidência do AGENTS.md, por item (T51):
+
+    (a) todas as fontes de nível D exigem confiança `baixa`/`muito-baixa`;
+    (b) `oficial`/`codigo-aberto` exigem ao menos uma fonte de nível A;
+    (c) confiança `alta` exige ao menos uma fonte de nível A ou B;
+    (d) item sem fonte só existe como `nao-verificavel` com confiança `baixa`/`muito-baixa`."""
+    errors: list[str] = []
+    for it in items:
+        item_id = it.get("id")
+        confidence = it.get("confidence")
+        source_ids = it.get("sources") or []
+        tiers = [sources[slug].get("tier") for slug in source_ids if slug in sources]
+        if tiers and all(tier == "D" for tier in tiers) and confidence not in LOW_CONFIDENCE:
+            errors.append(f"kb {item_id}: todas as fontes são de nível D e a confiança é {confidence} (deve ser baixa ou muito-baixa)")
+        if it.get("type") in EVIDENCE_TYPE_REQUIRES_A and "A" not in tiers:
+            errors.append(f"kb {item_id}: tipo {it.get('type')} exige ao menos uma fonte de nível A")
+        if confidence == "alta" and not EVIDENCE_TIERS_FOR_HIGH.intersection(tiers):
+            errors.append(f"kb {item_id}: confiança alta exige ao menos uma fonte de nível A ou B")
+        if not source_ids and not (it.get("manual_verdict") == "nao-verificavel" and confidence in LOW_CONFIDENCE):
+            errors.append(f"kb {item_id}: item sem fonte exige manual_verdict nao-verificavel e confiança baixa ou muito-baixa")
+    return errors
+
+
 def check_data(root: Path, errors: list[str]) -> None:
     def load(name: str):
         return json.loads((root / "data" / f"{name}.json").read_text(encoding="utf-8"))
@@ -183,6 +211,7 @@ def check_data(root: Path, errors: list[str]) -> None:
                 errors.append(f"kb {it['id']}: superseded_by aponta para o próprio item")
             elif it.get("confidence") == "alta":
                 errors.append(f"kb {it['id']}: item substituído mantém confiança alta")
+    errors.extend(evidence_errors(kb, sources))
     # Ciclo de substituição: a aresta vai do item substituído para o substituto (as duas grafias do campo).
     graph: dict[str, set[str]] = {item_id: set() for item_id in kb_ids}
     for it in kb:

@@ -1,0 +1,153 @@
+{
+  "verificador": "V2-P3B20",
+  "pass": 3,
+  "batch": 20,
+  "registros": [
+    {
+      "id": "x.code.comments-home-timeline-only",
+      "veredito": "confirmada",
+      "evidencia": "it must take place on a post served in Home Timeline. Directly navigating to a post (i.e., coordinating via groupchat) has no ranking impact",
+      "metodo": "web_fetch",
+      "url_lida": "https://raw.githubusercontent.com/xai-org/x-algorithm/main/home-mixer/params/param.rs",
+      "nota": "Segundo trecho, do mesmo bloco de comentários: \"These weights reflect a combination of how much an action is valued in ranking and typical propensities of these actions across the X network (e.g. negative feedback is overall rare).\" Cabeçalho do arquivo: \"last sync 2026-12-02T16:00:30Z\"."
+    },
+    {
+      "id": "x.readme.phoenix-and-update-dates",
+      "veredito": "confirmada",
+      "evidencia": "October 26th, 2026 | October 13th, 2026 | October 8th, 2026 | September 18th, 2026 | August 14th, 2026 | August 13th, 2026",
+      "metodo": "web_fetch",
+      "url_lida": "https://raw.githubusercontent.com/xai-org/x-algorithm/main/README.md",
+      "nota": "O claim fala do README e o url do brief aponta para o param.rs; li o README.md. Índice de 'Notable Updates' com exatamente esses 6 itens, todos de 2026, nenhum de jan/mai: 13/ago 'Adds key configuration parameters (including weights...)' + código de treino; 14/ago 'How weights work' + Brazil2026ElectionFilter; 8/out ranking prevê tempo; 13/out retrieval; 26/out filtro removido. Phoenix = transformer que ranqueia ('ranks posts using a transformer model'). Ressalva: o item de 18/set NÃO é 'só título' hoje — tem bullet '[Under the Hood] Reports now include information about whether one's account or posts have had their visibility limited...'."
+    },
+    {
+      "id": "x.w26.open-source-vs-chart1",
+      "veredito": "parcial",
+      "evidencia": "Adds key configuration parameters (including weights used to blend predicted action values into a score for a post)",
+      "valor_correto": "Confirmado: os pesos estão em home-mixer/params/param.rs desde a release de 13/08/2026 (Favorite 0,708; Reply 5,0; Retweet 1,0; Click 0,274; OpenLink 0,2; Share 2,118; ShareViaDm 5,0; ShareViaCopyLink 20,0; FollowAuthor 4,0; NotInterested −55,72; Mute −58,8; Block −31,2; Report −234,0). Nenhum +75, +13,5, +12, +10, −74 ou −369 aparece no repositório. Falta fonte primária para 'os valores diferem do gráfico 1' e para 'só circulam em agregador (nível D)': o gráfico 1 e o agregador não foram lidos.",
+      "metodo": "web_fetch",
+      "url_lida": "https://raw.githubusercontent.com/xai-org/x-algorithm/main/README.md",
+      "nota": "Primeiro bullet da release de 13/08/2026 no README; ausência dos números verificada na leitura integral de param.rs (03/12/2026)."
+    },
+    {
+      "id": "x.hashtags.no-weight-in-param",
+      "veredito": "confirmada",
+      "evidencia": "Each weight multiplies the *predicted* probability of that action (P(favorite), P(repost), …) or a continuous value e.g. watch time",
+      "metodo": "web_fetch",
+      "url_lida": "https://raw.githubusercontent.com/xai-org/x-algorithm/main/home-mixer/params/param.rs",
+      "nota": "Varredura do arquivo inteiro: nenhum param com 'hashtag'/'Hashtag'. Há parâmetros de tópico (TopicFilteringId, PostTopicsMaxCandidates, HistoryTopicsWindowDays) e existe GrokAnalyzeWeight = 0,0 — peso de uma ação prevista ('Grok analyze'), que não descreve 'Grok interpreta o texto' nem regra de 3–5 hashtags. As duas afirmações seguem não verificadas, como o item diz."
+    },
+    {
+      "id": "th.topic-tag.alcance-oficial-for-you-so-fonte-d",
+      "veredito": "confirmada",
+      "evidencia": "Use topic tags: Add a tag that's relevant to your post to help you reach more people who are interested in that topic. Just tap # in the composer or type # and start writing.",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.threads.com/@threads/post/DCPy_-oRpqH",
+      "nota": "A 2ª parte do claim ('leva a mais posts sobre o assunto') corresponde à frase seguinte da mesma dica: \"Tap on a blue topic tag to see more posts on that subject\" — é o leitor que vê mais posts ao tocar na tag; a fonte não promete que a tag gere mais posts. A data 11/11/2024 não aparece no HTML servido pela página (conteúdo lido é a thread de dicas oficial do @threads)."
+    },
+    {
+      "id": "style.burst.sentence-length-language-dependent",
+      "veredito": "confirmada",
+      "evidencia": "the human original has a mean sentence length nearly 2.2 times that of the GPT original (Human: 19.6 vs. GPT: 8.9 words). In EN, however, the GPT original is slightly longer",
+      "metodo": "urllib",
+      "url_lida": "https://aclanthology.org/2026.stygenai-1.5.pdf",
+      "nota": "web_fetch devolveu 404 para o PDF; baixei e extraí o texto com urllib+zlib. Seção 3.2 (Sentence Length): \"GPT originals are systematically shorter-sentenced than human originals in two of three languages: ES and PT-Br\"; EN: \"(GPT:12.7 vs.; Human:10.2 words)\". O sentido da diferença realmente depende do idioma."
+    },
+    {
+      "id": "fmt.emdash.rates-by-model",
+      "veredito": "confirmada",
+      "evidencia": "Em Dashes / 1K MD Features / 1K Model Provider Unconstr. Constr. Unconstr. Constr. GPT-4.1 OpenAI 10.62 9.10 6.27 0.0 Claude Opus 4.6 Anthropic 9.09 0.19 0.96 0.0",
+      "metodo": "urllib",
+      "url_lida": "https://arxiv.org/html/2603.27006v1",
+      "nota": "Tabela 1 (condição não constrangida): GPT-4.1 10,62; Opus 4.6 9,09; Sonnet 4 8,29; Haiku 3.5 7,51; DeepSeek V3 6,95; GPT-4o Mini 4,16; GPT-4o 4,12; Gemini 2.5 Pro 3,53; GPT-5.4 1,43; Gemini 2.5 Flash 1,28; Llama 3.1 8B 0,00; Llama 3.3 70B 0,00. Baseline humano 3,23 (média; 57.232 palavras). O claim lista um subconjunto fiel dos valores; a taxa varia por modelo e geração."
+    },
+    {
+      "id": "fmt.emdash.preprint-exists",
+      "veredito": "confirmada",
+      "evidencia": "twelve models from five providers (Anthropic, OpenAI, Meta, Google, DeepSeek)",
+      "metodo": "web_fetch",
+      "url_lida": "https://arxiv.org/abs/2603.27006",
+      "nota": "arXiv:2603.27006v1, 'The Last Fingerprint: How Markdown Training Shapes LLM Prose', E. M. Freeburg (Independent Researcher), submetido 27/03/2026. \"∼240,000 words of generated prose\" (Tabela 1: ∼10.000 palavras por modelo por condição; ∼240.000 no total; baseline 57.232). Tese: 'the em dash is markdown leaking into prose'; 'reframe em dash frequency as a diagnostic of fine-tuning methodology rather than a stylistic defect'. 12 modelos instruct contados na Tabela 1."
+    },
+    {
+      "id": "fmt.emdash.prompt-ban-not-enough",
+      "veredito": "confirmada",
+      "evidencia": "GPT-4.1 OpenAI 10.62 9.10 | DeepSeek V3 DeepSeek 6.95 5.41 | Claude Opus 4.6 Anthropic 9.09 0.19",
+      "metodo": "urllib",
+      "url_lida": "https://arxiv.org/html/2603.27006v1",
+      "nota": "Coluna 'Constr.' da Tabela 1 (instrução para evitar markdown): 10,62→9,10 (−14,3%), 6,95→5,41, 9,09→0,19. O resumo diz: \"even explicit em dash prohibition fails to eliminate the artifact in some models\"; Llama fica em 0,00 nas duas condições."
+    },
+    {
+      "id": "hn.show.shownew-threshold",
+      "veredito": "confirmada",
+      "evidencia": "Every Show HN appears on shownew. Once it clears a small points threshold, it will appear on the show page in the top bar.",
+      "metodo": "web_fetch",
+      "url_lida": "https://news.ycombinator.com/showhn.html",
+      "nota": "Citação literal, mas está em showhn.html (o url do brief é newsfaq.html, que só diz 'Show HN is for sharing your personal work and has special rules'). Para Ask HN a FAQ confirma: \"All Ask HNs appear on newest and asknew, and all Show HNs on newest and shownew, but there is a small points threshold before a post makes it to ask or show\". Nenhuma das páginas informa o número do limiar."
+    },
+    {
+      "id": "hn.ranking.other-factors",
+      "veredito": "confirmada",
+      "evidencia": "Other factors affecting rank include user flags, anti-abuse software, software which demotes overheated discussions, account or site weighting, and moderator action.",
+      "metodo": "web_fetch",
+      "url_lida": "https://news.ycombinator.com/newsfaq.html",
+      "nota": "Citação literal. Antiabuso: \"Some votes are dropped by anti-abuse software.\" [flagged]: \"Users flagged the post as breaking the guidelines or otherwise not belonging on HN.\""
+    },
+    {
+      "id": "hn.ranking.karma-no-effect",
+      "veredito": "confirmada",
+      "evidencia": "Do posts by users with more karma rank higher? No.",
+      "metodo": "web_fetch",
+      "url_lida": "https://news.ycombinator.com/newsfaq.html",
+      "nota": "Citação literal; a mesma FAQ lista 'account or site weighting' entre os fatores e diz \"Green indicates a new account.\""
+    },
+    {
+      "id": "hn.ranking.points-over-time-power",
+      "veredito": "confirmada",
+      "evidencia": "The basic algorithm divides points by a power of the time since a story was submitted. Comments in threads are ranked the same way.",
+      "metodo": "web_fetch",
+      "url_lida": "https://news.ycombinator.com/newsfaq.html",
+      "nota": "Citação literal. Também literal: \"You can't derive rank from votes and time alone.\""
+    },
+    {
+      "id": "hn.l077-show-ask-prefix-partial-q31b",
+      "veredito": "confirmada",
+      "evidencia": "Off topic: blog posts, sign-up pages, newsletters, lists, and other reading material. Those can't be tried out, so can't be Show HNs.",
+      "metodo": "web_fetch",
+      "url_lida": "https://news.ycombinator.com/showhn.html",
+      "nota": "showhn.html: \"Show HN is for something you've made that other people can play with\"; \"Don't post landing pages or fundraisers\"; \"To post, submit a story whose title begins with \\\"Show HN\\\".\" FAQ: \"Ask HN lists questions and other text submissions.\" O ressalva do claim sobre Tell HN/Launch HN: nenhuma das duas páginas os cita, então seguem não verificados (a FAQ também não afirma exclusividade)."
+    },
+    {
+      "id": "hn.show.title-prefix",
+      "veredito": "confirmada",
+      "evidencia": "To post, submit a story whose title begins with \"Show HN\".",
+      "metodo": "web_fetch",
+      "url_lida": "https://news.ycombinator.com/showhn.html",
+      "nota": "Frase literal em showhn.html; o url do brief (newsfaq.html) não a contém. A FAQ confirma o prefixo 'Ask HN' e não restringe a existência de outros prefixos."
+    },
+    {
+      "id": "hn.ranking.legacy-formula",
+      "veredito": "confirmada",
+      "evidencia": "(let base (- (scorefn s) 1) (if (> base 0) (expt base .8) base)) (expt (/ (+ (item-age s) timebase*) 60) gravity)",
+      "metodo": "web_fetch",
+      "url_lida": "https://raw.githubusercontent.com/wting/hackernews/master/news.arc",
+      "nota": "Mesmo arquivo: \"(= gravity* 1.8 timebase* 120 front-threshold* 1 nourl-factor* .4 lightweight-factor* .3)\"; item-age é em minutos, logo ((min+120)/60)^1,8 = (horas+2)^1,8. Ressalvas: scorefn padrão é realscore = score − sockvotes (não o score bruto), e o rank final ainda multiplica contro-factor e, para posts sem URL/imagem, nourl-factor*/lightweight-factor*. O url do brief (newsfaq) não traz a fórmula."
+    },
+    {
+      "id": "med.ordinal.x-method",
+      "veredito": "confirmada",
+      "evidencia": "folding them in inflates the number by more than 50% in our data | Same posts, same window, same accounts, and a 4.7x spread from formula choice alone",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.tryordinal.com/blog/twitter-x-engagement-data-study",
+      "nota": "Definição literal: \"Engagement rate on X is (likes + replies + reposts + quote posts) divided by impressions, multiplied by 100.\" O texto atribui o 4,7x à fórmula (cliques incluídos + média vs mediana). Os valores numéricos das três definições saem em branco no HTML renderizado (dependem de JS), por isso não foram citados; a frase do 4,7x é textual."
+    },
+    {
+      "id": "cmp.aiact.codigo-pratica-voluntario",
+      "veredito": "parcial",
+      "evidencia": "Adherence to the code of practice is voluntary. | Annex I provides an optional EU icon in three variants that deployers can rely on",
+      "valor_correto": "'voluntário' confirmado (\"It is a voluntary tool\"), mas as duas pendências do claim estão desatualizadas: o Código foi PUBLICADO em 10/06/2026 (\"After publication of the code on 10 June 2026\") e o Anexo I traz um ícone UE opcional em 3 variantes. O ícone serve à rotulagem do art. 50(4) (deployers); a marcação legível por máquina do art. 50(2) cobre áudio, imagem, vídeo e texto.",
+      "metodo": "web_fetch",
+      "url_lida": "https://digital-strategy.ec.europa.eu/en/faqs/code-practice-transparency-ai-generated-content",
+      "nota": "A página do brief (guidelines, 'Last update 6 August 2026') só cita o Código de passagem e não fala de ícones nem de data; o FAQ oficial do Código (last update 10 June 2026) fecha as duas lacunas. Nenhuma menção à FLI nem à previsão de junho/2026."
+    }
+  ]
+}

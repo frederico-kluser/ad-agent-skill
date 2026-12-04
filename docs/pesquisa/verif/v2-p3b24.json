@@ -1,0 +1,131 @@
+{
+  "verificador": "V2-P3B24",
+  "pass": 3,
+  "batch": 24,
+  "registros": [
+    {
+      "id": "li.compliance.pods-automacao-12mar2026-q01a",
+      "veredito": "confirmada",
+      "evidencia": "working to make engagement pods ineffective and curb comment automation, including the use of third party software or browser extensions, which are not allowed on LinkedIn.",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.linkedin.com/pulse/updates-linkedin-feed-focusing-authentic-relevant-tim-jurka-umwnc",
+      "nota": "A página carrega com data 发布日期: 2026年3月12日 (12/03/2026); a frase está na seção Taking Action on Automated Conversations and Comments."
+    },
+    {
+      "id": "li.slop.penalizacao-so-linkedin-q01a",
+      "veredito": "confirmada",
+      "evidencia": "we'll be improving our systems to reduce repetitive, click-driven posts and filter out engagement bait, so your Feed feels more relevant to your interests, and not a popularity contest.",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.linkedin.com/pulse/updates-linkedin-feed-focusing-authentic-relevant-tim-jurka-umwnc",
+      "nota": "Mesmo post de 12/03/2026. 'Classificadores para posts de IA ou de baixa qualidade' é afirmação da imprensa (OfficeChai), coerente com a ressalva do brief; o post oficial fala em reduzir posts repetitivos/click-driven e filtrar engagement bait."
+    },
+    {
+      "id": "li.slop.opcao-seems-like-ai-slop-q01a",
+      "veredito": "parcial",
+      "evidencia": "a new option to its comment and post menus that lets members flag something with a simple label: “Seems like AI slop.” It sits right next to the usual report and hide options",
+      "valor_correto": "A peça foi publicada em 01/08/2026 (datePublished 2026-08-01T12:48:47Z), não em 31/07. Confirma a opção nos menus de post e comentário ao lado de report/hide, o anúncio por Hari Srinivasan (CPO) e o ajuste dos classificadores por denúncias. Não data o post do CPO nem traz 'primeira grande rede' (SMT) ou 'teste'.",
+      "metodo": "web_fetch",
+      "url_lida": "https://officechai.com/ai/linkedin-now-lets-users-report-posts-as-seems-like-ai-slop",
+      "nota": "Data conferida nos meta tags (urllib): article:published_time 2026-08-01T12:48:47+00:00."
+    },
+    {
+      "id": "tool.agg",
+      "veredito": "confirmada",
+      "evidencia": "It uses Kornel Lesiński's excellent gifski library to produce optimized, high quality GIF output with accurate frame timing.",
+      "metodo": "web_fetch",
+      "url_lida": "https://github.com/asciinema/agg",
+      "nota": "README lista só GIF (sem MP4/WebM), entrada por arquivo local, stdin ou URL HTTP(S) e exemplo `agg demo.cast demo.gif`. API releases/latest: tag_name v1.9.0, published_at 2026-05-29T18:13:31Z."
+    },
+    {
+      "id": "cap.redaction.opaque-overlay",
+      "veredito": "confirmada",
+      "evidencia": "If a source screenshot includes PII, hide it with a solid-color overlay with 100% opacity. Don't rely on blurs, mosaic effects, or similar image-processing effects to obscure PII",
+      "metodo": "web_fetch",
+      "url_lida": "https://developers.google.com/style/images",
+      "nota": "Página com Last updated 2026-10-09 UTC. Também manda achatar na exportação: 'If you're exporting an image to a format that can include information on separate layers (for example, PDF or TIFF), flatten the image on export.'"
+    },
+    {
+      "id": "x.hashtags.ads-ban-2025-06",
+      "veredito": "confirmada",
+      "evidencia": "Starting tomorrow, the esthetic nightmare that is hashtags will be banned from ads on 𝕏 — Elon Musk (@elonmusk) June 26, 2025",
+      "metodo": "web_fetch",
+      "url_lida": "https://in.mashable.com/tech/96265/elon-musk-to-ban-hashtags-from-advertisements-on-twitter-calls-them-aesthetic-nightmare",
+      "nota": "A fonte do brief (BestMediaInfo) só diz 'In June 2025, he announced a ban on hashtags in paid advertisements, describing them as an \"aesthetic nightmare\". The restriction subsequently became part of X's advertising quality guidelines, although hashtags remain available in regular posts' — sem os dias. O tweet de 26/06/2025 ('starting tomorrow') sustenta a vigência em 27/06/2025."
+    },
+    {
+      "id": "paid.linkedin.cpl-benchmarks-q31c",
+      "veredito": "confirmada",
+      "evidencia": "A LinkedIn lead gen form lead costs $164 for a content offer and $343 for a demo request at the median account. Kiin Labs, 489 advertisers",
+      "metodo": "web_fetch",
+      "url_lida": "https://kiin.co/research/linkedin-lead-gen-forms-benchmarks",
+      "nota": "Metadata: $202 ponderado (percentil 26), mediana $376, n=88 anunciantes (caption no HTML: 'LinkedIn CPL distribution: n=88 advertisers'), p10 $109, p25 $196, p75 $658, p90 $1.340. Kiin: US$ 292 de CPL nos EUA (137 contas single-country, kiin.co/research/linkedin-cpm-by-country)."
+    },
+    {
+      "id": "paid.linkedin.ctr-benchmarks-q31c",
+      "veredito": "parcial",
+      "evidencia": "In this section, we analysed Top performing single image ads by CTR. I defined “top performing” as having CTRs > the median benchmark for single image ads (0.42%).",
+      "valor_correto": "Os CTRs conferem: Metadata 0,67% (138 anunciantes, 2025); Kiin 0,96% qualquer clique e 0,23% landing page; ZenABM 0,42% em 2.828 anúncios de 7 empresas B2B SaaS. A data não confere: o relatório ZenABM está no ar desde 02/01/2026 (dateModified 15/01/2026); a página não menciona 16/02/2026.",
+      "metodo": "web_fetch",
+      "url_lida": "https://zenabm.com/blog/linkedin-abm-performance-benchmarks-report-2026",
+      "nota": "Kiin (944/899 contas): 0,96% e 0,23%; Metadata: 0,67%; a página do relatório diz 'This part of the report is based on quantitative and qualitative analysis 2,828 ads run in 2025 by 7 B2B SaaS companies'. Datas do JSON-LD lidas via urllib."
+    },
+    {
+      "id": "paid.linkedin.metadata-format-cpl-q31c",
+      "veredito": "confirmada",
+      "evidencia": "Document ads, at $142 per lead against $200 for image and $265 for video. Document ads also convert at 11.9%, roughly double the channel average. Conversation ads are the most expensive at $362.",
+      "metodo": "web_fetch",
+      "url_lida": "https://metadata.io/linkedin-ads-cost-b2b",
+      "nota": "Tabela 'Format | Cost per lead' repete Document $142, Image $200, Video $265, Conversation $362."
+    },
+    {
+      "id": "paid.linkedin.cpc-no-single-number-q31c",
+      "veredito": "confirmada",
+      "evidencia": "Across every feed format the medians are $4.19 per click of any kind (942 accounts, good $1.55) and $17.54 per landing page click (899, good $9.18)",
+      "metodo": "web_fetch",
+      "url_lida": "https://kiin.co/linkedin-ads-benchmarks",
+      "nota": "$9,39 (Metadata, ponderado por gasto, 138 anunciantes, 2025); €5,98 (Dreamdata, relatório de 10/03/2026, contra €1,60 da Meta); $13,23 (ZenABM, mediana imagem única); $21,68 (Kiin, custo por clique no site, EUA, 234 contas)."
+    },
+    {
+      "id": "exp.hn.show-hn-volume-dilution",
+      "veredito": "parcial",
+      "evidencia": "Show HN volume has nearly tripled since 2019 (28,000 posts in 2025). Your post now competes with ~200 others per day.",
+      "valor_correto": "~200/dia confere (2026: 200+ por dia); quase triplicou = 28.302 posts em 2025 vs. ~10 mil/ano pré-COVID; mediana de 2 pontos confere. O artigo não traz 'volume mensal mais que dobrando em 24 meses' (dados anuais).",
+      "metodo": "web_fetch",
+      "url_lida": "https://danfking.github.io/blog/2026/04/23/show-hn-by-the-numbers",
+      "nota": "A parte numérica central está literal; a cláusula sobre volume mensal em 24 meses não foi localizada."
+    },
+    {
+      "id": "exp.hn.github-share-all-show-hn-27pct",
+      "veredito": "confirmada",
+      "evidencia": "Every Show HN post from 2012 to April 2026, pulled from the HN Algolia API. 188,085 posts total, of which 51,338 (27%) link to a GitHub repo.",
+      "metodo": "web_fetch",
+      "url_lida": "https://danfking.github.io/blog/2026/04/23/show-hn-by-the-numbers",
+      "nota": "51.338/188.085 = 27,3%. A comparação com 38,7% (52 semanas; base 35,4%) não vem deste artigo."
+    },
+    {
+      "id": "th.topic.forbidden-chars",
+      "veredito": "confirmada",
+      "evidencia": "话题标记不得少于 1 个字符，不得超过 50 个字符。不支持以下字符：",
+      "metodo": "web_fetch",
+      "url_lida": "https://developers.facebook.com/docs/threads/posts",
+      "nota": "Página servida localizada em chinês (更新时间 2026-10-30); os dois itens da lista são 句号 (.) e & 符号. Na variante de hashtag no texto, outros caracteres só encerram a tag (espaço, @, !, ?, vírgula, ponto e vírgula, dois-pontos), não são 'proibidos'."
+    },
+    {
+      "id": "th.links.link-attachment-text-only",
+      "veredito": "confirmada",
+      "evidencia": "此功能仅适用于纯文字帖，该功能不适用于图片帖、视频帖或轮播帖。",
+      "metodo": "web_fetch",
+      "url_lida": "https://developers.facebook.com/docs/threads/posts",
+      "nota": "Também no parâmetro: 'link_attachment ... 请注意：仅可用于 media_type=TEXT 帖子。' A doc é a versão localizada em chinês (update 2026-10-30)."
+    },
+    {
+      "id": "med.all.table-status",
+      "veredito": "parcial",
+      "evidencia": "轮播帖子中，图片和/或视频总数不得超过 20。",
+      "valor_correto": "Só a parte do Threads é verificável nesta URL: carrossel = 20 (não 10), confirmado. Os itens de X (vídeo 512 MB/140 s ou 16 GB em vez de 1 GB; GIF de 15 MB só na web) e a falta de fonte oficial para pixels recomendados não estão nesta página (doc do Threads).",
+      "metodo": "web_fetch",
+      "url_lida": "https://developers.facebook.com/docs/threads/posts",
+      "nota": "Meta-afirmação sobre a tabela de mídia; a fonte citada cobre apenas Threads."
+    }
+  ]
+}

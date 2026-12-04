@@ -1,0 +1,127 @@
+{
+ "pass": 3,
+ "batch": 16,
+ "total": 10,
+ "sources": [
+  "changelog-com-news-submit",
+  "dcc-ufmg-br-mtov-pub-2018-ieee-computer-pdf",
+  "excalidraw-com",
+  "flypost-io-learn-ai-generated-linkedin-posts-study",
+  "linkedin-com-help-sales-navigator-answer-a7162175",
+  "raw-githubusercontent-com-xai-org-x-algorithm-main-readme-md",
+  "reddit-com-r-selfhosted-comments-1tdcr03-new-project-megathread-week-of-14-may-2",
+  "socialinsider-io-blog-linkedin-benchmarks"
+ ],
+ "items": [
+  {
+   "id": "exp.hn.stars-order-of-magnitude",
+   "claim": "Um post de HN bem-sucedido rende dezenas a poucas centenas de estrelas, não milhares: média de 121–289 em até 7 dias (138 lançamentos de IA, 2024–2025) e mediana de 74 (3 dias antes) → 138 (3 dias depois) nos 100 projetos mais estrelados (Borges & Valente, 2019).",
+   "value": "74 → 138 estrelas (mediana, 3 dias antes → 3 dias depois); 121–289 (média, 24 h–7 d)",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "dcc-ufmg-br-mtov-pub-2018-ieee-computer-pdf",
+   "fonte_titulo": "How Do Developers Promote Open Source Projects? (IEEE Computer, 2019)",
+   "nivel": "A",
+   "url": "https://www.dcc.ufmg.br/~mtov/pub/2018-ieee-computer.pdf"
+  },
+  {
+   "id": "cmp.linkedin.promoted-rotulo",
+   "claim": "Ajuda do LinkedIn (Marketing Solutions): para deixar claro que um conteúdo é anúncio, o LinkedIn adiciona o rótulo “ad”, “promoted” ou “sponsored”; o Sponsored Content é identificado por “Promoted” ou “Sponsored” no canto superior do post, sob o nome da empresa. A versão em português da página não foi lida.",
+   "value": "rótulo 'Promoted'/'Sponsored' = anúncio pago",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "linkedin-com-help-sales-navigator-answer-a7162175",
+   "fonte_titulo": "Ad types in LinkedIn Ads (LinkedIn Marketing Solutions Help)",
+   "nivel": "A",
+   "url": "https://www.linkedin.com/help/sales-navigator/answer/a7162175"
+  },
+  {
+   "id": "ai.flypost-no-claim-linkedin-penalises",
+   "claim": "A Flypost não afirma que o LinkedIn detecta e pune texto de IA: diz que não vê dentro do algoritmo, mas que posts de IA se saem claramente pior em reações. É associação intra-criador, não um mecanismo de punição comprovado.",
+   "value": "",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "flypost-io-learn-ai-generated-linkedin-posts-study",
+   "fonte_titulo": "Does LinkedIn Penalise AI-Generated Posts? A 2026 Study of 2,016 Posts",
+   "nivel": "B",
+   "url": "https://www.flypost.io/learn/ai-generated-linkedin-posts-study"
+  },
+  {
+   "id": "x.readme.author-diversity",
+   "claim": "O README descreve um ajuste de diversidade de autor: cada post após o primeiro do mesmo autor é multiplicado por um fator decrescente, até um piso. Fator e piso exatos não foram lidos aqui.",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "raw-githubusercontent-com-xai-org-x-algorithm-main-readme-md",
+   "fonte_titulo": "X For You Feed Algorithm (README.md)",
+   "nivel": "A",
+   "url": "https://raw.githubusercontent.com/xai-org/x-algorithm/main/README.md"
+  },
+  {
+   "id": "x.readme.phoenix-oct2026",
+   "claim": "README: em 8/out/2026 o ranking do Phoenix passou a estimar melhor quanto tempo o usuário gasta em cada post; em 13/out/2026 o retrieval também foi treinado para trazer posts que as pessoas leem até o fim.",
+   "value": "8/out/2026; 13/out/2026",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "raw-githubusercontent-com-xai-org-x-algorithm-main-readme-md",
+   "fonte_titulo": "X For You Feed Algorithm (README.md)",
+   "nivel": "A",
+   "url": "https://raw.githubusercontent.com/xai-org/x-algorithm/main/README.md"
+  },
+  {
+   "id": "tool.excalidraw",
+   "claim": "Excalidraw é um whiteboard open source de estilo desenhado à mão, colaborativo e com criptografia ponta a ponta, liberado sob licença MIT. O app web guarda os desenhos no armazenamento do navegador, que pode ser limpo; o próprio app orienta salvar em arquivo regularmente.",
+   "value": "MIT",
+   "tipo": "codigo-aberto",
+   "confianca": "alta",
+   "fonte": "excalidraw-com",
+   "fonte_titulo": "Excalidraw Whiteboard (app web)",
+   "nivel": "A",
+   "url": "https://excalidraw.com"
+  },
+  {
+   "id": "ch.compare.self-promo-tolerance",
+   "claim": "A tolerância à autopromoção varia por canal: o Changelog News aceita o próprio trabalho, mas não produtos/serviços comerciais ('Sponsorship is your path'); o Lobsters tolera <1/4 do histórico e veta nos primeiros 70 dias; o Product Hunt é o lugar do lançamento próprio, mas proíbe pedir upvotes e contas de empresa.",
+   "value": "Changelog News: sim, sem comercial; Lobsters: <1/4; Product Hunt: sim, sem pedir upvote",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "changelog-com-news-submit",
+   "fonte_titulo": "Submit news - Changelog News",
+   "nivel": "A",
+   "url": "https://changelog.com/news/submit"
+  },
+  {
+   "id": "ch.coverage.five-more-global-channels",
+   "claim": "Adaptar o texto a cada canal é confirmado por regras oficiais divergentes (Product Hunt, Lobsters, Changelog News, dev.to, awesome-lists), mas 'seis' é escolha de design: há ≥5 canais globais fora das 6 redes, cada um com formato próprio (ficha do PH, pitch, entrada curada, artigo com aviso de IA, link + tags).",
+   "value": "≥5 canais fora das 6 redes: Product Hunt, Changelog News, awesome-lists, dev.to, Lobsters",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "changelog-com-news-submit",
+   "fonte_titulo": "Submit news - Changelog News",
+   "nivel": "A",
+   "url": "https://changelog.com/news/submit"
+  },
+  {
+   "id": "ch.selfhosted.megathread",
+   "claim": "r/selfhosted: o 'New Project Megathread' semanal é a 'casa oficial' para projetos com menos de três meses; edições confirmadas em 14/05/2026 e 30/07/2026, com a mesma estrutura em 15/10 e 26/11/2026.",
+   "value": "projetos <3 meses -> megathread semanal",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "reddit-com-r-selfhosted-comments-1tdcr03-new-project-megathread-week-of-14-may-2",
+   "fonte_titulo": "New Project Megathread - Week of 14 May 2026 : r/selfhosted (post semanal oficial do subreddit; regra publicada pelos moderadores, lida via trecho de busca porque o Reddit não é extraível)",
+   "nivel": "B",
+   "url": "https://reddit.com/r/selfhosted/comments/1tdcr03/new_project_megathread_week_of_14_may_2026"
+  },
+  {
+   "id": "fmt.socialinsider.linkedin-2025",
+   "claim": "Socialinsider, LinkedIn 2025 (média por post, por impressão, só orgânico): documento nativo 7,00% > multi-imagem 6,45% > vídeo 6,00% > imagem única 5,30% > texto 4,50% > enquete 4,20% > link 3,25%. Em 2024: documento 6,10%, multi-imagem 6,60%.",
+   "value": "documento 7,00; multi-imagem 6,45; vídeo 6,00; imagem 5,30; texto 4,50",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "socialinsider-io-blog-linkedin-benchmarks",
+   "fonte_titulo": "LinkedIn Organic Benchmarks 2026 (versão em blog; mesmo estudo de F7)",
+   "nivel": "B",
+   "url": "https://www.socialinsider.io/blog/linkedin-benchmarks"
+  }
+ ]
+}

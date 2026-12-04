@@ -1,0 +1,156 @@
+{
+ "verificador": "V2-P2B23",
+ "pass": 2,
+ "batch": 23,
+ "registros": [
+  {
+   "id": "paid.reddit.image-file-size-3mb-vs-20mb",
+   "veredito": "confirmada",
+   "evidencia": "JPEG/PNG ≤ 20 MB, 1 : 1 or 16 : 9, 1200 × 628 px+ ... Maximum file size | 3 MB",
+   "metodo": "web_fetch",
+   "url_lida": "https://web.archive.org/web/20261109223610/https://www.business.reddit.com/advertise/ad-types/image-ads",
+   "nota": "Os dois valores batem: a página oficial Image Ads (captura Wayback de 09/11/2026; o domínio devolveu 404 no acesso direto) traz 'JPEG/PNG ≤ 20 MB, 1 : 1 or 16 : 9, 1200 × 628 px+' e a Knowledge Base do Reddit Business (business.reddithelp.com/articles/Knowledge/image-ad-specifications) traz 'Maximum file size | 3 MB'. Defeito de fonte: o valor de 3 MB não está na URL do brief e a data 27/01/2026 não aparece em nenhuma das duas páginas. A recomendação de usar o limite mais restritivo (3 MB) procede, porque as duas especificações oficiais divergem."
+  },
+  {
+   "id": "paid.dailydev.managed-plan-no-public-rate-q31b",
+   "veredito": "confirmada",
+   "evidencia": "one managed plan in three sizes ... quoted per company rather than from a public rate card",
+   "metodo": "web_fetch",
+   "url_lida": "https://business.daily.dev/resources/developer-ads-pricing-options-best-channels",
+   "nota": "Confere item a item: verified company page, seat on the daily.dev homepage, In-Feed Native Ads/Digest sends scoped by tech stack, Sponsored Content com 'read-floor commitment', Engagement Ads como patrocínios mensais (mínimo de um mês por placement) e conversão medida pelo pixel. Nenhum preço é publicado; a página remete ao formulário de onboarding para cotar."
+  },
+  {
+   "id": "bsky.custom-feeds.descricao-palavra-chave",
+   "veredito": "parcial",
+   "evidencia": "Use feeds as superpowered hashtags ... Use keywords to add your posts to topic-specific feeds",
+   "valor_correto": "Confirmado no blog oficial: feeds por hashtag ('superpowered hashtags') e por palavra-chave ('Use keywords to add your posts to topic-specific feeds'). Confirmado também na API pública: app.bsky.unspecced.getPopularFeedGenerators devolve 'description' por feed (ex.: 'A personalized algorithmic feed based on your likes.'). Não verificado: a atribuição 'Bsky Growth (D) diz que feeds por hashtag exigem a hashtag específica' — essa fonte não está no brief e o blog oficial não faz essa afirmação.",
+   "metodo": "web_fetch",
+   "url_lida": "https://bsky.social/about/blog/7-27-2023-custom-feeds",
+   "nota": "O blog cita o exemplo do emoji 🧪 no feed What's Science; nada nele obriga hashtag exata. A prática de ler a descrição do feed é apoiada pela API, não pelo post: https://public.api.bsky.app/xrpc/app.bsky.unspecced.getPopularFeedGenerators?limit=2 devolve 'description' por feed."
+  },
+  {
+   "id": "bsky.custom-feeds.motor-de-descoberta",
+   "veredito": "confirmada",
+   "evidencia": "anyone can create a feed ... we provide an open marketplace of feeds and let users choose which ones they want to use ... super-powered hashtags",
+   "metodo": "web_fetch",
+   "url_lida": "https://bsky.social/about/blog/7-27-2023-custom-feeds",
+   "nota": "Trechos literais: 'anyone can create a feed — cat lovers, coffee aficionados...', 'we provide an open marketplace of feeds and let users choose which ones they want to use', 'You can also think of these feeds as super-powered hashtags or lists' e 'Use keywords to add your posts to topic-specific feeds'. O termo 'feed generator' é o da API (app.bsky.feed.getFeedGenerator); o blog é a fonte oficial do enquadramento algorítmico."
+  },
+  {
+   "id": "exp.hashtags.estrutural-threads-bluesky-exagero",
+   "veredito": "parcial",
+   "evidencia": "Use feeds as superpowered hashtags ... Use keywords to add your posts to topic-specific feeds",
+   "valor_correto": "A parte Bluesky está ancorada na fonte citada (feeds por hashtag e por palavra-chave). A tag de tópico do Threads em 07/12/2023 foi confirmada por busca na newsroom da Meta (about.fb.com/ja/news/2023/12/threadskeywordsearch_tags/), que data o anúncio em 7 de dezembro. Não verificados: 'o LinkedIn ainda aceita hashtags (efeito nulo a negativo)' e 'o X mantém hashtags em posts comuns' — nenhum dos dois tem fonte no brief e não foram checados.",
+   "metodo": "web_fetch",
+   "url_lida": "https://bsky.social/about/blog/7-27-2023-custom-feeds",
+   "nota": "O 'apenas' não é refutável só com a fonte Bluesky; o contraexemplo Threads veio de busca (Meta newsroom), o que já basta para o 'não exclusivo'."
+  },
+  {
+   "id": "bsky.feeds.reach-model-unverified",
+   "veredito": "confirmada",
+   "evidencia": "we provide an open marketplace of feeds and let users choose which ones they want to use",
+   "metodo": "web_fetch",
+   "url_lida": "https://bsky.social/about/blog/7-27-2023-custom-feeds",
+   "nota": "O post confirma o 'mercado aberto' e cita 'algorithmic custom feeds that prioritize your local social graph' e 'posts from accounts near your social graph' no Discover, mas não trata de reposts no alcance nem afirma 'Following estritamente cronológico'. A parte declarada como não verificada segue sem base nesta fonte."
+  },
+  {
+   "id": "bsky.img.gallery-embed",
+   "veredito": "parcial",
+   "evidencia": "v1.123 is live! You can now attach up to 10 photos in posts. / We've increased the number of photos you can attach to a post from 4 to 10.",
+   "valor_correto": "O post oficial (@bsky.app, createdAt 2026-06-08T21:10Z) diz 'v1.123 is live! You can now attach up to 10 photos in posts' — o número é 10, não ficou truncado na fonte — e o embed do próprio post é app.bsky.embed.gallery com items. Não verificados: o 'teto de schema 20' (nenhuma menção no post; o lexicon não foi lido) e a data de anúncio 02/06/2026.",
+   "metodo": "web_fetch",
+   "url_lida": "https://public.api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=at://bsky.app/app.bsky.feed.post/3mnslrkd6ok2g&depth=0",
+   "nota": "A página bsky.app é renderizada por JS; li o registro via API pública do AppView, que devolve texto completo e embed. O 'alt' da primeira imagem do post diz 'from 4 to 10'."
+  },
+  {
+   "id": "bsky.limits.volatility-2026",
+   "veredito": "parcial",
+   "evidencia": "Pssst: We bumped the video upload limit from 100MB to 300MB to make posting bigger videos easier.",
+   "valor_correto": "A fonte citada (post de 2026-06-04T17:45Z) confirma só o vídeo: 100MB → 300MB. Não constam deste post — e não foram verificados — a imagem 1→2 MB e 4000x4000 (22/04), a galeria (02/06), o vídeo de 10 min (25/08), a proposta comunitária #5171 para 2.000 graphemes e a reafirmação do limite de 300 em 07/04/2026.",
+   "metodo": "web_fetch",
+   "url_lida": "https://public.api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=at://bsky.app/app.bsky.feed.post/3mni6hmaff22u&depth=0",
+   "nota": "Data do post tirada de record.createdAt (2026-06-04T17:45:11Z). A claim agrega vários releases de 2026, cada um precisaria do seu próprio post."
+  },
+  {
+   "id": "bp.postmortem.code-orange-dated-safeguards",
+   "veredito": "confirmada",
+   "evidencia": "Require controlled rollouts for any configuration change that is propagated to the network, just like we do today for software binary releases ... By the end of Q1",
+   "metodo": "web_fetch",
+   "url_lida": "https://blog.cloudflare.com/fail-small-resilience-plan",
+   "nota": "datePublished do HTML: 2025-12-19T22:35:30Z (bate com 19/12/2025). Autor na lista de tags do post: Dane Knecht. O compromisso literal é 'By the end of Q1, and largely before then, we will: Ensure all production systems are covered by Health Mediated Deployments (HMD) for configuration management'."
+  },
+  {
+   "id": "bp.postmortem.measurement-5xx-baseline",
+   "veredito": "refutada",
+   "evidencia": "we observed significant increases in latency of responses from our CDN during the impact period. This was due to large amounts of CPU being consumed by our debugging and observability systems",
+   "valor_correto": "A medição por 5xx (baseline anterior a 11:20, pico e normalização às 14:30 e 17:06) confere, mas o post NÃO trata a latência só qualitativamente nem omite CPU: afirma 'significant increases in latency of responses from our CDN' e atribui o problema a 'large amounts of CPU being consumed by our debugging and observability systems'. O 'elevated latency' aparece de fato no dashboard, mas é outro trecho. Só o custo financeiro não aparece.",
+   "metodo": "web_fetch",
+   "url_lida": "https://blog.cloudflare.com/18-november-2025-outage",
+   "nota": "Trecho que refuta: 'As well as returning HTTP 5xx errors, we observed significant increases in latency of responses from our CDN during the impact period.'"
+  },
+  {
+   "id": "bp.postmortem.duration-two-definitions",
+   "veredito": "confirmada",
+   "evidencia": "significant failures to deliver network traffic for approximately two hours and ten minutes ... Core traffic was largely flowing as normal by 14:30",
+   "metodo": "web_fetch",
+   "url_lida": "https://blog.cloudflare.com/fail-small-resilience-plan",
+   "nota": "O post do plano (datePublished 2025-12-19T22:35:30Z) abre com 'On November 18, 2025, Cloudflare's network experienced significant failures to deliver network traffic for approximately two hours and ten minutes'. O post-mortem marca 11:20, 'Core traffic was largely flowing as normal by 14:30' e 'As of 17:06 all systems at Cloudflare were functioning as normal' (≈3 h 10 e ≈5 h 46). O 2 h 10 não fecha com nenhum dos dois marcos — é exatamente a diferença que a claim aponta."
+  },
+  {
+   "id": "bp.postmortem.cloudflare.published-same-day",
+   "veredito": "confirmada",
+   "evidencia": "On 18 November 2025 at 11:20 UTC ... significant failures to deliver core network traffic",
+   "metodo": "web_fetch",
+   "url_lida": "https://blog.cloudflare.com/18-november-2025-outage",
+   "nota": "datePublished do HTML: 2025-11-18T00:00:00Z (data sem hora). Submissão HN 'Cloudflare outage on November 18, 2025 post mortem' criada em 2025-11-18T23:31:22Z (API Algolia) — ambos datados de 18/11/2025, logo <24 h. A hora exata de publicação do post não está disponível (timestamp só de data)."
+  },
+  {
+   "id": "bp.postmortem.cloudflare.tone-apology-systems",
+   "veredito": "confirmada",
+   "evidencia": "We know we let you down today. ... This post is an in-depth recount of exactly what happened and what systems and processes failed.",
+   "metodo": "web_fetch",
+   "url_lida": "https://blog.cloudflare.com/18-november-2025-outage",
+   "nota": "A narrativa não nomeia indivíduos; a única atribuição de autoria é a tag do blog. Também constam 'We are sorry for the impact to our customers and to the Internet in general' e 'An outage like today is unacceptable'."
+  },
+  {
+   "id": "bp.postmortem.proof-real-error-message",
+   "veredito": "confirmada",
+   "evidencia": "thread fl2_worker_thread panicked: called Result::unwrap() on an Err value ... When the bad file with more than 200 features was propagated to our servers, this limit was hit",
+   "metodo": "web_fetch",
+   "url_lida": "https://blog.cloudflare.com/18-november-2025-outage",
+   "nota": "Literal: 'The FL2 Rust code that makes the check and was the source of the unhandled error is shown below' (o código aparece em imagem, não em texto) e 'Currently that limit is set to 200, well above our current use of ~60 features'."
+  },
+  {
+   "id": "bp.postmortem.fix-operational-no-diff",
+   "veredito": "confirmada",
+   "evidencia": "We solved the problem by stopping the generation and propagation of the bad feature file and manually inserting a known good file into the feature file distribution queue.",
+   "metodo": "web_fetch",
+   "url_lida": "https://blog.cloudflare.com/18-november-2025-outage",
+   "nota": "O post continua 'And then forcing a restart of our core proxy'. As provas apresentadas são o gráfico de 5xx, o trecho de código Rust e a mensagem de pânico; nenhum diff de código aparece."
+  },
+  {
+   "id": "bp.postmortem.safeguards-cloudflare-four",
+   "veredito": "confirmada",
+   "evidencia": "Hardening ingestion of Cloudflare-generated configuration files in the same way we would for user-generated input ... Enabling more global kill switches for features",
+   "metodo": "web_fetch",
+   "url_lida": "https://blog.cloudflare.com/18-november-2025-outage",
+   "nota": "As quatro bullets existem literalmente, incluindo 'Eliminating the ability for core dumps or other error reports to overwhelm system resources' e 'Reviewing failure modes for error conditions across all core proxy modules'."
+  },
+  {
+   "id": "bp.postmortem.wrong-hypothesis-ddos-status-page",
+   "veredito": "confirmada",
+   "evidencia": "initially wrongly suspected the symptoms we were seeing were caused by a hyper-scale DDoS attack",
+   "metodo": "web_fetch",
+   "url_lida": "https://blog.cloudflare.com/18-november-2025-outage",
+   "nota": "Também literal: 'it led some of the team diagnosing the issue to believe that an attacker may be targeting both our systems as well as our status page' e 'This fluctuation made it unclear what was happening', com o arquivo gerado 'every five minutes'."
+  },
+  {
+   "id": "bp.postmortem.cloudflare.trigger-no-euphemism",
+   "veredito": "confirmada",
+   "evidencia": "which caused the database to output multiple entries into a “feature file” used by our Bot Management system",
+   "metodo": "web_fetch",
+   "url_lida": "https://blog.cloudflare.com/18-november-2025-outage",
+   "nota": "Em seguida: 'That feature file, in turn, doubled in size.' O mecanismo é ClickHouse: o SELECT em system.columns sem filtro de database passou a devolver também as colunas do schema r0 depois da mudança de permissões de 11:05."
+  }
+ ]
+}

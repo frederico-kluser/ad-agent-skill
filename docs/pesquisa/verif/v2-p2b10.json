@@ -1,0 +1,88 @@
+{
+  "verificador": "V2-P2B10",
+  "pass": 2,
+  "batch": 10,
+  "registros": [
+    {
+      "id": "rank.linkedin-360brew.150b-confirmed",
+      "veredito": "confirmada",
+      "evidencia": "We introduce our research pre-production model, 360Brew V1.0, a 150B parameter, decoder-only model that has been trained and fine-tuned on LinkedIn's data and tasks.",
+      "metodo": "web_fetch",
+      "url_lida": "https://arxiv.org/abs/2501.16450",
+      "nota": "Frase literal do resumo, incluindo a virgula de 'a 150B parameter, decoder-only model'. RESSALVA: o paper foi RETIRADO do arXiv (v4 removida por administradores em 23/08/2025 por falta de direito de licenca na submissao; a pagina diz 'This paper has been withdrawn' e nao ha PDF). O numero de parametros consta do resumo arquivado."
+    },
+    {
+      "id": "li.360brew.inferencia-texto-sem-hashtags",
+      "veredito": "confirmada",
+      "evidencia": "by employing natural language interfaces for task definitions and verbalizing member behaviors and their social connections, we eliminate the need for feature engineering",
+      "metodo": "web_fetch",
+      "url_lida": "https://arxiv.org/abs/2501.16450",
+      "nota": "Resumo integral lido: 150B, decoder-only, 'research pre-production model', interface textual em linguagem natural, verbalizacao de comportamentos e eliminacao de feature engineering. Nenhuma ocorrencia de 'hashtag' no resumo, no titulo nem nos comentarios. O corpo completo esta indisponivel (paper retirado); por isso a ausencia de hashtags so se afirma para o resumo, como o proprio claim delimita."
+    },
+    {
+      "id": "li.rank.360brew-paper-150b",
+      "veredito": "confirmada",
+      "evidencia": "360Brew is a 150B parameter, decoder-only model that has been trained and fine-tuned on LinkedIn's primarily first-party data and tasks",
+      "metodo": "web_fetch",
+      "url_lida": "https://ar5iv.labs.arxiv.org/html/2501.16450",
+      "nota": "Texto completo (espelho ar5iv) lido: 'We introduce our research on our pre-production model, 360Brew V1.0, developed by a small team of researchers and engineers over a 9-month period'. Data de 1a submissao conferida na pagina do arXiv: '[v1] Mon, 27 Jan 2025 19:14:52 UTC'. Paper retirado em 23/08/2025, mas o HTML do ar5iv continua servindo o texto."
+    },
+    {
+      "id": "cmp.x.automacao-termos",
+      "veredito": "confirmada",
+      "evidencia": "access or search or attempt to access or search the Services by any means (automated or otherwise) other than through our currently available, published interfaces that are provided by us",
+      "metodo": "web_fetch",
+      "url_lida": "https://x.com/en/tos",
+      "nota": "Clausula 4 'Misuse of the Services' (iii), literal: '...unless you have been specifically allowed to do so in a separate agreement with us (NOTE: crawling or scraping the Services in any form, for any purpose without our prior written consent is expressly prohibited)'. Versao vigente: 'Effective: October 9, 2026'. A segunda frase do claim (pagina 'Automation rules' ilegivel) e nota de metodo do verificador anterior, nao fato do ToS, e nao foi re-testada aqui."
+    },
+    {
+      "id": "alt.pratica.grafico",
+      "veredito": "confirmada",
+      "evidencia": "Complex images like graphs and charts should have short alternative text that describes the type of image and a short summary of the key point",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.w3.org/WAI/test-evaluate/easy-checks/image-alt",
+      "nota": "Literal em 'What to look for'. O complemento tambem e literal: 'Complex images should have the detail described elsewhere on the page or on a separate page with a link'. O exemplo 'tabela de dados' nao aparece nesta pagina; e coerente com o tutorial W3C de imagens complexas, que descreve a long description como 'presented as headings, text, and a table'."
+    },
+    {
+      "id": "alt.pratica.captura-texto",
+      "veredito": "parcial",
+      "evidencia": "If the image is not a logo, text in images should be avoided. However, if images of text are used, the text alternative should contain the same words as in the image.",
+      "valor_correto": "Parte W3C confirmada literalmente (evitar texto em imagens; alt com 'the same words as in the image'). Os limites de 1.000 caracteres (X) e 2.000 (Bluesky) NAO constam desta pagina do W3C nem de qualquer fonte W3C citada; sao limites das plataformas e precisam de fonte propria, que nao foi lida aqui.",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.w3.org/WAI/EO/Drafts/tutorials/images",
+      "nota": "A pagina e um Editor's Draft ('for preview purposes only'). Ela define o alt de 'images of text' como 'the same words as in the image' e nada diz sobre capturas de tela, contagem de caracteres ou limites de X/Bluesky. O claim mistura regra W3C com limite de plataforma."
+    },
+    {
+      "id": "th.rank.recent-signals",
+      "veredito": "confirmada",
+      "evidencia": "This feature captures the engagement of descendants (e.g. replies, likes) on Text Post App within level 2 (i.e. replies to replies) over the past hour",
+      "metodo": "web_fetch",
+      "url_lida": "https://transparency.meta.com/en-gb/features/explaining-ranking/ig-threads-feed",
+      "nota": "Pagina 'Instagram Threads Feed AI system', 'UPDATED 7 MAR 2025'. Janelas literais: 'over the past hour', 'over the past 6 hours', 'over the past day', 'over the past week', 'over the past month' (tambem 15 minutos, 28 e 84 dias). Tempo gasto: 'how long they spent viewing each post'. Taxa de curtidas: 'the ratio of likes to impressions'. Nenhum peso numerico e nenhuma definicao de 'janela curta' na pagina."
+    },
+    {
+      "id": "th.rank.feed-ai-system",
+      "veredito": "confirmada",
+      "evidencia": "The AI system behind Threads Feed automatically determines which content appears in your Feed, and in what order, by predicting what you're most likely to be interested in or engage with.",
+      "metodo": "web_fetch",
+      "url_lida": "https://transparency.meta.com/en-gb/features/explaining-ranking/ig-threads-feed",
+      "nota": "Tambem literais: 'selected, ranked and delivered to you by an artificial intelligence (AI) system'; previsoes 'How likely you are to create a reply to a post', 'How likely you are to click on a post', 'How likely you are to like a post' e 'How likely you are to scroll past a post rather than engage with it'. A palavra 'repost' nao aparece em nenhuma previsao da pagina."
+    },
+    {
+      "id": "paid.tldr.pricing-custom-and-placements-q31b",
+      "veredito": "confirmada",
+      "evidencia": "Primary placement: The top of the newsletter. Includes a logo, up to 100 words and three calls to action.",
+      "metodo": "web_fetch",
+      "url_lida": "https://tldr.tech/ai-instructions",
+      "nota": "Tambem literais: 'Secondary placement: The middle of the newsletter. Up to 50 words and two calls to action.'; 'Quick Links placement: The bottom of the newsletter. Up to 30 words and one call to action.'; 'Advertisers can also buy a newsletter takeover, which includes every placement in a single issue.'; 'Each issue carries no more than three sponsors'. Preco: 'Pricing depends on the newsletter, the placement and the number of sends. TLDR builds custom proposals based on an advertiser's goals and budget.' (o unico valor em dolar na pagina e o piso de US$ 15.000 para campanhas gerenciadas, nao preco de posicao)."
+    },
+    {
+      "id": "th.topic-tag.alcance-oficial-for-you-so-fonte-d",
+      "veredito": "confirmada",
+      "evidencia": "Add a tag that's relevant to your post to help you reach more people who are interested in that topic. Just tap # in the composer or type # and start writing.",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.threads.com/@threads/post/DCPy_-oRpqH",
+      "nota": "Post @threads lido: o bloco traz ainda 'Tap on a blue topic tag to see more posts on that subject - for example, F1 Threads', que e a base de 'leva a mais posts sobre o assunto' (na verdade, o toque na tag mostra mais posts do tema). Data 11/11/2024 nao aparece no HTML servido; decodifiquei o shortcode do ID da URL (3499239734390463111) e obtive 2024-11-11T21:51:44Z, coerente com a data do claim. A parte sobre segmentacao do 'For You' e fonte D (Socialync) nao e verificavel nesta URL e o post nao menciona 'For You'."
+    }
+  ]
+}

@@ -1,0 +1,171 @@
+{
+ "pass": 1,
+ "batch": 14,
+ "total": 14,
+ "sources": [
+  "raw-githubusercontent-com-xai-org-x-algorithm-main-home-mixer-params-param-rs",
+  "raw-githubusercontent-com-xai-org-x-algorithm-main-readme-md",
+  "reddit-com-r-selfhosted-comments-1x6ywou-new-project-megathread-week-of-15-oct-2",
+  "reddit-com-r-webdev",
+  "redditinc-com-policies-reddit-rules",
+  "redditinc-com-policies-user-agreement",
+  "screen-studio",
+  "sre-google-sre-book-postmortem-culture"
+ ],
+ "items": [
+  {
+   "id": "x.readme.predicted-actions",
+   "claim": "O README lista as ações previstas: engajamento (favorite, reply, repost, quote, share, share via DM, share via copy link), cliques, atenção (dwell, dwell time, click dwell time...), follow author e negativas (not interested, mute, block, report, not dwelled).",
+   "value": "Engagement: favorite · reply · repost · quote · share · share via DM · share via copy link. Clicks: post · profile · link · photo expand · video open · quoted post. Attention: video quality view · dwell · dwell time · click dwell time · video continuation seconds · profile visit seconds. Author: follow author. Negative: not interested · mute author · block author · report · not dwelled",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "raw-githubusercontent-com-xai-org-x-algorithm-main-home-mixer-params-param-rs",
+   "fonte_titulo": "home-mixer/params/param.rs",
+   "nivel": "A",
+   "url": "https://raw.githubusercontent.com/xai-org/x-algorithm/main/home-mixer/params/param.rs"
+  },
+  {
+   "id": "x.rank.score-prob-times-weight",
+   "claim": "README: o Phoenix prevê uma probabilidade por ação; ações positivas têm pesos positivos e as negativas, negativos. Os pesos (home-mixer/params/param.rs) multiplicam a probabilidade prevista para o leitor (ou valores contínuos, como tempo de permanência), não contagens.",
+   "value": "Score = Σ peso × P(ação)",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "raw-githubusercontent-com-xai-org-x-algorithm-main-home-mixer-params-param-rs",
+   "fonte_titulo": "home-mixer/params/param.rs",
+   "nivel": "A",
+   "url": "https://raw.githubusercontent.com/xai-org/x-algorithm/main/home-mixer/params/param.rs"
+  },
+  {
+   "id": "x.code.comments-home-timeline-only",
+   "claim": "Comentários do param.rs: (1) a ação só conta se ocorre em post servido no Home Timeline; ir direto ao post (ex.: coordenar por grupo de chat) não tem impacto; (2) os pesos combinam o valor da ação no ranking e sua propensão típica na rede; feedback negativo é raro.",
+   "value": "",
+   "tipo": "codigo-aberto",
+   "confianca": "alta",
+   "fonte": "raw-githubusercontent-com-xai-org-x-algorithm-main-home-mixer-params-param-rs",
+   "fonte_titulo": "home-mixer/params/param.rs",
+   "nivel": "A",
+   "url": "https://raw.githubusercontent.com/xai-org/x-algorithm/main/home-mixer/params/param.rs"
+  },
+  {
+   "id": "x.readme.phoenix-and-update-dates",
+   "claim": "README (lido em 03/12/2026): Phoenix é o modelo transformer de ranking do For You. 'Notable Updates': 13/ago (parâmetros e pesos; código de treino), 14/ago (nota dos pesos; Brazil2026ElectionFilter), 18/set (só título), 8/out, 13/out e 26/out (filtro removido). Nada de jan/mai/2026.",
+   "value": "13/ago, 14/ago, 18/set, 8/out, 13/out, 26/out de 2026",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "raw-githubusercontent-com-xai-org-x-algorithm-main-home-mixer-params-param-rs",
+   "fonte_titulo": "home-mixer/params/param.rs",
+   "nivel": "A",
+   "url": "https://raw.githubusercontent.com/xai-org/x-algorithm/main/home-mixer/params/param.rs"
+  },
+  {
+   "id": "x.w26.open-source-vs-chart1",
+   "claim": "O xai-org/x-algorithm publica pesos em home-mixer/params/param.rs desde a release de 13/ago/2026 ('weights used to blend predicted action values into a score'). Os valores diferem do gráfico 1; +75, +13,5, +12, +10, −74 e −369 só circulam em agregador (nível D).",
+   "value": "param.rs, release de 13/ago/2026",
+   "tipo": "codigo-aberto",
+   "confianca": "alta",
+   "fonte": "raw-githubusercontent-com-xai-org-x-algorithm-main-home-mixer-params-param-rs",
+   "fonte_titulo": "home-mixer/params/param.rs",
+   "nivel": "A",
+   "url": "https://raw.githubusercontent.com/xai-org/x-algorithm/main/home-mixer/params/param.rs"
+  },
+  {
+   "id": "x.hashtags.no-weight-in-param",
+   "claim": "Nenhum parâmetro de hashtag aparece na sequência de pesos do param.rs (03/12/2026): os pesos são por ação prevista. Isso é consistente com 'sem peso positivo publicado', mas 'Grok interpreta o texto' e '3–5+ hashtags = spam' seguem não verificados.",
+   "value": "",
+   "tipo": "codigo-aberto",
+   "confianca": "moderada",
+   "fonte": "raw-githubusercontent-com-xai-org-x-algorithm-main-home-mixer-params-param-rs",
+   "fonte_titulo": "home-mixer/params/param.rs",
+   "nivel": "A",
+   "url": "https://raw.githubusercontent.com/xai-org/x-algorithm/main/home-mixer/params/param.rs"
+  },
+  {
+   "id": "x.readme.author-diversity",
+   "claim": "O README descreve um ajuste de diversidade de autor: cada post após o primeiro do mesmo autor é multiplicado por um fator decrescente, até um piso. Fator e piso exatos não foram lidos aqui.",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "raw-githubusercontent-com-xai-org-x-algorithm-main-readme-md",
+   "fonte_titulo": "X For You Feed Algorithm (README.md)",
+   "nivel": "A",
+   "url": "https://raw.githubusercontent.com/xai-org/x-algorithm/main/README.md"
+  },
+  {
+   "id": "x.readme.phoenix-oct2026",
+   "claim": "README: em 8/out/2026 o ranking do Phoenix passou a estimar melhor quanto tempo o usuário gasta em cada post; em 13/out/2026 o retrieval também foi treinado para trazer posts que as pessoas leem até o fim.",
+   "value": "8/out/2026; 13/out/2026",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "raw-githubusercontent-com-xai-org-x-algorithm-main-readme-md",
+   "fonte_titulo": "X For You Feed Algorithm (README.md)",
+   "nivel": "A",
+   "url": "https://raw.githubusercontent.com/xai-org/x-algorithm/main/README.md"
+  },
+  {
+   "id": "rd.link-drop-depende-da-comunidade",
+   "claim": "Não há regra única de 'link drop': o Reddit exige respeitar as regras do sub e participar sem spam (Regra 2). r/webdev pede 'no excessive self-promotion' e limita projetos ao Showoff Saturday; r/selfhosted manda projetos com menos de 3 meses ao New Project Megathread.",
+   "value": "depende do sub",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "reddit-com-r-selfhosted-comments-1x6ywou-new-project-megathread-week-of-15-oct-2",
+   "fonte_titulo": "New Project Megathread - Week of 15 Oct 2026 : r/selfhosted",
+   "nivel": "A",
+   "url": "https://www.reddit.com/r/selfhosted/comments/1x6ywou/new_project_megathread_week_of_15_oct_2026"
+  },
+  {
+   "id": "rd.webdev.showoff-saturday",
+   "claim": "Em r/webdev, compartilhar projeto ou portfólio (para mostrar ou pedir feedback) é limitado ao Showoff Saturday; as regras também pedem seguir o reddiquette e evitar autopromoção excessiva.",
+   "value": "Showoff Saturday",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "reddit-com-r-webdev",
+   "fonte_titulo": "r/webdev — regras na barra lateral (trecho de busca; data de captura desconhecida)",
+   "nivel": "A",
+   "url": "https://www.reddit.com/r/webdev"
+  },
+  {
+   "id": "rd.regras-plataforma-2-e-5",
+   "claim": "Regra 2 do Reddit: respeitar as regras da comunidade, participar de forma autêntica e não fazer spam nem manipulação de conteúdo. Regra 5: não enganar nem se passar por pessoa ou entidade.",
+   "value": "Regras 2 e 5",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "redditinc-com-policies-reddit-rules",
+   "fonte_titulo": "Reddit Rules (políticas da plataforma)",
+   "nivel": "A",
+   "url": "https://redditinc.com/policies/reddit-rules"
+  },
+  {
+   "id": "cmp.reddit.automacao-termos",
+   "claim": "Contrato do Usuário do Reddit: é proibido usar os serviços de modo automatizado (inclusive bots) que interfira, desative, perturbe ou sobrecarregue o serviço; coleta automatizada de dados só como permitido nos termos ou no robots.txt. Não é uma proibição de toda automação.",
+   "value": "automação que interfere/sobrecarrega: proibida",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "redditinc-com-policies-user-agreement",
+   "fonte_titulo": "Reddit User Agreement (automação e coleta de dados)",
+   "nivel": "A",
+   "url": "https://www.redditinc.com/policies/user-agreement"
+  },
+  {
+   "id": "tool.screen-studio",
+   "claim": "Gravador de tela só para Mac (macOS 13.1+ recomendado) que cuida de zooms, movimento, som e enquadramento; exporta até 4K a 60 fps, com todos os recursos em todos os planos. Assinatura: Yearly US$ 9/mês ('Save 69%') e outro plano US$ 29/mês; licença única não é mais vendida a novos compradores.",
+   "value": "US$ 9/mês (Yearly) ou US$ 29/mês; só macOS; até 4K a 60 fps",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "screen-studio",
+   "fonte_titulo": "Screen Studio — site oficial (produto e preços)",
+   "nivel": "A",
+   "url": "https://www.screen.studio"
+  },
+  {
+   "id": "bp.postmortem.blameless-definition",
+   "claim": "Google SRE: um postmortem blameless foca nas causas contribuintes ‘without indicting any individual or team’. PagerDuty: foca em como o erro foi cometido, não em quem o cometeu. O Etsy é citado como pioneiro da prática.",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "sre-google-sre-book-postmortem-culture",
+   "fonte_titulo": "Google SRE - Blameless Postmortem for System Resilience (capítulo 'postmortem-culture' do SRE Book)",
+   "nivel": "A",
+   "url": "https://sre.google/sre-book/postmortem-culture"
+  }
+ ]
+}

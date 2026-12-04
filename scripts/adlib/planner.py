@@ -443,10 +443,10 @@ def recommend(prof: dict) -> dict:
             "adequacy": _adequacy(score, sc),
             "why": s["reasons"], "missing": s["missing"], "blueprints": c.get("blueprints", []),
             "effort": c.get("effort"), "cadence": c.get("cadence"), "risks": c.get("risks", []), "avoid_when": c.get("avoid_when", []),
-            "pros": c.get("pros", []), "br_notes": c.get("br_notes", []), "launch_order": c.get("launch_order", 5),
-            "window": c.get("window"), "kb": c.get("kb", []), "expect": c.get("expect_campaign"),
-            "effort_level": c.get("effort_level", "medio"), "weekly_hours": effort_hours.get(c.get("effort_level", "medio")),
-            "ask": c.get("ask", []),
+    "pros": c.get("pros", []), "br_notes": c.get("br_notes", []), "launch_order": c.get("launch_order", 5),
+    "window": c.get("window"), "kb": c.get("kb", []), "expect": c.get("expect_campaign"),
+    "effort_level": c.get("effort_level", "medio"), "weekly_hours": effort_hours.get(c.get("effort_level", "medio")),
+    "ask": c.get("ask", []), "ai_text": c.get("ai_text"),
         })
     questions = _profile_questions(prof, ch)
     questions.extend(pending_questions)
@@ -562,6 +562,13 @@ def render(r: dict) -> str:
             L.append(f"    Evite quando: {'; '.join(x['avoid_when'])}")
         if x.get("br_notes") and p["geo"] == "BR":
             L.append(f"    {'; '.join(x['br_notes'])}")
+        ai = x.get("ai_text") or {}
+        if ai.get("status"):
+            status = {"proibida": "proibida", "tolerada": "tolerada", "nao-verificada": "não verificada"}.get(ai["status"], ai["status"])
+            detail = ai.get("kb") or ai.get("note") or ""
+            L.append(f"    IA no texto: {status}" + (f" ({detail})" if detail else ""))
+            if ai["status"] in ("proibida", "nao-verificada"):
+                L.append("      → o agente entrega roteiro e revisão, não o texto pronto")
         if x["missing"]:
             L.append(f"    Antes de publicar, falta: {'; '.join(x['missing'])}")
         L.append("")

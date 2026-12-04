@@ -1,0 +1,154 @@
+{
+  "verificador": "V2-P1B19",
+  "pass": 1,
+  "batch": 19,
+  "registros": [
+    {
+      "id": "ai.label.cbs-design",
+      "veredito": "confirmada",
+      "evidencia": "The researchers carried out two online experiments involving almost 700 participants, who viewed posts labelled as either human-created, AI-enhanced or AI-generated.",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.cbs.dk/en/latest/ai-labels-reduce-social-media-engagement",
+      "nota": "Freya Seeger, Michael Wessel e Christiane Lehrer (CBS), publicado em Electronic Markets; conteudo identico, so o rotulo muda."
+    },
+    {
+      "id": "ai.cbs.momento-do-rotulo-q19a",
+      "veredito": "confirmada",
+      "evidencia": "When AI-enhanced content was labelled only after users had seen it, the negative effect was reduced by approximately 13 percentage points",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.cbs.dk/en/latest/ai-labels-reduce-social-media-engagement",
+      "nota": "'For fully AI-generated content, timing made no difference' — conteudo emocional apenas."
+    },
+    {
+      "id": "exp.hn.show-hn-volume-dilution",
+      "veredito": "parcial",
+      "evidencia": "2025 hit 28,302 posts. That's nearly a 3x increase from the pre-COVID baseline. ... your Show HN is now competing with roughly 200 other Show HN posts on any given day",
+      "valor_correto": "28.302 posts em 2025 (~3x a base pre-COVID de ~10.000/ano), ~200/dia e mediana de 2 pontos confirmados; mas a fonte nao afirma 'volume mensal mais que dobrando em 24 meses' — so traz a serie anual (15.000 em 2020 -> 28.302 em 2025).",
+      "metodo": "web_fetch",
+      "url_lida": "https://danfking.github.io/blog/2026/04/23/show-hn-by-the-numbers",
+      "nota": "'Diluindo a chance de qualquer limiar' e interpretacao; a fonte fala em ~200 concorrentes/dia."
+    },
+    {
+      "id": "exp.hn.github-share-all-show-hn-27pct",
+      "veredito": "confirmada",
+      "evidencia": "Every Show HN post from 2012 to April 2026, pulled from the HN Algolia API. 188,085 posts total, of which 51,338 (27%) link to a GitHub repo.",
+      "metodo": "web_fetch",
+      "url_lida": "https://danfking.github.io/blog/2026/04/23/show-hn-by-the-numbers",
+      "nota": "A comparacao com os 38,7% (52 semanas; base 35,4%) remete a outra fonte nao indicada no brief e nao foi verificada aqui."
+    },
+    {
+      "id": "lex.pt.telemovel-celular-pt-pt",
+      "veredito": "confirmada",
+      "evidencia": "Aparelho portátil com autonomia energética, que funciona em radiofrequência e permite efectuar ligações telefónicas. (Equivalente no português de Portugal: telemóvel.)",
+      "metodo": "urllib",
+      "url_lida": "https://dicionario.priberam.org/celular",
+      "nota": "Acepcao marcada [Brasil]. Wikipedia PT (Portugues brasileiro): 'nos textos formais as diferencas tambem existem, mas sao bem menores'."
+    },
+    {
+      "id": "alt.bluesky.adocao.independente",
+      "veredito": "confirmada",
+      "evidencia": "I collected 2,851,876 skeets containing at least one image between July 14 and July 21, 2025 ... AT-URIs-with-captions / unique AT-URIs, excluding bots: 19.9%",
+      "metodo": "web_fetch",
+      "url_lida": "https://digitalseams.com/blog/image-descriptions-on-bluesky",
+      "nota": "Artigo: '80% of image posts in Bluesky today have no image description'; Twitter 2019 = 0.1% (Gleason et al.)."
+    },
+    {
+      "id": "lex.en.adjetivos-com-fonte",
+      "veredito": "confirmada",
+      "evidencia": "meticulous/meticulously, pivotal, robust, showcase",
+      "metodo": "web_fetch",
+      "url_lida": "https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing",
+      "nota": "Os seis adjetivos constam da lista 'Words to watch' (robust sem nota de rodape); a softaworks (writing-clearly-and-concisely/SKILL.md) lista 'seamless' e 'robust' como 'Promotional adjectives'. crucial/pivotal/vibrant constam nas eras GPT-4 e GPT-4o; intricate e meticulous so na GPT-4; nenhum na era GPT-5."
+    },
+    {
+      "id": "lex.en.foster-underscore-showcase",
+      "veredito": "confirmada",
+      "evidencia": "Mid-2024 to mid-2025 (GPT-4o): align with, bolstered, crucial, emphasizing, enhance, enduring, fostering, highlighting, pivotal, showcasing, underscore, vibrant",
+      "metodo": "web_fetch",
+      "url_lida": "https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing",
+      "nota": "GPT-5: emphasizing, enhance, highlighting, showcasing — inclui showcasing, como afirmado."
+    },
+    {
+      "id": "links.utm-chatgpt-openai",
+      "veredito": "confirmada",
+      "evidencia": "ChatGPT may add the UTM parameters utm_source=openai or utm_source=chatgpt.com to URLs that it is using as sources.",
+      "metodo": "web_fetch",
+      "url_lida": "https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing",
+      "nota": "A FAQ Publishers and Developers da OpenAI confirma: 'ChatGPT ... UTM パラメーター utm_source=chatgpt.com を自動的に追加する' (https://help.openai.com/ja-jp/articles/12627856-publishers-and-developers-faq). A data 15/10/2026 nao aparece na pagina (rotulo 'atualizado no mes passado')."
+    },
+    {
+      "id": "lex.en.era-gpt",
+      "veredito": "confirmada",
+      "evidencia": "Mid-2024 to mid-2025 (GPT-4o): align with, bolstered, crucial, emphasizing, enhance, enduring, fostering, highlighting, pivotal, showcasing, underscore, vibrant",
+      "metodo": "web_fetch",
+      "url_lida": "https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing",
+      "nota": "As tres listas conferem integralmente com o value: GPT-4 (19 itens), GPT-4o (12) e GPT-5 (emphasizing, enhance, highlighting, showcasing)."
+    },
+    {
+      "id": "bp.postmortem.blameless-what-how-nonspecific-respondent",
+      "veredito": "parcial",
+      "evidencia": "Ask “what” and “how” questions rather than “who” or “why.” ... When inquiring about a human action, abstract to an inspecific responder. Anyone could have made the same mistake.",
+      "valor_correto": "Conteudo confirmado na documentacao da PagerDuty, mas a fonte indicada no brief (Etsy/Allspaw) nao contem a recomendacao. Fonte correta: https://docs.pagerduty.com/ops-guides/postmortem-best-practices/blameless-postmortem",
+      "metodo": "web_fetch",
+      "url_lida": "https://docs.pagerduty.com/ops-guides/postmortem-best-practices/blameless-postmortem",
+      "nota": "O texto da Etsy fala de 'Just Culture' e 'Second Story', sem 'what/how', 'who/why' nem 'inspecific responder'."
+    },
+    {
+      "id": "ai.flypost-no-claim-linkedin-penalises",
+      "veredito": "confirmada",
+      "evidencia": "Does LinkedIn penalise AI-written posts? We can't see inside the algorithm, but AI-written posts clearly do worse.",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.flypost.io/learn/ai-generated-linkedin-posts-study",
+      "nota": "Tambem: 'Our data can't tell whether the gap we measured comes from LinkedIn showing these posts to fewer people, or from readers scrolling past them.'"
+    },
+    {
+      "id": "li.hashtags.flypost-faixas-reacoes",
+      "veredito": "confirmada",
+      "evidencia": "One or two hashtags did exactly nothing. Three to five cost about 8%. Six or more cost about 6%.",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.flypost.io/learn/linkedin-algorithm-study-data",
+      "nota": "Tabela: 1–2 = 1.00x (907), 3–5 = 0.92x/−8% (971), 6+ = 0.94x/−6% (699); 'About a third of posts still use them'."
+    },
+    {
+      "id": "li.cta.comment-keyword-minus24",
+      "veredito": "confirmada",
+      "evidencia": "Before July those posts earned about 13% more reactions than the same person's other posts. Since July they earn about 24% fewer, and only 36% of the people still using them came out ahead.",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.flypost.io/learn/linkedin-algorithm-study-data",
+      "nota": "Tabela: 0.76x, −24%, 120 criadores, 36%. MagicPost (684.000 posts, jun/2025-set/2026): −52% desde 27/jul/2026 — confere com a pagina da MagicPost."
+    },
+    {
+      "id": "li.style.flypost-concrete-detail-15pct",
+      "veredito": "confirmada",
+      "evidencia": "Posts with at least one concrete detail, a real number, a named company or tool, a specific example, earned about 15% more.",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.flypost.io/learn/linkedin-algorithm-study-data",
+      "nota": "Tabela: 1.15x, +15%, 1.000 criadores, 62% beneficiados."
+    },
+    {
+      "id": "fmt.linkedin.flypost-image-35",
+      "veredito": "confirmada",
+      "evidencia": "The same person's image posts earned 35% more reactions than their own text posts. It worked for 73% of the 1,047 creators we could test this way, in every region and at every audience size.",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.flypost.io/learn/linkedin-algorithm-study-data",
+      "nota": "Tabela: 1.35x, +35%, 1.047 criadores, 73%."
+    },
+    {
+      "id": "li.hashtags.obsoleta-bloco-generico",
+      "veredito": "parcial",
+      "evidencia": "One or two hashtags did exactly nothing. Three to five cost about 8%. Six or more cost about 6%.",
+      "valor_correto": "As 3–5 hashtags, e nao as 6, estao na pior faixa: 3–5 = 0,92x (−8%) e 6+ = 0,94x (−6%); 1–2 = 1,00x. O resto confere: Sprout (mai/2026) e Hootsuite recomendam 3–5 sem dados.",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.flypost.io/learn/linkedin-algorithm-study-data",
+      "nota": "A frase '6 caem na pior faixa' contradiz a tabela da propria fonte."
+    },
+    {
+      "id": "hook.flypost-opening-question-and-you",
+      "veredito": "confirmada",
+      "evidencia": "17% down, the worst opener we tested. Only 31% of creators benefited.",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.flypost.io/learn/linkedin-algorithm-study-data",
+      "nota": "Tabela: pergunta na abertura 0.83x/−17% (685 criadores, 31%); 'you' 0.90x/−10% (1.382, 35%); 'Openers built on you and your ... cost about 10%'."
+    }
+  ]
+}

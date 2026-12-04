@@ -8,7 +8,7 @@ estado: em-curso
 ronda: 4
 ---
 
-> **Status (2026-12-03):** pesquisa de 4 rondas e verificação adversarial concluídas (31 verificadores independentes; 184 afirmações centrais; 495 confirmações, 77 parciais, 3 refutações, todas corrigidas em `data/kb.json`). O crítico independente **não terminou**: uma metade do dossiê estourou o contexto duas vezes e a outra devolveu 33 lacunas (`critico-b.json`). Por isso o estado é `em-curso`: a rodada 5 está descrita em [`../DEBITO_TECNICO.md`](../DEBITO_TECNICO.md). Os resumos por nó são anteriores às correções da verificação; **os valores vigentes estão em `data/kb.json`** (`python scripts/ad.py kb show <id>`).
+> **Status (2026-12-03):** pesquisa de 4 rondas (a rodada 5 da T61 está curada em `data/kb.json`), verificação adversarial e **crítico independente concluídos**. Números: **106 verificadores**, **564 afirmações centrais**, **1.715 registros** (1.403 confirmações, 294 parciais, 11 refutações, 7 não-verificáveis). O crítico foi rodado em **9 fatias** (Q1–Q34, arquivos em `critico-fatias/`), consolidado em [`critico-a.json`](critico-a.json) e [`critico-b.json`](critico-b.json): **42 lacunas de prioridade alta** e 55 médias em aberto (§10). O estado segue `em-curso` porque essas lacunas são a pauta da próxima ronda; os valores vigentes de cada afirmação estão em `data/kb.json` (`python scripts/ad.py kb show <id>`), não neste documento.
 
 # Dossiê — Como construir posts e campanhas de divulgação eficazes para programadores, projetos open-source e empresas tech em L…
 
@@ -23,20 +23,20 @@ ronda: 4
 - **Âmbito — inclui:** mecânica de distribuição e limites de LinkedIn, X, Hacker News, Reddit, Threads e Bluesky; texto (gancho, dobra, blueprints, extensão, formatação, hashtags, links); protocolo anti-IA (léxico PT-BR/EN, padrões retóricos, ritmo); engenharia visual (formatos, riscos de imagem de IA, matriz de ativos, specs, alt text); checklist pré-publicação; e as extensões exigidas pela skill: canais por tipo de empresa (incl. Brasil), expectativas de resultado, mídia paga, prompts de imagem, capturas reais e conformidade.
 - **Âmbito — exclui:** SEO de site, e-mail marketing, redes fora do escopo (Instagram, TikTok, Facebook) exceto como termo de comparação; aconselhamento jurídico.
 - **Público e profundidade esperada:** engenheiro de software que implementa uma skill de agente; profundidade máxima (cada número rastreado até a fonte original, com data e tipo de dado).
-- **Critérios de «terminado»** (achados obrigatórios, verificáveis; **todos abertos**: as citações `[S#]` mostram a evidência reunida até a ronda 4, mas há nós parciais ou contestados em cada critério, ver §8 e `docs/DEBITO_TECNICO.md`):
-  - [ ] Limites de texto, dobra, política de links/hashtags e specs de mídia de cada plataforma confirmados em fonte primária/oficial, ou marcados como não confirmados (Q1, Q2, Q4, Q5, Q6, Q7, Q8, Q27) [S20][S21][S43][S44]
-  - [ ] Ranking/sinais do X, LinkedIn, HN e Reddit com distinção explícita entre dado oficial, código aberto e estimativa de terceiros (Q1, Q3, Q5, Q6) [S29][S30][S56][S57]
-  - [ ] Cada número de Flypost, AuthoredUp, Postel e Buffer rastreado até a fonte original e confirmado ou corrigido (Q2, Q9, Q10, Q24) [S22][S108][S113][S114]
-  - [ ] Os seis blueprints têm evidência rastreada: Show HN reais, post-mortem da Cloudflare, build in public, Gregg/Tene, Rajaram/Supabase (Q11, Q12, Q13, Q14, Q15) [S125][S126][S131][S132]
-  - [ ] Hashtags por plataforma e negrito Unicode/links no LinkedIn confirmados (Q16, Q17) [S159][S160]
-  - [ ] Protocolo anti-IA: ACL 2025, AI slop no LinkedIn, Brand24, Originality.AI, CBS e CMU/Stanford separando causal de observacional (Q18, Q19) [S172][S173]
-  - [ ] Léxico PT-BR/EN e padrões retóricos verificados, com lista PT-BR separada de PT-PT (Q20, Q21, Q22, Q23) [S188][S189][S203][S204]
-  - [ ] Formatos visuais por rede, riscos de imagem de IA/C2PA, matriz de ativos, specs oficiais e alt text confirmados (Q24, Q25, Q26, Q27, Q28) [S175][S225][S232][S233]
-  - [ ] Matriz de canais por tipo de empresa/objetivo incluindo o ecossistema brasileiro (Q29)
-  - [ ] Faixas honestas de expectativa por campanha orgânica, método de medição e panorama de mídia paga (Q30, Q31) [S326][S327]
-  - [ ] Guia de prompts de imagem não fotorrealistas, rotas de geração e capturas reais/foto de pessoa/privacidade (Q32, Q33) [S374][S375]
-  - [ ] Conformidade BR/global ao divulgar e ao usar conteúdo de IA (Q34)
-  - [ ] Todas as linhas L001–L186 do manual têm veredito (confirmada, corrigida, refutada ou não verificável)
+- **Critérios de «terminado»** (achados obrigatórios, verificáveis; **revisados em 03/12/2026 pela T60**: `[x]` só quando TODOS os nós ligados — inclusive sub-nós — estão `respondida` com confiança ≥ moderada e sem afirmação central `nao-verificavel`; a justificativa de cada marcação está na própria linha, e as citações `[S#]` mostram a evidência reunida até a ronda 4):
+  - [ ] Limites de texto, dobra, política de links/hashtags e specs de mídia de cada plataforma confirmados em fonte primária/oficial, ou marcados como não confirmados (Q1, Q2, Q4, Q5, Q6, Q7, Q8, Q27) [S20][S21][S43][S44] — **NÃO marcado**: Q4 é `contestada` e nele a linha `x.rank.score-formula-468x` está `parcial` com confiança `muito-baixa` e foi substituída por `x.rank.report-468-vs-738`; os demais nós do critério estão `respondida` ≥ moderada.
+  - [x] Ranking/sinais do X, LinkedIn, HN e Reddit com distinção explícita entre dado oficial, código aberto e estimativa de terceiros (Q1, Q3, Q5, Q6) [S29][S30][S56][S57] — **marcado**: Q1, Q1.1, Q3, Q3.1, Q3.2, Q5, Q5.1, Q5.2 e Q6 estão `respondida` (moderada, exceto Q3.1 `alta`), sem afirmação central `nao-verificavel`, e a distinção oficial × código × estimativa está na resposta de cada nó e na §4.
+  - [ ] Cada número de Flypost, AuthoredUp, Postel e Buffer rastreado até a fonte original e confirmado ou corrigido (Q2, Q9, Q10, Q24) [S22][S108][S113][S114] — **NÃO marcado**: em Q10 a coorte de IA da Postel (`hook.postel.coorte-ia-nov2026`) foi refutada por 2 verificadores e ficou `nao-verificavel`/`muito-baixa` (valores corrigidos na resposta de Q10); Q2, Q9 e Q24 estão `respondida` ≥ moderada.
+  - [x] Os seis blueprints têm evidência rastreada: Show HN reais, post-mortem da Cloudflare, build in public, Gregg/Tene, Rajaram/Supabase (Q11, Q12, Q13, Q14, Q15) [S125][S126][S131][S132] — **marcado**: Q11–Q15 estão `respondida` com confiança moderada e sem afirmação central `nao-verificavel`; a revisão corrigiu o Show HN do Excalidraw em Q11 (3 refutações ao item antigo).
+  - [ ] Hashtags por plataforma e negrito Unicode/links no LinkedIn confirmados (Q16, Q17) [S159][S160] — **NÃO marcado**: Q16 é `contestada` (penalização de link externo; ver L6/T61 e §5).
+  - [x] Protocolo anti-IA: ACL 2025, AI slop no LinkedIn, Brand24, Originality.AI, CBS e CMU/Stanford separando causal de observacional (Q18, Q19) [S172][S173] — **marcado**: Q18 (`alta`), Q19 e Q19.1 (`moderada`) estão `respondida` e nenhuma afirmação central ficou `nao-verificavel` (o paper CMU/EditLens segue só via imprensa, declarado em Q19.1).
+  - [ ] Léxico PT-BR/EN e padrões retóricos verificados, com lista PT-BR separada de PT-PT (Q20, Q21, Q22, Q23) [S188][S189][S203][S204] — **NÃO marcado**: Q21.1 (sub-nó de Q21) está `parcial`/`baixa` — não há corpus nem estudo revisto de marcadores de LLM em PT-BR; Q20/Q21/Q22.1/Q22.2/Q23 estão `respondida` ≥ moderada.
+  - [x] Formatos visuais por rede, riscos de imagem de IA/C2PA, matriz de ativos, specs oficiais e alt text confirmados (Q24, Q25, Q26, Q27, Q28) [S175][S225][S232][S233] — **marcado**: Q24–Q28, Q26.1 e Q26.2 estão `respondida` ≥ moderada e sem afirmação central `nao-verificavel`.
+  - [ ] Matriz de canais por tipo de empresa/objetivo incluindo o ecossistema brasileiro (Q29) — **NÃO marcado**: Q29 e Q29.3 estão `parcial`/`baixa` (r/brdev só por arquivo e comunicados; LinkedIn/X/Threads/Bluesky BR não pesquisados; textos do Threads e do r/brdev ilegíveis).
+  - [ ] Faixas honestas de expectativa por campanha orgânica, método de medição e panorama de mídia paga (Q30, Q31) [S326][S327] — **NÃO marcado**: Q31 e Q31.1 estão `parcial`/`baixa` (preços de mídia paga só de fornecedores/agências, sem fonte independente).
+  - [ ] Guia de prompts de imagem não fotorrealistas, rotas de geração e capturas reais/foto de pessoa/privacidade (Q32, Q33) [S374][S375] — **NÃO marcado**: Q32.1 (sub-nó de Q32) está `parcial`/`baixa` (scores de renderização de texto por modelo não apareceram nos trechos extraídos); Q32 e Q33 estão `respondida`/moderada.
+  - [x] Conformidade BR/global ao divulgar e ao usar conteúdo de IA (Q34) — **marcado**: Q34, Q34.1 e Q34.2 estão `respondida`/moderada e sem afirmação central `nao-verificavel`; não é aconselhamento jurídico (declarado no nó).
+  - [x] Todas as linhas L001–L186 do manual têm veredito (confirmada, corrigida, refutada ou não verificável) — **marcado**: `data/coverage.json` tem 114 chaves (EXT, GRAFICO1–5 e 108 linhas L*) e todas têm `verdicts`; as 106 unidades substantivas de `expected_lines` estão todas presentes (101 linhas L* + GRAFICO1–5), conferido por script nesta revisão.
 - **Perspetivas a cobrir** (quem olharia para isto de forma diferente?):
   - Plataforma/oficial: documentação, políticas e código aberto das redes
   - Dados empíricos: estudos controlados e observacionais (Flypost, Buffer, AuthoredUp, Postel)
@@ -161,9 +161,9 @@ ronda: 4
 - **Prioridade:** alta
 - **Confiança:** moderada
 - **Origem:** aprofundamento (ronda 2); fechada na ronda 4: lacunas residuais declaradas em §8
-- **Resposta:** Show HN (página oficial lida em 2026-12-03): só qualifica o que o autor fez e outros podem rodar ou segurar; blog posts, sign-up pages, newsletters, listas, landing pages e fundraisers ficam de fora, o título deve começar com 'Show HN', o projeto deve ser próprio e não-trivial ('Don't post quickly-generated one-offs') e pedir a amigos upvote/comentário é proibido; sem signup é só recomendação ('ideally') e GitHub não é exigido [S56]. Ranking (FAQ): pontos divididos por uma potência do tempo (não 'exponencial') mais flags, software antiabuso, software que rebaixa discussões 'overheated', peso de conta/site e ação de moderadores; karma alto não ranqueia mais e threads fecham em duas semanas [S57]; o código aberto legado confirma (votos−1)^0,8 ÷ (horas+2)^1,8, mas é snapshot, não o HN atual [S62]. Formato: não há Markdown, só parágrafos por linha em branco, itálico com asteriscos, código com 2+ espaços e URLs que não viram link no campo de texto da submissão [S58]. A newsguidelines.html NÃO foi extraível (Tavily falhou 3×), então as regras de título (sem MAIÚSCULAS/exclamação/elogio ao artigo; título original salvo se enganoso ou clickbait) e a regra de IA ('Don't post generated comments or AI-edited comments. […]
+- **Resposta:** Show HN (página oficial lida em 2026-12-03): só qualifica o que o autor fez e outros podem rodar ou segurar; blog posts, sign-up pages, newsletters, listas, landing pages e fundraisers ficam de fora, o título deve começar com 'Show HN', o projeto deve ser próprio e não-trivial ('Don't post quickly-generated one-offs') e pedir a amigos upvote/comentário é proibido; sem signup é só recomendação ('ideally') e GitHub não é exigido [S56]. Ranking (FAQ): pontos divididos por uma potência do tempo (não 'exponencial') mais flags, software antiabuso, software que rebaixa discussões 'overheated', peso de conta/site e ação de moderadores; karma alto não ranqueia mais e threads fecham em duas semanas [S57]; o código aberto legado confirma (votos−1)^0,8 ÷ (horas+2)^1,8, mas é snapshot, não o HN atual [S62]. Formato: não há Markdown, só parágrafos por linha em branco, itálico com asteriscos, código com 2+ espaços e URLs que não viram link no campo de texto da submissão [S58]. A newsguidelines.html foi lida na íntegra em 03/12/2026 (HTTP 200; T54), e a regra de IA está no item `hn.ai.generated-text` (oficial, confiança alta; fonte [S466], lida na íntegra) em duas seções: submissões — 'Please don't put generated text in HN posts. Write your text yourself—HN is for sharing between humans. For the same reason, please don't automate posting.' — e comentários — 'Don't post generated text or AI-edited text. HN is for conversation between humans.' O escopo é posts (submissões) e comentários; a página do Show HN não repete a regra e **não há regra de título específica para IA**. As regras gerais de título são oficiais (`hn.title.no-hype`: sem MAIÚSCULAS, exclamação ou elogio ao artigo, título original salvo se enganoso ou linkbait; `hn.title.site-and-media`: nome do site fora do título e [video]/[pdf] para esses formatos) e o limite de 80 caracteres não consta nessa página de diretrizes. A autopromoção é limitada (`hn.promotion.rule`): o HN não deve ser usado principalmente para promoção e não se pedem votos, comentários ou submissões.
 - **Evidência:** 33 afirmações extraídas (26 centrais); verificação do manual: 17 linhas. Fontes principais: [S56][S57][S58][S62][S63][S64]
-- **Lacunas → sub-perguntas:** 6 lacuna(s) residual(is), declaradas em §8; não alteram a resposta e estão marcadas nao-verificavel na base. Primeira: newsguidelines.html não foi extraível pelo Tavily (3 tentativas: 'Error fetching content'): texto oficial e data da regra de IA, regras de título (MAIÚSCULAS, exclamação, clickbait, título original), […]
+- **Lacunas → sub-perguntas:** 6 lacuna(s) residual(is), declaradas em §8; não alteram a resposta e estão marcadas nao-verificavel na base. Primeira: data de entrada da regra de IA (a página não é datada) e limite de 80 caracteres do título (não consta nas diretrizes; só fontes D); Tell HN/Launch HN e a rejeição/truncamento de títulos longos pelo formulário seguem não verificados. […]
 
 #### Q5.2 — Dados de desempenho de Show HN: o limiar de ~100 pontos em 6 h para ficar na primeira pagina, os 38,7% de Show HN com 100+ pontos que ligam ao GitHub, melhor horario/dia, e o efeito tipico em visitas/estrelas — de onde vem cada numero e com que metodo?
 
@@ -221,7 +221,7 @@ ronda: 4
 - **Prioridade:** media
 - **Confiança:** moderada
 - **Origem:** brief (ronda 1); fechada na ronda 4: lacunas residuais declaradas em §8
-- **Resposta:** Na fonte (Postel, edição 2–29 nov/2026), 'viral' = ≥3× as views habituais do próprio autor e ≥10 mil views; dos 61 posts virais (51 criadores), 33% abriram com número na linha de abertura, 16% com lista, 3% com pergunta (2 posts), 39% sem gancho claro, 69% tinham foto/vídeo (23% vídeo) e a mediana foi de 277 caracteres [S113]. Os números de out/2026 do manual (135 posts, 32%, 42%, mediana 248) não são verificáveis: a página é uma janela móvel de 4 semanas atualizada toda terça e não achei arquivo [S113]; a coorte AI da Postel (26 out–22 nov) mostra padrão parecido (31% número, 66% mídia, mediana 277) [S117]. São proporções entre posts já virais, sem grupo de controle, então a skill deve descrever o padrão com data e sem prometer causa [S113]. O '0,5' do manual é o parâmetro decay do scorer de diversidade de autor (floor 0,25), com multiplicador (1−floor)×decay^posição+floor, isto é, 2º post ×0,625 e não ×0,5, segundo três leituras de terceiros do código aberto (o código oficial não foi lido) [S35][S115][S116]. A isenção de threads e a 'queda de interação que penaliza a cadeia' vêm só de Tizkova, como inferência [S42], e uma análise de código afirma que o scorer agrupa só por author_id, sem lógica de thread [S35]; […]
+- **Resposta:** Na fonte (Postel, edição 2–29 nov/2026), 'viral' = ≥3× as views habituais do próprio autor e ≥10 mil views; dos 61 posts virais (51 criadores), 33% abriram com número na linha de abertura, 16% com lista, 3% com pergunta (2 posts), 39% sem gancho claro, 69% tinham foto/vídeo (23% vídeo) e a mediana foi de 277 caracteres [S113]. Os números de out/2026 do manual (135 posts, 32%, 42%, mediana 248) não são verificáveis: a página é uma janela móvel de 4 semanas atualizada toda terça e não achei arquivo [S113]; a coorte AI da Postel, refutada por 2 verificadores e corrigida para a janela 2–29/11/2026 (214 posts, 169 criadores), mostra padrão parecido: 29% abriram com número, 62% tinham foto ou vídeo (33% vídeo) e a mediana foi 264 caracteres — confiança muito-baixa [S117]. São proporções entre posts já virais, sem grupo de controle, então a skill deve descrever o padrão com data e sem prometer causa [S113]. O '0,5' do manual é o parâmetro decay do scorer de diversidade de autor (floor 0,25), com multiplicador (1−floor)×decay^posição+floor, isto é, 2º post ×0,625 e não ×0,5, segundo três leituras de terceiros do código aberto (o código oficial não foi lido) [S35][S115][S116]. A isenção de threads e a 'queda de interação que penaliza a cadeia' vêm só de Tizkova, como inferência [S42], e uma análise de código afirma que o scorer agrupa só por author_id, sem lógica de thread [S35]; […]
 - **Evidência:** 31 afirmações extraídas (17 centrais); verificação do manual: 21 linhas. Fontes principais: [S113][S114][S42][S115][S35][S116]
 - **Lacunas → sub-perguntas:** 7 lacuna(s) residual(is), declaradas em §8; não alteram a resposta e estão marcadas nao-verificavel na base. Primeira: Edição de out/2026 da Postel (135 posts; 32% número; 42% foto/vídeo; mediana 248) não verificável: a página mostra só a janela móvel 2–29 nov/2026, não achei arquivo de edições e a busca restrita a po […]
 
@@ -231,7 +231,7 @@ ronda: 4
 - **Prioridade:** alta
 - **Confiança:** moderada
 - **Origem:** brief (ronda 1); fechada na ronda 4: lacunas residuais declaradas em §8
-- **Resposta:** Os três ‘Show HN’ do manual não conferem com o HN real: a Supabase aparece como ‘Supabase (YC S20) – An open source Firebase alternative’ (1.120 pontos, 366 comentários, 27/05/2020), enviado por terceiro e sem prefixo Show HN [S118]; o Plausible foi ‘Show HN: Plausible – Self-Hosted Google Analytics alternative’ (351 pontos, 139 comentários, 06/10/2020, enviado pelo autor) [S119]; e para o Excalidraw não há Show HN localizado — as threads achadas (79 pts em 20/01/2020 e 241 pts em 15/06/2020) são de terceiros e sem prefixo [S120][S121]. A história do reposicionamento se confirma pela voz do fundador: a Supabase trocou o tagline de ‘Realtime Postgres’ para ‘The Open-Source Firebase Alternative’ antes do YC e, no dia, o site foi compartilhado no HN e foi ao topo [S123], embora uma fonte secundária situe a troca durante o YC [S124]. O padrão ‘Nome – o que é/faz’, ancorado numa categoria conhecida, aparece nos títulos reais, mas o parêntese final no HN é o domínio do link, não um ‘detalhe técnico’ [S118][S119]; nos comentários reais os fundadores cobrem dor vivida, decisão técnica, limitação e preço/licença, porém em respostas dispersas, sem a ordem fixa nem a pergunta final do manual [S118][S119]. […]
+- **Resposta:** Os títulos de ‘Show HN’ do manual conferem só em parte com o HN real: a Supabase aparece como ‘Supabase (YC S20) – An open source Firebase alternative’ (1.120 pontos, 366 comentários, 27/05/2020), enviado por terceiro e sem prefixo Show HN [S118]; o Plausible foi ‘Show HN: Plausible – Self-Hosted Google Analytics alternative’ (351 pontos, 139 comentários, 06/10/2020, enviado pelo autor) [S119]; e o Excalidraw tem Show HN do próprio criador — 'Show HN: Excalidraw – Sketch Hand-Drawn Like Diagrams' (item 22146973, vjeux, 25/01/2020, 30 pontos, 6 comentários; `hn.show.excalidraw.show-hn-exists`) —, enquanto as duas threads anteriores (79 pts em 20/01/2020, de lipis; 241 pts em 15/06/2020) saíram sem prefixo [S467][S120][S121]. A história do reposicionamento se confirma pela voz do fundador: a Supabase trocou o tagline de ‘Realtime Postgres’ para ‘The Open-Source Firebase Alternative’ antes do YC e, no dia, o site foi compartilhado no HN e foi ao topo [S123], embora uma fonte secundária situe a troca durante o YC [S124]. O padrão ‘Nome – o que é/faz’, ancorado numa categoria conhecida, aparece nos títulos reais, mas o parêntese final no HN é o domínio do link, não um ‘detalhe técnico’ [S118][S119]; nos comentários reais os fundadores cobrem dor vivida, decisão técnica, limitação e preço/licença, porém em respostas dispersas, sem a ordem fixa nem a pergunta final do manual [S118][S119]. […]
 - **Evidência:** 34 afirmações extraídas (11 centrais); verificação do manual: 18 linhas. Fontes principais: [S118][S119][S120][S121][S122][S60]
 - **Lacunas → sub-perguntas:** 12 lacuna(s) residual(is), declaradas em §8; não alteram a resposta e estão marcadas nao-verificavel na base. Primeira: Trecho final da L042 (de r/LocalLLaMA em diante) ficou truncado na leitura do brief (limite de 2000 caracteres por linha); é tema de Q6 e não foi verificado aqui.
 
@@ -543,7 +543,7 @@ ronda: 4
 - **Origem:** aprofundamento (ronda 2); fechada na ronda 4: lacunas residuais declaradas em §8
 - **Resposta:** Só a EthicalAds publica preço oficial: CPM por região/tópico com compra mínima de US$ 1.000 (tabela do Q4 2026; exemplos de US$ 5,25 e US$ 5,40 CPM, com ~340 e ~1.000 cliques estimados, ou seja CTR ≈ 0,12% e CPC implícito ≈ US$ 4,4–4,5) [S330]. Carbon Ads (CPM sob cotação, campanhas planejadas em torno de 1M+ impressões/mês, opção de pay-per-click) e daily.dev Ads (plano gerenciado Starter/Growth/Scale, 'quoted per company') não têm tabela pública [S329][S352]. TLDR, Console.dev e The Changelog também só vendem sob consulta e publicam formatos e audiência autodeclarada (TLDR: 3 posições por newsletter, no máximo 3 patrocinadores por edição, 1,6M leitores e 47% de abertura no título principal; Console.dev: 2 slots por edição semanal; The Changelog: 27.164 assinantes de newsletter e 650 mil audições/mês) [S354][S355][S304][S353]. Para Google Ads de busca só existem CPCs de vendor sem método (US$ 2–8 em termos gerais, US$ 12–30 em 'developer tools') [S356], enquanto os benchmarks LocaliQ/WordStream não têm categoria software/SaaS (média de busca US$ 5,26 em set/2025) [S357][S358]: a skill deve tratá-los como hipótese e mandar validar no Keyword Planner. […]
 - **Evidência:** 36 afirmações extraídas (12 centrais); verificação do manual: 3 linhas. Fontes principais: [S56][S329][S330][S352][S353][S57]
-- **Lacunas → sub-perguntas:** 10 lacuna(s) residual(is), declaradas em §8; não alteram a resposta e estão marcadas nao-verificavel na base. Primeira: HN: https://news.ycombinator.com/newsguidelines.html falhou 2x ('Error fetching content'); as regras gerais de título e promoção do HN NÃO foram lidas (não citar de memória). […]
+- **Lacunas → sub-perguntas:** 10 lacuna(s) residual(is), declaradas em §8; não alteram a resposta e estão marcadas nao-verificavel na base. Primeira: HN — a newsguidelines.html foi lida na íntegra em 03/12/2026 e as regras de título e promoção estão em `hn.title.no-hype`, `hn.title.site-and-media` e `hn.promotion.rule`; segue não verificado o limite de 80 caracteres do título (só fontes D) e a data de entrada dessas regras. […]
 
 #### Q31.3 — Benchmarks INDEPENDENTES de anuncios pagos 2025-2026 para tecnologia/software/B2B: CPC, CPM, CTR e CPL medios em LinkedIn Ads, Google Ads (busca) e Reddit/X Ads, com base declarada (amostra, periodo, instituicao).
 
@@ -613,7 +613,7 @@ ronda: 4
 - **Origem:** aprofundamento (ronda 2); fechada na ronda 4: lacunas residuais declaradas em §8
 - **Resposta:** Em 03/12/2026 o art. 50 do AI Act já se aplica (desde 02/08/2026) [S389][S390]: provedores de IA generativa devem marcar as saídas em formato legível por máquina e detectável (art. 50(2)) [S398], e quem usa IA para gerar deepfakes (imagem/áudio/vídeo que pareceria autêntico) deve divulgá-los de forma clara, no máximo na primeira exposição, sem poder confiar só na marca embutida [S398][S389]; texto só exige rótulo quando publicado para informar o público sobre temas de interesse público sem revisão/controle editorial [S389][S390]. O 'AI Omnibus' (acordo político 07/05/2026) entrou em vigor em 27/07/2026 e fixou o cronograma das regras de alto risco (02/12/2027 e 02/08/2028); para o art. 50 só previu uma carência até 02/12/2026 para a marcação (50(2)) de sistemas já no mercado antes de 02/08/2026, que portanto já expirou hoje [S391][S389][S399]. O Código de Prática de marcação e rotulagem é uma ferramenta voluntária com ícones; a data de publicação final não foi verificada [S391]. No Brasil, o PL 2338/2023 (de origem no Senado) segue como projeto, na Comissão Especial da Câmara, com situação lida em 03/12/2026 'Aguardando Parecer do(a) Relator(a)' (a leitura pode refletir cache e a data da última ação não foi capturada): não é lei [S400][S401]. […]
 - **Evidência:** 30 afirmações extraídas (18 centrais); verificação do manual: 17 linhas. Fontes principais: [S389][S390][S391][S396][S397][S74]
-- **Lacunas → sub-perguntas:** 9 lacuna(s) residual(is), declaradas em §8; não alteram a resposta e estão marcadas nao-verificavel na base. Primeira: Regra do HN sobre comentários/posts gerados ou editados por IA e sobre autopromoção: a página news.ycombinator.com/newsguidelines.html falhou ao ser buscada ('Error fetching content') e o orçamento de […]
+- **Lacunas → sub-perguntas:** 9 lacuna(s) residual(is), declaradas em §8; não alteram a resposta e estão marcadas nao-verificavel na base. Primeira: regras de r/LocalLLaMA e r/ShowMeYourSaaS (e se o Reddit tem regra global de rotulagem de IA): não verificadas; a regra do HN sobre IA e autopromoção foi lida na fonte oficial em 03/12/2026 (`hn.ai.generated-text`, `hn.promotion.rule`) e as 8 Reddit Rules foram lidas na íntegra (`cmp.reddit.no-global-ai-rule-q34b`: nenhuma proíbe texto de IA). […]
 
 ## 3. Registo de rondas
 
@@ -624,194 +624,580 @@ ronda: 4
 | 2 | Q3.1/3.2, Q5.1/5.2, Q22.1/22.2, Q26.1/26.2, Q29.1/29.2, Q31.1/31.2, Q34.1/34.2 (reposição e aprofundamento) | 14 | 181 | 418 | 120 lacunas registradas | lacunas de prioridade alta (360Brew oficial, estudos anti-IA, léxico PT-BR, canais BR, preços de anúncios, texto em imagem) |
 | 3 | Q1.1, Q19.1, Q21.1, Q29.3, Q31.3, Q32.1 (lacunas de prioridade alta) | 6 | 69 | 134 | 38 lacunas registradas | saturação nas perguntas de prioridade alta; seguir para verificação adversarial |
 | 4 | verificação adversarial de 184 afirmações centrais (3 verificadores independentes cada) | 30 | 0 | 554 veredictos: 475 confirmadas / 76 parciais / 3 refutadas / 0 sem acesso | correções registradas na base | síntese |
+| 4b | verificação adversarial da rodada 2 (T53): 380 afirmações novas (3 verificadores cada) + 170 reverificadas | 85 | — | 1.140 vereditos novos + 183 de reverificação (consolidado em `verificacao-adversarial.json`: 1.323 da rodada 2 e 392 da ronda 4, 1.715 no total) | 1 item rebaixado a `nao-verificavel` (`hook.postel.coorte-ia-nov2026`); 7 com uma refutação | mantém `em-curso`: T60 (reconciliar o dossiê) e T62 (crítico completo) |
 
 ## 4. Matriz de evidência (afirmações centrais)
 
-| ID | Afirmação | Fontes | Independentes | Verificação adversarial | Confiança |
+Matriz regenerada por script a partir de `docs/pesquisa/verificacao-adversarial.json` (T60, 03/12/2026): **564 afirmações centrais** e **1.715 registros** de **106 verificadores** (rodada 1 + rodada 2 / T53), um registro por verificador e por afirmação. Cada linha traz o `id` do item em `data/kb.json`, a afirmação curta (título do item), as fontes `[S#]`, o número de fontes independentes, o resultado `N-M` = confirmações-refutações e a confiança vigente na base.
+
+Regras de leitura: (1) `Independentes` conta **domínios distintos** entre as fontes da própria linha — duas páginas do mesmo site contam 1; (2) `N-M` soma os vereditos `confirmada` e `refutada`; `parcial` e `nao-verificavel` aparecem entre parênteses e **não** entram no N-M; (3) o título é o texto do item na base, então num item refutado ele ainda mostra a formulação antiga — o valor corrigido está no `caveat` (ex.: `hook.postel.coorte-ia-nov2026` → 214 posts, 29% com número, 62% com mídia, mediana 264; ver Q10 e §5); (4) a linha `hn.show.excalidraw.no-show-hn-found` é histórica: o item foi extinto da base e substituído por `hn.show.excalidraw.show-hn-exists` (3 refutações).
+
+| ID | Afirmação | Fontes | Independentes | Verificação adversarial (N-M) | Confiança |
 | --- | --- | --- | --- | --- | --- |
-| ai.humanizer.weak-alone-gating | O README só age num padrão 'weak alone' (#8 travessões, #9 qualificadores empilhados, #10 pares hifenizados, #11 voz passiva, #21 aspas curvas) se hou […] | [S187] | 1 | 3-0 mantém | alta |
-| ai.maxplanck.v4.delve-reverteu | Na v4 (16/07/2026), 'delve' teve pico por volta de meados de 2024 e caiu abaixo da linha de base; […] | [S192][S188][S195][S193] | 3 | 3-0 mantém | alta |
-| ai.pattern.aphorisms | README #3: 'At its core, what matters is...', 'Symmetry is the language of trust'. […] | [S187] | 1 | 3-0 mantém | alta |
-| ai.pattern.closer-rule-last-concrete-fact | README #2: 'Cut the closer that repeats or explains the example; merge fragments into a specific claim'. […] | [S187] | 1 | 3-0 mantém | alta |
-| ai.pattern.dramatic-closers | README #2: 'Let that sink in.'; 'That is the real win.' após cada seção; 'This shows the importance of...' após um exemplo; 'No prior. […] | [S187] | 1 | 3-0 mantém | alta |
-| ai.pattern.not-x-but-y | README #1 (Not X but Y): 'It's not just a feature, it's a shift.'; 'It's not just X, it's Y'; 'This doesn't mean X. […] | [S187][S188] | 2 | 3-0 mantém | alta |
-| ai.pattern.staged-openers | README #4: 'Let's dive in', 'Honestly? It depends...', 'The hard part is...', 'the part that doesn't'. […] | [S187] | 1 | 3-0 mantém | alta |
-| ai.pattern.strawman | README #5: 'This isn't mainly about...', 'A tempting approach would be...', 'I'm not saying X, but...'. […] | [S187][S189] | 2 | 3-0 mantém | alta |
-| alt.bluesky.cultura | No Bluesky o alt text é incentivado (botão ALT, trava opcional 'Require alt text'), não exigido: 74,3% dos posts com imagem estavam sem alt numa amost […] | [S271][S275][S278] | 3 | 0-0 (2 parcial) mantém | moderada |
-| alt.bluesky.limit | Bluesky: texto alternativo de até 2.000 caracteres no cliente oficial (MAX_ALT_TEXT = 2000 em constants.ts, branch main, lido em 2026-12-03). | [S259] | 1 | 3-0 mantém | alta |
-| alt.linkedin.limit | LinkedIn (API de posts multi-imagem): altText serve a leitores de tela; máximo de 4.086 caracteres e recomendado menos de 120 (Microsoft Learn, acesso […] | [S261] | 1 | 4-0 mantém | moderada |
-| alt.threads.limit | Threads (API): alt_text aceito em imagens e vídeos, com máximo de 1.000 caracteres (Meta for Developers, acesso 2026-12-03). | [S402] | 1 | 3-0 mantém | alta |
-| alt.x.limit | X: texto alternativo de até 1.000 caracteres por imagem; não é possível adicionar descrição a vídeos (Help do X, acesso 2026-12-03). | [S262] | 1 | 3-0 mantém | alta |
-| alt.x.limite-ajuda | X: a Central de Ajuda ('How to write great image descriptions') confirma o limite de 1.000 caracteres para a descrição da imagem, tratada como o único […] | [S266] | 1 | 2-0 mantém | alta |
-| bsky.alt.max-2000 | O app oficial do Bluesky aceita alt text de até 2.000 caracteres (MAX_ALT_TEXT = 2000); […] | [S92] | 1 | 3-0 mantém | alta |
-| bsky.feeds.custom-feed-rules | Custom Feeds são algoritmos que o usuário escolhe; alguns usam palavra-chave ou emoji (o blog oficial cita o emoji 🧪 no feed 'What's Science' e 'super […] | [S159][S403] | 2 | 2-0 (1 parcial) mantém | alta |
-| bsky.hashtags.max-64 | No schema app.bsky.richtext.facet, a hashtag (facet #tag) tem maxGraphemes 64 e maxLength 640; […] | [S103] | 1 | 3-0 mantém | alta |
-| bsky.img.max-2000000 | Limite por imagem em posts: 2.000.000 bytes (2 MB decimais, não MiB): lexicon app.bsky.embed.images#image com maxSize 2000000 (antes 1 MB); […] | [S98][S97][S92][S93] | 3 | 3-0 mantém | alta |
-| bsky.img.max-4-embed-images | O embed padrão app.bsky.embed.images aceita no máximo 4 imagens (maxLength 4); […] | [S98][S93] | 2 | 2-0 mantém | alta |
-| bsky.img.max-dimension-4000 | O app v1.121 (22/04/2026) dobrou a resolução máxima de foto para 4000x4000 px (antes 2000x2000). O limite não está no schema: é do cliente e do CDN; […] | [S97][S92][S93] | 2 | 2-0 mantém | alta |
-| bsky.limit.text-300 | Texto de post no Bluesky: 300 graphemes (schema app.bsky.feed.post: maxGraphemes 300 e maxLength 3000). […] | [S99][S93][S92][S404] | 2 | 2-0 mantém | alta |
-| bsky.video.limits | Vídeo no Bluesky: 300 MB decimais (maxSize 300000000) desde 04/06/2026 (antes 100 MB) e duração máxima de 10 minutos desde 25/08/2026. […] | [S96][S95][S107][S92] | 3 | 4-0 mantém | alta |
-| cap.vhs.hide-show-fontsize | No VHS, o que é digitado entre Hide e Show não aparece no vídeo (preparo e limpeza fora de cena); Screenshot salva o quadro atual em PNG. […] | [S233] | 1 | 3-0 mantém | alta |
-| cap.vhs.tape-outputs-install | O VHS (charmbracelet, código aberto) lê um arquivo .tape (texto) e pode renderizar várias saídas de uma vez: GIF, MP4, WebM e uma sequência de quadros […] | [S233] | 1 | 3-0 mantém | alta |
-| ch.awesome-lists.pr-template | awesome (template de PR, commit de 5/mai/2026): lista fruto de trabalho considerável (senão o PR é fechado); repo awesome-nome-da-lista; […] | [S302] | 1 | 2-0 mantém | moderada |
-| ch.awesome-lists.prs-disabled | sindresorhus/awesome: o About do repositório informa que os pull requests estão temporariamente desativados até o mantenedor se atualizar com os exist […] | [S303] | 1 | 0-0 (4 parcial) mantém | moderada |
-| ch.br.l041-adaptar-por-canal-sem-fixar-seis | A adaptação do texto à cultura de cada canal se confirma nas regras de 03/12/2026: o TabNews proíbe foco exclusivamente comercial e exige 'Pitch' no t […] | [S291][S287][S294] | 2 | 1-0 (2 parcial) mantém | moderada |
-| ch.changelog-news.submission-rules | Changelog News aceita envio de qualquer pessoa, inclusive do próprio trabalho, mas recusa tutoriais/how-tos, produtos ou serviços comerciais ('Sponsor […] | [S300][S405] | 1 | 3-0 mantém | moderada |
-| ch.dev-to.ai-disclosure | dev.to (Código de Conduta): é comportamento esperado seguir as AI Guidelines e divulgar a assistência de IA ao criar conteúdo; […] | [S301] | 1 | 3-0 mantém | moderada |
-| ch.lobsters.new-user-limits | Lobsters: nos primeiros 70 dias o usuário não pode enviar convites, submeter links de domínios inéditos no site, reenviar links já vistos, sinalizar n […] | [S280] | 1 | 3-0 mantém | moderada |
-| ch.lobsters.tracking-params | Lobsters: domínios usados para analytics de marketing são banidos e parâmetros de rastreio (utm) são removidos dos links; […] | [S280] | 1 | 3-0 mantém | moderada |
-| ch.product-hunt.account-prerequisites | Product Hunt exige conta pessoal com e-mail verificado; contas de empresa/marca não podem submeter lançamentos nem comentar. […] | [S296][S297][S299] | 1 | 1-0 (2 parcial) mantém | moderada |
-| ch.product-hunt.pre-launch-engagement | Product Hunt recomenda engajar a comunidade semanas antes do lançamento (comentar lançamentos, participar dos Forums) e completar o perfil antes do di […] | [S296][S298] | 1 | 2-0 (1 parcial) mantém | moderada |
-| ch.product-hunt.ranking-featuring | Product Hunt: o ranking usa pontos, comentários, tempo desde o lançamento e outros sinais, sem fórmula pública; […] | [S296][S297] | 1 | 1-0 (2 parcial) mantém | moderada |
-| ch.product-hunt.schedule-1201-pt | Product Hunt: o lançamento vai ao ar às 12:01 AM Pacific Time na data agendada (agendável de amanhã até 30 dias à frente); […] | [S297] | 1 | 4-0 mantém | moderada |
-| ch.product-hunt.upvote-rules | Product Hunt: nunca pedir upvotes (peça feedback, comentários e ajuda para divulgar); […] | [S298][S296] | 1 | 0-0 (3 parcial) mantém | moderada |
-| ch.tabnews | TabNews: comunidade de quem trabalha com programação e tecnologia (pt-BR). Foco exclusivamente comercial é proibido; […] | [S291][S287] | 1 | 1-0 (2 parcial) mantém | alta |
-| ch.tabnews.faq-commercial-ban | FAQ do TabNews: 'Publicações com foco exclusivo comercial são expressamente proibidas'. […] | [S291][S287] | 1 | 3-0 mantém | alta |
-| ch.tabnews.own-project-and-pitch | Pelo FAQ, pode-se publicar sobre projeto em que se está envolvido se agregar valor ao leitor (detalhes técnicos, experiência, dificuldades, decisões). […] | [S291][S287][S406] | 2 | 3-0 mantém | alta |
-| ch.tabnews.repost-and-vote-manipulation | No TabNews não se publica o mesmo conteúdo várias vezes: novo post sobre o mesmo assunto deve considerar há quanto tempo saiu o anterior e o quão dife […] | [S291][S287] | 1 | 3-0 mantém | alta |
-| ch.tabnews.tabcoins | TabCoins (FAQ): cada avaliação negativa recebida custa 1 TabCoin ao autor; apagar um conteúdo (ou tê-lo apagado por moderador) faz perder os TabCoins […] | [S291] | 1 | 3-0 mantém | alta |
-| cmp.aiact.art50-4-deepfake-divulgacao | Art. 50(4): o deployer de sistema de IA que gera ou manipula imagem, áudio ou vídeo constituindo deepfake deve divulgar que o conteúdo foi gerado ou m […] | [S398][S389] | 2 | 3-0 mantém | alta |
-| cmp.aiact.art50-4-texto-interesse-publico | Art. 50(4): deployers devem rotular texto gerado ou manipulado por IA publicado “with the purpose of informing the public on matters of public interes […] | [S389][S390] | 1 | 3-0 mantém | alta |
-| cmp.aiact.art50-aplicacao-carencia | O art. 50 do AI Act (transparência para IA generativa, chatbots e deepfakes) se aplica desde 02/08/2026. […] | [S389][S390][S399] | 2 | 3-0 mantém | alta |
-| cmp.aiact.omnibus-cronograma | O “AI Omnibus” foi proposto em 19/11/2025, teve acordo político em 07/05/2026 e entrou em vigor em 27/07/2026. […] | [S391][S399][S389] | 2 | 1-0 (2 parcial) mantém | alta |
-| cmp.c2pa.linkedin-icon | LinkedIn Help: imagem e vídeo 'cryptographically signed' com C2PA Content Credentials recebem o ícone C2PA/CR; […] | [S17][S407] | 2 | 3-0 mantém | alta |
-| cmp.cdc.art30-oferta-vincula | CDC, art. 30: toda informação ou publicidade suficientemente precisa, veiculada por qualquer forma ou meio de comunicação sobre produtos e serviços, o […] | [S388] | 1 | 3-0 mantém | alta |
-| cmp.cdc.art36-identificacao | CDC (Lei nº 8.078/1990), art. 36, caput: “A publicidade deve ser veiculada de tal forma que o consumidor, fácil e imediatamente, a identifique como ta […] | [S388] | 1 | 3-0 mantém | alta |
-| cmp.cdc.art36-pu-sustentacao | CDC, art. 36, parágrafo único: o fornecedor deve manter em seu poder, para informação dos legítimos interessados, os dados fáticos, técnicos e científ […] | [S388] | 1 | 3-0 mantém | alta |
-| cmp.cdc.art37-enganosa-abusiva | CDC, art. 37: é proibida toda publicidade enganosa ou abusiva. §1º: é enganosa a comunicação publicitária inteira ou parcialmente falsa ou, por qualqu […] | [S388] | 1 | 3-0 mantém | alta |
-| cmp.cdc.art38-onus-da-prova | CDC, art. 38: “O ônus da prova da veracidade e correção da informação ou comunicação publicitária cabe a quem as patrocina.” Quem patrocina o post pre […] | [S388] | 1 | 3-0 mantém | alta |
-| cmp.conar.art28-identificacao | Código CONAR (autorregulamentação), Seção 6, art. 28: “O anúncio deve ser claramente distinguido como tal, seja qual for a sua forma ou meio de veicul […] | [S392] | 1 | 2-0 mantém | alta |
-| cmp.conar.guia-2026-vigencia | O CONAR divulgou em 26/05/2026 a atualização do Guia de Marketing e Publicidade por Influenciadores Digitais (PDF: aprovada em 11/05 e publicada em 12 […] | [S395][S387][S394] | 2 | 3-0 mantém | alta |
-| cmp.imagem.cc-art20 | Código Civil, art. 20: salvo autorização, a publicação, exposição ou utilização da imagem de uma pessoa pode ser proibida a seu requerimento, sem prej […] | [S393] | 1 | 2-0 mantém | alta |
-| cmp.imagem.cf88-art5-x | Constituição Federal, art. 5º, X: são invioláveis a intimidade, a vida privada, a honra e a imagem das pessoas, assegurado o direito a indenização pel […] | [S378] | 1 | 2-0 mantém | alta |
-| cmp.lgpd.art18-direitos-titular | LGPD, art. 18: o titular pode obter do controlador, a qualquer momento e mediante requisição, entre outros, a confirmação da existência de tratamento, […] | [S374] | 1 | 3-0 mantém | alta |
-| cmp.lgpd.art7-base-legal | LGPD (Lei nº 13.709/2018), art. 7º: o tratamento de dados pessoais “somente poderá ser realizado nas seguintes hipóteses”, como o consentimento do tit […] | [S374] | 1 | 3-0 mantém | alta |
-| cmp.lgpd.art8-4-finalidade-determinada | LGPD, art. 8º, §4º: o consentimento deve referir-se a finalidades determinadas, e as autorizações genéricas para o tratamento de dados pessoais serão […] | [S374] | 1 | 3-0 mantém | alta |
-| cmp.lgpd.art8-5-revogacao | LGPD, art. 8º, §5º: o consentimento pode ser revogado a qualquer momento mediante manifestação expressa do titular, por procedimento gratuito e facili […] | [S374] | 1 | 3-0 mantém | alta |
-| cmp.lgpd.art8-consentimento-forma-prova | LGPD, art. 8º: o consentimento deve ser fornecido por escrito ou por outro meio que demonstre a manifestação de vontade do titular (§1º: se escrito, e […] | [S374] | 1 | 3-0 mantém | alta |
-| cmp.linkedin.slop-button-30-07-2026 | O LinkedIn anunciou na quinta-feira 30/07/2026 o botão “Seems like AI slop”, para sinalizar posts que parecem escritos com IA (TechCrunch, 30/07/2026; […] | [S408][S409] | 2 | 4-0 mantém | moderada |
-| cmp.reddit.regra-2-participacao-autentica | Reddit Rules (regra 2): “Abide by community rules. Participate authentically in communities where you have a personal interest, and do not spam or eng […] | [S74] | 1 | 3-0 mantém | alta |
-| exp.engagement.medians-linkedin-x-threads-2025 | Buffer (52 mi+ posts; dados até 03/12/2025): mediana de engajamento ~6,1% no LinkedIn (~6,2% em outra tabela), ~2,5–2,8% no X (a página é inconsistent […] | [S88][S220] | 2 | 0-0 (3 parcial) mantém | moderada |
-| exp.flypost-not-controlled-experiment | Dizer 'comparação do criador consigo mesmo' (observacional, sem atribuição aleatória de táticas), não 'experimento controlado'. […] | [S22][S108] | 1 | 4-0 mantém | moderada |
-| exp.hn.show-hn-base-rate-median-2 | A mediana de um Show HN é 2 pontos em todos os conjuntos lidos (2012–2026; 52 semanas até nov/2026; out/2024–out/2026; posts de 2025). […] | [S59][S66][S69][S410] | 4 | 4-0 mantém | moderada |
-| exp.hn.show-hn-threshold-rates | Passam de 10 pontos ~9,5–9,7% e de 100 pontos ~2,2% (out/2024–out/2026; ~71–75 mil posts, conforme o dia da contagem); […] | [S69][S66][S61] | 3 | 0-0 (2 parcial) mantém | moderada |
-| fmt.buffer.linkedin-ranking | Buffer, LinkedIn (mediana por post, dados de 2025): carrossel/PDF 21,77% › vídeo 7,35% › imagem 6,52% › link 3,81% › texto puro 3,18%. […] | [S88] | 1 | 3-0 mantém | moderada |
-| fmt.buffer.threads-ranking | Buffer, Threads (mediana por post, dados de 2025): vídeo 5,55% › imagem 4,55% › texto 2,79% › link 2,34%. […] | [S88] | 1 | 3-0 mantém | moderada |
-| fmt.buffer.x-ranking | Buffer, X (mediana da taxa de engajamento; estudo de 19/03/2026, período dos dados não informado): texto 3,56% ≈ imagem 3,40% (diferença mínima) › víd […] | [S48][S88] | 1 | 1-0 (2 parcial) mantém | moderada |
-| fmt.unicode-bold-math-alphanumeric | O 'negrito' de geradores externos usa o bloco Unicode Mathematical Alphanumeric Symbols (U+1D400–U+1D7FF), que o Unicode destina a variáveis matemátic […] | [S152] | 1 | 3-0 mantém | alta |
-| fmt.x.ordinal-image-not-media | Ordinal (X, taxa por impressão): imagem 0,79% (média de 18.334 impressões) › texto 0,68% (35.975 impressões) › vídeo 0,54%, a menor da amostra. […] | [S114] | 1 | 3-0 mantém | moderada |
-| hn.ai.generated-text | Diretrizes oficiais: 'Please don't put generated text in HN posts. Write your text yourself' e, nos comentários, 'Don't post generated text or AI-edit […] | — | 1 | 3-0 mantém | alta |
-| hn.format.formatdoc | Formatdoc oficial: “Blank lines separate paragraphs. Text surrounded by asterisks is italicized.” Texto após linha em branco, indentado com 2 ou mais […] | [S58][S56] | 1 | 3-0 mantém | alta |
-| hn.promotion.rule | Diretrizes oficiais: não usar o HN principalmente para promoção (ok postar o seu de vez em quando; […] | — | 1 | 3-0 mantém | alta |
-| hn.ranking.no-technical-quality-factor | Correção: a FAQ oficial lista flags, antiabuso, software que rebaixa discussões “overheated”, peso de conta/site e moderação; […] | [S57][S62] | 2 | 3-0 mantém | moderada |
-| hn.ranking.power-law-not-exponential | Correção: pela FAQ oficial o ranking divide os pontos por uma potência do tempo; no código legado o denominador é (idade em horas + 2)^1,8. […] | [S57][S62] | 2 | 3-0 mantém | alta |
-| hn.show-hn.rules-detail-q31b | Regras oficiais do Show HN: facilitar o teste, idealmente sem cadastro ou e-mail; projeto não trivial, sem 'one-offs' gerados rapidamente; […] | [S56] | 1 | 3-0 mantém | alta |
-| hn.show.definition | Página oficial: “Show HN is for something you've made that other people can play with. […] | [S56] | 1 | 3-0 mantém | alta |
-| hn.show.no-friend-upvotes | A página Show HN diz: “Please don't ask friends to upvote or comment. That's not ok on HN.” Reforça a diretriz geral contra pedir votos (ver hn.promot […] | [S56] | 1 | 3-0 mantém | alta |
-| hn.show.non-trivial | A página lida em 03/12/2026 diz: “The project should be non-trivial. Don't post quickly-generated one-offs; anybody can do that now. […] | [S56] | 1 | 3-0 mantém | alta |
-| hn.show.off-topic | Fora de tópico: “blog posts, sign-up pages, newsletters, lists, and other reading material” (não dá para experimentar; faça uma submissão comum). […] | [S56] | 1 | 3-0 mantém | alta |
-| hn.show.own-work-present | Regra oficial: “The project must be something you've worked on personally and which you're around to discuss.” Trabalho de terceiros não qualifica. […] | [S56] | 1 | 3-0 mantém | alta |
-| hn.show.plausible.real-title | O Show HN do Plausible (item 24696145, 06/10/2020) é ‘Show HN: Plausible – Self-Hosted Google Analytics alternative (plausible.io)’: 351 pontos, 139 c […] | [S119] | 1 | 3-0 mantém | alta |
-| hn.show.supabase.real-title | O post da Supabase no HN (item 23319901, 27/05/2020) é ‘Supabase (YC S20) – An open source Firebase alternative (supabase.io)’: 1.120 pontos, 366 come […] | [S118] | 1 | 4-0 mantém | alta |
-| hn.show.try-it-no-signup | Oficial: “Please make it easy for users to try your thing out, ideally without barriers such as signups or emails. […] | [S56] | 1 | 3-0 mantém | alta |
-| hn.show.updates | Oficial: “New features and upgrades ("Foo 1.3.1 is out") generally aren't substantive enough to be Show HNs. A major overhaul is probably ok.” | [S56] | 1 | 3-0 mantém | alta |
-| hn.thread.closes-two-weeks | FAQ oficial: “Threads are closed to new comments after two weeks, or if the submission has been killed by software, moderators, or user flags.” Define […] | [S57] | 1 | 3-0 mantém | alta |
-| hn.title.no-hype | As diretrizes oficiais pedem para não destacar o título com maiúsculas ou pontos de exclamação, nem dizer 'quão ótimo' é o conteúdo; […] | — | 1 | 3-0 mantém | alta |
-| img.gemini.sizes-table | Na API Gemini, proporção e tamanho vão em response_format (aspect_ratio e image_size 1K/2K/4K, 'K' maiúsculo; 512px só no Gemini 3.1 Flash Image). […] | [S360] | 1 | 3-0 mantém | alta |
-| img.openai.quality-cost | Modelos da OpenAI: quality domina custo e latência. A tabela histórica da OpenAI lista, para o gpt-image-2 em 1024×1024, US$ 0,006 (low), 0,053 (mediu […] | [S367][S365] | 2 | 2-0 (2 parcial) mantém | alta |
-| img.openai.sizes-and-limits | OpenAI recomenda 1024x1024, 1536x1024 e 1024x1536. O gpt-image-2 e as variantes GPT-Image-2.5/2.6 (Sunburst/Flare) aceitam WxH personalizado (ex.: 153 […] | [S365] | 1 | 4-0 mantém | alta |
-| img.openrouter.aspect-resolution | No POST /api/v1/images a proporção vai em aspect_ratio: 1:1, 16:9, 9:16, 4:3, 3:4, 3:2, 2:3, 4:5, 5:4 e extremos (1:2, 2:1, 1:4, 4:1, 1:8, 8:1, 9:21, […] | [S362] | 1 | 0-0 (3 parcial) mantém | alta |
-| img.openrouter.endpoints-discovery | OpenRouter: modelos da Image API recebem o prompt em POST /api/v1/images e devolvem a imagem na resposta; […] | [S364][S362] | 1 | 3-0 mantém | alta |
-| img.openrouter.output-params | No POST /api/v1/images, output_format aceita png, jpeg, webp, svg (só modelos de vetorização) e gif (só modelos com animação, ex.: OpenAI gpt-image-2. […] | [S362] | 1 | 3-0 mantém | alta |
-| img.prompt.flux2-text-hex-json | BFL (FLUX.2): para texto, usar aspas, posição, estilo da fonte e tamanho (título/corpo); hex para texto de marca. […] | [S363] | 1 | 3-0 mantém | alta |
-| li.360brew.implantado-mar2026-refutada-q01a | Não afirmar que o 360Brew foi implantado em mar/2026. O paper o chama de 'research pre-production model' (retirado do arXiv) e o VP disse que o teste […] | [S8][S4][S1][S6] | 4 | 3-0 mantém | moderada |
-| li.360brew.paper-150b-retirado-q01a | O paper do 360Brew (arXiv 2501.16450, submetido em 27/01/2025) apresenta o 'research pre-production model' 360Brew V1.0, de 150B parâmetros, decoder-o […] | [S4] | 1 | 4-0 mantém | alta |
-| li.360brew.status-2026-q01a | Em 12/03/2026 o LinkedIn publicou outro sistema: recuperação unificada com embeddings de LLM + ranqueador sequencial (Generative Recommender), sem nom […] | [S1][S15][S8][S6] | 4 | 3-0 mantém | moderada |
-| li.c2pa.ajuda-oficial-q01a | Central de Ajuda do LinkedIn: imagem e vídeo assinados com C2PA Content Credentials recebem o ícone C2PA; […] | [S17] | 1 | 3-0 mantém | alta |
-| li.exp.vdb-2026-sample | O Algorithm Insights Report 2026 (van der Blom) analisou 1,3 milhão de posts de 50.000 criadores (Creator Science, 02/06/2026). […] | [S411][S23][S412] | 3 | 3-0 mantém | moderada |
-| li.hashtags.3-5-menos8-nao-menos7 | Na Flypost (2026), 3–5 hashtags = −8% (0,92×; 971 criadores), na tabela e no texto. […] | [S22] | 1 | 0-0 (4 parcial) mantém | moderada |
-| li.hashtags.flypost-count-effect | Flypost (out/2026), reações vs os outros posts do mesmo criador: 1–2 hashtags sem mudança (907 criadores; 51% se beneficiaram); […] | [S22] | 1 | 4-0 mantém | moderada |
-| li.hashtags.regra-0-2 | No LinkedIn a regra segura é 0–2 hashtags: 1–2 não mudam nada nas reações e 3 ou mais custam 6% a 8% (Flypost, 2026, comparação intra-criador). […] | [S22][S164][S165][S412] | 4 | 1-0 (3 parcial) mantém | moderada |
-| li.limit.post-3000 | O Help Center do LinkedIn informa que um post pode ter até 3.000 caracteres; acima disso, a alternativa oficial é escrever um artigo na plataforma de […] | [S20] | 1 | 3-0 mantém | alta |
-| li.rank.360brew-30tasks-offline | O paper aplica o 360Brew a 30+ tarefas em 8+ superfícies do LinkedIn, com desempenho comparável ou superior à produção em métricas offline e sem fine- […] | [S3][S4][S8][S6] | 5 | 3-0 mantém | moderada |
-| li.rank.360brew-base-mixtral | Segundo o paper (jan/2025), o 360Brew V1.0 é construído sobre Mixtral 8x22 (arquitetura MoE pré-treinada), não sobre LLaMA 3. […] | [S3][S413] | 2 | 2-0 (1 parcial) mantém | moderada |
-| li.rank.360brew-not-feed-fact | Não escrever '360Brew implementado em mar/2026'. Em 12/03/2026 o LinkedIn anunciou (blog de engenharia + post de Tim Jurka) retrieval unificado por LL […] | [S1][S6][S414][S8] | 4 | 3-0 mantém | moderada |
-| li.rank.jurka-360brew-discontinued | Tim Jurka (VP de Engenharia do LinkedIn), em post de 14/04/2026: 'Is 360Brew used as part of your ranking system? Short answer: No!' O LinkedIn testou […] | [S2] | 1 | 3-0 mantém | alta |
-| meas.github.referrers-14-days | A API REST de tráfego do GitHub devolve os 10 principais referrers dos últimos 14 dias ('Get the top 10 referrers over the last 14 days'): para medir […] | [S316] | 1 | 3-0 mantém | moderada |
-| med.bluesky.image | Bluesky: o anúncio de abr/2026 sobe o limite de blob de imagem de 1 MByte para 2 MByte (2.000.000 bytes) e as dimensões de 2000×2000 para 4000×4000 px […] | [S93][S259] | 2 | 2-0 mantém | alta |
-| med.bluesky.image.compat | Bluesky: registros válidos no novo limite (2 MB) 'parecem inválidos' para software antigo, e as docs divergem ('Posts in-depth': 1.000.000 bytes; […] | [S93][S259][S415][S416] | 3 | 2-0 mantém | moderada |
-| med.bluesky.image.count | Bluesky: o embed padrão (app.bsky.embed.images) permite até 4 imagens, cada uma com alt e proporção. […] | [S415] | 3 | 1-0 (1 parcial) mantém | moderada |
-| med.bluesky.video | Bluesky: o cliente oficial limita vídeo a 10 minutos e 300 MB (megabytes decimais) e lista como MIME aceitos video/mp4, video/mpeg, video/webm, video/ […] | [S259] | 1 | 3-0 mantém | alta |
-| med.gif.webdev-size-example | web.dev (Google), num exemplo: GIF de 3,7 MB, MP4 de 551 KB e WebM de 341 KB. […] | [S236] | 1 | 3-0 mantém | alta |
-| med.linkedin.article.cover | LinkedIn artigo: capa ideal de 1920×1080 px, recortada em 16:9; a capa aceita JPEG/JPG/PNG/WEBP (GIF não). […] | [S260] | 1 | 4-0 mantém | alta |
-| med.linkedin.doc.limits | LinkedIn Help (oficial): o documento do post aceita PDF, PPT, PPTX, DOC e DOCX, com no máximo 100 MB e 300 páginas. […] | [S237][S235] | 1 | 3-0 mantém | alta |
-| med.linkedin.document | LinkedIn: documento (carrossel PDF) de até 100 MB e 300 páginas; aceita PPT, PPTX, DOC, DOCX e PDF. […] | [S237][S247] | 1 | 3-0 mantém | alta |
-| med.linkedin.image.count-help | LinkedIn Help ('Share photos on LinkedIn', s.d.): é possível enviar no máximo 20 fotos em um post multi-foto (acesso 2026-12-03). | [S269] | 1 | 3-0 mantém | alta |
-| med.linkedin.media-limits | LinkedIn Help (tipos de mídia aceitos): GIF de até 500 quadros ou 36.152.320 pixels; imagens até 36 megapixels; […] | [S235] | 1 | 3-0 mantém | alta |
-| med.linkedin.video | LinkedIn (post de membro): vídeo de 75 KB a 5 GB e de 3 s a 15 min no desktop ou 10 min no app móvel; 256×144 a 4096×2304 px; […] | [S260] | 1 | 4-0 mantém | alta |
-| med.reddit.gallery | Reddit: galeria de até 20 imagens ou GIFs por post, com legenda opcional de até 180 caracteres e URL por imagem (lançamento de 15/07/2020); […] | [S263][S417] | 2 | 2-0 mantém | moderada |
-| med.reddit.premium.body | Reddit: o Premium eleva o corpo do post para 80.000 caracteres (40.000 nas contas comuns), segundo o Help do Reddit (indexado em 26/05/2026). | [S264] | 1 | 3-0 mantém | alta |
-| med.reddit.video | Reddit: vídeo em post de até 15 min em contas comuns e 30 min no Reddit Premium (Help do Reddit, indexado em 26/05/2026). | [S264][S418] | 1 | 3-0 mantém | alta |
-| med.threads.carousel | Threads: carrossel de 2 a 20 itens (imagens, vídeos ou mistura), segundo a doc oficial da API (Meta for Developers, acesso 2026-12-03). | [S84] | 1 | 3-0 mantém | alta |
-| med.threads.image | Threads (API oficial): imagem JPEG ou PNG, máx. 8 MB, razão de aspecto até 10:1, largura mínima de 320 px; acima de 4096×4096 px é reduzida; […] | [S84] | 1 | 3-0 mantém | alta |
-| med.threads.video | Threads (API): vídeo MOV ou MP4, H.264 ou HEVC, 23–60 fps, até 1920 px de largura, razão 0.01:1 a 10:1 (recomendado 9:16), máx. […] | [S84] | 1 | 3-0 mantém | alta |
-| med.x.gif | X: GIF animado até 15 MB na web e até 5 MB no mobile; 1 GIF por post. A página de GIFs diz que não combina com várias imagens; […] | [S258][S44] | 1 | 3-0 (1 parcial) mantém | alta |
-| med.x.image | X: de 1 a 4 fotos por post, cada uma com até 5 MB, em GIF, JPEG ou PNG (BMP e TIFF não). […] | [S258] | 1 | 4-0 mantém | alta |
-| med.x.video | X: sem assinatura o vídeo vai até 140 s e 512 MB; assinantes (X Premium e planos Plus/Premium/Super/Ultra da The X Subscription) até 16 GB e menos de […] | [S265] | 1 | 3-0 mantém | alta |
-| paid.ethicalads.cpm-min-1000-q31b | A EthicalAds publica preço por mil impressões (CPM) com compra mínima de US$ 1.000, na tabela 'Pricing for Q4 2026'. […] | [S330] | 1 | 3-0 mantém | alta |
-| paid.ethicalads.discounts-terms-takeover-q31b | Descontos da EthicalAds: 10% a partir de US$ 3.000, 15% a partir de US$ 25.000 e mais 10% para renovação automática; […] | [S330] | 1 | 3-0 mantém | alta |
-| paid.linkedin.min-audience | O tamanho mínimo técnico de audiência para um conjunto de anúncios do LinkedIn rodar é de 300 membros (Help de status de ad set, vigente em 03/12/2026 […] | [S343] | 1 | 3-0 mantém | alta |
-| paid.linkedin.min-budget | Mínimos oficiais do LinkedIn (03/12/2026): US$ 10/dia (qualquer formato); US$ 30/dia com Dynamic Group Budget; […] | [S326][S341][S342] | 2 | 1-0 (2 parcial) mantém | alta |
-| paid.reddit.budget-recommendation-100-per-day | Guia oficial de orçamento do Reddit: definir um mínimo diário de pelo menos US$ 100 (pouco gasto gera sinais pouco confiáveis); […] | [S348] | 1 | 3-0 mantém | alta |
-| paid.reddit.conversation-placement | Anúncios em conversa (Reddit) são um posicionamento, não um formato de criativo: os requisitos dependem do anúncio subjacente e o objetivo é flexível […] | [S327][S419] | 1 | 0-0 (3 parcial) mantém | alta |
-| paid.reddit.image-specs | Anúncios de imagem do Reddit (Learning Hub, 27/01/2026): proporções 1:1, 4:5, 4:3 e 16:9, com resoluções recomendadas 1080×1080, 1080×1350, 1440×1080 […] | [S327] | 1 | 3-0 mantém | alta |
-| paid.reddit.text-specs | Reddit: o título do anúncio de imagem aceita até 300 caracteres, mas o Reddit orienta ficar abaixo de 100 e pôr o essencial nos primeiros 80 (Free-For […] | [S327][S335][S334] | 1 | 0-0 (3 parcial) mantém | alta |
-| paid.x.min-budget-help-center-unstated | Central de Ajuda do X (Campaign dates and budget): na estrutura padrão é preciso escolher orçamento diário e data de início por ad group, e pode-se de […] | [S333] | 1 | 3-0 mantém | moderada |
-| priv.cc.art20-image-use | Código Civil, art. 20: salvo se autorizadas, a publicação, a exposição ou a utilização da imagem de uma pessoa 'poderão ser proibidas, a seu requerime […] | [S393] | 1 | 2-0 mantém | alta |
-| priv.cf.art5-x-image | Constituição Federal, art. 5º, X: 'são invioláveis a intimidade, a vida privada, a honra e a imagem das pessoas, assegurado o direito a indenização pe […] | [S378] | 1 | 2-0 mantém | alta |
-| priv.exif.gps-location-risk | Fotos e vídeos feitos com Serviços de Localização ativos carregam coordenadas embutidas, e quem recebe o arquivo pode descobrir onde foi tirado (Apple […] | [S376][S420] | 2 | 0-0 (2 parcial) mantém | alta |
-| priv.lgpd.children-art14 | LGPD art. 14, caput e §1º: o tratamento de dados de crianças deve atender ao melhor interesse e exige consentimento específico e em destaque de pelo m […] | [S374] | 1 | 3-0 mantém | alta |
-| priv.lgpd.consent-definition | LGPD art. 5º, XII: consentimento é 'manifestação livre, informada e inequívoca pela qual o titular concorda com o tratamento de seus dados pessoais pa […] | [S374] | 1 | 3-0 mantém | alta |
-| priv.lgpd.consent-form-proof | LGPD art. 8º, caput: consentimento por escrito ou por outro meio que demonstre a manifestação de vontade do titular; […] | [S374] | 1 | 0-0 (3 parcial) mantém | alta |
-| rank.linkedin-360brew.paper-vs-deployment | O paper arXiv 2501.16450 (27/01/2025) descreve um 'research pre-production model' de 150B parâmetros que resolve ›30 tarefas preditivas (métricas offl […] | [S4] | 1 | 2-0 (2 parcial) mantém | moderada |
-| rd.limit.titulo-300 | A API oficial do Reddit (POST /api/submit) limita o título de um post a 300 caracteres; moderadores podem impor comprimento mín./máx. […] | [S73] | 1 | 3-0 mantém | alta |
-| rd.localllama.texto-llm-afiliacao | Em r/LocalLLaMA, bots de LLM se passando por humanos são proibidos e cópia/código 'completely/primarily' gerado por LLM não é permitido; […] | [S76][S421][S422] | 1 | 4-0 mantém | moderada |
-| rd.programming.ia-llm-fora-de-topico | Em r/programming, conteúdo sobre IA e LLMs é fora de tópico, com a única exceção de conteúdo profundamente técnico sobre implementação, após um teste […] | [S82][S83][S423] | 1 | 3-0 mantém | moderada |
-| rd.regra-9-1-diretriz-de-comunidade | A proporção 9:1 (≈10% de autopromoção) é regra de bolso: a Reddiquette do Reddit Help a cita como 'widely used rule of thumb' (diretriz informal); […] | [S81][S421][S74] | 3 | 0-0 (3 parcial) mantém | moderada |
-| rd.selfhosted.new-project-megathread | Em r/selfhosted, projetos com menos de três meses vão ao New Project Megathread semanal, a 'casa oficial' (edições de 15/10 a 26/11/2026); […] | [S424][S425][S426][S427] | 1 | 1-0 (2 parcial) mantém | moderada |
-| style.burst.fp-mechanism-vocab-prompt | Escrita com vocabulário e gramática mais limitados é mais previsível e tem perplexidade baixa, como a de IA. […] | [S203][S170] | 2 | 0-0 (3 parcial) mantém | alta |
-| style.burst.fp-toefl-61 | Detectores GPT baseados em perplexidade classificaram, em média, 61,3% das redações TOEFL de não nativos como IA; […] | [S203][S170] | 2 | 3-0 mantém | alta |
-| style.burst.no-single-definition | 'Burstiness' varia por fonte: variação da perplexidade (GPTZero), CV do comprimento de frase (preprint arXiv 2507.10475), burstiness lexical (EMNLP 20 […] | [S210][S211][S204][S205] | 3 | 3-0 mantém | alta |
-| style.burst.weak-heuristics-not-separators | Perplexidade e burstiness não separam com confiança texto sintético de humano: o GPTZero diz que não há limiar de burstiness e que ela é um elemento e […] | [S210][S203][S204] | 3 | 3-0 mantém | alta |
-| th.exp.buffer-median-decline | A mediana geral de engajamento do Threads no Buffer caiu de ~4,4% (2024) para ~3,6% (2025), queda de 18%, aproximando-se do X (~2,5%). | [S88] | 1 | 3-0 mantém | moderada |
-| th.exp.reply-to-comments-42 | Em estudo observacional do Buffer sobre responder comentários, o Threads teve +42% de engajamento em posts com comentários respondidos, o maior ganho […] | [S88] | 1 | 3-0 mantém | moderada |
-| th.limit.500 | Posts de texto no Threads têm limite de 500 caracteres (documentação oficial da API da Meta, atualizada em 30/10/2026); […] | [S84][S86][S85] | 1 | 0-0 (3 parcial) mantém | alta |
-| th.links.count-unique | Na API do Threads contam todas as URLs únicas do campo text; um link_attachment diferente soma 1 e, se igual a uma URL do texto, conta uma só vez. […] | [S84][S89] | 2 | 3-0 mantém | alta |
-| th.links.max-5 | Um post do Threads aceita no máximo 5 links; desde 22/12/2025 a API rejeita, na criação do container, posts com mais de 5 links (erro THREADS_API__LIN […] | [S84][S89] | 2 | 3-0 mantém | alta |
-| th.media.carousel-2-20 | Carrossel no Threads: mínimo 2 e máximo 20 itens por post (Meta for Developers, Threads API overview, atualizado em 22/12/2025). | [S86][S168] | 2 | 4-0 mantém | alta |
-| th.media.video-specs | Vídeo no Threads (API oficial): duração máxima de 300 s (5 minutos), arquivo de até 1 GB e proporção aceita de 0,01:1 a 10:1, com 9:16 recomendada par […] | [S84][S168] | 2 | 3-0 mantém | alta |
-| th.topic-tag.espacos-aceitos | Tags de tópico do Threads aceitam espaços: o exemplo oficial do @threads (11/11/2024) é o tópico 'F1 Threads'. […] | [S163][S168] | 2 | 3-0 mantém | moderada |
-| th.topic.max-1-optional | A Topic Tag do Threads é opcional (campo topic_tag), no máximo 1 por post, com 1 a 50 caracteres. […] | [S84][S85][S89] | 2 | 3-0 mantém | alta |
-| x.exp.buffer-baseline | Buffer: engajamento mediano de contas gratuitas = 0% (ao menos metade sem interação visível num post típico); […] | [S52][S48] | 1 | 1-0 (2 parcial) mantém | moderada |
-| x.hashtags.max-2-official | A Central de Ajuda do X recomenda no máximo 2 hashtags por post como boa prática, mas permite usar quantas quiser. […] | [S47][S167] | 2 | 3-0 mantém | alta |
-| x.limit.free-280 | Posts no X podem ter até 280 caracteres, com contagem ponderada (docs.x.com); […] | [S45][S43][S44] | 2 | 1-0 (1 parcial) mantém | alta |
-| x.limit.premium-long | Assinantes do X Premium podem postar até 25.000 caracteres ('About X Premium', Central de Ajuda, out/2026), também em citações e respostas; […] | [S43][S44][S428] | 2 | 2-0 mantém | moderada |
-| x.limit.weighted-count | O X conta caracteres por peso: a maioria vale 1 e alguns valem 2; emojis, URLs e certos intervalos Unicode têm regras especiais. […] | [S45] | 1 | 2-0 mantém | alta |
-| x.links.bier-musk-2026 | Em 28–29/jul/2026, Nikita Bier (produto do X) escreveu 'you do not need to put the links in replies anymore' e Musk respondeu a Paul Graham 'We haven' […] | [S54][S55] | 2 | 2-0 mantém | moderada |
-| x.rank.report-468-vs-738 | README (nota de 14/ago/2026): é incorreto ver 'report tem peso 468× maior que like' e concluir que '1 report cancela 468 likes'. […] | [S30][S29][S31][S36] | 2 | 3-0 mantém | alta |
-| x.reach.premium-10x | Na análise da Buffer (18,8 mi de posts de 71 mil contas no X, dados até ago/2025), contas Premium receberam ~10× o alcance mediano de contas gratuitas […] | [S52][S48] | 1 | 3-0 mantém | moderada |
-| x.reach.tier-medians | Mediana de impressões por post (Buffer, dados até ago/2025): contas gratuitas ‹ 100; Premium perto de 600; […] | [S52][S48] | 1 | 3-0 mantém | moderada |
-| x.w23.bookmark-absent | Não há peso de bookmark na lista de 2023 (the-algorithm-ml): o +10 é good_click_v2 (≥2 min na conversa). […] | [S32][S41][S40] | 3 | 3-0 mantém | alta |
-| x.w23.chart1-is-heavy-ranker-2023 | Os oito pesos do gráfico 1 (+75, +13,5, +12, +10, +1, +0,5, −74, −369) coincidem com a lista scored_tweets_model_weight_* do README do twitter/the-alg […] | [S32][S34][S40] | 2 | 3-0 mantém | alta |
-| x.w23.quote-tweet-absent | A lista de 2023 (the-algorithm-ml) não tem peso para 'quote tweet': só fav, retweet, reply, good_profile_click, video_playback50, reply_engaged_by_aut […] | [S32][S39] | 2 | 3-0 mantém | alta |
-| x.w26.bookmark-absent | Em 03/12/2026 'bookmark' não consta entre as ações previstas do README nem nos pesos do param.rs (Favorite→Report). […] | [S30][S29] | 1 | 3-0 mantém | alta |
-| x.w26.dwell-not-2min-10 | param.rs (lido em 03/12/2026): DwellWeight 0,05; ContDwellTimeWeight 0,0075 (multiplica o tempo de permanência contínuo previsto); […] | [S29][S37][S429] | 3 | 3-0 mantém | alta |
-| x.w26.negative-weights | param.rs (lido em 03/12/2026): ReportWeight −234,0 (maior módulo); MuteAuthor −58,8; NotInterested −55,72; BlockAuthor −31,2. […] | [S29][S30] | 1 | 3-0 mantém | alta |
-| x.w26.positive-weights | Em home-mixer/params/param.rs (xai-org/x-algorithm), lido em 03/12/2026: Favorite 0,708; Reply 5,0; Quote 5,0; Retweet 1,0; Share 2,118; […] | [S29][S30] | 1 | 3-0 mantém | alta |
-| x.w26.reply-author-75-refuted | Em 03/12/2026 nem o README nem o param.rs do xai-org/x-algorithm trazem a ação 'resposta com réplica do autor' ou um peso +75. […] | [S29][S30][S31] | 1 | 3-0 mantém | alta |
-| x.w26.reply-quote-5 | param.rs (lido em 03/12/2026): ReplyWeight 5,0 (já era 5,0 no diff de 13/jul/2026) e QuoteWeight 5,0. […] | [S29][S31] | 1 | 3-0 mantém | alta |
-| x.weights.2023-vs-2026 | Pesos de 2023 (README do the-algorithm-ml): réplica do autor +75, reply +13,5, clique no perfil +12, good_click_v2 (clique na conversa e ≥2 min) +10, […] | — | 2 | 0-0 (4 parcial) mantém | alta |
-| x.weights.2026.defaults | No param.rs oficial (2026) os pesos padrão por ação prevista são: Favorite 0,708; Reply 5,0 (+15,0 de boost quando há seguimento mútuo); Quote 5,0; […] | — | 1 | 4-0 mantém | alta |
+| ai.brand24.label-ai-honesty | Brand24: honestidade sobre o uso de IA é o maior motor de sentimento positivo | [S175] | 1 | 3-0 | moderada |
+| ai.brand24.product-images-trigger | Brand24: imagens de produto de IA são o gatilho mais comum de menções negativas | [S175] | 1 | 3-0 | moderada |
+| ai.cbs.desenho-2-experimentos-q19a | CBS: duas experiências online, quase 700 participantes (Electronic Markets) | [S174] | 1 | 3-0 | moderada |
+| ai.cbs.momento-do-rotulo-q19a | CBS: rótulo só depois de ver o conteúdo reduz o efeito negativo em ~13 pp | [S174] | 1 | 3-0 | moderada |
+| ai.cbs.rotulo-queda-engajamento-q19a | CBS: o RÓTULO de IA reduz o engajamento emocional com conteúdo idêntico | [S174] | 1 | 3-0 | moderada |
+| ai.detect.acl2025-annotators-cost | ACL 2025: 9 anotadores pagos (US$2/texto) leram e justificaram o rótulo | [S169] | 1 | 3-0 | moderada |
+| ai.detect.acl2025-citation | ACL 2025: fonte primária (artigo longo, revisto por pares) | [S169] | 1 | 3-0 | alta |
+| ai.detect.acl2025-corpus | ACL 2025: corpus de 300 artigos de não ficção em 5 experimentos | [S169] | 1 | 3-0 | alta |
+| ai.detect.acl2025-detector-table | ACL 2025, Tabela 2: o voto dos experts supera quase todos os detectores | [S169] | 1 | 3-0 | alta |
+| ai.detect.acl2025-expert-criterion | Correção: 'expert' = uso FREQUENTE de LLM para escrever, não 'todos os dias' | [S169] | 1 | 1-0 (2 parcial) | moderada |
+| ai.detect.acl2025-expert-cues | Experts se apoiam em vocabulário e estrutura, mas também em originalidade e tom | [S169] | 1 | 3-0 | moderada |
+| ai.detect.acl2025-expert-tpr-fpr | ACL 2025: experts frequentes de LLM têm TPR 92,7% e FPR 3,3% | [S169] | 1 | 3-0 | alta |
+| ai.detect.acl2025-humanized-robust | Experts resistem a texto 'humanizado' (o1-pro): TPR 100% e FPR 0% | [S169] | 1 | 3-0 | alta |
+| ai.detect.acl2025-individual-experts | Experts individuais são bem menos robustos que o voto de 5 | [S169] | 1 | 3-0 | moderada |
+| ai.detect.acl2025-majority-vote-1-in-300 | Voto majoritário de 5 experts errou 1 de 300 artigos (ACL 2025) | [S169] | 1 | 3-0 | alta |
+| ai.detect.acl2025-nonexperts-near-chance | Leitores que raramente usam LLM ficam perto do acaso (ACL 2025) | [S169] | 1 | 2-0 (1 parcial) | alta |
+| ai.detect.acl2025-paraphrase-robust | Experts mantêm eficácia em texto parafraseado (ACL 2025) | [S169] | 1 | 3-0 | alta |
+| ai.detect.acl2025-stories-pilot | Piloto com contos: leitores erraram muito (FPR média 81,3%) | [S169] | 1 | 3-0 | moderada |
+| ai.detect.acl2025-ties-pangram | Correção: experts EMPATAM com o Pangram; não são 'o melhor detector' | [S169] | 1 | 1-0 (2 parcial) | alta |
+| ai.detect.liang2023-flagged-by-any | Liang et al.: 97,8% das redações TOEFL marcadas por ao menos 1 detector | [S170] | 1 | 3-0 | alta |
+| ai.detect.liang2023-fpr-61-22 | Correção: os 61,22% vêm de UM estudo (Liang et al., 2023), não de 'sínteses' | [S170][S171] | 2 | 3-0 | alta |
+| ai.detect.liang2023-vocab-sensitivity | Complexidade do vocabulário muda a FPR: 61,22%→11,77% e 5,19%→56,65% | [S170] | 1 | 3-0 | alta |
+| ai.editlens.paper-iclr2026-q19a | EditLens (Pangram Labs, ICLR 2026): grau de edição por IA; F1 94,7%/90,4% | [S468][S469] | 2 | 3-0 | moderada |
+| ai.flypost-no-claim-linkedin-penalises | Flypost não prova que o LinkedIn detecta ou pune texto de IA | [S108] | 1 | 3-0 | moderada |
+| ai.flypost.image-35-any-image | Flypost (out/2026): +35% de reações para QUALQUER imagem, não só 'substantiva' | [S22][S226][S227][S407] | 2 | 1-0 (2 parcial) | moderada |
+| ai.flypost.reactions-not-impressions | Flypost só mede reações e comentários; ninguém fora do LinkedIn mede impressões | [S22] | 1 | 2-0 (1 parcial) | alta |
+| ai.flypost.types-vs-text | Flypost vs texto: vídeo +15%, carrossel +11%, link −11%, enquete −58% | [S226] | 1 | 3-0 | moderada |
+| ai.humanizer.catalog-26-top5-on-sight | blader/humanizer: 26 padrões, os 5 primeiros reescritos à primeira ocorrência | [S187] | 1 | 3-0 | alta |
+| ai.humanizer.catalog-names | README do humanizer: os 26 rótulos do catálogo e os 'weak alone' | [S187] | 1 | 3-0 | alta |
+| ai.humanizer.label-not-in-readme | Correção: 'morte instantânea' e 'vícios primários' são termos do manual | [S187][S188] | 2 | 3-0 | alta |
+| ai.humanizer.not-for-detectors | O humanizer NÃO tenta passar por detectores; detectores têm erro não trivial | [S187][S188][S189] | 3 | 3-0 | alta |
+| ai.humanizer.open-source-and-sources | blader/humanizer: open-source (MIT), baseado na lista da Wikipédia | [S191][S187][S188] | 3 | 3-0 | alta |
+| ai.humanizer.repo-stars-forks | Correção: blader/humanizer tem 73.545 estrelas (nov/2026), não 'mais de 74 mil' | [S191] | 1 | 0-1 (2 parcial) | moderada |
+| ai.humanizer.stars | Estrelas do blader/humanizer em 03/12/2026 | [S191] | 1 | 0-0 (3 parcial) | alta |
+| ai.humanizer.weak-alone-gating | Padrões 'weak alone' só contam com outros sinais; texto informal fica em paz | [S187] | 1 | 3-0 | alta |
+| ai.klaviyo.32-generic-ai-trust-less | Klaviyo (primária): 32% confiam menos ao ver IA genérica ou de baixa qualidade | [S228] | 1 | 3-0 | moderada |
+| ai.klaviyo.58-ai-holdouts-only | Klaviyo: o 58% é só dos 'AI Holdouts', não de todos os consumidores | [S228][S470] | 2 | 3-0 | moderada |
+| ai.label.cbs-design | CBS: duas experiências (~700 participantes) isolam o efeito do RÓTULO de IA | [S174] | 1 | 3-0 | moderada |
+| ai.label.cbs-effect-sizes | CBS: rótulo de IA derruba o engajamento em 13 a 46 pontos percentuais | [S174] | 1 | 3-0 | moderada |
+| ai.label.cbs-timing | CBS: rotular 'AI-enhanced' só depois de ler suaviza a queda; 'AI-generated' não | [S174] | 1 | 3-0 | moderada |
+| ai.linkedin.cr-label-c2pa | LinkedIn exibe o ícone CR em imagens e vídeos com metadados C2PA | [S471][S472][S407][S17] | 2 | 0-0 (3 parcial) | moderada |
+| ai.maxplanck.corpus-versoes | Max Planck: ~280 mil vídeos é o corpus inicial; a v3 tem 360.445 + 771.591 | [S197][S196][S198][S192] | 3 | 1-0 (2 parcial) | alta |
+| ai.maxplanck.humanos-imitam-llm | Humanos imitam o léxico dos LLMs: a presença das palavras não prova IA | [S198][S197][S192][S473] | 3 | 0-0 (3 parcial) | moderada |
+| ai.maxplanck.v1.adept-51 | Max Planck: o 51% é só 'adept' (estimativa do preprint v1, 2024) | [S193][S196][S192] | 2 | 3-0 | alta |
+| ai.maxplanck.v1.metodo | Max Planck v1: o 51% é tendência modelada (HDI largo, com placebos) | [S193][S219] | 2 | 3-0 | alta |
+| ai.maxplanck.v4.delve-reverteu | 'delve' reverteu: na v4 (jul/2026) caiu abaixo da linha de base | [S192][S188][S195][S193] | 3 | 3-0 | alta |
+| ai.naaman.afiliacao-pnas | Mor Naaman (Cornell Tech) é coautor do PNAS 2023 sobre heurísticas de detecção | [S216][S217] | 2 | 3-0 | alta |
+| ai.originality.81pct-jul2026-q19a | Originality.AI, jul/2026: 81,2% dos posts longos 'Likely AI' (outro método) | [S176][S184][S185] | 3 | 3-0 | moderada |
+| ai.pattern.aphorisms | Padrão #3 ditados que soam profundos: exemplos EN/PT e regra | [S187] | 1 | 3-0 | alta |
+| ai.pattern.closer-rule-last-concrete-fact | Correção: 'terminar no último fato concreto' é do padrão #13, não do #2 | [S187] | 1 | 3-0 | alta |
+| ai.pattern.dramatic-closers | Padrão #2 fechos dramáticos e fragmentos: exemplos EN/PT e regra | [S187] | 1 | 3-0 | alta |
+| ai.pattern.dramatic-closers.sem-atalhos | Correção: 'Sem atalhos' não está no README; só 'No prior. No nostalgia.' | [S187] | 1 | 3-0 | moderada |
+| ai.pattern.not-x-but-y | Padrão #1 'Not X but Y': exemplos EN/PT e regra do README | [S187][S188] | 2 | 3-0 | alta |
+| ai.pattern.not-x-but-y.pt-adaptation | Exemplo PT 'biblioteca/mudança de paradigma' é adaptação do manual | [S187][S189] | 2 | 1-0 (2 parcial) | moderada |
+| ai.pattern.staged-openers | Padrão #4 abertura encenada: exemplos EN/PT e regra | [S187] | 1 | 3-0 | alta |
+| ai.pattern.staged-openers.aqui-vai-a-verdade | Correção: README usa 'Here's the thing.', não 'Aqui vai a verdade:' | [S187] | 1 | 3-0 | moderada |
+| ai.pattern.strawman | Padrão #5 argumentar contra ninguém: exemplos EN/PT e regra | [S187][S189] | 2 | 3-0 | alta |
+| ai.pnas2023.deteccao-acaso | PNAS 2023: detectar IA foi 'a toss-up'; pistas como 'I' e vida pessoal enganam | [S216][S217] | 2 | 3-0 | moderada |
+| ai.pnas2023.mais-humano-que-humano | PNAS 2023: texto de IA com marcas pessoais é 'more human than human' | [S216] | 1 | 3-0 | moderada |
+| ai.risk.reputational-documented | Imagens de IA: o custo reputacional está documentado (Brand24, Sprout, Klaviyo) | [S175][S225][S228] | 3 | 3-0 | moderada |
+| ai.sprout.unfollow-ai-slop | Sprout Pulse Q1 2026: 50% da Geração Z já largou conta por 'AI slop' | [S225] | 1 | 1-0 (2 parcial) | moderada |
+| ai.sprout.unlabeled-ai-top-gripe | Sprout: 'IA sem rótulo' é a nº 1 que consumidores querem que marcas parem (28%) | [S225] | 1 | 3-0 | moderada |
+| ai.study.cmu-confounders | CMU: o ganho de engajamento vem de posts mais longos, menos links e mais CTAs | [S177] | 1 | 3-0 | moderada |
+| ai.study.cmu-engagement-plus-5-6 | Estudo liderado pela CMU (via unite.ai): 995.629 posts; +5,6% de engajamento | [S177] | 1 | 3-0 | moderada |
+| alt.bluesky.adocao.agentsky | Bluesky: 74,3% dos posts com imagem sem alt (Agent Sky, 26/out/2026) | [S271] | 1 | 3-0 | moderada |
+| alt.bluesky.adocao.independente | Bluesky: ≈80% dos posts com imagem sem alt em jul/2025 (2,8 mi de posts) | [S275][S276][S474] | 2 | 3-0 | moderada |
+| alt.bluesky.cultura | Bluesky: alt é incentivado, não 'exigido culturalmente' | [S271][S275][S278] | 3 | 1-0 (2 parcial) | moderada |
+| alt.bluesky.limit | Bluesky: alt text de até 2.000 caracteres no cliente oficial | [S259] | 1 | 3-0 | alta |
+| alt.bluesky.limite-historico | Bluesky: limite de alt de 1.000 (ago/2024) para 2.000 (até jan/2025) | [S273][S272][S274][S259] | 3 | 1-0 (2 parcial) | moderada |
+| alt.linkedin.botao-alt | LinkedIn: botão ALT para texto alternativo; limite no app não documentado | [S269][S268][S448] | 2 | 3-0 | moderada |
+| alt.linkedin.limit | LinkedIn: altText na API — máx. 4.086 caracteres, recomendado <120 | [S261] | 1 | 4-0 | moderada |
+| alt.pratica.captura-texto | Alt de captura de texto/código: as mesmas palavras da imagem (W3C) | [S270][S267][S272] | 2 | 0-0 (3 parcial) | alta |
+| alt.pratica.grafico | Alt de gráfico: frase curta com tipo de imagem + ponto-chave (W3C) | [S267][S475] | 1 | 3-0 | alta |
+| alt.pratica.nao-repetir-post | Alt: não repetir o texto do post (X Help); 5% dos alts do Bluesky o copiam | [S266][S277][S271] | 3 | 3-0 | alta |
+| alt.pratica.sem-imagem-de | Alt: dispense 'imagem de…/foto de…', mas diga se é captura de tela | [S266][S476] | 2 | 3-0 | alta |
+| alt.threads.limit | Threads: alt_text de até 1.000 caracteres para imagem e vídeo (API) | [S402] | 1 | 3-0 | alta |
+| alt.threads.transcricao | Threads: transcrever texto de capturas é diretriz geral, não regra do Threads | [S270][S266] | 2 | 3-0 | moderada |
+| alt.x.limit | X: alt text de até 1.000 caracteres por imagem; vídeo não aceita descrição | [S262] | 1 | 3-0 | alta |
+| alt.x.limite-ajuda | X: Central de Ajuda confirma alt text de até 1.000 caracteres por imagem | [S266] | 1 | 3-0 | alta |
+| alt.x.sucinto | X: alt sucinto — leitores de tela antigos paravam em 200–250 caracteres | [S266] | 1 | 3-0 | alta |
+| bp.postmortem.blameless-definition | Postmortem blameless: foco em causas contribuintes, não em indivíduos | [S127][S129][S130] | 3 | 2-0 (1 parcial) | alta |
+| bp.postmortem.blameless-what-how-nonspecific-respondent | Tom: perguntar ‘o quê/como’, não ‘quem/por quê’; ‘respondente inespecífico’ | [S129][S130] | 2 | 1-0 (2 parcial) | moderada |
+| bp.postmortem.cloudflare.mechanism-and-no-attack | Cloudflare: limite de tamanho estourado; o post descarta ciberataque | [S125] | 1 | 3-0 | alta |
+| bp.postmortem.cloudflare.published-same-day | Post-mortem da Cloudflare saiu no mesmo dia do incidente (confirmado por data) | [S126][S125][S128] | 2 | 2-0 (1 parcial) | moderada |
+| bp.postmortem.cloudflare.tone-apology-systems | Tom do post da Cloudflare: desculpa direta e foco em sistemas e processos | [S125] | 1 | 3-0 | moderada |
+| bp.postmortem.cloudflare.trigger-no-euphemism | Post-mortem da Cloudflare (18/11/2025): causa dita sem eufemismo | [S125][S128] | 1 | 3-0 | alta |
+| bp.postmortem.code-orange-dated-safeguards | Code Orange: Fail Small (19/12/2025): salvaguardas com prazo ‘By the end of Q1’ | [S438] | 1 | 3-0 | alta |
+| bp.postmortem.duration-two-definitions | Queda da Cloudflare: 2 h 10 min ou ~5 h 46 min, conforme a definição | [S125][S438] | 1 | 2-0 (1 parcial) | alta |
+| bp.postmortem.fix-operational-no-diff | Cloudflare: correção foi operacional; sem ‘diff’ de código nos trechos lidos | [S125] | 1 | 3-0 | moderada |
+| bp.postmortem.measurement-5xx-baseline | Cloudflare mede erros 5xx e horários de recuperação, sem CPU nem custo | [S125] | 1 | 0-1 (2 parcial) | baixa |
+| bp.postmortem.proof-real-error-message | Prova técnica: mensagem de erro real e trecho de código (Cloudflare) | [S125] | 1 | 3-0 | alta |
+| bp.postmortem.safeguards-cloudflare-four | Salvaguardas sistêmicas: as 4 listadas no post da Cloudflare | [S125][S127][S477] | 3 | 3-0 | alta |
+| bp.postmortem.wrong-hypothesis-ddos-status-page | Hipótese errada declarada (DDoS) e o que quase enganou a equipe (status page) | [S125][S477] | 2 | 3-0 | alta |
+| bsky.alt.fits-x-1000 | Bluesky: alt text de ≤1.000 caracteres cabe no limite de 2.000 do app | [S92] | 1 | 3-0 | moderada |
+| bsky.alt.max-2000 | Bluesky: alt text de até 2.000 caracteres no app (MAX_ALT_TEXT = 2000) | [S92] | 1 | 3-0 | alta |
+| bsky.custom-feeds.descricao-palavra-chave | Bluesky: ler a descrição do feed antes de usar a hashtag/palavra-gatilho | [S160][S159][S403] | 3 | 0-0 (3 parcial) | moderada |
+| bsky.custom-feeds.motor-de-descoberta | Bluesky: Custom Feeds são algoritmos abertos (feeds por palavra-chave) | [S160][S159] | 2 | 2-0 (1 parcial) | alta |
+| bsky.feeds.custom-feed-rules | Bluesky: cada Custom Feed define a própria regra de inclusão; ler a descrição | [S159][S403] | 2 | 2-0 (1 parcial) | alta |
+| bsky.feeds.reach-model-unverified | Bluesky: só a descoberta por Custom Feeds é confirmada; reposts e Following, não | [S159][S403] | 2 | 3-0 | moderada |
+| bsky.hashtags.max-64 | Bluesky: hashtag (facet #tag) tem no máximo 64 graphemes | [S103] | 1 | 3-0 | alta |
+| bsky.img.gallery-embed | Bluesky: galeria (app.bsky.embed.gallery) tem limite suave de 10 e teto 20 | [S104][S105][S106][S94] | 3 | 0-0 (3 parcial) | moderada |
+| bsky.img.max-2000000 | Bluesky: imagem de até 2.000.000 bytes (2 MB decimais) desde 22/04/2026 | [S98][S97][S92][S93] | 3 | 3-0 | alta |
+| bsky.img.max-4-embed-images | Bluesky: embed padrão (app.bsky.embed.images) aceita no máximo 4 imagens | [S98][S93] | 2 | 3-0 | alta |
+| bsky.img.max-dimension-4000 | Bluesky: imagem de até 4000×4000 px (cliente e CDN, não o schema) | [S97][S92][S93] | 2 | 3-0 | alta |
+| bsky.img.size-api-reject-unconfirmed | Bluesky: rejeição pela API acima de 2.000.000 bytes não confirmada | [S98][S94][S478][S93][S479] | 3 | 0-0 (3 parcial) | moderada |
+| bsky.limit.text-300 | Bluesky: limite de 300 graphemes por post (maxLength 3000 no schema) | [S99][S93][S92][S404] | 2 | 3-0 | alta |
+| bsky.limits.volatility-2026 | Bluesky: limites mudaram várias vezes em 2026; rever a cada release | [S97][S105][S95][S96][S93][S404] | 2 | 0-0 (3 parcial) | moderada |
+| bsky.links.client-shortening | Bluesky: encurtar links é do cliente oficial, não do protocolo | [S100][S101][S94][S102][S103] | 2 | 3-0 | moderada |
+| bsky.thread.reply-ref | Bluesky: fios são posts encadeados por resposta (#replyRef) | [S99][S102] | 2 | 3-0 | alta |
+| bsky.video.limits | Bluesky: vídeo de até 300 MB (desde 04/06/2026) e 10 min (desde 25/08/2026) | [S96][S95][S107][S92] | 3 | 4-0 | alta |
+| cap.redaction.opaque-overlay | Esconder PII/segredos com retângulo sólido a 100% de opacidade, não com blur | [S375][S480][S383] | 3 | 3-0 | moderada |
+| cap.vhs.hide-show-fontsize | VHS: Hide/Show, Screenshot em PNG e FontSize 46 (exemplo de terminal 1200×600) | [S233] | 1 | 3-0 | alta |
+| cap.vhs.tape-outputs-install | VHS: .tape gera GIF, MP4, WebM e PNG; instala em macOS, Linux e Windows | [S233] | 1 | 3-0 | alta |
+| cap.video.mp4-webm-gif-readme | MP4/WebM e GIF só para README: VHS gera os três; redes não verificadas | [S233][S254] | 2 | 0-0 (3 parcial) | moderada |
+| ch.alura.podcast-network-q29c | Alura: rede de podcasts (Hipsters, Dev sem Fronteiras, IA Sob Controle...) | [S311] | 1 | 3-0 | moderada |
+| ch.awesome-lists.pr-template | awesome-lists: template de PR exige lista curada, nome awesome-xxx e topics | [S302] | 1 | 3-0 | moderada |
+| ch.awesome-lists.prs-disabled | sindresorhus/awesome: PRs temporariamente desativados (lido em 2026-12-03) | [S303] | 1 | 0-0 (4 parcial) | moderada |
+| ch.br.l041-adaptar-por-canal-sem-fixar-seis | Manual (L041): no BR não fixar 'seis' estruturas; acrescentar TabNews e r/brdev | [S291][S287][S294] | 2 | 1-0 (2 parcial) | moderada |
+| ch.changelog-news.submission-rules | Changelog News: aceita o próprio trabalho; recusa tutoriais e produto comercial | [S300][S405] | 1 | 3-0 | moderada |
+| ch.compare.self-promo-tolerance | Tolerância à autopromoção varia: Changelog News, Lobsters e Product Hunt | [S300][S280][S298] | 3 | 1-0 (2 parcial) | moderada |
+| ch.coverage.five-more-global-channels | L041: 'seis' é escolha de design; há ≥5 canais globais com formato próprio | [S280][S298][S299][S300][S301][S302] | 5 | 1-0 (1 parcial; 1 não verif.) | moderada |
+| ch.dev-to.ai-disclosure | dev.to: Código de Conduta manda seguir as AI Guidelines e divulgar o uso de IA | [S301] | 1 | 3-0 | moderada |
+| ch.l041.channel-culture-adaptation-q29c | L041: adaptar o texto à cultura de cada canal - confirmado por 3 regras oficiais | [S308][S307][S310] | 3 | 0-0 (3 parcial) | moderada |
+| ch.lobsters.invite-accountability | Lobsters: convite sem limite nem vetting oficial; convidante responde | [S280] | 1 | 3-0 | moderada |
+| ch.lobsters.new-user-limits | Lobsters: 70 dias sem tag 'show', sem reenviar links e sem domínios inéditos | [S280] | 1 | 3-0 | moderada |
+| ch.lobsters.ranking-user-activity | Lobsters: ranking só por atividade dos usuários; moderadores não sobem histórias | [S280] | 1 | 3-0 | moderada |
+| ch.lobsters.tracking-params | Lobsters: analytics de marketing é banido; parâmetros de rastreio são removidos | [S280] | 1 | 3-0 | moderada |
+| ch.nodejsdevbr.vagas-issues-q29c | NodeJSDevBR/vagas (GitHub): repositório exclusivo de vagas Node.js, por issue | [S313][S309] | 1 | 0-0 (3 parcial) | moderada |
+| ch.phpdevbr.vagas-issues-q29c | PHPDevBR/vagas (GitHub): vaga por issue com empresa; fecha em 14 dias | [S309] | 1 | 3-0 | moderada |
+| ch.product-hunt.account-prerequisites | Product Hunt: conta pessoal com e-mail verificado; empresa/marca não lança | [S296][S297][S299] | 1 | 1-0 (2 parcial) | moderada |
+| ch.product-hunt.pre-launch-engagement | Product Hunt: engajar a comunidade semanas antes, não só no dia do lançamento | [S296][S298] | 1 | 2-0 (1 parcial) | moderada |
+| ch.product-hunt.ranking-featuring | Product Hunt: fórmula do ranking secreta; destaque na homepage é editorial | [S296][S297][S481] | 1 | 1-0 (2 parcial) | moderada |
+| ch.product-hunt.schedule-1201-pt | Product Hunt: lançamento vai ao ar às 12:01 AM PT; agendável até 30 dias | [S297] | 1 | 4-0 | moderada |
+| ch.product-hunt.text-limits | Product Hunt: nome ≤40, tagline ≤60, descrição ≤500, 1º comentário ≤5.000 | [S299] | 1 | 3-0 | moderada |
+| ch.product-hunt.upvote-rules | Product Hunt: pedir upvote é proibido; upvote comprado = remoção e banimento | [S298][S296] | 1 | 0-0 (3 parcial) | moderada |
+| ch.r-brdev | r/brdev: pode compartilhar projeto pessoal, não divulgar produto (TAG Projetos) | [S293][S294] | 1 | 0-0 (1 parcial; 2 não verif.) | moderada |
+| ch.rustdevbr.vagas-issues-q29c | RustDevBr/vagas (GitHub): vaga por issue com empresa; fecha em 30 dias | [S307] | 1 | 3-0 | moderada |
+| ch.selfhosted.megathread | r/selfhosted: projetos com menos de 3 meses vão ao megathread semanal | [S286][S482] | 1 | 3-0 | alta |
+| ch.tabnews | TabNews: público dev BR; autopromoção só com valor técnico e 'Pitch' no título | [S291][S287] | 1 | 1-0 (2 parcial) | alta |
+| ch.tabnews.faq-commercial-ban | TabNews: foco exclusivamente comercial é proibido (FAQ e Termos de Uso) | [S291][S287] | 1 | 3-0 | alta |
+| ch.tabnews.own-project-and-pitch | TabNews: projeto próprio só com valor ao leitor; pitch exige 'Pitch' no título | [S291][S287][S406] | 1 | 3-0 | alta |
+| ch.tabnews.repost-and-vote-manipulation | TabNews: não repetir conteúdo; apagar e republicar ou manipular votos pode banir | [S291][S287] | 1 | 3-0 | alta |
+| ch.tabnews.tabcoins | TabNews: voto negativo custa 1 TabCoin e avaliar custa 2; apagar perde o ganho | [S291] | 1 | 3-0 | alta |
+| ch.tdc.call4papers-q29c | TDC: palestra via Call4Papers, por trilha, avaliada por comitê técnico | [S310][S483][S484] | 2 | 1-0 (2 parcial) | moderada |
+| cmp.aiact.art50-2-marcacao-provedores | AI Act art. 50(2): provedores marcam as saídas sintéticas (legível por máquina) | [S398][S390] | 2 | 3-0 | moderada |
+| cmp.aiact.art50-4-deepfake-divulgacao | AI Act art. 50(4): deepfake exige divulgação clara, no máximo na 1ª exposição | [S398][S389] | 2 | 3-0 | alta |
+| cmp.aiact.art50-4-texto-interesse-publico | AI Act: texto de IA só pede rótulo se informa o público sobre interesse público | [S389][S390] | 1 | 3-0 | alta |
+| cmp.aiact.art50-aplicacao-carencia | AI Act art. 50: em vigor desde 02/08/2026; carência só do 50(2), até 02/12/2026 | [S389][S390][S399] | 2 | 3-0 | alta |
+| cmp.aiact.codigo-pratica-voluntario | Código de Prática de rotulagem de IA (UE): voluntário; data final não verificada | [S391][S399][S390] | 2 | 0-0 (3 parcial) | moderada |
+| cmp.aiact.deepfake-definicao-excecao-artistica | AI Act: definição de deepfake e regra leve para obras artísticas ou satíricas | [S398][S389] | 2 | 3-0 | moderada |
+| cmp.aiact.escopo-sem-retroatividade-open-source | AI Act art. 50: sem rotulagem retroativa; open source não é isento | [S389][S399] | 2 | 2-0 (1 parcial) | moderada |
+| cmp.aiact.omnibus-cronograma | AI Omnibus em vigor desde 27/07/2026: alto risco em 02/12/2027 e 02/08/2028 | [S391][S399][S389] | 2 | 1-0 (2 parcial) | alta |
+| cmp.anpd.banner-consentimento | ANPD: banner de cookies precisa de recusa real e sem pré-seleção | [S485] | 1 | 3-0 | alta |
+| cmp.anpd.cookies-base-legal | ANPD: uso de cookies exige hipótese legal identificada (art. 7º/11) | [S485] | 1 | 3-0 | alta |
+| cmp.autoral.foto-autorizacao | Lei 9.610/98: foto é obra protegida; uso exige autorização do autor | [S486] | 1 | 3-0 | alta |
+| cmp.c2pa.linkedin-icon | LinkedIn: o ícone CR marca conteúdo assinado com C2PA, não só imagens de IA | [S17][S407] | 2 | 3-0 | alta |
+| cmp.cdc.art29-b2b | CDC art. 29: pessoa jurídica exposta à publicidade também é consumidora | [S388] | 1 | 3-0 | moderada |
+| cmp.cdc.art30-oferta-vincula | CDC art. 30: publicidade suficientemente precisa vincula o fornecedor | [S388] | 1 | 3-0 | alta |
+| cmp.cdc.art36-identificacao | CDC art. 36: a publicidade deve ser identificável fácil e imediatamente | [S388] | 1 | 3-0 | alta |
+| cmp.cdc.art36-pu-sustentacao | CDC art. 36, p.ú.: mantenha os dados que sustentam a mensagem publicitária | [S388] | 1 | 3-0 | alta |
+| cmp.cdc.art37-enganosa-abusiva | CDC art. 37: proibida a publicidade enganosa ou abusiva, inclusive por omissão | [S388] | 1 | 3-0 | alta |
+| cmp.cdc.art38-onus-da-prova | CDC art. 38: o ônus de provar a veracidade do anúncio é de quem o patrocina | [S388] | 1 | 3-0 | alta |
+| cmp.conar.art28-identificacao | CONAR art. 28: o anúncio deve ser claramente distinguido como tal | [S392] | 1 | 3-0 | alta |
+| cmp.conar.guia-2026-vigencia | Guia CONAR de influenciadores: em vigor desde 1º/06/2026 | [S395][S387][S394] | 2 | 3-0 | alta |
+| cmp.conar.guia-autopromocao-conexao-material | Guia CONAR: marca própria e vínculo de trabalho contam como 'conexão material' | [S387] | 1 | 3-0 | moderada |
+| cmp.conar.guia-como-identificar | Guia CONAR: rotule com #publicidade/#publi ou 'parceria paga' da plataforma | [S387] | 1 | 3-0 | alta |
+| cmp.conar.guia-definicao-contrapartida | Guia CONAR: publicidade = promove marca + compromisso com contrapartida | [S387] | 1 | 3-0 | alta |
+| cmp.conar.guia-video-live | Guia CONAR: vídeo = rótulo no início ou no endosso; live = contínuo ou repetido | [S387] | 1 | 3-0 | alta |
+| cmp.conar.publi-proprio-projeto | CONAR: #publi vale para terceiro; perfil próprio é 1ª parte | [S387] | 1 | 1-0 (2 parcial) | alta |
+| cmp.conar.terceiros-ostensiva | CONAR: conteúdo de influenciador ou afiliado deve ser ostensivo e distinguível | [S392] | 1 | 2-0 (1 parcial) | alta |
+| cmp.ftc.endorsement-guides-16cfr255 | FTC 16 CFR 255: conexão material exige divulgação clara e visível | [S487][S488] | 2 | 3-0 | alta |
+| cmp.gdpr.art6-base-legal | GDPR art. 6: tratamento só é lícito com uma das seis bases legais | [S489] | 1 | 3-0 | alta |
+| cmp.gdpr.art7-consentimento | GDPR art. 7: consentimento comprovável e revogável como foi dado | [S489] | 1 | 3-0 | alta |
+| cmp.imagem.cc-art20 | Código Civil art. 20: uso comercial da imagem de alguém exige autorização | [S393] | 1 | 3-0 | alta |
+| cmp.imagem.cf88-art5-x | CF/88 art. 5º, X: a imagem das pessoas é inviolável; cabe indenização | [S378] | 1 | 3-0 | alta |
+| cmp.lgpd.art10-3-ripd-interesse-legitimo | LGPD art. 10 §3º: ANPD pode pedir relatório de impacto no legítimo interesse | [S374] | 1 | 2-0 (1 parcial) | moderada |
+| cmp.lgpd.art11-dados-sensiveis | LGPD art. 11: dado sensível exige consentimento específico e destacado | [S374] | 1 | 3-0 | alta |
+| cmp.lgpd.art18-direitos-titular | LGPD art. 18: o titular pode pedir confirmação, acesso e eliminação dos dados | [S374] | 1 | 3-0 | alta |
+| cmp.lgpd.art7-base-legal | LGPD art. 7º: coletar e-mail ou lead exige uma hipótese legal do rol do artigo | [S374] | 1 | 3-0 | alta |
+| cmp.lgpd.art7-ix-legitimo-interesse | LGPD art. 7º, IX: legítimo interesse exige necessidade e transparência | [S374] | 1 | 3-0 | alta |
+| cmp.lgpd.art8-4-finalidade-determinada | LGPD art. 8º §4º: consentimento para finalidade determinada; genérico é nulo | [S374] | 1 | 3-0 | alta |
+| cmp.lgpd.art8-5-revogacao | LGPD art. 8º §5º: consentimento revogável a qualquer momento, sem custo | [S374] | 1 | 3-0 | alta |
+| cmp.lgpd.art8-consentimento-forma-prova | LGPD art. 8º: consentimento comprovável; o ônus da prova é do controlador | [S374] | 1 | 3-0 | alta |
+| cmp.lgpd.art9-acesso-transparencia | LGPD art. 9º: informação clara e ostensiva sobre o tratamento | [S374] | 1 | 3-0 | alta |
+| cmp.linkedin.automacao-comentario-dm | LinkedIn: automação de comentário e DM viola o Contrato do Usuário | [S490][S491] | 1 | 2-0 (1 parcial) | alta |
+| cmp.linkedin.pcp-engajamento-artificial | LinkedIn: é proibido inflar engajamento e combinar curtidas ou compartilhamentos | [S396] | 1 | 3-0 | alta |
+| cmp.linkedin.pcp-midia-sintetica | LinkedIn (políticas da comunidade): mídia sintética exige divulgação clara | [S396] | 1 | 3-0 | alta |
+| cmp.linkedin.pcp-sorteios | LinkedIn: sorteios, concursos e giveaways na plataforma são proibidos | [S396] | 1 | 3-0 | alta |
+| cmp.linkedin.pcp-spam-promocional | LinkedIn: spam promocional (comercial indesejado ou repetitivo) é proibido | [S396] | 1 | 3-0 | alta |
+| cmp.linkedin.promoted-rotulo | LinkedIn Ads: rótulo 'Promoted' identifica conteúdo patrocinado | [S492] | 1 | 3-0 | alta |
+| cmp.linkedin.slop-button-30-07-2026 | LinkedIn lançou o botão 'Seems like AI slop' em 30/07/2026, não em agosto | [S408][S409][S172] | 3 | 4-0 | moderada |
+| cmp.linkedin.slop-classifiers-private-flag | LinkedIn: classificadores contra slop e sinal privado de conteúdo 'inautêntico' | [S408][S172] | 2 | 3-0 | moderada |
+| cmp.linkedin.slop-comments-20pct-in-testing | LinkedIn: >20% a menos de views em comentários 'slop' foi resultado de teste | [S464][S493] | 2 | 0-0 (3 parcial) | moderada |
+| cmp.pl2338.status-camara-2026-12 | PL 2338/2023 (marco legal da IA): continua projeto na Câmara, não é lei | [S400][S401] | 1 | 2-0 (1 parcial) | moderada |
+| cmp.provenance.generated-images | OpenAI (C2PA + SynthID) e Gemini (SynthID); o C2PA some em screenshot | [S494][S360][S364] | 3 | 2-0 (1 parcial) | moderada |
+| cmp.reddit.automacao-termos | Reddit: automação que interfere ou sobrecarrega é proibida | [S495] | 1 | 2-0 (1 parcial) | alta |
+| cmp.reddit.regra-2-participacao-autentica | Reddit Rules, regra 2: participação autêntica; sem spam nem manipulação | [S74] | 1 | 3-0 | alta |
+| cmp.x.automacao-termos | X: automação só pelas interfaces publicadas (API oficial) | [S496] | 1 | 3-0 | moderada |
+| cmp.x.rules-manipulacao-spam | X Rules: é proibido amplificar ou suprimir informação artificialmente | [S397] | 1 | 3-0 | alta |
+| cmp.x.rules-midia-sintetica | X Rules: mídia sintética enganosa e danosa é proibida; o X pode rotular | [S397] | 1 | 3-0 | alta |
+| exp.buffer.platform-medians-2025 | Buffer: mediana geral de engajamento em 2025 por rede | [S88][S114][S48] | 2 | 2-0 (1 parcial) | moderada |
+| exp.engagement.medians-linkedin-x-threads-2025 | Mediana de engajamento (Buffer, 2025): LinkedIn ~6,1%, X ~2,5%, Threads ~3,6% | [S88][S220] | 2 | 0-0 (3 parcial) | moderada |
+| exp.flypost-chart-reading | Gráfico Flypost: medianas de posts COM vs SEM a tática, não médias | [S22] | 1 | 0-0 (3 parcial) | moderada |
+| exp.flypost-not-controlled-experiment | Flypost não é experimento controlado: é comparação do criador consigo mesmo | [S22][S108] | 1 | 4-0 | moderada |
+| exp.flypost-study-design | Flypost: >116 mil posts de >2.400 criadores B2B, cada um comparado a si mesmo | [S22] | 1 | 3-0 | moderada |
+| exp.hashtags.estrutural-threads-bluesky-exagero | Hashtags: 'apenas Threads e Bluesky' é exagero | [S162][S163][S160][S159][S22][S167] | 5 | 0-0 (3 parcial) | moderada |
+| exp.hn.cloudflare-postmortem-1465-916 | HN: post-mortem da Cloudflare tinha 1.465 pontos e 916 comentários (03/12/2026) | [S126] | 1 | 3-0 | alta |
+| exp.hn.github-share-all-show-hn-27pct | Em 188.085 Show HN (2012–abr/2026), 27% ligam a um repositório GitHub | [S59] | 1 | 2-0 (1 parcial) | moderada |
+| exp.hn.show-hn-base-rate-median-2 | Mediana de um Show HN: 2 pontos; 61,6% nunca recebem comentário | [S59][S66][S69][S410] | 4 | 4-0 | moderada |
+| exp.hn.show-hn-threshold-rates | Chance de um Show HN passar de 10, 50 e 100 pontos: 9,5%, 2,9% e 1,6–2,2% | [S69][S66][S61] | 3 | 1-0 (2 parcial) | moderada |
+| exp.hn.show-hn-volume-dilution | Show HN quase triplicou desde 2019 (28 mil posts em 2025, ~78/dia) | [S59][S69] | 2 | 0-0 (3 parcial) | moderada |
+| exp.hn.stars-launch-effect-ai-tools | HN → estrelas no GitHub: média de 121 (24 h), 189 (48 h) e 289 (7 d) | [S60] | 1 | 3-0 | moderada |
+| exp.hn.stars-order-of-magnitude | Expectativa de um post de HN: dezenas a poucas centenas de estrelas | [S60][S122][S497] | 3 | 0-0 (3 parcial) | moderada |
+| fmt.authoredup-3m-format-multipliers | AuthoredUp (3 mi de posts): multiplicadores de alcance e engajamento por formato | [S109] | 1 | 2-0 (1 parcial) | moderada |
+| fmt.blader.policy-weak-alone | blader/humanizer: padrões 'weak alone' só agem com outros indícios no trecho | [S206] | 1 | 1-0 (2 parcial) | moderada |
+| fmt.buffer.dominant-format-flips | O formato campeão inverte entre LinkedIn, Threads e X (Buffer) | [S88][S48] | 1 | 3-0 | moderada |
+| fmt.buffer.link-not-always-last | Link externo não é sempre o último: no LinkedIn o texto puro fica abaixo | [S88] | 1 | 0-0 (3 parcial) | moderada |
+| fmt.buffer.linkedin-ranking | Buffer, LinkedIn: carrossel/PDF 21,77% lidera; texto puro é o último | [S88] | 1 | 3-0 | moderada |
+| fmt.buffer.sample-52m | Buffer: 52+ milhões de posts de 200 mil+ contas, jan/2024–dez/2025 | [S222][S88] | 1 | 0-0 (3 parcial) | alta |
+| fmt.buffer.threads-ranking | Buffer, Threads: vídeo 5,55% lidera; link é o último (2,34%) | [S88] | 1 | 3-0 | moderada |
+| fmt.buffer.x-ranking | Buffer, X: texto 3,56% e imagem 3,40% em quase empate; link por último | [S48][S88] | 1 | 1-0 (2 parcial) | moderada |
+| fmt.buffer.year-label | Medianas por formato da Buffer são dados de 2025, publicados em mar/2026 | [S222][S88] | 1 | 1-0 (2 parcial) | alta |
+| fmt.chatbot-residue.great-question | Resíduo de chatbot ('Great question! ... I hope this helps!'): remover | [S206] | 1 | 3-0 | moderada |
+| fmt.curly-quotes.weak-alone | Aspas curvas: marcador fraco (weak alone); preferir aspas retas | [S206][S188] | 2 | 3-0 | moderada |
+| fmt.dash.alternatives-blader-8 | Travessão como conector universal: trocar por ponto, vírgula ou parênteses | [S206][S188] | 2 | 3-0 | moderada |
+| fmt.emdash.human-baseline-3-23 | Base humana do preprint: 3,23 travessões/1.000 palavras (faixa 0,33–17,12) | [S207][S171] | 2 | 3-0 | moderada |
+| fmt.emdash.preprint-exists | Preprint dos travessões existe: arXiv:2603.27006 (mar/2026), 12 LLMs | [S207][S213][S171][S214] | 3 | 3-0 | moderada |
+| fmt.emdash.prompt-ban-not-enough | Proibir travessão no prompt não garante a remoção: GPT-4.1 cai só 14% | [S207][S213] | 1 | 3-0 | moderada |
+| fmt.emdash.rates-by-model | Travessões/1.000 palavras: GPT-4.1 10,62; GPT-5.4 1,43; Llama 0,00 (preprint) | [S207][S213] | 1 | 3-0 | moderada |
+| fmt.emoji.bullets-decorative-headings | Emoji e títulos decorativos ('🚀 Launch Phase:') são marcadores de chatbot | [S206][S188] | 2 | 3-0 | moderada |
+| fmt.flypost-image-and-carousel | Imagem +35% e carrossel +11% de reações (Flypost) | [S22][S109] | 2 | 2-0 (1 parcial) | moderada |
+| fmt.linkedin-native-bold-button-test | Botão B nativo: só teste restrito (29/out e 25/nov/2026), sem anúncio nem data | [S154][S155] | 2 | 3-0 | moderada |
+| fmt.linkedin.carousel-lead-unstable | LinkedIn: documento e multi-imagem empatam; a liderança do PDF não é estável | [S220][S88][S22][S498] | 4 | 0-0 (3 parcial) | moderada |
+| fmt.linkedin.flypost-carousel-video | Flypost: carrossel +11% (224 criadores) e vídeo +15% (618): 'vale testar' | [S22] | 1 | 3-0 | moderada |
+| fmt.linkedin.flypost-image-35 | Flypost: imagem rende +35% de reações vs texto do mesmo criador (73% de 1.047) | [S22] | 1 | 3-0 | moderada |
+| fmt.linkedin.flypost-intra-creator | Flypost é comparação intra-criador observacional, não experimento controlado | [S22] | 1 | 3-0 | moderada |
+| fmt.poll-flypost-minus58-n47 | Enquete: −58% de reações na Flypost, mas só 47 criadores ('indício forte') | [S22][S109] | 2 | 2-0 (1 parcial) | moderada |
+| fmt.socialinsider.linkedin-2025 | Socialinsider LinkedIn 2025: documento 7,00%, multi-imagem 6,45%, imagem 5,30% | [S220][S221][S498] | 2 | 3-0 | moderada |
+| fmt.socialinsider.linkedin-q2-2026 | Socialinsider, 2º tri/2026: multi-imagem 6,90% passa documentos (6,60%) | [S220][S498] | 2 | 0-0 (3 parcial) | moderada |
+| fmt.triads.forced-triads | Regra de três forçada: usar o número de itens que o sentido pede | [S206][S188] | 2 | 3-0 | moderada |
+| fmt.unicode-bold-math-alphanumeric | Negrito 'Unicode' = símbolos matemáticos (U+1D400–U+1D7FF), não formatação | [S152] | 1 | 3-0 | alta |
+| fmt.x.free-accounts-links-near-zero | X: links de contas gratuitas ~0% desde mar/2025; Premium pesa mais que formato | [S48][S88] | 1 | 3-0 | moderada |
+| fmt.x.ordinal-image-not-media | X (Ordinal): o 0,79% é só de imagem; vídeo converte pior (0,54%) | [S114] | 1 | 3-0 | moderada |
+| fmt.x.ordinal-text-reach | X (Ordinal): texto alcança quase o dobro (35.975 vs 18.334 impressões) | [S114][S88] | 2 | 3-0 | moderada |
+| fmt.x.postel-69-photo-video | Postel: 69% dos 61 posts virais de fundadores no X tinham foto ou vídeo | [S113] | 1 | 3-0 | moderada |
+| fmt.x.text-vs-image-tradeoff | No X, 'texto curto e afiado vence' só em parte: depende da métrica | [S114][S48][S113] | 3 | 2-0 (1 parcial) | moderada |
+| frame.2024-formulas | Fórmulas até 2024 que perderam tração: o que cada uma tem de evidência | [S22] | 1 | 1-0 (2 parcial) | moderada |
+| hn.ai-comments-banned | Hacker News: diretriz proíbe comentários gerados ou editados por IA | [S466] | 1 | 3-0 | moderada |
+| hn.ai.generated-text | HN proíbe texto gerado ou editado por IA em posts e comentários | [S466] | 1 | 3-0 | alta |
+| hn.format.formatdoc | HN: parágrafos por linha em branco, *itálico* e código com 2+ espaços | [S58][S56] | 1 | 3-0 | alta |
+| hn.format.urls-in-submission-text | HN: URLs viram link, exceto no campo de texto da submissão | [S58] | 1 | 3-0 | alta |
+| hn.l077-show-ask-prefix-partial-q31b | L077: Show HN só vale para o que o público pode testar; Ask HN = perguntas | [S56][S57] | 1 | 3-0 | moderada |
+| hn.l077-show-hn-confirmed-ask-hn-unverified-q31c | L077: confirmado só o prefixo 'Show HN'; 'Ask HN' e '0 hashtags' não verificados | [S56] | 1 | 3-0 | moderada |
+| hn.promotion.rule | HN: não usar principalmente para promoção; não pedir votos | [S466] | 1 | 3-0 | alta |
+| hn.ranking.karma-no-effect | Karma alto do autor não faz o post rankear mais alto | [S57] | 1 | 3-0 | alta |
+| hn.ranking.legacy-formula | Fórmula legada do HN (news.arc): (pontos−1)^0,8 ÷ (idade_h+2)^1,8 | [S62][S57] | 2 | 3-0 | moderada |
+| hn.ranking.no-technical-quality-factor | A FAQ do HN não cita 'qualidade da discussão técnica' como fator de rank | [S57][S62] | 2 | 3-0 | moderada |
+| hn.ranking.other-factors | FAQ do HN: fatores de rank além de pontos e tempo | [S57] | 1 | 3-0 | alta |
+| hn.ranking.points-over-time-power | Ranking do HN: pontos divididos por uma potência do tempo desde a submissão | [S57][S62] | 2 | 3-0 | alta |
+| hn.ranking.power-law-not-exponential | O decaimento do HN é de lei de potência, não 'exponencial forte' | [S57][S62] | 2 | 3-0 | alta |
+| hn.show-hn.nao-trivial-sem-pedir-votos | Show HN: projeto não trivial; não peça votos nem comentários a amigos | [S56] | 1 | 3-0 | alta |
+| hn.show-hn.official-rules-q31c | Show HN (oficial): só o que se pode testar; sem landing pages; sem pedir votos | [S56] | 1 | 3-0 | alta |
+| hn.show-hn.prefixo-e-escopo | HN: título começa com 'Show HN' e só vale para algo que se possa experimentar | [S56] | 1 | 3-0 | alta |
+| hn.show-hn.rules-detail-q31b | Show HN: fácil de testar, projeto não trivial, autor presente, sem pedir votos | [S56] | 1 | 3-0 | alta |
+| hn.show.definition | Show HN: é para algo que você fez e que os outros podem experimentar | [S56] | 1 | 3-0 | alta |
+| hn.show.excalidraw.no-show-hn-found | Show HN do Excalidraw não localizado (item extinto; substituído por hn.show.excalidraw.show-hn-exists) | [S467][S120][S121] | 1 | 0-3 | — |
+| hn.show.excalidraw.show-hn-exists | Excalidraw: existe um Show HN do criador (item 22146973, 30 pontos) | [S467][S120][S121] | 1 | 3-0 | alta |
+| hn.show.excalidraw.upvote-ask-example | Exemplo do que evitar: pedir upvotes na submissão (thread do Excalidraw) | [S120] | 1 | 3-0 | moderada |
+| hn.show.no-friend-upvotes | Show HN: não peça a amigos que votem ou comentem | [S56] | 1 | 3-0 | alta |
+| hn.show.non-trivial | Show HN: projeto não-trivial; 'one-offs' gerados às pressas não valem | [S56] | 1 | 3-0 | alta |
+| hn.show.off-topic | Show HN: blog, newsletter, lista, página de cadastro e landing page não valem | [S56] | 1 | 3-0 | alta |
+| hn.show.own-work-present | Show HN: o projeto tem de ser seu e você precisa estar por perto para discutir | [S56] | 1 | 3-0 | alta |
+| hn.show.plausible.first-comment-and-license | Plausible: 1º comentário com saudação, status e tração; licença vira pergunta | [S119] | 1 | 3-0 | alta |
+| hn.show.plausible.real-title | Plausible: Show HN real é ‘Self-Hosted Google Analytics alternative’ | [S119] | 1 | 3-0 | alta |
+| hn.show.shownew-threshold | Show HN: aparece em shownew; só vai a /show após um pequeno limiar de pontos | [S56][S57] | 1 | 3-0 | alta |
+| hn.show.supabase.beta-opening-comment | Supabase Beta (03/12/2020): comentário de abertura começa com uma frase seca | [S499] | 1 | 3-0 | alta |
+| hn.show.supabase.founder-replies | Supabase no HN: dor vivida, decisão técnica, limitação e preço nas respostas | [S118] | 1 | 3-0 | alta |
+| hn.show.supabase.real-title | Supabase no HN: título real, sem prefixo Show HN (27/05/2020) | [S118] | 1 | 4-0 | alta |
+| hn.show.title-pattern-observed | Títulos reais do HN: ‘Nome – o que é’ ancorado numa categoria conhecida | [S119][S118][S120][S121] | 1 | 3-0 | moderada |
+| hn.show.title-prefix | Show HN: o título começa com 'Show HN' ('Ask HN' existe na FAQ) | [S56][S57] | 1 | 3-0 | alta |
+| hn.show.try-it-no-signup | Show HN: demo sem signup é recomendação ('ideally'); GitHub não é exigido | [S56] | 1 | 3-0 | alta |
+| hn.show.updates | Show HN: atualização pequena não conta; grande reformulação provavelmente sim | [S56] | 1 | 3-0 | alta |
+| hn.thread.closes-two-weeks | Threads do HN fecham a novos comentários após duas semanas | [S57] | 1 | 3-0 | alta |
+| hn.title.no-hype | HN: título sem MAIÚSCULAS, exclamação ou elogio ao conteúdo | [S466] | 1 | 3-0 | alta |
+| hn.title.site-and-media | HN: tirar o nome do site do título; avisar [video]/[pdf] | [S466] | 1 | 3-0 | alta |
+| hook.flypost-first-person-19pct | Eu/meu/nós na 1ª linha: +19% de reações (1.734 criadores; 69%) | [S22] | 1 | 3-0 | moderada |
+| hook.flypost-number-first-line-8pct | Número na 1ª linha: ≈+8% de reações; como 1ª palavra, nada confiável | [S22] | 1 | 3-0 | moderada |
+| hook.flypost-opening-question-and-you | Abrir com pergunta (−17%) e escrever para o leitor ('você', −10%) pioram reações | [S22] | 1 | 3-0 | moderada |
+| hook.flypost-unpopular-opinion-no-effect | 'Opinião impopular...' (−2%) é 'sem diferença', não perda de tração | [S22] | 1 | 3-0 | moderada |
+| hook.postel.convergencia-sem-controle | Postel: composição dos virais, sem controle; não prova causa nem convergência | [S113] | 1 | 3-0 | moderada |
+| hook.postel.coorte-ia-nov2026 | Postel, coorte de IA (26 out–22 nov/2026): 31% número, 66% mídia, mediana 277 | [S117] | 1 | 0-2 (1 parcial) | muito-baixa |
+| hook.postel.nov2026-aberturas | Postel (2–29 nov/2026): como abriram os 61 posts virais de fundadores | [S113] | 1 | 3-0 | moderada |
+| hook.postel.numero-definicao | Postel: 'abre com número' = número na linha de abertura, não só na 1ª palavra | [S113] | 1 | 3-0 | moderada |
+| hook.postel.pergunta-3pct | Postel: só 3% dos virais de fundadores abrem com pergunta (2 posts) | [S113] | 1 | 3-0 | moderada |
+| img.check.diagram-labels-facts | OpenAI: em diagramas, conferir rótulos e relações factuais, não só a aparência | [S361] | 1 | 3-0 | alta |
+| img.gemini.sizes-table | Gemini: aspect_ratio e image_size; 4:5 = 928×1152 (1K) e 1856×2304 (2K) | [S360] | 1 | 3-0 | alta |
+| img.openai.quality-cost | OpenAI: quality domina custo e latência (US$ 0,006 a 0,211 em 1024×1024) | [S367][S365] | 2 | 2-0 (2 parcial) | alta |
+| img.openai.sizes-and-limits | OpenAI: 1024×1024, 1536×1024 e 1024×1536; WxH livre nas variantes 2.5/2.6 | [S365] | 1 | 4-0 | alta |
+| img.openrouter.aspect-resolution | OpenRouter /api/v1/images: aspect_ratio (com 4:5 e 'auto') e resolution 512–4K | [S362] | 1 | 0-0 (3 parcial) | alta |
+| img.openrouter.billing-units-usage-cost-q32a | OpenRouter: cobrança por imagem, megapixel ou token; compare lendo usage.cost | [S368][S367][S369][S370][S371] | 1 | 1-0 (2 parcial) | moderada |
+| img.openrouter.cost-spread-20-models-q32a | OpenRouter: a mesma imagem custou de US$ 0,006 a US$ 0,134 em 20 modelos (22x) | [S368] | 1 | 3-0 | moderada |
+| img.openrouter.endpoints-discovery | OpenRouter: POST /api/v1/images gera; GET /api/v1/images/models lista modelos | [S364][S362] | 1 | 3-0 | alta |
+| img.openrouter.flux2-family-cost-q32a | OpenRouter FLUX.2: US$ 0,014 (klein-4b), 0,030 (pro), 0,050 (flex), 0,070 (max) | [S367][S460] | 1 | 3-0 | moderada |
+| img.openrouter.gemini-image-costs-q32a | OpenRouter Gemini Image: 3.1 Flash US$ 0,0672 e 3 Pro US$ 0,1344 (o mais caro) | [S367] | 1 | 3-0 | moderada |
+| img.openrouter.gpt-image-2-cost-q32a | OpenRouter gpt-image-2: US$ 0,0060 por 1024x1024 PNG (por token), o mais barato | [S367][S368] | 1 | 3-0 | moderada |
+| img.openrouter.output-params | OpenRouter: formatos png/jpeg/webp/svg/gif, fundo transparente e URL de 24 h | [S362] | 1 | 3-0 | alta |
+| img.openrouter.prices | OpenRouter: preços de gpt-image-2, Seedream 4.5 e Riverflow V2 Pro (set/2026) | [S367][S364][S459] | 1 | 0-0 (3 parcial) | moderada |
+| img.openrouter.recraft-v4-1-cost-q32a | OpenRouter Recraft v4.1: US$ 0,035 (WebP 1024x1024); vetor US$ 0,080 | [S367] | 1 | 3-0 | moderada |
+| img.openrouter.seed-n-support | OpenRouter: sem seed em Gemini, OpenAI, Grok, Riverflow, Recraft e MAI | [S367] | 1 | 3-0 | moderada |
+| img.openrouter.seedream-5-cost-q32a | OpenRouter Seedream 5.0: Lite US$ 0,035 e Pro US$ 0,090, ambos 2048x2048 JPEG | [S367][S369] | 1 | 3-0 | moderada |
+| img.openrouter.top-models-slugs | OpenRouter (08/09/2026): modelos de imagem em destaque e slugs confirmados | [S364][S362][S459][S367] | 1 | 0-0 (3 parcial) | moderada |
+| img.prompt.flux2-text-hex-json | FLUX.2 (BFL): texto com aspas e posição, cores por hex, JSON para produção | [S363] | 1 | 3-0 | alta |
+| img.prompt.gemini-template | Gemini: template 'Create a [image type]… with the text …' e 'text-first hack' | [S360][S366] | 2 | 0-0 (3 parcial) | alta |
+| img.prompt.negative-space-background | Gemini: template minimalista com espaço negativo para fundos com texto por cima | [S360] | 1 | 3-0 | alta |
+| img.prompt.negatives-diverge | Negativas por modelo: Gemini/FLUX.2 só positivo; OpenAI declara exclusões | [S366][S363][S361] | 3 | 2-0 (1 parcial) | moderada |
+| img.prompt.openai-exact-text | OpenAI: texto exato entre aspas, 'sem texto extra' e conferir a ortografia | [S361] | 1 | 3-0 | alta |
+| lex.en.adjetivos-com-fonte | EN adjetivos: robust, crucial, pivotal, vibrant, intricate, meticulous, seamless | [S188][S195][S148] | 3 | 1-0 (2 parcial) | moderada |
+| lex.en.era-gpt | Vocabulário de IA por era de modelo (Wikipédia EN, 2026) | [S188][S189] | 2 | 3-0 | moderada |
+| lex.en.foster-underscore-showcase | EN 'foster', 'underscore', 'showcase': confirmados como sinais da era recente | [S188][S189] | 2 | 3-0 | moderada |
+| lex.en.substantivos-com-fonte | EN substantivos: landscape, tapestry, realm, testament, interplay (era GPT-4) | [S188][S195][S193] | 3 | 3-0 | moderada |
+| lex.pt.ademais-outrossim-formal-br | 'Ademais' e 'outrossim' têm uso formal atestado no Brasil (não só PT-PT) | [S500][S501][S502] | 3 | 0-0 (3 parcial) | moderada |
+| lex.pt.telemovel-celular-pt-pt | 'Telemóvel' é PT-PT; 'celular' é a forma brasileira | [S194][S502] | 2 | 3-0 | alta |
+| li.360brew.implantado-mar2026-refutada-q01a | Refutada: 360Brew 'implantado em mar/2026' no lugar de ~30 classificadores | [S8][S4][S14][S2][S6] | 3 | 3-0 | moderada |
+| li.360brew.inferencia-texto-sem-hashtags | 360Brew (arXiv, jan/2025): 'lê o texto sem depender de #' é inferência | [S4][S412] | 2 | 3-0 | moderada |
+| li.360brew.paper-150b-retirado-q01a | 360Brew: 150B parâmetros confirmados no paper (retirado do arXiv) | [S4] | 1 | 4-0 | alta |
+| li.360brew.status-2026-q01a | Feed de 12/03/2026 não é o 360Brew; o 360Brew foi teste interno encerrado | [S14][S15][S2][S8][S6][S4] | 3 | 3-0 | moderada |
+| li.c2pa.ajuda-oficial-q01a | Ajuda do LinkedIn: ícone C2PA em mídia assinada; nem toda IA é rotulada | [S17] | 1 | 3-0 | alta |
+| li.compliance.pods-automacao-12mar2026-q01a | LinkedIn contra pods e automação de comentários (anúncio de 12/03/2026) | [S15] | 1 | 3-0 | alta |
+| li.cta.comment-keyword-minus24 | 'Comente PALAVRA' virou de +13% para −24% desde jul/2026 | [S22][S110][S111][S503] | 2 | 3-0 | moderada |
+| li.cta.flypost-end-question-minus7 | Terminar com pergunta: −7% de reações; MagicPost vê efeito neutro | [S22][S111][S503] | 2 | 3-0 | moderada |
+| li.exp.vdb-2026-sample | Algorithm Insights 2026: 1,3 mi de posts de 50.000 criadores | [S411][S23][S412] | 3 | 3-0 | moderada |
+| li.feed.explicador-oficial-mai2026-q01a | Explicador oficial do Feed (Jurka, ~mai/2026): engajamento de longo prazo | [S18] | 1 | 3-0 | moderada |
+| li.feed.mecanismo-oficial-12mar2026-q01a | Feed 12/03/2026: recuperação por LLM + ranqueador que lê >1.000 interações | [S14] | 1 | 3-0 | alta |
+| li.feed.profile-relevance-limiar-viral-q01a | Profile Relevance: recomenda só após 1 ação viral de membro não conectado | [S16] | 1 | 3-0 | moderada |
+| li.hashtags.3-5-menos8-nao-menos7 | 3–5 hashtags = −8% (0,92×), não −7%: o −7% é de 'End with a question' | [S22] | 1 | 0-0 (4 parcial) | moderada |
+| li.hashtags.flypost-count-effect | Hashtags: 1–2 sem efeito; 3–5 = −8%; 6+ = −6% de reações | [S22] | 1 | 4-0 | moderada |
+| li.hashtags.flypost-faixas-reacoes | Flypost (2026): 1–2 hashtags = 0%, 3–5 = −8%, 6+ = −6% das reações | [S22] | 1 | 3-0 | moderada |
+| li.hashtags.flypost-observacional-reacoes | Flypost não é estudo controlado: é comparação intra-criador, métrica = reações | [S22] | 1 | 3-0 | moderada |
+| li.hashtags.llm-le-texto-sem-hashtag-q01a | 'LLM lê o texto, hashtag dispensável': não há afirmação oficial do LinkedIn | [S14][S18] | 1 | 3-0 | moderada |
+| li.hashtags.obsoleta-bloco-generico | 'Hashtags obsoletas' só vale para 3+ no LinkedIn; bloco genérico custa 6–8% | [S22] | 1 | 0-0 (3 parcial) | moderada |
+| li.hashtags.regra-0-2 | LinkedIn: regra segura de 0 a 2 hashtags (3+ custam 6–8% das reações) | [S22][S164][S165][S412] | 4 | 1-0 (3 parcial) | moderada |
+| li.length.authoredup-27pct-best-band | '+27%' da AuthoredUp é a mediana da melhor faixa (≈+0,5 p.p.), não média | [S21][S23] | 1 | 2-0 (1 parcial) | moderada |
+| li.length.authoredup-372k-study | AuthoredUp: 372.126 posts de perfis pessoais (set/2025–fev/2026) | [S21][S23] | 1 | 2-0 (1 parcial) | moderada |
+| li.length.authoredup-avoid-short-and-max | AuthoredUp: <400 caracteres é o pior grupo; encostar em 3.000 não ajuda | [S21] | 1 | 1-0 (2 parcial) | moderada |
+| li.length.authoredup-bands-table | AuthoredUp: engajamento e impressões medianos por faixa de caracteres | [S21][S23] | 1 | 1-0 (2 parcial) | moderada |
+| li.length.flypost-intra-creator | Flypost, mesmo criador: ≈+13–14% (≥1.500 vs <500 car.), sem número mágico | [S22][S504][S505] | 2 | 0-0 (3 parcial) | moderada |
+| li.limit.post-3000 | Limite oficial: 3.000 caracteres por post (acima, só como artigo) | [S20] | 1 | 3-0 | alta |
+| li.links.flypost-13pct-observational | Flypost: ≈−13% de reações com link, em comparação intra-autor (não controlada) | [S22] | 1 | 3-0 | moderada |
+| li.links.flypost-link-minus13 | Post com link: −13% de reações (1.366 criadores; 40%) | [S22] | 1 | 3-0 | moderada |
+| li.links.roth-no-algorithm-link-rule | Daniel Roth (LinkedIn): algoritmo sem regra contra links (via Flypost/Groch) | [S22][S158][S413] | 3 | 2-0 (1 parcial) | moderada |
+| li.policy.ai-assist-ok-voice | LinkedIn aceita IA como apoio à escrita, desde que seja a sua voz | [S173][S441] | 2 | 3-0 | alta |
+| li.rank.360brew-30tasks-offline | 360Brew: 30+ tarefas em avaliação offline, não substituiu 30 classificadores | [S3][S4][S8][S6][S14] | 4 | 3-0 | moderada |
+| li.rank.360brew-base-mixtral | 360Brew é construído sobre Mixtral 8x22, não LLaMA 3 | [S3][S413] | 2 | 2-0 (1 parcial) | moderada |
+| li.rank.360brew-not-feed-fact | Não citar '360Brew' como o feed de mar/2026 | [S14][S6][S414][S8][S4] | 3 | 3-0 | moderada |
+| li.rank.360brew-paper-150b | Paper do 360Brew: 150B parâmetros, pesquisa pré-produção (jan/2025) | [S4][S3][S6] | 3 | 3-0 | moderada |
+| li.rank.feed-2026-03-llm-gr | Feed oficial de mar/2026: retrieval por LLM + Generative Recommender | [S14][S6] | 2 | 3-0 | moderada |
+| li.rank.jurka-360brew-discontinued | Jurka (14/04/2026): o 360Brew não é usado no ranking; o teste foi encerrado | [S2] | 1 | 3-0 | alta |
+| li.rank.no-official-weights | LinkedIn não publica pesos de sinais; multiplicadores são de terceiros | [S7][S5][S14] | 3 | 3-0 | moderada |
+| li.ranking.insumos-perfil-autor-q01a | Insumos do ranking: histórico do leitor sim; 'perfil do autor' não aparece | [S14][S18] | 1 | 0-1 (2 parcial) | baixa |
+| li.ranking.pesos-nao-publicados-q01a | Pesos dos sinais: LinkedIn não publica; 4–5× e 2× são de fornecedores | [S14][S18][S8] | 1 | 3-0 | moderada |
+| li.slop.button-1m-uses | Correção: >1 milhão de usos do botão em 2–3 semanas, não 'três' | [S172][S178][S179] | 3 | 3-0 | moderada |
+| li.slop.button-launch | Correção: botão 'Seems like AI slop' vem de 30/jul/2026, não só de agosto | [S179][S176][S506][S178][S172] | 4 | 2-0 (1 parcial) | moderada |
+| li.slop.button-mechanics | Como funciona o botão de AI slop: feedback que treina classificadores | [S172][S179][S178][S176] | 4 | 3-0 | moderada |
+| li.slop.definition | LinkedIn: definição oficial de AI slop (sem ponto de vista, não só estilo) | [S172] | 1 | 3-0 | alta |
+| li.slop.detector-94 | Correção: os 94% do LinkedIn são 'testes iniciais' (20/mai) e 'precisão' (8/out) | [S173][S180][S178][S441] | 3 | 2-0 (1 parcial) | moderada |
+| li.slop.opcao-denunciar-jun-jul2026-q19a | 'Seems like AI slop': rollout já em jun–jul/2026; 'agosto' não confirmado | [S176][S177] | 2 | 1-0 (2 parcial) | moderada |
+| li.slop.opcao-seems-like-ai-slop-q01a | 'Seems like AI slop': anunciada ~31/07/2026; 'primeira rede' é da imprensa | [S507][S508][S464][S509][S172] | 5 | 2-0 (1 parcial) | moderada |
+| li.slop.penalizacao-so-linkedin-q01a | Penalizar AI slop: confirmado só para o LinkedIn, e só em parte | [S15][S507] | 2 | 3-0 | moderada |
+| li.slop.policy-2026-05-20 | LinkedIn (20/mai/2026): conteúdo com cara de IA e sem perspectiva circula menos | [S173][S180][S441] | 3 | 1-0 (2 parcial) | alta |
+| li.slop.views-minus-40 | LinkedIn diz ter cortado em 40% as visualizações de conteúdo AI slop | [S172][S179][S510] | 3 | 3-0 | moderada |
+| li.style.flypost-concrete-detail-15pct | Detalhe concreto (número, empresa, ferramenta): +15% de reações | [S22] | 1 | 3-0 | moderada |
+| li.style.flypost-generic-advice-minus13 | Conselho genérico (sem história e sem detalhe): ≈−13% de reações | [S22][S112] | 2 | 2-0 (1 parcial) | moderada |
+| li.style.flypost-personal-story-33pct | Contar uma história pessoal: +33% de reações (1.549 criadores; 75%) | [S22][S112] | 2 | 3-0 | moderada |
+| links.utm-chatgpt-openai | ChatGPT acrescenta utm_source=chatgpt.com (ou openai) a links usados como fonte | [S188][S215][S511][S512][S513] | 5 | 2-0 (1 parcial) | moderada |
+| meas.github.referrers-14-days | GitHub: o endpoint de tráfego devolve os 10 maiores referrers de 14 dias | [S316] | 1 | 3-0 | moderada |
+| med.all.crop-recompress | Recorte e recompressão: o que as docs oficiais realmente dizem | [S258][S259][S93] | 3 | 0-0 (3 parcial) | moderada |
+| med.all.table-status | Tabela de mídia do manual: erros conhecidos; 'verificadas' é exagero | [S84][S265][S258] | 2 | 0-0 (3 parcial) | moderada |
+| med.bluesky.image | Bluesky: imagem até 2.000.000 bytes e 4000×4000 px (desde abr/2026) | [S93][S259] | 2 | 3-0 | alta |
+| med.bluesky.image.compat | Bluesky: limite de 2 MB parece inválido a software antigo; preferir ≤1 MB | [S93][S259][S415][S416] | 3 | 3-0 | moderada |
+| med.bluesky.image.count | Bluesky: até 4 imagens no embed padrão; galeria >4 anunciada (02/06/2026) | [S415][S514][S515] | 3 | 1-0 (2 parcial) | moderada |
+| med.bluesky.video | Bluesky: vídeo de até 10 min e 300 MB no cliente oficial | [S259] | 1 | 3-0 | alta |
+| med.buffer.denominator-ambiguous | Buffer: taxa de engajamento não é inequivocamente 'por seguidor' | [S88][S222][S223][S224][S516] | 2 | 0-0 (3 parcial) | alta |
+| med.buffer.platform-metrics | Buffer: a métrica muda por rede e o LinkedIn inclui cliques | [S88] | 1 | 3-0 | moderada |
+| med.gif.webdev-size-example | web.dev: GIF 3,7 MB vs MP4 551 KB vs WebM 341 KB (um exemplo) | [S236] | 1 | 3-0 | alta |
+| med.linkedin.article.cover | LinkedIn artigo: capa ideal 1920×1080 px (recorte 16:9) | [S260] | 1 | 4-0 | alta |
+| med.linkedin.doc.limits | LinkedIn: documento do post aceita PDF/PPT/DOC; até 100 MB e 300 páginas | [S237][S235] | 1 | 3-0 | alta |
+| med.linkedin.document | LinkedIn: documento/carrossel PDF — até 100 MB e 300 páginas | [S237][S247] | 1 | 3-0 | alta |
+| med.linkedin.image | LinkedIn: post multi-imagem aceita 2 a 20 imagens (API) | [S261] | 1 | 3-0 | moderada |
+| med.linkedin.image.count-help | LinkedIn: Help confirma até 20 fotos num post multi-foto; 5 MB não verificado | [S269] | 1 | 3-0 | alta |
+| med.linkedin.media-limits | LinkedIn Help: GIF até 500 quadros ou 36.152.320 pixels; imagem até 36 MP | [S235] | 1 | 3-0 | alta |
+| med.linkedin.video | LinkedIn: vídeo de post de membro — 15 min no desktop, 10 min no app | [S260] | 1 | 4-0 | alta |
+| med.linkedin.video.pages | LinkedIn Páginas: vídeo de até 10 min e 5 GB; sem AVI/QuickTime/MOV | [S447] | 1 | 3-0 | moderada |
+| med.ordinal.x-method | Ordinal (X): fórmula por impressão; só a definição gera 4,7× de espalhamento | [S114] | 1 | 3-0 | moderada |
+| med.postel.nov2026-midia-69pct | Postel: 69% dos virais de fundadores tinham foto ou vídeo (23% vídeo) | [S113][S117] | 1 | 3-0 | moderada |
+| med.reddit.gallery | Reddit: galeria de até 20 imagens/GIFs; legenda de até 180 caracteres | [S263][S417] | 2 | 3-0 | moderada |
+| med.reddit.premium.body | Reddit: corpo do post de 40.000 caracteres (80.000 no Premium) | [S264] | 1 | 3-0 | alta |
+| med.reddit.video | Reddit: vídeo de até 15 min (30 min no Premium) | [S264][S418] | 1 | 3-0 | alta |
+| med.threads.carousel | Threads: carrossel de 2 a 20 itens (não 10) | [S84] | 1 | 3-0 | alta |
+| med.threads.image | Threads: imagem JPEG/PNG, máx. 8 MB, razão até 10:1, largura mín. 320 px | [S84] | 1 | 3-0 | alta |
+| med.threads.video | Threads: vídeo MOV/MP4 de até 5 min (300 s) e 1 GB | [S84] | 1 | 3-0 | alta |
+| med.x.gif | X: GIF até 15 MB só na web (5 MB no mobile); 1 GIF por post | [S258][S44][S517] | 2 | 3-0 (1 parcial) | alta |
+| med.x.image | X: 1–4 fotos por post, até 5 MB (GIF/JPEG/PNG); 3:4–2:1 sem corte | [S258] | 1 | 4-0 | alta |
+| med.x.video | X: vídeo até 140 s e 512 MB sem assinatura; 16 GB e <4 h com assinatura | [S265] | 1 | 3-0 | alta |
+| media.linkedin.flypost-image-content-unknown | Flypost não sabe que imagem funciona: só registra se havia imagem | [S22] | 1 | 3-0 | alta |
+| paid.all.metadata-cpl-by-platform-q31c | B2B (Metadata, 2025): CPL de US$ 138 no Instagram a US$ 524 no Google Ads | [S359] | 1 | 3-0 | moderada |
+| paid.carbon.format-targeting-q31b | Carbon Ads: um anúncio nativo (imagem pequena + texto), segmentação por contexto | [S329] | 1 | 3-0 | moderada |
+| paid.carbon.pricing-quoted-q31b | Carbon Ads: CPM sob cotação, campanhas de ~1M+ impressões/mês; sem tabela | [S329] | 1 | 3-0 | moderada |
+| paid.dailydev.managed-plan-no-public-rate-q31b | daily.dev Ads: plano gerenciado Starter/Growth/Scale, 'quoted per company' | [S352][S329] | 2 | 3-0 | moderada |
+| paid.ethicalads.cpm-min-1000-q31b | EthicalAds: CPM publicado com compra mínima de US$ 1.000 (tabela Q4 2026) | [S330] | 1 | 3-0 | alta |
+| paid.ethicalads.discounts-terms-takeover-q31b | EthicalAds: descontos por volume, termos de campanha e takeover exclusivo | [S330] | 1 | 3-0 | alta |
+| paid.ethicalads.examples-q4-2026-q31b | EthicalAds: exemplos oficiais de US$ 5,25 e US$ 5,40 de CPM (Q4 2026) | [S330] | 1 | 2-0 (1 parcial) | moderada |
+| paid.google-search.metadata-b2b-2025-q31c | Google Ads busca, B2B (Metadata, 2025, n=56): CPC US$ 9,76, CPL US$ 524 | [S359][S458] | 2 | 2-0 (1 parcial) | moderada |
+| paid.google-search.wordstream-2026-all-industries-q31c | Google Ads busca 2026 (média geral): CTR 6,64%, CPC US$ 5,42, CPL US$ 66,69 | [S458][S518][S519][S520][S521] | 2 | 1-0 (2 parcial) | moderada |
+| paid.linkedin.cpc-no-single-number-q31c | LinkedIn B2B: CPC sem número único (US$ 4,19 a US$ 17,54, conforme a definição) | [S332][S331][S336][S339] | 4 | 1-0 (2 parcial) | moderada |
+| paid.linkedin.cpl-benchmarks-q31c | LinkedIn B2B: CPL de US$ 164 a US$ 376; ponderado (US$ 202) ≠ mediana (US$ 376) | [S332][S331][S336][S339] | 4 | 1-0 (2 parcial) | moderada |
+| paid.linkedin.ctr-benchmarks-q31c | LinkedIn B2B: CTR de 0,23% a 0,96% conforme o tipo de clique e o painel | [S331][S332][S339] | 3 | 0-0 (3 parcial) | moderada |
+| paid.linkedin.metadata-format-cpl-q31c | LinkedIn (Metadata): CPL de US$ 142 em document ads; conversation ads US$ 362 | [S331] | 1 | 3-0 | moderada |
+| paid.linkedin.metadata-method-conflict-q31c | Metadata: método (ponderado por gasto, CC BY 4.0) e conflito de interesse | [S331][S359] | 1 | 2-0 (1 parcial) | moderada |
+| paid.linkedin.min-audience | LinkedIn Ads: audiência mínima técnica de 300 membros | [S343] | 1 | 3-0 | alta |
+| paid.linkedin.min-budget | LinkedIn Ads: mínimo de US$ 10/dia; US$ 30/dia com Dynamic Group Budget | [S326][S341][S342][S522] | 2 | 1-0 (2 parcial) | alta |
+| paid.reddit.budget-recommendation-100-per-day | Reddit Ads: guia oficial recomenda ao menos US$ 100/dia; ~US$ 50/dia, tráfego | [S348] | 1 | 3-0 | alta |
+| paid.reddit.conversation-placement | Reddit Ads: posicionamento de conversa usa o criativo base; miniatura 400×300 px | [S327][S419][S523] | 1 | 0-0 (3 parcial) | alta |
+| paid.reddit.image-file-size-3mb-vs-20mb | Reddit Ads (imagem): 3 MB no Learning Hub x 20 MB na página Image Ads | [S327][S419] | 1 | 2-0 (1 parcial) | moderada |
+| paid.reddit.image-specs | Reddit Ads (imagem): proporções 1:1, 4:5, 4:3, 16:9 e resoluções recomendadas | [S327] | 1 | 3-0 | alta |
+| paid.reddit.text-specs | Reddit Ads (imagem): título até 300 caracteres (mirar <100), URL até 268 | [S327][S335][S334] | 1 | 0-0 (3 parcial) | alta |
+| paid.tldr.pricing-custom-and-placements-q31b | TLDR: preço sob proposta; 3 posições por newsletter, máx. 3 patrocinadores | [S354] | 1 | 3-0 | moderada |
+| paid.x.min-budget-help-center-unstated | X Ads: a Central de Ajuda exige orçamento diário e data por ad group, sem mínimo | [S333] | 1 | 3-0 | moderada |
+| priv.cc.art20-image-use | Código Civil art. 20: uso de imagem sem autorização pode ser proibido | [S393] | 1 | 3-0 | alta |
+| priv.cf.art5-x-image | CF art. 5º, X: a imagem das pessoas é inviolável, com direito a indenização | [S378] | 1 | 3-0 | alta |
+| priv.exif.exiftool-not-guaranteed | ExifTool não garante remover tudo; em JPEG apaga todos os segmentos APP | [S377] | 1 | 3-0 | moderada |
+| priv.exif.gps-location-risk | Fotos com localização carregam coordenadas: remover GPS/EXIF antes de postar | [S376][S420] | 2 | 1-0 (2 parcial) | alta |
+| priv.exif.location-off-howto | iPhone e Mac: como desligar ou ocultar a localização da foto | [S376][S524] | 2 | 3-0 | alta |
+| priv.lgpd.children-art14 | LGPD art. 14: foto de criança exige consentimento específico de um dos pais | [S374] | 1 | 3-0 | alta |
+| priv.lgpd.consent-definition | LGPD: consentimento é livre, informado, inequívoco e para finalidade determinada | [S374] | 1 | 3-0 | alta |
+| priv.lgpd.consent-form-proof | LGPD art. 8º: consentimento comprovável; ônus da prova é do controlador | [S374] | 1 | 0-0 (3 parcial) | alta |
+| priv.lgpd.photo-personal-data | LGPD art. 5º, I: foto que identifica uma pessoa é dado pessoal | [S374] | 1 | 3-0 | moderada |
+| priv.lgpd.public-data-art7 | LGPD art. 7º, §4º: dado público dispensa consentimento, mas não os direitos | [S374] | 1 | 2-1 | baixa |
+| priv.lgpd.sensitive-biometric | LGPD: dado biométrico é sensível (art. 5º, II; art. 11, I) | [S374] | 1 | 3-0 | moderada |
+| proof.primeira-mao.nao-inimitavel | Primeira mão não é 'impossível para um modelo' nem prova de autoria humana | [S216][S218] | 2 | 0-0 (3 parcial) | moderada |
+| rank.linkedin-360brew.150b-confirmed | 360Brew: os 150B de parâmetros conferem (arXiv 2501.16450) | [S4] | 1 | 3-0 | moderada |
+| rank.linkedin-360brew.paper-vs-deployment | 360Brew: 'março de 2026' e '~30 classificadores' sem fonte; paper é de jan/2025 | [S4] | 1 | 2-0 (2 parcial) | moderada |
+| rd.flair.obrigatoria-varia-por-sub | Flair obrigatória varia por sub; 'Showcase' não apareceu em regra alguma | [S73][S80] | 2 | 0-0 (3 parcial) | moderada |
+| rd.limit.titulo-300 | Reddit: título de post até 300 caracteres (API oficial) | [S73] | 1 | 3-0 | alta |
+| rd.link-drop-depende-da-comunidade | Link seco no Reddit: depende da comunidade; não há regra única de 'link drop' | [S74][S81][S80][S424] | 2 | 2-0 (1 não verif.) | moderada |
+| rd.localllama.texto-llm-afiliacao | r/LocalLLaMA: LLM majoritário proibido, não '100% à mão'; afiliação declarada | [S76][S421][S422] | 1 | 4-0 | moderada |
+| rd.mod.requisitos-configuraveis | Reddit: moderadores configuram título, strings, flair e domínios por subreddit | [S73] | 1 | 3-0 | alta |
+| rd.programming.ia-llm-fora-de-topico | r/programming: IA/LLM fora de tópico, salvo conteúdo profundamente técnico | [S82][S83][S423] | 1 | 3-0 | alta |
+| rd.rank.hot-aberto-so-votos-liquidos-e-idade | Hot aberto: só score líquido e idade; ratio ups/downs e comentários não entram | [S71] | 1 | 3-0 | alta |
+| rd.rank.hot-formula-log10-45000 | Hot aberto do Reddit: log10(score líquido) + idade/45.000 s; 10× = 12,5 h | [S71][S77][S78] | 3 | 3-0 | alta |
+| rd.rank.hot-na-busca-inclui-comentarios | Busca no Reddit: Hot prioriza posts com upvotes e comentários recentes | [S525] | 1 | 3-0 | moderada |
+| rd.rank.hot-vigencia-2026-best-padrao | Hot aberto é modelo mental; 2026: comunidade ordenada por 'best' por padrão | [S72][S75][S526][S71] | 2 | 0-0 (2 parcial; 1 não verif.) | moderada |
+| rd.rank.primeiros-10-votos-correcao | Com log10, os 10 primeiros votos pesam como os 90 seguintes, não os 100 | [S77][S71] | 2 | 3-0 | moderada |
+| rd.rank.sinais-oficiais-de-recomendacao | Central de Ajuda (28/10/2026): sinais de recomendação do Reddit | [S72] | 1 | 3-0 | alta |
+| rd.regra-9-1-diretriz-de-comunidade | 9:1 (≈10% de autopromoção) é diretriz de subs, não regra numérica do Reddit | [S81][S421][S74][S527] | 3 | 0-0 (3 parcial) | moderada |
+| rd.regras-plataforma-2-e-5 | Regras 2 e 5 do Reddit: participar de forma autêntica; não enganar | [S74] | 1 | 3-0 | alta |
+| rd.selfhosted.new-project-megathread | r/selfhosted: projetos <3 meses vão ao New Project Megathread semanal | [S424][S425][S426][S427] | 1 | 1-0 (2 parcial) | alta |
+| rd.spam-filter.karma-historico | Reddit: contas novas/pouco karma podem cair no filtro de spam; comentar ajuda | [S75] | 1 | 3-0 | alta |
+| rd.webdev.showoff-saturday | r/webdev: projetos e portfólio só no Showoff Saturday | [S80][S81] | 1 | 2-0 (1 não verif.) | alta |
+| style.burst.def-perplexity | Perplexidade: 'surpresa' do modelo na próxima palavra; LLMs tendem a baixa | [S203][S211][S210] | 3 | 2-0 (1 parcial) | alta |
+| style.burst.fp-mechanism-vocab-prompt | Falso positivo: vocabulário limitado = baixa perplexidade; prompt: 61% → 12% | [S203][S170] | 2 | 0-0 (3 parcial) | alta |
+| style.burst.fp-toefl-61 | Falso positivo: detectores por perplexidade marcaram 61,3% das redações TOEFL | [S203][S170] | 2 | 3-0 | alta |
+| style.burst.larger-llms-closer-to-humans | LLMs maiores têm burstiness lexical parecida com a de humanos (EMNLP 2023) | [S204] | 1 | 3-0 | moderada |
+| style.burst.news-study-6llms | Notícias em inglês, 6 LLMs de 2023: frases humanas mais dispersas e mais longas | [S528] | 1 | 3-0 | moderada |
+| style.burst.no-single-definition | Burstiness não tem definição única: nomear o sinal 'CV do comprimento de frase' | [S210][S211][S204][S205] | 3 | 3-0 | alta |
+| style.burst.sentence-length-language-dependent | Tamanho médio de frase GPT × humano: o sentido depende do idioma (ES/PT-Br × EN) | [S208] | 1 | 3-0 | moderada |
+| style.burst.stylometric-14-features-2026 | EMNLP 2026: burstiness de palavras é MAIOR em IA; tamanho de frase é instável | [S205] | 1 | 0-1 (2 parcial) | baixa |
+| style.burst.weak-heuristics-not-separators | Perplexidade e burstiness são heurísticas fracas, não separadores confiáveis | [S210][S203][S204] | 3 | 3-0 | alta |
+| th.alt.alt-text-1000 | Threads: a API aceita alt_text de até 1.000 caracteres (Buffer diz que não) | [S85][S89] | 2 | 3-0 | moderada |
+| th.api.rate-250 | Threads API: até 250 posts por janela móvel de 24 h por perfil | [S86][S84] | 1 | 3-0 | alta |
+| th.exp.buffer-median-decline | Threads: mediana geral de engajamento caiu de ~4,4% (2024) para ~3,6% (2025) | [S88] | 1 | 3-0 | moderada |
+| th.exp.reply-to-comments-42 | Threads: responder comentários correlaciona com +42% de engajamento (Buffer) | [S88] | 1 | 3-0 | moderada |
+| th.fmt.buffer-engagement-by-format | Threads: engajamento mediano por formato (Buffer 2025): link em último | [S88] | 1 | 3-0 | moderada |
+| th.limit.500 | Threads: limite de 500 caracteres por post de texto (emoji = bytes UTF-8) | [S84][S86][S85] | 1 | 0-0 (3 parcial) | alta |
+| th.limit.text-attachment-10k | Threads: texto anexo (text attachment) de até 10.000 caracteres | [S529] | 1 | 3-0 | alta |
+| th.links.count-unique | Threads: API conta URLs únicas; compositor do Buffer conta links repetidos | [S84][S89] | 2 | 3-0 | alta |
+| th.links.link-attachment-text-only | Threads: card de link (link_attachment) só funciona em posts só de texto | [S84] | 1 | 3-0 | alta |
+| th.links.max-5 | Threads: máximo de 5 links por post; API rejeita mais de 5 desde 22/12/2025 | [S84][S89] | 2 | 3-0 | alta |
+| th.measurement.buffer-engagement-definition | Buffer no Threads: engajamento = curtidas+reposts+respostas+citações ÷ alcance | [S88] | 1 | 3-0 | moderada |
+| th.media.carousel-2-20 | Threads: carrossel aceita de 2 a 20 itens (o manual dizia até 10) | [S86][S168] | 2 | 4-0 | alta |
+| th.media.video-specs | Threads: vídeo de até 300 s (5 min) e 1 GB; proporção 9:16 recomendada | [S84][S168] | 2 | 3-0 | alta |
+| th.rank.feed-ai-system | Threads: o feed é um sistema de IA que prevê engajamento (Transparency Center) | [S87] | 1 | 3-0 | alta |
+| th.rank.recent-signals | Threads: sinais oficiais incluem engajamento na última hora e nas últimas 6 h | [S87][S90][S530] | 3 | 3-0 | moderada |
+| th.topic-tag.alcance-oficial-for-you-so-fonte-d | Threads: tag de tópico ajuda a alcançar interessados; For You só em fonte D | [S163][S90][S531] | 2 | 3-0 | moderada |
+| th.topic-tag.espacos-aceitos | Threads: tags de tópico aceitam espaços (exemplo oficial 'F1 Threads') | [S163][S168] | 2 | 3-0 | moderada |
+| th.topic.forbidden-chars | Threads: Topic Tag não aceita ponto (.) nem e-comercial (&) | [S85][S84][S89] | 2 | 3-0 | alta |
+| th.topic.max-1-optional | Threads: Topic Tag é opcional, no máximo 1 por post, com 1–50 caracteres | [S84][S85][S89] | 2 | 3-0 | alta |
+| tool.agg | asciinema agg: converte gravações .cast em GIF (README sem MP4/WebM) | [S234] | 1 | 3-0 | moderada |
+| tool.bytediagram | ByteDiagram: GIF no plano grátis; MP4 só nos pagos (segundo o fornecedor) | [S241][S532][S444] | 2 | 2-0 (1 parcial) | moderada |
+| tool.cleanshot | CleanShot: exclusivo para macOS; o site oficial usa o nome 'CleanShot' (sem X) | [S239] | 1 | 3-0 | alta |
+| tool.excalidraw | Excalidraw: whiteboard open source (MIT) de traço desenhado à mão | [S240][S533] | 2 | 3-0 | alta |
+| tool.savvyshot | Savvyshot: app desktop (Windows e macOS) com plano gratuito e sem conta | [S244] | 1 | 3-0 | moderada |
+| tool.screen-studio | Screen Studio: gravador só para Mac, por assinatura (US$ 9/mês no Yearly) | [S238] | 1 | 3-0 | moderada |
+| tool.vhs.fontsize-46-example | VHS: '46 px' é só o FontSize de exemplo do tutorial, não um padrão | [S232][S233] | 2 | 3-0 | alta |
+| tool.vhs.install | VHS: instalação por brew, pacman, nix, scoop (Windows) ou Docker | [S233] | 1 | 3-0 | alta |
+| tool.vhs.output-formats | VHS: Output gera GIF, MP4, WebM ou sequência de PNGs (várias por .tape) | [S232] | 1 | 3-0 | alta |
+| tool.vhs.overview | VHS (Charm): GIFs de terminal escritos como código num arquivo .tape | [S232][S233] | 2 | 3-0 | alta |
+| tool.vhs.set-appearance | VHS: tema, padding, margem, borda e barra de janela (Set Theme/Margin/...) | [S232] | 1 | 2-0 (1 parcial) | alta |
+| tool.vhs.set-size | VHS: tamanho do terminal por Width/Height (px) ou Columns/Rows (células) | [S232] | 1 | 3-0 | alta |
+| tool.vhs.set-timing | VHS: ritmo e velocidade (TypingSpeed, PlaybackSpeed, Framerate, LoopOffset) | [S232][S233] | 2 | 3-0 | alta |
+| tool.vhs.tape-minimal | VHS: .tape mínimo do tutorial oficial (Output, Set, Type, Sleep, Enter) | [S233][S232] | 2 | 3-0 | alta |
+| tool.vhs.tape-structure | VHS: ordem do .tape (Set/Output/Require no topo) e comandos de ação | [S232][S233] | 2 | 3-0 | alta |
+| tool.vhs.wait | VHS: Wait espera o prompt voltar (timeout padrão 15 s) | [S232][S233] | 2 | 0-0 (3 parcial) | alta |
+| visual.nng.relevant-real-images | NN/g (2010): examinam-se fotos relevantes e reais; banco de imagens é ignorado | [S534] | 1 | 1-0 (2 parcial) | moderada |
+| x.code.comments-home-timeline-only | X: comentários do param.rs — ação só conta em post servido no Home Timeline | [S29] | 1 | 3-0 | alta |
+| x.div23.discount-formula | Diversidade de autor (código de 2023): Decay 0,5, Floor 0,25; 2º post ×0,625 | [S33][S35][S42] | 2 | 3-0 | alta |
+| x.exp.buffer-baseline | X: engajamento mediano geral e queda do alcance mediano (Buffer) | [S52][S48] | 1 | 1-0 (2 parcial) | moderada |
+| x.hashtags.ads-ban-2025-06 | X baniu hashtags só dos anúncios, a partir de 27/jun/2025 | [S167][S535][S536][S537] | 4 | 3-0 | moderada |
+| x.hashtags.max-2-official | X: a ajuda oficial recomenda no máximo 2 hashtags por post | [S47][S167] | 2 | 3-0 | alta |
+| x.hashtags.musk-pedido-dez2024-e-anuncios-jun2025 | Musk: 'parem de usar hashtags' (17/12/2024); anúncios sem hashtags (27/06/2025) | [S167] | 1 | 2-0 (1 parcial) | moderada |
+| x.hashtags.musk-stop-2024-12 | Musk pediu 'Please stop using hashtags' em 17/dez/2024 | [S167][S536][S537] | 3 | 3-0 | moderada |
+| x.hashtags.no-ranker-weight | X: README do ranker não tem ação 'hashtag' (sem peso positivo publicado) | [S161] | 1 | 3-0 | moderada |
+| x.hashtags.no-weight-in-param | X: nenhum peso de hashtag no bloco lido; 'spam com 3–5+' não verificado | [S30][S29] | 1 | 3-0 | moderada |
+| x.hashtags.readme-sem-fator-hashtag | README oficial do X: sem fator de hashtag nos trechos lidos | [S161] | 1 | 2-0 (1 parcial) | moderada |
+| x.hashtags.spam-threshold | X: não há limiar oficial de spam por número de hashtags | [S46][S47] | 1 | 1-0 (2 parcial) | moderada |
+| x.hashtags.still-searchable | X: a ajuda oficial ainda diz que hashtags tornam o post pesquisável | [S47][S43] | 1 | 3-0 | moderada |
+| x.limit.free-280 | X: limite base de 280 caracteres por post (contas gratuitas) | [S45][S43][S44] | 2 | 2-0 (1 parcial) | alta |
+| x.limit.premium-long | X Premium: posts longos de 25.000 caracteres (a ajuda diverge: 4.000) | [S43][S44][S428] | 2 | 3-0 | moderada |
+| x.limit.weighted-count | X: contagem ponderada de caracteres (a maioria vale 1, alguns valem 2) | [S45] | 1 | 3-0 | alta |
+| x.links.bier-musk-2026 | X: Bier e Musk (28–29/jul/2026) dizem que links não são penalizados há >1 ano | [S54][S55] | 2 | 3-0 | moderada |
+| x.links.buffer-link-engagement | X: posts com link — engajamento mediano 0% (gratuitas) e ~0,28% (Premium) | [S53][S52][S48] | 1 | 3-0 | moderada |
+| x.links.first-reply-rule | X: 'link na 1ª resposta' deixa de ser regra e vira teste no próprio perfil | [S55][S54][S53] | 3 | 1-0 (2 parcial) | moderada |
+| x.postel.janela-movel-coorte | Postel: janela móvel de 4 semanas, atualizada toda terça; datar os números | [S113] | 1 | 3-0 | moderada |
+| x.postel.nov2026-link-externo-10pct | Postel: 10% dos virais de fundadores linkavam para fora (nov/2026) | [S113] | 1 | 3-0 | moderada |
+| x.postel.nov2026-mediana-277 | Postel: mediana de 277 caracteres nos virais de fundadores (2–29 nov/2026) | [S113] | 1 | 3-0 | moderada |
+| x.postel.viral-criterio | Postel: critério de 'viral' (≥3× o habitual do autor e ≥10 mil views) | [S113] | 1 | 3-0 | moderada |
+| x.premium.plans-and-price | X Premium: nomes de planos na ajuda e preço (out/2026) | [S43][S44] | 1 | 3-0 | moderada |
+| x.rank.diversity-formula | Diversidade de autor: 0,5 é o decay; 2º post ×0,625 (floor 0,25), não ×0,5 | [S35][S115][S116][S42][S538][S33] | 2 | 3-0 | moderada |
+| x.rank.diversity-scorer-atenua | Scorer de diversidade de autor atenua posts repetidos (código aberto do X) | [S539][S116][S115][S35] | 2 | 2-0 (1 parcial) | moderada |
+| x.rank.readme-desconto-fora-da-rede | README oficial do X: desconto fora da rede também atinge respostas e reposts | [S161] | 1 | 3-0 | moderada |
+| x.rank.repo-commits-nov2026 | Repo oficial do X teve commits em 20–25/nov/2026: valores podem ter mudado | [S540] | 1 | 2-0 (1 parcial) | moderada |
+| x.rank.report-468-vs-738 | X: README cita razão report/like 468× como ERRO de leitura; hoje ≈330× | [S30][S29][S31][S36] | 2 | 3-0 | alta |
+| x.rank.score-formula-468x | X: score = Σ peso × P(ação); 468× é leitura errada do README | [S161] | 1 | 0-1 (2 parcial) | muito-baixa |
+| x.rank.score-prob-times-weight | X: score = Σ peso × P(ação) prevista pelo Phoenix, não contagens brutas | [S30][S29] | 1 | 3-0 | alta |
+| x.reach.official-reply-priority | X: única vantagem oficial por camada é a prioridade de respostas | [S43] | 1 | 2-0 (1 parcial) | alta |
+| x.reach.premium-10x | X: contas Premium tiveram ~10× o alcance mediano das gratuitas (Buffer) | [S52][S48] | 1 | 3-0 | moderada |
+| x.reach.tier-medians | X: mediana de impressões por post por camada de conta (Buffer) | [S52][S48] | 1 | 3-0 | moderada |
+| x.readme.author-diversity | X: cada post após o 1º do mesmo autor leva fator decrescente, até um piso | [S30] | 1 | 3-0 | moderada |
+| x.readme.phoenix-and-update-dates | X: README do x-algorithm só documenta atualizações de 13/ago a 26/out/2026 | [S30][S29][S541] | 2 | 3-0 | alta |
+| x.readme.phoenix-oct2026 | Phoenix (out/2026): estima melhor o tempo gasto e traz posts lidos até o fim | [S30] | 1 | 3-0 | alta |
+| x.readme.predicted-actions | X: ações que o Phoenix prevê (README): engajamento, cliques, atenção, negativas | [S30][S29] | 1 | 3-0 | alta |
+| x.w23.asymmetry-27x-150x-vs-2026 | X: assimetria like × conversa: 27× e 150× em 2023; ≈7× e ≈28× em 2026 (F6) | [S32][S41] | 2 | 2-0 (1 parcial) | moderada |
+| x.w23.bookmark-absent | X: 'bookmark +10' não existe: o +10 de 2023 é good_click_v2 | [S32][S41][S40] | 3 | 3-0 | alta |
+| x.w23.chart1-is-heavy-ranker-2023 | Gráfico 1: os 8 pesos são do Heavy Ranker de 2023, não do Phoenix de 2026 | [S32][S34][S40] | 2 | 3-0 | alta |
+| x.w23.documented-in-readme-not-hardcoded | X: pesos de 2023 estão no README (não hardcoded); 1ª versão dizia reply = 27 | [S38][S32][S34][S41][S40] | 3 | 2-0 (1 parcial) | moderada |
+| x.w23.good-click-v2-not-dwell | X: o +10 é good_click_v2 (ficar ≥2 min na conversa), não 'dwell' genérico | [S32][S34][S41] | 2 | 3-0 | alta |
+| x.w23.heavy-ranker-weight-list | Heavy Ranker (the-algorithm-ml): lista completa dos pesos de engajamento | [S32] | 1 | 3-0 | alta |
+| x.w23.negative-feedback-v2-74 | X: −74 é negative_feedback_v2 de 2023 (show less often, bloquear ou silenciar) | [S32] | 1 | 3-0 | alta |
+| x.w23.quote-tweet-absent | X: 'quote tweet +13,5' não existe na lista de 2023; o +13,5 é só de reply | [S32][S39] | 2 | 3-0 | alta |
+| x.w23.reply-13-5-vs-27 | +13,5 é o peso de reply no README de 2023 (a 1ª versão dizia 27) | [S32][S34][S41] | 2 | 3-0 | alta |
+| x.w23.reply-engaged-by-author-75 | +75 'resposta com réplica do autor' é peso de 2023 (Heavy Ranker), não de 2026 | [S32][S34][S40][S41] | 3 | 3-0 | alta |
+| x.w23.report-369-vs-738 | X: 369/0,5 = 738 vale só para os pesos de 2023; em 2026 a razão é ≈331× (F6) | [S32][S41] | 2 | 2-0 (1 parcial) | moderada |
+| x.w23.score-weight-times-probability | X: score = Σ peso × P(ação) prevista (README de 2023; aviso no código de 2026) | [S32][S41] | 2 | 3-0 | alta |
+| x.w26.asymmetry-ratios | X: a assimetria like × conversa existe, mas é ≈7× (não 27×–150×) | [S29][S30][S31] | 1 | 2-0 (1 não verif.) | alta |
+| x.w26.bidirectional-boost-history | X: boost de reply para follow bidirecional: 20 (13/jul/2026) → 15 (24/jul/2026) | [S31][S29][S36] | 2 | 2-0 (1 parcial) | alta |
+| x.w26.bookmark-absent | X: bookmark não consta nas ações previstas nem nos pesos lidos (manual: +10) | [S30][S29] | 1 | 3-0 | alta |
+| x.w26.defaults-sync-volatility | X: defaults do param.rs seguem a produção e mudam (Favorite 0,5 → 0,708) | [S30][S31][S29][S429] | 2 | 2-0 (1 parcial) | alta |
+| x.w26.dwell-not-2min-10 | X: dwell não tem limiar de 2 min nem +10; DwellWeight é 0,05 (03/12/2026) | [S29][S37][S429] | 3 | 3-0 | alta |
+| x.w26.negative-weights | Pesos negativos do ranker do X no param.rs (lidos em 03/12/2026) | [S29][S30] | 1 | 3-0 | alta |
+| x.w26.open-source-vs-chart1 | X: pesos abertos de 2026 estão no param.rs (13/ago) e diferem do gráfico 1 | [S30][S29][S37] | 2 | 0-0 (3 parcial) | alta |
+| x.w26.positive-weights | Pesos positivos do ranker do X no param.rs (lidos em 03/12/2026) | [S29][S30] | 1 | 3-0 | alta |
+| x.w26.reply-author-75-refuted | X: 'resposta com réplica do autor (+75)' não existe no código de 2026 | [S29][S30][S31] | 1 | 3-0 | alta |
+| x.w26.reply-quote-5 | X: resposta e quote valem 5,0 no param.rs de 2026, não +13,5 | [S29][S31] | 1 | 3-0 | alta |
+| x.weights.2023-vs-2026 | Os pesos do gráfico do manual (+75, +13,5, -74, -369) são de 2023, não de 2026 | [S465][S542] | 2 | 0-0 (4 parcial) | alta |
+| x.weights.2026.defaults | Pesos padrão do ranker do X no código aberto de 2026 | [S465] | 1 | 4-0 | alta |
 
 ## 5. Contradições
 
@@ -1417,6 +1803,82 @@ ronda: 4
 - [S464] Social Media Today. «LinkedIn cracks down on AI-generated comments». Social Media Today (data não lida; manual indica nov/2026), 2026. https://www.socialmediatoday.com/news/linkedin-cracks-down-on-ai-generated-comments/874707/ · tipo: imprensa · nível: C · lida: trechos · acesso: 2026-12-03
 - [S465] GitHub (xAI). «xai-org/x-algorithm — home-mixer/params/param.rs (pesos padrão do ranker)». GitHub (xAI), 2026. https://github.com/xai-org/x-algorithm/blob/main/home-mixer/params/param.rs · tipo: documentacao · nível: A · lida: integral · acesso: 2026-12-03
 - [S466] Hacker News / Y Combinator. «Hacker News Guidelines (oficial)». Hacker News / Y Combinator, 2026. https://news.ycombinator.com/newsguidelines.html · tipo: oficial · nível: A · lida: integral · acesso: 2026-12-03
+- [S467] «Show HN: Excalidraw – Sketch Hand-Drawn Like Diagrams (item 22146973)». Hacker News, 2020. https://news.ycombinator.com/item?id=22146973 · tipo: forum · nível: A · lida: integral · acesso: 2026-12-03
+- [S468] Katherine Thai e outros 3. «EditLens: Quantifying the Extent of AI Editing in Text». arXiv (ICLR 2026), 2025. https://arxiv.org/abs/2510.03154 · tipo: preprint · nível: B · lida: trechos · acesso: 2026-12-03
+- [S469] Pangram Labs. «EditLens README (pangramlabs/EditLens)». GitHub, 2026. https://github.com/pangramlabs/EditLens/blob/main/README.md · tipo: documentacao · nível: A · lida: trechos · acesso: 2026-12-03
+- [S470] ForeverAfter Smart Wedding Planning. «ForeverAfter Smart Wedding Planning no Facebook: Monday Marketing snippet (7% / 31% / 58%)». Facebook (13/07/2026; lido apenas o trecho da busca), 2026. https://www.facebook.com/61581663115836/posts/this-weeks-monday-marketing-snippet-only-7-of-consumers-say-visible-ai-generated/122142063963055437 · tipo: forum · nível: D · lida: trechos · acesso: 2026-12-03
+- [S471] autor no LinkedIn Pulse (ver slug da URL: patrick-corrigan); reproduz o comunicado do LinkedIn. «LinkedIn Adopts C2PA Standard». LinkedIn Pulse (15/05/2024; lido apenas o trecho da busca), 2024. https://www.linkedin.com/pulse/linkedin-adopts-c2pa-standard-patrick-corrigan-kwldf · tipo: blogue · nível: D · lida: trechos · acesso: 2026-12-03
+- [S472] autor no LinkedIn Pulse (não identificado nos trechos). «LinkedIn's New Content Credentials: What Marketers & Creators Need to Know». LinkedIn Pulse (09/02/2025; lido apenas o trecho da busca), 2025. https://www.linkedin.com/pulse/linkedins-new-content-credentials-what-sirme · tipo: blogue · nível: D · lida: trechos · acesso: 2026-12-03
+- [S473] (autores não exibidos na extração). «Fully Automated Identification of Lexical Alignment and Preference-Stage Shifts in Large Language Models». LREC 2026 (ACL Anthology), 2026. https://aclanthology.org/2026.lrec-1.484.pdf · tipo: artigo-revisto · nível: A · lida: trechos · acesso: 2026-12-03
+- [S474] usuário do GitHub (autor do issue). «[Accessibility] Community-Submitted Alt Text · Issue #6559 · bluesky-social/social-app». GitHub bluesky-social/social-app (issue de 20/nov/2024; só trecho de resultado de busca), 2024. https://github.com/bluesky-social/social-app/issues/6559 · tipo: forum · nível: D · lida: trechos · acesso: 2026-12-03
+- [S475] W3C WAI (WCAG 3). «Text alternatives | How-To | WCAG 3 | Web Accessibility Initiative (WAI) | W3C». w3.org/WAI (rascunho do WCAG 3; só trecho de resultado de busca), 2021. https://www.w3.org/WAI/GL/WCAG3/2021/how-tos/text-alternatives · tipo: documentacao · nível: B · lida: trechos · acesso: 2026-12-03
+- [S476] WebAIM. «WebAIM: Alternative Text». webaim.org, 2021. https://webaim.org/techniques/alttext · tipo: documentacao · nível: B · lida: trechos · acesso: 2026-12-03
+- [S477] PagerDuty. «What is an Incident Postmortem? | PagerDuty». PagerDuty (learn), 2019. https://www.pagerduty.com/resources/digital-operations/learn/incident-postmortem · tipo: blogue · nível: C · lida: trechos · acesso: 2026-12-03
+- [S478] Bluesky Social PBC / contribuidores do social-app. «social-app: src/state/gallery.ts (mídia do composer, compressImage)». GitHub bluesky-social/social-app (main lida em 03/12/2026), 2026. https://github.com/bluesky-social/social-app/blob/main/src/state/gallery.ts · tipo: oficial · nível: A · lida: trechos · acesso: 2026-12-03
+- [S479] AT Protocol / Bluesky. «Images and Video - AT Protocol». atproto.com, s.d.. https://atproto.com/guides/images-and-video · tipo: documentacao · nível: A · lida: trechos · acesso: 2026-12-03
+- [S480] «The Acropalypse Flaw: Why Cropped Photos Still Leak Data». Artignorance (blog, 2026-08-31), 2026. https://www.artificialignorance.net/2026/08/acropalypse-flaw-cropped-images.html · tipo: blogue · nível: D · lida: trechos · acesso: 2026-12-03
+- [S481] «Product Hunt Help Center, artigo 17734341 (lançamento não destacado continua no ar)». Product Hunt Help Center, 2026. https://help.producthunt.com/en/articles/17734341 · tipo: documentacao · nível: A · lida: trechos · acesso: 2026-12-03
+- [S482] r/selfhosted (moderação). «New Project Megathread - Week of 30 Jul 2026 : r/selfhosted (só título/abertura no resultado de busca; mostra a recorrência semanal até jul/2026)». Reddit, 2026. https://www.reddit.com/r/selfhosted/comments/1vb7psc/new_project_megathread_week_of_30_jul_2026 · tipo: oficial · nível: A · lida: integral · acesso: 2026-12-03
+- [S483] The Developer's Conference (TDC). «#TheDevConf 2026 | About TDC». thedevconf.com, 2026. https://thedevconf.com/en · tipo: oficial · nível: A · lida: trechos · acesso: 2026-12-03
+- [S484] TDC. «Lançamento TDC 2026 (vídeo no YouTube)». YouTube, 2026. https://www.youtube.com/watch?v=SGFEMvYXUWQ · tipo: oficial · nível: D · lida: trechos · acesso: 2026-12-03
+- [S485] ANPD. «Guia Orientativo Cookies e Proteção de Dados Pessoais (PDF da ANPD; conteúdo lido)». ANPD (gov.br), 2022. https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia-orientativo-cookies-e-protecao-de-dados-pessoais.pdf · tipo: oficial · nível: A · lida: trechos · acesso: 2026-12-03
+- [S486] Presidência da República / Congresso Nacional. «Lei nº 9.610, de 19 de fevereiro de 1998 — Lei de Direitos Autorais (texto compilado)». Planalto — Legislação, 1998. https://www.planalto.gov.br/ccivil_03/leis/l9610.htm · tipo: norma · nível: A · lida: trechos · acesso: 2026-12-03
+- [S487] Federal Trade Commission (texto do Federal Register). «16 CFR Part 255 — Guides Concerning Use of Endorsements and Testimonials in Advertising (eCFR)». eCFR (88 FR 48102, 26/07/2023), 2023. https://www.ecfr.gov/current/title-16/chapter-I/subchapter-B/part-255 · tipo: norma · nível: A · lida: integral · acesso: 2026-12-03
+- [S488] Federal Trade Commission. «Endorsements, Influencers, and Reviews — FTC Business Guidance». ftc.gov, 2026. https://www.ftc.gov/business-guidance/advertising-marketing/endorsements-influencers-reviews · tipo: oficial · nível: A · lida: trechos · acesso: 2026-12-03
+- [S489] Parlamento Europeu e Conselho da União Europeia. «Regulation (EU) 2016/679 (GDPR) — texto no Jornal Oficial da UE». EUR-Lex (OJ L 119/1, 4.5.2016), 2016. https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679 · tipo: norma · nível: A · lida: trechos · acesso: 2026-12-03
+- [S490] LinkedIn. «LinkedIn User Agreement (seção 8.2, 'Don'ts')». LinkedIn (legal), s.d. (vigente em 2026-12-03). https://www.linkedin.com/legal/user-agreement · tipo: oficial · nível: A · lida: integral · acesso: 2026-12-03
+- [S491] LinkedIn. «Automated activity on LinkedIn (LinkedIn Help)». LinkedIn Help, s.d. (vigente em 2026-12-03). https://www.linkedin.com/help/linkedin/answer/a1340567?lang=en · tipo: oficial · nível: A · lida: integral · acesso: 2026-12-03
+- [S492] LinkedIn. «Ad types in LinkedIn Ads (LinkedIn Marketing Solutions Help)». LinkedIn Help, s.d. (vigente em 2026-12-03; atualizado há ~4 meses no acesso). https://www.linkedin.com/help/sales-navigator/answer/a7162175 · tipo: oficial · nível: A · lida: integral · acesso: 2026-12-03
+- [S493] Inna Kuts. «LinkedIn says it has reduced views of low-quality AI-generated comments by more than 20% in testing (post)». LinkedIn (post), 2026. https://www.linkedin.com/posts/innakuts_linkedin-says-it-has-reduced-views-of-low-quality-activity-7528366607174234114-gzaR · tipo: forum · nível: D · lida: trechos · acesso: 2026-12-03
+- [S494] OpenAI. «C2PA in ChatGPT Images (Content Credentials e SynthID; título pelo URL)». OpenAI Help Center (data de publicação não exibida; conteúdo atual em 03/12/2026), 2026. https://help.openai.com/en/articles/8912793-c2pa-in-chatgpt-images · tipo: oficial · nível: A · lida: trechos · acesso: 2026-12-03
+- [S495] Reddit, Inc.. «Reddit User Agreement (automação e coleta de dados)». Reddit (políticas), s.d. (vigente em 2026-12-03). https://www.redditinc.com/policies/user-agreement · tipo: oficial · nível: A · lida: trechos · acesso: 2026-12-03
+- [S496] X Corp.. «X Terms of Service (cláusula de acesso automatizado)». X (Termos de Serviço), s.d. (vigente em 2026-12-03). https://x.com/en/tos · tipo: oficial · nível: A · lida: trechos · acesso: 2026-12-03
+- [S497] Scout7. «Your Launch Post Was Not Your One Shot: Show HN Strategy | Scout7 (síntese secundária de Borges & Valente 2018/2019 e de dados de 2026 de terceiros)». Scout7, 2026. https://scout7.ai/content/your-launch-post-was-not-your-one-shot-show-hn-strategy · tipo: blogue · nível: D · lida: trechos · acesso: 2026-12-03
+- [S498] Meet Lea. «LinkedIn Content Formats: Performance and Statistics 2026 - Meet Lea». Meet Lea (blog), 2026. https://meet-lea.com/en/blog/linkedin-content-formats-performance · tipo: blogue · nível: D · lida: trechos · acesso: 2026-12-03
+- [S499] kiwicopple. «Comentário de kiwicopple na thread ‘Supabase Beta: Auth, SQL Editor, Benchmarks’ (03/12/2020) | Hacker News». Hacker News (Y Combinator), 2020. https://news.ycombinator.com/item?id=25289254 · tipo: oficial · nível: A · lida: trechos · acesso: 2026-12-03
+- [S500] Editores do Wikcionário. «ademais - Wikcionário». Wikcionário, s.d.. https://pt.wiktionary.org/wiki/ademais · tipo: documentacao · nível: C · lida: trechos · acesso: 2026-12-03
+- [S501] Dicio. «Outrossim - Dicio, Dicionário Online de Português». Dicio, s.d.. https://www.dicio.com.br/outrossim · tipo: documentacao · nível: C · lida: trechos · acesso: 2026-12-03
+- [S502] Editores da Wikipédia. «Português brasileiro – Wikipédia, a enciclopédia livre». Wikipédia em português, s.d.. https://pt.wikipedia.org/wiki/Portugu%C3%AAs_brasileiro · tipo: documentacao · nível: C · lida: trechos · acesso: 2026-12-03
+- [S503] MagicPost (Naïlé Titah). «LinkedIn Algorithm Changes in 2026: What the Data Shows». MagicPost (studies; 687 mil posts, jun/2025–set/2026); indexada com data de 06/out/2026, 2026. https://magicpost.in/studies/linkedin-algorithm-changes · tipo: blogue · nível: B · lida: trechos · acesso: 2026-12-03
+- [S504] Sam Cassman (Flypost). «Long LinkedIn posts don't always outperform short ones (post de Sam Cassman, Flypost; resultado datado 21/08/2026)». LinkedIn (post), 2026. https://www.linkedin.com/posts/sam-cassman-a5837847_at-flypost-we-tested-the-commonly-touted-activity-7490649306920763392--N4t · tipo: forum · nível: D · lida: trechos · acesso: 2026-12-03
+- [S505] Flypost. «LinkedIn Guides, Benchmarks & Specs (2026) — índice do Flypost Learn». Flypost Learn (índice), 2026. https://www.flypost.io/learn · tipo: blogue · nível: D · lida: trechos · acesso: 2026-12-03
+- [S506] não identificado nos trechos lidos. «LinkedIn offers the option to report AI slop (02/08/2026; só trecho de resultado de busca, a extração falhou)». Social Media Today, 2026. https://www.socialmediatoday.com/news/linkedin-offers-the-option-to-report-ai-slop/826781 · tipo: imprensa · nível: C · lida: trechos · acesso: 2026-12-03
+- [S507] OfficeChai. «LinkedIn Now Lets Users Report Posts As “Seems Like AI Slop”». OfficeChai (01/08/2026), 2026. https://officechai.com/ai/linkedin-now-lets-users-report-posts-as-seems-like-ai-slop · tipo: imprensa · nível: C · lida: trechos · acesso: 2026-12-03
+- [S508] TechDogs. «LinkedIn Adds ‘Seems Like AI Slop’ Button, Blocks Hundreds Of Thousands Of Automated Comments Daily». TechDogs (31/07/2026), 2026. https://www.techdogs.com/tech-news/td-newsdesk/linkedin-adds-seems-like-ai-slop-button-blocks-hundreds-of-thousands-of-automated-comments-daily · tipo: imprensa · nível: C · lida: trechos · acesso: 2026-12-03
+- [S509] Social Samosa. «LinkedIn tests option to report AI-generated ‘slop’ in posts and comments». Social Samosa, 2026. https://www.socialsamosa.com/news-2/linkedin-tests-option-report-ai-slop-posts-comments-12222974 · tipo: imprensa · nível: C · lida: trechos · acesso: 2026-12-03
+- [S510] Originality.AI. «Social Media AI Tracker Report: August 2026 (índice: 30/09/2026)». Originality.AI blog, 2026. https://originality.ai/blog/social-media-tracker-august · tipo: blogue · nível: B · lida: trechos · acesso: 2026-12-03
+- [S511] GEOCARA. «How to Track ChatGPT Referral Traffic in GA4 (2026)». geocara.com, 2026. https://www.geocara.com/blog/chatgpt-referral-traffic-ga4 · tipo: blogue · nível: D · lida: trechos · acesso: 2026-12-03
+- [S512] AI Rank Lab. «ChatGPT Business Hub: OpenAI's Reported Analytics Tool». airanklab.com, 2026. https://www.airanklab.com/blog/chatgpt-business-hub-analytics · tipo: blogue · nível: D · lida: trechos · acesso: 2026-12-03
+- [S513] OpenAI. «Publishers and Developers - FAQ (utm_source=chatgpt.com em URLs de referência)». OpenAI Help Center, 2026. https://help.openai.com/en/articles/12627856-publishers-and-developers-faq · tipo: oficial · nível: A · lida: trechos · acesso: 2026-12-03
+- [S514] «Bluesky: Posts (documentação de conteúdo)». bsky.network, 2026. https://bsky.network/docs/about-bluesky-content/posts/ · tipo: documentacao · nível: A · lida: trechos · acesso: 2026-12-03
+- [S515] «atproto PR #4827: New gallery embed type». GitHub (bluesky-social/atproto), 2026. https://github.com/bluesky-social/atproto/pull/4827 · tipo: oficial · nível: A · lida: trechos · acesso: 2026-12-03
+- [S516] Buffer. «Social Media Engagement: 9 Ways to Boost Yours + Why it Matters». Buffer (blog/resources), 2026. https://buffer.com/resources/social-media-engagement-guide · tipo: blogue · nível: C · lida: trechos · acesso: 2026-12-03
+- [S517] X Developer Platform. «X API — Media best practices: size, duration and format limits». docs.x.com, 2026. https://docs.x.com/x-api/media/quickstart/best-practices.md · tipo: documentacao · nível: A · lida: integral · acesso: 2026-12-03
+- [S518] WordStream (LocaliQ). «Conversion Rate Benchmarks for YOUR Industry (Exclusive Data!)». WordStream, 2026. https://www.wordstream.com/blog/conversion-rate-benchmarks · tipo: blogue · nível: B · lida: trechos · acesso: 2026-12-03
+- [S519] WordStream (LocaliQ). «Google Ads Benchmarks 2026: Competitive Data & Insights for Every Industry». WordStream, 2026. https://www.wordstream.com/blog/2026-google-ads-benchmarks · tipo: blogue · nível: B · lida: trechos · acesso: 2026-12-03
+- [S520] WordStream (LocaliQ). «Google Ads Industry Benchmarks Lookup». WordStream, 2026. https://www.wordstream.com/google-ads-industry-benchmarks-lookup · tipo: blogue · nível: B · lida: trechos · acesso: 2026-12-03
+- [S521] WordStream (LocaliQ). «Google Ads Benchmarks 2025: Competitive Data & Insights for Every Industry». WordStream, 2025. https://www.wordstream.com/blog/2025-google-ads-benchmarks · tipo: blogue · nível: B · lida: trechos · acesso: 2026-12-03
+- [S522] «LinkedIn Help: Minimum campaign budget requirements». LinkedIn Marketing Solutions Help, 2025. https://www.linkedin.com/help/lms/answer/a9486341 · tipo: documentacao · nível: A · lida: integral · acesso: 2026-12-03
+- [S523] «Reddit Business: Conversation Ads». Reddit for Business, 2026. https://www.business.reddit.com/advertise/ad-types/conversation-ads · tipo: documentacao · nível: A · lida: trechos · acesso: 2026-12-03
+- [S524] Google. «How Google Photos protects your location data». Google Photos Help, s.d.. https://support.google.com/photos/answer/11190100?hl=en · tipo: oficial · nível: A · lida: trechos · acesso: 2026-12-03
+- [S525] Reddit Inc.. «What filters and sorts are available? – Reddit Help (sorts de busca; índice de 27/03/2026)». Reddit Help Center, 2026. https://support.reddithelp.com/hc/en-us/articles/19695706914196-What-filters-and-sorts-are-available · tipo: oficial · nível: A · lida: trechos · acesso: 2026-12-03
+- [S526] Reddit Inc.. «Changelog - November 10, 2026 – Reddit Help». Reddit Help Center, 2026. https://support.reddithelp.com/hc/en-us/articles/55472297340308-Changelog-November-10-2026 · tipo: oficial · nível: A · lida: trechos · acesso: 2026-12-03
+- [S527] «Reddit Help: Reddiquette». Reddit Help Center, 2026. https://support.reddithelp.com/hc/en-us/articles/205926439-Reddiquette · tipo: documentacao · nível: A · lida: trechos · acesso: 2026-12-03
+- [S528] Muñoz-Ortiz et al. (nomes completos não lidos nos trechos). «Contrasting Linguistic Patterns in Human and LLM-Generated News Text». Artificial Intelligence Review (Springer; cópia PMC e preprint arXiv 2308.09067, ambos lidos por trechos), 2024. https://pmc.ncbi.nlm.nih.gov/articles/PMC11422446 · tipo: artigo-revisto · nível: A · lida: trechos · acesso: 2026-12-03
+- [S529] «Meta for Developers — Threads API: Text attachments». Meta for Developers, 2026. https://developers.facebook.com/documentation/threads/create-posts/text-attachments · tipo: oficial · nível: A · lida: integral · acesso: 2026-12-03
+- [S530] Blacktwist. «How the Threads Algorithm Works in 2026 (Meta-Backed Breakdown)». Blacktwist Blog, 2026. https://blacktwist.app/blog/how-the-threads-algorithm-works-in-2026-based-on-meta-s-updates · tipo: blogue · nível: D · lida: trechos · acesso: 2026-12-03
+- [S531] Threads (conta oficial @threads). «Threads (@threads): tópicos no perfil ('Interests') — 21/04/2025». Threads, 2025. https://www.threads.com/@threads/post/DIupHJTsMO3/break-the-ice-add-topics-to-your-profile-to-let-others-know-what-youre-intereste · tipo: oficial · nível: A · lida: trechos · acesso: 2026-12-03
+- [S532] ByteDiagram. «Best Free Tools for Animated Architecture Diagrams». blog do fornecedor (ByteDiagram; declara 'ByteDiagram is our product'), 2026. https://bytediagram.com/blog/best-free-tools-animated-architecture-diagrams.html · tipo: blogue · nível: B · lida: trechos · acesso: 2026-12-03
+- [S533] Excalidraw. «Excalidraw Whiteboard (app web)». app oficial, 2026. https://excalidraw.com · tipo: oficial · nível: A · lida: trechos · acesso: 2026-12-03
+- [S534] Jakob Nielsen. «Photos as Web Content». Nielsen Norman Group (publicado em 2010-10-31; última revisão em 2026-08-13); estudo de eyetracking em sites, 2010. https://www.nngroup.com/articles/photos-as-web-content · tipo: blogue · nível: B · lida: trechos · acesso: 2026-12-03
+- [S535] BestMediaInfo. «Elon Musk says X will bar advertisers from 'ugly', misleading ads». BestMediaInfo, 2026. https://bestmediainfo.com/mediainfo/mediainfo-digital/elon-musk-says-x-will-bar-advertisers-from-ugly-misleading-ads-12688366 · tipo: imprensa · nível: C · lida: trechos · acesso: 2026-12-03
+- [S536] The Economic Times. «Elon Musk's hashtag ban on X advertisements sparks online frenzy: Netizens divided over 'aesthetic nightmare'». The Economic Times, 2025. https://economictimes.indiatimes.com/magazines/panache/elon-musks-hashtag-ban-on-x-advertisements-sparks-online-frenzy-netizens-divided-over-aesthetic-nightmare/articleshow/122089345.cms · tipo: imprensa · nível: C · lida: trechos · acesso: 2026-12-03
+- [S537] BusinessToday. «'Esthetic nightmare': Elon Musk says hashtags will be banned on X ads starting tomorrow». BusinessToday, 2025. https://www.businesstoday.in/amp/technology/news/story/esthetic-nightmare-elon-musk-says-hashtags-will-be-banned-on-x-ads-starting-tomorrow-481950-2025-06-26 · tipo: imprensa · nível: C · lida: trechos · acesso: 2026-12-03
+- [S538] richeshgupta. «x-algorithm-docs: 09-decision-parameters.md». GitHub (terceiro, não oficial), 2026. https://github.com/richeshgupta/x-algorithm-docs/blob/main/09-decision-parameters.md · tipo: blogue · nível: C · lida: trechos · acesso: 2026-12-03
+- [S539] serudda. «A comprehensive analysis of X's recommendation algorithm based on the open-source code». GitHub Gist (terceiro, data não visível), 2026. https://gist.github.com/serudda/57e4fae581fdd79c3c60abb2677d1913 · tipo: blogue · nível: D · lida: trechos · acesso: 2026-12-03
+- [S540] xai-org. «History for home-mixer - xai-org/x-algorithm (repositório oficial; só o trecho de datas de commit foi lido)». GitHub (oficial), 2026. https://github.com/xai-org/x-algorithm/commits/main/home-mixer · tipo: oficial · nível: A · lida: trechos · acesso: 2026-12-03
+- [S541] DeepWiki (gerado automaticamente). «4.7 Scorers — xai-org/x-algorithm (documentação gerada por IA)». DeepWiki, 2026. https://deepwiki.com/xai-org/x-algorithm/4.7-scorers · tipo: documentacao · nível: C · lida: trechos · acesso: 2026-12-03
+- [S542] «twitter/the-algorithm-ml: projects/home/recap/README.md (pesos de 2023)». GitHub (twitter/the-algorithm-ml), 2023. https://raw.githubusercontent.com/twitter/the-algorithm-ml/main/projects/home/recap/README.md · tipo: documentacao · nível: A · lida: integral · acesso: 2026-12-03
 
 ## 7. Incidentes de segurança (injeção de prompt)
 
@@ -1431,7 +1893,7 @@ ronda: 4
 - **Q3.1** (parcial, confiança alta): Jan e mai/2026: o README só tem 'Notable Updates' a partir de 13/ago/2026; histórico de commits/versões antigas não foi lido (orçamento de 10 chamadas esgotado; a busca por imprensa só trouxe ruído). […] · Conteúdo da atualização de 18/set/2026 (só o título aparece no sumário do README) e das seções 'Filtering' e 'What's not in this repo?' (só títulos lidos).
 - **Q3.2** (parcial, confiança moderada): Fonte primária (histórico de commits/notas de release do xai-org/x-algorithm) de um 'update do Phoenix de out/2026' sobre tempo gasto/leitura até o fim: não encontrada; F6 só analisa o arquivo de pesos, não o código do modelo. · Origem da meia-vida de ~6 h: não localizada em fonte primária (só 1 busca no GitHub por decaimento temporal no código; blogs de fornecedores não citam código).
 - **Q4** (contestada, confiança moderada): Os posts originais de Nikita Bier, Paul Graham e Elon Musk (28–29/jul/2026) não foram lidos no X; só imprensa (AdTechRadar) e blogs os citam. […] · Não há estudo independente grande pós-jul/2026 sobre alcance de posts com link por tipo de conta: a Buffer cobre só até ago/2025 e a OpenTweet tem 60 contas pequenas (observacional).
-- **Q5.1** (parcial, confiança moderada): newsguidelines.html não foi extraível pelo Tavily (3 tentativas: 'Error fetching content'): texto oficial e data da regra de IA, regras de título (MAIÚSCULAS, exclamação, clickbait, título original), 'primarily for promotion' e pe […] · Limite de 80 caracteres: sem texto oficial lido; não se confirmou se o formulário rejeita ou trunca títulos mais longos.
+- **Q5.1** (parcial, confiança moderada; reconciliado em 03/12/2026): a newsguidelines.html foi lida na íntegra (HTTP 200) — regra de IA em `hn.ai.generated-text` (escopo: submissões e comentários; o Show HN não repete a regra) e regras de título/promoção em `hn.title.no-hype`, `hn.title.site-and-media` e `hn.promotion.rule`. Segue em aberto: data de entrada da regra de IA (a página não é datada) e limite de 80 caracteres (não consta nas diretrizes; só fontes D); não se confirmou se o formulário rejeita ou trunca títulos mais longos.
 - **Q5.2** (parcial, confiança moderada): Limiar de pontos por hora para ficar na primeira página (posições 1–30): nenhuma fonte com snapshots/série temporal; o '~100 pontos às 6 h' é rótulo de tabela teórica (AnyGen, nível D) e o Algolia só guarda pontuação final. · Texto integral do arXiv 2511.04453 (mediana de estrelas, critérios de seleção dos 138 lançamentos, n por grupo): só 3 trechos do HTML v1 foram lidos.
 - **Q6** (parcial, confiança moderada): Regras completas e vigentes de cada subreddit: o Reddit bloqueia o extract (about/rules, /about e threads de mods falharam); […] · Reddiquette oficial (Central de Ajuda): a tentativa de extração falhou; por isso a regra 9:1/10% só foi confirmada como diretriz citada por r/webdev ('Reddit 9:1 rule') e r/LocalLLaMA ('1/10th rule'), não como texto da plataforma.
 - **Q7** (parcial, confiança moderada): Fonte primária (post do Mosseri/Meta) da declaração de 2025 sobre links 'ranked properly' e da própria 'penalidade de 2024' não localizada: só blogs de nível D (F7, F8); […] · Nenhuma fonte oficial ou com método para '›8 palavras', 'primeiras 0–4 h' ou 'reposts acima de likes'; a página do Transparency Center foi lida só em trechos (sem pesos e sem menção a repost nos trechos lidos).
@@ -1455,22 +1917,75 @@ ronda: 4
 - **Q29.3** (parcial, confiança baixa): r/brdev: título/número da regra, texto completo (snippet truncado em 'Em c...'), exceções e tamanho atual; o extract do Reddit falha (2 tentativas) · Newsletters BR: só Hipsters.Builders (sem contagem de assinantes) e a do Data Hackers (dado de 2023); falta a terceira e nenhuma regra de submissão foi achada
 - **Q30** (parcial, confiança moderada): Reddit: nenhuma fonte confiável lida sobre resultados de lançamentos (a thread r/SideProject [7] não é extraível; o único relato quantitativo, da teract.ai, é inverificável e inconsistente) — sem faixas para Reddit. · Horizonte de composição em 3–6 meses (LinkedIn, X, open source): nenhuma fonte com método lida; só há evidência de pulsos curtos (HN ~24–48 h; PH com dia 2 a 20–36% do dia 1, fonte de fornecedor).
 - **Q31.1** (parcial, confiança baixa): Não existe dado independente (fora de fornecedores/agências) de CPC/CPM/CTR/CPL para LinkedIn, Reddit ou X; todas as faixas são de fornecedores/agências e foram lidas só em trechos de busca (originais ZenABM, Metadata.io, WebFX, W […] · Sem CTR e CPL para Reddit e X; CTR do LinkedIn só de uma fonte (ZenABM via agregador, 0,42%).
-- **Q31.2** (parcial, confiança moderada): HN: https://news.ycombinator.com/newsguidelines.html falhou 2x ('Error fetching content'); as regras gerais de título e promoção do HN NÃO foram lidas (não citar de memória). […] · L077: nos trechos lidos das páginas oficiais (Show HN integral; FAQ parcial) não há menção a hashtags; a ligação hashtag → flag / 'texto reciclado de marketing' não tem fonte oficial nem estudo; […]
+- **Q31.2** (parcial, confiança moderada; reconciliado em 03/12/2026): HN: a newsguidelines.html foi lida na íntegra; título e promoção estão em `hn.title.no-hype`, `hn.title.site-and-media` e `hn.promotion.rule`, e segue em aberto só o limite de 80 caracteres (fontes D). […] · L077: nos trechos lidos das páginas oficiais (Show HN integral; newsguidelines integral; FAQ parcial) não há menção a hashtags; a ligação hashtag → flag / 'texto reciclado de marketing' não tem fonte oficial nem estudo; […]
 - **Q31.3** (parcial, confiança moderada): Linha Technology/Software das tabelas WordStream/LocaliQ 2026 de busca (CTR, CPC, CVR, CPL) não extraída: tabelas por indústria não saem como texto; só médias de todas as indústrias foram lidas. · Nenhum benchmark independente com amostra declarada para Reddit Ads nem para X Ads (apenas 5 resultados de busca basic por plataforma; ausência de achado não é prova de ausência).
 - **Q32** (parcial, confiança moderada): Orçamento de 12 chamadas ao tavily.py esgotado; só foi lido o que consta em 'consultas'. · Tamanhos/proporções oficiais por plataforma (LinkedIn imagem única e PDF/carrossel, X, Threads, Bluesky, Reddit) não foram confirmados em documentação oficial: só guias de fornecedores (C/D); […]
 - **Q32.1** (parcial, confiança baixa): Scores numéricos de renderização de texto por modelo nas image benchmarks (39 modelos x 15 prompts) não apareceram nos trechos extraídos (só preço, latência e provedor por saída); […] · A lista extraída de 'Full wine glass' mostra 20 modelos (Google, Qwen, Seed, Meta, Tencent, MiniMax) e nenhum da OpenAI, FLUX, Recraft ou Grok; não se sabe se é truncamento da extração. […]
 - **Q33** (parcial, confiança moderada): Especificações oficiais do LinkedIn (foto de perfil, capa, imagem de post, vídeo, alt text): a busca restrita a linkedin.com devolveu só perfis públicos, nenhuma página de ajuda; nada foi verificado. · ANPD: nenhum guia ou orientação da ANPD sobre uso de imagem de colaboradores/clientes foi obtido (a busca em gov.br/jus.br retornou só editais e licitações, descartada). […]
 - **Q34.1** (parcial, confiança moderada): Guia Orientativo de Cookies da ANPD: só a página de metadados foi lida (criado 18/10/2022, modificado 23/01/2025); o arquivo real fica em '.../guia-orientativo-cookies-e-protecao-de-dados-pessoais.pdf/@@display-file/file' (link vi […] · UTM: nenhuma fonte lida trata de parâmetros UTM; a skill deve limitar-se a alertar que o risco está no que analytics/pixels gravam (cookies/identificadores), sujeito ao guia da ANPD.
-- **Q34.2** (parcial, confiança moderada): Regra do HN sobre comentários/posts gerados ou editados por IA e sobre autopromoção: a página news.ycombinator.com/newsguidelines.html falhou ao ser buscada ('Error fetching content') e o orçamento de 9 chamadas esgotou; […] · Regras de r/LocalLLaMA e r/ShowMeYourSaaS (e se o Reddit tem regra global de rotulagem de IA): não verificadas; só 3 trechos das Reddit Rules globais foram lidos.
+- **Q34.2** (parcial, confiança moderada; reconciliado em 03/12/2026): Regra do HN sobre comentários/posts gerados ou editados por IA e sobre autopromoção: lida na íntegra em 03/12/2026 (`hn.ai.generated-text`, `hn.promotion.rule`). As 8 Reddit Rules foram lidas na íntegra e nenhuma proíbe texto de IA (`cmp.reddit.no-global-ai-rule-q34b`); seguem não verificadas as regras de r/LocalLLaMA e r/ShowMeYourSaaS e a regra viva do Threads para texto de IA.
 
 - Os investigadores sugeriram 345 novas perguntas e registraram 421 lacunas; só as de prioridade alta que mudam regras da skill foram perseguidas (rondas 2 e 3). As demais ficam como `nao-verificavel` ou `baixa` confiança na base (data/kb.json) e voltam à fila por `ad.py kb stale`/reverificação.
 - Fonte única de nível D nunca sustenta confiança acima de `baixa`; números de fornecedores e agências são sempre rotulados como estimativa.
-- A verificação adversarial cobre as 184 afirmações centrais que o motor da skill usa diretamente (limites, políticas, correções ao manual, canais, expectativas e conformidade); os itens de opinião e de estimativa de fornecedor não foram submetidos a ela.
-- **Crítico independente (parcial):** veredito `continuar`. Lacunas de prioridade alta: (1) matriz de política de IA por canal e escopo da regra do HN (a síntese cita as diretrizes; os nós Q5.1, Q31.2 e Q34.2 ainda dizem que a página não foi lida, embora `hn.ai.generated-text` tenha sido lido na fonte oficial: reconciliar); (2) Brasil: Q29 e Q29.3 parcial/baixa, r/brdev só por trecho, LinkedIn/X/Bluesky/Threads BR não pesquisados; (3) expectativas só para HN e Product Hunt (faltam LinkedIn, X, Threads, Bluesky e Reddit, e tratamento de viés de sobrevivência); (4) Q4 e Q16 contestadas com originais não lidos, 360Brew descartado por argumento de silêncio na rodada 1 (resolvido depois pelo post de Jurka de 14/04/2026); (5) a skill pode prejudicar o usuário (reenquadrar lançamento como pergunta técnica no r/brdev contorna a regra; o achado da CBS pode virar incentivo a esconder o uso de IA; faltam #publi para o próprio projeto, LGPD/ANPD sobre UTM e termos de automação; limpeza de EXIF pode apagar credenciais C2PA).
+- A verificação adversarial cobre as 564 afirmações centrais (184 na rodada 1 + 380 na rodada 2), em 1.715 registros de 106 verificadores, que o motor da skill usa diretamente (limites, políticas, correções ao manual, canais, expectativas e conformidade); os itens de opinião e de estimativa de fornecedor não foram submetidos a ela.
+- **Crítico independente (parcial):** veredito `continuar`. Lacunas de prioridade alta: (1) matriz de política de IA por canal e escopo da regra do HN — **resolvido nesta revisão**: Q5.1, Q31.2 e Q34.2 foram reconciliados com `hn.ai.generated-text` e `hn.promotion.rule` (ver §8 e Q34.2); (2) Brasil: Q29 e Q29.3 parcial/baixa, r/brdev só por trecho, LinkedIn/X/Bluesky/Threads BR não pesquisados; (3) expectativas só para HN e Product Hunt (faltam LinkedIn, X, Threads, Bluesky e Reddit, e tratamento de viés de sobrevivência); (4) Q4 e Q16 contestadas com originais não lidos, 360Brew descartado por argumento de silêncio na rodada 1 (resolvido depois pelo post de Jurka de 14/04/2026); (5) a skill pode prejudicar o usuário (reenquadrar lançamento como pergunta técnica no r/brdev contorna a regra; o achado da CBS pode virar incentivo a esconder o uso de IA; faltam #publi para o próprio projeto, LGPD/ANPD sobre UTM e termos de automação; limpeza de EXIF pode apagar credenciais C2PA).
 
 ## 9. Metodologia
 
 - Motor: tavily-agent-skill (`search` + `extract`), modo pesquisa profunda (flag `--deep-research`), com leitura direta por HTTP (urllib) nas verificações.
-- Rondas: 4 (1 investigação, 2 reposição/aprofundamento, 3 lacunas, 4 verificação) · subagentes: 48 investigadores, 30 verificadores adversariais, 16 curadores, 5 construtores de código · consultas registradas: 529 (529 chamadas ao Tavily) · fontes: 661 URLs distintas coletadas, 20 lidas na íntegra; 466 citadas neste dossiê.
+- Rondas: 4 (1 investigação, 2 reposição/aprofundamento, 3 lacunas, 4 verificação) · subagentes: 48 investigadores, 106 verificadores adversariais (21 na ronda 4 e 85 na verificação da rodada 2), 16 curadores, 5 construtores de código · consultas registradas: 529 (529 chamadas ao Tavily) · fontes: 661 URLs distintas coletadas, 20 lidas na íntegra; 542 citadas neste dossiê (466 da redação original + 76 acrescentadas na reconciliação da T60).
 - Escudo contra injeção de prompt: todo retorno passou pelo escudo; 1 incidente(s) registrado(s) (§7).
 - Graduação de confiança inspirada no GRADE; níveis de fonte A–D; dado oficial, código aberto, estudo e estimativa de fornecedor sempre separados.
+
+## 10. Lacunas abertas do crítico independente (rodada 2)
+
+O crítico leu o Brief (§0), a síntese (§1) e os nós em 9 fatias, sem pesquisar. As lacunas de prioridade **alta** que seguem são a pauta da próxima ronda; as médias e baixas estão nos dois JSON citados.
+
+| # | Nó | Lacuna | Ação sugerida para a skill |
+|---|---|---|---|
+| 1 | Q4 | Qual é o limite de caracteres do X por camada de conta e por superfície (280 na conta gratuita; 25.000 no desktop Premium; 4.000 no iOS/Android Premium), com a unidade de contagem  | Expor a matriz por camada/superfície com fonte e data; no linter, contar por peso (x.limit.weighted-count) e avisar 'acima do limite da sua  |
+| 2 | Q4 | Qual é a posição vigente sobre penalidade de links no X — o código publicado não mostra filtro de URL (OpenLink 0,2; Click 0,274; ShareViaCopyLink 20,0), mas isso não prova ausênci | Reescrever: 'o código publicado não tem filtro de URL; o modelo treinado e a produção podem suprimir; não há teste causal'. Usar a comparaçã |
+| 3 | Q30 | Quais faixas honestas de expectativa por canal (impressões, engajamento, cliques, seguidores/estrelas) para uma conta pequena brasileira, com base, n e data — e o que a skill deve  | Publicar tabela por canal com faixa, base, n, data e confiança; onde não houver, responder 'não há base pública' e oferecer medição no própr |
+| 4 | Q29 | O critério 9 do Brief (matriz de canais BR) continua NÃO marcado com Q29/Q29.3 'parcial/baixa', mas a rodada 5 trouxe FAQ do TabNews (alta), anúncio de moderação do r/brdev de 24/0 | Atualizar Q29/Q29.3 e o critério 9 com os itens vigentes; manter como residual só o que falta (texto vivo das regras, inscritos atuais, comp |
+| 5 | Q29.3 | Como distinguir projeto pessoal/técnico (permitido no r/brdev, com [OC] e TAG Projetos) de lançamento de produto (proibido) sem ensinar a reenquadrar o lançamento como 'pergunta té | Regra de canal: só sugerir r/brdev/TabNews quando houver projeto pessoal, aberto, não comercial e com conteúdo técnico real; nunca escrever  |
+| 6 | Q1 | Onde está, para cada número da síntese §1, o par (id do kb, fonte, tipo de dado, verified_on)? O Brief exige 'cada número rastreado até a fonte original, com data e tipo de dado',  | Gerar §1 a partir do kb: cada número com id, tipo, confiança, verified_on e basis_scope; teste que falhe se um número de §1 não tiver id; at |
+| 7 | Q6 | Quais são as regras vigentes de r/LocalLLaMA e r/SideProject (e o detalhe de r/selfhosted, que só aparece na §1) para divulgar projeto próprio, já que o título de Q6 promete os cin | Pesquisar a página/wiki de regras de cada sub (old.reddit, wiki, endpoint público) com data de leitura; até lá a skill responde «regra não v |
+| 8 | Q6 | Em 2026 um post novo aparece para a comunidade ordenado por «best» (modelos preditivos) ou por «hot», e em que momento? A «janela inicial de votos» que o título de Q6 pressupõe exi | Não publicar horário/janela para Reddit. Registrar as duas leituras oficiais com data e dizer que a ordenação de post novo não foi determina |
+| 9 | Q7 | O que a skill deve prescrever sobre links no Threads quando a «penalidade de 2024» e sua «atenuação» seguem não comprovadas — basta o limite oficial de 5 links? | Declarar «política de links do Threads: sem evidência verificada em 2026» e entregar só o que é oficial (até 5 URLs únicas por post); não pr |
+| 10 | Q10 | Qual é a taxa-base de posts não virais (total de posts e de criadores monitorados) para interpretar os 33% que abriram com número, os 69% com foto/vídeo e os 39% sem gancho claro? | Obter da Postel o total de posts e criadores monitorados na mesma janela e calcular a prevalência em posts normais; se não existir, escrever |
+| 11 | Q10 | A edição de out/2026 da Postel (135 posts; 32% com número; 42% com foto/vídeo; mediana 248) existiu em arquivo e pode ser recuperada para confirmar ou corrigir os números do manual | Procurar snapshot da edição de out/2026 (arquivo web da página ou da newsletter) ou pedir os números à Postel; se não houver, marcar os quat |
+| 12 | Q9 | O 2,4× que o manual cita via Foundera foi confirmado ou corrigido em alguma fonte primária? | Ler a Foundera ou trocar pela fonte primária do 2,4× e registrar tipo, confiança e data; se não for possível, marcar o 2,4× como nao-verific |
+| 13 | Q11 | O que a dinâmica de estrelas do GitHub (Trending, velocidade, janela) diz sobre estrelas vs. adoção, e há fonte oficial para o cálculo do Trending? | Responder que o Trending não tem fórmula oficial documentada, usar as fontes observacionais com nível D declarado e retirar qualquer promess |
+| 14 | Q11 | Qual é a taxa-base de Show HN (mediana, distribuição, casos que falharam) para enquadrar Supabase (1.120), Plausible (351) e Excalidraw (30) como casos extremos? | Cruzar Q11 com Q5.2 e escrever no blueprint a faixa típica e o limite dos casos; incluir pelo menos um relato de lançamento sem tração ou de |
+| 15 | Q12 | O post-mortem da Cloudflare segue de fato a ordem da pirâmide invertida do manual (o que e quando, impacto, causa, correção) e que fonte primária sustenta a prática 'blameless'? | Codificar a ordem das seções do post-mortem real e compará-la com a estrutura do manual, seção a seção; juntar a fonte primária das práticas |
+| 16 | Q13 | Existe evidência observacional (não a opinião de um fornecedor) de que workflow-in-public supera performance-in-public, com período e amostra? | Abrir pergunta filha por dado observacional de formato (comparação de contas, estudo de plataforma) e, até existir, servir a oposição workfl |
+| 17 | Q13 | Quais limiares de MRR/clientes para parar de divulgar existem de fato, e algum tem fonte primária recuperável? | Marcar o limiar como 'atribuição não verificada', não como regra; orientar por critérios qualitativos (receita, clientes, assuntos jurídicos |
+| 18 | Q15 | Qual o método, a amostra, o período e a fórmula de legibilidade por trás de '35% menos alcance acima do 10º ano'? | Rebaixar a estimativa AuthoredUp com o aviso; recomendar 'linguagem simples' como princípio de forma sem citar a percentagem, ou citá-la ape |
+| 19 | Q16 | Qual é a política real do LinkedIn sobre links no corpo e no 1º comentário, e o texto original de Daniel Roth pode ser lido na fonte? | Buscar o post/comentário original e a documentação do LinkedIn; até lá, apresentar como 'declaração reportada', não como regra, e não afirma |
+| 20 | Q17 | Qual é o efeito de hashtags no alcance/distribuição (não nas reações) no LinkedIn, X e Threads em 2026, e ele foi medido? | Separar na resposta e no kb 'efeito em reações (Flypost, observacional, baixa)' de 'efeito em alcance (não medido)'; a skill não deve promet |
+| 21 | Q19 | O estudo CMU/Stanford (995.629 posts; +5,6%) existe em fonte primária, e é CMU sozinho ou CMU+Stanford? | Localizar o paper (arXiv/ICLR 2026, EditLens/Pangram Labs) e conferir n, período e efeito; se não achar, citar como 'segundo o Unite.AI' e r |
+| 22 | Q19 | Qual é o artigo da CBS (Electronic Markets) e os números por experimento (n, escala, pontos percentuais) na fonte primária, não no release? | Obter o artigo ou rebaixar para 'segundo o release da CBS'; não usar como prova causal de 'parecer IA' e registrar que o efeito é do rótulo, |
+| 23 | Q20 | Existe evidência de que os 26 padrões e as 5 armadilhas distinguem texto de IA de texto humano (validade preditiva e falso positivo em texto técnico humano)? | Rotular os padrões como heurística de estilo (baixa confiança), exigir acúmulo e resíduo objetivo; criar teste com corpus humano EN/PT (fals |
+| 24 | Q21 | Qual é a lista PT-BR separada da PT-PT exigida pelo critério 7 do Brief, e quais termos do manual têm fonte em PT-BR (não apenas tradução do inglês)? | Não apresentar a lista PT como verificada: marcar cada termo com variante e proveniência; onde não houver corpus PT-BR, escrever 'não verifi |
+| 25 | Q24 | Qual é o denominador, a agregação e a amostra exatos dos números de formato da Buffer (o '52M posts' do título é confirmado?) e a ordem dos formatos se mantém quando se troca denom | Expor denominador, agregação e amostra em cada número; não repetir 52M sem confirmação; comparar formatos só dentro do mesmo estudo/denomina |
+| 26 | Q24 | Os rankings de formato (carrossel/PDF no LinkedIn, vídeo no Threads, texto no X) são associação observacional ou há evidência causal de que o formato aumenta o engajamento? | Rotular como associação observacional; recomendar teste A/B e nunca prometer aumento; explicitar confundidores e conflito de interesse. |
+| 27 | Q22.1 | A evidência de CV de comprimento de frase (estudos de 2023, notícias em inglês e resumos da Wikipédia) transfere-se para PT-BR e para modelos de 2026, e existe limiar defensável pa | Manter o sinal como fraco e não numérico; exigir acúmulo com outros sinais; declarar 'sem validação PT-BR/2026'; não publicar limiar. |
+| 28 | Q22.2 | Qual é a linha de base de travessão (em dash) em PT-BR — inclusive o uso em diálogo — e o que o linter pode dizer sem importar as taxas inglesas? | Não usar taxa nem regra de travessão para PT-BR; no máximo sinal fraco combinado; registrar a ausência de linha de base PT-BR. |
+| 29 | Q23 | A entrevista original de Mor Naaman ao The Verge foi lida, e quais são exatamente os três sinais e as glosas que o manual atribui a ele? | Ler a entrevista primária ou declarar 'não localizada'; não atribuir a tríade a Naaman; usar 'detalhe verificável' como boa prática sem aleg |
+| 30 | Q25 | Qual é a política oficial de X, Threads, Bluesky e Reddit sobre imagens geradas por IA (rotulagem, remoção, obrigação de declarar), e há evidência da reação dessas comunidades a el | Responder por rede com fonte oficial; onde não houver política escrita, dizer 'sem política escrita localizada' em vez de generalizar. |
+| 31 | Q27 | Quais são as dimensões/proporções oficiais de imagem (px) e o peso máximo por rede (LinkedIn, X, Threads, Reddit) que o imagecheck pode usar? | Publicar tabela com valor oficial, valor de convenção (rotulado) e faixa de segurança; onde não houver fonte, declarar 'sem spec oficial'. |
+| 32 | Q25 | Qual é o método por trás dos números de fornecedor usados como evidência (Brand24: 228.200 menções e 48% negativas; Sprout Pulse Q1 2026; Klaviyo/Datalily): janela, amostra, como o | Anexar método e conflito a cada número ou rebaixar para baixa; a skill cita 'estimativa de fornecedor, método não publicado'. |
+| 33 | Q29 | Qual é a matriz de canais por tipo de empresa/objetivo (lib OSS, dev tool SaaS, B2B SaaS, app B2C, consultoria/contratação, marca pessoal) — canal primário e secundário, pré-requis | Publicar a matriz como tabela versionada (seis tipos × objetivos), com canal primário/secundário, pré-requisito, esforço, faixa de resultado |
+| 34 | Q29 | Quais canais brasileiros (LinkedIn BR, X/Bluesky BR, Threads BR, comunidades Discord/Telegram/WhatsApp/Slack, newsletters, podcasts e eventos) funcionam para cada tipo de empresa/o | Por canal BR: regra lida (com data), tamanho/atividade e um indício de desempenho; onde não houver, dizer 'não verificado' e limitar a recom |
+| 35 | Q29 | Qual é o texto completo, datado e com exceções da regra do r/brdev sobre projeto pessoal versus produto, e reenquadrar um lançamento como 'pergunta ou revisão técnica' é permitido  | Ler a regra viva e o histórico de moderação antes de recomendar; proibir o reenquadramento quando o objetivo for divulgar; se a regra permit |
+| 36 | Q30 | Qual é a distribuição/taxa-base de resultado (não só casos de sucesso) por canal — percentual de posts/lançamentos que fracassam, mediana e quartis de impressões, cliques, cadastro | Publicar, por canal, mediana/quartis e taxa-base de fracasso quando existirem; separar casos de sucesso de distribuição; onde só houver caso |
+| 37 | Q33 | Como remover EXIF/GPS de fotos e vídeos antes de postar, e o que cada rede faz com esses metadados no upload? | Fechar a resposta com o bloco de EXIF/GPS: desligar localização na câmera, remover metadados antes de postar (iPhone/Mac; ExifTool não garan |
+| 38 | Q33 | Quando a foto é do próprio fundador/dev e quando é de terceiro (equipe, cliente, evento), que consentimento ou base legal a skill deve exigir antes de publicar? | Regra explícita: foto do próprio fundador não exige consentimento de terceiro; foto de outra pessoa exige autorização ou base legal (CF art. |
+| 39 | Q34 | O que a LGPD exige para usar UTM, pixels e cookies de analytics num post/campanha, e qual é a regra operacional mínima que a skill pode dar sem o Guia de Cookies da ANPD lido? | Não prescrever cookie nem pixel; explicar que UTM é parâmetro de URL, mas o risco está no que analytics/pixels gravam (cookies/identificador |
+| 40 | Q34 | O CDC (art. 36) e o CONAR se aplicam a um projeto open-source gratuito e a uma venda B2B, ou a skill só pode afirmar isso para relação de consumo B2C? | Separar CONAR (autorregulamentação, adesão) de CDC (lei consumerista); para OSS gratuito e B2B, dizer 'aplicabilidade não verificada — trate |
+| 41 | Q34 | Quais são, linha a linha, as regras de LinkedIn, X, Reddit e HN sobre autopromoção e conteúdo de IA (rótulos, C2PA/Content Credentials) que o título de Q34.2 promete? | Publicar o bloco com data de leitura: LinkedIn (spam promocional, engajamento artificial, mídia sintética), X (manipulação/spam, mídia sinté |
+| 42 | Q34 | O art. 50 do AI Act obriga um dev brasileiro que publica para audiência brasileira, e quando ele é 'provedor' (produto com IA) em vez de 'deployer' (usa IA para postar)? | Acrescentar uma frase de escopo (confirmar na FAQ S389): a norma alcança provedores/deployers no mercado da UE ou com efeito na UE; para pos |
+
+Total: **42** lacunas altas, 55 médias, 13 baixas; **100** afirmações frágeis e **59** inconsistências registradas.
+
+Cada lacuna alta vira uma tarefa de pesquisa (rodada 6) no formato da T61; as que não forem fecháveis com fonte primária devem ser declaradas `inatingivel` com onde se procurou.

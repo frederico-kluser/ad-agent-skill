@@ -212,9 +212,38 @@ integrado até alguém rodar os checks. Alternativas: (a) rodar `python scripts/
 `python -m unittest discover -s tests` na branch do PR de release e anotar a evidência na conversa; ou
 (b) configurar um GitHub App com token próprio (PAT de bot) para o release-please, que então dispara o CI.
 
+**Configuração necessária (uma vez):** o GitHub precisa permitir que o workflow abra PRs. Em
+Settings › Actions › General › Workflow permissions, marque **"Allow GitHub Actions to create and approve pull
+requests"** (a permissão padrão continua `read`). Sem isso o release-please falha no último passo com
+"GitHub Actions is not permitted to create or approve pull requests". O equivalente por CLI:
+
+```bash
+gh api -X PUT repos/frederico-kluser/ad-agent-skill/actions/permissions/workflow \
+  -f default_workflow_permissions=read -F can_approve_pull_request_reviews=true
+```
+
 O repositório está em **pré-1.0**: a promoção à 1.0.0 segue os critérios de `docs/DEBITO_TECNICO.md` (débitos de
 severidade alta fechados, teste real de geração de imagem, CI verde em 3 execuções seguidas e dossiê com crítico
 concluído).
+
+### Postura de segurança (OpenSSF Scorecard)
+
+Nota em **03/12/2026** (commit `5bc4449`): **6,9/10** — consulta:
+`https://api.scorecard.dev/projects/github.com/frederico-kluser/ad-agent-skill`. Checks abaixo de 10 e o motivo:
+
+| Check | Nota | Motivo / decisão |
+|---|---|---|
+| Branch-Protection | 4 | exige PR, squash-only, checks `build`+`CodeQL` e histórico linear; a nota máxima pediria 1 aprovação humana — mantenedor único, aceito conscientemente (o bypass é `never`) |
+| Code-Review | 0 | idem: exige aprovação de outra pessoa; aceito |
+| Maintained | 0 | o repositório tem menos de 90 dias; sobe sozinho com o tempo |
+| Signed-Releases | −1 | não há GitHub Release assinada (o release-please só prepara o PR; publicar é decisão humana) |
+| CII-Best-Practices | 0 | exige inscrição no selo OpenSSF (formulário humano) |
+| Fuzzing | 0 | exigiria integração com OSS-Fuzz; fora do escopo de um pacote stdlib |
+| Packaging | −1 | a skill é instalada por cópia/link, não publicada em PyPI/npm |
+| Contributors | 3 | melhorou com a integração via PR; sobe com contribuições de outras contas |
+
+Alvo declarado: **≥ 7**. O que falta é estrutural (aprovador humano, release assinada, publicação em
+registro); nenhum item é corrigível só pelo código. Reconsulte a nota a cada release.
 
 ## Idioma do projeto
 

@@ -1,0 +1,160 @@
+{
+ "pass": 2,
+ "batch": 17,
+ "total": 13,
+ "sources": [
+  "github-com-xai-org-x-algorithm",
+  "github-com-xai-org-x-algorithm-commits-main-home-mixer",
+  "gov-br-anpd-pt-br-centrais-de-conteudo-materiais-educativos-e-publicacoes-guia-o",
+  "help-producthunt-com-en-articles-17834537-4-build-your-product-page",
+  "help-x-com-en-rules-and-policies-authenticity",
+  "help-x-com-en-rules-and-policies-x-rules",
+  "help-x-com-en-using-x-how-to-post",
+  "help-x-com-en-using-x-how-to-use-hashtags"
+ ],
+ "items": [
+  {
+   "id": "x.hashtags.still-searchable",
+   "claim": "Para o X, a Central de Ajuda ainda diz que, numa conta pública, quem pesquisar a hashtag pode achar o post; hashtags seguem como funcionalidade padrão. Threads e Bluesky ficam fora do escopo de Q4.",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "help-x-com-en-using-x-how-to-use-hashtags",
+   "fonte_titulo": "How to use hashtags | X Help Center",
+   "nivel": "A",
+   "url": "https://help.x.com/en/using-x/how-to-use-hashtags"
+  },
+  {
+   "id": "x.premium.plans-and-price",
+   "claim": "'About X Premium' fala em Basic, Premium e Premium+, com preço localizado a partir de US$ 3/mês ou US$ 32/ano; 'How to Post' fala em 'The X Subscription' (Plus, Premium, Super, Ultra). O mapeamento entre as nomenclaturas não está documentado nas páginas lidas.",
+   "value": "a partir de US$ 3/mês ou US$ 32/ano",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "help-x-com-en-using-x-how-to-post",
+   "fonte_titulo": "How to Post | X Help Center",
+   "nivel": "A",
+   "url": "https://help.x.com/en/using-x/how-to-post"
+  },
+  {
+   "id": "cmp.x.rules-manipulacao-spam",
+   "claim": "The X Rules (Platform Manipulation and Spam): “You may not use X's services in a manner intended to artificially amplify or suppress information or engage in behavior that manipulates or disrupts people's experience on X.”",
+   "value": "sem manipulação artificial da plataforma",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "help-x-com-en-rules-and-policies-x-rules",
+   "fonte_titulo": "The X Rules",
+   "nivel": "A",
+   "url": "https://help.x.com/en/rules-and-policies/x-rules"
+  },
+  {
+   "id": "cmp.x.rules-midia-sintetica",
+   "claim": "The X Rules: “You may not deceptively share synthetic or manipulated media that are likely to cause harm. In addition, we may label posts containing synthetic and manipulated media to help people understand their authenticity and to provide additional context.”",
+   "value": "proibido compartilhar de forma enganosa; o X pode rotular",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "help-x-com-en-rules-and-policies-x-rules",
+   "fonte_titulo": "The X Rules",
+   "nivel": "A",
+   "url": "https://help.x.com/en/rules-and-policies/x-rules"
+  },
+  {
+   "id": "x.hashtags.spam-threshold",
+   "claim": "Sem limiar oficial: a Central de Ajuda recomenda ≤2 hashtags e permite quantas quiser; a política de Autenticidade (página de 21/nov/2024) proíbe usar hashtags populares ou em alta para manipular conversas ou direcionar tráfego/atenção a contas, sites ou produtos.",
+   "value": "sem limiar oficial",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "help-x-com-en-rules-and-policies-authenticity",
+   "fonte_titulo": "Authenticity | X Help Center",
+   "nivel": "A",
+   "url": "https://help.x.com/en/rules-and-policies/authenticity"
+  },
+  {
+   "id": "ch.product-hunt.text-limits",
+   "claim": "Product Hunt (2026): nome até 40 caracteres (sem tagline nem emoji); tagline até 60 ('say exactly what the product does', sem hype); descrição até 500. O primeiro comentário (Maker comment) fica fixado no topo e aceita até 5.000 caracteres, negrito, listas, links, citações e @menções.",
+   "value": "nome ≤40 / tagline ≤60 / descrição ≤500 / 1º comentário ≤5.000",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "help-producthunt-com-en-articles-17834537-4-build-your-product-page",
+   "fonte_titulo": "4. Build your product page",
+   "nivel": "A",
+   "url": "https://help.producthunt.com/en/articles/17834537-4-build-your-product-page"
+  },
+  {
+   "id": "cmp.anpd.banner-consentimento",
+   "claim": "Guia da ANPD: o consentimento para cookies deve ser livre, informado e inequívoco; o banner deve permitir aceitar ou recusar por categoria, sem opções pré-selecionadas nem consentimento tácito, e a revogação deve ser tão fácil quanto o aceite. Orientação oficial.",
+   "value": "banner: aceite/recusa por categoria; revogação fácil",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "gov-br-anpd-pt-br-centrais-de-conteudo-materiais-educativos-e-publicacoes-guia-o",
+   "fonte_titulo": "Guia Orientativo Cookies e Proteção de Dados Pessoais (PDF da ANPD; conteúdo lido)",
+   "nivel": "A",
+   "url": "https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia-orientativo-cookies-e-protecao-de-dados-pessoais.pdf"
+  },
+  {
+   "id": "cmp.anpd.cookies-base-legal",
+   "claim": "Guia Orientativo Cookies e Proteção de Dados Pessoais (ANPD): cookies podem coletar dados pessoais e seu uso só é admitido se o controlador identificar a hipótese legal do art. 7º (ou do art. 11, para dados sensíveis); o guia detalha consentimento e legítimo interesse. Documento oficial, orientação vigente.",
+   "value": "Guia ANPD de cookies (2022, atualizado em 23/01/2025)",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "gov-br-anpd-pt-br-centrais-de-conteudo-materiais-educativos-e-publicacoes-guia-o",
+   "fonte_titulo": "Guia Orientativo Cookies e Proteção de Dados Pessoais (PDF da ANPD; conteúdo lido)",
+   "nivel": "A",
+   "url": "https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia-orientativo-cookies-e-protecao-de-dados-pessoais.pdf"
+  },
+  {
+   "id": "x.rank.repo-commits-nov2026",
+   "claim": "O repositório oficial xai-org/x-algorithm (home-mixer) teve commits de 'CI agent' em 20, 21, 24 e 25/nov/2026; constantes e parâmetros (decay 0,5; floor 0,25; ×0,75) podem ter mudado desde os valores de ago/2026 citados por terceiros.",
+   "value": "commits 20, 21, 24, 25/nov/2026",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "github-com-xai-org-x-algorithm-commits-main-home-mixer",
+   "fonte_titulo": "History for home-mixer - xai-org/x-algorithm (repositório oficial; só o trecho de datas de commit foi lido)",
+   "nivel": "A",
+   "url": "https://github.com/xai-org/x-algorithm/commits/main/home-mixer"
+  },
+  {
+   "id": "x.hashtags.readme-sem-fator-hashtag",
+   "claim": "O README oficial do X (xai-org/x-algorithm; atualização de 14/08/2026) descreve a nota como probabilidades de ação × pesos no código, mais 3 ajustes: diversidade de autor, desconto fora da rede e boost de novo autor. Nenhum fator de hashtag aparece nos trechos lidos.",
+   "value": "sem fator de hashtag (trechos lidos)",
+   "tipo": "codigo-aberto",
+   "confianca": "moderada",
+   "fonte": "github-com-xai-org-x-algorithm",
+   "fonte_titulo": "xai-org/x-algorithm: Algorithm powering the For You feed on X (README)",
+   "nivel": "A",
+   "url": "https://github.com/xai-org/x-algorithm"
+  },
+  {
+   "id": "x.hashtags.no-ranker-weight",
+   "claim": "No README oficial do ranking do X, o score soma peso × P(ação) só para ações previstas (curtir, responder, repostar, citar, cliques, dwell, seguir, silenciar, bloquear, denunciar); não há ação 'hashtag'. Como o ranker usa texto e tópicos não está documentado nas fontes lidas.",
+   "value": "sem ação 'hashtag' no README",
+   "tipo": "codigo-aberto",
+   "confianca": "moderada",
+   "fonte": "github-com-xai-org-x-algorithm",
+   "fonte_titulo": "xai-org/x-algorithm: Algorithm powering the For You feed on X (README)",
+   "nivel": "A",
+   "url": "https://github.com/xai-org/x-algorithm"
+  },
+  {
+   "id": "x.rank.readme-desconto-fora-da-rede",
+   "claim": "O README oficial do X descreve um desconto fora da rede: posts de contas que o espectador não segue, e também respostas e reposts de contas seguidas, são multiplicados por um fator menor que 1 (valor não dado nos trechos lidos).",
+   "value": "fator < 1",
+   "tipo": "codigo-aberto",
+   "confianca": "moderada",
+   "fonte": "github-com-xai-org-x-algorithm",
+   "fonte_titulo": "xai-org/x-algorithm: Algorithm powering the For You feed on X (README)",
+   "nivel": "A",
+   "url": "https://github.com/xai-org/x-algorithm"
+  },
+  {
+   "id": "x.rank.score-formula-468x",
+   "claim": "README oficial do ranking do X (indexado em 13/ago/2026): Score final = Σ (peso_i × P(ação_i)); os pesos escalam probabilidades previstas, não contagens brutas. Ilustra com denúncia 468× mais pesada que curtida ('1 report cancels out 468 likes'), não 738×.",
+   "value": "468x",
+   "tipo": "codigo-aberto",
+   "confianca": "moderada",
+   "fonte": "github-com-xai-org-x-algorithm",
+   "fonte_titulo": "xai-org/x-algorithm: Algorithm powering the For You feed on X (README)",
+   "nivel": "A",
+   "url": "https://github.com/xai-org/x-algorithm"
+  }
+ ]
+}

@@ -1,0 +1,154 @@
+{
+  "verificador": "V2-P3B02",
+  "pass": 3,
+  "batch": 2,
+  "registros": [
+    {
+      "id": "th.limit.text-attachment-10k",
+      "veredito": "confirmada",
+      "evidencia": "Text attachments allow you to share long-form writing in a post or a reply with up to 10,000 characters and a link.",
+      "metodo": "web_fetch",
+      "url_lida": "https://developers.facebook.com/documentation/threads/create-posts/text-attachments?locale=en_US",
+      "nota": "Página 'Updated: Oct 13, 2026'. Limitações literais na mesma seção: 'Text attachments can only be attached to text-only posts'; 'Text attachments cannot be attached to a post that has a poll'; se o post principal já tem link, o anexo não pode ter link; máximo de 5 links, e o link_attachment_url conta uma vez se for igual a uma URL do text, ou como link extra se for diferente. A versão em chinês da mesma página repete os mesmos limites (tradução automática)."
+    },
+    {
+      "id": "fmt.linkedin-native-bold-button-test",
+      "veredito": "confirmada",
+      "evidencia": "A \"B\" button in the regular post composer has been reported on a few accounts since October 29, 2026 (first by pettauer.net) and on iOS since November 25.",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.linkedscore.app/blog/how-to-bold-text-on-linkedin",
+      "nota": "Página com 'Last checked: November 30, 2026'. Confirma: LinkedIn não anunciou ('LinkedIn has not announced it'), o Help 'Post and share updates' não lista controle de negrito, e 'A date for access across all accounts and devices remains unconfirmed' (Pettauer). Só negrito: 'None of these reports mentions an italic or underline button'. O relato iOS é de Radu Oncescu num post no Threads ('LinkedIn has added new \"Bold\" text formatting tool in the composer on iOS'), reproduzido pelo LinkedScore. Place: 'Regular feed posts | In testing on some accounts'."
+    },
+    {
+      "id": "alt.pratica.captura-texto",
+      "veredito": "parcial",
+      "evidencia": "If the image is not a logo, text in images should be avoided. However, if images of text are used, the text alternative should contain the same words as in the image.",
+      "valor_correto": "A página do W3C (Editor's Draft do tutorial Images) sustenta só a regra geral: texto em imagens deve ser evitado e, se usado, o alt deve conter as mesmas palavras da imagem. Ela NÃO menciona capturas de tela nem os limites '1.000 caracteres (X)' e '2.000 (Bluesky)' — esses números não estão na fonte citada e ficaram sem verificação primária nesta rodada.",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.w3.org/WAI/EO/Drafts/tutorials/images",
+      "nota": "É um Editor's Draft ('for preview purposes only'); a versão publicada é w3.org/WAI/tutorials/images. A página classifica imagens (informativa, decorativa, funcional, de texto, complexa) e cita WCAG 1.1.1, 1.4.5 e 1.4.9; a frase sobre imagens de texto está na lista de categorias, não numa seção sobre capturas."
+    },
+    {
+      "id": "paid.all.metadata-cpl-by-platform-q31c",
+      "veredito": "confirmada",
+      "evidencia": "LinkedIn costs $202 per lead at a 0.67% click-through rate, Facebook $145, Instagram $138 and Google Ads $524.",
+      "metodo": "web_fetch",
+      "url_lida": "https://metadata.io/b2b-advertising-benchmarks",
+      "nota": "Cabeçalho: 'from 153 B2B advertisers who spent $57.6M on ads in 2025 and produced 211,000 leads'. n por canal na tabela: LinkedIn 138, Facebook 71, Instagram 49, Google Ads 56 — o 138 do LinkedIn é número de anunciantes, não o CPL. Tabela: LinkedIn CPL $202 / CTR 0,67%; Facebook $145 / 0,79%; Instagram $138 / 0,65%; Google Ads $524 / 6,33% e CPM $617,91 (a página alerta que CPM de busca e de feed não são a mesma unidade)."
+    },
+    {
+      "id": "paid.linkedin.metadata-method-conflict-q31c",
+      "veredito": "parcial",
+      "evidencia": "From 153 B2B advertisers running paid media through Metadata in calendar 2025, $57.6M of spend and 211,000 leads. Figures are spend-weighted aggregates, not averages of advertiser averages.",
+      "valor_correto": "Confere: agregado ponderado por gasto ('spend-weighted aggregates'), cortes suprimidos por limiar ('at least 5 advertisers, $50,000 of spend, and no single advertiser above half of it'; 'absent rather than zeroed') e dataset anonimizado com 111 cortes sob CC BY 4.0. Errado: o denominador não é 'anunciantes que rodaram LinkedIn' — são os 153 anunciantes que rodaram mídia paga na Metadata em 2025, em todos os canais (o n de cada canal é um recorte). E a Metadata é plataforma de ABM/gestão de mídia paga usada por esses anunciantes, não 'vende plataforma de mídia paga B2B' como a página se descreve.",
+      "metodo": "web_fetch",
+      "url_lida": "https://metadata.io/b2b-advertising-benchmarks",
+      "nota": "O conflito de interesse é inferência razoável, mas a página não declara venda de mídia: diz 'running paid media through Metadata' e compara-se a 'what an ABM platform reports' (6sense). Ressalva metodológica útil: 'Observational... read CPM within a channel type'."
+    },
+    {
+      "id": "cmp.conar.guia-autopromocao-conexao-material",
+      "veredito": "confirmada",
+      "evidencia": "a conexão material poderá abranger a divulgação de marcas de titularidade do Influenciador, a divulgação como fruto de vinculação do Influenciador como embaixador, parceiro",
+      "metodo": "urllib",
+      "url_lida": "https://conar.wpenginepowered.com/wp-content/uploads/2026/05/260525_GUIA_INFLUENCIADORES_CONAR_v6.pdf",
+      "nota": "Parágrafo único (p. 7-8) continua: 'ou mediante outras vinculações jurídicas, comerciais, profissionais, de trabalho e/ou emprego com a empresa Anunciante'. E: 'elementos como os estímulos, programas de criação de conteúdo, hashtags sugeridas, ou suporte de produção fornecido pela empresa anunciante ao funcionário ou parceiro, incentivando a divulgação do conteúdo, poderão contribuir na configuração de sua natureza comercial', precedido de 'a análise da natureza do conteúdo de tais parceiros requer a avaliação do contexto'."
+    },
+    {
+      "id": "cmp.conar.guia-video-live",
+      "veredito": "confirmada",
+      "evidencia": "A identificação publicitária deve ser apresentada no início do vídeo ou no momento em que ocorre o endosso publicitário pelo influenciador",
+      "metodo": "urllib",
+      "url_lida": "https://conar.wpenginepowered.com/wp-content/uploads/2026/05/260525_GUIA_INFLUENCIADORES_CONAR_v6.pdf",
+      "nota": "Continuação literal (p. 26): 'Em tempo real (lives): nos conteúdos exibidos ao vivo, a identificação publicitária deverá ser apresentada em texto e/ou áudio, mantido ao longo da transmissão ou com repetição periódica, de forma que fique suficientemente claro à audiência...'. A seção anterior admite a expressão dentro do vídeo, via texto e/ou áudio, ou na descrição logo abaixo."
+    },
+    {
+      "id": "cmp.conar.guia-definicao-contrapartida",
+      "veredito": "confirmada",
+      "evidencia": "consideram-se conteúdos publicitários todas as menções ou conteúdos que, cumulativamente: a) promovam marcas, produtos, serviços, empresas ou sinais a eles associados",
+      "metodo": "urllib",
+      "url_lida": "https://conar.wpenginepowered.com/wp-content/uploads/2026/05/260525_GUIA_INFLUENCIADORES_CONAR_v6.pdf",
+      "nota": "Alínea b) na sequência: 'sejam divulgados no âmbito de compromissos recíprocos, mediante a celebração de contrato ou, ainda, por meio de arranjos não instrumentalizados, estando a divulgação desses conteúdos vinculada a contrapartida, pagamento, comissionamento, benefício ou outra conexão material entre o Influenciador e o Anunciante, Agência e/ou seus representantes' (p. 7)."
+    },
+    {
+      "id": "cmp.conar.publi-proprio-projeto",
+      "veredito": "confirmada",
+      "evidencia": "o compartilhamento de conteúdo de Usuários por Anunciantes, em seus canais ou perfis próprios de redes sociais, passará a configurar divulgação de primeira parte",
+      "metodo": "urllib",
+      "url_lida": "https://conar.wpenginepowered.com/wp-content/uploads/2026/05/260525_GUIA_INFLUENCIADORES_CONAR_v6.pdf",
+      "nota": "Os três primeiros pontos conferem: definição 'o conteúdo de terceiro... a partir de compromissos recíprocos' (p. 7); exigência de menção explícita quando não evidente, com '#publicidade'/'#publi' (item 1.1); 'ficando esta postagem, por conseguinte, sujeita às normas aplicáveis à publicidade' (p. 13). Ressalva de data: o Guia foi aprovado em 11/05/2026, publicado em 12/05/2026, 'Vigência: a partir da publicação, com efeitos a partir de 1º de junho de 2026' — ou seja, efeitos desde 1º/06, vigência desde a publicação (12/05)."
+    },
+    {
+      "id": "cmp.conar.guia-como-identificar",
+      "veredito": "confirmada",
+      "evidencia": "como “#publicidade”, “#publi” ou outra equivalente, conforme exemplos na tabela anexa, considerando o vocábulo que for compreensível para a audiência impactada.",
+      "metodo": "urllib",
+      "url_lida": "https://conar.wpenginepowered.com/wp-content/uploads/2026/05/260525_GUIA_INFLUENCIADORES_CONAR_v6.pdf",
+      "nota": "Item 1.1: 'Quando não estiver evidente no contexto, é necessária a menção explícita da identificação publicitária... podendo ser por meio da ativação de funcionalidade disponibilizada pela plataforma para a identificação da presença de conteúdo pago'. A tabela anexa cita 'parceria paga', 'contém promoção paga' ou 'contém conteúdo promocional' como funcionalidades de plataforma, e lista '#publi' e '#publicidade' para publicidade por influenciador."
+    },
+    {
+      "id": "img.openrouter.flux2-family-cost-q32a",
+      "veredito": "confirmada",
+      "evidencia": "black-forest-labs/flux.2-flex listed $0.06 per megapixel and billed us $0.05 for a one-megapixel image.",
+      "metodo": "web_fetch",
+      "url_lida": "https://openrouter.ai/blog/insights/image-generation-models-compared",
+      "nota": "Tabela de 20 modelos, todos a 1024x1024: flux.2-klein-4b $0.0140 (megapixel, JPEG), flux.2-pro $0.0300 (megapixel, JPEG), flux.2-flex $0.0500, flux.2-max $0.0700. Datas: o post é de 18/09/2026 (datePublished no HTML; dateModified 29/09/2026) e as medições de usage.cost são de 11/09/2026. O Klein em 21:9 (2400x1024) faturou $0.016."
+    },
+    {
+      "id": "img.openrouter.gpt-image-2-cost-q32a",
+      "veredito": "confirmada",
+      "evidencia": "On OpenAI models, the quality setting moved the same image from $0.006 to $0.211.",
+      "metodo": "web_fetch",
+      "url_lida": "https://openrouter.ai/blog/insights/image-generation-models-compared",
+      "nota": "Tabela: openai/gpt-image-2 $0.0060, 1024x1024, PNG, unidade 'token'; a chamada foi 'with no other settings' (quality unset). Escada de quality: unset $0.0060 (196 image tokens), low $0.0060, high $0.2108 (7.024 image tokens; 123 s contra 12 s). Saco de café: '$0.0135' no prompt longo. Atenção: o comprimento do prompt também move o custo (0,0060 -> 0,0135); o intervalo até 0,211 é o do quality."
+    },
+    {
+      "id": "img.openrouter.gemini-image-costs-q32a",
+      "veredito": "confirmada",
+      "evidencia": "google/gemini-3.1-flash-image | $0.0672 | 1024x1024 | PNG | token",
+      "metodo": "web_fetch",
+      "url_lida": "https://openrouter.ai/blog/insights/image-generation-models-compared",
+      "nota": "Linha da tabela de custo faturado (usage.cost, 11/09/2026). google/gemini-3-pro-image | $0.1344 | 1024x1024 | PNG | token é o maior valor das 20 linhas. Os três Gemini testados não aceitam output_format ('not settable'), então o PNG é o que voltou na chamada, não uma escolha de formato."
+    },
+    {
+      "id": "img.openrouter.recraft-v4-1-cost-q32a",
+      "veredito": "confirmada",
+      "evidencia": "recraft/recraft-v4.1 | $0.0350 | 1024x1024 | WebP | image",
+      "metodo": "web_fetch",
+      "url_lida": "https://openrouter.ai/blog/insights/image-generation-models-compared",
+      "nota": "A variante vetorial: 'recraft/recraft-v4.1-vector | $0.0800 | vector | SVG | image'. A página diz que o vetor 'returns SVG rather than pixels' e que ele 'solves the problem differently' para logo/rótulo que precisa escalar e continuar editável; Recraft devolve WebP nos modelos raster."
+    },
+    {
+      "id": "img.openrouter.seed-n-support",
+      "veredito": "confirmada",
+      "evidencia": "seed does not exist on Gemini, Grok, OpenAI, Riverflow, Recraft, or MAI. Where it exists on FLUX.2 Klein, the same seed reproduced the image byte for byte.",
+      "metodo": "web_fetch",
+      "url_lida": "https://openrouter.ai/blog/insights/image-generation-models-compared",
+      "nota": "Cap de n: 'capped at 1 on FLUX.2, Gemini, Grok, Riverflow, and MAI' — OpenAI fica de fora (tabela: '1 to 10' para gpt-image e gpt-5-image). A conclusão sobre série em Gemini/OpenAI é inferência direta de 'seed does not exist'; a página ressalva 'We only tested Klein, so treat the other seed-capable models as untested'."
+    },
+    {
+      "id": "rank.linkedin-360brew.150b-confirmed",
+      "veredito": "confirmada",
+      "evidencia": "We introduce our research pre-production model, 360Brew V1.0, a 150B parameter, decoder-only model",
+      "metodo": "web_fetch",
+      "url_lida": "https://arxiv.org/abs/2501.16450",
+      "nota": "RESSALVA: a página diz 'This paper has been withdrawn by Hamed Firooz' e 'this version has been removed by arXiv administrators as the submitter did not have the right to agree to the license at the time of submission'. O resumo continua legível e é dele que sai a frase. v1 em 27/01/2025, v4 em 23/08/2025; 23 autores."
+    },
+    {
+      "id": "li.360brew.inferencia-texto-sem-hashtags",
+      "veredito": "confirmada",
+      "evidencia": "by employing natural language interfaces for task definitions and verbalizing member behaviors and their social connections, we eliminate the need for feature engineering",
+      "metodo": "web_fetch",
+      "url_lida": "https://arxiv.org/abs/2501.16450",
+      "nota": "O resumo diz 'research pre-production model, 360Brew V1.0, a 150B parameter, decoder-only model... trained and fine-tuned on LinkedIn's data and tasks', 'over 30 predictive tasks'. Nenhuma ocorrência de 'hashtag' no resumo. Mesma ressalva do item anterior: paper retirado, resumo ainda publicado."
+    },
+    {
+      "id": "x.links.first-reply-rule",
+      "veredito": "parcial",
+      "evidencia": "Across 60 X accounts that posted at least five posts with a link and five without in 2026, the typical account's link posts got 1.05 times the impressions of its no-link posts",
+      "valor_correto": "O conteúdo procede, mas a fonte citada é a errada: a página da Buffer (publicada em 14/10/2025, 18,8 milhões de posts de 71 mil contas) diz o oposto — 'links really do hurt performance', com taxa de engajamento ~0% para contas comuns — e recomenda 'Put links in replies instead of the post'. Os números do item vêm de opentweet.io/answers/does-x-penalize-links-2026: 60 contas, 13.815 posts com link e 14.309 sem, mediana 1,05× (1,07× e 58 contas desde 29/07/2026), link pior em 27 de 60; e de Nikita Bier (X), que postou em 28/07/2026 'you do not need to put the links in replies anymore'. A sugestão de testar no próprio perfil é literal da OpenTweet ('Test on your own account').",
+      "metodo": "web_fetch",
+      "url_lida": "https://opentweet.io/answers/does-x-penalize-links-2026",
+      "nota": "A URL do brief (buffer.com/resources/links-on-x) foi lida: HTTP 200, artigo de 2025, 18,8 mi de posts/71 mil contas, sem Bier, sem OpenTweet e sem o 1,05×. Ou seja: a afirmação está certa, a atribuição não."
+    }
+  ]
+}

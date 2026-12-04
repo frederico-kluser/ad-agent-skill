@@ -1,0 +1,114 @@
+{
+ "verificador": "V2-P2B17",
+ "pass": 2,
+ "batch": 17,
+ "registros": [
+  {
+   "id": "x.hashtags.still-searchable",
+   "veredito": "confirmada",
+   "evidencia": "If you post with a hashtag on a public account, anyone who does a search for that hashtag may find your post.",
+   "metodo": "web_fetch",
+   "url_lida": "https://web.archive.org/web/2026/https://help.x.com/en/using-x/how-to-use-hashtags",
+   "nota": "A URL direta recusa: urllib dá HTTP 403 e o fetcher dá 404 — lido no Wayback (help.x.com bloqueia). A página descreve a hashtag como função ativa ('allows people to easily follow topics'). O trecho 'Threads e Bluesky ficam fora do escopo de Q4' é decisão editorial do brief, não se verifica nesta fonte."
+  },
+  {
+   "id": "x.premium.plans-and-price",
+   "veredito": "confirmada",
+   "evidencia": "Subscribe now with localized pricing starting at $3/month or $32/year (plus any tax, e.g. VAT, and your payment method fees) on Web in available countries.",
+   "metodo": "web_fetch",
+   "url_lida": "https://web.archive.org/web/2026/https://help.x.com/en/using-x/x-premium",
+   "nota": "About X Premium: 'has three tiers: Basic, Premium, and Premium+' e a tabela dos EUA (3.00/32.00, 8.00/84.00 e 40.00/395.00 USD). 'How to Post': 'a feature of X Premium and the Plus, Premium, Super, and Ultra plans on The X Subscription'. Nenhuma das duas páginas mapeia uma nomenclatura na outra — a afirmação de ausência de mapeamento confere."
+  },
+  {
+   "id": "cmp.x.rules-manipulacao-spam",
+   "veredito": "confirmada",
+   "evidencia": "You may not use X’s services in a manner intended to artificially amplify or suppress information or engage in behavior that manipulates or disrupts people’s experience on X.",
+   "metodo": "web_fetch",
+   "url_lida": "https://web.archive.org/web/2026/https://help.x.com/en/rules-and-policies/x-rules",
+   "nota": "Snapshot de 29/11/2026; frase literal sob 'Platform Manipulation and Spam'. O extrator troca a marca X por '>x<' — restaurei o texto original."
+  },
+  {
+   "id": "cmp.x.rules-midia-sintetica",
+   "veredito": "confirmada",
+   "evidencia": "You may not deceptively share synthetic or manipulated media that are likely to cause harm.",
+   "metodo": "web_fetch",
+   "url_lida": "https://web.archive.org/web/2026/https://help.x.com/en/rules-and-policies/x-rules",
+   "nota": "Segunda frase, também literal: 'In addition, we may label posts containing synthetic and manipulated media to help people understand their authenticity and to provide additional context.' A página de detalhe (Authenticity, rev. abril/2025) usa formulação mais ampla ('misleading media': confusão pública, segurança pública, dano sério) — o resumo em The X Rules segue igual ao citado."
+  },
+  {
+   "id": "x.hashtags.spam-threshold",
+   "veredito": "parcial",
+   "evidencia": "using trending or popular hashtags with an intent to subvert or manipulate a conversation or to drive traffic or attention to accounts, websites, products, services, or initiatives",
+   "valor_correto": "Sem limiar oficial (confirmado: 'We recommend using no more than 2 hashtags per post as best practice, but you may use as many hashtags in a post as you like'). A ressalva é a data: a página de Autenticidade lida (snapshot de 28/11/2026) traz a revisão 'April 2025' no topo, não a data de 21/11/2024.",
+   "metodo": "web_fetch",
+   "url_lida": "https://web.archive.org/web/2026/https://help.x.com/en/rules-and-policies/authenticity",
+   "nota": "A proibição citada é literal na versão atual ('You may not ... use trending or popular hashtags ...'), então a substância vale; só o 'de 21/nov/2024' não se sustenta na versão que li (pode ser data de um snapshot antigo do próprio pesquisador)."
+  },
+  {
+   "id": "ch.product-hunt.text-limits",
+   "veredito": "confirmada",
+   "evidencia": "Name (up to 40 characters). Just the product's name. No taglines or emoji. Tagline (up to 60 characters). Say exactly what the product does. Skip hype like \"the best\" or \"#1\".",
+   "metodo": "web_fetch",
+   "url_lida": "https://help.producthunt.com/en/articles/17834537-4-build-your-product-page",
+   "nota": "Também literal: 'Description (up to 500 characters).'; 'You have up to 5,000 characters, and you can use bold, lists, links, quotes, and @mentions to tag your co-makers.'; 'It's posted and pinned at the top of the discussion when you launch'. O artigo não exibe data — o '(2026)' do brief não é verificável, mas nada nele contradiz os limites."
+  },
+  {
+   "id": "cmp.anpd.banner-consentimento",
+   "veredito": "confirmada",
+   "evidencia": "não é recomendável a utilização de banners de cookies com opções de autorização pré-selecionadas ou a adoção de mecanismos de consentimento tácito",
+   "metodo": "urllib",
+   "url_lida": "https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia-orientativo-cookies-e-protecao-de-dados-pessoais.pdf/@@display-file/file",
+   "nota": "PDF (40 pp.) baixado por urllib e extraído com pypdf. Livre/informado/inequívoco é literal ('o consentimento deve ser livre, informado e inequívoco'); revogação: 'procedimento simplificado e gratuito para revogar o consentimento ... de forma similar ao procedimento utilizado para obtê-lo'. Sobre 'por categoria': o guia pede, no 1º nível, botão para 'rejeitar todos os cookies não necessários' e trata a escolha por categoria/finalidade como boa prática de 2º nível ('Classificar os cookies em categorias no banner de segundo nível') — o 'deve' do brief é mais forte que o texto. A URL do brief devolve a página HTML do portal; o arquivo real é o /@@display-file/file."
+  },
+  {
+   "id": "cmp.anpd.cookies-base-legal",
+   "veredito": "confirmada",
+   "evidencia": "a utilização de cookies somente poderá ser admitida se identificada a hipótese legal aplicável pelo controlador e atendidos os requisitos específicos estipulados",
+   "metodo": "urllib",
+   "url_lida": "https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia-orientativo-cookies-e-protecao-de-dados-pessoais.pdf/@@display-file/file",
+   "nota": "Art. 7º/11 literal: 'conforme o disposto no art. 7º e no art. 11, este no caso de dados pessoais sensíveis'; e 'duas hipóteses legais, o consentimento e o legitimo interesse'. Data: o PDF é 'Versão 1.0 / Publicação digital (outubro / 2022)' e não contém a string '2025'; o 'Modificado em 23/01/2025 10:46' é metadado do portal gov.br (data do arquivo), não revisão declarada dentro do documento."
+  },
+  {
+   "id": "x.rank.repo-commits-nov2026",
+   "veredito": "confirmada",
+   "evidencia": "\"name\": \"CI agent\", \"date\": \"2026-11-25T06:24:59Z\" ... 2026-11-24T08:24:35Z ... 2026-11-21T03:11:26Z ... 2026-11-20T05:53:35Z",
+   "metodo": "web_fetch",
+   "url_lida": "https://api.github.com/repos/xai-org/x-algorithm/commits?path=home-mixer&per_page=100&until=2026-12-01T00:00:00Z",
+   "nota": "A página HTML /commits/main/home-mixer deu 404 ao fetcher; usei a API (mesmo path). As 4 datas existem, mas a enumeração não é exaustiva: também há commits 'CI agent' em 05,06,07,10,11,12,13,14,17,18,19/nov/2026, e o diretório home-mixer tem commit posterior (03/12/2026) — o que reforça a ressalva de que decay/floor/×0,75 podem ter mudado."
+  },
+  {
+   "id": "x.hashtags.readme-sem-fator-hashtag",
+   "veredito": "parcial",
+   "evidencia": "Three adjustments follow: * **Author Diversity** : each post after an author's first is multiplied by a decaying factor, down to a floor.",
+   "valor_correto": "Fórmula (Σ peso_i × P(ação_i)) e os 3 ajustes conferem, e segue sem nenhum fator de hashtag no README; mas o README não é 'atualização de 14/08/2026' — ele tem atualizações até 26/10/2026 e o README.md tem último commit em 28/10/2026.",
+   "metodo": "web_fetch",
+   "url_lida": "https://github.com/xai-org/x-algorithm",
+   "nota": "Os outros dois ajustes, literais: 'Out-of-Network Discount' e 'New-Author Boost' (posts de autores abaixo de um limiar de impressões). 14/08/2026 é só uma das entradas de 'Notable Updates' (a de 'How weights work'); depois dela vieram 18/09, 08/10, 13/10 e 26/10/2026."
+  },
+  {
+   "id": "x.hashtags.no-ranker-weight",
+   "veredito": "confirmada",
+   "evidencia": "Engagement favorite · reply · repost · quote · share · share via DM · share via copy link",
+   "metodo": "web_fetch",
+   "url_lida": "https://github.com/xai-org/x-algorithm",
+   "nota": "As demais famílias de ações, literais: Clicks (post, profile, link, photo expand, video open, quoted post), Attention (video quality view, dwell, dwell time, click dwell time, video continuation seconds, profile visit seconds), Author (follow author) e Negative (not interested, mute author, block author, report, not dwelled). Não há ação 'hashtag' em nenhuma. Tópicos aparecem só como hydration/filtro (TopicIdsFilter), não como feature do ranker — a ressalva do brief sobre texto/tópicos procede."
+  },
+  {
+   "id": "x.rank.readme-desconto-fora-da-rede",
+   "veredito": "confirmada",
+   "evidencia": "Out-of-Network Discount : posts from accounts the viewer does not follow are multiplied by a factor below 1, as are replies and reposts from accounts the viewer does follow",
+   "metodo": "web_fetch",
+   "url_lida": "https://github.com/xai-org/x-algorithm",
+   "nota": "Literal e sem valor numérico no texto, exatamente como o brief descreve ('valor não dado nos trechos lidos')."
+  },
+  {
+   "id": "x.rank.score-formula-468x",
+   "veredito": "parcial",
+   "evidencia": "it'd be incorrect to see that a report has 468 times higher weight than a like and conclude that e.g. \"1 report cancels out 468 likes\"",
+   "valor_correto": "O 468 existe no README, mas como exemplo de leitura INCORRETA: o README nega a conclusão '1 report cancels out 468 likes'. Fórmula Σ(peso_i × P(ação_i)) e a escala sobre probabilidades previstas estão corretas; 738 não aparece no README.",
+   "metodo": "web_fetch",
+   "url_lida": "https://github.com/xai-org/x-algorithm",
+   "nota": "Trecho completo: 'The weights are a multiple on your own predicted probability of Liking, Reporting, etc, which is substantially driven by your own behavior.' Ou seja, apresentar 468× como ilustração de peso é justamente o erro que o README desmente."
+  }
+ ]
+}

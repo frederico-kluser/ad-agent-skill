@@ -1,0 +1,113 @@
+{
+  "verificador": "V2-P1B16",
+  "pass": 1,
+  "batch": 16,
+  "registros": [
+    {
+      "id": "alt.pratica.captura-texto",
+      "veredito": "parcial",
+      "evidencia": "If the image is not a logo, text in images should be avoided. However, if images of text are used, the text alternative should contain the same words as in the image.",
+      "valor_correto": "Só a primeira parte se sustenta: texto em imagens deve ser evitado e o alt deve conter \"as mesmas palavras\". Os limites de 1.000 (X) e 2.000 (Bluesky) caracteres não constam desta fonte W3C e não foram verificados (a página de ajuda do Bluesky não pôde ser lida) — não são regra do W3C.",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.w3.org/WAI/EO/Drafts/tutorials/images",
+      "nota": "Página é Editor's Draft (\"for preview purposes only\"). A seção citada é \"Images Concepts\". Atribuir os números de plataforma à fonte W3C é o erro: a página não menciona limite de caracteres."
+    },
+    {
+      "id": "alt.pratica.grafico",
+      "veredito": "confirmada",
+      "evidencia": "Complex images like graphs and charts should have short alternative text that describes the type of image and a short summary of the key point",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.w3.org/WAI/test-evaluate/easy-checks/image-alt",
+      "nota": "A linha seguinte da mesma lista confirma a segunda parte: \"Complex images should have the detail described elsewhere on the page or on a separate page with a link\". O exemplo \"tabela de dados\" é ilustrativo, não está na fonte."
+    },
+    {
+      "id": "cmp.x.automacao-termos",
+      "veredito": "confirmada",
+      "evidencia": "access or search or attempt to access or search the Services by any means (automated or otherwise) other than through our currently available, published interfaces that are provided by us",
+      "metodo": "web_fetch",
+      "url_lida": "https://x.com/en/tos",
+      "nota": "Item (iii) da seção \"Misuse of the Services\" (§4), seguido da NOTE: \"crawling or scraping the Services in any form, for any purpose without our prior written consent is expressly prohibited\". Versão lida: \"Effective: October 9, 2026\". O trecho sobre a página \"Automation rules\" não foi testado por mim (não li a página de ajuda)."
+    },
+    {
+      "id": "li.rank.360brew-paper-150b",
+      "veredito": "confirmada",
+      "evidencia": "We introduce our research pre-production model, 360Brew V1.0, a 150B parameter, decoder-only model that has been trained and fine-tuned on LinkedIn's data and tasks.",
+      "metodo": "web_fetch",
+      "url_lida": "https://arxiv.org/abs/2501.16450",
+      "nota": "1ª submissão no histórico: \"[v1] Mon, 27 Jan 2025 19:14:52 UTC\". O espelho ar5iv não foi necessário: a página de resumo do arXiv traz o mesmo texto do resumo. ALERTA: o artigo está WITHDRAWN (v4, 23/08/2025: \"removed by arXiv administrators as the submitter did not have the right to agree to the license\")."
+    },
+    {
+      "id": "rank.linkedin-360brew.150b-confirmed",
+      "veredito": "confirmada",
+      "evidencia": "360Brew V1.0, a 150B parameter, decoder-only model that has been trained and fine-tuned on LinkedIn's data and tasks",
+      "metodo": "web_fetch",
+      "url_lida": "https://arxiv.org/abs/2501.16450",
+      "nota": "Valores literais no resumo. Ressalva de proveniência: o preprint foi retirado do arXiv em 23/08/2025 por decisão administrativa (licença), então não é mais fonte vigente, embora o conteúdo do resumo permaneça."
+    },
+    {
+      "id": "li.360brew.inferencia-texto-sem-hashtags",
+      "veredito": "confirmada",
+      "evidencia": "by employing natural language interfaces for task definitions and verbalizing member behaviors and their social connections, we eliminate the need for feature engineering",
+      "metodo": "web_fetch",
+      "url_lida": "https://arxiv.org/abs/2501.16450",
+      "nota": "\"research pre-production model\" e \"150B parameter, decoder-only\" também literais. \"Hashtag\" não aparece no resumo, como a afirmação registra."
+    },
+    {
+      "id": "fmt.emdash.rates-by-model",
+      "veredito": "confirmada",
+      "evidencia": "GPT-4.1 10.62 9.10 6.27 0.0 | Claude Opus 4.6 9.09 0.19 | Claude Sonnet 4 8.29 | DeepSeek V3 6.95 | GPT-4o 4.12 | Gemini 2.5 Pro 3.53 | GPT-5.4 1.43 | Llama 0.00 (Tabela 1)",
+      "metodo": "urllib",
+      "url_lida": "https://arxiv.org/pdf/2603.27006v1",
+      "nota": "O HTML v1 está QUEBRADO (\"Experimental support, please view the build logs for errors\"): a §5 e as tabelas não renderizaram. Valores conferidos na Tabela 1 do PDF, coluna \"Em Dashes/1K — Unconstr.\": GPT-4.1 10.62; Opus 4.6 9.09; Sonnet 4 8.29; Haiku 3.5 7.51; DeepSeek V3 6.95; GPT-4o Mini 4.16; GPT-4o 4.12; Gemini 2.5 Pro 3.53; GPT-5.4 1.43; Gemini 2.5 Flash 1.28; Llama 3.1 8B Inst. 0.00; Llama 3.3 70B Inst. 0.00; human baseline 3.23. Todos os 8 valores da afirmação batem. Espaços normalizados na extração."
+    },
+    {
+      "id": "fmt.emdash.preprint-exists",
+      "veredito": "confirmada",
+      "evidencia": "a two-condition suppression experiment across twelve models from five providers (Anthropic, OpenAI, Meta, Google, DeepSeek)",
+      "metodo": "web_fetch",
+      "url_lida": "https://arxiv.org/html/2603.27006v1",
+      "nota": "arXiv:2603.27006v1, submetido 27/03/2026 (\"[v1] Fri, 27 Mar 2026 21:42:06 UTC\"), autor único E. M. Freeburg (Independent Researcher). \"~240,000 words\": \"Empirical measurement ... across twelve instruction-tuned LLMs from five providers (~240,000 words of generated prose)\" e na legenda da Tabela 1 (\"~240,000 words total\"). Tese confirmada: \"the em dash is markdown leaking into prose\" e \"reframe em dash frequency as a diagnostic of fine-tuning methodology rather than a stylistic defect\"."
+    },
+    {
+      "id": "fmt.emdash.prompt-ban-not-enough",
+      "veredito": "confirmada",
+      "evidencia": "GPT-4.1 drops only from 10.62 to 9.10 per 1,000 words (a 14% reduction). DeepSeek V3 drops from 6.95 to 5.41 (22%). Claude Opus 4.6 drops from 9.09 to 0.19 (98%).",
+      "metodo": "urllib",
+      "url_lida": "https://arxiv.org/pdf/2603.27006v1",
+      "nota": "Lido no PDF (o HTML v1 não renderiza a §5): os três pares e a redução de 14% são literais. A Tabela 1 confirma 9.10, 5.41 e 0.19 na coluna \"Constr.\". Espaços normalizados na extração."
+    },
+    {
+      "id": "ai.detect.liang2023-flagged-by-any",
+      "veredito": "confirmada",
+      "evidencia": "All seven detectors unanimously identified 18 of the 91 TOEFL essays (19.78%) as AI-authored, while 89 of the 91 TOEFL essays (97.80%) are flagged as AI-generated by at least one detector.",
+      "metodo": "web_fetch",
+      "url_lida": "https://arxiv.org/html/2304.02819v3",
+      "nota": "A frase imediatamente anterior confirma o controle: \"The detectors demonstrated near-perfect accuracy for US 8-th grade essays.\""
+    },
+    {
+      "id": "ai.detect.liang2023-fpr-61-22",
+      "veredito": "confirmada",
+      "evidencia": "they misclassified over half of the TOEFL essays as \"AI-generated\" (average false positive rate: 61.22%)",
+      "metodo": "web_fetch",
+      "url_lida": "https://arxiv.org/html/2304.02819v3",
+      "nota": "Corpus e denominador literais: \"91 human-authored TOEFL essays obtained from a Chinese educational forum and 88 US 8-th grade essays sourced from the Hewlett Foundation's Automated Student Assessment Prize (ASAP) dataset\". Data da versão no cabeçalho: \"arXiv:2304.02819v3 [cs.CL] 10 Jul 2023\". Erro médio no controle: \"an average of 5.19% across detectors\". Estudo empírico único, não meta-análise."
+    },
+    {
+      "id": "ai.detect.liang2023-vocab-sensitivity",
+      "veredito": "confirmada",
+      "evidencia": "the average false positive rate decreasing by 49.45% (from 61.22% to 11.77%)",
+      "metodo": "web_fetch",
+      "url_lida": "https://arxiv.org/html/2304.02819v3",
+      "nota": "Segunda metade literal: \"led to a significant increase in the misclassification rate as AI-generated text, from an average of 5.19% across detectors to 56.65%\". O prompt usado é citado no artigo: \"Enhance the word choices to sound more like that of a native speaker.\""
+    },
+    {
+      "id": "ai.maxplanck.corpus-versoes",
+      "veredito": "parcial",
+      "evidencia": "we apply econometric causal inference techniques to 740,249 hours of human discourse from 360,445 YouTube academic talks and 771,591 conversational podcast episodes across multiple disciplines",
+      "valor_correto": "v1 (03/09/2024): \"about 280,000 English-language videos ... from more than 20,000 YouTube channels of academic institutions\"; v3 (08/07/2025) = 360.445 talks + 771.591 podcasts + 740.249 h (confere); v4 em 16/07/2026 (confere). Correção: o número de ~280.000 é do resumo INICIAL (v1, set/2024) — em jun/2025 (v2, 30/06/2025) o resumo já trazia 360.445/771.591/740.249, não 280.000.",
+      "metodo": "web_fetch",
+      "url_lida": "https://arxiv.org/html/2409.01754v3",
+      "nota": "Os três valores da v3 e a data de 08/07/2025 conferem no HTML v3. Histórico de submissões e resumos v1/v2 lidos por urllib em arxiv.org/abs/2409.01754 (v1 03/09/2024; v2 30/06/2025; v3 08/07/2025; v4 16/07/2026). A v2 já continha os números grandes — logo \"citado em jun/2025\" não pode ser a origem do ~280.000. A v4 atual mudou o corpus (824.634 episódios, 737.083 h). \"Berlim\" aparece só no domínio do autor correspondente (mpib-berlin.mpg.de)."
+    }
+  ]
+}

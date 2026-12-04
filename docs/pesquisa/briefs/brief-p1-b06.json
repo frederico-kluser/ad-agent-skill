@@ -1,0 +1,214 @@
+{
+ "pass": 1,
+ "batch": 6,
+ "total": 18,
+ "sources": [
+  "excalidraw-com",
+  "exiftool-org",
+  "github-api-humanizer",
+  "github-com-asciinema-agg",
+  "github-com-blader-humanizer",
+  "github-com-blader-humanizer-blob-main-readme-md",
+  "github-com-bluesky-social-atproto-discussions-4832"
+ ],
+ "items": [
+  {
+   "id": "tool.excalidraw",
+   "claim": "Excalidraw é um whiteboard open source de estilo desenhado à mão, colaborativo e com criptografia ponta a ponta, liberado sob licença MIT. O app web guarda os desenhos no armazenamento do navegador, que pode ser limpo; o próprio app orienta salvar em arquivo regularmente.",
+   "value": "MIT",
+   "tipo": "codigo-aberto",
+   "confianca": "alta",
+   "fonte": "excalidraw-com",
+   "fonte_titulo": "Excalidraw Whiteboard (app web)",
+   "nivel": "A",
+   "url": "https://excalidraw.com"
+  },
+  {
+   "id": "priv.exif.exiftool-not-guaranteed",
+   "claim": "ExifTool avisa que não garante remover metadados por completo. Em JPEG remove todos os segmentos APP (exceto Adobe APP14, que não sai por padrão) e os trailers, o que na prática apaga todos os metadados; para os demais formatos a documentação ressalva (trecho truncado na leitura): conferir o arquivo final.",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "exiftool-org",
+   "fonte_titulo": "ExifTool by Phil Harvey",
+   "nivel": "A",
+   "url": "https://exiftool.org"
+  },
+  {
+   "id": "ai.humanizer.stars",
+   "claim": "O repositório blader/humanizer (licença MIT, último push em 19/11/2026) tinha 76.666 estrelas em 03/12/2026 pela API do GitHub; o número cresce rápido (o manual cita >74 mil em nov/2026).",
+   "value": 76666,
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "github-api-humanizer",
+   "fonte_titulo": "GitHub API — blader/humanizer (estrelas, licença, último push)",
+   "nivel": "A",
+   "url": "https://api.github.com/repos/blader/humanizer"
+  },
+  {
+   "id": "tool.agg",
+   "claim": "O agg converte gravações asciinema (.cast) em GIF otimizado via gifski; o README lista só saída GIF, sem MP4/WebM. Entrada: arquivo local, stdin ou URL HTTP(S). Uso: `agg demo.cast demo.gif`. Release mais recente: v1.9.0 (29/05/2026).",
+   "value": "GIF (gifski); v1.9.0, 29/05/2026",
+   "tipo": "codigo-aberto",
+   "confianca": "moderada",
+   "fonte": "github-com-asciinema-agg",
+   "fonte_titulo": "asciinema/agg — página do repositório no GitHub (README e releases)",
+   "nivel": "A",
+   "url": "https://github.com/asciinema/agg"
+  },
+  {
+   "id": "fmt.emoji.bullets-decorative-headings",
+   "claim": "blader/humanizer #20 (títulos decorativos) manda usar sentence case e remover emojis e setas ('🚀 Launch Phase:'); #19 manda remover o negrito decorativo. A Wikipedia lista emoji no início de títulos ou itens de lista, listas verticais com cabeçalho em linha e excesso de negrito.",
+   "value": "",
+   "tipo": "codigo-aberto",
+   "confianca": "moderada",
+   "fonte": "github-com-blader-humanizer",
+   "fonte_titulo": "blader/humanizer (README)",
+   "nivel": "A",
+   "url": "https://github.com/blader/humanizer"
+  },
+  {
+   "id": "fmt.triads.forced-triads",
+   "claim": "O blader/humanizer lista 'Forced triads' (#6: 'innovation, inspiration, and insights'; três exemplos mais uma lição) e manda usar o número de itens que o sentido pede. A Wikipedia diz que LLMs a usam em excesso para parecer mais completos, e que o sinal é mais forte onde ninguém acrescentaria floreios.",
+   "value": "",
+   "tipo": "codigo-aberto",
+   "confianca": "moderada",
+   "fonte": "github-com-blader-humanizer",
+   "fonte_titulo": "blader/humanizer (README)",
+   "nivel": "A",
+   "url": "https://github.com/blader/humanizer"
+  },
+  {
+   "id": "fmt.dash.alternatives-blader-8",
+   "claim": "blader/humanizer #8 ('Dashes as the universal connector', weak alone): trocar travessões por pontos, vírgulas, dois-pontos ou parênteses, ou imitar uma amostra do autor que usa travessões. A Wikipedia aponta vírgulas, parênteses e dois-pontos como o que humanos usariam no lugar.",
+   "value": "",
+   "tipo": "codigo-aberto",
+   "confianca": "moderada",
+   "fonte": "github-com-blader-humanizer",
+   "fonte_titulo": "blader/humanizer (README)",
+   "nivel": "A",
+   "url": "https://github.com/blader/humanizer"
+  },
+  {
+   "id": "fmt.curly-quotes.weak-alone",
+   "claim": "O blader/humanizer (#21) marca 'Curly quotation marks' como 'weak alone' (só age com outros indícios no trecho) e corrige para aspas retas; a Wikipedia lista aspas e apóstrofos curvos em vez de retos como marcador.",
+   "value": "",
+   "tipo": "codigo-aberto",
+   "confianca": "moderada",
+   "fonte": "github-com-blader-humanizer",
+   "fonte_titulo": "blader/humanizer (README)",
+   "nivel": "A",
+   "url": "https://github.com/blader/humanizer"
+  },
+  {
+   "id": "fmt.blader.policy-weak-alone",
+   "claim": "Política do blader/humanizer: padrões numerados do mais forte ao mais fraco; edita qualquer um dos 5 primeiros numa só ocorrência e só age em padrões 'weak alone' (travessão, aspas curvas, qualificadores empilhados, hifens) quando há outros indícios no mesmo trecho, porque um autor cuidadoso pode usá-los de propósito.",
+   "value": "weak alone: travessão, aspas curvas, qualificadores empilhados, hifens",
+   "tipo": "codigo-aberto",
+   "confianca": "moderada",
+   "fonte": "github-com-blader-humanizer",
+   "fonte_titulo": "blader/humanizer (README)",
+   "nivel": "A",
+   "url": "https://github.com/blader/humanizer"
+  },
+  {
+   "id": "fmt.chatbot-residue.great-question",
+   "claim": "O blader/humanizer (#22, 'Chatbot residue') lista frases como 'Great question! ... I hope this helps!' e manda remover o invólucro e manter o conteúdo.",
+   "value": "",
+   "tipo": "codigo-aberto",
+   "confianca": "moderada",
+   "fonte": "github-com-blader-humanizer",
+   "fonte_titulo": "blader/humanizer (README)",
+   "nivel": "A",
+   "url": "https://github.com/blader/humanizer"
+  },
+  {
+   "id": "ai.humanizer.label-not-in-readme",
+   "claim": "A hierarquia se confirma no README (os 5 primeiros dos 26 padrões são os 'most common signs' e são editados 'on one sighting'), mas 'armadilhas retóricas de morte instantânea' e 'vícios primários' são termos do manual: o README não os usa.",
+   "value": "",
+   "tipo": "codigo-aberto",
+   "confianca": "alta",
+   "fonte": "github-com-blader-humanizer-blob-main-readme-md",
+   "fonte_titulo": "humanizer/README.md at main · blader/humanizer",
+   "nivel": "A",
+   "url": "https://github.com/blader/humanizer/blob/main/README.md"
+  },
+  {
+   "id": "ai.humanizer.not-for-detectors",
+   "claim": "O README declara que o Humanizer 'edits for human readers. It does not try to get past AI detectors, and detectors still flag most of its output'. A Wikipédia EN diz que detectores têm taxas de erro não triviais e cita um estudo de 2025 em que humanos não distinguiram texto de LLM melhor que o acaso.",
+   "value": "não tenta passar por detectores",
+   "tipo": "codigo-aberto",
+   "confianca": "alta",
+   "fonte": "github-com-blader-humanizer-blob-main-readme-md",
+   "fonte_titulo": "humanizer/README.md at main · blader/humanizer",
+   "nivel": "A",
+   "url": "https://github.com/blader/humanizer/blob/main/README.md"
+  },
+  {
+   "id": "ai.pattern.not-x-but-y.pt-adaptation",
+   "claim": "O padrão está no README #1 ('It's not just a feature, it's a shift.'), mas 'Não é apenas uma biblioteca, é uma mudança de paradigma' é adaptação do manual, sem ocorrência literal na fonte. Equivalentes PT na Wikipédia PT: 'não apenas... mas...', 'não é só..., é...', 'não é..., é...', 'nem..., nem..., apenas...'.",
+   "value": "não apenas... mas... | não é só..., é... | não é..., é... | nem..., nem..., apenas...",
+   "tipo": "codigo-aberto",
+   "confianca": "moderada",
+   "fonte": "github-com-blader-humanizer-blob-main-readme-md",
+   "fonte_titulo": "humanizer/README.md at main · blader/humanizer",
+   "nivel": "A",
+   "url": "https://github.com/blader/humanizer/blob/main/README.md"
+  },
+  {
+   "id": "ai.humanizer.catalog-names",
+   "claim": "Catálogo do README (#1 a #26), do mais forte ao mais fraco: #1 Not X but Y, #2 fechos de uma linha e fragmentos, #3 ditados que soam profundos, #4 abertura encenada, #5 argumentar contra ninguém; #8, #9, #10, #11 e #21 são 'weak alone'. Lista completa em value.",
+   "value": "1 Not X but Y; 2 fechos de uma linha e fragmentos dramáticos; 3 ditados que soam profundos; 4 abertura encenada antes do ponto; 5 argumentar contra ninguém; 6 tríades forçadas; 7 aberturas de frase repetidas; 8 travessões como conector universal (weak alone); 9 qualificadores empilhados (weak alone); 10 pares hifenizados em todo lugar (weak alone); 11 voz passiva e sujeito ausente (weak alone); 12 palavras de IA superusadas; 13 significância inflada; 14 conexão ou associação vaga; 15 frases em -ing rasas; 16 linguagem de vendas; 17 autoridade emprestada; 18 evitar is/are/has; 19 negrito como decoração; 20 títulos decorativos; 21 aspas curvas (weak alone); 22 resíduo de chatbot; 23 avisos de limite de conhecimento e palpites; 24 título repetido na primeira frase; 25 escrever sobre o documento em vez do assunto; 26 reexplicar o que o leitor já sabe",
+   "tipo": "codigo-aberto",
+   "confianca": "alta",
+   "fonte": "github-com-blader-humanizer-blob-main-readme-md",
+   "fonte_titulo": "humanizer/README.md at main · blader/humanizer",
+   "nivel": "A",
+   "url": "https://github.com/blader/humanizer/blob/main/README.md"
+  },
+  {
+   "id": "ai.pattern.staged-openers.aqui-vai-a-verdade",
+   "claim": "O README exemplifica a abertura encenada com 'Here's the thing.' (≈ 'O ponto é este.'), 'Honestly?' e 'The hard part is...'; 'Here's the truth' ('Aqui vai a verdade:') não aparece na fonte lida: tratar 'Aqui vai a verdade:' como adaptação do manual.",
+   "value": "Here's the thing.",
+   "tipo": "codigo-aberto",
+   "confianca": "moderada",
+   "fonte": "github-com-blader-humanizer-blob-main-readme-md",
+   "fonte_titulo": "humanizer/README.md at main · blader/humanizer",
+   "nivel": "A",
+   "url": "https://github.com/blader/humanizer/blob/main/README.md"
+  },
+  {
+   "id": "ai.humanizer.catalog-26-top5-on-sight",
+   "claim": "O README do blader/humanizer (branch main, lido em 2026-12-03) cataloga 26 padrões numerados do mais forte e comum ao mais fraco e reescreve qualquer um dos 5 primeiros 'on one sighting' (à primeira ocorrência); eles são os 'most common signs' de escrita de IA.",
+   "value": "26 padrões; 5 primeiros à primeira ocorrência",
+   "tipo": "codigo-aberto",
+   "confianca": "alta",
+   "fonte": "github-com-blader-humanizer-blob-main-readme-md",
+   "fonte_titulo": "humanizer/README.md at main · blader/humanizer",
+   "nivel": "A",
+   "url": "https://github.com/blader/humanizer/blob/main/README.md"
+  },
+  {
+   "id": "ai.pattern.dramatic-closers.sem-atalhos",
+   "claim": "O README cita 'No prior. No nostalgia.' como fragmento dramático; 'Sem nostalgia' corresponde a 'No nostalgia', mas 'Sem atalhos' ('No shortcuts') não aparece na fonte lida: tratar 'Sem atalhos. Sem nostalgia.' como adaptação parcial do manual.",
+   "value": "No prior. No nostalgia.",
+   "tipo": "codigo-aberto",
+   "confianca": "moderada",
+   "fonte": "github-com-blader-humanizer-blob-main-readme-md",
+   "fonte_titulo": "humanizer/README.md at main · blader/humanizer",
+   "nivel": "A",
+   "url": "https://github.com/blader/humanizer/blob/main/README.md"
+  },
+  {
+   "id": "med.all.crop-recompress",
+   "claim": "Recorte: o Help do X só garante foto única inteira entre 3:4 e 2:1; o cliente do Bluesky redimensiona/comprime para caber em 4000 px e 2.000.000 bytes. Acima do limite, as docs lidas descrevem limite/validação (X: 'photos can be up to 5MB'), não 'recompressão agressiva'.",
+   "value": "X sem corte 3:4–2:1; Bluesky 4000 px/2000000 bytes",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "github-com-bluesky-social-atproto-discussions-4832",
+   "fonte_titulo": "Increasing Bluesky Post Image Size Limit (Discussion #4832, Dev Announcements)",
+   "nivel": "A",
+   "url": "https://github.com/bluesky-social/atproto/discussions/4832"
+  }
+ ]
+}

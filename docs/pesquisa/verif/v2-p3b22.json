@@ -1,0 +1,128 @@
+{
+  "verificador": "V2-P3B22",
+  "pass": 3,
+  "batch": 22,
+  "registros": [
+    {
+      "id": "bsky.thread.reply-ref",
+      "veredito": "confirmada",
+      "evidencia": "\"reply\": { \"type\": \"ref\", \"ref\": \"#replyRef\" } ... \"replyRef\": { ... \"required\": [\"root\", \"parent\"], \"root\": { \"type\": \"ref\", \"ref\": \"com.atproto.repo.strongRef\" }",
+      "metodo": "urllib",
+      "url_lida": "https://raw.githubusercontent.com/bluesky-social/atproto/main/packages/bsky/lexicons/app/bsky/feed/post.json",
+      "nota": "O #replyRef esta no lexicon (packages/bsky/lexicons/app/bsky/feed/post.json), nao no Composer.tsx citado; o Composer.tsx (baixado e lido) usa thread.posts/ThreadDraft/isPartOfThread em 100+ linhas (ex.: 381, 428, 1116-1122, 1548) e publica com 'thread: filteredThread'."
+    },
+    {
+      "id": "hn.ai-comments-banned",
+      "veredito": "confirmada",
+      "evidencia": "\"Don't post generated text or AI-edited text. HN is for conversation between humans.\" / \"Please don't put generated text in HN posts.\"",
+      "metodo": "web_fetch",
+      "url_lida": "https://news.ycombinator.com/newsguidelines.html",
+      "nota": "As duas frases sao literais: a primeira em In Comments, a segunda em In Submissions (seguida de \"Write your text yourself—HN is for sharing between humans. For the same reason, please don't automate posting.\")."
+    },
+    {
+      "id": "hn.title.site-and-media",
+      "veredito": "confirmada",
+      "evidencia": "\"If the title includes the name of the site, please take it out\" / \"If you submit a video or pdf, please warn us by appending [video] or [pdf] to the title\" / \"Please submit the original source\"",
+      "metodo": "web_fetch",
+      "url_lida": "https://news.ycombinator.com/newsguidelines.html",
+      "nota": "Tres trechos literais em In Submissions; a pagina nao restringe o aviso [video]/[pdf] a nenhum tipo de conta."
+    },
+    {
+      "id": "li.slop.button-mechanics",
+      "veredito": "confirmada",
+      "evidencia": "\"These reports help inform our classifiers.\" \"If a post receives enough community feedback, the author may see a message in their post analytics\"",
+      "metodo": "web_fetch",
+      "url_lida": "https://news.linkedin.com/2026/how-linkedin-is-tackling-ai-slop",
+      "nota": "A pagina oficial confirma o sinal de treino (classifiers) e a dica em Post analytics no limiar; nao diz que o flag remove o post. A parte \"some para quem sinalizou\" vem do 404 Media, lida apenas via resumo LIGA.net (\"После отправки жалобы сообщение исчезает из ленты\"); a data 8/out de Jurka aparece em SocialDay (\"Tim Jurka announced on 8 October\"). Original do 404 Media nao lido."
+    },
+    {
+      "id": "li.slop.button-1m-uses",
+      "veredito": "confirmada",
+      "evidencia": "Within the first two weeks after launching the \"Seems like AI slop\" feedback option in August, more than one million members have used it",
+      "metodo": "web_fetch",
+      "url_lida": "https://news.linkedin.com/2026/how-linkedin-is-tackling-ai-slop",
+      "nota": "A pagina oficial tambem traz o resumo \"More than 1 million members have used the new ... button since we rolled it out in August\". SocialDay (4/nov/2026) sustenta a variante de tres semanas (\"drew over one million uses in its first three weeks\", anuncio de Jurka em 8/out); TNW (30/jul/2026) data o lancamento. SMT e Gadget Review nao foram lidos; a faixa \"2-3 semanas\" e compativel com a fonte primaria."
+    },
+    {
+      "id": "li.slop.views-minus-40",
+      "veredito": "confirmada",
+      "evidencia": "Recent efforts have already helped reduce views of content classified as AI slop by 40%",
+      "metodo": "web_fetch",
+      "url_lida": "https://news.linkedin.com/2026/how-linkedin-is-tackling-ai-slop",
+      "nota": "A ressalva do brief (mede a distribuicao do que ja foi classificado, nao o volume de IA publicado) e inferencia editorial, nao frase do LinkedIn; e coerente com \"backend content classifiers to spot and limit distribution of AI slop\"."
+    },
+    {
+      "id": "li.slop.definition",
+      "veredito": "confirmada",
+      "evidencia": "low-effort, likely AI-generated content that may sound polished on the surface but lacks a clear point of view, unique perspective, or substance. It goes beyond style",
+      "metodo": "web_fetch",
+      "url_lida": "https://news.linkedin.com/2026/how-linkedin-is-tackling-ai-slop",
+      "nota": "A frase continua: \"to include content that feels generic, repetitive, recycled, or designed primarily to game attention rather than add to a meaningful conversation.\" O brief reproduz o conteudo sem distorcao."
+    },
+    {
+      "id": "med.linkedin.video.pages",
+      "veredito": "confirmada",
+      "evidencia": "Max file size - 5 GB / Max video duration - 10 minutes / We no longer support AVI, QuickTime, or MOV files. / Last updated: 4 years ago",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.linkedin.com/help/linkedin/answer/a1311816?lang=en",
+      "nota": "A comparacao com 15 min de membros confirma-se em artigo separado do Help (answer/a548372: \"Maximum video duration: 15 minutes\", 5 GB, MOV/AVI suportados). A versao zh (URL sem ?lang=en) mostra \"上次更新: 1 年前\", traducao automatica com data divergente da pagina EN."
+    },
+    {
+      "id": "hn.show.supabase.beta-opening-comment",
+      "veredito": "confirmada",
+      "evidencia": "{\"by\":\"kiwicopple\",\"time\":1607006522,\"text\":\"Hey HN, Supabase is an open source Firebase alternative. We're building the features of Firebase using enterprise-grade open source tools.",
+      "metodo": "web_fetch",
+      "url_lida": "https://hacker-news.firebaseio.com/v0/item/25289254.json",
+      "nota": "A API confirma o comentario (by kiwicopple, 03/12/2020) e a historia 25289233 \"Supabase Beta: Auth, SQL Editor, Benchmarks\" (kiwicopple, time 1607006432), cujo kids[0] e 25289254. O texto segue \"We're particularly focused on scalability.\""
+    },
+    {
+      "id": "tool.vhs.set-size",
+      "veredito": "confirmada",
+      "evidencia": "Set Columns cannot be combined with Set Width — use one or the other / Set Rows cannot be combined with Set Height / Set up a 1200x600 terminal with 46px font",
+      "metodo": "urllib",
+      "url_lida": "https://raw.githubusercontent.com/charmbracelet/vhs/main/README.md",
+      "nota": "README: Columns 100 e Rows 40 em \"character cells\"; exemplos Width 300 e Height 1000. Que Width/Height sao px e confirmado pelo codigo (vhs.go:199-202: width := style.Width - padding - margin; erro \"could not fit the terminal in %dx%d pixels\")."
+    },
+    {
+      "id": "tool.vhs.output-formats",
+      "veredito": "confirmada",
+      "evidencia": "You can specify more than one output in a tape file which will render them to the respective locations. Output out.gif / Output out.mp4 / Output out.webm / Output frames/ # PNG sequence",
+      "metodo": "urllib",
+      "url_lida": "https://raw.githubusercontent.com/charmbracelet/vhs/main/README.md",
+      "nota": "O README mostra exatamente as quatro linhas Output e diz que varias sao renderizadas; nao ha limite de formatos por tape."
+    },
+    {
+      "id": "tool.vhs.set-appearance",
+      "veredito": "confirmada",
+      "evidencia": "Set Theme \"Catppuccin Frappe\" ... base 16 colors and foreground + background ... Set MarginFill \"#6B50FF\" ... Set BorderRadius 10 ... (Colorful, ColorfulRight, Rings, RingsRight)",
+      "metodo": "urllib",
+      "url_lida": "https://raw.githubusercontent.com/charmbracelet/vhs/main/README.md",
+      "nota": "Padding e Margin ditos \"in pixels\"; lista de temas via `vhs themes`. MarginFill aceita cor ou arquivo: video.go:82 `func marginFillIsColor(marginFill string) bool { return strings.HasPrefix(marginFill, \"#\") }` (nao-# = arquivo); o README so exemplifica cor."
+    },
+    {
+      "id": "cmp.autoral.foto-autorizacao",
+      "veredito": "confirmada",
+      "evidencia": "VII - as obras fotográficas e as produzidas por qualquer processo análogo ao da fotografia / Art. 29. Depende de autorização prévia e expressa do autor a utilização da obra, por quaisquer modalidades",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.planalto.gov.br/ccivil_03/leis/l9610.htm",
+      "nota": "Art. 44: \"O prazo de proteção aos direitos patrimoniais sobre obras audiovisuais e fotográficas será de setenta anos, a contar de 1° de janeiro do ano subseqüente ao de sua divulgação.\" Lei em vigor (art. 114)."
+    },
+    {
+      "id": "med.postel.nov2026-midia-69pct",
+      "veredito": "confirmada",
+      "evidencia": "33% led with a number and 69% had a photo or video. ... How the 61 viral startup posts opened. 69% had a photo or video (23% a video)",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.postel.app/viral/founders",
+      "nota": "A URL do brief (/viral/ai) e a pagina de IA, com outros numeros (214 posts, 62% midia, 33% video, mediana 264); os 69% / 61 posts / 23% video estao em /viral/founders (janela 2-29/nov/2026). Corrigir a URL na fonte."
+    },
+    {
+      "id": "hook.postel.coorte-ia-nov2026",
+      "veredito": "parcial",
+      "evidencia": "Of the 214 AI posts that went viral on X in the four weeks from November 2 to November 29, 2026 ... 29% led with a number and 62% had a photo or video. The median one was 264 characters",
+      "valor_correto": "Edicao atual (2-29/nov/2026): 214 posts virais de IA, 29% abriram com numero, 62% tinham foto ou video (33% video), mediana de 264 caracteres.",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.postel.app/viral/ai",
+      "nota": "A janela citada (26/out-22/nov) e a edicao semanal anterior, que nao esta mais na pagina; Wayback/CDX sem snapshot no periodo (retorno []). Os valores 217/31%/66%/277 nao aparecem na pagina hoje. O 277 coincide com a mediana atual dos 61 posts de fundadores (/viral/founders) — possivel mistura de paginas, reconferir antes de citar."
+    }
+  ]
+}

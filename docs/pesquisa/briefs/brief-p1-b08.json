@@ -1,0 +1,214 @@
+{
+ "pass": 1,
+ "batch": 8,
+ "total": 18,
+ "sources": [
+  "github-com-twitter-the-algorithm-blob-main-home-mixer-server-src-main-scala-com-",
+  "github-com-twitter-the-algorithm-ml-blob-78c3235eee5b4e111ccacb7d48e80eca019e480",
+  "github-com-twitter-the-algorithm-ml-blob-main-projects-home-recap-readme-md",
+  "github-com-xai-org-x-algorithm",
+  "github-com-xai-org-x-algorithm-commits-main-home-mixer",
+  "gov-br-anpd-pt-br-centrais-de-conteudo-materiais-educativos-e-publicacoes-guia-o",
+  "help-producthunt-com-en-articles-17834537-4-build-your-product-page"
+ ],
+ "items": [
+  {
+   "id": "x.div23.discount-formula",
+   "claim": "DiversityDiscountProvider.scala (2023): desconto = (1 − Floor) × Decay^posição + Floor, com Decay 0,5 e Floor 0,25; posição = rank por score entre posts do mesmo autor. Multiplicadores: 1º 100%; 2º 62,5%; 3º 43,75%; 4º 34,4%; 5º ~29,7%; piso 25% (assíntota). Não é '−50% por post' nem 'piso após 4 posts'.",
+   "value": "Decay 0,5; Floor 0,25; 1º 100%, 2º 62,5%, 3º 43,75%, 4º 34,4%, 5º ~29,7%",
+   "tipo": "codigo-aberto",
+   "confianca": "alta",
+   "fonte": "github-com-twitter-the-algorithm-blob-main-home-mixer-server-src-main-scala-com-",
+   "fonte_titulo": "the-algorithm/home-mixer/.../scored_tweets/scorer/DiversityDiscountProvider.scala",
+   "nivel": "A",
+   "url": "https://github.com/twitter/the-algorithm/blob/main/home-mixer/server/src/main/scala/com/twitter/home_mixer/product/scored_tweets/scorer/DiversityDiscountProvider.scala"
+  },
+  {
+   "id": "x.w23.good-click-v2-not-dwell",
+   "claim": "O +10 do manual é good_click_v2 (2023): probabilidade de clicar na conversa do tweet e ficar ali pelo menos 2 minutos. A 1ª versão do README dizia 11. Em 2026 o peso de 'dwell' foi 0 em 13/ago e 0,05 desde 25/ago/2026 (F6, terceiro).",
+   "value": "good_click_v2 = 10,0 (2023); dwell 0 → 0,05 em 25/ago/2026 (F6)",
+   "tipo": "codigo-aberto",
+   "confianca": "alta",
+   "fonte": "github-com-twitter-the-algorithm-ml-blob-78c3235eee5b4e111ccacb7d48e80eca019e480",
+   "fonte_titulo": "the-algorithm-ml/projects/home/recap/README.md @78c3235 (versão anterior ao commit b852108)",
+   "nivel": "A",
+   "url": "https://github.com/twitter/the-algorithm-ml/blob/78c3235eee5b4e111ccacb7d48e80eca019e480c/projects/home/recap/README.md?plain=1"
+  },
+  {
+   "id": "x.w23.reply-13-5-vs-27",
+   "claim": "13,5 é o scored_tweets_model_weight_reply do README atual do the-algorithm-ml (2023); a 1ª versão (commit 78c3235) listava reply = 27, depois corrigido. Não é valor de 2026: segundo F6 (nov/2026), reply vale ~7× o like.",
+   "value": "reply 13,5 (README atual); 27 (1ª versão)",
+   "tipo": "codigo-aberto",
+   "confianca": "alta",
+   "fonte": "github-com-twitter-the-algorithm-ml-blob-78c3235eee5b4e111ccacb7d48e80eca019e480",
+   "fonte_titulo": "the-algorithm-ml/projects/home/recap/README.md @78c3235 (versão anterior ao commit b852108)",
+   "nivel": "A",
+   "url": "https://github.com/twitter/the-algorithm-ml/blob/78c3235eee5b4e111ccacb7d48e80eca019e480c/projects/home/recap/README.md?plain=1"
+  },
+  {
+   "id": "x.w23.documented-in-readme-not-hardcoded",
+   "claim": "Em 2023 os pesos do Heavy Ranker estão documentados no README do the-algorithm-ml; o commit b852108 esclarece que NÃO estão hardcoded no código. A 1ª versão do README (commit 78c3235) listava reply = 27. Em 2026 o param.rs só foi publicado em 13/ago/2026 (F6); antes não havia constantes (F7).",
+   "value": "",
+   "tipo": "codigo-aberto",
+   "confianca": "moderada",
+   "fonte": "github-com-twitter-the-algorithm-ml-blob-78c3235eee5b4e111ccacb7d48e80eca019e480",
+   "fonte_titulo": "the-algorithm-ml/projects/home/recap/README.md @78c3235 (versão anterior ao commit b852108)",
+   "nivel": "A",
+   "url": "https://github.com/twitter/the-algorithm-ml/blob/78c3235eee5b4e111ccacb7d48e80eca019e480c/projects/home/recap/README.md?plain=1"
+  },
+  {
+   "id": "x.w23.reply-engaged-by-author-75",
+   "claim": "75,0 é o peso de 2023 de scored_tweets_model_weight_reply_engaged_by_author no README do twitter/the-algorithm-ml. Não é peso do Phoenix: o param.rs de 2026, publicado em 13/ago/2026, tem outros valores (ver Q3.1).",
+   "value": "reply_engaged_by_author = 75,0 (2023)",
+   "tipo": "codigo-aberto",
+   "confianca": "alta",
+   "fonte": "github-com-twitter-the-algorithm-ml-blob-78c3235eee5b4e111ccacb7d48e80eca019e480",
+   "fonte_titulo": "the-algorithm-ml/projects/home/recap/README.md @78c3235 (versão anterior ao commit b852108)",
+   "nivel": "A",
+   "url": "https://github.com/twitter/the-algorithm-ml/blob/78c3235eee5b4e111ccacb7d48e80eca019e480c/projects/home/recap/README.md?plain=1"
+  },
+  {
+   "id": "x.w23.score-weight-times-probability",
+   "claim": "O README do Heavy Ranker define score = soma, por tipo de engajamento, de (peso) × (probabilidade prevista de engajamento): não são contagens brutas. F6 relata o mesmo aviso no código de 2026: os pesos multiplicam a probabilidade prevista, não contagens.",
+   "value": "score = Σ_i peso_i × P(engajamento_i)",
+   "tipo": "codigo-aberto",
+   "confianca": "alta",
+   "fonte": "github-com-twitter-the-algorithm-ml-blob-main-projects-home-recap-readme-md",
+   "fonte_titulo": "the-algorithm-ml/projects/home/recap/README.md (main)",
+   "nivel": "A",
+   "url": "https://github.com/twitter/the-algorithm-ml/blob/main/projects/home/recap/README.md"
+  },
+  {
+   "id": "x.w23.negative-feedback-v2-74",
+   "claim": "−74 é scored_tweets_model_weight_negative_feedback_v2 (2023): probabilidade de reação negativa — pedir 'show less often' no tweet ou autor, bloquear ou silenciar o autor —, não só de silenciar. É peso do Heavy Ranker, não de 2026.",
+   "value": "negative_feedback_v2 = −74,0 (2023)",
+   "tipo": "codigo-aberto",
+   "confianca": "alta",
+   "fonte": "github-com-twitter-the-algorithm-ml-blob-main-projects-home-recap-readme-md",
+   "fonte_titulo": "the-algorithm-ml/projects/home/recap/README.md (main)",
+   "nivel": "A",
+   "url": "https://github.com/twitter/the-algorithm-ml/blob/main/projects/home/recap/README.md"
+  },
+  {
+   "id": "x.w23.report-369-vs-738",
+   "claim": "369/0,5 = 738 vale para os pesos de 2023 (fav 0,5; report −369). Para 2026, F6 (nov/2026) diz que a denúncia vale ~331× um like e que 'uma denúncia cancela 331 likes' também é erro: os pesos multiplicam probabilidades previstas.",
+   "value": "2023: −369/0,5 = 738×; 2026 (F6): ≈331×",
+   "tipo": "codigo-aberto",
+   "confianca": "moderada",
+   "fonte": "github-com-twitter-the-algorithm-ml-blob-main-projects-home-recap-readme-md",
+   "fonte_titulo": "the-algorithm-ml/projects/home/recap/README.md (main)",
+   "nivel": "A",
+   "url": "https://github.com/twitter/the-algorithm-ml/blob/main/projects/home/recap/README.md"
+  },
+  {
+   "id": "x.w23.asymmetry-27x-150x-vs-2026",
+   "claim": "Em 2023: reply 13,5 = 27× o like (0,5) e reply com réplica do autor 75 = 150×. Em 2026, segundo F6 (nov/2026), reply ≈ 7× o like e reply a post original de seguidor mútuo ≈ 28×: a assimetria existe, com razões bem menores.",
+   "value": "2023: 27× e 150×; 2026 (F6): ≈7× e ≈28×",
+   "tipo": "codigo-aberto",
+   "confianca": "moderada",
+   "fonte": "github-com-twitter-the-algorithm-ml-blob-main-projects-home-recap-readme-md",
+   "fonte_titulo": "the-algorithm-ml/projects/home/recap/README.md (main)",
+   "nivel": "A",
+   "url": "https://github.com/twitter/the-algorithm-ml/blob/main/projects/home/recap/README.md"
+  },
+  {
+   "id": "x.w23.heavy-ranker-weight-list",
+   "claim": "README do twitter/the-algorithm-ml: fav 0,5; retweet 1,0; reply 13,5; good_profile_click 12,0; video_playback50 0,005; reply_engaged_by_author 75,0; good_click 11,0; good_click_v2 10,0; negative_feedback_v2 −74,0; report −369,0.",
+   "value": "fav 0,5; retweet 1,0; reply 13,5; good_profile_click 12,0; video_playback50 0,005; reply_engaged_by_author 75,0; good_click 11,0; good_click_v2 10,0; negative_feedback_v2 −74,0; report −369,0",
+   "tipo": "codigo-aberto",
+   "confianca": "alta",
+   "fonte": "github-com-twitter-the-algorithm-ml-blob-main-projects-home-recap-readme-md",
+   "fonte_titulo": "the-algorithm-ml/projects/home/recap/README.md (main)",
+   "nivel": "A",
+   "url": "https://github.com/twitter/the-algorithm-ml/blob/main/projects/home/recap/README.md"
+  },
+  {
+   "id": "x.hashtags.readme-sem-fator-hashtag",
+   "claim": "O README oficial do X (xai-org/x-algorithm; atualização de 14/08/2026) descreve a nota como probabilidades de ação × pesos no código, mais 3 ajustes: diversidade de autor, desconto fora da rede e boost de novo autor. Nenhum fator de hashtag aparece nos trechos lidos.",
+   "value": "sem fator de hashtag (trechos lidos)",
+   "tipo": "codigo-aberto",
+   "confianca": "moderada",
+   "fonte": "github-com-xai-org-x-algorithm",
+   "fonte_titulo": "xai-org/x-algorithm: Algorithm powering the For You feed on X (README)",
+   "nivel": "A",
+   "url": "https://github.com/xai-org/x-algorithm"
+  },
+  {
+   "id": "x.hashtags.no-ranker-weight",
+   "claim": "No README oficial do ranking do X, o score soma peso × P(ação) só para ações previstas (curtir, responder, repostar, citar, cliques, dwell, seguir, silenciar, bloquear, denunciar); não há ação 'hashtag'. Como o ranker usa texto e tópicos não está documentado nas fontes lidas.",
+   "value": "sem ação 'hashtag' no README",
+   "tipo": "codigo-aberto",
+   "confianca": "moderada",
+   "fonte": "github-com-xai-org-x-algorithm",
+   "fonte_titulo": "xai-org/x-algorithm: Algorithm powering the For You feed on X (README)",
+   "nivel": "A",
+   "url": "https://github.com/xai-org/x-algorithm"
+  },
+  {
+   "id": "x.rank.readme-desconto-fora-da-rede",
+   "claim": "O README oficial do X descreve um desconto fora da rede: posts de contas que o espectador não segue, e também respostas e reposts de contas seguidas, são multiplicados por um fator menor que 1 (valor não dado nos trechos lidos).",
+   "value": "fator < 1",
+   "tipo": "codigo-aberto",
+   "confianca": "moderada",
+   "fonte": "github-com-xai-org-x-algorithm",
+   "fonte_titulo": "xai-org/x-algorithm: Algorithm powering the For You feed on X (README)",
+   "nivel": "A",
+   "url": "https://github.com/xai-org/x-algorithm"
+  },
+  {
+   "id": "x.rank.score-formula-468x",
+   "claim": "README oficial do ranking do X (indexado em 13/ago/2026): Score final = Σ (peso_i × P(ação_i)); os pesos escalam probabilidades previstas, não contagens brutas. Ilustra com denúncia 468× mais pesada que curtida ('1 report cancels out 468 likes'), não 738×.",
+   "value": "468x",
+   "tipo": "codigo-aberto",
+   "confianca": "moderada",
+   "fonte": "github-com-xai-org-x-algorithm",
+   "fonte_titulo": "xai-org/x-algorithm: Algorithm powering the For You feed on X (README)",
+   "nivel": "A",
+   "url": "https://github.com/xai-org/x-algorithm"
+  },
+  {
+   "id": "x.rank.repo-commits-nov2026",
+   "claim": "O repositório oficial xai-org/x-algorithm (home-mixer) teve commits de 'CI agent' em 20, 21, 24 e 25/nov/2026; constantes e parâmetros (decay 0,5; floor 0,25; ×0,75) podem ter mudado desde os valores de ago/2026 citados por terceiros.",
+   "value": "commits 20, 21, 24, 25/nov/2026",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "github-com-xai-org-x-algorithm-commits-main-home-mixer",
+   "fonte_titulo": "History for home-mixer - xai-org/x-algorithm (repositório oficial; só o trecho de datas de commit foi lido)",
+   "nivel": "A",
+   "url": "https://github.com/xai-org/x-algorithm/commits/main/home-mixer"
+  },
+  {
+   "id": "cmp.anpd.banner-consentimento",
+   "claim": "Guia da ANPD: o consentimento para cookies deve ser livre, informado e inequívoco; o banner deve permitir aceitar ou recusar por categoria, sem opções pré-selecionadas nem consentimento tácito, e a revogação deve ser tão fácil quanto o aceite. Orientação oficial.",
+   "value": "banner: aceite/recusa por categoria; revogação fácil",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "gov-br-anpd-pt-br-centrais-de-conteudo-materiais-educativos-e-publicacoes-guia-o",
+   "fonte_titulo": "Guia Orientativo Cookies e Proteção de Dados Pessoais (PDF da ANPD; conteúdo lido)",
+   "nivel": "A",
+   "url": "https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia-orientativo-cookies-e-protecao-de-dados-pessoais.pdf"
+  },
+  {
+   "id": "cmp.anpd.cookies-base-legal",
+   "claim": "Guia Orientativo Cookies e Proteção de Dados Pessoais (ANPD): cookies podem coletar dados pessoais e seu uso só é admitido se o controlador identificar a hipótese legal do art. 7º (ou do art. 11, para dados sensíveis); o guia detalha consentimento e legítimo interesse. Documento oficial, orientação vigente.",
+   "value": "Guia ANPD de cookies (2022, atualizado em 23/01/2025)",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "gov-br-anpd-pt-br-centrais-de-conteudo-materiais-educativos-e-publicacoes-guia-o",
+   "fonte_titulo": "Guia Orientativo Cookies e Proteção de Dados Pessoais (PDF da ANPD; conteúdo lido)",
+   "nivel": "A",
+   "url": "https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia-orientativo-cookies-e-protecao-de-dados-pessoais.pdf"
+  },
+  {
+   "id": "ch.product-hunt.text-limits",
+   "claim": "Product Hunt (2026): nome até 40 caracteres (sem tagline nem emoji); tagline até 60 ('say exactly what the product does', sem hype); descrição até 500. O primeiro comentário (Maker comment) fica fixado no topo e aceita até 5.000 caracteres, negrito, listas, links, citações e @menções.",
+   "value": "nome ≤40 / tagline ≤60 / descrição ≤500 / 1º comentário ≤5.000",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "help-producthunt-com-en-articles-17834537-4-build-your-product-page",
+   "fonte_titulo": "4. Build your product page",
+   "nivel": "A",
+   "url": "https://help.producthunt.com/en/articles/17834537-4-build-your-product-page"
+  }
+ ]
+}

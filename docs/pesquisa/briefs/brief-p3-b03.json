@@ -1,0 +1,258 @@
+{
+ "pass": 3,
+ "batch": 3,
+ "total": 17,
+ "sources": [
+  "brand24-com-blog-why-people-hate-ai-content-report",
+  "bsky-app-profile-bsky-app-post-3mnslrkd6ok2g",
+  "buffer-com-resources-links-on-x",
+  "en-wikipedia-org-wiki-wikipedia-signs-of-ai-writing",
+  "ethicalads-io-advertisers-pricing",
+  "github-com-twitter-the-algorithm-ml-blob-main-projects-home-recap-readme-md",
+  "learn-microsoft-com-en-us-linkedin-marketing-community-management-shares-images-",
+  "meioemensagem-com-br-midia-elon-musk-decreta-fim-das-hashtags-em-anuncios-no-x"
+ ],
+ "items": [
+  {
+   "id": "x.links.buffer-link-engagement",
+   "claim": "Buffer (18,8 mi de posts, dados até ago/2025): desde mar/2025 posts com link de contas não Premium têm engajamento mediano 0%; em Premium, ~0,28%. Link é o pior formato nas duas camadas (gratuitas/Premium: imagem 0,20/0,42%, vídeo 0,25/0,85%, texto 0,40/0,90%).",
+   "value": "0% gratuitas / ~0,28% Premium (ago/2025)",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "buffer-com-resources-links-on-x",
+   "fonte_titulo": "Do Posts with Links Affect Content Performance on X?",
+   "nivel": "B",
+   "url": "http://buffer.com/resources/links-on-x"
+  },
+  {
+   "id": "paid.ethicalads.examples-q4-2026-q31b",
+   "claim": "Exemplos oficiais (Q4 2026): US$ 1.500 = 285 mil impressões a US$ 5,25 CPM para 'All developers' (US, UK, Canadá, Irlanda, Austrália, Nova Zelândia), ~340 cliques estimados; US$ 4.500 = 833 mil impressões a US$ 5,40 CPM para AI/ML (com 10% de desconto), ~1.000 cliques estimados.",
+   "value": "US$ 5,25 CPM (All developers) e US$ 5,40 CPM (AI/ML, c/ 10% de desconto)",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "ethicalads-io-advertisers-pricing",
+   "fonte_titulo": "Transparent pricing for advertising to developers - EthicalAds (Pricing for Q4 2026)",
+   "nivel": "A",
+   "url": "https://www.ethicalads.io/advertisers/pricing"
+  },
+  {
+   "id": "lex.en.adjetivos-com-fonte",
+   "claim": "Têm fonte: robust, crucial, pivotal, vibrant, intricate, meticulous (Wikipédia EN, 2026) e seamless (softaworks). Crucial, pivotal, vibrant e intricate são de eras anteriores (GPT-4/GPT-4o) e não constam na lista da era GPT-5.",
+   "value": [
+    "robust",
+    "crucial",
+    "pivotal",
+    "vibrant",
+    "intricate",
+    "meticulous",
+    "seamless"
+   ],
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "en-wikipedia-org-wiki-wikipedia-signs-of-ai-writing",
+   "fonte_titulo": "Wikipedia:Signs of AI writing (advice page do WikiProject AI Cleanup; revisão com conteúdo de nov/2026)",
+   "nivel": "B",
+   "url": "https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing"
+  },
+  {
+   "id": "lex.en.foster-underscore-showcase",
+   "claim": "A Wikipédia EN (2026) lista fostering, underscore e showcasing na era GPT-4o (meados/2024–meados/2025); showcasing também consta na era GPT-5 (meados/2025–meados/2026), junto de highlighting, emphasizing e enhance.",
+   "value": [
+    "foster",
+    "underscore",
+    "showcase"
+   ],
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "en-wikipedia-org-wiki-wikipedia-signs-of-ai-writing",
+   "fonte_titulo": "Wikipedia:Signs of AI writing (advice page do WikiProject AI Cleanup; revisão com conteúdo de nov/2026)",
+   "nivel": "B",
+   "url": "https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing"
+  },
+  {
+   "id": "links.utm-chatgpt-openai",
+   "claim": "O ChatGPT pode acrescentar utm_source=openai ou utm_source=chatgpt.com a URLs usadas como fonte (Wikipedia EN, 03/12/2026). Analistas relatam que a FAQ de publishers da OpenAI (15/10/2026) diz que é automático. Apagar o parâmetro dos links antes de publicar.",
+   "value": "utm_source=chatgpt.com; utm_source=openai",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "en-wikipedia-org-wiki-wikipedia-signs-of-ai-writing",
+   "fonte_titulo": "Wikipedia:Signs of AI writing (advice page do WikiProject AI Cleanup; revisão com conteúdo de nov/2026)",
+   "nivel": "B",
+   "url": "https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing"
+  },
+  {
+   "id": "lex.en.era-gpt",
+   "claim": "A Wikipédia EN (2026) separa o léxico por era. GPT-4 (2023–meados/2024): Additionally, delve, tapestry, testament, landscape, intricate, meticulously…; GPT-4o (meados/2024–meados/2025): fostering, showcasing, highlighting…; GPT-5 (meados/2025–meados/2026): só emphasizing, enhance, highlighting, showcasing.",
+   "value": {
+    "gpt4_2023_meados2024": [
+     "Additionally",
+     "boasts",
+     "bolstered",
+     "crucial",
+     "delve",
+     "emphasizing",
+     "enduring",
+     "garner",
+     "intricate/intricacies",
+     "interplay",
+     "key",
+     "landscape",
+     "meticulously",
+     "pivotal",
+     "underscore",
+     "tapestry",
+     "testament",
+     "valuable",
+     "vibrant"
+    ],
+    "gpt4o_meados2024_meados2025": [
+     "align with",
+     "bolstered",
+     "crucial",
+     "emphasizing",
+     "enhance",
+     "enduring",
+     "fostering",
+     "highlighting",
+     "pivotal",
+     "showcasing",
+     "underscore",
+     "vibrant"
+    ],
+    "gpt5_meados2025_meados2026": [
+     "emphasizing",
+     "enhance",
+     "highlighting",
+     "showcasing"
+    ]
+   },
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "en-wikipedia-org-wiki-wikipedia-signs-of-ai-writing",
+   "fonte_titulo": "Wikipedia:Signs of AI writing (advice page do WikiProject AI Cleanup; revisão com conteúdo de nov/2026)",
+   "nivel": "B",
+   "url": "https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing"
+  },
+  {
+   "id": "x.hashtags.musk-pedido-dez2024-e-anuncios-jun2025",
+   "claim": "Em 17/12/2024 Elon Musk postou 'Please stop using hashtags. The system doesn't need them anymore and they look ugly.' A partir de 27/06/2025, anúncios no X não têm mais hashtags (Meio & Mensagem, 26/06/2025); posts comuns continuam livres para usá-las.",
+   "value": "17/12/2024; 27/06/2025",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "meioemensagem-com-br-midia-elon-musk-decreta-fim-das-hashtags-em-anuncios-no-x",
+   "fonte_titulo": "Elon Musk decreta fim das hashtags em anúncios no X",
+   "nivel": "C",
+   "url": "https://www.meioemensagem.com.br/midia/elon-musk-decreta-fim-das-hashtags-em-anuncios-no-x"
+  },
+  {
+   "id": "ai.brand24.product-images-trigger",
+   "claim": "Brand24 (228.200 menções de conteúdo de IA, mai/2026): imagens/fotos de produto geradas por IA são o gatilho mais comum de menções negativas a marcas em games, comida, moda, e-commerce e esportes; o público as lê como sinal de baixa qualidade do produto, não como atalho visual.",
+   "value": "228.200 menções; 48% negativas",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "brand24-com-blog-why-people-hate-ai-content-report",
+   "fonte_titulo": "AI-Generated Content Is Killing Brand Trust. 48% of People Hate AI Slop [2026 Study]",
+   "nivel": "B",
+   "url": "https://brand24.com/blog/why-people-hate-ai-content-report/"
+  },
+  {
+   "id": "ai.risk.reputational-documented",
+   "claim": "O risco reputacional de conteúdo e imagens de IA está documentado: Brand24 (mai/2026; imagens de produto de IA lideram menções negativas), Sprout Pulse Q1 2026 (50% da Geração Z já largou conta por 'AI slop') e Klaviyo (2026; 32% confiam menos ao ver IA genérica).",
+   "value": "risco reputacional documentado",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "brand24-com-blog-why-people-hate-ai-content-report",
+   "fonte_titulo": "AI-Generated Content Is Killing Brand Trust. 48% of People Hate AI Slop [2026 Study]",
+   "nivel": "B",
+   "url": "https://brand24.com/blog/why-people-hate-ai-content-report/"
+  },
+  {
+   "id": "ai.brand24.label-ai-honesty",
+   "claim": "Brand24 (mai/2026): ser honesto sobre usar IA generativa é o maior motor de sentimento positivo: #aigenerated (564 usos) é quase todo positivo e #aislop (399 usos) quase todo negativo. Rotular a IA vale mais do que escondê-la.",
+   "value": "#aigenerated 564 (positivo); #aislop 399 (negativo)",
+   "tipo": "estudo-observacional",
+   "confianca": "moderada",
+   "fonte": "brand24-com-blog-why-people-hate-ai-content-report",
+   "fonte_titulo": "AI-Generated Content Is Killing Brand Trust. 48% of People Hate AI Slop [2026 Study]",
+   "nivel": "B",
+   "url": "https://brand24.com/blog/why-people-hate-ai-content-report/"
+  },
+  {
+   "id": "x.w23.score-weight-times-probability",
+   "claim": "O README do Heavy Ranker define score = soma, por tipo de engajamento, de (peso) × (probabilidade prevista de engajamento): não são contagens brutas. F6 relata o mesmo aviso no código de 2026: os pesos multiplicam a probabilidade prevista, não contagens.",
+   "value": "score = Σ_i peso_i × P(engajamento_i)",
+   "tipo": "codigo-aberto",
+   "confianca": "alta",
+   "fonte": "github-com-twitter-the-algorithm-ml-blob-main-projects-home-recap-readme-md",
+   "fonte_titulo": "the-algorithm-ml/projects/home/recap/README.md (main)",
+   "nivel": "A",
+   "url": "https://github.com/twitter/the-algorithm-ml/blob/main/projects/home/recap/README.md"
+  },
+  {
+   "id": "x.w23.negative-feedback-v2-74",
+   "claim": "−74 é scored_tweets_model_weight_negative_feedback_v2 (2023): probabilidade de reação negativa — pedir 'show less often' no tweet ou autor, bloquear ou silenciar o autor —, não só de silenciar. É peso do Heavy Ranker, não de 2026.",
+   "value": "negative_feedback_v2 = −74,0 (2023)",
+   "tipo": "codigo-aberto",
+   "confianca": "alta",
+   "fonte": "github-com-twitter-the-algorithm-ml-blob-main-projects-home-recap-readme-md",
+   "fonte_titulo": "the-algorithm-ml/projects/home/recap/README.md (main)",
+   "nivel": "A",
+   "url": "https://github.com/twitter/the-algorithm-ml/blob/main/projects/home/recap/README.md"
+  },
+  {
+   "id": "x.w23.report-369-vs-738",
+   "claim": "369/0,5 = 738 vale para os pesos de 2023 (fav 0,5; report −369). Para 2026, F6 (nov/2026) diz que a denúncia vale ~331× um like e que 'uma denúncia cancela 331 likes' também é erro: os pesos multiplicam probabilidades previstas.",
+   "value": "2023: −369/0,5 = 738×; 2026 (F6): ≈331×",
+   "tipo": "codigo-aberto",
+   "confianca": "moderada",
+   "fonte": "github-com-twitter-the-algorithm-ml-blob-main-projects-home-recap-readme-md",
+   "fonte_titulo": "the-algorithm-ml/projects/home/recap/README.md (main)",
+   "nivel": "A",
+   "url": "https://github.com/twitter/the-algorithm-ml/blob/main/projects/home/recap/README.md"
+  },
+  {
+   "id": "x.w23.asymmetry-27x-150x-vs-2026",
+   "claim": "Em 2023: reply 13,5 = 27× o like (0,5) e reply com réplica do autor 75 = 150×. Em 2026, segundo F6 (nov/2026), reply ≈ 7× o like e reply a post original de seguidor mútuo ≈ 28×: a assimetria existe, com razões bem menores.",
+   "value": "2023: 27× e 150×; 2026 (F6): ≈7× e ≈28×",
+   "tipo": "codigo-aberto",
+   "confianca": "moderada",
+   "fonte": "github-com-twitter-the-algorithm-ml-blob-main-projects-home-recap-readme-md",
+   "fonte_titulo": "the-algorithm-ml/projects/home/recap/README.md (main)",
+   "nivel": "A",
+   "url": "https://github.com/twitter/the-algorithm-ml/blob/main/projects/home/recap/README.md"
+  },
+  {
+   "id": "x.w23.heavy-ranker-weight-list",
+   "claim": "README do twitter/the-algorithm-ml: fav 0,5; retweet 1,0; reply 13,5; good_profile_click 12,0; video_playback50 0,005; reply_engaged_by_author 75,0; good_click 11,0; good_click_v2 10,0; negative_feedback_v2 −74,0; report −369,0.",
+   "value": "fav 0,5; retweet 1,0; reply 13,5; good_profile_click 12,0; video_playback50 0,005; reply_engaged_by_author 75,0; good_click 11,0; good_click_v2 10,0; negative_feedback_v2 −74,0; report −369,0",
+   "tipo": "codigo-aberto",
+   "confianca": "alta",
+   "fonte": "github-com-twitter-the-algorithm-ml-blob-main-projects-home-recap-readme-md",
+   "fonte_titulo": "the-algorithm-ml/projects/home/recap/README.md (main)",
+   "nivel": "A",
+   "url": "https://github.com/twitter/the-algorithm-ml/blob/main/projects/home/recap/README.md"
+  },
+  {
+   "id": "bsky.img.gallery-embed",
+   "claim": "Galeria é outro embed (app.bsky.embed.gallery, campo items): limite suave de 10 itens nas UIs de autoria e teto de schema 20, anunciada em 02/06/2026; o post oficial da v1.123 (08/06/2026) começa com 'You can now attach up to' (número truncado no trecho lido).",
+   "value": "soft 10 / schema 20",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "bsky-app-profile-bsky-app-post-3mnslrkd6ok2g",
+   "fonte_titulo": "Post da conta oficial @bsky.app (08/06/2026): v1.123 is live (trecho truncado)",
+   "nivel": "A",
+   "url": "https://bsky.app/profile/bsky.app/post/3mnslrkd6ok2g"
+  },
+  {
+   "id": "alt.linkedin.botao-alt",
+   "claim": "LinkedIn Help: o texto alternativo é adicionado pelo botão ALT em cada imagem (web e mobile), 'para membros que usam leitores de tela'. O limite do campo no app não consta nas páginas lidas; só a API documenta altText máx. 4.086 e recomendado <120 (versão li-lms-2026-10).",
+   "value": "botão ALT; API: máx. 4086, rec. <120; app: não documentado",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "learn-microsoft-com-en-us-linkedin-marketing-community-management-shares-images-",
+   "fonte_titulo": "Image API - LinkedIn | Microsoft Learn",
+   "nivel": "A",
+   "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/images-api?view=li-lms-2026-10"
+  }
+ ]
+}

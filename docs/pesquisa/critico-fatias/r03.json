@@ -1,0 +1,201 @@
+{
+  "fatia": "f03",
+  "nos": ["Q9", "Q10", "Q11", "Q12"],
+  "lacunas": [
+    {
+      "pergunta": "Qual é a taxa-base de posts não virais (total de posts e de criadores monitorados) para interpretar os 33% que abriram com número, os 69% com foto/vídeo e os 39% sem gancho claro?",
+      "origem": "Q10",
+      "prioridade": "alta",
+      "pai": "Q10",
+      "porque": "A resposta dá proporções entre 61 posts já virais, sem o denominador de posts normais; sem grupo de controle nem taxa-base o número não diz o que aumenta a chance de viralizar e pode virar receita enganosa (seleção pela variável dependente). O §8 do dossiê admite a falta de taxa-base.",
+      "acao_sugerida_para_a_skill": "Obter da Postel o total de posts e criadores monitorados na mesma janela e calcular a prevalência em posts normais; se não existir, escrever na skill que o número descreve apenas posts virais e não serve de regra."
+    },
+    {
+      "pergunta": "A edição de out/2026 da Postel (135 posts; 32% com número; 42% com foto/vídeo; mediana 248) existiu em arquivo e pode ser recuperada para confirmar ou corrigir os números do manual?",
+      "origem": "Q10",
+      "prioridade": "alta",
+      "pai": "Q10",
+      "porque": "A fatia declara os quatro números do manual como não verificáveis porque a página é uma janela móvel de quatro semanas; o critério 3 do Brief exige cada número da Postel confirmado ou corrigido, e a skill não pode citar 135/32/42/248 sem fonte.",
+      "acao_sugerida_para_a_skill": "Procurar snapshot da edição de out/2026 (arquivo web da página ou da newsletter) ou pedir os números à Postel; se não houver, marcar os quatro como nao-verificavel e tirá-los do texto da skill, mantendo só a janela de 2–29/nov/2026."
+    },
+    {
+      "pergunta": "O 2,4× que o manual cita via Foundera foi confirmado ou corrigido em alguma fonte primária?",
+      "origem": "Q9",
+      "prioridade": "alta",
+      "pai": "Q9",
+      "porque": "A primeira lacuna de Q9 diz que o orçamento de chamadas acabou e a Foundera (fonte do manual para o 2,4×) não foi lida; o nó aparece como respondida e o número continua sem verificação, o que a skill pode repetir como fato.",
+      "acao_sugerida_para_a_skill": "Ler a Foundera ou trocar pela fonte primária do 2,4× e registrar tipo, confiança e data; se não for possível, marcar o 2,4× como nao-verificavel na base e não usá-lo em regra."
+    },
+    {
+      "pergunta": "O que AuthoredUp e van der Blom dizem que corrobora ou contradiz a tabela da Flypost — e existe replicação independente do método within-creator?",
+      "origem": "Q9",
+      "prioridade": "media",
+      "pai": "Q9",
+      "porque": "A pergunta de Q9 pede explicitamente essa corroboração, mas a parte visível da resposta para na tabela da Flypost; também não há notícia de replicação independente, e a perspectiva crítica do Brief fica só com a ressalva genérica da §1.",
+      "acao_sugerida_para_a_skill": "Acrescentar uma linha de corroboração/contradição com as duas fontes e a data, e declarar 'sem replicação independente localizada' (ou citá-la) na própria resposta."
+    },
+    {
+      "pergunta": "Os números da tabela da Flypost (ex.: imagem +35%, 1.047, 73%) têm unidade de n, medida de dispersão e significância publicadas?",
+      "origem": "Q9",
+      "prioridade": "media",
+      "pai": "Q9",
+      "porque": "Os trigêmeos não definem se n são criadores ou posts nem se o efeito é média ou mediana de razões; sem incerteza, o +35% não é auditável e pode ser ruído, mas a resposta o apresenta como resultado.",
+      "acao_sugerida_para_a_skill": "Explicitar a unidade de n e a estatística que a Flypost publica; se ela não publica incerteza, rotular os efeitos como estimativa de fornecedor sem intervalo."
+    },
+    {
+      "pergunta": "O que a dinâmica de estrelas do GitHub (Trending, velocidade, janela) diz sobre estrelas vs. adoção, e há fonte oficial para o cálculo do Trending?",
+      "origem": "Q11",
+      "prioridade": "alta",
+      "pai": "Q11",
+      "porque": "Metade da pergunta de Q11 não aparece na parte visível da resposta e o §8 regista que não há documentação oficial do GitHub sobre o Trending, com todas as fontes de velocidade em nível D; o blueprint de lançamento fica sem a parte de estrelas vs. adoção.",
+      "acao_sugerida_para_a_skill": "Responder que o Trending não tem fórmula oficial documentada, usar as fontes observacionais com nível D declarado e retirar qualquer promessa de relação estrelas→adoção."
+    },
+    {
+      "pergunta": "Qual é a taxa-base de Show HN (mediana, distribuição, casos que falharam) para enquadrar Supabase (1.120), Plausible (351) e Excalidraw (30) como casos extremos?",
+      "origem": "Q11",
+      "prioridade": "alta",
+      "pai": "Q11",
+      "porque": "Os três exemplos são casos famosos e um deles nem é Show HN; sem a taxa-base que o próprio dossiê já verificou (mediana de 2 pontos; 61,6% sem comentário), um blueprint desenhado sobre vencedores induz a esperar tração que a maioria não terá — viés de sobrevivência que o §8 assume.",
+      "acao_sugerida_para_a_skill": "Cruzar Q11 com Q5.2 e escrever no blueprint a faixa típica e o limite dos casos; incluir pelo menos um relato de lançamento sem tração ou declarar a ausência."
+    },
+    {
+      "pergunta": "As pontuações do HN em Q11 (1.120; 351; 30; 79; 241) foram lidas em que data?",
+      "origem": "Q11",
+      "prioridade": "media",
+      "pai": "Q11",
+      "porque": "Q12 data a leitura (03/dez/2026) e Q11 não; pontos e comentários do HN são estado vivo, e número sem 'lido em' não é reproduzível nem datável para a skill.",
+      "acao_sugerida_para_a_skill": "Acrescentar a data de leitura a cada item e guardar o número como snapshot datado com link para o item do HN."
+    },
+    {
+      "pergunta": "Os casos de 2020 (Supabase, Plausible, Excalidraw) ainda representam o HN de 2026, depois de mudanças de volume, votos e moderação?",
+      "origem": "Q11",
+      "prioridade": "media",
+      "pai": "Q11",
+      "porque": "O manual é para 2026 e os três casos são de 2020; a fatia não discute validade temporal nem compara com Show HN recentes, o que deixa a 'fórmula' sem teste no período que interessa.",
+      "acao_sugerida_para_a_skill": "Comparar com Show HN verificados de 2025–2026 ou declarar a limitação temporal no blueprint."
+    },
+    {
+      "pergunta": "O post-mortem da Cloudflare segue de fato a ordem da pirâmide invertida do manual (o que e quando, impacto, causa, correção) e que fonte primária sustenta a prática 'blameless'?",
+      "origem": "Q12",
+      "prioridade": "alta",
+      "pai": "Q12",
+      "porque": "A pergunta pede as duas metades; a parte visível da resposta confirma causa, data e tração, mas não confronta a ordem real das seções nem cita fonte sobre post-mortem blameless — o critério 4 do Brief fica marcado sem essa evidência.",
+      "acao_sugerida_para_a_skill": "Codificar a ordem das seções do post-mortem real e compará-la com a estrutura do manual, seção a seção; juntar a fonte primária das práticas blameless (ou declarar que o manual não tem) antes de manter o blueprint."
+    },
+    {
+      "pergunta": "O item 45973709 do HN aponta para o post-mortem ou para a thread ao vivo, e a que artefato se refere a 'thread ao vivo' com 1580 comentários?",
+      "origem": "Q12",
+      "prioridade": "media",
+      "pai": "Q12",
+      "porque": "O 'menos de 24h' é inferido da data de submissão ao HN, que pode apontar para outro URL; e há dois números de comentários para o mesmo incidente (916 no item e 1580 na thread) sem artefato nomeado nem explicação.",
+      "acao_sugerida_para_a_skill": "Nomear URL/ID e data de cada thread; se o item não ligar ao post-mortem, medir o tempo pelo timestamp do próprio post e não pela submissão."
+    },
+    {
+      "pergunta": "Há post-mortems de incidentes comuns (ou de projetos pequenos) que repitam a mesma estrutura, para o blueprint não depender só da maior queda da década?",
+      "origem": "Q12",
+      "prioridade": "media",
+      "pai": "Q12",
+      "porque": "A perspectiva do praticante comum não é ouvida: o único caso é uma queda histórica que a própria fatia chama de outlier; sem um exemplo típico não se sabe o que a estrutura faz na média.",
+      "acao_sugerida_para_a_skill": "Encontrar 1–2 post-mortems de incidentes comuns e verificar se a estrutura aparece; se não houver, rotular o blueprint como derivado de um caso extremo."
+    }
+  ],
+  "afirmacoes_frageis": [
+    {
+      "no": "Q9",
+      "afirmacao": "Funcionaram (efeito em reações): imagem +35%, história +33%, 1ª pessoa na 1ª linha +19%; falharam: abrir com pergunta −17%, 'Comente PALAVRA' −24% desde julho (antes +13%), link −13%.",
+      "motivo": "Linguagem causal para um desenho observacional within-creator, sem controle de tempo/plataforma: a reversão do 'Comente PALAVRA' de +13% para −24% desde julho é compatível com mudança do algoritmo do LinkedIn, não com a tática, e a fatia não discute essa alternativa.",
+      "acao": "Reescrever como associação ('posts com X tiveram Y% mais reações, na coorte da Flypost') e declarar que within-creator não controla tendência temporal; tratar a reversão como sinal de instabilidade, não de causa."
+    },
+    {
+      "no": "Q9",
+      "afirmacao": "O manual reproduz corretamente a tabela da Flypost.",
+      "motivo": "'Corretamente' é mais amplo do que a evidência: a conferência é contra uma página de fornecedor que já mudou de edição, sem data de leitura registrada, e não cobre os outros números do manual (ex.: o 2,4× citado via Foundera, que não foi lido).",
+      "acao": "Restringir a 'confere com a página da Flypost em [data]' e separar explicitamente o que não foi conferido."
+    },
+    {
+      "no": "Q9",
+      "afirmacao": "Tabela com trigêmeos: imagem +35% (1.047; 73%), história +33% (1.549; 75%), 1ª pessoa +19% (1.734; 69%), vídeo +15% (618; 60%).",
+      "motivo": "Os trigêmeos não dizem se n são criadores ou posts nem se o efeito é média ou mediana de razões, e não há intervalo nem significância; o número não é auditável e a skill não consegue separar efeito firme de ruído.",
+      "acao": "Explicitar a unidade e a estatística publicadas; se não houver incerteza, rotular como estimativa de fornecedor."
+    },
+    {
+      "no": "Q10",
+      "afirmacao": "O '0,5' do manual é o parâmetro decay do scorer de diversidade de autor ... isto é, 2º post ×0,625 e não ×0,5, segundo três leituras de terceiros do código aberto (o código oficial não foi lido).",
+      "motivo": "A correção de um parâmetro oficial é feita com análises de terceiros, não com o código; 'três leituras' não são necessariamente independentes e a categoria 'código aberto' do Brief exige o código como fonte.",
+      "acao": "Ler o param.rs e o scorer de diversidade no repositório oficial e citar ficheiro/versão; se não for possível, apresentar ×0,625 como estimativa de terceiros."
+    },
+    {
+      "no": "Q10",
+      "afirmacao": "A coorte AI da Postel ... 214 posts, 169 criadores: 29% abriram com número, 62% tinham foto ou vídeo (33% vídeo), mediana 264 — confiança muito-baixa.",
+      "motivo": "Números de confiança muito-baixa, já refutados por dois verificadores, aparecem no mesmo parágrafo e no mesmo fio dos números moderados; um leitor pode tomá-los como parte do resultado principal.",
+      "acao": "Isolar num bloco 'não usar / muito-baixa' ou remover do output da skill; nunca juntar com os números de confiança moderada."
+    },
+    {
+      "no": "Q10",
+      "afirmacao": "A coorte AI ... mostra padrão parecido.",
+      "motivo": "As duas coortes vêm da mesma fornecedora e da mesma janela (nov/2026), e a fatia não estabelece se se sobrepõem; 'padrão parecido' é apresentado como corroboração quando pode ser a mesma amostra ou um recorte dela.",
+      "acao": "Verificar a sobreposição entre as coortes e, se existir, retirar a leitura de corroboração; tratar como uma única fonte."
+    },
+    {
+      "no": "Q11",
+      "afirmacao": "Supabase: 1.120 pontos, 366 comentários, 27/05/2020; Plausible: 351 pontos, 139 comentários, 06/10/2020; Excalidraw: 30 pontos, 6 comentários; 79 pts e 241 pts nas threads anteriores.",
+      "motivo": "Nenhuma das pontuações de Q11 traz a data de leitura, ao contrário de Q12 (03/dez/2026); pontos e comentários do HN são estado vivo e o número sem 'lido em' não é reproduzível.",
+      "acao": "Acrescentar a data de leitura a cada item do HN e guardar o número como snapshot datado com link para o item."
+    },
+    {
+      "no": "Q11",
+      "afirmacao": "O padrão 'Nome – o que é/faz', ancorado numa categoria conhecida, aparece nos títulos reais.",
+      "motivo": "Generalização a partir de dois ou três títulos (e um deles não é Show HN), sem método de codificação nem contagem; o 'padrão' pode ser coincidência de três casos famosos.",
+      "acao": "Apresentar como hipótese derivada de três casos, não como fórmula; confrontar com a taxa-base e com os títulos das guidelines do HN."
+    },
+    {
+      "no": "Q11",
+      "afirmacao": "Nos comentários reais os fundadores cobrem dor vivida, decisão técnica, limitação e preço/licença, porém em respostas dispersas.",
+      "motivo": "Análise de conteúdo sem amostra declarada (quantos comentários, de quais threads, com que critério de codificação); dois links de 2020 não sustentam uma descrição geral.",
+      "acao": "Declarar quantos comentários/respostas foram lidos e o critério, ou rebaixar para 'impressão de leitura'."
+    },
+    {
+      "no": "Q12",
+      "afirmacao": "O item 45973709 do HN ... é datado de 18/nov/2025 ... o que sustenta 'publicado em menos de 24h' ao nível de data.",
+      "motivo": "A data de submissão ao HN é proxy da publicação, não a publicação: não se diz para onde o item aponta (post-mortem ou thread ao vivo) e o §8 regista que o fuso dos horários não está explícito; se o item apontar para outro URL, a inferência cai.",
+      "acao": "Ler o timestamp do próprio post-mortem e converter fusos; se não existir hora, escrever 'publicado no mesmo dia (data), hora desconhecida' e não '<24h'."
+    },
+    {
+      "no": "Q12",
+      "afirmacao": "Essa tração é outlier — a própria Cloudflare chama o evento de 'worst outage since 2019' e a thread ao vivo do incidente teve 1580 comentários.",
+      "motivo": "A gravidade do incidente não mede a tipicidade da tração no HN; e os 1580 comentários não têm artefato identificado (ao lado dos 916 do item), pelo que o número não é auditável.",
+      "acao": "Justificar o outlier pela distribuição do HN (mediana de 2 pontos, 61,6% sem comentário, de Q5.2), não pela gravidade; nomear URL/ID e data de cada thread."
+    }
+  ],
+  "inconsistencias": [
+    {
+      "entre": "§0 (critérios marcados [x]) × §8 do dossiê",
+      "descricao": "O §0 marca [x] nos critérios 2, 4 e 6, mas o §8 (fora deste recorte, referido pelos próprios nós) registra como 'parcial' nós ligados a eles: Q11, Q12 e Q13 no critério 4; Q1.1, Q3.1, Q3.2, Q5.1, Q5.2 e Q6 no critério 2; Q19 e Q19.1 no critério 6. A regra da linha 26 exige todos os nós ligados 'respondida' ≥ moderada para marcar [x]: ou o §8 está desatualizado, ou as marcações estão erradas. No recorte, Q10, Q11 e Q12 aparecem como 'respondida' no cabeçalho e como 'parcial' no §8."
+    },
+    {
+      "entre": "§0 (linha 29, critério 3) × Q10",
+      "descricao": "A justificativa diz que o critério 3 não foi marcado só por causa da coorte de IA da Postel, mas o critério pede cada número da Postel confirmado ou corrigido e o próprio Q10 declara não verificáveis os números de out/2026 do manual (135 posts; 32%; 42%; mediana 248) — falha que a justificativa omite. E Q10 segue 'respondida'/'moderada' carregando uma coorte de confiança muito-baixa."
+    },
+    {
+      "entre": "Q9 (título) × §1 (ponto 3)",
+      "descricao": "Q9 chama o estudo da Flypost de 'estudo controlado' no título, enquanto a síntese diz que ele 'compara o criador consigo mesmo, não é experimento controlado'; o vocabulário do nó ('funcionaram', 'falharam') segue a mesma leitura causal, o que pode fazer a skill rotular o desenho como experimental."
+    },
+    {
+      "entre": "Q11 (pergunta) e §0 (critério 4) × Q11 (resposta)",
+      "descricao": "A pergunta e o critério falam dos 'Show HN de Supabase, Plausible e Excalidraw' e de 'Show HN reais', mas a resposta mostra que a Supabase foi enviada por terceiro e sem prefixo Show HN — não é um Show HN. Dos três casos, só o Plausible é Show HN do autor com tração; o Show HN do Excalidraw rendeu 30 pontos. A base efetiva do blueprint é menor do que o enquadramento sugere."
+    },
+    {
+      "entre": "§1 (nuances) × §1 (ponto 3) e Q9",
+      "descricao": "A síntese afirma que 'fornecedores divergem ... sobre o efeito de links e hashtags' e que 'em todos os casos a skill expõe as duas posições', mas o ponto 3 e Q9 apresentam apenas os números da Flypost (link −13%, 3–5 hashtags −8%, 1–2 hashtags 0%); a segunda posição não aparece no recorte."
+    },
+    {
+      "entre": "Q9 (lacunas) × §8",
+      "descricao": "A linha de lacunas de Q9 diz que as 11 lacunas residuais estão 'declaradas em §8', mas o §8 não tem entrada para Q9 (só para Q10, Q11 e Q12); as lacunas de Q9 não são auditáveis no documento."
+    },
+    {
+      "entre": "Q9 e Q11 (listas de lacunas) × conteúdo dos nós",
+      "descricao": "As listas de lacunas começam com itens que não são do nó: em Q11 a primeira lacuna é o trecho truncado da L042 ('é tema de Q6') e em Q9 é o orçamento de chamadas ao tavily.py esgotado; isso enfraquece a frase padrão 'não alteram a resposta', que não se sustenta item a item."
+    }
+  ],
+  "veredito": "A fatia é honesta nas ressalvas, mas não fecha o Brief: Q10 fica sem taxa-base e sem a edição de out/2026, Q11 não responde à metade do Trending nem usa a taxa-base de 2 pontos, Q12 não mostra a pirâmide invertida nem as fontes de post-mortem blameless, e o estado 'respondida' de Q10–Q12 contradiz o §8 ('parcial') — veredito: continuar, fechando essas lacunas antes de os números virarem regra da skill."
+}

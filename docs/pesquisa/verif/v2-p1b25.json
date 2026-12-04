@@ -1,0 +1,49 @@
+{
+  "verificador": "V2-P1B25",
+  "pass": 1,
+  "batch": 25,
+  "registros": [
+    {
+      "id": "med.ordinal.x-method",
+      "veredito": "confirmada",
+      "evidencia": "Engagement rate on X is (likes + replies + reposts + quote posts) divided by impressions, multiplied by 100 ... a 4.7x spread from formula choice alone",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.tryordinal.com/blog/twitter-x-engagement-data-study",
+      "nota": "Fonte literal para as tres partes: definicao sem cliques ('That's the definition Ordinal uses across all posts in this study'), inflacao ('folding them in inflates the number by more than 50% in our data') e 4,7x ('Same posts, same window, same accounts, and a 4.7x spread from formula choice alone'). O 4,7x cobre as tres definicoes (mediana sem cliques, mediana com cliques, media com cliques) - ou seja, tambem a escolha mediana x media; a afirmacao diz 'escolha da formula', igual a fonte."
+    },
+    {
+      "id": "ai.study.cmu-confounders",
+      "veredito": "confirmada",
+      "evidencia": "The researchers traced most of the higher engagement to longer posts and fewer external links ... The study never rules out that bots rather than humans are driving the added engagement",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.unite.ai/why-ai-slop-beats-humans-for-engagement-on-linkedin/",
+      "nota": "Terceira parte tambem literal: 'Explicit requests to comment, share or follow were more common ... in AI-attributed posts'. A ressalva sobre bots e do articulista (Anderson), nao dos autores do estudo - a afirmacao atribui a ressalva ao unite.ai, o que esta correto."
+    },
+    {
+      "id": "ai.study.cmu-engagement-plus-5-6",
+      "veredito": "confirmada",
+      "evidencia": "995,629 public posts from 420,288 authors ... Among 44,936 authors tracked over time, those who increased their AI use subsequently received 5.6% more engagement per post",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.unite.ai/why-ai-slop-beats-humans-for-engagement-on-linkedin/",
+      "nota": "A mesma frase acrescenta 'posted 10.7% more often, and wrote 6.8% longer posts'; EditLens descrito como 'open-weight model'. Estudo CMU + Stanford, titulo 'AI writing on social media is associated with greater engagement and productivity'."
+    },
+    {
+      "id": "ai.linkedin.cr-label-c2pa",
+      "veredito": "parcial",
+      "evidencia": "the “Cr” icon on images and videos that contain C2PA metadata. Click the icon ... trace the origin ... including the source and history, and whether it was created or edited by AI",
+      "valor_correto": "Ícone 'Cr' em imagens e vídeos com metadados C2PA: confirmado. O clique permite rastrear a origem da mídia criada por IA, incluindo a fonte e o histórico do conteúdo, e se ele foi criado ou editado por IA. Falta na fonte a parte 'quem criou ou modificou o conteúdo': o texto fala em 'whether it was created or edited by AI' (se houve IA), não em identificar a identidade de quem criou/modificou.",
+      "metodo": "web_fetch",
+      "url_lida": "https://www.linkedin.com/pulse/linkedin-adopts-c2pa-standard-patrick-corrigan-kwldf",
+      "nota": "Post de Patrick Corrigan (LinkedIn), publicado 15/05/2024. Rotulo de proveniencia: 'verifiable trail of where content originates from and whether it was edited'. O rotulo 'Cr' e o escopo (imagens e videos; feed primeiro, depois ads) estao literais."
+    },
+    {
+      "id": "ch.r-brdev",
+      "veredito": "parcial",
+      "evidencia": "A TAG Projetos não é para divulgar portfólios, produtos próprios, landing pages ou qualquer forma de marketing pessoal ou comercial. ... O projeto deve estar aberto a colaborações",
+      "valor_correto": "A metade negativa está literal e completa: a TAG Projetos não serve para portfólios, produtos próprios, landing pages nem marketing pessoal ou comercial; projetos com fins lucrativos ou venda de produtos/serviços também não se encaixam. O que a fonte NÃO afirma é a metade positiva 'é permitido compartilhar projetos pessoais': o comunicado só descreve a TAG como espaço de colaboração real ('O projeto deve estar aberto a colaborações', 'Não comercial'), não como permissão genérica para projeto pessoal.",
+      "metodo": "urllib",
+      "url_lida": "https://arctic-shift.photon-reddit.com/api/posts/ids?ids=1k9wap7",
+      "nota": "URL do brief (reddit.com/r/brdev/comments/1k9wap7) devolveu 403 Blocked; old.reddit devolveu apenas shell JS. Texto integral obtido da API de arquivo arctic-shift, que retorna o selftext original: titulo '[Moderação] Sobre o uso da TAG Projetos', subreddit brdev, autor AutoModerator, created_utc 1745848935 (28/04/2025). Trecho completo: '* Sem autopromoção: A TAG Projetos não é para divulgar portfólios, produtos próprios, landing pages ou qualquer forma de marketing pessoal ou comercial.'"
+    }
+  ]
+}

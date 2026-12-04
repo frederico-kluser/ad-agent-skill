@@ -1,0 +1,215 @@
+{
+ "pass": 2,
+ "batch": 15,
+ "total": 18,
+ "sources": [
+  "linkedin-com-help-linkedin-answer-a1340567",
+  "linkedin-com-help-sales-navigator-answer-a7162175",
+  "linkedin-com-legal-professional-community-policies",
+  "linkedin-com-posts-timjurka-the-linkedin-feed-is-where-professionals-activity-74",
+  "linkedin-com-pulse-updates-linkedin-feed-focusing-authentic-relevant-tim-jurka-u",
+  "lobste-rs-about",
+  "news-linkedin-com-2026-how-linkedin-is-tackling-ai-slop",
+  "news-linkedin-com-2026-keeping-conversations-real-on-linkedin"
+ ],
+ "items": [
+  {
+   "id": "li.slop.detector-94",
+   "claim": "Em 20/mai/2026, Laura Lorenzetti disse que, em testes iniciais, o LinkedIn identificava 'conteúdo genérico' corretamente 94% das vezes; em 8/out/2026, Tim Jurka (VP de Engenharia) citou '94% de precisão' na detecção de AI slop em todos os posts distribuídos além da rede imediata. Autorrelato.",
+   "value": "94%",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "news-linkedin-com-2026-keeping-conversations-real-on-linkedin",
+   "fonte_titulo": "Keeping conversations real on LinkedIn (publicado originalmente por Laura Lorenzetti em 20/05/2026)",
+   "nivel": "A",
+   "url": "https://news.linkedin.com/2026/keeping-conversations-real-on-linkedin"
+  },
+  {
+   "id": "li.slop.policy-2026-05-20",
+   "claim": "Política anunciada em 20/mai/2026: conteúdo que parece gerado por IA e sem perspectiva clara tem menor chance de ser distribuído além da rede imediata; posts sinalizados não são removidos, apenas suprimidos das recomendações.",
+   "value": "menor distribuição além da rede imediata",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "news-linkedin-com-2026-keeping-conversations-real-on-linkedin",
+   "fonte_titulo": "Keeping conversations real on LinkedIn (publicado originalmente por Laura Lorenzetti em 20/05/2026)",
+   "nivel": "A",
+   "url": "https://news.linkedin.com/2026/keeping-conversations-real-on-linkedin"
+  },
+  {
+   "id": "li.policy.ai-assist-ok-voice",
+   "claim": "Orientação oficial do LinkedIn (20/mai/2026): 'It's ok to use AI to help you write, but your posts and comments need to represent your voice and your perspectives.' O risco está em conteúdo genérico e sem perspectiva, não em usar IA como apoio.",
+   "value": "IA como apoio ok; voz e perspectiva próprias",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "news-linkedin-com-2026-keeping-conversations-real-on-linkedin",
+   "fonte_titulo": "Keeping conversations real on LinkedIn (publicado originalmente por Laura Lorenzetti em 20/05/2026)",
+   "nivel": "A",
+   "url": "https://news.linkedin.com/2026/keeping-conversations-real-on-linkedin"
+  },
+  {
+   "id": "li.slop.button-mechanics",
+   "claim": "Os flags do botão são sinais de treino de classificadores, não remoções automáticas (Jurka, 8/out/2026: o feedback treina os sistemas de detecção). Ao sinalizar, o post some para quem sinalizou (404 Media); o autor vê uma dica em Post analytics quando o conteúdo atinge um limiar de feedback.",
+   "value": "",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "news-linkedin-com-2026-how-linkedin-is-tackling-ai-slop",
+   "fonte_titulo": "How LinkedIn is Continuing to Tackle AI Slop (data do índice: 15/09/2026)",
+   "nivel": "A",
+   "url": "https://news.linkedin.com/2026/how-linkedin-is-tackling-ai-slop"
+  },
+  {
+   "id": "li.slop.button-1m-uses",
+   "claim": "Segundo a Pressroom do LinkedIn, mais de 1 milhão de membros usaram 'Seems like AI slop' nas primeiras DUAS semanas; SMT (8/out) e Gadget Review (24/ago) falam em 'menos de três semanas'/'cerca de três' desde 30/jul. Usar '>1 milhão em 2–3 semanas'; é feedback, não denúncia formal.",
+   "value": ">1 milhão em 2–3 semanas",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "news-linkedin-com-2026-how-linkedin-is-tackling-ai-slop",
+   "fonte_titulo": "How LinkedIn is Continuing to Tackle AI Slop (data do índice: 15/09/2026)",
+   "nivel": "A",
+   "url": "https://news.linkedin.com/2026/how-linkedin-is-tackling-ai-slop"
+  },
+  {
+   "id": "li.slop.views-minus-40",
+   "claim": "O LinkedIn afirma que seus esforços já reduziram em 40% as visualizações de conteúdo classificado por ele como AI slop; o número mede a distribuição do que já foi classificado, não o volume de IA publicado.",
+   "value": "-40% de visualizações",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "news-linkedin-com-2026-how-linkedin-is-tackling-ai-slop",
+   "fonte_titulo": "How LinkedIn is Continuing to Tackle AI Slop (data do índice: 15/09/2026)",
+   "nivel": "A",
+   "url": "https://news.linkedin.com/2026/how-linkedin-is-tackling-ai-slop"
+  },
+  {
+   "id": "li.slop.definition",
+   "claim": "Definição oficial do LinkedIn: AI slop é conteúdo de baixo esforço, provavelmente gerado por IA, que pode soar polido mas não tem ponto de vista claro, perspectiva própria ou substância; vai além do estilo e inclui conteúdo genérico, repetitivo, reciclado ou feito para 'gamar' a atenção.",
+   "value": "sem ponto de vista claro, perspectiva própria ou substância",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "news-linkedin-com-2026-how-linkedin-is-tackling-ai-slop",
+   "fonte_titulo": "How LinkedIn is Continuing to Tackle AI Slop (data do índice: 15/09/2026)",
+   "nivel": "A",
+   "url": "https://news.linkedin.com/2026/how-linkedin-is-tackling-ai-slop"
+  },
+  {
+   "id": "ch.lobsters.ranking-user-activity",
+   "claim": "Lobsters: o ranking de histórias e comentários vem só da atividade dos usuários (votos iguais, sem prioridade ou penalidade por usuário ou domínio); moderadores não sobem nem descem histórias além de votar; há modificadores de hotness por tag, públicos.",
+   "value": "votos iguais; sem prioridade por usuário/domínio",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "lobste-rs-about",
+   "fonte_titulo": "About | Lobsters",
+   "nivel": "A",
+   "url": "https://lobste.rs/about"
+  },
+  {
+   "id": "ch.lobsters.invite-accountability",
+   "claim": "Lobsters: convites servem a controle de spam e ritmo de cadastro; não há limite de convites por usuário nem vetting oficial, e cada usuário responde por quem convida: contas banidas por spam ou sockpuppeting podem custar ao convidante o direito de convidar ou, raramente, o próprio banimento.",
+   "value": "por convite; convidante responde",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "lobste-rs-about",
+   "fonte_titulo": "About | Lobsters",
+   "nivel": "A",
+   "url": "https://lobste.rs/about"
+  },
+  {
+   "id": "li.compliance.pods-automacao-12mar2026-q01a",
+   "claim": "No anúncio de 12/03/2026, Tim Jurka diz que o LinkedIn trabalha para tornar engagement pods ineficazes e frear a automação de comentários, inclusive software de terceiros e extensões de navegador, que 'não são permitidos' no LinkedIn.",
+   "value": "12/03/2026",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "linkedin-com-pulse-updates-linkedin-feed-focusing-authentic-relevant-tim-jurka-u",
+   "fonte_titulo": "Updates to The LinkedIn Feed Focusing on Authentic, Relevant Conversations",
+   "nivel": "A",
+   "url": "https://www.linkedin.com/pulse/updates-linkedin-feed-focusing-authentic-relevant-tim-jurka-umwnc"
+  },
+  {
+   "id": "li.slop.penalizacao-so-linkedin-q01a",
+   "claim": "Confirmado só para o LinkedIn: em 12/03/2026 Tim Jurka prometeu reduzir posts repetitivos e orientados a clique e filtrar engagement bait ('not a popularity contest'); a imprensa diz que há classificadores para posts de IA ou de baixa qualidade. Outras plataformas: fora do escopo.",
+   "value": "12/03/2026",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "linkedin-com-pulse-updates-linkedin-feed-focusing-authentic-relevant-tim-jurka-u",
+   "fonte_titulo": "Updates to The LinkedIn Feed Focusing on Authentic, Relevant Conversations",
+   "nivel": "A",
+   "url": "https://www.linkedin.com/pulse/updates-linkedin-feed-focusing-authentic-relevant-tim-jurka-umwnc"
+  },
+  {
+   "id": "li.feed.explicador-oficial-mai2026-q01a",
+   "claim": "Explicador oficial de Tim Jurka (~mai/2026): o Feed usa recuperação por LLM e generative recommenders e aprende com engajamento de longo prazo (o que o membro lê a fundo, reabre, engaja ou ignora de forma consistente), inclusive trazendo conteúdo de fora da rede imediata.",
+   "value": "data estimada: ~mai/2026",
+   "tipo": "oficial",
+   "confianca": "moderada",
+   "fonte": "linkedin-com-posts-timjurka-the-linkedin-feed-is-where-professionals-activity-74",
+   "fonte_titulo": "LinkedIn Feed Updates for More Relevant Content",
+   "nivel": "A",
+   "url": "https://www.linkedin.com/posts/timjurka_the-linkedin-feed-is-where-professionals-activity-7457822308880134144-iYXb"
+  },
+  {
+   "id": "cmp.linkedin.pcp-engajamento-artificial",
+   "claim": "Professional Community Policies: “Don't do things to artificially increase engagement with your content. Respond authentically to others' content and don't agree with others ahead of time to like or re-share each other's content.” Vale para pods de engajamento.",
+   "value": "sem engajamento artificial nem combinado",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "linkedin-com-legal-professional-community-policies",
+   "fonte_titulo": "Professional Community Policies",
+   "nivel": "A",
+   "url": "https://www.linkedin.com/legal/professional-community-policies"
+  },
+  {
+   "id": "cmp.linkedin.pcp-spam-promocional",
+   "claim": "Professional Community Policies: “Do not spam members or the platform. We don't allow untargeted, irrelevant, obviously unwanted, unauthorized, inappropriate commercial or promotional, or gratuitously repetitive messages or similar content.”",
+   "value": "sem spam comercial/promocional",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "linkedin-com-legal-professional-community-policies",
+   "fonte_titulo": "Professional Community Policies",
+   "nivel": "A",
+   "url": "https://www.linkedin.com/legal/professional-community-policies"
+  },
+  {
+   "id": "cmp.linkedin.pcp-sorteios",
+   "claim": "Professional Community Policies: “You may not use LinkedIn to hold lotteries, contests, sweepstakes, or giveaways.”",
+   "value": "sem sorteios, concursos ou giveaways",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "linkedin-com-legal-professional-community-policies",
+   "fonte_titulo": "Professional Community Policies",
+   "nivel": "A",
+   "url": "https://www.linkedin.com/legal/professional-community-policies"
+  },
+  {
+   "id": "cmp.linkedin.pcp-midia-sintetica",
+   "claim": "Professional Community Policies do LinkedIn: “Do not share synthetic or manipulated media that depicts a person saying something they did not say or doing something they did not do without clearly disclosing the fake or altered nature of the material.”",
+   "value": "mídia sintética: divulgar a natureza falsa/alterada",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "linkedin-com-legal-professional-community-policies",
+   "fonte_titulo": "Professional Community Policies",
+   "nivel": "A",
+   "url": "https://www.linkedin.com/legal/professional-community-policies"
+  },
+  {
+   "id": "cmp.linkedin.promoted-rotulo",
+   "claim": "Ajuda do LinkedIn (Marketing Solutions): para deixar claro que um conteúdo é anúncio, o LinkedIn adiciona o rótulo “ad”, “promoted” ou “sponsored”; o Sponsored Content é identificado por “Promoted” ou “Sponsored” no canto superior do post, sob o nome da empresa. A versão em português da página não foi lida.",
+   "value": "rótulo 'Promoted'/'Sponsored' = anúncio pago",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "linkedin-com-help-sales-navigator-answer-a7162175",
+   "fonte_titulo": "Ad types in LinkedIn Ads (LinkedIn Marketing Solutions Help)",
+   "nivel": "A",
+   "url": "https://www.linkedin.com/help/sales-navigator/answer/a7162175"
+  },
+  {
+   "id": "cmp.linkedin.automacao-comentario-dm",
+   "claim": "Contrato do Usuário do LinkedIn (8.2): é proibido usar bots ou métodos automatizados não autorizados para enviar ou redirecionar mensagens, comentar, curtir, compartilhar ou impulsionar engajamento inautêntico. A Ajuda do LinkedIn diz que software ou extensão que automatiza atividade não é permitido e viola o Contrato.",
+   "value": "bots/automação para comentar e enviar mensagem: proibidos",
+   "tipo": "oficial",
+   "confianca": "alta",
+   "fonte": "linkedin-com-help-linkedin-answer-a1340567",
+   "fonte_titulo": "Automated activity on LinkedIn (LinkedIn Help)",
+   "nivel": "A",
+   "url": "https://www.linkedin.com/help/linkedin/answer/a1340567?lang=en"
+  }
+ ]
+}
