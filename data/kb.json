@@ -43574,6 +43574,37 @@
    "supersedes": [],
    "superseded_by": null,
    "verification_level": "trechos"
+  },
+  {
+   "id": "img.openrouter.custo-medido-4x5-medium",
+   "topic": "images",
+   "platform": "all",
+   "title": "OpenRouter/gpt-image-2: 4:5 medium medido em US$ 0,0546 (1.775 tokens)",
+   "claim": "Em 03/12/2026, o openai/gpt-image-2 via OpenRouter gerou uma imagem 4:5 (1232×1536, qualidade medium) em 27,3 s por US$ 0,05462 (usage.cost): US$ 0,00137 de prompt + US$ 0,05325 de completion, 1.775 image tokens — 4× o valor de 'prompt curto' de set/2026.",
+   "value": "US$ 0,05462 (4:5, 1232×1536, 1.775 image tokens)",
+   "type": "pratica",
+   "confidence": "moderada",
+   "caveat": "Medição própria: 1 geração (03/12/2026). O custo escala com image tokens (tamanho/qualidade), não é tabela fixa; para outra resolução, meça de novo. Prompts curtos custaram US$ 0,006–0,0135 em set/2026 (img.openrouter.prices).",
+   "sources": [
+    "openrouter-ai-collections-image-models"
+   ],
+   "verified_on": "2026-12-03",
+   "volatility": "high",
+   "tags": [
+    "openrouter",
+    "gpt-image-2",
+    "custo",
+    "imagem",
+    "medicao"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "Q32.1",
+   "verification_level": "trechos",
+   "supersedes": [],
+   "superseded_by": null
   }
  ]
 }

@@ -687,13 +687,14 @@
     "ch.tabnews.pitch-disfarcado-q29c",
     "cmp.reddit.no-global-ai-rule-q34b",
     "meas.x.cards-specs-unverified",
-    "cmp.anpd.guia-pdf-ilegivel"
+    "cmp.anpd.guia-pdf-ilegivel",
+    "img.openrouter.custo-medido-4x5-medium"
    ],
    "verdicts": {
-    "extensao": 556,
+    "extensao": 557,
     "nao-verificavel": 16,
-    "contexto": 2,
     "parcial": 3,
+    "contexto": 2,
     "confirmada": 1
    }
   },
@@ -722,8 +723,8 @@
    ],
    "verdicts": {
     "corrigida": 8,
-    "refutada": 4,
-    "parcial": 8
+    "parcial": 8,
+    "refutada": 4
    }
   },
   "GRAFICO2": {
@@ -742,8 +743,8 @@
     "ai.flypost-no-claim-linkedin-penalises"
    ],
    "verdicts": {
-    "parcial": 4,
-    "confirmada": 8
+    "confirmada": 8,
+    "parcial": 4
    }
   },
   "GRAFICO3": {
@@ -758,8 +759,8 @@
    ],
    "verdicts": {
     "parcial": 3,
-    "nao-verificavel": 2,
-    "confirmada": 2
+    "confirmada": 2,
+    "nao-verificavel": 2
    }
   },
   "GRAFICO4": {
@@ -771,8 +772,8 @@
     "fmt.x.free-accounts-links-near-zero"
    ],
    "verdicts": {
-    "parcial": 2,
-    "confirmada": 3
+    "confirmada": 3,
+    "parcial": 2
    }
   },
   "GRAFICO5": {
@@ -819,8 +820,8 @@
    ],
    "verdicts": {
     "parcial": 11,
-    "nao-verificavel": 1,
-    "confirmada": 1
+    "confirmada": 1,
+    "nao-verificavel": 1
    }
   },
   "L009": {
@@ -863,11 +864,11 @@
     "li.fornecedores.dobra-janelas-flypost-q01a"
    ],
    "verdicts": {
-    "refutada": 2,
-    "confirmada": 1,
-    "corrigida": 2,
     "parcial": 6,
-    "nao-verificavel": 4
+    "nao-verificavel": 4,
+    "corrigida": 2,
+    "refutada": 2,
+    "confirmada": 1
    }
   },
   "L015": {
@@ -911,10 +912,10 @@
     "x.hashtags.grok-semantic-claim"
    ],
    "verdicts": {
-    "corrigida": 7,
-    "refutada": 4,
     "parcial": 16,
     "nao-verificavel": 8,
+    "corrigida": 7,
+    "refutada": 4,
     "confirmada": 2
    }
   },
@@ -939,9 +940,9 @@
     "hn.ranking.100pts-6h-origin-anygen"
    ],
    "verdicts": {
-    "confirmada": 3,
     "parcial": 8,
     "nao-verificavel": 4,
+    "confirmada": 3,
     "corrigida": 2
    }
   },
@@ -980,8 +981,8 @@
    ],
    "verdicts": {
     "confirmada": 5,
-    "nao-verificavel": 2,
     "parcial": 3,
+    "nao-verificavel": 2,
     "corrigida": 1
    }
   },
@@ -998,8 +999,8 @@
    ],
    "verdicts": {
     "confirmada": 4,
-    "parcial": 2,
-    "nao-verificavel": 2
+    "nao-verificavel": 2,
+    "parcial": 2
    }
   },
   "L021": {
@@ -1014,8 +1015,8 @@
     "x.nv.q32.buffer-studies"
    ],
    "verdicts": {
-    "corrigida": 2,
     "parcial": 4,
+    "corrigida": 2,
     "nao-verificavel": 2
    }
   },
@@ -1039,9 +1040,9 @@
     "x.rank.manual-claims-unverified"
    ],
    "verdicts": {
-    "corrigida": 3,
     "confirmada": 5,
     "parcial": 5,
+    "corrigida": 3,
     "nao-verificavel": 3
    }
   },
@@ -1081,11 +1082,11 @@
     "rank.linkedin.l024-unverified-numbers"
    ],
    "verdicts": {
-    "refutada": 4,
     "parcial": 10,
-    "confirmada": 5,
     "corrigida": 7,
+    "confirmada": 5,
     "nao-verificavel": 5,
+    "refutada": 4,
     "contexto": 1
    }
   },
@@ -1106,8 +1107,8 @@
     "rank.l025-reddit-hot-new-queue-unverified"
    ],
    "verdicts": {
-    "confirmada": 3,
     "nao-verificavel": 7,
+    "confirmada": 3,
     "parcial": 3
    }
   },
@@ -1130,8 +1131,8 @@
     "hook.lead-number-tension-verdict"
    ],
    "verdicts": {
-    "confirmada": 1,
-    "parcial": 6
+    "parcial": 6,
+    "confirmada": 1
    }
   },
   "L034": {
@@ -1176,8 +1177,8 @@
     "li.exp.socialinsider-poll-4-20-unverified"
    ],
    "verdicts": {
-    "confirmada": 2,
     "parcial": 3,
+    "confirmada": 2,
     "nao-verificavel": 2
    }
   },
@@ -1191,8 +1192,8 @@
    ],
    "verdicts": {
     "parcial": 3,
-    "nao-verificavel": 1,
-    "confirmada": 1
+    "confirmada": 1,
+    "nao-verificavel": 1
    }
   },
   "L042": {
@@ -1228,8 +1229,8 @@
    ],
    "verdicts": {
     "nao-verificavel": 8,
-    "confirmada": 5,
     "parcial": 8,
+    "confirmada": 5,
     "corrigida": 4,
     "contexto": 3
    }
@@ -1247,9 +1248,9 @@
    ],
    "verdicts": {
     "confirmada": 3,
-    "contexto": 1,
+    "nao-verificavel": 2,
     "parcial": 2,
-    "nao-verificavel": 2
+    "contexto": 1
    }
   },
   "L044": {
@@ -1288,8 +1289,8 @@
     "bp.postmortem.measurement-5xx-baseline"
    ],
    "verdicts": {
-    "confirmada": 1,
-    "parcial": 2
+    "parcial": 2,
+    "confirmada": 1
    }
   },
   "L048": {
@@ -1302,9 +1303,9 @@
     "bp.postmortem.safeguards-cloudflare-four"
    ],
    "verdicts": {
+    "contexto": 3,
     "confirmada": 2,
-    "nao-verificavel": 1,
-    "contexto": 3
+    "nao-verificavel": 1
    }
   },
   "L050": {
@@ -1356,10 +1357,10 @@
     "bp.bench.cite-primary-sources"
    ],
    "verdicts": {
-    "nao-verificavel": 3,
     "confirmada": 6,
     "parcial": 6,
     "corrigida": 3,
+    "nao-verificavel": 3,
     "extensao": 2
    }
   },
@@ -1374,10 +1375,10 @@
     "li.read.us-grade-no-pt-br-metric"
    ],
    "verdicts": {
-    "parcial": 2,
     "confirmada": 2,
-    "nao-verificavel": 1,
-    "contexto": 2
+    "contexto": 2,
+    "parcial": 2,
+    "nao-verificavel": 1
    }
   },
   "L053": {
@@ -1414,8 +1415,8 @@
     "x.rank.diversity-scorer-atenua"
    ],
    "verdicts": {
-    "confirmada": 4,
     "parcial": 8,
+    "confirmada": 4,
     "nao-verificavel": 2,
     "contexto": 1
    }
@@ -1493,11 +1494,11 @@
     "li.links.l065-other-platforms-out-of-scope"
    ],
    "verdicts": {
-    "confirmada": 1,
     "parcial": 9,
-    "corrigida": 1,
     "nao-verificavel": 5,
-    "contexto": 1
+    "confirmada": 1,
+    "contexto": 1,
+    "corrigida": 1
    }
   },
   "L069": {
@@ -1523,8 +1524,8 @@
    ],
    "verdicts": {
     "parcial": 12,
-    "nao-verificavel": 3,
-    "confirmada": 3
+    "confirmada": 3,
+    "nao-verificavel": 3
    }
   },
   "L071": {
@@ -1547,8 +1548,8 @@
    ],
    "verdicts": {
     "parcial": 4,
-    "confirmada": 1,
-    "corrigida": 2
+    "corrigida": 2,
+    "confirmada": 1
    }
   },
   "L074": {
@@ -1580,9 +1581,9 @@
    ],
    "verdicts": {
     "parcial": 4,
+    "nao-verificavel": 2,
     "confirmada": 1,
     "corrigida": 1,
-    "nao-verificavel": 2,
     "refutada": 1
    }
   },
@@ -1613,8 +1614,8 @@
     "hn.l077-show-hn-confirmed-ask-hn-unverified-q31c"
    ],
    "verdicts": {
-    "parcial": 3,
-    "nao-verificavel": 4
+    "nao-verificavel": 4,
+    "parcial": 3
    }
   },
   "L078": {
@@ -1652,9 +1653,9 @@
    ],
    "verdicts": {
     "confirmada": 6,
+    "nao-verificavel": 3,
     "parcial": 3,
-    "contexto": 2,
-    "nao-verificavel": 3
+    "contexto": 2
    }
   },
   "L088": {
@@ -1683,9 +1684,9 @@
     "cmp.reddit.subreddit-ai-bans-unverified"
    ],
    "verdicts": {
-    "confirmada": 4,
     "parcial": 11,
     "nao-verificavel": 6,
+    "confirmada": 4,
     "corrigida": 1
    }
   },
@@ -1708,9 +1709,9 @@
     "li.slop.cpo-94pct-maio2026-nao-achado-q19a"
    ],
    "verdicts": {
-    "parcial": 3,
+    "confirmada": 6,
     "nao-verificavel": 6,
-    "confirmada": 6
+    "parcial": 3
    }
   },
   "L091": {
@@ -1732,8 +1733,8 @@
     "ai.cmu-linkedin.bots-e-50-palavras-q19a"
    ],
    "verdicts": {
-    "confirmada": 3,
     "parcial": 9,
+    "confirmada": 3,
     "nao-verificavel": 2,
     "contexto": 1
    }
@@ -1766,8 +1767,8 @@
    ],
    "verdicts": {
     "confirmada": 1,
-    "parcial": 1,
-    "nao-verificavel": 1
+    "nao-verificavel": 1,
+    "parcial": 1
    }
   },
   "L098": {
@@ -1778,8 +1779,8 @@
     "ai.pattern.closer-rule-last-concrete-fact"
    ],
    "verdicts": {
-    "confirmada": 1,
     "parcial": 2,
+    "confirmada": 1,
     "nao-verificavel": 1
    }
   },
@@ -1833,9 +1834,9 @@
    ],
    "verdicts": {
     "parcial": 5,
-    "contexto": 1,
     "corrigida": 2,
     "confirmada": 1,
+    "contexto": 1,
     "nao-verificavel": 1
    }
   },
@@ -1864,8 +1865,8 @@
    ],
    "verdicts": {
     "parcial": 6,
-    "contexto": 1,
     "nao-verificavel": 3,
+    "contexto": 1,
     "corrigida": 1
    }
   },
@@ -1897,9 +1898,9 @@
     "lex.pt.copula-e-tem-vs-serve-como-q21a"
    ],
    "verdicts": {
-    "corrigida": 1,
     "parcial": 7,
-    "confirmada": 1
+    "confirmada": 1,
+    "corrigida": 1
    }
   },
   "L112": {
@@ -1957,9 +1958,9 @@
     "style.burst.ref109-not-verified"
    ],
    "verdicts": {
+    "parcial": 9,
     "confirmada": 1,
     "corrigida": 1,
-    "parcial": 9,
     "nao-verificavel": 1
    }
   },
@@ -1983,9 +1984,9 @@
    ],
    "verdicts": {
     "confirmada": 10,
-    "corrigida": 1,
+    "nao-verificavel": 2,
     "parcial": 2,
-    "nao-verificavel": 2
+    "corrigida": 1
    }
   },
   "L122": {
@@ -1994,8 +1995,8 @@
     "proof.evidencia-positiva-video-2026"
    ],
    "verdicts": {
-    "nao-verificavel": 1,
-    "contexto": 1
+    "contexto": 1,
+    "nao-verificavel": 1
    }
   },
   "L124": {
@@ -2009,8 +2010,8 @@
    ],
    "verdicts": {
     "nao-verificavel": 2,
-    "confirmada": 1,
     "parcial": 2,
+    "confirmada": 1,
     "contexto": 1
    }
   },
@@ -2051,8 +2052,8 @@
     "fmt.buffer.link-not-always-last"
    ],
    "verdicts": {
-    "parcial": 2,
-    "confirmada": 2
+    "confirmada": 2,
+    "parcial": 2
    }
   },
   "L135": {
@@ -2080,9 +2081,9 @@
     "fmt.x.postel-42-unverifiable"
    ],
    "verdicts": {
-    "nao-verificavel": 3,
-    "confirmada": 8,
     "parcial": 9,
+    "confirmada": 8,
+    "nao-verificavel": 3,
     "corrigida": 1
    }
   },
@@ -2174,8 +2175,8 @@
     "visual.ai-render.never-unverified"
    ],
    "verdicts": {
-    "nao-verificavel": 2,
-    "parcial": 3
+    "parcial": 3,
+    "nao-verificavel": 2
    }
   },
   "L149": {
@@ -2188,9 +2189,9 @@
     "cap.diagram.style-conventions-unverified"
    ],
    "verdicts": {
-    "confirmada": 1,
     "parcial": 3,
-    "nao-verificavel": 2
+    "nao-verificavel": 2,
+    "confirmada": 1
    }
   },
   "L150": {
@@ -2234,8 +2235,8 @@
     "cap.video.unverified-claims"
    ],
    "verdicts": {
-    "confirmada": 4,
     "parcial": 9,
+    "confirmada": 4,
     "nao-verificavel": 3
    }
   },
@@ -2254,8 +2255,8 @@
     "fmt.carousel.no-official-layout-spec"
    ],
    "verdicts": {
-    "confirmada": 1,
-    "parcial": 10
+    "parcial": 10,
+    "confirmada": 1
    }
   },
   "L154": {
@@ -2271,9 +2272,9 @@
    ],
    "verdicts": {
     "confirmada": 2,
+    "corrigida": 2,
     "nao-verificavel": 2,
-    "parcial": 2,
-    "corrigida": 2
+    "parcial": 2
    }
   },
   "L155": {
@@ -2323,9 +2324,9 @@
    ],
    "verdicts": {
     "confirmada": 3,
-    "parcial": 1,
+    "nao-verificavel": 2,
     "corrigida": 1,
-    "nao-verificavel": 2
+    "parcial": 1
    }
   },
   "L166": {
@@ -2343,10 +2344,10 @@
     "alt.threads.transcricao"
    ],
    "verdicts": {
-    "corrigida": 2,
-    "confirmada": 2,
     "parcial": 4,
-    "nao-verificavel": 3
+    "nao-verificavel": 3,
+    "confirmada": 2,
+    "corrigida": 2
    }
   },
   "L167": {
@@ -2390,9 +2391,9 @@
     "alt.reddit.nao-verificado"
    ],
    "verdicts": {
+    "nao-verificavel": 3,
     "confirmada": 2,
-    "parcial": 1,
-    "nao-verificavel": 3
+    "parcial": 1
    }
   },
   "L170": {
@@ -2403,8 +2404,8 @@
     "bsky.alt.fits-x-1000"
    ],
    "verdicts": {
-    "confirmada": 1,
     "parcial": 2,
+    "confirmada": 1,
     "nao-verificavel": 1
    }
   },
@@ -2499,8 +2500,8 @@
     "cap.checklist.technical-or-real"
    ],
    "verdicts": {
-    "nao-verificavel": 1,
     "confirmada": 2,
+    "nao-verificavel": 1,
     "parcial": 1
    }
   },
