@@ -4,6 +4,12 @@
 > com formação jurídica leia o que `ad.py compliance` afirma e registre o parecer aqui. Este arquivo é o **material de
 > entrada** para essa revisão: exporta os itens e organiza o que precisa de decisão. Nada aqui é aconselhamento jurídico.
 
+> **Revisão de fidelidade às fontes (03/12/2026):** o relatório
+> [`pesquisa/revisao-fidelidade-conformidade.md`](pesquisa/revisao-fidelidade-conformidade.md) confere item a item se o
+> `claim` e o `caveat` correspondem ao texto da fonte primária — **não é parecer jurídico**. Resultado: 70 itens ativos,
+> 58 fiéis, 8 ajustados e 4 não verificáveis agora. A revisão jurídica humana continua **pendente**: a T46 segue
+> **blocked** até um advogado(a) decidir os pontos de interpretação, enquadramento e risco listados no relatório.
+
 ## Como reproduzir o material
 
 ```bash
