@@ -69,6 +69,11 @@ def check_frontmatter(root: Path, errors: list[str]) -> None:
         errors.append("compatibility ultrapassa 500 caracteres")
     if set(fields) - ALLOWED_FRONTMATTER:
         errors.append(f"frontmatter com campo não previsto: {sorted(set(fields) - ALLOWED_FRONTMATTER)}")
+    # `valor: com dois-pontos e espaço` quebra QUALQUER parser YAML: Claude Code, Codex, DSH e OpenCode
+    # ignoram a skill em silêncio. Aspas (ou vírgula/parênteses no lugar) resolvem.
+    for key, value in fields.items():
+        if value[:1] not in ("'", '"') and ": " in value:
+            errors.append(f"frontmatter {key}: valor com ': ' sem aspas quebra YAML — troque por vírgula/parênteses ou use aspas")
     if len(lines[end + 1:]) >= 500:
         errors.append("corpo da skill excede o orçamento de 499 linhas (mova detalhes para references/)")
 
