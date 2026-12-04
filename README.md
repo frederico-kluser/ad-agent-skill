@@ -81,6 +81,10 @@ skills do seu cliente:
 | DSH | `~/.dsh/skills` |
 | OpenCode | `~/.config/opencode/skill` |
 | agentes em geral | `~/.agents/skills` |
+| agentes em geral (config) | `~/.config/agents/skills` |
+
+> O `SKILL.md` precisa de **frontmatter YAML válido**: um valor plano com `: ` (dois-pontos + espaço) faz o cliente
+> ignorar a skill **sem erro visível**. `python scripts/check_skill.py` recusa esse caso — mantenha-o verde.
 
 ### Por cópia (recomendado para usar)
 
