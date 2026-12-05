@@ -516,8 +516,13 @@ class PlatformsTests(unittest.TestCase):
             "Threads": [p["threads"]["text"]["max_chars"], p["threads"]["media"]["alt_text"]["max_chars"]],
             "Bluesky": [p["bluesky"]["text"]["max_chars"], p["bluesky"]["media"]["alt_text"]["max_chars"]],
             "Reddit": [p["reddit"]["text"]["title_max_chars"], p["reddit"]["text"]["max_chars"], p["reddit"]["text"]["premium_max_chars"]],
+            "YouTube": [p["youtube"]["text"]["title_max_chars"], p["youtube"]["text"]["max_chars"], p["youtube"]["hashtags"]["error_at"] - 1,
+                        p["youtube"]["chapters"]["min_seconds"], p["youtube"]["media"]["image"]["min_long_side"]],
         }
         bad = [(rede, fmt(n)) for rede, numeros in esperado.items() for n in numeros if fmt(n) not in linhas.get(rede, "")]
+        # dimensões em pixels vão sem separador de milhar (3840×2160), como na linha do LinkedIn
+        bad += [("YouTube", f"{r['width']}×{r['height']}") for r in p["youtube"]["media"]["image"]["recommended"]
+                if f"{r['width']}×{r['height']}" not in linhas.get("YouTube", "")]
         self.assertFalse(bad, f"número de platforms.json ausente da linha da rede no SKILL.md: {bad}")
 
     # --- mídia x imagecheck ------------------------------------------------------------------------------

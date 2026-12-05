@@ -170,6 +170,77 @@ class PlatformRuleTests(unittest.TestCase):
         self.assertIn("fold.blank_line", ids(lint.lint_text(vague, platform="linkedin")))
 
 
+class YouTubeTests(unittest.TestCase):
+    """Descrição e título de vídeo do YouTube: limites, hashtags e capítulos da Ajuda do YouTube (lida em 05/12/2026)."""
+
+    INTRO = "Demo do pgcrate 0.4: migrar 40 tabelas do Postgres 16, com o comando e o resultado na tela.\n\n"
+    GOOD = INTRO + "00:00 Instalação\n00:45 Migração\n02:10 Resultado"
+
+    def chapters(self, text):
+        return [f["message"] for f in lint.lint_text(text, platform="youtube")["findings"] if f["id"] == "youtube.chapters"]
+
+    def test_valid_chapters_pass(self):
+        r = lint.lint_text(self.GOOD, platform="youtube")
+        self.assertNotIn("youtube.chapters", ids(r))
+        self.assertEqual(r["verdict"], "aprovado")
+
+    def test_chapter_rules_first_count_order_and_length(self):
+        first = self.chapters(self.INTRO + "00:05 Instalação\n00:45 Migração\n02:10 Resultado")
+        self.assertEqual(len(first), 1)
+        self.assertIn("o primeiro tempo é 00:05", first[0])
+        count = self.chapters(self.INTRO + "00:00 Instalação\n00:45 Migração")
+        self.assertEqual(len(count), 1)
+        self.assertIn("2 marcação(ões)", count[0])
+        order = self.chapters(self.INTRO + "00:00 Instalação\n02:10 Resultado\n00:45 Migração")
+        self.assertEqual(len(order), 1)
+        self.assertIn("00:45 vem depois de 02:10", order[0])
+        short = self.chapters(self.INTRO + "00:00 Instalação\n00:05 Migração\n02:10 Resultado")
+        self.assertEqual(len(short), 1)
+        self.assertIn("Capítulo de 5 s entre 00:00 e 00:05", short[0])
+        self.assertEqual(self.chapters(self.INTRO + "00:00 Instalação\n00:10 Migração\n02:10 Resultado"), [])  # 10 s é o mínimo
+        self.assertEqual(self.chapters(self.INTRO + "0:00 Intro\n1:00:00 Parte longa\n1:20:00 Fim"), [])  # h:mm:ss
+        self.assertEqual(self.chapters(self.INTRO + "(00:00) Intro\n[00:45] Migração\n02:10 Fim"), [])  # entre parênteses ou colchetes
+
+    def test_chapters_are_warnings_and_only_on_youtube_descriptions(self):
+        bad = self.INTRO + "00:05 Instalação\n00:45 Migração"
+        r = lint.lint_text(bad, platform="youtube")
+        self.assertEqual({f["severity"] for f in r["findings"] if f["id"] == "youtube.chapters"}, {"warn"})
+        self.assertNotIn("youtube.chapters", ids(lint.lint_text(self.INTRO + "Sem capítulos.", platform="youtube")))
+        for plat in ("linkedin", "x", "generic"):
+            self.assertNotIn("youtube.chapters", ids(lint.lint_text(bad, platform=plat)), plat)
+        self.assertNotIn("youtube.chapters", ids(lint.lint_text("00:05 Abertura", platform="youtube", kind="title")))
+
+    def test_aliases_resolve_to_youtube(self):
+        for alias in ("yt", "youtube-shorts", "shorts"):
+            self.assertIn("youtube.chapters", ids(lint.lint_text(self.INTRO + "00:05 A\n00:45 B\n02:10 C", platform=alias)), alias)
+
+    def test_hashtags_follow_the_official_rule(self):
+        base = self.INTRO.strip()
+        self.assertNotIn("hashtags.count", ids(lint.lint_text(base + " #postgres #rust #sql", platform="youtube")))
+        self.assertIn("hashtags.count", ids(lint.lint_text(base + " #postgres #rust #sql #devops", platform="youtube"), "info"))
+        many = " ".join(f"#tag{i}" for i in range(61))
+        self.assertIn("hashtags.count", ids(lint.lint_text(base + " " + many, platform="youtube"), "error"))
+        sixty = " ".join(f"#tag{i}" for i in range(60))
+        self.assertNotIn("hashtags.count", ids(lint.lint_text(base + " " + sixty, platform="youtube"), "error"))
+
+    def test_description_and_title_limits(self):
+        self.assertNotIn("limit.text", ids(lint.lint_text("a" * 5000, platform="youtube"), "error"))
+        self.assertIn("limit.text", ids(lint.lint_text("a" * 5001, platform="youtube"), "error"))
+        self.assertNotIn("limit.title", ids(lint.lint_text("a" * 100, platform="youtube", kind="title")))
+        self.assertIn("limit.title", ids(lint.lint_text("a" * 101, platform="youtube", kind="title"), "error"))
+
+    def test_link_in_the_description_is_not_flagged(self):
+        r = lint.lint_text(self.INTRO + "Repositório: https://github.com/exemplo/pgcrate", platform="youtube")
+        self.assertNotIn("links.body", ids(r))
+
+    def test_video_blueprint_checks(self):
+        r = lint.lint_text("Demo do pgcrate 0.4 migrando 40 tabelas.", platform="youtube", blueprint="video-youtube")
+        self.assertIn("blueprint.video-youtube.project_link", ids(r, "warn"))
+        self.assertIn("blueprint.video-youtube.chapters", ids(r, "info"))
+        ok = lint.lint_text(self.GOOD + "\n\nRepositório: https://github.com/exemplo/pgcrate", platform="youtube", blueprint="video-youtube")
+        self.assertFalse({i for i in ids(ok) if i.startswith("blueprint.")})
+
+
 class PlatformScopeTests(unittest.TestCase):
     """T10: regras medidas no LinkedIn (Flypost/AuthoredUp) só valem onde foram medidas."""
 

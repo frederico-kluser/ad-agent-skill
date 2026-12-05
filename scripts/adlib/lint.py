@@ -190,7 +190,8 @@ GRADES = {
     "style.burstiness": "heurística sem limiar validado", "style.rule_of_three": "catálogo (Wikipédia)", "style.reading_level": "estimativa de fornecedor",
     "style.long_sentence": "heurística", "proof.first_hand": "observacional (Flypost)", "secrets.leak": "resíduo objetivo", "draft.placeholder": "resíduo objetivo", "privacy.pii": "LGPD (orientação)",
     "privacy.revenue": "prática", "x.thread": "heurística", "x.first_tweet_link": "evidência conflitante", "hn.title": "oficial (diretrizes)", "hn.body": "oficial (diretrizes)",
-    "reddit.title": "oficial (API)", "reddit.disclosure": "regra de comunidade", "alt.empty": "oficial/boa prática", "alt.max_chars": "oficial", "alt.filler_prefix": "boa prática",
+    "reddit.title": "oficial (API)", "reddit.disclosure": "regra de comunidade", "youtube.chapters": "oficial (Ajuda do YouTube)",
+    "alt.empty": "oficial/boa prática", "alt.max_chars": "oficial", "alt.filler_prefix": "boa prática",
     "alt.hashtags": "boa prática", "alt.too_short": "boa prática",
 }
 
@@ -200,7 +201,7 @@ RULE_SUMMARY = {
     "ai.accumulation": "Meta-regra: sinais de IA de 2+ famílias independentes (aviso) ou 3+ (erro); cada sinal é fraco sozinho",
     "limit.text": "Limite de caracteres da rede (LinkedIn UTF-16, X por peso, Threads emoji = bytes, Bluesky grafemas)",
     "limit.bytes": "Limite de bytes do texto (Bluesky: 3.000 bytes)",
-    "limit.title": "Limite de título (Hacker News 80, Reddit 300)",
+    "limit.title": "Limite de título (Hacker News 80, YouTube 100, Reddit 300)",
     "fold.blank_line": "Linha em branco no topo consome uma das ~3 linhas da dobra",
     "fold.hook_cut": "Primeira frase cortada no 'ver mais' (~140 celular / ~210 desktop)",
     "fold.preview": "Prévia do que aparece antes do 'ver mais'",
@@ -251,6 +252,7 @@ RULE_SUMMARY = {
     "hn.body": "Texto do HN: prosa corrida, sem Markdown",
     "reddit.title": "Título do Reddit (ideia nos primeiros 80–100 caracteres)",
     "reddit.disclosure": "Autopromoção sem declarar a afiliação",
+    "youtube.chapters": "Capítulos do YouTube: primeiro tempo 00:00, 3+ marcações em ordem, 10 s ou mais cada",
     "alt.empty": "Alt text vazio", "alt.max_chars": "Alt text acima do limite da rede", "alt.filler_prefix": "Alt text começando com 'imagem de…'",
     "alt.hashtags": "Hashtags no alt text", "alt.too_short": "Alt text curto demais",
 }
@@ -396,7 +398,7 @@ def r_limits(ctx: Ctx) -> list[Finding]:
         mx = t.get("title_max_chars")
         if mx and len(text.strip()) > mx:
             out.append(Finding("limit.title", "error", f"Título com {len(text.strip())} caracteres; o limite em {ctx.pcfg['name']} é {mx}.",
-                               "Reescreva mais curto: ideia central nos primeiros 80 caracteres.", src=src,
+                               "Reescreva mais curto: corte o que não é fato nem diferencial.", src=src,
                                en_params={"n": len(text.strip()), "platform": ctx.pcfg["name"], "limit": mx}))
         return out
     if ctx.kind == "thread":
@@ -1195,6 +1197,57 @@ def r_reddit(ctx: Ctx) -> list[Finding]:
     elif re.search(r"\b(eu |i )?(criei|construi|lancei|i built|i made|i created|my project|meu projeto|nosso projeto|our project)\b", ctx.folded) and \
             not re.search(r"(sou o autor|sou o criador|i'm the (author|creator|maker)|i am the (author|creator)|disclosure|afiliac|affiliat|full disclosure)", ctx.folded):
         out.append(Finding("reddit.disclosure", "info", "Post de autopromoção sem declarar a afiliação. Em vários subreddits (ex.: r/LocalLLaMA) declarar é obrigatório; em todos, ajuda.", "Diga 'sou o autor' e use o flair/megathread correto.", src=src))
+    return out
+
+
+# linha de capítulo: começa com o tempo (m:ss, mm:ss ou h:mm:ss), opcionalmente entre parênteses ou colchetes
+CHAPTER_LINE_RE = re.compile(r"^\s*[(\[]?((?:\d{1,2}:)?\d{1,2}:\d{2})[)\]]?(?=\s|$)")
+
+
+def _stamp_seconds(raw: str) -> int:
+    secs = 0
+    for part in raw.split(":"):
+        secs = secs * 60 + int(part)
+    return secs
+
+
+@rule("youtube.chapters")
+def r_youtube_chapters(ctx: Ctx) -> list[Finding]:
+    """YouTube: capítulos na descrição (primeiro 00:00, 3+ marcações em ordem crescente, 10 s ou mais cada)."""
+    cfg = ctx.pcfg.get("chapters")
+    if not cfg or ctx.kind not in ("post", "thread"):
+        return []
+    stamps = []
+    for line in ctx.lines:
+        m = CHAPTER_LINE_RE.match(line)
+        if m:
+            stamps.append((m.group(1), _stamp_seconds(m.group(1)), line.strip()))
+    if not stamps:  # capítulo é opcional: sem marcação de tempo não há o que conferir
+        return []
+    out: list[Finding] = []
+    src = cfg.get("sources") or ctx.pcfg.get("sources", [])
+    min_count, min_s, first_s = int(cfg["min_count"]), int(cfg["min_seconds"]), int(cfg["first_seconds"])
+    first = stamps[0]
+    if first[1] != first_s:
+        out.append(Finding("youtube.chapters", "warn", f"Capítulos: o primeiro tempo é {first[0]}; a Ajuda do YouTube pede que a lista comece em 00:00.",
+                           "Comece a lista com '00:00 <nome do trecho inicial>'.", [first[2][:80]], src=src,
+                           en_variant="first", en_params={"stamp": first[0]}))
+    if len(stamps) < min_count:
+        out.append(Finding("youtube.chapters", "warn", f"Capítulos: {len(stamps)} marcação(ões) de tempo; a Ajuda do YouTube pede pelo menos {min_count}, em ordem crescente.",
+                           f"Liste pelo menos {min_count} trechos ou apague as marcações.", [s[2][:60] for s in stamps], count=len(stamps), src=src,
+                           en_variant="count", en_params={"n": len(stamps), "min": min_count}))
+    pairs = list(zip(stamps, stamps[1:]))
+    disorder = [(a, b) for a, b in pairs if b[1] <= a[1]]
+    if disorder:
+        a, b = disorder[0]
+        out.append(Finding("youtube.chapters", "warn", f"Capítulos fora de ordem: {b[0]} vem depois de {a[0]}.", "Ordene as marcações do início para o fim do vídeo.",
+                           [a[2][:60], b[2][:60]], src=src, en_variant="order", en_params={"after": b[0], "before": a[0]}))
+    short = [(a, b) for a, b in pairs if 0 < b[1] - a[1] < min_s]
+    if short:
+        a, b = short[0]
+        out.append(Finding("youtube.chapters", "warn", f"Capítulo de {b[1] - a[1]} s entre {a[0]} e {b[0]}; o mínimo do YouTube é {min_s} s por capítulo.",
+                           f"Junte os trechos curtos: cada capítulo precisa de pelo menos {min_s} s.", [a[2][:60], b[2][:60]], src=src,
+                           en_variant="short", en_params={"n": b[1] - a[1], "start": a[0], "end": b[0], "min": min_s}))
     return out
 
 

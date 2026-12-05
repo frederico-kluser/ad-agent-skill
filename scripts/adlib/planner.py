@@ -370,6 +370,13 @@ def _exclusion_reason(c: dict, prof: dict) -> str | None:
     return None
 
 
+def _foundation_applies(f: dict, prof: dict) -> bool:
+    """Base que vale para o perfil: `types` restringe a esses tipos; `exclude_types` tira um tipo (sem tipo, só as gerais)."""
+    if f.get("types"):
+        return prof["type"] in f["types"]
+    return prof["type"] not in f.get("exclude_types", [])
+
+
 def _profile_questions(prof: dict, ch: dict) -> list[str]:
     questions: list[str] = []
     if not prof["type"]:
@@ -383,7 +390,7 @@ def _profile_questions(prof: dict, ch: dict) -> list[str]:
     if not prof["assets"]:
         questions.append("O que já existe? (" + ", ".join(KNOWN_ASSETS) + ")")
     if not prof["followers"]:
-        questions.append("Quantos seguidores você tem em cada rede (LinkedIn, X, Bluesky)? Isso muda o alcance esperado.")
+        questions.append("Quantos seguidores você tem em cada rede (LinkedIn, X, Bluesky, inscritos no YouTube)? Isso muda o alcance esperado.")
     if prof["type"] in PAID_ORGANIC_TYPES and not prof.get("buyer"):
         questions.append("Quem compra (cargo/área)?")
     return questions
@@ -494,7 +501,7 @@ def recommend(prof: dict) -> dict:
         "prerequisites": [{"asset": k, "unlocks": v} for k, v in sorted(prereq.items())],
         "excluded": excluded,
         "avoid": [{"id": r["id"], "name": r["name"], "why": r["why"][:2]} for r in ranked if r["tier"] == "evitar"],
-        "foundations": ch.get("foundations", []),
+        "foundations": [f for f in ch.get("foundations", []) if _foundation_applies(f, prof)],
         "questions": questions,
         "needs_info": False,
         "scoring_note": ch.get("scoring_note", ""),

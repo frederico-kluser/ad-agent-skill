@@ -81,6 +81,7 @@ FIXTURES = {
     "voice.first_person": ("linkedin", "post", "A latência da API caiu com um índice composto no Postgres; o time mediu antes e depois no mesmo ambiente, com acompanhamento em cada rodada de teste durante dois dias seguidos e comparou os resultados."),
     "x.first_tweet_link": ("x", "thread", "Cortamos o p99 para 84ms: https://github.com/a/b\n\n---\n\nO índice composto resolveu o seq scan."),
     "x.thread": ("x", "thread", "a" * 300 + "\n\n---\n\nb"),
+    "youtube.chapters": ("youtube", "post", "Demo do pgcrate: migrar 40 tabelas.\n\n00:05 Instalação\n01:10 Migração\n02:30 Resultado"),
 }
 
 # Ids emitidos que não estão em RULE_META (alt.* e privacy.revenue) também precisam de inglês.

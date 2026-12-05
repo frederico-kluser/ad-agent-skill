@@ -546,6 +546,88 @@
     }
    ],
    "kb": []
+  },
+  "video-youtube": {
+   "name": "Descrição de vídeo técnico no YouTube",
+   "when": "Você publicou (ou vai publicar) um vídeo técnico, como demo, tutorial ou post-mortem gravado, e precisa da descrição: o que o vídeo mostra, os links e os capítulos. A primeira linha serve de base para o post que divulga o vídeo em outra rede.",
+   "platforms": [
+    "youtube"
+   ],
+   "structure": [
+    {
+     "label": "O que o vídeo mostra, logo no início",
+     "guidance": "A tarefa e o resultado concreto (versão, número medido, comando) nas primeiras linhas; nada que o vídeo não cumpra, porque título, miniatura e descrição enganosos são spam no YouTube."
+    },
+    {
+     "label": "Links do projeto",
+     "guidance": "Repositório, documentação ou demo. Na descrição de vídeo longo o link é clicável; na de Short, não (use o vídeo relacionado)."
+    },
+    {
+     "label": "Capítulos",
+     "guidance": "Se usar: primeiro tempo 00:00, pelo menos 3 marcações em ordem crescente e cada capítulo com 10 s ou mais (Ajuda do YouTube)."
+    },
+    {
+     "label": "Avisos quando houver",
+     "guidance": "Patrocínio: marque 'promoção paga' nos detalhes do vídeo. Voz ou cena realista sintética: marque o aviso de uso de IA."
+    },
+    {
+     "label": "Próximo vídeo",
+     "guidance": "Aponte a playlist ou o vídeo seguinte; a Ajuda do YouTube recomenda séries, playlists e telas finais para o espectador achar mais conteúdo."
+    }
+   ],
+   "do": [
+    "Escrever o que o vídeo entrega antes de qualquer link",
+    "Usar de 1 a 3 hashtags específicas (só 3 aparecem junto ao título)",
+    "Conferir a descrição com ad.py lint --platform youtube e a miniatura com ad.py image-check --platform youtube",
+    "Testar até 3 títulos ou miniaturas no Teste A/B do Studio, que decide pelo tempo de exibição"
+   ],
+   "dont": [
+    "Prometer no título, na miniatura ou na descrição o que o vídeo não mostra",
+    "Pedir inscrição em troca de inscrição (sub4sub) ou comprar visualizações",
+    "Encher a descrição de hashtags: acima de 60, o YouTube ignora todas"
+   ],
+   "verified_examples": [],
+   "caveats": [
+    "estrutura recomendada pela skill a partir das regras da Ajuda do YouTube; não há estudo do efeito da descrição em visualizações",
+    "capítulos não prometem posição na busca: a Ajuda não diz isso"
+   ],
+   "checks": [
+    {
+     "id": "project_link",
+     "label": "link do projeto (repositório, documentação ou demo)",
+     "regex": "https?://",
+     "severity": "warn",
+     "kinds": [
+      "post"
+     ],
+     "hint": "Inclua o link do repositório, da documentação ou da demo."
+    },
+    {
+     "id": "chapters",
+     "label": "capítulos a partir de 00:00 (opcional)",
+     "regex": "(?:^|[\\s(\\[])0?0:00(?![\\d:])",
+     "severity": "info",
+     "kinds": [
+      "post"
+     ],
+     "hint": "Em vídeo longo, liste capítulos a partir de 00:00 (pelo menos 3, cada um com 10 s ou mais)."
+    }
+   ],
+   "kb": [
+    "ch.youtube.spam-metadata",
+    "yt.chapters.rules",
+    "yt.hashtags.rules",
+    "yt.shorts.links-not-clickable",
+    "yt.policy.branded-content",
+    "ch.youtube.ai-disclosure",
+    "yt.growth.official-levers",
+    "yt.ab-test.watch-time"
+   ],
+   "sources": [
+    "yt-help-9884579",
+    "yt-help-6390658",
+    "support-google-com-youtube-answer-2801973"
+   ]
   }
  }
 }

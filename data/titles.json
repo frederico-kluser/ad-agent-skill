@@ -28,7 +28,13 @@
   "this-week-in-rust": "blog",
   "postgres-weekly": "blog",
   "mastodon-foss": "generic",
-  "mastodon": "generic"
+  "mastodon": "generic",
+  "yt": "youtube",
+  "youtube-shorts": "youtube",
+  "shorts": "youtube",
+  "youtube-colaboracoes": "youtube",
+  "youtube-promote": "youtube",
+  "linkedin-thought-leader-ads": "linkedin"
  },
  "scoring": {
   "base": 50,
@@ -519,15 +525,41 @@
    ]
   },
   "youtube": {
-   "name": "YouTube (título do vídeo de demo ou tutorial)",
-   "lint_platform": "generic",
+   "name": "YouTube (título de vídeo longo ou de Short)",
+   "lint_platform": "youtube",
    "unit_of_work": "título",
    "limits": [],
    "rules": [
     {
+     "text": "Título até 100 caracteres; a descrição vai até 5.000 (Ajuda do YouTube).",
+     "kb": [
+      "yt.limit.title-description"
+     ]
+    },
+    {
      "text": "Título ou miniatura que enganam sobre o conteúdo são spam.",
      "kb": [
       "ch.youtube.spam-metadata"
+     ]
+    },
+    {
+     "text": "Teste até 3 títulos ou miniaturas no Teste A/B do Studio: o vencedor é o de maior participação no tempo de exibição, não o de mais cliques (vídeo longo, no computador; não vale para Shorts).",
+     "kb": [
+      "yt.ab-test.watch-time",
+      "yt.reco.watchtime-2012"
+     ]
+    },
+    {
+     "text": "Título, miniatura e descrição pesam mais na descoberta que tags; estilo consistente de título e miniatura deixa os vídeos do canal identificáveis.",
+     "kb": [
+      "yt.tags.minimal-role",
+      "yt.growth.official-levers"
+     ]
+    },
+    {
+     "text": "Até 3 hashtags aparecem junto ao título; com mais de 60, o YouTube ignora todas.",
+     "kb": [
+      "yt.hashtags.rules"
      ]
     }
    ],
@@ -538,6 +570,25 @@
      "template": "<Nome>: <tarefa> em <tempo medido> (demo)",
      "example": "pgcrate: migrar um schema de 40 tabelas em 3 minutos (demo)",
      "kb": [
+      "ch.youtube.spam-metadata"
+     ]
+    },
+    {
+     "id": "yt.serie",
+     "name": "Episódio de série com nome fixo",
+     "template": "<Nome da série> #<n>: <tarefa ou problema do episódio>",
+     "example": "Postgres na prática #4: migrar 40 tabelas com o pgcrate",
+     "kb": [
+      "yt.growth.official-levers"
+     ]
+    },
+    {
+     "id": "yt.como-tarefa",
+     "name": "Como fazer a tarefa, com a ferramenta e o escopo",
+     "template": "Como <tarefa concreta> com <ferramenta> (<escopo ou número medido>)",
+     "example": "Como migrar um schema de 40 tabelas do Postgres com o pgcrate",
+     "kb": [
+      "title.clickbait.no-click-gain",
       "ch.youtube.spam-metadata"
      ]
     }

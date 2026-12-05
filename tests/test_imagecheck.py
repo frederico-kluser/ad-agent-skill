@@ -424,3 +424,42 @@ class LinkedInVideoTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class YouTubeThumbnailTests(unittest.TestCase):
+    """Miniatura do YouTube pela spec de data/platforms.json (Ajuda do YouTube lida em 05/12/2026)."""
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.dir = tmp.name
+        path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "platforms.json")
+        with open(path, encoding="utf-8") as fh:
+            self.specs = dict(json.load(fh)["platforms"]["youtube"]["media"], platform="youtube")
+
+    def check(self, name, data):
+        path = os.path.join(self.dir, name)
+        with open(path, "wb") as fh:
+            fh.write(data)
+        return imagecheck.check_file(path, self.specs)
+
+    def test_video_and_short_thumbnails_pass(self):
+        for name, data in (("video.png", png_bytes(1280, 720)), ("video4k.jpg", jpeg_bytes(3840, 2160)),
+                           ("short.jpg", jpeg_bytes(1080, 1920)), ("short-min.png", png_bytes(360, 640))):
+            r = self.check(name, data)
+            self.assertEqual(r["verdict"], "aprovado", name)
+            self.assertEqual(sevs(r)["dims.min_long_side"], "ok", name)
+
+    def test_the_640_minimum_is_on_the_long_side(self):
+        small = self.check("small.png", png_bytes(600, 338))
+        c = chk(small, "dims.min_long_side")
+        self.assertEqual((c["severity"], small["verdict"]), ("warn", "ajustar"))
+        self.assertIn("lado maior (largura) de 600px", c["message"])
+        tall = self.check("tall.png", png_bytes(338, 600))
+        self.assertIn("lado maior (altura) de 600px", chk(tall, "dims.min_long_side")["message"])
+        self.assertNotIn("dims.min_width", sevs(small))  # a spec do YouTube não usa min_width (Shorts: o mínimo é de altura)
+
+    def test_format_list_is_open_so_format_is_not_judged(self):
+        r = self.check("video.png", png_bytes(1280, 720))
+        self.assertNotIn("format.accepted", sevs(r))
+        self.assertIn("such as JPG or PNG", self.specs["image"]["formats_note"])

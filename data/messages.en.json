@@ -278,7 +278,7 @@
   },
   "limit.title": {
     "message": "Title is {n} characters; the {platform} limit is {limit}.",
-    "fix": "Shorten it: put the core idea in the first 80 characters."
+    "fix": "Shorten it: cut whatever is neither a fact nor a differentiator."
   },
   "links.body": {
     "message": "External link in the post body: the evidence on reach is conflicting.",
@@ -322,6 +322,28 @@
   "reddit.disclosure": {
     "message": "Self-promotion post without declaring affiliation. In several subreddits (e.g. r/LocalLLaMA) disclosure is mandatory; everywhere it helps.",
     "fix": "Say 'I'm the author' and use the right flair/megathread."
+  },
+  "youtube.chapters": {
+    "message": "YouTube chapters: the timestamps in the description do not meet the YouTube Help requirements.",
+    "fix": "Start at 00:00, list at least 3 timestamps in ascending order and keep each chapter at least 10 s long.",
+    "variants": {
+      "first": {
+        "message": "Chapters: the first timestamp is {stamp}; YouTube Help asks the list to start at 00:00.",
+        "fix": "Start the list with '00:00 <name of the opening segment>'."
+      },
+      "count": {
+        "message": "Chapters: {n} timestamp(s); YouTube Help asks for at least {min}, in ascending order.",
+        "fix": "List at least {min} segments or remove the timestamps."
+      },
+      "order": {
+        "message": "Chapters out of order: {after} comes after {before}.",
+        "fix": "Sort the timestamps from the start to the end of the video."
+      },
+      "short": {
+        "message": "Chapter of {n} s between {start} and {end}; the YouTube minimum is {min} s per chapter.",
+        "fix": "Merge the short segments: each chapter needs at least {min} s."
+      }
+    }
   },
   "reddit.title": {
     "message": "Long title: put the core idea in the first 80–100 characters (the feed cuts it).",
@@ -436,6 +458,7 @@
     "grade.oficial": "official",
     "grade.oficial (API)": "official (API)",
     "grade.oficial (diretrizes)": "official (guidelines)",
+    "grade.oficial (Ajuda do YouTube)": "official (YouTube Help)",
     "grade.oficial/boa prática": "official/good practice",
     "grade.pouco provado": "little proven",
     "grade.prática": "practice",

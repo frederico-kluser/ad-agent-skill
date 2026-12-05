@@ -47,7 +47,9 @@ class ExampleFilesTests(unittest.TestCase):
                                           ("profile-consultancy.json", "linkedin-posts", "linkedin-ads"),
                                           ("profile-solo-dev-en.json", "x-posts", "reddit-brdev"),
                                           ("profile-data-consultancy.json", "linkedin-posts", "linkedin-ads"),
-                                          ("profile-b2c-app.json", "product-hunt", "reddit-brdev")):
+                                          ("profile-b2c-app.json", "product-hunt", "reddit-brdev"),
+                                          ("profile-youtube-channel.json", "youtube", "linkedin-ads"),
+                                          ("profile-company-brand.json", "linkedin-pagina-empresa", "reddit-brdev")):
             code, out, err = ad("where", "--profile", str(EX / name), "--json")
             self.assertEqual(code, 0, (name, err))
             r = json.loads(out)

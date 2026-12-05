@@ -30116,13 +30116,13 @@
   {
    "id": "ch.youtube.audience",
    "topic": "channels",
-   "platform": "other",
+   "platform": "youtube",
    "title": "YouTube: 3ª plataforma comunitária de devs (61%); 41,1% aprendem com vídeos",
    "claim": "YouTube foi a 3ª plataforma comunitária mais usada por devs (61%, SO 2025); no SO 2026, 41,1% aprenderam a programar com vídeos (sem curso/certificação) e 27,6% com blogs ou podcasts. YouTube não está entre as 6 redes do manual.",
    "value": "61% (plataforma comunitária, 2025); 41,1% vídeos / 27,6% blogs-podcasts (aprender, 2026)",
    "type": "estudo-observacional",
    "confidence": "baixa",
-   "caveat": "Surveys globais do SO, sem recorte Brasil; perguntas diferentes (plataforma comunitária vs método de aprendizado). Formato, regras e custo no YouTube não foram pesquisados.",
+   "caveat": "Surveys globais do SO, sem recorte Brasil; perguntas diferentes (plataforma comunitária vs método de aprendizado). Regras, limites e recursos do YouTube estão nos itens yt.* (05/12/2026).",
    "sources": [
     "stackoverflow-blog-2025-07-29-developers-remain-willing-but-reluctant-to-use-ai-",
     "survey-stackoverflow-co-2026-community-data-learn-code-how"
@@ -44154,7 +44154,7 @@
   {
    "id": "ch.youtube.spam-metadata",
    "topic": "channels",
-   "platform": "other",
+   "platform": "youtube",
    "title": "YouTube: título ou miniatura enganosos e desvio para fora são spam",
    "claim": "A política de spam, práticas enganosas e golpes do YouTube proíbe 'maliciously misleading titles, thumbnails, descriptions, or imagery' e 'Content created solely to drive users off of YouTube to external sites'; repetir comentários do tipo 'check out my channel' em massa também é spam.",
    "value": "metadados enganosos e desvio: proibidos",
@@ -44185,7 +44185,7 @@
   {
    "id": "ch.youtube.ai-disclosure",
    "topic": "channels",
-   "platform": "other",
+   "platform": "youtube",
    "title": "YouTube: declarar só conteúdo realista sintético; roteiro com IA não",
    "claim": "O YouTube exige declarar, no ajuste de uso de IA, conteúdo realista alterado ou sintético (pessoa real dizendo o que não disse, cena realista inventada). Usar IA para roteiro, título ou miniatura não exige aviso; 'Disclosing AI content alone won't limit a video's audience.'",
    "value": "aviso só para conteúdo realista sintético",
@@ -48663,6 +48663,1393 @@
    ],
    "manual_verdict": "extensao",
    "q": "CANAIS2",
+   "verification_level": "trechos",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "yt.limit.title-description",
+   "topic": "limits",
+   "platform": "youtube",
+   "title": "YouTube: título até 100 caracteres e descrição até 5.000",
+   "claim": "A Ajuda do YouTube (lida em 05/12/2026) diz: 'Video titles have a character limit of 100 characters' e 'Video descriptions have a character limit of 5,000 characters'; os dois 'cannot include invalid characters' (a página não lista quais).",
+   "value": "título 100; descrição 5.000",
+   "type": "oficial",
+   "confidence": "alta",
+   "caveat": "Página sem data. A lista de caracteres inválidos não está na página: não a preencha de memória.",
+   "sources": [
+    "yt-help-57404"
+   ],
+   "verified_on": "2026-12-05",
+   "volatility": "medium",
+   "tags": [
+    "youtube",
+    "titulo",
+    "descricao",
+    "limite"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "YOUTUBE1",
+   "rule_use": "limit.text",
+   "verification_level": "trechos",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "yt.thumbnail.specs",
+   "topic": "media",
+   "platform": "youtube",
+   "title": "YouTube: miniatura de 3840×2160 (16:9), mínimo de 640 px e até 50 MB",
+   "claim": "Pela Ajuda (05/12/2026), a miniatura tem 3840×2160 px em vídeos e 2160×3840 em Shorts, mínimo de 640 px de largura (vídeo) ou de altura (Shorts), formatos 'such as JPG or PNG' e até 50 MB no computador; no celular, 50 MB para vídeo e 10 MB para podcast.",
+   "value": "3840×2160; mínimo 640 px; até 50 MB",
+   "type": "oficial",
+   "confidence": "alta",
+   "caveat": "'such as JPG or PNG' não fecha a lista de formatos. Os números repetidos na web (2 MB, 1280×720) não aparecem mais na página. A página não define a unidade de '50 MB'.",
+   "sources": [
+    "yt-help-72431"
+   ],
+   "verified_on": "2026-12-05",
+   "volatility": "medium",
+   "tags": [
+    "youtube",
+    "miniatura",
+    "thumbnail",
+    "imagem"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "YOUTUBE1",
+   "rule_use": "image-check",
+   "verification_level": "trechos",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "yt.thumbnail.verified-and-daily-limit",
+   "topic": "media",
+   "platform": "youtube",
+   "title": "YouTube: miniatura própria exige conta verificada e tem limite diário",
+   "claim": "A Ajuda diz que o criador escolhe uma miniatura gerada 'or upload your own if your account is verified' e que 'There's a limit to how many custom thumbnails a channel can upload each day'; ao atingir o limite, tente de novo em 24 horas.",
+   "value": "conta verificada; limite diário",
+   "type": "oficial",
+   "confidence": "alta",
+   "caveat": "A página não informa o número do limite diário.",
+   "sources": [
+    "yt-help-72431"
+   ],
+   "verified_on": "2026-12-05",
+   "volatility": "medium",
+   "tags": [
+    "youtube",
+    "miniatura",
+    "verificacao"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "YOUTUBE1",
+   "rule_use": "image-check",
+   "verification_level": "trechos",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "yt.hashtags.rules",
+   "topic": "hashtags",
+   "platform": "youtube",
+   "title": "YouTube: até 3 hashtags aparecem no título; acima de 60, todas são ignoradas",
+   "claim": "Pela Ajuda (05/12/2026), 'up to three hashtags that are considered most engaging will appear by your video title' e 'If a video or playlist has more than 60 hashtags, we'll ignore each hashtag on that content'. Hashtag não tem espaço.",
+   "value": "3 visíveis; mais de 60 = todas ignoradas",
+   "type": "oficial",
+   "confidence": "alta",
+   "caveat": "Não há limiar oficial menor que 60 para excesso; o número 15, repetido na web, não aparece nesta página.",
+   "sources": [
+    "yt-help-6390658"
+   ],
+   "verified_on": "2026-12-05",
+   "volatility": "medium",
+   "tags": [
+    "youtube",
+    "hashtags",
+    "limite"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "YOUTUBE1",
+   "rule_use": "hashtags.count",
+   "verification_level": "trechos",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "yt.tags.minimal-role",
+   "topic": "ranking",
+   "platform": "youtube",
+   "title": "YouTube: tags têm papel mínimo; título, miniatura e descrição pesam mais",
+   "claim": "A Ajuda sobre tags diz que 'tags play a minimal role in your video's discovery' e que 'Your video's title, thumbnail, and description are more important pieces of metadata for your video's discovery'.",
+   "value": "papel mínimo",
+   "type": "oficial",
+   "confidence": "alta",
+   "caveat": "A página não traz limite de caracteres para tags; não o preencha de memória.",
+   "sources": [
+    "yt-help-146402"
+   ],
+   "verified_on": "2026-12-05",
+   "volatility": "medium",
+   "tags": [
+    "youtube",
+    "tags",
+    "descoberta",
+    "metadados"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "YOUTUBE1",
+   "verification_level": "trechos",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "yt.chapters.rules",
+   "topic": "formats",
+   "platform": "youtube",
+   "title": "YouTube: capítulos pedem 00:00, 3+ marcações em ordem e 10 s cada",
+   "claim": "Ajuda (05/12/2026): 'the first timestamp you list starts with 00:00'; 'at least three timestamps listed in ascending order'; 'The minimum length for video chapters is 10 seconds'. Há capítulos automáticos, e o criador pode desativá-los no YouTube Studio.",
+   "value": "00:00; 3 ou mais; 10 s cada",
+   "type": "oficial",
+   "confidence": "alta",
+   "caveat": "A página não diz que capítulos melhoram a busca nem os 'momentos-chave' do Google: não prometa esse efeito.",
+   "sources": [
+    "yt-help-9884579"
+   ],
+   "verified_on": "2026-12-05",
+   "volatility": "medium",
+   "tags": [
+    "youtube",
+    "capitulos",
+    "descricao"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "YOUTUBE1",
+   "rule_use": "youtube.chapters",
+   "verification_level": "trechos",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "yt.end-screens",
+   "topic": "formats",
+   "platform": "youtube",
+   "title": "YouTube: tela final em vídeos de 25 s+, nos últimos 5–20 s, até 4 elementos",
+   "claim": "Ajuda: 'Your video has to be at least 25 seconds long to have an end screen'; 'End screens can be added to the last 5–20 seconds of a video'; até quatro elementos em vídeos 16:9. Não aparecem em vídeos para crianças, no YouTube Music, no YouTube Kids nem em vídeos 360.",
+   "value": "25 s ou mais; últimos 5–20 s; até 4",
+   "type": "oficial",
+   "confidence": "alta",
+   "caveat": "Outras proporções podem ter menos elementos. A página não mede o efeito em visualizações.",
+   "sources": [
+    "yt-help-6388789"
+   ],
+   "verified_on": "2026-12-05",
+   "volatility": "medium",
+   "tags": [
+    "youtube",
+    "tela-final",
+    "retencao"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "YOUTUBE1",
+   "verification_level": "trechos",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "yt.cards",
+   "topic": "formats",
+   "platform": "youtube",
+   "title": "YouTube: até 5 cards por vídeo; card com link externo exige YPP",
+   "claim": "Ajuda: 'You can add up to 5 cards to one video'. Cards mostram vídeo, playlist, canal ou link, e o card de link só leva a site externo 'If you're in the YouTube Partner Program'. Cards não existem em vídeos marcados como para crianças.",
+   "value": "até 5; link externo só no YPP",
+   "type": "oficial",
+   "confidence": "alta",
+   "caveat": "A página não mede o efeito de cards em retenção ou inscrições.",
+   "sources": [
+    "yt-help-6140493"
+   ],
+   "verified_on": "2026-12-05",
+   "volatility": "medium",
+   "tags": [
+    "youtube",
+    "cards",
+    "links"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "YOUTUBE1",
+   "verification_level": "trechos",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "yt.shorts.length",
+   "topic": "formats",
+   "platform": "youtube",
+   "title": "YouTube: Shorts vão até 3 minutos, em formato quadrado ou vertical",
+   "claim": "A Ajuda diz que Shorts são vídeos 'up to 3 minutes long', 'with a square or vertical aspect ratio'. Desde 15/10/2024, vídeos verticais novos de 1 a 3 minutos são classificados como Shorts (canais oficiais de artista: desde 08/12/2025).",
+   "value": "até 3 min; quadrado ou vertical",
+   "type": "oficial",
+   "confidence": "alta",
+   "caveat": "Short com mais de 1 minuto e reivindicação de direitos autorais ativa é bloqueado (yt.copyright.shorts-claims).",
+   "sources": [
+    "yt-help-10059070",
+    "yt-help-15424877",
+    "yt-help-6013276"
+   ],
+   "verified_on": "2026-12-05",
+   "volatility": "high",
+   "tags": [
+    "youtube",
+    "shorts",
+    "duracao"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "YOUTUBE1",
+   "verification_level": "trechos",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "yt.shorts.links-not-clickable",
+   "topic": "links",
+   "platform": "youtube",
+   "title": "YouTube: URL na descrição ou no comentário de um Short não é clicável",
+   "claim": "A Ajuda 'Sharing links with your audiences' diz que 'URLs placed in YouTube Shorts comments and Shorts descriptions are non-clickable', para reduzir spam e golpes. O caminho clicável oficial é o vídeo relacionado, exibido abaixo do nome do canal.",
+   "value": "não clicável",
+   "type": "oficial",
+   "confidence": "alta",
+   "caveat": "Vale para Shorts; em vídeos longos a descrição aceita links. Em posts, link externo clicável exige recursos avançados.",
+   "sources": [
+    "yt-help-13748639",
+    "yt-help-14075157"
+   ],
+   "verified_on": "2026-12-05",
+   "volatility": "high",
+   "tags": [
+    "youtube",
+    "shorts",
+    "links"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "YOUTUBE1",
+   "rule_use": "channel.rule",
+   "verification_level": "trechos",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "yt.shorts.related-video",
+   "topic": "formats",
+   "platform": "youtube",
+   "title": "YouTube: o vídeo relacionado é a ponte oficial do Short para o canal",
+   "claim": "Ajuda (05/12/2026): depois de enviar um Short, o criador pode anexar um vídeo relacionado do próprio canal (longo, outro Short ou live), exibido como link clicável abaixo do nome do canal. Exige recursos avançados; Short cortado de um vídeo longo no Studio recebe a origem como relacionado.",
+   "value": "link clicável no player do Short",
+   "type": "oficial",
+   "confidence": "alta",
+   "caveat": "O YouTube descreve a intenção (mais visualizações do canal) sem número de efeito.",
+   "sources": [
+    "yt-help-14075157"
+   ],
+   "verified_on": "2026-12-05",
+   "volatility": "high",
+   "tags": [
+    "youtube",
+    "shorts",
+    "video-relacionado"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "YOUTUBE1",
+   "rule_use": "channel.rule",
+   "verification_level": "trechos",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "yt.promote",
+   "topic": "paid",
+   "platform": "youtube",
+   "title": "YouTube Promote: anúncio do próprio vídeo, feito no Studio, via Google Ads",
+   "claim": "A Ajuda define o Promote como 'a simplified advertising tool on YouTube powered by Google Ads', acessado pela aba Promoções em Conteúdo, no YouTube Studio, para objetivos de inscritos, visualizações ou cliques no site.",
+   "value": "inscritos, visualizações ou cliques no site",
+   "type": "oficial",
+   "confidence": "alta",
+   "caveat": "A página lida não informa orçamento mínimo, elegibilidade nem resultado esperado: não os preencha de memória.",
+   "sources": [
+    "yt-help-12199105"
+   ],
+   "verified_on": "2026-12-05",
+   "volatility": "high",
+   "tags": [
+    "youtube",
+    "anuncio",
+    "promote",
+    "pago"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "YOUTUBE1",
+   "rule_use": "channel.rule",
+   "verification_level": "trechos",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "yt.traffic.external-definition",
+   "topic": "measurement",
+   "platform": "youtube",
+   "title": "YouTube Analytics: a origem 'Externo' são sites e apps que linkam o vídeo",
+   "claim": "A Ajuda sobre alcance define a origem de tráfego Externo como 'Traffic from websites and apps that have your YouTube video embedded or linked to'. É ali que se mede o que a divulgação fora do YouTube trouxe.",
+   "value": "sites e apps que incorporam ou linkam",
+   "type": "oficial",
+   "confidence": "alta",
+   "caveat": "Associar cada rede (LinkedIn, Reddit, HN, newsletter) à origem Externo é inferência a partir da definição: a página não nomeia sites.",
+   "sources": [
+    "yt-help-9314355"
+   ],
+   "verified_on": "2026-12-05",
+   "volatility": "medium",
+   "tags": [
+    "youtube",
+    "analytics",
+    "trafego-externo",
+    "medicao"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "YOUTUBE1",
+   "rule_use": "expect",
+   "verification_level": "trechos",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "yt.posts.eligibility",
+   "topic": "channels",
+   "platform": "youtube",
+   "title": "YouTube posts: sem mínimo de inscritos na Ajuda; link pede recurso avançado",
+   "claim": "As páginas de Ajuda sobre posts (05/12/2026) não citam mínimo de inscritos. Posts não existem para contas supervisionadas nem para canais 'para crianças', não estão disponíveis na Alemanha, e 'To add clickable external links, you must enable your channel's access to advanced features'.",
+   "value": "sem mínimo citado",
+   "type": "oficial",
+   "confidence": "moderada",
+   "caveat": "Não achar um mínimo nas páginas lidas não prova que ele não exista em outra página; confira no YouTube Studio.",
+   "sources": [
+    "yt-help-7124474",
+    "yt-help-9409631",
+    "yt-help-13748639"
+   ],
+   "verified_on": "2026-12-05",
+   "volatility": "high",
+   "tags": [
+    "youtube",
+    "posts",
+    "comunidade"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "YOUTUBE1",
+   "verification_level": "trechos",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "yt.policy.fake-engagement",
+   "topic": "compliance",
+   "platform": "youtube",
+   "title": "YouTube: sub4sub, bots e views compradas violam a política de engajamento falso",
+   "claim": "A política de engajamento falso proíbe tudo que aumente artificialmente views, likes, comentários ou outras métricas, por sistemas automáticos ou exibindo vídeos a quem não escolheu ver, e nomeia o 'sub4sub'. 'If you hire someone to promote your channel, their decisions may impact your channel.'",
+   "value": "proibido; quem contrata responde",
+   "type": "oficial",
+   "confidence": "alta",
+   "caveat": "Pedir inscrição, like, compartilhamento ou comentário é permitido. Tráfego artificial não é contado e pode gerar strikes; inscritos de spam saem do total.",
+   "sources": [
+    "yt-help-3399767"
+   ],
+   "verified_on": "2026-12-05",
+   "volatility": "medium",
+   "tags": [
+    "youtube",
+    "engajamento-falso",
+    "sub4sub",
+    "politica"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "YOUTUBE1",
+   "rule_use": "compliance.checklist",
+   "verification_level": "trechos",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "yt.policy.ypp-invalid-traffic",
+   "topic": "compliance",
+   "platform": "youtube",
+   "title": "YouTube: tráfego inválido e engajamento falso retêm ganhos e tiram do YPP",
+   "claim": "A política de monetização proíbe inflar views, inscritos, likes, tempo de exibição ou impressões de anúncio. Diante de tráfego inválido ou engajamento falso, o YouTube pode reter ou ajustar ganhos (pagamento até 90 dias depois), remover do YPP e encerrar canais, inclusive os demais do criador.",
+   "value": "retenção de ganhos; saída do YPP; encerramento",
+   "type": "oficial",
+   "confidence": "alta",
+   "caveat": "Regra de monetização: vale para canais no YPP. A remoção de vídeos segue as Diretrizes da Comunidade.",
+   "sources": [
+    "yt-help-1311392"
+   ],
+   "verified_on": "2026-12-05",
+   "volatility": "medium",
+   "tags": [
+    "youtube",
+    "ypp",
+    "monetizacao",
+    "trafego-invalido"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "YOUTUBE1",
+   "rule_use": "compliance.checklist",
+   "verification_level": "trechos",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "yt.policy.inauthentic-content",
+   "topic": "compliance",
+   "platform": "youtube",
+   "title": "YouTube YPP: conteúdo em massa, genérico ou repetitivo não monetiza",
+   "claim": "Para monetizar, o conteúdo não pode ser produzido em massa, genérico, repetitivo nem manipulador. A política cita como não monetizável vídeo de IA com modelos genéricos, sem a visão original do criador, e slideshow ou texto rolando sem narração, comentário ou valor educacional.",
+   "value": "não monetizável",
+   "type": "oficial",
+   "confidence": "moderada",
+   "caveat": "Verificação com voto dividido (2-1). Mesma abertura e séries são permitidas se cada vídeo trouxer algo próprio. Inferência: o risco é tutorial genérico em série, não o uso de IA em si.",
+   "sources": [
+    "yt-help-1311392"
+   ],
+   "verified_on": "2026-12-05",
+   "volatility": "high",
+   "tags": [
+    "youtube",
+    "ypp",
+    "conteudo-inautentico",
+    "ia"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "YOUTUBE1",
+   "rule_use": "compliance.checklist",
+   "verification_level": "trechos",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "yt.policy.reused-content",
+   "topic": "compliance",
+   "platform": "youtube",
+   "title": "YouTube YPP: reaproveitar conteúdo alheio sem acréscimo tira a monetização",
+   "claim": "A política de conteúdo reutilizado vale para canais que reaproveitam conteúdo do YouTube ou de outra fonte sem comentário original, modificação substancial ou valor educacional. Vale mesmo com permissão do autor, julga o canal inteiro e não depende de direitos autorais.",
+   "value": "o canal inteiro pode perder a monetização",
+   "type": "oficial",
+   "confidence": "alta",
+   "caveat": "Análise crítica com trechos e vídeo de reação com comentário são permitidos. É regra de monetização, não de remoção.",
+   "sources": [
+    "yt-help-1311392"
+   ],
+   "verified_on": "2026-12-05",
+   "volatility": "medium",
+   "tags": [
+    "youtube",
+    "ypp",
+    "conteudo-reutilizado"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "YOUTUBE1",
+   "rule_use": "compliance.checklist",
+   "verification_level": "trechos",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "yt.policy.branded-content",
+   "topic": "compliance",
+   "platform": "youtube",
+   "title": "YouTube: patrocínio exige marcar 'promoção paga' nos detalhes do vídeo",
+   "claim": "A Ajuda de conteúdo de marca diz que, havendo patrocínio, endosso ou outra relação comercial, 'you have to let YouTube know by selecting the paid promotion button in your video details'; isso 'adds a disclosure label that appears at the beginning of your video'.",
+   "value": "obrigatório; aviso no início do vídeo",
+   "type": "oficial",
+   "confidence": "alta",
+   "caveat": "A página lida não traz o texto do aviso nem a sanção por omitir. O conteúdo de marca também segue as Diretrizes da Comunidade e as políticas do Google Ads.",
+   "sources": [
+    "yt-help-154235"
+   ],
+   "verified_on": "2026-12-05",
+   "volatility": "medium",
+   "tags": [
+    "youtube",
+    "patrocinio",
+    "promocao-paga",
+    "divulgacao"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "YOUTUBE1",
+   "rule_use": "compliance.checklist",
+   "verification_level": "trechos",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "yt.policy.external-links",
+   "topic": "compliance",
+   "platform": "youtube",
+   "title": "YouTube: proibido é o link que leva a conteúdo contra as Diretrizes",
+   "claim": "A política de links externos proíbe links para conteúdo que viola as Diretrizes da Comunidade. 'Link' inclui URL clicável, URL escrita no vídeo ou na imagem e indicação falada. Afiliado não viola os Termos, mas postar afiliados em excesso em contas dedicadas pode ser spam.",
+   "value": "o destino do link é o que conta",
+   "type": "oficial",
+   "confidence": "alta",
+   "caveat": "Inferência: link para o repositório ou a documentação do projeto é permitido; vídeo feito só para levar o público para fora continua sendo spam (ch.youtube.spam-metadata).",
+   "sources": [
+    "yt-help-9054257"
+   ],
+   "verified_on": "2026-12-05",
+   "volatility": "medium",
+   "tags": [
+    "youtube",
+    "links",
+    "afiliado",
+    "politica"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "YOUTUBE1",
+   "rule_use": "channel.rule",
+   "verification_level": "trechos",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "yt.copyright.strikes",
+   "topic": "compliance",
+   "platform": "youtube",
+   "title": "YouTube: 3 strikes de direitos autorais em 90 dias levam ao encerramento",
+   "claim": "Ajuda: 'Channels that get 3 copyright strikes in 90 days are subject to termination'. O strike expira em 90 dias se o criador concluir a Escola de Direitos Autorais e tiver menos de 3. Reivindicação do Content ID 'typically doesn't result in a copyright strike'.",
+   "value": "3 strikes em 90 dias",
+   "type": "oficial",
+   "confidence": "alta",
+   "caveat": "O strike também se resolve por retratação ou contranotificação válida.",
+   "sources": [
+    "yt-help-2814000"
+   ],
+   "verified_on": "2026-12-05",
+   "volatility": "medium",
+   "tags": [
+    "youtube",
+    "direitos-autorais",
+    "strike"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "YOUTUBE1",
+   "rule_use": "compliance.checklist",
+   "verification_level": "trechos",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "yt.copyright.shorts-claims",
+   "topic": "compliance",
+   "platform": "youtube",
+   "title": "YouTube: Short de mais de 1 minuto com reivindicação ativa é bloqueado",
+   "claim": "Ajuda de reivindicações: 'Shorts longer than one minute that have an active copyright claim, regardless of the policy, will be blocked'. Desde 15/10/2024, verticais novos de 1 a 3 minutos são Shorts. Reivindicações 'usually don't impact your channel or account'.",
+   "value": "bloqueado",
+   "type": "oficial",
+   "confidence": "alta",
+   "caveat": "Inferência para canais técnicos: evite música de terceiros em Short com mais de 1 minuto.",
+   "sources": [
+    "yt-help-6013276"
+   ],
+   "verified_on": "2026-12-05",
+   "volatility": "high",
+   "tags": [
+    "youtube",
+    "shorts",
+    "content-id",
+    "direitos-autorais"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "YOUTUBE1",
+   "rule_use": "compliance.checklist",
+   "verification_level": "trechos",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "yt.reco.satisfaction-signals",
+   "topic": "ranking",
+   "platform": "youtube",
+   "title": "YouTube: a recomendação busca satisfação de longo prazo, sem pesos públicos",
+   "claim": "O YouTube diz que o sistema quer ajudar cada pessoa a achar o que quer ver e maximizar a satisfação de longo prazo; aprende com mais de 80 bilhões de sinais (clique, quanto e por quanto tempo assiste, buscas, likes, compartilhamentos, 'não tenho interesse', pesquisas) e não publica pesos.",
+   "value": "sem pesos, limiares nem metas de CTR publicados",
+   "type": "oficial",
+   "confidence": "alta",
+   "caveat": "Autodescrição da plataforma, sem método verificável. 'CTR mínimo' ou 'retenção ideal' são estimativa de fornecedor. A FAQ cita o tempo de exibição absoluto e o relativo como sinais.",
+   "sources": [
+    "yt-help-16533387",
+    "yt-blog-recommendation-2021",
+    "yt-help-16089387",
+    "yt-help-141805",
+    "zhao-2019-recsys"
+   ],
+   "verified_on": "2026-12-05",
+   "volatility": "medium",
+   "tags": [
+    "youtube",
+    "algoritmo",
+    "recomendacao",
+    "satisfacao"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "YOUTUBE1",
+   "rule_use": "expect",
+   "verification_level": "trechos",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "yt.reco.watchtime-2012",
+   "topic": "ranking",
+   "platform": "youtube",
+   "title": "YouTube: desde 2012 o clique sem tempo de exibição não conta como sucesso",
+   "claim": "O blog oficial (15/09/2021) diz que em 2011 o YouTube viu que clicar não é assistir e que em 2012 passou a usar o tempo de exibição nas recomendações, aceitando queda imediata de 20% nas visualizações. Inferência: título e miniatura que prometem o que o vídeo não entrega rendem clique sem tempo assistido.",
+   "value": "tempo de exibição desde 2012",
+   "type": "oficial",
+   "confidence": "alta",
+   "caveat": "O exemplo do post é ilustrativo. A consequência para título e miniatura é inferência da skill, não texto do YouTube.",
+   "sources": [
+    "yt-blog-recommendation-2021"
+   ],
+   "verified_on": "2026-12-05",
+   "volatility": "low",
+   "tags": [
+    "youtube",
+    "algoritmo",
+    "tempo-de-exibicao",
+    "titulo"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "YOUTUBE1",
+   "rule_use": "titles",
+   "verification_level": "trechos",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "yt.reco.valued-watchtime",
+   "topic": "ranking",
+   "platform": "youtube",
+   "title": "YouTube (2021): 'valued watchtime' conta só vídeos com nota 4 ou 5",
+   "claim": "Em 2021 o YouTube descreveu pesquisas que pedem nota de 1 a 5 ao vídeo assistido: só conta o tempo em vídeos com 4 ou 5, e um modelo prevê a nota de quem não respondeu. A Ajuda atual confirma que pesquisas medem satisfação 'e não só tempo de exibição', sem repetir a escala.",
+   "value": "nota 4 ou 5 (2021)",
+   "type": "oficial",
+   "confidence": "moderada",
+   "caveat": "Detalhe de 2021; a Ajuda atual não repete a escala nem o corte. Não use como regra vigente.",
+   "sources": [
+    "yt-blog-recommendation-2021",
+    "yt-help-16089387"
+   ],
+   "verified_on": "2026-12-05",
+   "volatility": "medium",
+   "tags": [
+    "youtube",
+    "algoritmo",
+    "satisfacao",
+    "pesquisa"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "YOUTUBE1",
+   "verification_level": "trechos",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "yt.reco.browse-over-search",
+   "topic": "ranking",
+   "platform": "youtube",
+   "title": "YouTube (2021): início e 'A seguir' trazem mais audiência que a busca",
+   "claim": "Segundo o VP de Engenharia do sistema (blog oficial, set/2021), as recomendações da página inicial e do 'A seguir' geram mais audiência total do que inscrições ou busca; em 2008 era o contrário. Não há percentual nem método, e o dado é da plataforma inteira, não de um canal técnico.",
+   "value": "recomendação > busca (agregado de 2021)",
+   "type": "oficial",
+   "confidence": "moderada",
+   "caveat": "Agregado de 2021. Em nicho técnico a busca pode pesar mais (inferência): confira as origens de tráfego do seu canal.",
+   "sources": [
+    "yt-blog-recommendation-2021"
+   ],
+   "verified_on": "2026-12-05",
+   "volatility": "medium",
+   "tags": [
+    "youtube",
+    "algoritmo",
+    "busca",
+    "origem-de-trafego"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "YOUTUBE1",
+   "rule_use": "expect",
+   "verification_level": "trechos",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "yt.myth.frequency-and-timing",
+   "topic": "expectations",
+   "platform": "youtube",
+   "title": "YouTube: pausa não é punida e o horário não muda o longo prazo",
+   "claim": "A Ajuda diz que o algoritmo não penaliza pausas, que qualidade consistente vale mais que muitos uploads e que não houve correlação entre intervalo de uploads e crescimento de views. Publicar com o público ativo pode dar views imediatas, sem efeito no longo prazo (exceto Estreias e lives).",
+   "value": "sem penalidade algorítmica",
+   "type": "oficial",
+   "confidence": "alta",
+   "caveat": "Declaração da plataforma, sem dados publicados. 'Sem penalidade' não quer dizer sem custo: o próprio YouTube diz que pode levar tempo para reaquecer o público.",
+   "sources": [
+    "yt-help-16533387",
+    "yt-help-141805"
+   ],
+   "verified_on": "2026-12-05",
+   "volatility": "medium",
+   "tags": [
+    "youtube",
+    "mito",
+    "frequencia",
+    "horario"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "YOUTUBE1",
+   "rule_use": "expect",
+   "verification_level": "trechos",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "yt.myth.shorts-cannibalize",
+   "topic": "expectations",
+   "platform": "youtube",
+   "title": "YouTube diz que Shorts não prejudicam os vídeos longos (sistemas separados)",
+   "claim": "O blog oficial (mai/2025) diz que Shorts e vídeos longos têm sistemas de recomendação separados, cada um otimizado para o seu consumo, e que não viu evidência de que Shorts prejudiquem os longos. A Ajuda reforça que testar formatos não 'confunde' o algoritmo: os efeitos vêm da reação do público.",
+   "value": "sem evidência de canibalização (declaração)",
+   "type": "oficial",
+   "confidence": "alta",
+   "caveat": "Declaração sem dados, amostra ou método: escreva 'o YouTube diz que…'. Não há medição independente para canais pequenos e técnicos.",
+   "sources": [
+    "yt-blog-shorts-myths-2025",
+    "yt-help-16559651"
+   ],
+   "verified_on": "2026-12-05",
+   "volatility": "medium",
+   "tags": [
+    "youtube",
+    "mito",
+    "shorts"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "YOUTUBE1",
+   "rule_use": "expect",
+   "verification_level": "trechos",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "yt.ab-test.watch-time",
+   "topic": "titles",
+   "platform": "youtube",
+   "title": "YouTube: o Teste A/B de título e miniatura escolhe pelo tempo de exibição",
+   "claim": "O Teste A/B do Studio testa até 3 títulos, 3 miniaturas ou 3 combinações ao mesmo tempo e escolhe o vencedor pela participação no tempo de exibição, não pelo CTR. Sem vencedor claro, fica a primeira opção. Ferramentas de terceiros, sequenciais e focadas em CTR, podem apontar outro vencedor.",
+   "value": "até 3 variantes; vencedor por tempo de exibição",
+   "type": "oficial",
+   "confidence": "alta",
+   "caveat": "Só no computador, com recursos avançados, por até duas semanas; não vale para Shorts, lives agendadas, Estreias, vídeos para crianças, adultos ou privados. Títulos entraram no teste em 16/09/2025.",
+   "sources": [
+    "yt-help-16391400",
+    "yt-blog-made-on-youtube-2025"
+   ],
+   "verified_on": "2026-12-05",
+   "volatility": "high",
+   "tags": [
+    "youtube",
+    "teste-ab",
+    "titulo",
+    "miniatura"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "YOUTUBE1",
+   "rule_use": "titles",
+   "verification_level": "trechos",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "yt.collab.up-to-10",
+   "topic": "channels",
+   "platform": "youtube",
+   "title": "YouTube: Colaborações aceitam até 10 criadores por vídeo, sem ganho prometido",
+   "claim": "O recurso oficial convida até 10 criadores como colaboradores de um vídeo (longo, Short ou live arquivada). O YouTube diz que tenta recomendá-lo às audiências de todos, avisa que o efeito em busca e recomendação pode demorar e não dá número de alcance. A receita fica com o canal que publica.",
+   "value": "até 10 colaboradores",
+   "type": "oficial",
+   "confidence": "alta",
+   "caveat": "A página não cita mínimo de inscritos nem exige YPP. O limite antigo de 5 colaboradores está desatualizado. Live em andamento não aceita colaboradores.",
+   "sources": [
+    "yt-help-16554898",
+    "yt-blog-made-on-youtube-2025"
+   ],
+   "verified_on": "2026-12-05",
+   "volatility": "high",
+   "tags": [
+    "youtube",
+    "colaboracao",
+    "collab"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "YOUTUBE1",
+   "rule_use": "channel.rule",
+   "verification_level": "trechos",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "yt.dubbing.multi-language",
+   "topic": "channels",
+   "platform": "youtube",
+   "title": "YouTube: áudio multilíngue e dublagem automática, sem ganho garantido",
+   "claim": "Há dois caminhos oficiais: faixas de áudio multilíngue enviadas pelo criador e dublagem automática, aberta a todos em 04/02/2026. O YouTube relata que quem enviou faixas teve, em média, mais de 25% do tempo de exibição vindo do idioma não principal (dado de jul/2025), sem amostra nem método.",
+   "value": "mais de 25% do tempo de exibição (média relatada)",
+   "type": "oficial",
+   "confidence": "moderada",
+   "caveat": "Os criadores do piloto eram um grupo pequeno e convidado: o número não prova causalidade nem é resultado esperado. A dublagem automática vem ativada para quem é elegível; confira os idiomas na Ajuda.",
+   "sources": [
+    "yt-blog-multi-language-audio",
+    "yt-blog-auto-dubbing",
+    "yt-help-13338784",
+    "yt-help-15569972"
+   ],
+   "verified_on": "2026-12-05",
+   "volatility": "high",
+   "tags": [
+    "youtube",
+    "dublagem",
+    "idioma",
+    "audio-multilingue"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "YOUTUBE1",
+   "rule_use": "expect",
+   "verification_level": "trechos",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "yt.offsite.sharing-helps-2021",
+   "topic": "channels",
+   "platform": "youtube",
+   "title": "YouTube (2021, via imprensa): compartilhar fora só ajuda o vídeo a ser achado",
+   "claim": "Segundo a Social Media Today (24/10/2021), Rachel Alves, do YouTube, disse no Creator Insider que compartilhar um vídeo fora do YouTube só pode ajudar a encontrá-lo. A skill não leu o vídeo original.",
+   "value": "declaração relatada pela imprensa",
+   "type": "estimativa-de-fornecedor",
+   "confidence": "baixa",
+   "caveat": "Fonte secundária (imprensa, nível C) e de 2021. A Ajuda atual só define a origem Externo; não diz que tráfego de fora ajuda nem que prejudica.",
+   "sources": [
+    "smt-youtube-5-questions-2021"
+   ],
+   "verified_on": "2026-12-05",
+   "volatility": "medium",
+   "tags": [
+    "youtube",
+    "divulgacao-externa",
+    "mito"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "YOUTUBE1",
+   "rule_use": "expect",
+   "verification_level": "trechos",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "yt.offsite.traffic-source-isolated-2025",
+   "topic": "channels",
+   "platform": "youtube",
+   "title": "YouTube (2025, via imprensa): cada origem de tráfego afeta sobretudo a si mesma",
+   "claim": "A Search Engine Journal (20/02/2025) relata resposta da conta de Creator Liaison do YouTube no X: o desempenho de uma origem de tráfego afeta sobretudo essa mesma origem; views de fora com pouca retenção não derrubariam a recomendação na página inicial.",
+   "value": "declaração relatada pela imprensa",
+   "type": "estimativa-de-fornecedor",
+   "confidence": "baixa",
+   "caveat": "Uma resposta curta a um criador, lida só na imprensa (nível C); o post no X não foi lido. As conclusões absolutas da SEJ vão além da fonte.",
+   "sources": [
+    "sej-google-traffic-youtube-2025"
+   ],
+   "verified_on": "2026-12-05",
+   "volatility": "medium",
+   "tags": [
+    "youtube",
+    "divulgacao-externa",
+    "origem-de-trafego"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "YOUTUBE1",
+   "rule_use": "expect",
+   "verification_level": "trechos",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "yt.unverified.gaps",
+   "topic": "expectations",
+   "platform": "youtube",
+   "title": "Não verificado: primeiras horas, CTR ideal e Shorts antigos sem alcance",
+   "claim": "Não verificados em 05/12/2026: o peso das primeiras horas depois de publicar, qualquer 'CTR ideal' ou 'retenção mínima', a perda de alcance de Shorts com mais de ~30 dias (relato de imprensa de dez/2025) e o efeito de colaborações, dublagem e frequência em canais pequenos e técnicos.",
+   "value": "não verificado",
+   "type": "opiniao",
+   "confidence": "muito-baixa",
+   "caveat": "Não apresente esses pontos como regra: diga que são relatos ou estimativas sem confirmação do YouTube.",
+   "sources": [],
+   "verified_on": "2026-12-05",
+   "volatility": "high",
+   "tags": [
+    "youtube",
+    "nao-verificado",
+    "mito"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "nao-verificavel",
+   "q": "YOUTUBE1",
+   "rule_use": "channel.unverified",
+   "verification_level": "trechos",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "ch.matrix.youtube-channel",
+   "topic": "channels",
+   "platform": "all",
+   "title": "INFERÊNCIA — canal do YouTube técnico: onde e como divulgar",
+   "claim": "INFERÊNCIA — Canal do YouTube técnico: prioritários = o próprio YouTube (títulos testados no Teste A/B, capítulos, playlists, telas finais) e Shorts com vídeo relacionado; depois, divulgar onde o vídeo responde a uma dúvida real (LinkedIn, X, Bluesky, newsletters, comunidades com regra de autopromoção) e colaborações.",
+   "value": "matriz da skill",
+   "type": "inferencia",
+   "confidence": "baixa",
+   "caveat": "Ordem e notas de encaixe são da skill, sem estudo. As regras de cada canal estão nos itens citados nele (o HN pede [video]; o TabNews veta foco comercial; o Reddit segue as regras de cada sub).",
+   "sources": [
+    "yt-help-16533387",
+    "yt-help-14075157",
+    "yt-help-16554898"
+   ],
+   "verified_on": "2026-12-05",
+   "volatility": "medium",
+   "tags": [
+    "youtube",
+    "matriz",
+    "canal"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "YOUTUBE1",
+   "verification_level": "trechos",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "ch.matrix.tech-company-brand",
+   "topic": "channels",
+   "platform": "all",
+   "title": "INFERÊNCIA — marca de empresa tech e de serviços: onde divulgar",
+   "claim": "INFERÊNCIA — Marca de empresa tech ou de serviços: Página do LinkedIn com conteúdo original e newsletter, posts das pessoas do time (sem a antiga aba de advocacy), casos de cliente autorizados, palestras e meetups, YouTube com demos; anúncio só depois de medir o orgânico.",
+   "value": "matriz da skill",
+   "type": "inferencia",
+   "confidence": "baixa",
+   "caveat": "Sem estudo que compare esses canais para empresas tech brasileiras. TikTok, Reels para B2B, imprensa tech e patrocínio de eventos não foram verificados nesta pesquisa.",
+   "sources": [
+    "linkedin-help-a6836874",
+    "linkedin-help-newsletter-criterios",
+    "linkedin-thought-leader-ads"
+   ],
+   "verified_on": "2026-12-05",
+   "volatility": "medium",
+   "tags": [
+    "marca",
+    "empresa",
+    "matriz",
+    "b2b"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "MARCA1",
+   "verification_level": "trechos",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "brand.linkedin.advocacy-discontinued",
+   "topic": "channels",
+   "platform": "linkedin",
+   "title": "LinkedIn: abas Meu Negócio e Employee Advocacy descontinuadas desde nov/2024",
+   "claim": "A Ajuda do LinkedIn diz que 'the My Company tab, Employee Advocacy tab, and curator admin role will be gradually discontinued beginning in November 2024'. Como alternativa nativa, o admin pode notificar funcionários dos posts mais importantes e recompartilhar posts e @menções deles pela aba Feed.",
+   "value": "descontinuado aos poucos desde nov/2024",
+   "type": "oficial",
+   "confidence": "alta",
+   "caveat": "Para advocacy além disso, o LinkedIn indica parceiros externos (LinkedIn Marketing Partners). A página diz 'Last updated: 2 years ago' e não mede o efeito das notificações.",
+   "sources": [
+    "linkedin-help-a6836874"
+   ],
+   "verified_on": "2026-12-05",
+   "volatility": "medium",
+   "tags": [
+    "linkedin",
+    "pagina",
+    "advocacy",
+    "funcionarios"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "MARCA1",
+   "rule_use": "channel.rule",
+   "verification_level": "trechos",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "brand.linkedin.live-criteria",
+   "topic": "channels",
+   "platform": "linkedin",
+   "title": "LinkedIn Live: 150+ seguidores, 30 dias e bom histórico para ser avaliado",
+   "claim": "Pela Ajuda, membros e Páginas com mais de 150 seguidores e/ou conexões, criados há pelo menos 30 dias e com bom histórico podem ser avaliados para o LinkedIn Live. Não há inscrição: a avaliação começa ao criar um evento no formato LinkedIn Live. É preciso uma ferramenta de transmissão de terceiros.",
+   "value": "mais de 150 seguidores; 30 dias ou mais",
+   "type": "oficial",
+   "confidence": "alta",
+   "caveat": "Cumprir os critérios torna elegível à avaliação, não aprova automaticamente. Indisponível para quem está na China continental.",
+   "sources": [
+    "linkedin-help-a568503"
+   ],
+   "verified_on": "2026-12-05",
+   "volatility": "medium",
+   "tags": [
+    "linkedin",
+    "live",
+    "evento",
+    "pagina"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "MARCA1",
+   "rule_use": "channel.rule",
+   "verification_level": "trechos",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "brand.linkedin.thought-leader-ads",
+   "topic": "paid",
+   "platform": "linkedin",
+   "title": "LinkedIn Thought Leader Ads: patrocina o post de uma pessoa, com aprovação dela",
+   "claim": "Thought Leader Ads patrocinam posts orgânicos de membros: funcionários, executivos, especialistas, clientes, parceiros e criadores. O autor aprova ou recusa; o anunciante não edita texto, imagem nem vídeo. Objetivos: reconhecimento, engajamento ou visualizações de vídeo; formato imagem única ou vídeo.",
+   "value": "post de pessoa; o autor aprova",
+   "type": "oficial",
+   "confidence": "alta",
+   "caveat": "A lista de objetivos aparece no caminho de funcionários. Não dá para promover post com várias imagens, enquete ou documento, nem acrescentar título, texto, URL ou botão.",
+   "sources": [
+    "linkedin-thought-leader-ads",
+    "linkedin-thought-leader-ads-specs"
+   ],
+   "verified_on": "2026-12-05",
+   "volatility": "high",
+   "tags": [
+    "linkedin",
+    "anuncio",
+    "thought-leader-ads",
+    "funcionarios"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "MARCA1",
+   "rule_use": "channel.rule",
+   "verification_level": "trechos",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "brand.linkedin.tla-vendor-ctr",
+   "topic": "paid",
+   "platform": "linkedin",
+   "title": "LinkedIn diz que Thought Leader Ads dão +252% de CTR (dado do próprio LinkedIn)",
+   "claim": "A página de vendas do LinkedIn afirma 'a 252% increase in CTR compared to conventional single image ads' (LinkedIn data, 2025) e '4.2x more bottom-of-funnel conversions per company' numa estratégia full-funnel (2026). Não há amostra, método nem intervalo.",
+   "value": "+252% de CTR; 4,2x (fornecedor)",
+   "type": "estimativa-de-fornecedor",
+   "confidence": "baixa",
+   "caveat": "Número de quem vende o anúncio, sem método publicado. O 4,2x compara anunciantes com e sem investimento full-funnel, não o anúncio isolado. Não use como expectativa.",
+   "sources": [
+    "linkedin-thought-leader-ads"
+   ],
+   "verified_on": "2026-12-05",
+   "volatility": "high",
+   "tags": [
+    "linkedin",
+    "anuncio",
+    "estimativa-de-fornecedor"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "MARCA1",
+   "rule_use": "lint.vendor-estimate-label",
+   "verification_level": "trechos",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "brand.b2b.95-5-rule",
+   "topic": "expectations",
+   "platform": "all",
+   "title": "B2B Institute (LinkedIn): só ~5% dos compradores B2B estão comprando agora",
+   "claim": "O B2B Institute, do LinkedIn, afirma que '95% of your potential buyers aren't ready to buy today' e recomenda prospectar os 5% prontos, mas 'invest far more heavily' em marca que alcance a categoria inteira. A página não traz amostra nem método.",
+   "value": "95/5 (heurística de fornecedor)",
+   "type": "estimativa-de-fornecedor",
+   "confidence": "baixa",
+   "caveat": "Think tank do LinkedIn, que vende mídia de marca; a página atribui o número a pesquisa própria com o Ehrenberg-Bass, sem amostra. Use para equilibrar marca e captação, não como meta.",
+   "sources": [
+    "linkedin-b2b-institute-95-5"
+   ],
+   "verified_on": "2026-12-05",
+   "volatility": "medium",
+   "tags": [
+    "marca",
+    "b2b",
+    "captacao",
+    "estimativa-de-fornecedor"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "MARCA1",
+   "rule_use": "expect",
+   "verification_level": "trechos",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "brand.b2b.binet-field-principles",
+   "topic": "expectations",
+   "platform": "all",
+   "title": "Binet e Field (B2B Institute): 5 princípios de crescimento em marketing B2B",
+   "claim": "O IPA resume o relatório de Les Binet e Peter Field: investir em share of voice, equilibrar marca e ativação, ampliar a base de clientes, maximizar a disponibilidade mental e usar a emoção. O relatório foi lançado pelo B2B Institute, 'a think tank funded by LinkedIn'.",
+   "value": "5 princípios",
+   "type": "opiniao",
+   "confidence": "baixa",
+   "caveat": "A skill leu só o resumo do IPA (atualizado em 06/03/2025), sem os dados do relatório, que é financiado pelo LinkedIn. Trate como orientação, não como regra.",
+   "sources": [
+    "ipa-five-principles-b2b"
+   ],
+   "verified_on": "2026-12-05",
+   "volatility": "low",
+   "tags": [
+    "marca",
+    "b2b",
+    "eficacia"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "MARCA1",
+   "rule_use": "expect",
+   "verification_level": "trechos",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "brand.unverified.gaps",
+   "topic": "channels",
+   "platform": "all",
+   "title": "Não verificado: TikTok e Reels para B2B, imprensa tech e patrocínio de eventos",
+   "claim": "A pesquisa de 05/12/2026 não achou fonte primária verificável sobre o alcance de TikTok e Instagram Reels para empresas tech B2B, o retorno de imprensa tech (global ou brasileira), o patrocínio de eventos nem programas de parceiros de nuvem como canal de marca. A skill não dá regra nem número para eles.",
+   "value": "não verificado",
+   "type": "opiniao",
+   "confidence": "muito-baixa",
+   "caveat": "Lacuna declarada, não prova de que não funcionem. Se o usuário pedir, recomende medir no próprio funil e diga que não há dado verificado.",
+   "sources": [],
+   "verified_on": "2026-12-05",
+   "volatility": "high",
+   "tags": [
+    "marca",
+    "nao-verificado",
+    "tiktok",
+    "imprensa"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "nao-verificavel",
+   "q": "MARCA1",
+   "rule_use": "channel.unverified",
+   "verification_level": "trechos",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "yt.growth.official-levers",
+   "topic": "channels",
+   "platform": "youtube",
+   "title": "YouTube recomenda estilo consistente, séries, playlists e telas finais",
+   "claim": "A Ajuda do sistema de recomendação diz que 'a consistent title and thumbnail style makes your videos instantly identifiable' e sugere séries de conteúdo, chamadas claras para o próximo vídeo ('If you liked this, then watch...'), playlists e telas finais para o espectador achar mais vídeos do canal.",
+   "value": "estilo consistente; séries; playlists; telas finais",
+   "type": "oficial",
+   "confidence": "alta",
+   "caveat": "Recomendação da plataforma, sem número de efeito. O exemplo de chamada é ilustrativo, não roteiro obrigatório.",
+   "sources": [
+    "yt-help-16533387"
+   ],
+   "verified_on": "2026-12-05",
+   "volatility": "medium",
+   "tags": [
+    "youtube",
+    "crescimento",
+    "playlist",
+    "miniatura",
+    "serie"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "YOUTUBE1",
+   "rule_use": "channel.rule",
+   "verification_level": "trechos",
+   "supersedes": [],
+   "superseded_by": null
+  },
+  {
+   "id": "yt.growth.per-video-fresh-data",
+   "topic": "expectations",
+   "platform": "youtube",
+   "title": "YouTube: cada vídeo é julgado pelos próprios dados recentes",
+   "claim": "A Ajuda diz que 'The algorithm uses fresh performance data for each individual video, rather than relying on past results', então um experimento que não emplaca não prejudica necessariamente o canal; mas publicar com frequência o que não ressoa pode, com o tempo, afetar o desempenho geral.",
+   "value": "dados recentes por vídeo",
+   "type": "oficial",
+   "confidence": "alta",
+   "caveat": "Declaração da plataforma, sem dados publicados. Não quer dizer que o histórico do canal seja irrelevante para quem já é inscrito.",
+   "sources": [
+    "yt-help-16533387"
+   ],
+   "verified_on": "2026-12-05",
+   "volatility": "medium",
+   "tags": [
+    "youtube",
+    "algoritmo",
+    "experimento",
+    "mito"
+   ],
+   "manual_lines": [
+    "EXT"
+   ],
+   "manual_verdict": "extensao",
+   "q": "YOUTUBE1",
+   "rule_use": "expect",
    "verification_level": "trechos",
    "supersedes": [],
    "superseded_by": null

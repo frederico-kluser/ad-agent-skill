@@ -1,13 +1,13 @@
 ---
 name: ad-agent-skill
-description: Consultor de divulgação e captação de clientes para programadores, projetos open-source e empresas tech. Recomenda ONDE publicar entre 70 canais com regras citadas na fonte (redes, comunidades, marketplaces de extensões e pacotes, diretórios, eventos, canais B2B e anúncios, inclusive brasileiros), propõe títulos e ganchos com pontuação baseada em evidência, escreve e VALIDA posts e campanhas (LinkedIn, X, Hacker News/Show HN, Reddit, Threads, Bluesky) com linter determinístico (dobra, hashtags, links, sinais de texto de IA, segredos), explica o que esperar sem prometer resultado e coordena a imagem (prompt não fotorrealista, captura real, alt text, GPS). Todo pedido roda com subagentes independentes e validadores separados (ad.py agents). Use para post, título, gancho, divulgação, lançamento, Show HN, conseguir clientes, onde publicar, marketplace, diretório, palestra, anúncio, o que esperar de resultados, texto que não pareça IA, imagem ou alt text.
+description: Consultor de divulgação e captação de clientes para programadores, projetos open-source, empresas tech e de serviços e canais do YouTube técnicos. Recomenda ONDE publicar entre 74 canais com regras citadas na fonte (redes, YouTube e Shorts, comunidades, marketplaces, diretórios, eventos e anúncios, inclusive brasileiros), propõe títulos e ganchos com pontuação por evidência, escreve e VALIDA posts, descrições de vídeo e campanhas (LinkedIn, X, Hacker News, Reddit, Threads, Bluesky, YouTube) com linter determinístico (dobra, hashtags, links, capítulos, sinais de texto de IA, segredos), diz o que esperar sem prometer resultado e coordena a imagem (captura real, prompt não fotorrealista, miniatura, alt text). Todo pedido roda com subagentes independentes e validadores separados (ad.py agents). Use para post, título, gancho, lançamento, Show HN, conseguir clientes, marca da empresa, crescer canal do YouTube, onde publicar, palestra, anúncio, expectativa de resultado, texto que não pareça IA, imagem ou alt text.
 license: MIT
 compatibility: Python 3.10+ (somente biblioteca padrão), Windows, macOS e Linux. OPENROUTER_API_KEY e saldo acima de US$ 1 só para gerar imagem (opcional).
 ---
 
-# ad-agent-skill — divulgação e captação de clientes para devs, open-source e empresas tech
+# ad-agent-skill — divulgação e captação de clientes para devs, open-source, empresas tech e canais do YouTube técnicos
 
-Leva o usuário de "tenho um projeto/empresa" até **plano de canais + títulos + texto validado + imagem pronta + expectativa honesta**, com o trabalho dividido entre **subagentes independentes e validadores separados**. Os números vêm de pesquisa em fontes originais (limites das redes verificados em 2026-12-03; catálogo de canais revisto e ampliado em 2026-12-05; a maior parte das fontes lida por trechos): cada fato tem **fonte, tipo (oficial, código aberto, estudo, estimativa de fornecedor, heurística), confiança e data**. O conhecimento mora em `data/*.json`; o motor é `scripts/ad.py` (Python 3.10+, stdlib). Caminhos são relativos a esta pasta (`python` no Windows, `python3` no Linux/macOS).
+Leva o usuário de "tenho um projeto/empresa" até **plano de canais + títulos + texto validado + imagem pronta + expectativa honesta**, com o trabalho dividido entre **subagentes independentes e validadores separados**. Os números vêm de pesquisa em fontes originais (limites das redes verificados em 2026-12-03; catálogo de canais revisto e ampliado, e YouTube e marca de empresa pesquisados, em 2026-12-05; a maior parte das fontes lida por trechos): cada fato tem **fonte, tipo (oficial, código aberto, estudo, estimativa de fornecedor, heurística), confiança e data**. O conhecimento mora em `data/*.json`; o motor é `scripts/ad.py` (Python 3.10+, stdlib). Caminhos são relativos a esta pasta (`python` no Windows, `python3` no Linux/macOS).
 
 ## Quando usar
 
@@ -15,13 +15,15 @@ Leva o usuário de "tenho um projeto/empresa" até **plano de canais + títulos 
 - "Qual título ou gancho eu uso?", "esse título é chamativo ou é clickbait?".
 - "Onde publico meu projeto/empresa?", "vale a pena Show HN/Product Hunt/LinkedIn?", "e no Brasil?".
 - "Como consigo clientes para minha consultoria/SaaS?", "vale entrar no Clutch, G2, 99Freelas, Toptal ou na página de serviços do LinkedIn?".
+- "Como faço meu canal do YouTube técnico crescer?", "título, miniatura, descrição e capítulos do vídeo", "vale fazer Shorts ou colaboração?" (programação, projeto open-source ou empresa tech).
+- "Como divulgo a marca da minha empresa (SaaS, software house, agência, consultoria)?", "Página do LinkedIn, newsletter, Live ou Thought Leader Ads?".
 - "Onde publico minha extensão, pacote, CLI ou servidor MCP?" (VS Code Marketplace, JetBrains, Chrome Web Store, registros de pacotes, Homebrew, MCP Registry, GitHub Marketplace, Hugging Face Spaces).
 - Palestra (CFP), meetup, hackathon, podcast, newsletter e anúncio pago para público dev.
 - "O que posso esperar dessa campanha?", "quantas estrelas/visitas vou ter?".
 - "Qual imagem uso?", "gera a imagem", "como tiro o print/foto?", "alt text", "tamanho da imagem no LinkedIn/X/Bluesky".
 - Dúvidas sobre regras de rede (limites, dobra, links, algoritmo) e conformidade (publicidade, LGPD, IA).
 
-**Não usar** para: publicar por API, agendar, automatizar contas, comprar/combinar votos ou avaliações, criar contas falsas, SEO, e-mail frio em massa, anúncios de marca fora do universo dev, nem para **crescer um canal do YouTube como criador** (aqui o YouTube é só vitrine de demo e tutorial do projeto).
+**Não usar** para: publicar por API, agendar, automatizar contas, comprar/combinar votos, avaliações, inscritos ou visualizações (sub4sub, bots), criar contas falsas, SEO, e-mail frio em massa, marca fora do universo tech e de serviços, nem canal do YouTube fora do universo tech (entretenimento, vlog, games): a pesquisa cobriu canais de programação, de projeto open-source e de empresa tech.
 
 ## Orquestração obrigatória: subagentes independentes e validadores
 
@@ -58,15 +60,17 @@ Por quê (`python scripts/ad.py kb list --topic orquestracao`): autocorreção s
 `python scripts/ad.py doctor` — confere Python, dados, fontes, prazo de verificação e (opcional) a chave OpenRouter.
 
 ### 1. Entender a empresa
-Colete (roteiro e modelos de fala em `references/consultoria.md`): nome e frase de uma linha; **tipo** (`oss-library`, `devtool-saas`, `b2b-saas`, `b2c-app`, `agency-consultancy`, `personal-brand`); **objetivo** (`adoption`, `stars`, `signups`, `leads`, `hiring`, `awareness`, `community`, `feedback`, `sales`); público e idioma (BR/global, PT-BR/EN); **ativos prontos** (`public_repo`, `demo_no_signup`, `landing_page`, `video_demo`, `benchmarks`, `case_studies`, `founder_photo`, `screenshots`, `newsletter`, `published_package`, `portfolio`, `client_reviews`); horas por semana; orçamento mensal (US$); seguidores por rede; quem compra (B2B/consultoria). Salve em JSON (modelo: `assets/profile.example.json`).
+Colete (roteiro e modelos de fala em `references/consultoria.md`): nome e frase de uma linha; **tipo** (`oss-library`, `devtool-saas`, `b2b-saas`, `b2c-app`, `agency-consultancy`, `personal-brand`, `youtube-channel`); **objetivo** (`adoption`, `stars`, `signups`, `leads`, `hiring`, `awareness`, `community`, `feedback`, `sales`, `audience`); público e idioma (BR/global, PT-BR/EN); **ativos prontos** (`public_repo`, `demo_no_signup`, `landing_page`, `video_demo`, `benchmarks`, `case_studies`, `founder_photo`, `screenshots`, `newsletter`, `published_package`, `portfolio`, `client_reviews`); horas por semana; orçamento mensal (US$); seguidores por rede (inscritos no YouTube: `--followers youtube=N`); quem compra (B2B/consultoria). Salve em JSON (modelo: `assets/profile.example.json`).
 
 ### 2. Onde publicar
-`python scripts/ad.py where --profile perfil.json` (ou flags: `--type`, `--goal`, `--geo`, `--has`, `--hours`, `--budget`, `--followers linkedin=800`, `--answer editor_extension=sim`). O catálogo tem 70 canais em `data/channels.json`: redes sociais, comunidades, lançamentos, newsletters, canais próprios, **marketplaces** (extensões, pacotes, freelas, diretórios B2B), **diretórios**, **eventos** (CFP, meetups, podcasts) e **pagos** (anúncios, patrocínio de newsletter e de hackathon). Devolve ranking explicável (principal / secundário / opcional / evitar / "ainda não: falta pré-requisito"), a lista **"antes de divulgar"**, o **plano em ordem** (com `launch_order` e "se sobrar tempo" pelo esforço declarado), prós, "evite quando" e riscos.
+`python scripts/ad.py where --profile perfil.json` (ou flags: `--type`, `--goal`, `--geo`, `--has`, `--hours`, `--budget`, `--followers linkedin=800`, `--answer editor_extension=sim`). O catálogo tem 74 canais em `data/channels.json`: redes sociais, **YouTube** (vídeo longo, Shorts, colaborações e Promote), comunidades, lançamentos, newsletters, canais próprios, **marketplaces** (extensões, pacotes, freelas, diretórios B2B), **diretórios**, **eventos** (CFP, meetups, podcasts) e **pagos** (anúncios, patrocínio de newsletter e de hackathon). Devolve ranking explicável (principal / secundário / opcional / evitar / "ainda não: falta pré-requisito"), a lista **"antes de divulgar"**, o **plano em ordem** (com `launch_order` e "se sobrar tempo" pelo esforço declarado), prós, "evite quando" e riscos.
 
 - Seguidores ou orçamento não informados contam como **desconhecidos**, não como zero; orçamento abaixo do mínimo oficial de um canal pago o **exclui com o motivo**; canais pagos ficam "ainda não" até `organic_baseline: true` em B2B.
 - **Canais de nicho** (extensão de editor, plugin JetBrains, servidor MCP, projeto Rust/Postgres/Python, DevOps…) só entram quando o perfil responde à pergunta-portão; o texto mostra as 5 mais aderentes e o `--json` traz todas em `excluded[].gate`.
 - Canal só brasileiro e em português sai do ranking de perfil global com texto em outro idioma (com o motivo); notas "No Brasil: …" só aparecem com `geo: BR`.
 - A **adequação** é inferência da skill (alta ≥ 70, média 45–69, baixa), **não** probabilidade de sucesso.
+- **Canal do YouTube** (`python scripts/ad.py where --type youtube-channel --goal audience --has video_demo`): vídeo longo e Shorts vêm primeiro e "antes de divulgar" traz a base do canal (estilo consistente de título e miniatura, séries, playlists, telas finais); colaborações só entram com `--answer collab_partner=sim`. O que a divulgação fora do YouTube trouxe aparece na origem de tráfego **Externo** do YouTube Analytics.
+- **Marca de empresa** (`b2b-saas`, `agency-consultancy` ou `devtool-saas` com `--goal awareness`): Página do LinkedIn (a aba Employee Advocacy foi descontinuada em nov/2024), posts das pessoas do time e casos autorizados; Thought Leader Ads e anúncios só depois de medir o orgânico.
 - Leia a coluna **"IA no texto"** de cada canal (proibida / tolerada / não verificada): ela decide o passo 5.
 
 ### 3. Títulos e ganchos
@@ -74,13 +78,13 @@ Colete (roteiro e modelos de fala em `references/consultoria.md`): nome e frase 
 python scripts/ad.py titles formulas --platform hn
 python scripts/ad.py titles score --text "Show HN: pgcrate – migrações de Postgres em SQL puro" --platform hn
 ```
-`formulas` mostra as fórmulas por rede (com exemplos e a evidência de cada uma), as regras do canal e as que valem em qualquer rede; `score` pontua cada candidato (um por linha num arquivo, ou `--text`), lista as características detectadas e reprova isca de clique, promessa ao leitor e, com `--facts ficha-de-fatos.md`, número que não está na ficha. O que a evidência sustenta: em testes A/B randomizados de manchetes, nem modelos com todos os traços do texto acertam a vencedora em mais de 54–61% dos pares (acaso = 50%); em experimento controlado, clickbait não rendeu mais cliques e derrubou a credibilidade, mais ainda de conteúdo verdadeiro; "eu" venceu "nós". Por isso: gere pelo menos 10 candidatos a partir da ficha de fatos, fique com os 3 melhores por rede, deixe os validadores escolherem e, quando der, teste. Onde a IA é proibida (HN…), mostre as fórmulas e pontue os candidatos que o autor escrever. A pontuação é heurística com evidência graduada, não previsão de cliques.
+`formulas` mostra as fórmulas por rede (com exemplos e a evidência de cada uma), as regras do canal e as que valem em qualquer rede; `score` pontua cada candidato (um por linha num arquivo, ou `--text`), lista as características detectadas e reprova isca de clique, promessa ao leitor e, com `--facts ficha-de-fatos.md`, número que não está na ficha. O que a evidência sustenta: em testes A/B randomizados de manchetes, nem modelos com todos os traços do texto acertam a vencedora em mais de 54–61% dos pares (acaso = 50%); em experimento controlado, clickbait não rendeu mais cliques e derrubou a credibilidade, mais ainda de conteúdo verdadeiro; "eu" venceu "nós". Por isso: gere pelo menos 10 candidatos a partir da ficha de fatos, fique com os 3 melhores por rede, deixe os validadores escolherem e, quando der, teste. Onde a IA é proibida (HN…), mostre as fórmulas e pontue os candidatos que o autor escrever. A pontuação é heurística com evidência graduada, não previsão de cliques. No YouTube (`--platform youtube`), título acima de 100 caracteres reprova, e o Teste A/B do Studio (até 3 títulos ou miniaturas) escolhe pelo tempo de exibição, não pelo CTR.
 
 ### 4. O que esperar
 `python scripts/ad.py expect --list`; `ad.py expect --channel show-hn --channel linkedin-posts --followers linkedin=800`; pago: `ad.py expect --channel linkedin-ads --budget 500` (cliques = orçamento ÷ CPC e leads = orçamento ÷ CPL por percentil, com a fonte de cada um); funil: `ad.py expect --impressions 20000 --ctr 0.01 --signup-rate 0.05`. Mostre pessimista/base/otimista **só quando a métrica tiver 3 valores distintos** (senão diga "sem base verificada para cenários") e diga o **escopo** de cada faixa. Com as três taxas informadas, o funil imprime **uma** linha de resultado (aritmética, não previsão). Diga o que não prometer, como medir (UTM, referrers do GitHub) e o horizonte.
 
 ### 5. Escrever
-`python scripts/ad.py blueprint` lista os 7 moldes (`show-hn`, `post-mortem`, `workflow-in-public`, `benchmark`, `saveable`, `humor`, `case-cliente`); `ad.py blueprint <nome>` mostra a estrutura, exemplos **reais verificados** e ressalvas. Protocolo em `references/escrita.md`: fatos → título → molde → rascunho → lint → validação independente → revisão humana. Entregue 2 variações (enxuta e detalhada) por rede, cada uma com a contagem.
+`python scripts/ad.py blueprint` lista os 8 moldes (`show-hn`, `post-mortem`, `workflow-in-public`, `benchmark`, `saveable`, `humor`, `case-cliente`, `video-youtube`); `ad.py blueprint <nome>` mostra a estrutura, exemplos **reais verificados** e ressalvas. Protocolo em `references/escrita.md`: fatos → título → molde → rascunho → lint → validação independente → revisão humana. Entregue 2 variações (enxuta e detalhada) por rede, cada uma com a contagem.
 
 A política **"IA no texto"** do canal decide o que você entrega:
 - **proibida** (ex.: Hacker News, Lobsters): roteiro de perguntas e revisão; o autor escreve o post e o 1º comentário.
@@ -94,6 +98,8 @@ python scripts/ad.py fold rascunho.txt          # o que aparece antes do "ver ma
 python scripts/ad.py checklist                  # os 10 pontos pré-publicação
 ```
 Quem roda isso é o validador `v-lint`, não o redator. Leia **veredito** (`aprovado`, `ajustar`, `reprovado`), cada achado (evidência, como corrigir, **grau de evidência**) e o checklist. Exit 1 = há erro. Sinais de IA fracos viram erro só em **acúmulo** (`ai.accumulation`) ou quando são resíduo objetivo (`Claro! Aqui está…`, `oaicite`, `utm_source=chatgpt.com`, `**negrito**` fora do Reddit, segredos). O léxico (`lex.*`) é **indício**, não prova: não há corpus revisto em português, e cada termo mostra a procedência.
+
+No YouTube (`--platform youtube`, ou `yt` e `shorts`) o texto é a **descrição** (até 5.000) e `--kind title` confere o título (até 100); o linter checa hashtags (até 3 aparecem; com mais de 60 todas são ignoradas) e **capítulos** (primeiro 00:00, 3 ou mais em ordem, 10 s ou mais cada). A miniatura passa em `python scripts/ad.py image-check capa.png --platform youtube` (3840×2160 ou 2160×3840; mínimo de 640 px no lado maior).
 
 Em `--kind thread`, o linter valida **cada post** e imprime a contagem nativa por post (`post 1: 193/280`). Separe os posts com uma linha `---`, `***` ou `===`, ou numere no início da linha (`1/`, `2.`, `3)`); sem separador, o texto é tratado como um post só. O veredito imprime "APROVADO (sem achados de forma)" e um rodapé fixo lembrando que o linter **não** verifica fatos, autoria nem detectores de IA.
 
@@ -136,7 +142,7 @@ Plano de canais e ordem · títulos e ganchos (os 3 melhores por rede, com a pon
 
 Erros seguem `Erro: <o quê> — Solução: <o que fazer>`; exit 0 ok, 1 reprovado, 2 uso inválido, 3 rede, 4 chave.
 
-## Números-chave (verificados em 2026-12-03; veja `ad.py limits <rede>` para evidência)
+## Números-chave (verificados em 2026-12-03, YouTube em 2026-12-05; veja `ad.py limits <rede>` para evidência)
 
 | Rede | Texto | Hashtags | Mídia (limites) |
 |---|---|---|---|
@@ -146,6 +152,7 @@ Erros seguem `Erro: <o quê> — Solução: <o que fazer>`; exit 0 ok, 1 reprova
 | Bluesky | 300 graphemes | regra do Custom Feed | imagem 2.000.000 bytes decimais e 4.000×4.000 (1.000.000 em clientes antigos); até 10 imagens no app (4 no embed legado); vídeo 10 min/300 MB; alt 2.000 |
 | Hacker News | título sem MAIÚSCULAS/`!`/elogio; sem texto de IA | não usa | Show HN: algo que se possa experimentar, sem barreira |
 | Reddit | título ≤300; corpo 40.000 (80.000 Premium) | não usa | galeria 20 imagens; vídeo 15 min; **regras de autopromoção são do subreddit** |
+| YouTube | título ≤100; descrição 5.000; capítulos: primeiro 00:00, 3 ou mais, 10 s cada | até 3 aparecem junto ao título; mais de 60 = todas ignoradas | miniatura 3840×2160 (vídeo) ou 2160×3840 (Short), mín. 640 px no lado maior, até 50 MB; Short até 3 min; tela final até 4 elementos, cards até 5 |
 
 ## Afirmações que você NÃO deve fazer (corrigidas pela pesquisa)
 
@@ -164,6 +171,13 @@ Erros seguem `Erro: <o quê> — Solução: <o que fazer>`; exit 0 ok, 1 reprova
 - "LinkedIn Ads exige US$ 30/dia": o mínimo é US$ 10/dia; US$ 30/dia vale só com Dynamic Group Budget.
 - "Hashnode dá domínio próprio grátis": desde 11/06/2026 domínio próprio e API GraphQL são do plano pago.
 - "dev.to aceita texto de IA sem aviso": exige `#ABotWroteThis` ou nota, e artigo assistido por IA não pode promover o seu negócio.
+- "Poste todo dia" ou "publique no horário certo" para o canal do YouTube crescer: o YouTube diz que pausa não é punida, que qualidade constante vale mais que volume e que não viu correlação entre intervalo de uploads e crescimento de views (declaração da plataforma, sem dados publicados).
+- "Shorts canibalizam os vídeos longos": o YouTube diz que os sistemas de recomendação são separados e que não viu evidência disso (declaração sem dados; não há medição independente para canais pequenos).
+- "O Teste A/B do YouTube escolhe pelo CTR": escolhe pela participação no tempo de exibição. Desde 2012 o YouTube recomenda por tempo assistido porque clique não é visualização: título e miniatura que enganam rendem clique sem tempo assistido (inferência da skill).
+- "Miniatura de 1280×720 e até 2 MB", "no máximo 15 hashtags" e "tags são essenciais": a Ajuda atual (05/12/2026) traz 3840×2160, 50 MB e o corte em 60 hashtags, e diz que tags têm 'papel mínimo' na descoberta.
+- "Colaboração no YouTube aceita até 5 criadores": são até 10 por vídeo, e o YouTube não promete ganho de alcance.
+- "Use a aba Employee Advocacy do LinkedIn": descontinuada desde nov/2024; o admin da Página notifica funcionários e recompartilha posts do time.
+- "Thought Leader Ads dão +252% de CTR" e "95% dos compradores B2B não estão comprando": números do próprio LinkedIn e do B2B Institute (financiado pelo LinkedIn), sem amostra nem método publicados; não use como expectativa.
 - Lista completa das correções ao manual de origem: `python scripts/ad.py kb corrections`.
 
 ## Responder dúvidas
@@ -172,7 +186,8 @@ Mesmo uma dúvida roda com o time `duvida` (pesquisador + validador de fatos). B
 
 ## Referências (carregue só se precisar)
 
-- `references/consultoria.md` — roteiro de entrevista, captação de clientes, modelos de resposta, perfis exemplo, quando recusar.
+- `references/consultoria.md` — roteiro de entrevista, captação de clientes, marca de empresa, modelos de resposta, perfis exemplo, quando recusar.
+- `references/youtube.md` — canal do YouTube técnico, dentro e fora do YouTube: título, miniatura, descrição, capítulos, Shorts, colaborações, políticas, mitos e o que não foi verificado.
 - `references/escrita.md` — protocolo de redação, títulos e ganchos com evidência, voz PT-BR, anatomia por rede, como corrigir cada achado do lint.
 - `references/imagens.md` — árvore visual, capturas, OpenRouter, alt text, privacidade, C2PA.
 - `data/` — `agents` (times e briefs), `titles` (fórmulas, sinais e iscas de clique), `platforms`, `kb`, `sources`, `lexicon`, `blueprints`, `channels`, `benchmarks`, `assets`, `checklist`, `coverage` (cobertura do manual de origem, linha a linha).
@@ -185,6 +200,7 @@ Manutenção: `python scripts/check_skill.py` e `python -m unittest discover -s 
 - **`titles score` é heurística**: soma sinais com evidência graduada (muita dela de estudos em inglês, sobre manchetes de notícia) e não prevê cliques no seu público. Reproduza: `python scripts/ad.py titles score --text "Reduzi o build de 9 min para 2 min trocando o cache do CI" --platform linkedin` mostra a pontuação, os sinais e a confiança de cada um.
 - **`image-check` não lê os pixels** (segredos, CPF, chave Pix, dados de clientes no print: confira à mão). Ele decide pelo cabeçalho; HEIC/AVIF são **erro** (`format.heic`) e a orientação EXIF entra na proporção, mas nenhum comando vê o conteúdo. Reproduza: `python scripts/ad.py image-check capa.png --platform linkedin` e leia o rodapé "não inspeciona os pixels".
 - **A trava anti-fotorrealismo é por palavras-chave** (PT/EN) e pode deixar passar formulações muito indiretas. Reproduza: `ad.py image-prompt --type cover --platform linkedin --title "foto minha na equipe feliz" --json` sai com `exit 2` (bloqueado); para foto de pessoa use `ad.py capture person-photo`, e só `--allow-photoreal` libera.
-- **`where` é heurística sobre um catálogo fechado**: a adequação é inferência da skill (confiança baixa), não probabilidade de sucesso. São 70 canais (`data/channels.json`); subreddits específicos, newsletters de nicho além de This Week in Rust e Postgres Weekly, grupos fechados e marketplaces que bloquearam a leitura automática (Upwork, Workana, Capterra, Indie Hackers) ficaram de fora e pedem pesquisa própria. Em 52 dos 70 canais a política de texto de IA **não foi verificada**. A revisão de 05/12/2026 submeteu a 3 verificadores independentes só os pontos críticos de 10 canais (Show HN, daily.dev, Peerlist, Uneed, BetaList, VS Code Marketplace, Open VSX, Chrome Web Store, JetBrains Marketplace e GitHub Marketplace); nos demais canais novos as regras foram lidas na fonte primária e os trechos conferidos na página, sem votação, e os números de audiência são autodeclarados pelos próprios canais. Reproduza: `python scripts/ad.py where --profile perfil.json`. Anúncio pago só depois de medir o orgânico, mesmo quando o ranking o põe no topo.
+- **`where` é heurística sobre um catálogo fechado**: a adequação é inferência da skill (confiança baixa), não probabilidade de sucesso. São 74 canais (`data/channels.json`); subreddits específicos, newsletters de nicho além de This Week in Rust e Postgres Weekly, grupos fechados e marketplaces que bloquearam a leitura automática (Upwork, Workana, Capterra, Indie Hackers) ficaram de fora e pedem pesquisa própria. Em 54 dos 74 canais a política de texto de IA **não foi verificada**. A revisão de 05/12/2026 submeteu a 3 verificadores independentes só os pontos críticos de 10 canais (Show HN, daily.dev, Peerlist, Uneed, BetaList, VS Code Marketplace, Open VSX, Chrome Web Store, JetBrains Marketplace e GitHub Marketplace); nos demais canais novos as regras foram lidas na fonte primária e os trechos conferidos na página, sem votação, e os números de audiência são autodeclarados pelos próprios canais. Reproduza: `python scripts/ad.py where --profile perfil.json`. Anúncio pago só depois de medir o orgânico, mesmo quando o ranking o põe no topo.
+- **YouTube: a skill confere forma, não desempenho.** Limites, hashtags, capítulos e miniatura seguem a Ajuda oficial, mas a skill não mede retenção nem prevê visualizações. O peso das primeiras horas, "CTR ideal", o alcance de Shorts antigos e o efeito de colaborações e dublagem em canais pequenos **não foram verificados**; TikTok, Reels para B2B, imprensa tech e patrocínio de eventos também não. Reproduza: `python scripts/ad.py kb show yt.unverified.gaps` e `python scripts/ad.py kb show brand.unverified.gaps`.
 - **`kb search` é por palavras** (sem sinônimos PT/EN, ignora tokens de 1 letra como "X"): use `ad.py kb list --topic/--platform` e `ad.py kb show <id>`. Reproduza: `ad.py kb search X` devolve `Erro: consulta vazia` (exit 2).
 - **A base ainda é parcial**: a maioria das fontes foi lida por trechos, páginas do Reddit, do X e do Stack Overflow bloquearam a leitura automática, e muitos itens estão marcados `nao-verificavel` (com confiança baixa). Reproduza: `python scripts/ad.py kb stats` mostra as contagens de agora; `docs/COMO-VERIFICAR.md` descreve o protocolo para fechar isso.

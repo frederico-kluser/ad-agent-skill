@@ -59,7 +59,8 @@
     "hn": "hn-show",
     "reddit": "reddit-tech-subs",
     "bluesky": "bluesky",
-    "threads": "threads"
+    "threads": "threads",
+    "youtube": "youtube"
   },
   "personas": {
     "hn": "engenheiro sênior no Hacker News, alérgico a marketing: quer saber o que é, como funciona por dentro, o que não faz e se dá para testar agora, sem cadastro",
@@ -75,7 +76,10 @@
     "newsletter": "editor de newsletter que recebe dezenas de envios por semana e só aceita o que tem notícia técnica",
     "paid": "decisor de compra que viu o anúncio entre outros dez e quer saber em uma frase o que ganha e quanto custa",
     "marketplace": "comprador comparando fornecedores numa listagem, que procura prova social, escopo e preço",
-    "event": "curador do evento que lê a proposta de palestra e descarta pitch de produto"
+    "event": "curador do evento que lê a proposta de palestra e descarta pitch de produto",
+    "youtube": "espectador técnico do YouTube que escolhe pela miniatura e pelo título, larga o vídeo que não mostra o que prometeu e quer ver código, terminal ou produto rodando",
+    "youtube-shorts": "dev rolando Shorts que decide no primeiro quadro se o trecho se entende sozinho e só abre o vídeo relacionado se o Short entregou algo",
+    "linkedin-pagina-empresa": "seguidor da Página que só lê post de empresa quando ele traz caso, número ou aprendizado do time, e ignora anúncio institucional"
   },
   "roles": {
     "fatos": {
