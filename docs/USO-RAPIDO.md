@@ -1,7 +1,7 @@
 # USO-RÁPIDO — a cola para usar a skill hoje
 
 > Para o **agente** que opera a skill, o roteiro completo está em [`../SKILL.md`](../SKILL.md). Esta página é a **cola
-> humana**: cinco fluxos, os comandos que importam e o que cada saída significa.
+> humana**: os fluxos, os comandos que importam e o que cada saída significa.
 
 Tudo abaixo roda de qualquer pasta (os exemplos usam `python`; no Linux/macOS pode ser `python3`). Se a skill foi
 instalada por link, o caminho é `~/.claude/skills/ad-agent-skill/scripts/ad.py` (ou a raiz do seu cliente).
@@ -15,6 +15,30 @@ python scripts/ad.py doctor
 Confere Python, os `data/*.json`, se toda fonte citada existe e se a base está dentro do prazo de verificação. Se algo
 falhar, ele diz o que e o conserto. `python scripts/check_skill.py` é o portão do pacote (frontmatter, links, JSON,
 segredos, cobertura).
+
+## 0.1 O time de subagentes (todo pedido)
+
+```bash
+python scripts/ad.py agents --list
+python scripts/ad.py agents --task post --platform linkedin --platform hn
+```
+
+Imprime os briefs por estágio: coletor de fatos → trabalhadores em paralelo (títulos, redação, visual, expectativa,
+compliance), um por rede onde o papel é por rede → validadores independentes (`v-lint`, `v-fatos`, `v-cetico`,
+`v-regras`) que não viram quem escreveu. O cabeçalho **REDES** diz o `--platform` certo de `lint` e de `titles` e a
+política de IA de cada canal. O comando não chama modelo: o agente despacha cada brief para um subagente novo.
+
+## 0.2 Títulos e ganchos
+
+```bash
+python scripts/ad.py titles formulas --platform linkedin
+python scripts/ad.py titles score candidatos.txt --platform linkedin --facts ficha-de-fatos.md
+```
+
+`formulas` mostra regras do canal, fórmulas com exemplo e evidência, e as regras que valem em qualquer rede. `score`
+ordena os candidatos (um por linha), mostra o peso de cada sinal (efeito medido × confiança) e reprova isca de clique,
+promessa ao leitor, limite estourado e número que não está na ficha. A nota só ordena candidatos do mesmo pedido: nem
+modelos com todos os traços do texto acertam a manchete vencedora em mais de 54–61% dos testes A/B.
 
 ## 1. Validar um texto antes de publicar
 
@@ -39,7 +63,9 @@ python scripts/ad.py where --profile perfil.json --answer self_hostable=nao
 
 Saída: canais em ordem (**principal / secundário / opcional / evitar / "ainda não"**), "ANTES DE DIVULGAR", o plano em
 passos (`launch_order`), **"IA no texto: proibida/tolerada/não verificada"** por canal, prós, riscos e o que falta.
-A "adequação" é heurística declarada, **não** probabilidade de sucesso.
+A "adequação" é heurística declarada, **não** probabilidade de sucesso. Canais de nicho (extensão de editor ou de
+navegador, plugin JetBrains, GitHub Action, CLI, servidor MCP, demo de IA, Rust, Postgres, Python) aparecem em
+**DEPENDEM DE UMA RESPOSTA** até você responder, por exemplo `--answer editor_extension=sim`.
 
 ## 3. O que esperar da campanha
 

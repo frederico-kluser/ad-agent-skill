@@ -38,7 +38,11 @@ OK
 - `test_data_integrity.py` é a verificação dos **dados**: campos e enums de cada item, limites de tamanho, datas,
   confiança compatível com a fonte, referências cruzadas (`kb`, `sources`), coerência de `platforms`/`channels` e a
   cobertura bidirecional com `coverage.json`.
-- `doctor` confere o ambiente: Python, os dez `data/*.json` que o motor carrega (`coverage` fica de fora; quem o
+- `test_agents.py` e `test_titles.py` provam a orquestração e os títulos: todo papel cita comando que existe, o último
+  estágio de cada tarefa é só de validadores, os briefs de título usam um `--platform` que `titles` aceita, todo sinal
+  de título cita item vivo da base com confiança não maior que a do item, o peso sai da tabela `scoring` e os exemplos
+  das fórmulas não são reprovados pela própria ferramenta.
+- `doctor` confere o ambiente: Python, os doze `data/*.json` que o motor carrega (`coverage` fica de fora; quem o
   confere são os testes), resolução das fontes, itens vencidos e a chave OpenRouter (opcional, só máscara).
 - `kb stale` lista o que passou do prazo da `volatility` (`high` 120 dias, `medium` 240, `low` 540 por padrão) e é o
   que decide o que reverificar primeiro. Com `--today` você simula uma data futura.
@@ -147,6 +151,21 @@ No PR, relate quantas afirmações foram confirmadas, parciais e refutadas, e **
   valem por três.
 - **Separe tipo e confiança**: uma página de fornecedor (nível D) pode sustentar uma `estimativa-de-fornecedor` com
   confiança baixa; não a transforme em `oficial`.
+
+### 2.8 Pesquisas profundas de 05/12/2026 (canais e títulos)
+
+Duas rodadas no mesmo formato (busca em 5 ângulos, leitura das fontes, extração de afirmações e 3 verificadores
+independentes por afirmação; 2 refutações derrubam):
+
+- **Canais**: 25 afirmações sobre 10 canais (Show HN, daily.dev, Peerlist, Uneed, BetaList, VS Code Marketplace,
+  Open VSX, Chrome Web Store, JetBrains Marketplace, GitHub Marketplace): 22 confirmadas e 3 refutadas. Os demais
+  canais novos tiveram as regras lidas na fonte primária e os trechos conferidos na página, sem votação: estão
+  "não verificados por votação", não rejeitados. Itens com a tag `verificacao-adversarial-3-votos`.
+- **Títulos**: 25 afirmações de testes A/B de manchetes e experimentos de clickbait: 20 confirmadas e 5 refutadas
+  (3 do rascunho de 2021 de Banerjee & Urminsky, o −1% por palavra positiva e a tese de que o índice de simplicidade
+  aponta a manchete vencedora em mais de 30 mil testes). Os números-chave foram conferidos de
+  novo nos textos baixados dos artigos antes de entrar em `topic: titles`. Nenhuma afirmação verificada cobre HN,
+  LinkedIn, X, YouTube, Product Hunt, assunto de e-mail ou português.
 
 ## 4. O que ainda falta
 

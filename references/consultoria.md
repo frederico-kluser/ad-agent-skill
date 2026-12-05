@@ -7,10 +7,11 @@ Use este roteiro quando o usuário pedir "onde publicar", "o que esperar" ou che
 | Campo (perfil) | Pergunta em PT-BR | Por que importa |
 |---|---|---|
 | `name`, `one_liner` | "O que o projeto faz, numa frase que outro dev entenderia?" | É o gancho do texto e do título do Show HN |
-| `type` | "É biblioteca open-source, ferramenta/SaaS para devs, SaaS B2B, app para consumidor, consultoria ou marca pessoal?" | Muda os canais: o que serve a uma lib OSS não serve a um SaaS B2B |
+| `type` | "É biblioteca open-source, ferramenta/SaaS para devs, SaaS B2B, app para consumidor, agência/consultoria/software house ou marca pessoal?" | Muda os canais: o que serve a uma lib OSS não serve a quem vende serviço |
 | `goals` | "O principal é adoção, estrelas, cadastros, leads, contratação, awareness, comunidade, feedback ou vendas?" | Estrela mede atenção; cadastro e lead pedem outro funil |
 | `geo`, `lang` | "Seu público é brasileiro ou global? Escreve em PT-BR ou EN?" | Canais BR (TabNews, r/brdev) vs. globais (Show HN, Product Hunt) |
-| `assets` | "Já existem repo público, demo sem cadastro, vídeo, benchmarks, cases, foto do fundador, prints, landing page?" | Show HN exige algo que se possa experimentar; sem pré-requisito o canal vira "ainda não" |
+| `assets` | "Já existem repo público, demo sem cadastro, pacote publicado (npm, PyPI, crates.io), vídeo, benchmarks, cases, avaliações de clientes, portfólio, foto do fundador, prints, landing page, newsletter?" | Show HN exige algo que se possa experimentar; Clutch e G2 pedem clientes que avaliem; sem pré-requisito o canal vira "ainda não" |
+| `answers` | Só as perguntas que o `where` listar em **DEPENDEM DE UMA RESPOSTA** (é extensão de editor ou de navegador? plugin JetBrains? GitHub Action? CLI? servidor MCP? demo de IA? projeto Rust, Postgres ou Python?) | Canal de nicho só entra no ranking com a resposta; sem ela fica de fora, com a pergunta |
 | `hours_per_week` | "Quantas horas por semana para divulgar (inclui responder comentários)?" | Canais de esforço alto punem quem some depois de postar |
 | `budget_usd_month` | "Há orçamento para anúncios? Se for zero, só orgânico." | Remove canais pagos do ranking |
 | `followers` | "Quantos seguidores em LinkedIn, X, Bluesky?" | Alcance inicial depende da audiência própria |
@@ -20,7 +21,7 @@ Para o texto, colete **fatos** (não opiniões): a dor vivida, a decisão e o tr
 
 ## 2. Montar e apresentar o plano de canais
 
-1. Rode `python scripts/ad.py where --profile perfil.json` (ou com flags).
+1. Rode `python scripts/ad.py where --profile perfil.json` (ou com flags). Se a saída trouxer **DEPENDEM DE UMA RESPOSTA**, faça essas perguntas e rode de novo com `--answer chave=sim` (ou grave em `answers` no perfil). Canal brasileiro em português sai do ranking quando o público é de fora do Brasil e o texto é em outro idioma; anúncio e patrocínio saem com orçamento zero.
 2. Apresente **no máximo 3 canais principais** e explique, para cada um: por que encaixa (tipo/objetivo), o que o canal exige (pré-requisito, regra de autopromoção), o formato que funciona, o esforço e a janela.
 3. Diga o que **não** priorizar e por quê (ex.: Show HN sem demo sem cadastro; r/brdev proíbe divulgar produto; TabNews veta foco exclusivamente comercial; Product Hunt exige conta pessoal e proíbe pedir upvote).
 4. Termine com a ordem de lançamento (ex.: README e docs prontos → Show HN → LinkedIn/X no mesmo dia → r/selfhosted semanas depois) e as perguntas que ainda refinariam a recomendação.
@@ -48,11 +49,38 @@ Modelo de fala: "Com uma lib open-source em PT-BR e 4 h/semana, eu priorizaria *
 
 **B. SaaS B2B** (`b2b-saas`, `leads`, orçamento > 0): LinkedIn (perfil pessoal do fundador, posts "salváveis" e post-mortem) → conteúdo técnico no próprio site → anúncios pagos só depois de medir o orgânico (LinkedIn Ads: mínimo oficial de US$ 10/dia e público ≥ 300 membros; custos de fornecedores, sem dado independente). Pouca aderência a Show HN sem produto experimentável.
 
-**C. Consultoria / marca pessoal** (`agency-consultancy` ou `personal-brand`, `leads`/`hiring`): LinkedIn + X/Bluesky + TabNews (conteúdo técnico, nunca "foco exclusivamente comercial") + newsletters. Build in public como **processo** (decisões, custos), sem expor clientes, salários, vulnerabilidades abertas nem negociações.
+**C. Consultoria / marca pessoal** (`agency-consultancy` ou `personal-brand`, `leads`/`hiring`): LinkedIn + X/Bluesky + TabNews (conteúdo técnico, nunca "foco exclusivamente comercial") + newsletters. Build in public como **processo** (decisões, custos), sem expor clientes, salários, vulnerabilidades abertas nem negociações. Diretórios de avaliação, marketplaces de freelas e palestras estão na seção 6.
 
-## 6. Quando recusar ou avisar
+**D. Extensão ou plugin para devs** (`devtool-saas`, `adoption`, pacote publicado, `--answer editor_extension=sim`): VS Code Marketplace e Open VSX (o ID do publisher não muda depois e remover a extensão não tem volta), README e registro de pacotes, newsletters que aceitam envio (Console.dev, PyCoder's, KubeWeekly) e Show HN quando houver demo sem cadastro. Patrocínio de newsletter e hackathon patrocinado só entram com orçamento.
+
+## 6. Captar clientes (agência, consultoria, freelancer, SaaS B2B)
+
+Rode o `where` com o objetivo certo (`--goal leads` ou `sales`) e os ativos de prova (`portfolio`, `client_reviews`, `case_studies`). Com `agency-consultancy`, `leads`, Brasil, 4 h/semana e orçamento zero, o ranking põe LinkedIn (perfil pessoal) e WhatsApp Business no topo e, em seguida, Clutch, LinkedIn Services Page, Página da empresa, meetups, TDC, o tópico de freelancer do HN, TabNews, 99Freelas e Google Perfil da Empresa. O que cada canal exige, segundo a regra oficial lida em 05/12/2026:
+
+| Canal | Regra que muda a recomendação | Base |
+|---|---|---|
+| LinkedIn (perfil e Página) | Mensagem promocional a desconhecidos pelo convite viola as políticas; newsletter da Página só com mais de 150 seguidores e conteúdo original recente | `ch.linkedin-pagina.mensagem-nao-solicitada`, `ch.linkedin-pagina.newsletter-criterios` |
+| LinkedIn Services Page | O cliente pede proposta sem custo; termos e pagamento ficam fora do LinkedIn; custo de criar a página não verificado | `ch.linkedin-servicos.fluxo-proposta` |
+| WhatsApp Business | Só contate quem deu o número e o opt-in; fora da janela de 24 h, só modelo aprovado; lista comprada viola o opt-in (inferência) | `ch.whatsapp-b2b.optin`, `ch.whatsapp-b2b.spam-limits` |
+| Clutch | Perfil grátis; avaliação passa por checagem de identidade; destaque pago exige contrato de 12 meses, sem preço publicado | `ch.clutch.perfil-gratis`, `ch.clutch.verificacao-avaliacoes`, `ch.clutch.anuncio-12-meses` |
+| G2 (SaaS B2B) | Incentivo por avaliação precisa de rótulo e teto de US$ 100; pedir só avaliações positivas leva a remoção e até banimento | `ch.g2.incentivo-rotulo-teto`, `ch.g2.proibicoes-fornecedor` |
+| Google Perfil da Empresa | Nome real, sem slogan nem palavra-chave; vetado pedir avaliação só a clientes satisfeitos ou dar brinde por avaliação | `ch.google-perfil.nome-sem-palavras-chave`, `ch.google-perfil.avaliacoes-falsas` |
+| 99Freelas | Taxa de 10% a 20% (mín. R$ 5,00) embutida na proposta; pedir contato ou pagamento por fora gera aviso e banimento | `ch.99freelas.taxa-comissao`, `ch.99freelas.fora-da-plataforma` |
+| HN: "Freelancer? Seeking freelancer?" | Post abre com SEEKING WORK, local e remoto; agência de 2 a 5 pessoas pode postar; tração baixa observada | `ch.hn-contratacao.formato-freelancer` |
+| Toptal | Triagem com sessão ao vivo e projeto, que leva semanas; "top 3%" é autodeclarado; taxas não verificadas | `ch.toptal.triagem` |
+
+Como conduzir:
+
+- **Prova antes de vitrine.** Os diretórios de avaliação só funcionam com clientes reais dispostos a avaliar. Use o molde `case-cliente` (`ad.py blueprint case-cliente`) com autorização por escrito do cliente para citar nome, números e logotipo.
+- **Nunca invente nem compre prova social**: depoimento, avaliação, logotipo de cliente ou número de projeto. Clutch, G2, Google e Chrome Web Store removem avaliação falsa ou condicionada e punem a empresa.
+- **Prospecção fria em massa não entra no plano**: convite com pitch, InMail em escala e lista comprada de WhatsApp batem nas regras acima. Conteúdo técnico no perfil de quem entrega (post-mortem, benchmark, "como resolvemos") e palestras em meetups e CFPs (`cfp-conferences`, `tdc-call4papers`, `meetups-user-groups`) são o caminho orgânico.
+- **Anúncio só depois de medir o orgânico**: para `b2b-saas` e `agency-consultancy` o `where` deixa anúncio em "ainda não" até o perfil informar `organic_baseline=true`.
+
+## 7. Quando recusar ou avisar
 
 - **Combinar upvotes, comprar votos, contas falsas, bots:** recuse (diretrizes do HN, Product Hunt, TabNews).
+- **Avaliação falsa, paga ou condicionada; pedir avaliação só a quem gostou:** recuse (Clutch, G2, Google Perfil da Empresa, Chrome Web Store).
+- **Mensagem promocional em massa a desconhecidos (LinkedIn, WhatsApp sem opt-in, lista comprada):** recuse e proponha conteúdo e palestra.
 - **Texto gerado por IA no Hacker News** (post ou comentário): avise que é proibido; ofereça roteiro e revisão.
 - **Pedir resultado garantido** ("quantas estrelas vou ter?"): dê faixas com base e confiança; recuse promessa.
 - **Imagens fotorrealistas de pessoas/produtos por IA:** avise do risco reputacional; proponha captura real, diagrama ou card; só gere com justificativa (`--allow-photoreal`).

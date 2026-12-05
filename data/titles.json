@@ -1,0 +1,990 @@
+{
+ "version": 1,
+ "verified_on": "2026-12-05",
+ "note": "Títulos e ganchos por canal. A pontuação é inferência da skill (confiança baixa): base ± sinais com evidência graduada; não prevê cliques. Cada sinal, isca, limite e regra cita itens de data/kb.json. A evidência de testes A/B é de manchetes de notícia em inglês; para cada rede valem antes as regras oficiais dela.",
+ "aliases": {
+  "twitter": "x",
+  "show-hn": "hn",
+  "hacker-news": "hn",
+  "hackernews": "hn",
+  "devto": "blog",
+  "dev-to": "blog",
+  "hashnode": "blog",
+  "newsletter": "blog",
+  "artigo": "blog",
+  "producthunt": "product-hunt",
+  "ph": "product-hunt",
+  "bsky": "bluesky",
+  "linkedin-posts": "linkedin",
+  "linkedin-pagina-empresa": "linkedin",
+  "x-posts": "x",
+  "hn-show": "hn",
+  "reddit-selfhosted": "reddit",
+  "reddit-tech-subs": "reddit",
+  "reddit-brdev": "reddit",
+  "dailydev": "blog",
+  "changelog-news": "blog",
+  "dev-newsletters-submit": "blog",
+  "this-week-in-rust": "blog",
+  "postgres-weekly": "blog",
+  "mastodon-foss": "generic",
+  "mastodon": "generic"
+ },
+ "scoring": {
+  "base": 50,
+  "effect_points": {
+   "forte": 15,
+   "medio": 10,
+   "fraco": 5
+  },
+  "confidence_factor": {
+   "alta": 1.0,
+   "moderada": 0.7,
+   "baixa": 0.4,
+   "muito-baixa": 0.2
+  },
+  "effect_rule": "Tamanho do efeito na fonte: forte (|efeito| ≥ 20%), medio (10–19%), fraco (3–9%) e 0 (< 3% ou 'sem diferença'). Peso = pontos do efeito × fator da confiança, arredondado. Convenção da skill (inferência).",
+  "bands": {
+   "forte": 60,
+   "neutra": 45
+  },
+  "bands_note": "forte ≥ 60, neutra 45–59, fraca < 45: só ordena candidatos do mesmo pedido; não compare entre redes nem leia como chance de sucesso."
+ },
+ "general_rules": [
+  {
+   "text": "Escreva de 5 a 10 variantes e deixe validadores independentes (ou um teste real) escolherem: em testes A/B de manchetes, nem modelos com todos os traços do texto acertam a vencedora em mais de 54–61% dos pares (acaso = 50%).",
+   "kb": [
+    "title.ab.weakly-predictable"
+   ]
+  },
+  {
+   "text": "Diga o que foi feito ou medido, sem clickbait: em experimentos, clickbait não rendeu mais cliques que a manchete simples e custou credibilidade, mais ainda para quem divulga algo verdadeiro.",
+   "kb": [
+    "title.clickbait.no-click-gain",
+    "title.clickbait.credibility-penalty"
+   ]
+  },
+  {
+   "text": "Prefira palavras comuns; 'título curto dá mais clique' não tem base: siga o limite de exibição da rede.",
+   "kb": [
+    "title.ab.plain-words-length-no-rule"
+   ]
+  },
+  {
+   "text": "Em manchete, 'eu' venceu mais testes que 'nós' e 'você' não teve efeito confiável; em conta de empresa, prefira a voz de uma pessoa ou o nome do produto (inferência).",
+   "kb": [
+    "title.ab.pronoun-i-beats-we"
+   ]
+  },
+  {
+   "text": "Palavra negativa rende pouquíssimo (≈+0,03 p.p. por palavra): cite o problema só quando ele for verdade.",
+   "kb": [
+    "title.ab.negative-words-tiny"
+   ]
+  },
+  {
+   "text": "Não cite 'lacuna de curiosidade +4,4%', 'pergunta −3,3%' nem 'número +2,1%': vêm de um rascunho superado.",
+   "kb": [
+    "title.refuted.banerjee-urminsky-draft"
+   ]
+  }
+ ],
+ "platforms": {
+  "hn": {
+   "name": "Hacker News (título do Show HN ou do link)",
+   "lint_platform": "hn",
+   "unit_of_work": "título",
+   "limits": [],
+   "rules": [
+    {
+     "text": "Show HN começa com 'Show HN:' e só vale para algo que as pessoas possam experimentar.",
+     "kb": [
+      "hn.show.title-prefix",
+      "hn.show-hn.official-rules-q31c"
+     ]
+    },
+    {
+     "text": "Sem MAIÚSCULAS, exclamação ou elogio ao próprio conteúdo ('o melhor', 'incrível').",
+     "kb": [
+      "hn.title.no-hype"
+     ]
+    },
+    {
+     "text": "Ao enviar um link, use o título original, sem editorializar; tire o nome do site e marque [video] ou [pdf].",
+     "kb": [
+      "hn.title.site-and-media",
+      "hn.title.gratuitous-number"
+     ]
+    },
+    {
+     "text": "Corte número gratuito ou número + adjetivo ('10 Ways To Do X' → 'Ways To Do X'); número com significado fica.",
+     "kb": [
+      "hn.title.gratuitous-number"
+     ]
+    },
+    {
+     "text": "Texto gerado ou editado por IA é proibido em posts e comentários; as dicas do Show HN pedem texto à mão e linguagem factual, sem marketing.",
+     "kb": [
+      "hn.ai.generated-text",
+      "hn.show.dang-tips-handwritten"
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "id": "hn.nome-categoria",
+     "name": "Nome – categoria conhecida + diferencial técnico",
+     "template": "Show HN: <Nome> – <categoria que o leitor já conhece> <diferencial técnico>",
+     "example": "Show HN: pgcrate – Postgres migrations as plain SQL files",
+     "kb": [
+      "hn.show.title-pattern-observed",
+      "hn.title.no-hype"
+     ]
+    },
+    {
+     "id": "hn.alternativa",
+     "name": "Alternativa a um produto conhecido",
+     "template": "Show HN: <Nome> – alternativa <open-source/auto-hospedada> a <produto conhecido>",
+     "example": "Show HN: Plausible – Self-Hosted Google Analytics alternative (título real)",
+     "kb": [
+      "hn.show.plausible.real-title",
+      "hn.show.supabase.repositioning-firebase-anchor"
+     ]
+    },
+    {
+     "id": "hn.link-original",
+     "name": "Link: título original, sem editorializar",
+     "template": "<título original do artigo> [video|pdf, se for o caso]",
+     "example": "How we cut p99 latency from 200 ms to 84 ms with a partial index",
+     "kb": [
+      "hn.title.site-and-media"
+     ]
+    }
+   ]
+  },
+  "reddit": {
+   "name": "Reddit (título do post)",
+   "lint_platform": "reddit",
+   "unit_of_work": "título",
+   "limits": [],
+   "rules": [
+    {
+     "text": "Título até 300 caracteres; os moderadores de cada subreddit podem exigir formato, palavras e flair.",
+     "kb": [
+      "rd.limit.titulo-300",
+      "rd.mod.requisitos-configuraveis"
+     ]
+    },
+    {
+     "text": "Autopromoção segue a regra do subreddit; declare que é o autor no corpo.",
+     "kb": [
+      "rd.mod.requisitos-configuraveis"
+     ]
+    },
+    {
+     "text": "Use o vocabulário do subreddit e não copie títulos anteriores do mesmo conteúdo; o título pesa menos que o conteúdo, a comunidade e o horário.",
+     "kb": [
+      "rd.title.community-vocabulary"
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "id": "reddit.o-que-e",
+     "name": "O que é e para quem, sem adjetivo",
+     "template": "<O que você fez> para <quem> – <detalhe técnico ou limitação>",
+     "example": "Fiz uma ferramenta de migrações de Postgres em SQL puro, escrita em Rust (sou o autor)",
+     "kb": [
+      "rd.mod.requisitos-configuraveis"
+     ]
+    }
+   ]
+  },
+  "linkedin": {
+   "name": "LinkedIn (gancho: a 1ª linha do post)",
+   "lint_platform": "linkedin",
+   "unit_of_work": "gancho",
+   "limits": [
+    {
+     "what": "gancho antes do 'ver mais' no celular",
+     "max": 140,
+     "unit": "utf16",
+     "severity": "warn",
+     "kb": [
+      "li.fold.safe-zone-140",
+      "li.fold.vendor-210-140"
+     ]
+    }
+   ],
+   "rules": [
+    {
+     "text": "O gancho precisa caber inteiro antes do 'ver mais' (~140 caracteres no celular, medição de fornecedor).",
+     "kb": [
+      "li.fold.safe-zone-140",
+      "li.fold.vendor-210-140"
+     ]
+    },
+    {
+     "text": "Sem 'Comente PALAVRA' e sem isca de engajamento.",
+     "kb": [
+      "li.cta.comment-keyword-minus24"
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "id": "li.eu-resultado-medido",
+     "name": "1ª pessoa + resultado medido + como",
+     "template": "<Eu/Nós> <verbo no passado> <métrica> de <antes> para <depois> <como, ou sem o quê>.",
+     "example": "Cortei o p99 da nossa API de 200 ms para 84 ms sem cache.",
+     "kb": [
+      "hook.flypost-first-person-19pct",
+      "hook.flypost-number-first-line-8pct"
+     ]
+    },
+    {
+     "id": "li.eu-erro",
+     "name": "1ª pessoa + erro com custo concreto",
+     "template": "<Eu> perdi <tempo/dinheiro medido> <culpando X>; o problema era <Y>.",
+     "example": "Perdi duas semanas culpando o ORM; o problema era uma conexão nova por requisição.",
+     "kb": [
+      "hook.flypost-first-person-19pct",
+      "hook.lead-number-tension-verdict"
+     ]
+    },
+    {
+     "id": "li.veredito",
+     "name": "Veredito técnico direto",
+     "template": "<Veredito sobre um trade-off>, e o número que o sustenta.",
+     "example": "Trocamos o Redis por um índice parcial no Postgres: 1 serviço a menos e o mesmo p99.",
+     "kb": [
+      "hook.lead-number-tension-verdict"
+     ]
+    }
+   ]
+  },
+  "x": {
+   "name": "X (1ª linha do post ou da thread)",
+   "lint_platform": "x",
+   "unit_of_work": "gancho",
+   "limits": [
+    {
+     "what": "post",
+     "max": 280,
+     "unit": "x_weighted",
+     "severity": "error",
+     "kb": [
+      "x.limit.free-280"
+     ]
+    }
+   ],
+   "rules": [
+    {
+     "text": "280 por peso (URL = 23, emoji/CJK = 2) em conta gratuita.",
+     "kb": [
+      "x.limit.free-280",
+      "x.limit.weighted-count"
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "id": "x.numero",
+     "name": "Número na linha de abertura",
+     "template": "<número medido> <o que ele significa para quem lê>",
+     "example": "84 ms de p99 depois de apagar o cache que eu achava essencial.",
+     "kb": [
+      "hook.postel.nov2026-aberturas",
+      "hook.postel.numero-definicao"
+     ]
+    },
+    {
+     "id": "x.lista",
+     "name": "Lista curta com o que foi medido",
+     "template": "<N> coisas que <medimos/aprendemos> <contexto>:",
+     "example": "3 mudanças que tiraram 7 minutos do nosso build:",
+     "kb": [
+      "hook.postel.nov2026-aberturas"
+     ]
+    }
+   ]
+  },
+  "threads": {
+   "name": "Threads (1ª linha do post)",
+   "lint_platform": "threads",
+   "unit_of_work": "gancho",
+   "limits": [
+    {
+     "what": "post",
+     "max": 500,
+     "unit": "threads",
+     "severity": "error",
+     "kb": [
+      "th.limit.500"
+     ]
+    }
+   ],
+   "rules": [
+    {
+     "text": "Isca de engajamento e troca de engajamento são spam nas regras da Meta.",
+     "kb": [
+      "th.policy.meta-spam"
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "id": "th.fato-primeiro",
+     "name": "Fato ou número primeiro",
+     "template": "<fato ou número medido> + <o que mudou>",
+     "example": "Nosso build caiu de 9 para 2 minutos trocando só o cache do CI.",
+     "kb": [
+      "hook.lead-number-tension-verdict"
+     ]
+    }
+   ]
+  },
+  "bluesky": {
+   "name": "Bluesky (1ª linha do post)",
+   "lint_platform": "bluesky",
+   "unit_of_work": "gancho",
+   "limits": [
+    {
+     "what": "post",
+     "max": 300,
+     "unit": "graphemes",
+     "severity": "error",
+     "kb": [
+      "bsky.limit.text-300"
+     ]
+    }
+   ],
+   "rules": [
+    {
+     "text": "Conteúdo comercial não declarado é proibido nas diretrizes.",
+     "kb": [
+      "bsky.policy.spam-commercial"
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "id": "bsky.fato-primeiro",
+     "name": "Fato ou número primeiro",
+     "template": "<fato ou número medido> + <o que mudou>",
+     "example": "Migrei 40 serviços para OpenTelemetry; o trace mais lento era um DNS.",
+     "kb": [
+      "hook.lead-number-tension-verdict"
+     ]
+    }
+   ]
+  },
+  "tabnews": {
+   "name": "TabNews (título da publicação)",
+   "lint_platform": "generic",
+   "unit_of_work": "título",
+   "limits": [],
+   "rules": [
+    {
+     "text": "Projeto próprio só com valor para o leitor; pitch exige 'Pitch' no título.",
+     "kb": [
+      "ch.tabnews.own-project-and-pitch"
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "id": "tabnews.pitch",
+     "name": "Pitch declarado",
+     "template": "Pitch: <Nome> – <o que faz> <para quem>",
+     "example": "Pitch: pgcrate – migrações de Postgres em SQL puro, escritas em Rust",
+     "kb": [
+      "ch.tabnews.own-project-and-pitch"
+     ]
+    },
+    {
+     "id": "tabnews.conteudo",
+     "name": "Conteúdo técnico (sem pitch)",
+     "template": "Como <resolvemos X> com <Y> (<número medido>)",
+     "example": "Como tiramos 7 minutos do build trocando o cache do CI",
+     "kb": [
+      "ch.tabnews.own-project-and-pitch"
+     ]
+    }
+   ]
+  },
+  "product-hunt": {
+   "name": "Product Hunt (tagline)",
+   "lint_platform": "generic",
+   "unit_of_work": "tagline",
+   "limits": [
+    {
+     "what": "tagline",
+     "max": 60,
+     "unit": "chars",
+     "severity": "error",
+     "kb": [
+      "ch.product-hunt.text-limits"
+     ]
+    }
+   ],
+   "rules": [
+    {
+     "text": "Nome até 40, tagline até 60 e descrição até 500 caracteres.",
+     "kb": [
+      "ch.product-hunt.text-limits"
+     ]
+    },
+    {
+     "text": "Comentários gerados por IA são proibidos.",
+     "kb": [
+      "ch.product-hunt.llm-comments-ban"
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "id": "ph.o-que-faz",
+     "name": "O que faz + para quem",
+     "template": "<o que faz> para <quem>",
+     "example": "Migrações de Postgres em SQL puro para times pequenos",
+     "kb": [
+      "ch.product-hunt.text-limits"
+     ]
+    }
+   ]
+  },
+  "blog": {
+   "name": "Artigo (dev.to, Hashnode, blog próprio, newsletter)",
+   "lint_platform": "generic",
+   "unit_of_work": "título",
+   "limits": [],
+   "rules": [
+    {
+     "text": "Hashnode: posts originais ou com atribuição; sem clickbait.",
+     "kb": [
+      "ch.hashnode.original-work"
+     ]
+    },
+    {
+     "text": "dev.to: artigo assistido por IA exige aviso e não pode promover o seu negócio.",
+     "kb": [
+      "ch.dev-to.ai-guidelines"
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "id": "blog.como-resultado",
+     "name": "Como + resultado medido",
+     "template": "Como <fizemos X> <com Y> (<número medido>)",
+     "example": "Como tiramos 7 minutos do build trocando o cache do CI",
+     "kb": [
+      "hook.lead-number-tension-verdict"
+     ]
+    }
+   ]
+  },
+  "generic": {
+   "name": "Outro canal (título, nome ou descrição curta)",
+   "lint_platform": "generic",
+   "unit_of_work": "título",
+   "limits": [],
+   "rules": [
+    {
+     "text": "Publicidade enganosa, inclusive por omissão, é proibida; diga o que o produto faz, sem promessa.",
+     "kb": [
+      "cmp.cdc.art37-enganosa-abusiva"
+     ]
+    },
+    {
+     "text": "Confira o limite e as regras de nome do canal: marketplaces limitam nome e palavras-chave (JetBrains: nome até 30; VS Code: até 30 palavras-chave; Chrome: sem keyword spam).",
+     "kb": [
+      "ch.jetbrains-marketplace.naming-rules",
+      "ch.vscode-marketplace.keywords-limit",
+      "ch.chrome-web-store.keyword-spam"
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "id": "gen.o-que-faz",
+     "name": "O que faz + para quem + diferencial medido",
+     "template": "<o que faz> para <quem> (<diferencial ou número medido>)",
+     "example": "Migrações de Postgres em SQL puro, para quem não quer ORM",
+     "kb": [
+      "cmp.cdc.art37-enganosa-abusiva"
+     ]
+    }
+   ]
+  },
+  "youtube": {
+   "name": "YouTube (título do vídeo de demo ou tutorial)",
+   "lint_platform": "generic",
+   "unit_of_work": "título",
+   "limits": [],
+   "rules": [
+    {
+     "text": "Título ou miniatura que enganam sobre o conteúdo são spam.",
+     "kb": [
+      "ch.youtube.spam-metadata"
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "id": "yt.o-que-mostra",
+     "name": "O que o vídeo mostra de fato",
+     "template": "<Nome>: <tarefa> em <tempo medido> (demo)",
+     "example": "pgcrate: migrar um schema de 40 tabelas em 3 minutos (demo)",
+     "kb": [
+      "ch.youtube.spam-metadata"
+     ]
+    }
+   ]
+  }
+ },
+ "signals": [
+  {
+   "id": "hook.first-person",
+   "label": "1ª pessoa na abertura (eu, nós, verbo na 1ª pessoa)",
+   "effect": "+medio",
+   "confidence": "moderada",
+   "platforms": [
+    "linkedin"
+   ],
+   "detect": {
+    "lexicon": "first_person",
+    "on": "lower",
+    "skip_acronyms": true
+   },
+   "kb": [
+    "hook.flypost-first-person-19pct"
+   ],
+   "why": "+19% de reações vs os outros posts do mesmo criador (Flypost, 1.734 criadores; observacional). Em PT a skill conta também o verbo na 1ª pessoa (inferência)."
+  },
+  {
+   "id": "hook.number",
+   "label": "número na abertura",
+   "effect": "+fraco",
+   "confidence": "moderada",
+   "platforms": [
+    "linkedin"
+   ],
+   "detect": {
+    "numbers": true
+   },
+   "kb": [
+    "hook.flypost-number-first-line-8pct"
+   ],
+   "why": "≈+8% de reações (Flypost, 1.772 criadores; observacional). Só use número que está na ficha de fatos."
+  },
+  {
+   "id": "hook.number-x",
+   "label": "número na abertura",
+   "effect": "+fraco",
+   "confidence": "baixa",
+   "platforms": [
+    "x",
+    "threads",
+    "bluesky"
+   ],
+   "detect": {
+    "numbers": true
+   },
+   "kb": [
+    "hook.postel.nov2026-aberturas",
+    "hook.postel.numero-definicao",
+    "exp.blueprints.survivorship-denrell-q10"
+   ],
+   "why": "33% dos 61 posts virais de fundadores no X abriram com número (Postel, nov/2026): é descrição de sobreviventes, sem linha de base."
+  },
+  {
+   "id": "hook.question",
+   "label": "abre com pergunta",
+   "effect": "-medio",
+   "confidence": "moderada",
+   "platforms": [
+    "linkedin"
+   ],
+   "detect": {
+    "question_opening": true
+   },
+   "kb": [
+    "hook.flypost-opening-question-and-you"
+   ],
+   "why": "−17% de reações (Flypost, 685 criadores; observacional), a pior das táticas medidas com mais de 400 criadores."
+  },
+  {
+   "id": "hook.question-x",
+   "label": "abre com pergunta",
+   "effect": "-fraco",
+   "confidence": "baixa",
+   "platforms": [
+    "x",
+    "threads",
+    "bluesky"
+   ],
+   "detect": {
+    "question_opening": true
+   },
+   "kb": [
+    "hook.postel.pergunta-3pct"
+   ],
+   "why": "Só 3% dos 61 virais de fundadores no X abriram com pergunta (Postel, nov/2026; descritivo)."
+  },
+  {
+   "id": "hook.you",
+   "label": "abre falando com o leitor ('você precisa…')",
+   "effect": "-medio",
+   "confidence": "moderada",
+   "platforms": [
+    "linkedin"
+   ],
+   "detect": {
+    "lexicon": "second_person_prescriptive",
+    "on": "folded"
+   },
+   "kb": [
+    "hook.flypost-opening-question-and-you"
+   ],
+   "why": "Aberturas centradas em 'você/seu' deram −10% de reações (Flypost, 1.382 criadores; observacional)."
+  },
+  {
+   "id": "hook.unpopular-opinion",
+   "label": "'opinião impopular…'",
+   "effect": "0",
+   "confidence": "moderada",
+   "platforms": [
+    "linkedin"
+   ],
+   "detect": {
+    "regex": "^\\s*(opiniao (impopular|polemica)|unpopular opinion|hot take|controversial opinion)",
+    "on": "folded"
+   },
+   "kb": [
+    "hook.flypost-unpopular-opinion-no-effect"
+   ],
+   "why": "−2%, que a Flypost trata como 'sem diferença' (398 criadores): soa a fórmula sem ganho medido."
+  },
+  {
+   "id": "hn.category-anchor",
+   "label": "nome + categoria que o leitor já conhece",
+   "effect": "+fraco",
+   "confidence": "baixa",
+   "platforms": [
+    "hn"
+   ],
+   "detect": {
+    "regex": "^(show|ask|tell) hn:\\s*\\S.*?\\s[–—-]\\s\\S",
+    "on": "folded"
+   },
+   "kb": [
+    "hn.show.title-pattern-observed"
+   ],
+   "why": "Padrão observado em títulos reais do HN ('Nome – o que é', ancorado numa categoria conhecida); sem medição de efeito."
+  },
+  {
+   "id": "anchor.alternative",
+   "label": "âncora 'alternativa a <produto conhecido>'",
+   "effect": "+fraco",
+   "confidence": "baixa",
+   "platforms": [
+    "hn",
+    "reddit",
+    "product-hunt",
+    "blog"
+   ],
+   "detect": {
+    "regex": "\\b(alternativa|alternative)\\b",
+    "on": "folded"
+   },
+   "kb": [
+    "hn.show.plausible.real-title",
+    "hn.show.supabase.repositioning-firebase-anchor"
+   ],
+   "why": "Plausible e Supabase se apresentaram como alternativa a um produto conhecido; relato de caso, sem medição."
+  },
+  {
+   "id": "title.first-person-singular",
+   "label": "manchete na 1ª pessoa do singular (eu, meu, fiz, cortei)",
+   "effect": "+fraco",
+   "confidence": "baixa",
+   "platforms": [
+    "blog",
+    "reddit",
+    "youtube",
+    "tabnews",
+    "product-hunt"
+   ],
+   "detect": {
+    "regex": {
+     "pt": "(?-i:\\b[Ee]u\\b)|\\b(?:meu|minha|meus|minhas|comigo|fiz|fui|tive|perdi|descobri|aprendi|decidi|percebi|construí|abri|medi|reduzi|escrevi|desenvolvi|tentei|usei|[a-zà-ú]{3,}ei)\\b",
+     "en": "(?-i:\\bI\\b)|\\b(?:my|me|mine|i'm|i've|i'd|i'll)\\b"
+    },
+    "skip_acronyms": true
+   },
+   "kb": [
+    "title.ab.pronoun-i-beats-we"
+   ],
+   "why": "Em 24.333 pares randomizados de manchetes (Upworthy), 'eu' aumentou a chance de vencer (β=+0,24); efeito pequeno, medido em notícia em inglês, não nestas redes."
+  },
+  {
+   "id": "title.first-person-plural",
+   "label": "manchete na 1ª pessoa do plural (nós, nosso, lançamos)",
+   "effect": "-fraco",
+   "confidence": "baixa",
+   "platforms": [
+    "blog",
+    "reddit",
+    "youtube",
+    "tabnews",
+    "product-hunt"
+   ],
+   "detect": {
+    "regex": {
+     "pt": "\\b(?:nós|nosso|nossa|nossos|nossas|fizemos|fomos|tivemos|somos|temos|reduzimos|construímos|descobrimos|decidimos|abrimos|escrevemos|perdemos|aprendemos|resolvemos|crescemos|vendemos|atingimos|subimos|medimos|[a-zà-ú]{3,}amos)\\b",
+     "en": "\\b(?:we|our|ours|we're|we've|we'd|we'll)\\b"
+    },
+    "skip_acronyms": true
+   },
+   "kb": [
+    "title.ab.pronoun-i-beats-we"
+   ],
+   "why": "Nos mesmos testes, 'nós' reduziu a chance de vencer (β=−0,15); em conta de empresa, prefira a voz de uma pessoa ou o nome do produto."
+  },
+  {
+   "id": "title.question",
+   "label": "manchete em forma de pergunta",
+   "effect": "-forte",
+   "confidence": "muito-baixa",
+   "platforms": [
+    "blog",
+    "reddit",
+    "youtube",
+    "tabnews",
+    "product-hunt"
+   ],
+   "detect": {
+    "question_opening": true
+   },
+   "kb": [
+    "title.clickbait.devices-ranking"
+   ],
+   "why": "A manchete simples teve 1,97× a chance de 'ler mais' da pergunta (Molina, estudo 1, intenção declarada); não se repetiu no estudo 2, por isso a confiança é muito baixa."
+  },
+  {
+   "id": "title.modal",
+   "label": "manchete com 'deveria / precisa / tem que'",
+   "effect": "-forte",
+   "confidence": "muito-baixa",
+   "platforms": [
+    "blog",
+    "reddit",
+    "youtube",
+    "tabnews",
+    "product-hunt"
+   ],
+   "detect": {
+    "regex": {
+     "pt": "\\b(?:deveria|deveriam|devia|deviam|deve|devem|precisa|precisam|tem que|têm que|tem de|têm de)\\s+(?:(?:se|me|te|nos|lhe|lhes|o|a|os|as)\\s+)?(?:ir|[a-zà-ú]+(?:ar|er|ir|or|ôr))\\b",
+     "en": "\\b(?:should|must(?![- ](?:have|read|see|know|watch|try))|need to|needs to|have to|has to|ought to)\\b"
+    }
+   },
+   "kb": [
+    "title.clickbait.devices-ranking"
+   ],
+   "why": "A manchete simples teve 2,22× a chance de 'ler mais' da com 'deveria' (Molina, estudo 1, intenção declarada); não se repetiu no estudo 2, por isso a confiança é muito baixa."
+  }
+ ],
+ "bait": [
+  {
+   "id": "bait.curiosity-gap",
+   "severity": "error",
+   "label": "lacuna de curiosidade sem entrega",
+   "platforms": [
+    "all"
+   ],
+   "on": "folded",
+   "patterns": {
+    "pt": [
+     "\\b(voce|vc) nao vai acreditar\\b",
+     "\\bninguem (te |nunca )?(conta|contou)\\b",
+     "\\bo que (aconteceu|acontece) (depois|em seguida|a seguir)\\b",
+     "\\b(isso|isto) (vai )?mud(a|ou|ar) tudo\\b",
+     "\\bo segredo (que|para|pra|de|do|da)\\b",
+     "\\bvoce precisa ver\\b",
+     "\\b(chocante|surpreendente)\\b"
+    ],
+    "en": [
+     "\\byou won'?t believe\\b",
+     "\\bwhat happened next\\b",
+     "\\bnobody (tells|told|is telling) you\\b",
+     "\\bthis (will )?changes? everything\\b",
+     "\\bthe secret (to|of|behind)\\b",
+     "\\bwill (blow your mind|shock you|surprise you)\\b",
+     "\\byou need to see\\b",
+     "\\bshocking\\b"
+    ]
+   },
+   "message": "Lacuna de curiosidade: o título esconde o fato em vez de dizê-lo.",
+   "fix": "Diga o fato e o número da ficha no próprio título ('Cortei o p99 de 200 para 84 ms sem cache').",
+   "kb": [
+    "ch.hashnode.original-work",
+    "ch.youtube.spam-metadata",
+    "hn.title.no-hype",
+    "title.clickbait.no-click-gain",
+    "title.clickbait.credibility-penalty"
+   ]
+  },
+  {
+   "id": "bait.engagement",
+   "severity": "error",
+   "label": "isca de engajamento",
+   "platforms": [
+    "all"
+   ],
+   "on": "folded",
+   "patterns": {
+    "pt": [
+     "\\bmarque (um amigo|uma amiga|alguem|quem)\\b",
+     "\\b(curta|compartilhe|comente) se\\b",
+     "\\bcoment[ae] [\"“'«]?[a-z]{3,}[\"”'»]? (que|e|para|pra|abaixo)\\b"
+    ],
+    "en": [
+     "\\btag (a friend|someone|somebody)\\b",
+     "\\b(like|share|comment|repost|retweet) if (you|u)\\b",
+     "\\bcomment [\\\"“']?[a-z]{3,}[\\\"”']? (below|and|to)\\b"
+    ]
+   },
+   "message": "Isca de engajamento no título ou gancho.",
+   "fix": "Entregue o valor no próprio texto; não peça curtida, marcação ou palavra-chave.",
+   "kb": [
+    "li.cta.comment-keyword-minus24",
+    "th.policy.meta-spam"
+   ]
+  },
+  {
+   "id": "bait.promise",
+   "severity": "error",
+   "label": "promessa de resultado ao leitor",
+   "platforms": [
+    "all"
+   ],
+   "on": "folded",
+   "patterns": {
+    "pt": [
+     "\\b(voce|vc) vai (ganhar|faturar|dobrar|triplicar|conseguir|ficar rico|vender)\\b",
+     "\\b(resultados?|vendas|clientes|lucros?|retorno|sucesso|crescimento|faturamento|aprovacao) garantid[oa]s?\\b",
+     "\\bgarantia de (resultados?|sucesso|vendas|clientes|lucro|retorno)\\b",
+     "\\bgarant(o|imos) (que )?(voce|vc|seu|sua|seus|suas)\\b",
+     "\\bcomo (dobrar|triplicar|multiplicar) (suas|seus|sua|seu)\\b",
+     "\\b(dobre|triplique|multiplique) (suas|seus|sua|seu|o|a|as|os)\\b",
+     "\\bfique rico\\b",
+     "\\bda noite para o dia\\b",
+     "\\bsem esforco\\b"
+    ],
+    "en": [
+     "\\byou('ll| will) (earn|make|double|triple|get rich)\\b",
+     "\\bguaranteed (results?|success|growth|sales|revenue|traffic|leads|clients|customers|income|money|profits?|roi|returns?)\\b",
+     "\\b(results?|success|growth|sales|revenue|traffic|leads|clients|customers|income|money|profits?|roi|returns?) guaranteed\\b",
+     "\\b(we )?guarantee(s|d)? (you|your|that you)\\b",
+     "\\b(double|triple) your\\b",
+     "\\bget rich\\b",
+     "\\bovernight success\\b",
+     "\\beffortless(ly)?\\b"
+    ]
+   },
+   "message": "Promessa de resultado ao leitor: a skill não promete resultado e anúncio enganoso é proibido.",
+   "fix": "Troque a promessa pelo que você mediu, com unidade e condições ('no nosso caso, o build caiu de 9 para 2 min').",
+   "kb": [
+    "cmp.cdc.art37-enganosa-abusiva",
+    "paid.linkedin.ads-policy-claims"
+   ]
+  },
+  {
+   "id": "hype.superlative",
+   "severity": "warn",
+   "label": "superlativo ou hype",
+   "platforms": [
+    "all"
+   ],
+   "lexicon": "superlatives",
+   "on": "folded",
+   "patterns": {
+    "pt": [
+     "\\b(revolucionari\\w+|sensacional|epico|absurd[oa]|inacreditavel|imperdivel|definitiv[oa])\\b",
+     "\\bo (unico|melhor)\\b"
+    ],
+    "en": [
+     "\\b(mind[- ]?blowing|epic|unbelievable|must[- ]read|definitive)\\b"
+    ]
+   },
+   "message": "Superlativo ou hype sem fato que o sustente.",
+   "fix": "Troque o adjetivo pelo número medido ou por uma descrição seca do que o projeto faz.",
+   "kb": [
+    "hn.title.no-hype",
+    "cmp.cdc.art37-enganosa-abusiva",
+    "title.clickbait.devices-ranking",
+    "title.clickbait.credibility-penalty"
+   ]
+  },
+  {
+   "id": "hn.gratuitous-number",
+   "severity": "warn",
+   "label": "número gratuito no título (HN)",
+   "platforms": [
+    "hn"
+   ],
+   "on": "folded",
+   "patterns": {
+    "pt": [
+     "^(show hn:\\s*)?\\d+\\s+(maneiras|formas|motivos|razoes|dicas|coisas|licoes|erros|truques|ferramentas|melhores|passos)\\b"
+    ],
+    "en": [
+     "^(show hn:\\s*)?\\d+\\s+(ways|reasons|things|tips|tricks|lessons|mistakes|tools|best|amazing|awesome|simple|easy|steps)\\b"
+    ]
+   },
+   "message": "Número gratuito ou número + adjetivo no início do título: as diretrizes do HN pedem para cortar.",
+   "fix": "Corte o número ('Ways To Do X'), a não ser que ele tenha significado próprio.",
+   "kb": [
+    "hn.title.gratuitous-number"
+   ]
+  },
+  {
+   "id": "format.caps",
+   "severity": "warn",
+   "label": "palavra em MAIÚSCULAS",
+   "platforms": [
+    "all"
+   ],
+   "caps_min_letters": 5,
+   "skip_lint_platforms": [
+    "hn"
+   ],
+   "message": "Palavra em MAIÚSCULAS soa a grito e a anúncio.",
+   "fix": "Use capitalização normal; siglas técnicas (API, HTTP, SQL) estão liberadas.",
+   "kb": [
+    "hn.title.no-hype"
+   ]
+  },
+  {
+   "id": "format.exclamation",
+   "severity": "warn",
+   "label": "exclamação repetida",
+   "platforms": [
+    "all"
+   ],
+   "regex": "!{2,}",
+   "skip_lint_platforms": [
+    "hn"
+   ],
+   "message": "Exclamação repetida soa a anúncio.",
+   "fix": "Remova as exclamações; o fato carrega o título.",
+   "kb": [
+    "hn.title.no-hype",
+    "title.clickbait.credibility-penalty"
+   ]
+  }
+ ]
+}

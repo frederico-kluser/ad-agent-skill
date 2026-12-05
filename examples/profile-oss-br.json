@@ -9,5 +9,6 @@
   "budget_usd_month": 0,
   "assets": { "public_repo": true, "demo_no_signup": true, "benchmarks": true, "screenshots": true, "founder_photo": true },
   "followers": { "linkedin": 800, "x": 150, "bluesky": 40 },
-  "constraints": []
+  "constraints": [],
+  "answers": { "testable_no_signup": true, "rust_ecosystem": true, "postgres_ecosystem": true, "cli_tool": true }
 }

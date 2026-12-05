@@ -16,11 +16,14 @@
     "case_studies": false,
     "founder_photo": true,
     "screenshots": true,
-    "newsletter": false
+    "newsletter": false,
+    "published_package": true,
+    "portfolio": false,
+    "client_reviews": false
   },
   "followers": { "linkedin": 800, "x": 150, "bluesky": 40 },
   "constraints": [],
   "buyer": "",
   "organic_baseline": false,
-  "answers": { "self_hostable": true, "testable_no_signup": true }
+  "answers": { "self_hostable": true, "testable_no_signup": true, "rust_ecosystem": true, "postgres_ecosystem": true, "cli_tool": true }
 }

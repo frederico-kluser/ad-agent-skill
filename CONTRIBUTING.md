@@ -30,6 +30,8 @@ imagens opcional (`scripts/adlib/openrouter.py`); `check_skill.py` recusa import
 | `data/platforms.json` | limites e políticas por rede, cada campo com `evidence` ligado a um item da base |
 | `data/lexicon.json`, `data/lint_config.json` | padrões, vocabulário, pesos e limiares do linter |
 | `data/blueprints.json`, `data/channels.json`, `data/benchmarks.json`, `data/assets.json`, `data/checklist.json` | moldes de post, canais, expectativas, imagens e checklist |
+| `data/titles.json` | regras e fórmulas de título por rede e sinais com efeito e confiança; o peso sai da tabela `scoring`, nunca de número escrito à mão. Sinal novo cita item vivo da base, com confiança não maior que a do item (`tests/test_titles.py`) |
+| `data/agents.json` | papéis, tarefas e portões do time de subagentes (`ad.py agents`); todo comando citado num papel precisa existir (`tests/test_agents.py`) |
 | `data/coverage.json` | cobertura linha a linha do manual de origem que deu partida à pesquisa |
 
 ### Regras para mexer em dados (o coração do projeto)

@@ -109,8 +109,17 @@ class RankingTests(unittest.TestCase):
 
     def test_brazilian_audience_favors_tabnews(self):
         br = by_id(rank(**self.OSS))["tabnews"]["score"]
-        glob = by_id(rank(**{**self.OSS, "geo": "global", "lang": "en"}))["tabnews"]["score"]
-        self.assertGreater(br, glob)
+        glob_pt = by_id(rank(**{**self.OSS, "geo": "global", "lang": "pt-BR"}))["tabnews"]["score"]
+        self.assertGreater(br, glob_pt)
+
+    def test_brazil_only_portuguese_channels_leave_global_english_profiles(self):
+        fora = rank(**{**self.OSS, "geo": "global", "lang": "en"})
+        motivo = {e["id"]: e["reason"] for e in fora["excluded"]}
+        for cid in ("tabnews", "reddit-brdev", "rocketseat-discord"):
+            self.assertIn("canal brasileiro, em português", motivo[cid])
+            self.assertNotIn(cid, by_id(fora))
+        self.assertIn("hn-show", by_id(fora))
+        self.assertIn("tabnews", by_id(rank(**{**self.OSS, "geo": "global", "lang": "pt-BR"})))  # texto em pt: continua
 
     def test_small_audience_penalizes_social_channels(self):
         small = by_id(rank(**{**self.OSS, "followers": ["x=50"]}))["x-posts"]["score"]
@@ -487,7 +496,8 @@ class ChannelsV2Tests(unittest.TestCase):
         for cid in NEW_CHANNELS:
             ai = canais[cid]["ai_text"]
             self.assertIn(ai["status"], ("proibida", "tolerada", "nao-verificada"), cid)
-            self.assertEqual(ai["checked"], "2026-12-03", cid)
+            self.assertRegex(ai["checked"], r"^\d{4}-\d{2}-\d{2}$", cid)
+            self.assertGreaterEqual(ai["checked"], "2026-12-03", cid)  # reverificações posteriores avançam a data
             if ai["status"] != "nao-verificada":
                 self.assertIn(ai["kb"], ids, cid)
 
@@ -517,6 +527,79 @@ class ChannelsV2Tests(unittest.TestCase):
         orcamento = expect.budget_plan("google-ads", 500)
         self.assertTrue(orcamento["available"])
         self.assertTrue(orcamento["clicks"] and orcamento["leads"])
+
+
+class AiPolicyTextTests(unittest.TestCase):
+    """A orientação de IA do `where` segue o SKILL.md (passo 5): proibida = roteiro; não verificada = rascunho marcado."""
+
+    def test_where_text_matches_the_ai_policy_semantics(self):
+        r = rank(type="oss-library", goal=["adoption"], geo="global", lang="en", hours=4, budget=0, has="public_repo,demo_no_signup")
+        r["top"] = 40  # recommend() não lê --top; quem põe o 'top' no resultado é o run_cli
+        out = planner.render(r)
+        self.assertIn("IA no texto: proibida", out)
+        self.assertIn("IA no texto: não verificada", out)
+        self.assertIn("roteiro e revisão, não o texto pronto", out)
+        self.assertIn("rascunho marcado como rascunho", out)
+        blocks = out.split("\n\n")
+        for b in blocks:
+            if "IA no texto: não verificada" in b:
+                self.assertNotIn("roteiro e revisão", b)
+
+
+class PaidSponsorshipTests(unittest.TestCase):
+    def test_sponsorships_are_paid_and_leave_zero_budget_plans(self):
+        ch = kb.load("channels")["channels"]
+        for cid in ("newsletter-sponsorship", "devpost-hackathons"):
+            with self.subTest(canal=cid):
+                self.assertTrue(ch[cid]["paid"])
+                self.assertEqual(ch[cid]["kind"], "paid")
+        r = rank(type="devtool-saas", goal=["adoption"], geo="global", lang="en", hours=4, budget=0,
+                 has="public_repo,demo_no_signup,published_package")
+        ranked = {x["id"] for x in r["ranked"]}
+        self.assertNotIn("newsletter-sponsorship", ranked)
+        self.assertNotIn("devpost-hackathons", ranked)
+        self.assertIn("dev-newsletters-submit", ranked, "envio gratuito de pauta continua no plano")
+
+
+class GateTests(unittest.TestCase):
+    """Canal de nicho (extensão de editor, Rust, MCP…) só entra no ranking quando o perfil responde à pergunta-portão."""
+
+    BASE = dict(type="devtool-saas", goal=["adoption"], geo="global", lang="en", hours=4, budget=0, has="public_repo,demo_no_signup")
+
+    def test_unanswered_gate_keeps_the_channel_out_with_the_question(self):
+        r = rank(**self.BASE)
+        gated = {e["id"]: e for e in r["excluded"] if e.get("gate")}
+        self.assertIn("vscode-marketplace", gated)
+        self.assertNotIn("vscode-marketplace", by_id(r))
+        self.assertEqual(gated["vscode-marketplace"]["gate"]["key"], "editor_extension")
+        self.assertIn("--answer editor_extension=sim", gated["vscode-marketplace"]["reason"])
+        self.assertTrue(0 <= gated["vscode-marketplace"]["score_if_yes"] <= 100)
+
+    def test_answer_yes_ranks_the_channel_and_answer_no_avoids_it(self):
+        sim = rank(**{**self.BASE, "answer": ["editor_extension=sim"]})
+        self.assertIn("vscode-marketplace", by_id(sim))
+        self.assertNotEqual(by_id(sim)["vscode-marketplace"]["tier"], "evitar")
+        nao = rank(**{**self.BASE, "answer": ["editor_extension=nao"]})
+        self.assertEqual(by_id(nao)["vscode-marketplace"]["tier"], "evitar")
+
+    def test_text_shows_at_most_five_niche_questions_and_points_to_the_json(self):
+        r = rank(**self.BASE)
+        text = planner.render(r)
+        bloco = text.split("DEPENDEM DE UMA RESPOSTA", 1)[1].split("\n\n", 1)[0]
+        perguntas = [linha for linha in bloco.splitlines() if linha.startswith("  ? ")]
+        self.assertLessEqual(len(perguntas), planner.GATED_SHOWN)
+        chaves = {e["gate"]["key"] for e in r["excluded"] if e.get("gate")}
+        if len(chaves) > planner.GATED_SHOWN:
+            self.assertIn("excluded[].gate", bloco)
+
+    def test_same_gate_key_always_asks_the_same_question(self):
+        perguntas: dict[str, set[str]] = {}
+        for cid, c in kb.load("channels")["channels"].items():
+            for ask in c.get("ask", []):
+                perguntas.setdefault(ask["key"], set()).add(ask["question"])
+                if ask.get("gate"):
+                    self.assertFalse(ask.get("avoid_if", False), cid)  # portão pede 'sim' para entrar
+        self.assertEqual({k: v for k, v in perguntas.items() if len(v) > 1}, {})
 
 
 class WhereCliTests(unittest.TestCase):

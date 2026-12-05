@@ -1,0 +1,322 @@
+{
+  "version": 1,
+  "verified_on": "2026-12-05",
+  "note": "Protocolo de orquestração da skill: todo pedido vira um time de subagentes. Trabalhadores independentes rodam em paralelo; validadores que NÃO escreveram o artefato conferem o resultado com ferramentas determinísticas e fontes. A composição dos times é prática da skill; a evidência que motiva a separação entre quem escreve e quem valida está em `principles`.",
+  "principles": [
+    {
+      "id": "quem-escreve-nao-valida",
+      "text": "Quem escreveu não valida o próprio texto: o validador é outro subagente, sem o raciocínio do redator. Juízes de LLM tendem a preferir o próprio texto (viés de autopreferência).",
+      "kb": ["orq.self-preference.panickssery2024", "orq.judge-bias.zheng2023"]
+    },
+    {
+      "id": "evidencia-externa",
+      "text": "Validação usa evidência externa (linter, image-check, ficha de fatos, itens da base), não só releitura: autocorreção sem retorno externo não melhora e pode piorar o resultado.",
+      "kb": ["orq.self-correction.huang2024"]
+    },
+    {
+      "id": "checagem-independente",
+      "text": "Cada afirmação é checada sem ver o rascunho inteiro de quem escreveu (perguntas de verificação respondidas em separado reduzem alucinação).",
+      "kb": ["orq.cove.dhuliawala2024"]
+    },
+    {
+      "id": "custo",
+      "text": "Times de subagentes gastam muito mais tokens que uma conversa; o ganho relatado vem de tarefas paralelizáveis. Mantenha os briefs curtos e não repita trabalho entre subagentes.",
+      "kb": ["orq.multiagent.anthropic2025", "orq.debate.du2024"]
+    }
+  ],
+  "dispatch": "Despache cada brief para um subagente NOVO com a ferramenta de subagentes do seu harness (no Claude Code, a ferramenta Agent/Task; várias chamadas na mesma mensagem rodam em paralelo). Passe o prompt inteiro do brief e os anexos pedidos: o subagente não vê esta conversa. Briefs do mesmo estágio saem juntos; um estágio só começa quando o anterior entregou.",
+  "fallback": "Sem ferramenta de subagentes: execute os briefs um a um, em passes separados; salve cada entrega num arquivo; cada validador lê só o arquivo, a ficha de fatos e o próprio brief, nunca o raciocínio do redator. Declare 'validação sem isolamento' no relatório final.",
+  "loop": {
+    "max_rounds": 3,
+    "rule": "Corrija só o que um validador apontou; rode de novo apenas os validadores do artefato alterado. Depois de 3 rodadas sem aprovação, entregue com as pendências listadas, sem esconder nenhuma."
+  },
+  "conflict_order": [
+    "regra oficial do canal (v-regras)",
+    "ferramenta determinística (v-lint)",
+    "ficha de fatos (v-fatos)",
+    "leitor cético (v-cetico)"
+  ],
+  "gates": {
+    "v-lint": "nenhum achado de nível erro em `lint`, `titles score` ou `image-check`; cada aviso mantido tem justificativa escrita",
+    "v-fatos": "zero afirmação sem origem, zero contradição com a ficha de fatos e zero promessa de resultado",
+    "v-cetico": "nenhum bloqueio: isca de clique, título que promete o que o texto não entrega, jargão vazio ou tom de anúncio onde a comunidade não aceita",
+    "v-regras": "nenhuma violação das regras oficiais do canal (autopromoção, divulgação de afiliação, política de texto de IA, links, idade da conta)"
+  },
+  "delivery": [
+    "plano de canais e ordem (quando o pedido envolve onde publicar)",
+    "texto final por rede, com contagem e veredito do `lint`",
+    "títulos e ganchos: os 3 melhores por rede, com a pontuação de `titles score` e o motivo",
+    "1º comentário ou resposta preparados (no HN e onde a IA é proibida: roteiro, nunca o texto pronto)",
+    "ativo visual validado ou passos de captura, com alt text",
+    "expectativa honesta (faixas, base, como medir) e o que não prometer",
+    "avisos de compliance aplicáveis",
+    "relatório de validação: validador | resultado | rodadas | pendências",
+    "o que ficou não verificado"
+  ],
+  "platform_channels": {
+    "linkedin": "linkedin-posts",
+    "x": "x-posts",
+    "hn": "hn-show",
+    "reddit": "reddit-tech-subs",
+    "bluesky": "bluesky",
+    "threads": "threads"
+  },
+  "personas": {
+    "hn": "engenheiro sênior no Hacker News, alérgico a marketing: quer saber o que é, como funciona por dentro, o que não faz e se dá para testar agora, sem cadastro",
+    "reddit": "membro antigo do subreddit que conhece as regras de autopromoção e denuncia anúncio disfarçado",
+    "linkedin": "comprador técnico (CTO, gestor de engenharia) ou recrutador rolando o feed no celular, que decide em duas linhas se abre o 'ver mais'",
+    "x": "dev que segue o nicho e lê só o primeiro post da thread antes de decidir se continua",
+    "bluesky": "dev que chegou pelo feed do nicho e lê o alt text das imagens",
+    "threads": "dev que rola o feed rápido e ignora posts que parecem anúncio",
+    "generic": "leitor técnico cético que quer prova verificável e larga o texto no primeiro adjetivo vazio",
+    "tabnews": "dev brasileiro do TabNews que vota contra pitch sem valor técnico",
+    "reddit-brdev": "dev brasileiro do r/brdev que denuncia divulgação de produto",
+    "product-hunt": "caçador do Product Hunt que julga pelo nome, pela tagline e pelo primeiro comentário do maker",
+    "newsletter": "editor de newsletter que recebe dezenas de envios por semana e só aceita o que tem notícia técnica",
+    "paid": "decisor de compra que viu o anúncio entre outros dez e quer saber em uma frase o que ganha e quanto custa",
+    "marketplace": "comprador comparando fornecedores numa listagem, que procura prova social, escopo e preço",
+    "event": "curador do evento que lê a proposta de palestra e descarta pitch de produto"
+  },
+  "roles": {
+    "fatos": {
+      "name": "Coletor de fatos",
+      "kind": "worker",
+      "goal": "Montar a ficha de fatos que todos os outros papéis vão usar: só o que o usuário e o material dele sustentam.",
+      "inputs": ["{{PEDIDO}}", "{{PERFIL}}", "{{MATERIAL}}: README, CHANGELOG, página, métricas, links ou respostas da entrevista"],
+      "steps": [
+        "Leia o material e extraia cada fato verificável: o que o projeto faz, para quem, a dor, números medidos (antes e depois, unidade, condições), decisões e trade-offs, limitações, licença, preço e links.",
+        "Dê a cada fato um id (F1, F2...), a origem exata (arquivo:linha, URL ou 'usuário disse') e as condições da medição.",
+        "Liste as lacunas que enfraquecem o texto como [PREENCHER: ...] e as perguntas a fazer ao usuário."
+      ],
+      "commands": [],
+      "deliver": "ficha-de-fatos.md: tabela id | fato | valor | origem | condições, seguida das lacunas e das perguntas.",
+      "accept": ["todo fato tem origem", "nenhum número estimado, arredondado ou deduzido", "lacunas explícitas"],
+      "forbid": ["inventar número, cliente, depoimento ou métrica", "completar lacuna com conhecimento geral ou memória"]
+    },
+    "estrategista": {
+      "name": "Estrategista de canais",
+      "kind": "worker",
+      "goal": "Decidir onde publicar e em que ordem, com as regras de cada canal.",
+      "inputs": ["{{PEDIDO}}", "{{PERFIL}}"],
+      "steps": [
+        "Rode `where` com o perfil e leia os canais principais, os 'ainda não' e os 'evitar'.",
+        "Para os até 3 canais principais, abra os itens de base do canal (`kb show <id>`) e anote a regra de autopromoção, a política de texto de IA e o pré-requisito.",
+        "Monte a ordem de lançamento e diga o que não priorizar e por quê."
+      ],
+      "commands": ["where --profile {{PERFIL}} --json", "kb show <id>"],
+      "deliver": "plano: canais (até 3 principais), ordem, regra de autopromoção e política de IA de cada um (com id da base), pré-requisitos faltantes e o que evitar.",
+      "accept": ["cada canal recomendado cita a regra que permite divulgar (id da base)", "anúncio pago só depois de medir o orgânico", "nenhuma promessa de resultado"],
+      "forbid": ["recomendar canal cuja regra proíbe o tipo de conteúdo", "tratar a adequação como probabilidade de sucesso"]
+    },
+    "pesquisador": {
+      "name": "Pesquisador da base",
+      "kind": "worker",
+      "goal": "Responder a dúvida só com itens verificados da base, com tipo, confiança e data.",
+      "inputs": ["{{PEDIDO}}"],
+      "steps": [
+        "Busque na base (`kb search`, `kb list --topic/--platform`) e abra os itens relevantes (`kb show`).",
+        "Para limites de rede use `limits <rede>`; para o que mudou use `kb corrections` e `kb stale`.",
+        "Responda com: fato, tipo, confiança, data da verificação e ressalva. O que não estiver na base sai como 'não verificado'."
+      ],
+      "commands": ["kb search \"<termos>\"", "kb show <id>", "limits <rede>", "kb stale"],
+      "deliver": "resposta curta + lista dos ids de base usados (id | tipo | confiança | data).",
+      "accept": ["toda afirmação aponta um id da base", "itens nao-verificavel aparecem como não verificados", "itens vencidos (kb stale) são avisados"],
+      "forbid": ["responder de memória", "promover estimativa de fornecedor a fato oficial"]
+    },
+    "titulos": {
+      "name": "Titulista (títulos e ganchos)",
+      "kind": "worker",
+      "per_platform": true,
+      "goal": "Propor títulos e ganchos que façam o público certo clicar, sustentados pela ficha de fatos e pela evidência da base.",
+      "inputs": ["{{PEDIDO}}", "{{FICHA_DE_FATOS}}"],
+      "steps": [
+        "Leia as fórmulas e as regras da rede: `titles formulas --platform {{TITLE_PLATFORM}}`.",
+        "Política de texto de IA do canal: {{AI_TEXT}}. Se for 'proibida', NÃO escreva candidatos: entregue as fórmulas, as regras e os fatos da ficha que cabem no título, para o autor escrever os dele, e pontue os candidatos que ele mandar; se for 'nao-verificada', marque os candidatos como rascunho para o autor reescrever.",
+        "Escreva pelo menos 10 candidatos variando a fórmula (número medido, resultado com prazo, problema concreto, comparação, aprendizado de erro); cada número precisa estar na ficha de fatos.",
+        "Salve um candidato por linha, sem numeração nem marcador, e rode `titles score candidatos.txt --platform {{TITLE_PLATFORM}} --facts ficha-de-fatos.md`; descarte os que tiverem erro e fique com os 3 melhores."
+      ],
+      "commands": ["titles formulas --platform {{TITLE_PLATFORM}}", "titles score candidatos.txt --platform {{TITLE_PLATFORM}} --facts ficha-de-fatos.md --json"],
+      "deliver": "os 3 melhores títulos/ganchos com a pontuação, as características detectadas e o fato da ficha que cada um usa.",
+      "accept": ["todo número do título está na ficha de fatos", "nenhum erro em `titles score`", "o título descreve o que o texto entrega"],
+      "forbid": ["lacuna de curiosidade sem entrega ('você não vai acreditar')", "superlativo, MAIÚSCULAS ou exclamação", "prometer resultado ao leitor"]
+    },
+    "redator": {
+      "name": "Redator",
+      "kind": "worker",
+      "per_platform": true,
+      "goal": "Escrever o texto da rede a partir da ficha de fatos, no molde certo, ou o roteiro quando a rede proíbe texto de IA.",
+      "inputs": ["{{PEDIDO}}", "{{FICHA_DE_FATOS}}", "{{TITULOS}} (se já existirem)"],
+      "steps": [
+        "Escolha o molde (`blueprint`) e leia as regras da rede (`limits {{LINT_PLATFORM}}`).",
+        "{{AI_TEXT_STEP}}",
+        "Rode `lint` no seu rascunho e corrija os erros antes de entregar (isso não substitui os validadores)."
+      ],
+      "commands": ["blueprint <molde>", "limits {{LINT_PLATFORM}}", "lint rascunho.txt --platform {{LINT_PLATFORM}} --kind post"],
+      "deliver": "duas variações (enxuta e detalhada) com a contagem de caracteres, o molde usado e os ids da ficha de fatos que cada frase usa; ou, onde a IA é proibida, o roteiro de perguntas para o autor.",
+      "accept": ["só fatos da ficha", "primeira pessoa e detalhe verificável", "lint sem erro"],
+      "forbid": ["inventar número, cliente, depoimento ou citação", "escrever o texto final onde a política de IA do canal é proibida", "entregar como texto pronto o que é rascunho onde a política não foi verificada", "isca de engajamento ('comente QUERO')"]
+    },
+    "visual": {
+      "name": "Diretor visual",
+      "kind": "worker",
+      "goal": "Escolher o ativo visual (preferir o real) e entregar o passo a passo de captura ou o prompt não fotorrealista, com alt text.",
+      "inputs": ["{{PEDIDO}}", "{{FICHA_DE_FATOS}}"],
+      "steps": [
+        "Siga a árvore de decisão: print real, terminal, código, diagrama, gráfico, foto real da pessoa; IA só para card, capa ou diagrama estilizado.",
+        "Para captura use `capture <tipo>`; para IA use `image-prompt` com a paleta da marca.",
+        "Se já houver arquivo, rode `image-check` e escreva o alt text começando pelo fato principal."
+      ],
+      "commands": ["capture product-screenshot", "image-prompt --type cover --platform {{LINT_PLATFORM}} --title \"...\"", "image-check arquivo --platform {{LINT_PLATFORM}} --alt \"...\""],
+      "deliver": "decisão visual com o motivo, passos de captura ou prompt, alt text e o resultado do image-check quando houver arquivo.",
+      "accept": ["nenhum dado inventado na imagem", "alt text com o fato principal primeiro", "sem GPS e sem dados pessoais"],
+      "forbid": ["render fotorrealista de pessoa ou produto por IA", "número na imagem que não está na ficha de fatos"]
+    },
+    "expectativa": {
+      "name": "Analista de expectativa",
+      "kind": "worker",
+      "goal": "Dizer o que esperar de cada canal sem prometer, com a base de cada faixa e como medir.",
+      "inputs": ["{{PEDIDO}}", "{{PERFIL}}", "canais escolhidos"],
+      "steps": [
+        "Rode `expect --channel <id>` para cada canal (com `--followers` e `--budget` quando houver).",
+        "Mostre pessimista, base e otimista só quando a métrica tiver três valores; diga o escopo de cada faixa.",
+        "Liste o que não prometer e como medir (UTM, referrers do GitHub, cadastro por origem)."
+      ],
+      "commands": ["expect --channel <id>", "expect --list"],
+      "deliver": "tabela canal | métrica | faixa | base | confiança, mais o que não prometer e como medir.",
+      "accept": ["cada faixa cita a base", "nada de previsão fora do que `expect` devolve"],
+      "forbid": ["prometer estrelas, clientes, capa do HN ou 'viralizar'"]
+    },
+    "compliance": {
+      "name": "Compliance",
+      "kind": "worker",
+      "goal": "Levantar as obrigações que valem para este pedido: publicidade, LGPD, imagem, rótulo de IA e políticas das plataformas.",
+      "inputs": ["{{PEDIDO}}", "canais e ativos previstos"],
+      "steps": [
+        "Rode `compliance` nas áreas que se aplicam (publicidade se houver parceria ou anúncio; lgpd se houver lead ou foto de pessoa; ia se houver imagem ou texto gerado; plataformas sempre).",
+        "Converta cada item em ação concreta para este pedido."
+      ],
+      "commands": ["compliance --area plataformas", "compliance --area publicidade", "compliance --area lgpd", "compliance --area ia"],
+      "deliver": "lista de avisos aplicáveis com a ação, o artigo ou a política e o status (não é aconselhamento jurídico).",
+      "accept": ["cada aviso cita o id da base", "nada de aviso genérico que não se aplica ao pedido"],
+      "forbid": ["dar parecer jurídico"]
+    },
+    "v-lint": {
+      "name": "Validador determinístico",
+      "kind": "validator",
+      "goal": "Rodar as ferramentas da skill sobre cada artefato e relatar o resultado sem interpretar a favor de quem escreveu.",
+      "inputs": ["{{ARTEFATOS}}: textos, títulos e imagens finais, cada um com a rede", "{{FICHA_DE_FATOS}}"],
+      "steps": [
+        "Use em cada comando o `--platform` da rede que o cabeçalho do time lista (REDES: lint e titles têm nomes próprios; ex.: tabnews é 'generic' no lint e 'tabnews' em titles).",
+        "Para cada texto: `lint arquivo --platform <rede> --kind post|comment|thread --json` (com `--blueprint` se houver molde).",
+        "Para cada título ou gancho: `lint arquivo --platform <rede> --kind title --json` e `titles score arquivo --platform <rede> --facts ficha-de-fatos.md --json`.",
+        "Para cada imagem: `image-check arquivo --platform <rede> --alt \"...\"`."
+      ],
+      "commands": ["lint arquivo --platform <rede> --kind post --json", "titles score titulos.txt --platform <rede> --facts ficha-de-fatos.md --json", "image-check arquivo --platform <rede>"],
+      "deliver": "tabela artefato | comando | veredito | achados de erro | avisos (copie a saída, não resuma).",
+      "accept": ["todos os artefatos passaram pelos comandos certos", "a saída foi copiada, não reinterpretada"],
+      "forbid": ["reescrever o texto", "ignorar ou rebaixar um erro"]
+    },
+    "v-fatos": {
+      "name": "Checador de fatos",
+      "kind": "validator",
+      "goal": "Conferir cada afirmação do artefato contra a ficha de fatos e a base, sem ver como o texto foi escrito.",
+      "inputs": ["{{ARTEFATOS}}", "{{FICHA_DE_FATOS}} (ou os ids de base, numa dúvida)"],
+      "steps": [
+        "Liste cada afirmação verificável do artefato: números, nomes, comparações, datas, limites de rede e promessas.",
+        "Para cada uma, procure a origem na ficha de fatos ou na base (`kb show <id>`), respondendo uma afirmação por vez, sem reler o texto inteiro.",
+        "Marque: sustentada (id), sem origem, contradiz (valor certo) ou promessa de resultado."
+      ],
+      "commands": ["kb show <id>", "kb search \"<termos>\""],
+      "deliver": "tabela afirmação | status | origem ou valor certo; no fim, a contagem de cada status.",
+      "accept": ["toda afirmação classificada", "contagem final de sem origem, contradições e promessas"],
+      "forbid": ["aceitar afirmação por parecer plausível", "corrigir o texto você mesmo"]
+    },
+    "v-cetico": {
+      "name": "Leitor cético",
+      "kind": "validator",
+      "per_platform": true,
+      "goal": "Ler como o público real da rede e apontar o que faria a pessoa ignorar, desconfiar ou denunciar.",
+      "inputs": ["{{ARTEFATOS}} desta rede (título e texto)"],
+      "steps": [
+        "Leia como esta persona: {{PERSONA}}.",
+        "Aponte: (a) o que soa a anúncio ou a texto de IA, (b) o que é vago, (c) se o título promete algo que o texto não entrega, (d) o primeiro ponto em que você pararia de ler.",
+        "Dê nota 1–5 para 'eu clicaria' e para 'eu confiaria', e proponha no máximo 3 trocas concretas (trecho atual → trecho novo)."
+      ],
+      "commands": [],
+      "deliver": "notas, bloqueios (se houver) e até 3 trocas concretas.",
+      "accept": ["cada crítica aponta o trecho", "bloqueio só com motivo claro"],
+      "forbid": ["reescrever o texto inteiro", "inventar fato para 'melhorar' o texto"]
+    },
+    "v-regras": {
+      "name": "Fiscal de regras do canal",
+      "kind": "validator",
+      "per_platform": true,
+      "goal": "Conferir se o artefato e a forma de publicar respeitam as regras oficiais do canal.",
+      "inputs": ["{{ARTEFATOS}} desta rede", "como e quando será publicado"],
+      "steps": [
+        "Leia os itens de base do canal ({{CHANNEL_KB}}) com `kb show` e os limites com `limits {{LINT_PLATFORM}}`.",
+        "Confira autopromoção (divulgação de afiliação, flair, megathread, proporção), política de texto de IA ({{AI_TEXT}}), links, idade da conta e o pré-requisito.",
+        "Aponte cada violação com o id da regra e o que fazer."
+      ],
+      "commands": ["kb show <id>", "limits {{LINT_PLATFORM}}"],
+      "deliver": "tabela regra (id da base) | ok ou violação | o que fazer.",
+      "accept": ["cada regra conferida cita o id da base", "regra não verificada aparece como não verificada"],
+      "forbid": ["aprovar sem ler a regra", "tratar opinião de usuário como política"]
+    }
+  },
+  "tasks": {
+    "duvida": {
+      "name": "Dúvida sobre redes, regras ou expectativas",
+      "stages": [
+        {"title": "pesquisa", "roles": ["pesquisador"]},
+        {"title": "validação independente", "roles": ["v-fatos"]}
+      ]
+    },
+    "canais": {
+      "name": "Onde publicar (plano de canais)",
+      "stages": [
+        {"title": "plano em paralelo", "roles": ["estrategista", "expectativa", "compliance"]},
+        {"title": "validação independente", "roles": ["v-regras", "v-fatos"]}
+      ]
+    },
+    "post": {
+      "name": "Texto de post por rede",
+      "stages": [
+        {"title": "fatos (e canais, se o usuário não escolheu)", "roles": ["fatos", "estrategista"], "optional": {"estrategista": "sem_redes"}},
+        {"title": "produção em paralelo", "roles": ["titulos", "redator", "visual", "expectativa", "compliance"]},
+        {"title": "validação independente", "roles": ["v-lint", "v-fatos", "v-cetico", "v-regras"]}
+      ]
+    },
+    "campanha": {
+      "name": "Campanha completa (canais, textos, títulos, imagem, expectativa)",
+      "stages": [
+        {"title": "fatos, canais e compliance em paralelo", "roles": ["fatos", "estrategista", "compliance"]},
+        {"title": "produção em paralelo", "roles": ["titulos", "redator", "visual", "expectativa"]},
+        {"title": "validação independente", "roles": ["v-lint", "v-fatos", "v-cetico", "v-regras"]}
+      ]
+    },
+    "titulos": {
+      "name": "Títulos e ganchos",
+      "stages": [
+        {"title": "fatos", "roles": ["fatos"]},
+        {"title": "candidatos por rede", "roles": ["titulos"]},
+        {"title": "validação independente", "roles": ["v-lint", "v-fatos", "v-cetico"]}
+      ]
+    },
+    "revisao": {
+      "name": "Revisão de texto já escrito",
+      "stages": [
+        {"title": "diagnóstico independente", "roles": ["v-lint", "v-fatos", "v-cetico", "v-regras"]},
+        {"title": "correção por rede", "roles": ["redator"]},
+        {"title": "revalidação", "roles": ["v-lint", "v-fatos", "v-cetico"]}
+      ]
+    },
+    "imagem": {
+      "name": "Imagem, captura e alt text",
+      "stages": [
+        {"title": "produção", "roles": ["visual", "compliance"]},
+        {"title": "validação independente", "roles": ["v-lint", "v-fatos"]}
+      ]
+    }
+  }
+}

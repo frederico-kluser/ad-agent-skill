@@ -15,7 +15,7 @@ rede e de execução (`subprocess`, `ctypes`, `pty`) nos outros módulos.
 |---|---|---|
 | Instruções | `SKILL.md`, `references/*.md` | o que o agente que USA a skill deve fazer (fluxo, princípios, afirmações proibidas) |
 | Entrada | `scripts/ad.py` | ponto de entrada mínimo: põe `scripts/` no `sys.path` e chama `adlib.cli.main` |
-| Motor | `scripts/adlib/*.py` | funções determinísticas: lint, planejamento, expectativa, imagens, parsers |
+| Motor | `scripts/adlib/*.py` | funções determinísticas: orquestração de subagentes, títulos, lint, planejamento, expectativa, imagens, parsers |
 | Conhecimento | `data/*.json` | a fonte de verdade: afirmações, fontes, limites, léxicos e moldes |
 
 O princípio central é a separação entre **código e números**: o motor não guarda limiares de plataforma nem textos de
@@ -43,7 +43,7 @@ python scripts/ad.py limits bluesky
 3. **`cmd_*`** — cada comando lê a entrada (`read_input`: arquivo, `-` para stdin, ou `--text`), valida os argumentos,
    carrega a configuração com `kb.load("<arquivo>")` e delega ao módulo especializado. `where`, `expect`, `blueprint`,
    `image-prompt`, `capture`, `generate`, `image-check` e `strip-gps` importam o módulo **sob demanda** (import tardio).
-4. **Módulo** (`lint`, `planner`, `expect`, `imageprompt`, `imagecheck`, `imagestrip`) — as funções de cálculo recebem os
+4. **Módulo** (`agents`, `titles`, `lint`, `planner`, `expect`, `imageprompt`, `imagecheck`, `imagestrip`) — as funções de cálculo recebem os
    dados já carregados e devolvem `dict`/lista de achados; as entradas `run_cli`, `run_blueprint_cli`,
    `run_capture_cli` e `run_generate_cli` imprimem com `emit`.
 5. **`cli.emit(objeto, as_json, render)`** — imprime o JSON pedido com `--json` ou o texto montado por uma função
@@ -93,7 +93,9 @@ O bloco `Evidência` vem direto de `platforms.evidence`: cada linha é `field` �
 | `textutil.py` | contagens (UTF-16, bytes, grafemas, peso do X), sentenças, sílabas, legibilidade, links, hashtags, dobra, idioma e números em formato brasileiro | — |
 | `kb.py` | carrega `data/*.json` com cache, resolve aliases de plataforma, busca por palavras e lista itens vencidos | `sources`, `platforms`, `kb` |
 | `lint.py` | regras do linter (`RULES`/`RULE_META`/`GRADES`), contexto por plataforma, veredito, checklist e máscara de segredos | `platforms`, `lexicon`, `lint_config`, `blueprints`, `checklist` |
-| `planner.py` | `where`: ranking explicável de canais, plano em ordem e perguntas; `blueprint`: estrutura dos moldes | `channels`, `blueprints` |
+| `agents.py` | `agents`: monta o time de subagentes do pedido (briefs por estágio, um por rede onde o papel é por rede, validadores independentes, portões, laço e entrega); não chama modelo nenhum | `agents`, `channels`, `titles` |
+| `titles.py` | `titles formulas` / `titles score`: fórmulas por rede, sinais com peso = efeito × confiança, iscas, limites, reuso do linter (`--kind title`) e checagem de números contra a ficha de fatos | `titles`, `lexicon`, `kb` |
+| `planner.py` | `where`: ranking explicável de canais, plano em ordem, perguntas-portão (`ask[].gate`), exclusão por geografia/idioma e por orçamento; `blueprint`: estrutura dos moldes | `channels`, `blueprints` |
 | `expect.py` | `expect`: faixas pessimista/base/otimista com base, funil e como medir | `benchmarks` |
 | `imageprompt.py` | `image-prompt`, `capture` e `generate`: prompt não fotorrealista, guias de captura real, trava e cliente opcional | `assets`, `platforms` |
 | `imagecheck.py` | `image-check`: valida formato, bytes, proporção, metadados e alt contra as specs da plataforma | `platforms` (recebidas do `cli`) |
@@ -117,6 +119,8 @@ não carregue os parsers.
 | `checklist` | `cmd_checklist` | `kb` | `checklist` |
 | `compliance` | `cmd_compliance` | `kb` | `kb` (itens `cmp.*`) |
 | `rules` | `cmd_rules` | `lint` | código (`RULE_META`, `GRADES`) |
+| `agents` | `cmd_agents` | `agents` | `agents`, `channels`, `titles` |
+| `titles formulas` / `titles score` | `cmd_titles` | `titles` (+ `lint`) | `titles`, `lexicon` |
 | `where` | `cmd_where` | `planner` | `channels` |
 | `blueprint` | `cmd_blueprint` | `planner` | `blueprints` |
 | `expect` | `cmd_expect` | `expect` | `benchmarks` |
@@ -135,7 +139,9 @@ não carregue os parsers.
 | `lexicon.json` | padrões, vocabulário, fechos, iscas, artefatos de chatbot, superlativos, segredos e dados pessoais | `lint` |
 | `lint_config.json` | limiares numéricos do linter (`thresholds`) | `lint` |
 | `blueprints.json` | os moldes de post (estrutura, exemplos, ressalvas) | `lint` (`--blueprint`), `planner` |
-| `channels.json` | catálogo de canais (encaixe, esforço, pré-requisitos, riscos, itens de `kb`) | `planner` |
+| `channels.json` | catálogo de canais (encaixe, esforço, pré-requisitos, perguntas-portão, política de IA no texto, riscos, itens de `kb`) | `planner`, `agents` |
+| `agents.json` | papéis (trabalhador/validador), tarefas em estágios, personas por rede, portões de validação, laço, ordem de conflito e princípios com `kb` | `agents` |
+| `titles.json` | perfis de título por rede (limites, regras, fórmulas), regras gerais, sinais com efeito e confiança, iscas e a tabela `scoring` de onde saem os pesos | `titles`, `agents` |
 | `benchmarks.json` | campanhas de `expect`: faixas, princípios, funil | `expect` |
 | `assets.json` | tipos de ativo visual, famílias de modelo, proporções, paletas, trava anti-fotorrealismo, `.tape` | `imageprompt` |
 | `checklist.json` | os 10 pontos pré-publicação (pergunta, evidência, como, modo) | `lint`, `cli` |
@@ -236,9 +242,12 @@ nome real. O bloco `Números-chave` do `SKILL.md` repete os valores de LinkedIn,
 ### 6.3 Adicionar um canal
 
 `data/channels.json` tem `company_types`, `goals` e `channels`. Cada canal é um objeto com `name`, `kind`
-(`owned`, `launch`, `community`, `social`, `newsletter`, `paid`), `platform` (id de `platforms.json` ou `null`),
+(`owned`, `launch`, `community`, `social`, `newsletter`, `paid`, `marketplace`, `directory`, `event`), `platform` (id de `platforms.json` ou `null`),
 `languages`, `geo`, `fit`, `goal_fit`, `effort_level`, `effort`, `cadence`, `launch_order`, `window`, `blueprints`,
-`pros`, `risks`, `kb`, `expect_campaign`, `paid`, `needs_audience`, `requires_all`, `requires_any` e `avoid_when`.
+`pros`, `risks`, `kb`, `expect_campaign`, `paid`, `needs_audience`, `requires_all`, `requires_any`, `avoid_when`,
+`ai_text` (`proibida`, `tolerada` ou `nao-verificada`, com `kb`/`note` e `checked`) e, opcionalmente, `ask` (perguntas;
+com `"gate": true` o canal só entra no ranking depois da resposta, porque serve a um tipo de produto só) e
+`min_budget_usd_month`. Patrocínio e anúncio são `paid: true` com `kind: "paid"`: saem do plano com orçamento zero.
 
 1. **Notas de encaixe**: `fit` precisa ter **todos** os `company_types` e `goal_fit` **todos** os `goals`, com inteiros de
    1 a 5. São inferência da skill (confiança baixa) — os fatos vão em `kb`/`risks`.

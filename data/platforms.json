@@ -1,7 +1,7 @@
 {
  "version": 2,
- "verified_on": "2026-12-03",
- "note": "Limites de plataformas mudam (X Premium e Bluesky mudaram 4 vezes em 2026): reconfirme antes de publicar. 'evidence' diz o que é oficial e o que é estimativa.",
+ "verified_on": "2026-12-05",
+ "note": "Limites de plataformas mudam (o Bluesky mudou limites de mídia ao menos 3 vezes em 2026 e a ajuda do X diverge sobre o post longo do Premium): reconfirme antes de publicar. 'evidence' diz o que é oficial e o que é estimativa.",
  "aliases": {
   "twitter": "x",
   "li": "linkedin",
@@ -242,7 +242,8 @@
     "flypost-linkedin-study",
     "authoredup-linkedin-algorithm"
    ],
-   "confidence": "moderada"
+   "confidence": "moderada",
+   "verified_on": "2026-12-03"
   },
   "x": {
    "name": "X",
@@ -405,7 +406,8 @@
     "xai-x-algorithm-repo",
     "buffer-x-timeline-study"
    ],
-   "confidence": "alta"
+   "confidence": "alta",
+   "verified_on": "2026-12-03"
   },
   "hn": {
    "name": "Hacker News",
@@ -468,7 +470,8 @@
    "sources": [
     "hn-newsguidelines"
    ],
-   "confidence": "alta"
+   "confidence": "alta",
+   "verified_on": "2026-12-03"
   },
   "reddit": {
    "name": "Reddit",
@@ -561,7 +564,8 @@
     "'9:1' é diretriz de comunidades, não regra numérica do Reddit; os números de Hot/janela de votos do manual não foram verificados."
    ],
    "sources": [],
-   "confidence": "moderada"
+   "confidence": "moderada",
+   "verified_on": "2026-12-03"
   },
   "threads": {
    "name": "Threads",
@@ -716,7 +720,8 @@
    "sources": [
     "buffer-state-of-engagement-2026"
    ],
-   "confidence": "alta"
+   "confidence": "alta",
+   "verified_on": "2026-12-03"
   },
   "bluesky": {
    "name": "Bluesky",
@@ -872,7 +877,8 @@
     "O mesmo arquivo <2.000.000 bytes com alt text ≤1.000 caracteres serve em X e Bluesky."
    ],
    "sources": [],
-   "confidence": "alta"
+   "confidence": "alta",
+   "verified_on": "2026-12-03"
   },
   "generic": {
    "name": "Genérico",
@@ -896,7 +902,8 @@
    "evidence": [],
    "notes": [],
    "sources": [],
-   "confidence": "n/a"
+   "confidence": "n/a",
+   "verified_on": "2026-12-03"
   }
  }
 }
