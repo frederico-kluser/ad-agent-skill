@@ -1,0 +1,13 @@
+{
+  "name": "Postgres na Prática",
+  "one_liner": "Canal do YouTube com demos curtas de Postgres e Rust, gravadas no terminal",
+  "type": "youtube-channel",
+  "goals": ["audience", "awareness"],
+  "geo": "BR",
+  "lang": "pt-BR",
+  "hours_per_week": 6,
+  "budget_usd_month": 0,
+  "assets": { "video_demo": true, "screenshots": true, "public_repo": true },
+  "followers": { "youtube": 1200, "linkedin": 600 },
+  "constraints": []
+}

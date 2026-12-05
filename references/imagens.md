@@ -81,6 +81,8 @@ python scripts/ad.py generate --prompt-file prompt.txt --platform linkedin --mod
 - **procedência:** C2PA/Content Credentials, XMP de IA (`trainedAlgorithmicMedia`), prompt de gerador embutido em PNG;
 - alt text (limite da rede, prefixo "imagem de", hashtags, URL, tamanho mínimo).
 
+Miniatura do YouTube: `ad.py image-check miniatura.png --platform youtube` confere 3840×2160 (vídeo) ou 2160×3840 (Short) e o mínimo de 640 px no lado maior (a Ajuda pede largura na miniatura de vídeo e altura na de Short). O formato não é reprovado porque a Ajuda diz "such as JPG or PNG", lista aberta; o limite é 50 MB, sem unidade definida. Miniatura própria exige conta verificada e tem limite diário de envios (`yt.thumbnail.verified-and-daily-limit`). Título e miniatura que prometem o que o vídeo não mostra são spam (`ch.youtube.spam-metadata`).
+
 ## 8. Alt text
 
 Comece pelo **fato principal** ("Gráfico de barras: latência p99 caiu de 200 ms para 84 ms após cache local"), não por "imagem de…"; transcreva o código ou o texto da captura; não repita o post nem cole hashtags. Limites: X 1.000, Bluesky 2.000, Threads 1.000, LinkedIn 4.086 (rec. <120). O Bluesky não permite editar post publicado: ative em Configurações › Acessibilidade a trava que exige alt text. Cerca de 74–80% dos posts do Bluesky com imagem estão sem alt: preencher destaca o seu.

@@ -78,7 +78,7 @@ def _ratio_for(platform: str) -> dict:
     pr = kb.load(ASSETS)["platform_ratios"]
     key = kb.load("platforms").get("aliases", {}).get(platform.lower(), platform.lower())
     if key not in pr or not pr[key]:
-        raise AdError(f"plataforma sem proporção de imagem configurada: {platform}", hint="use linkedin|x|threads|bluesky|reddit")
+        raise AdError(f"plataforma sem proporção de imagem configurada: {platform}", hint="use linkedin|x|threads|bluesky|reddit|youtube")
     return pr[key]
 
 

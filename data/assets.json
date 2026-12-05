@@ -24,6 +24,10 @@
    "ratio": "4:3",
    "size": "1440x1080"
   },
+  "youtube": {
+   "ratio": "16:9",
+   "size": "3840x2160"
+  },
   "hn": null
  },
  "styles": {

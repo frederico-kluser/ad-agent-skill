@@ -330,6 +330,8 @@ def render_platform(name: str, p: dict, out_lang: str = "pt") -> str:
             parts.append(f"{'max.' if en else 'máx.'} {hi} px")
         elif minw is not None:
             parts.append(f"{'width' if en else 'largura'} ≥{minw} px")
+        if spec.get("min_long_side"):
+            parts.append(f"{'long side' if en else 'lado maior'} ≥{spec['min_long_side']} px")
         if spec.get("ratio_range"):
             parts.append(("ratio " if en else "razão ") + "–".join(spec["ratio_range"]))
         if spec.get("fps_range"):
@@ -789,7 +791,7 @@ def build_parser() -> argparse.ArgumentParser:
     s = sub.add_parser("lint", help="valida um texto (post, título, comentário, thread, alt) contra as regras verificadas")
     s.add_argument("file", nargs="?", help="arquivo de texto ou '-' para stdin")
     s.add_argument("--text", help="texto inline (alternativa ao arquivo)")
-    s.add_argument("--platform", "-p", default="linkedin", help="linkedin|x|hn|reddit|threads|bluesky|generic")
+    s.add_argument("--platform", "-p", default="linkedin", help="linkedin|x|hn|reddit|threads|bluesky|youtube|generic")
     s.add_argument("--kind", "-k", default="post", help="post|title|comment|thread|alt")
     s.add_argument("--lang", default="auto", help="auto|pt|en")
     s.add_argument("--premium", action="store_true", help="X Premium (post longo)")
@@ -862,8 +864,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     s = sub.add_parser("where", help="recomenda onde publicar a partir do perfil da empresa")
     s.add_argument("--profile", help="JSON do perfil (veja assets/profile.example.json)")
-    s.add_argument("--type", help="oss-library|devtool-saas|b2b-saas|b2c-app|agency-consultancy|personal-brand")
-    s.add_argument("--goal", action="append", help="adoption|stars|signups|leads|hiring|awareness|community|feedback|sales (repetível)")
+    s.add_argument("--type", help="oss-library|devtool-saas|b2b-saas|b2c-app|agency-consultancy|personal-brand|youtube-channel")
+    s.add_argument("--goal", action="append", help="adoption|stars|signups|leads|hiring|awareness|community|feedback|sales|audience (repetível)")
     s.add_argument("--geo", help="BR|global")
     s.add_argument("--lang", help="pt-BR|en")
     s.add_argument("--hours", help="horas por semana disponíveis (aceita 1.500, 1,5 e 1%%)")
@@ -898,7 +900,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     s = sub.add_parser("agents", help="monta o time de subagentes do pedido: trabalhadores em paralelo + validadores independentes, com portões")
     s.add_argument("--task", "-t", help="duvida|canais|post|campanha|titulos|revisao|imagem")
-    s.add_argument("--platform", "-p", action="append", help="rede do linter (linkedin, x, hn, reddit, threads, bluesky) ou id de canal (ex.: tabnews); repetível")
+    s.add_argument("--platform", "-p", action="append", help="rede do linter (linkedin, x, hn, reddit, threads, bluesky, youtube) ou id de canal (ex.: tabnews); repetível")
     s.add_argument("--request", "--pedido", dest="request", help="resumo do pedido do usuário (entra em todos os briefs)")
     s.add_argument("--profile", help="caminho do perfil JSON (entra nos briefs que usam o perfil)")
     s.add_argument("--list", action="store_true", help="lista as tarefas e os papéis")

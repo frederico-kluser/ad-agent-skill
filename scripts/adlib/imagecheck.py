@@ -208,6 +208,12 @@ def _check_dims(info: dict, block: dict, specs: dict) -> list[dict]:
         out.append(_flag(w < mw, "dims.min_width", "warn", f"largura de {w}px abaixo do mínimo de {mw}px",
                          f"exporte com pelo menos {mw}px de largura; abaixo disso a imagem é ampliada e fica borrada",
                          f"largura de {w}px atende ao mínimo de {mw}px"))
+    ml = block.get("min_long_side")
+    if ml:
+        side, val = ("largura", w) if w >= h else ("altura", h)
+        out.append(_flag(val < ml, "dims.min_long_side", "warn", f"lado maior ({side}) de {val}px abaixo do mínimo de {ml}px",
+                         f"exporte com pelo menos {ml}px no lado maior; abaixo disso a imagem é ampliada e fica borrada",
+                         f"lado maior ({side}) de {val}px atende ao mínimo de {ml}px"))
     mh = block.get("min_height")
     if mh:
         out.append(_flag(h < mh, "dims.min_height", "warn", f"altura de {h}px abaixo do mínimo de {mh}px",

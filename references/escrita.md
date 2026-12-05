@@ -42,6 +42,7 @@ A evidência mais forte sobre títulos vem de testes A/B randomizados de manchet
 | **Bluesky** | Até 300 graphemes; alt text em toda imagem (fato principal primeiro); a hashtag/palavra exata do Custom Feed do nicho | Número "mágico" de hashtags (não verificado) |
 | **Hacker News** | Título `Show HN: Nome – o que faz (detalhe técnico)` sem MAIÚSCULAS/`!`/elogio; 1º comentário do autor em prosa: o que é, a dor, uma decisão e o trade-off, limitações, licença, convite técnico | Texto gerado ou editado por IA (proibido), pedir votos, landing page/cadastro como destino |
 | **Reddit** | Leia as regras do **subreddit**; título ≤300; declare afiliação quando for seu projeto; entregue valor técnico | Autopromoção sem ler as regras; r/brdev não aceita divulgar produto |
+| **YouTube** | Título ≤100 que diz o que o vídeo mostra; descrição (≤5.000) com o resultado e o link do projeto no início, capítulos (00:00, 3 ou mais, 10 s cada) e o próximo vídeo; 1–3 hashtags; teste até 3 títulos no Teste A/B do Studio (decide por tempo de exibição). Molde `video-youtube`; detalhes em `references/youtube.md` | Título ou miniatura que prometem o que o vídeo não mostra (spam), mais de 60 hashtags (todas ignoradas), link na descrição de Short (não é clicável: use o vídeo relacionado), patrocínio sem marcar "promoção paga" |
 
 ## 4. Voz (PT-BR)
 
@@ -88,6 +89,7 @@ O "depois" não passa no linter por truque: tem número, erro real, decisão, li
 | `proof.first_hand` | Acrescente um detalhe que só quem executou teria (erro, p99, custo, diff, limitação) |
 | `secrets.leak` / `privacy.pii` | Remova, e **revogue** a credencial se ela já saiu da máquina; confirme que dados pessoais são públicos e consentidos (LGPD) |
 | `alt.*` | Fato principal primeiro; sem "imagem de"; transcreva código/texto da captura; respeite o limite da rede |
+| `youtube.chapters` | Comece a lista em 00:00, mantenha 3 ou mais marcações em ordem crescente e junte trechos com menos de 10 s; ou apague as marcações |
 
 ## 7. Hacker News: texto do autor
 

@@ -18,6 +18,8 @@ Arquivos de exemplo para experimentar a skill:
 | `profile-solo-dev-en.json` | marca pessoal de dev solo, em inglês, geo global |
 | `profile-data-consultancy.json` | consultoria de dados, leads + comunidade, sem orçamento |
 | `profile-b2c-app.json` | app de consumidor com orçamento pequeno (abaixo do mínimo dos Ads) |
+| `profile-youtube-channel.json` | canal do YouTube técnico brasileiro (audiência própria), sem orçamento |
+| `profile-company-brand.json` | marca de software house (awareness + leads), com orçamento ainda sem medir o orgânico |
 
 ```bash
 python scripts/ad.py lint examples/post-good-pt.txt --platform linkedin
@@ -27,6 +29,8 @@ python scripts/ad.py where --profile examples/profile-consultancy.json
 python scripts/ad.py where --profile examples/profile-solo-dev-en.json
 python scripts/ad.py where --profile examples/profile-data-consultancy.json
 python scripts/ad.py where --profile examples/profile-b2c-app.json
+python scripts/ad.py where --profile examples/profile-youtube-channel.json
+python scripts/ad.py where --profile examples/profile-company-brand.json
 ```
 
 O `lint` devolve 0 quando aprova (avisos informativos não reprovam) e 1 quando há erro.

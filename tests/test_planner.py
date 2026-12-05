@@ -257,13 +257,14 @@ class PlanTests(unittest.TestCase):
         channels = kb.load("channels")
         self.assertNotIn("docs-site", channels["channels"])
         foundations = channels["foundations"]
-        self.assertEqual([f["id"] for f in foundations], ["docs-site"])
+        self.assertEqual([f["id"] for f in foundations], ["docs-site", "canal-youtube-base", "servicos-prova"])
         foundation = foundations[0]
         self.assertEqual(foundation["name"], "Documentação e teste grátis sem fricção")
-        self.assertTrue(foundation["why"].strip())
-        self.assertTrue(foundation["kb"])
+        for f in foundations:
+            self.assertTrue(f["why"].strip(), f["id"])
+            self.assertTrue(f["kb"], f["id"])
         r = rank(**OSS)
-        self.assertEqual(r["foundations"], foundations)
+        self.assertEqual(r["foundations"], [foundation])  # a base do canal do YouTube só vale para o tipo youtube-channel
         self.assertNotIn("docs-site", [x["id"] for x in r["ranked"]])
         out = planner.render(r)
         self.assertNotIn("docs-site", out)
@@ -602,6 +603,72 @@ class GateTests(unittest.TestCase):
         self.assertEqual({k: v for k, v in perguntas.items() if len(v) > 1}, {})
 
 
+class YouTubeAndBrandTests(unittest.TestCase):
+    """Canal do YouTube técnico (tipo youtube-channel, objetivo audience) e marca de empresa tech."""
+
+    YT = dict(type="youtube-channel", goal=["audience"], geo="BR", hours=6, budget=0, has="video_demo,screenshots")
+
+    def test_youtube_channel_profile_puts_long_videos_and_shorts_on_top(self):
+        r = rank(**self.YT)
+        self.assertEqual({x["id"] for x in r["ranked"][:2]}, {"youtube", "youtube-shorts"})
+        self.assertEqual([x["tier"] for x in r["ranked"][:2]], ["principal", "principal"])
+        # a base de docs/teste grátis é de produto; a do canal é só do tipo youtube-channel
+        self.assertEqual([f["id"] for f in r["foundations"]], ["canal-youtube-base"])
+        self.assertIn("ANTES DE DIVULGAR", planner.render(r))
+
+    def test_youtube_channels_cite_youtube_rules_and_use_the_youtube_linter(self):
+        channels = kb.load("channels")["channels"]
+        for cid in ("youtube", "youtube-shorts", "youtube-colaboracoes", "youtube-promote"):
+            self.assertEqual(channels[cid]["platform"], "youtube", cid)
+            self.assertTrue(any(k.startswith("yt.") for k in channels[cid]["kb"]), cid)
+        self.assertEqual(channels["youtube"]["blueprints"], ["video-youtube"])
+
+    def test_collaborations_wait_for_a_partner(self):
+        r = rank(**self.YT)
+        excluded = {e["id"]: e for e in r["excluded"]}
+        self.assertEqual(excluded["youtube-colaboracoes"]["gate"]["key"], "collab_partner")
+        self.assertNotIn("youtube-colaboracoes", by_id(r))
+        yes = rank(**self.YT, answer=["collab_partner=sim"])
+        self.assertIn("youtube-colaboracoes", by_id(yes))
+        no = rank(**self.YT, answer=["collab_partner=nao"])
+        self.assertEqual(by_id(no)["youtube-colaboracoes"]["tier"], "evitar")
+
+    def test_youtube_promote_is_a_paid_channel(self):
+        r = rank(**self.YT)
+        excluded = {e["id"]: e for e in r["excluded"]}
+        self.assertIn("orçamento informado é zero", excluded["youtube-promote"]["reason"])
+        paid = rank(**{**self.YT, "budget": 100})
+        self.assertIn("youtube-promote", by_id(paid))
+
+    def test_audience_goal_favors_owned_audience_channels(self):
+        r = by_id(rank(type="personal-brand", goal=["audience"], geo="BR", hours=6, budget=0, has="video_demo,screenshots"))
+        self.assertGreater(r["youtube"]["score"], r["awesome-lists"]["score"])
+        self.assertGreater(r["linkedin-posts"]["score"], r["package-registries"]["score"])
+
+    def test_company_brand_profile_gets_the_company_page_first_and_ads_after_organic(self):
+        kw = dict(type="b2b-saas", goal=["awareness"], geo="BR", hours=6, budget=1000, has="case_studies")
+        r = by_id(rank(**kw))
+        self.assertEqual(r["linkedin-pagina-empresa"]["tier"], "principal")
+        self.assertIn("brand.linkedin.advocacy-discontinued", r["linkedin-pagina-empresa"]["kb"])
+        tla = r["linkedin-thought-leader-ads"]
+        self.assertEqual(tla["tier"], "ainda-nao")
+        self.assertTrue(any("orgânico" in m for m in tla["missing"]))
+        prof = planner.load_profile(args(**kw))
+        prof["organic_baseline"] = True
+        self.assertNotEqual(by_id(planner.recommend(prof))["linkedin-thought-leader-ads"]["tier"], "ainda-nao")
+
+    def test_services_firms_get_proof_instead_of_a_free_trial(self):
+        r = rank(type="agency-consultancy", goal=["awareness", "leads"], geo="BR", hours=5, budget=0, has="case_studies,portfolio")
+        self.assertEqual([f["id"] for f in r["foundations"]], ["servicos-prova"])
+        out = planner.render(r)
+        self.assertIn("casos de cliente autorizados", out)
+        self.assertNotIn("teste grátis sem cartão", out)
+
+    def test_youtube_followers_are_accepted(self):
+        p = planner.load_profile(args(**self.YT, followers=["youtube=1200"]))
+        self.assertEqual(p["followers"], {"youtube": 1200})
+
+
 class WhereCliTests(unittest.TestCase):
     """CLI do `where`: perguntas sem perfil, erro claro de rede e orçamento abaixo do mínimo."""
 
@@ -657,7 +724,7 @@ class BlueprintCliTests(unittest.TestCase):
         code, out = self.run_cli(["blueprint", "--json"])
         self.assertEqual(code, 0)
         names = [r["id"] for r in json.loads(out)]
-        self.assertEqual(sorted(names), ["benchmark", "case-cliente", "humor", "post-mortem", "saveable", "show-hn", "workflow-in-public"])
+        self.assertEqual(sorted(names), ["benchmark", "case-cliente", "humor", "post-mortem", "saveable", "show-hn", "video-youtube", "workflow-in-public"])
         for n in names:
             code, out = self.run_cli(["blueprint", n, "--json"])
             bp = json.loads(out)

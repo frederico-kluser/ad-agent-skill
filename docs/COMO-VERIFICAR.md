@@ -152,9 +152,9 @@ No PR, relate quantas afirmações foram confirmadas, parciais e refutadas, e **
 - **Separe tipo e confiança**: uma página de fornecedor (nível D) pode sustentar uma `estimativa-de-fornecedor` com
   confiança baixa; não a transforme em `oficial`.
 
-### 2.8 Pesquisas profundas de 05/12/2026 (canais e títulos)
+### 2.8 Pesquisas profundas de 05/12/2026 (canais, títulos, YouTube e marca)
 
-Duas rodadas no mesmo formato (busca em 5 ângulos, leitura das fontes, extração de afirmações e 3 verificadores
+Três rodadas no mesmo formato (busca em 5 ângulos, leitura das fontes, extração de afirmações e 3 verificadores
 independentes por afirmação; 2 refutações derrubam):
 
 - **Canais**: 25 afirmações sobre 10 canais (Show HN, daily.dev, Peerlist, Uneed, BetaList, VS Code Marketplace,
@@ -166,6 +166,11 @@ independentes por afirmação; 2 refutações derrubam):
   aponta a manchete vencedora em mais de 30 mil testes). Os números-chave foram conferidos de
   novo nos textos baixados dos artigos antes de entrar em `topic: titles`. Nenhuma afirmação verificada cobre HN,
   LinkedIn, X, YouTube, Product Hunt, assunto de e-mail ou português.
+- **YouTube e marca de empresa**: 25 afirmações (Ajuda e blog do YouTube, Ajuda do LinkedIn): 21 confirmadas e
+  4 refutadas, que ficaram fora da base (o antigo limite de 5 colaboradores, o caminho de menu do vídeo relacionado,
+  o histórico do piloto de áudio multilíngue e uma suposta renomeação da política do YPP em jul/2025). Os demais itens
+  novos citam trechos conferidos na página; a página da Edelman sobre marca B2B recusou a leitura (403) e os números
+  dela não entraram. Lacunas declaradas: `yt.unverified.gaps` e `brand.unverified.gaps`.
 
 ## 4. O que ainda falta
 

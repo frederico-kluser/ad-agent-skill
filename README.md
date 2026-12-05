@@ -6,15 +6,16 @@
 ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)
 ![Dependencies: none](https://img.shields.io/badge/dependencies-none-brightgreen)
 
-**Consultor de divulgação e captação de clientes para programadores, projetos open-source e empresas tech — com números verificados, não folclore.**
+**Consultor de divulgação e captação de clientes para programadores, projetos open-source, empresas tech e canais do YouTube técnicos — com números verificados, não folclore.**
 
-> **TL;DR (English):** an agent skill that helps developers promote their own projects and helps tech companies,
-> agencies and consultancies win clients. Every request runs as a **team of independent subagents plus separate
-> validators** (`ad.py agents`). It recommends **where to publish** among 70 channels (social networks, communities,
-> extension and package marketplaces, launch directories, events, B2B directories, ads; Brazilian channels included),
-> proposes **titles and hooks** scored against graded evidence (`ad.py titles`), drafts and **lints** posts (LinkedIn,
-> X, Hacker News/Show HN, Reddit, Threads, Bluesky), explains **what to expect** without promising results, and
-> coordinates the **image** (non-photorealistic prompt, real capture, alt text, GPS). Pure Python stdlib. Every fact in
+> **TL;DR (English):** an agent skill that helps developers promote their own projects, helps tech and services
+> companies build their brand and win clients, and helps technical YouTube channels grow. Every request runs as a
+> **team of independent subagents plus separate validators** (`ad.py agents`). It recommends **where to publish**
+> among 74 channels (social networks, YouTube and Shorts, communities, extension and package marketplaces, launch
+> directories, events, B2B directories, ads; Brazilian channels included), proposes **titles and hooks** scored
+> against graded evidence (`ad.py titles`), drafts and **lints** posts and video descriptions (LinkedIn, X, Hacker
+> News/Show HN, Reddit, Threads, Bluesky, YouTube chapters and hashtags), explains **what to expect** without
+> promising results, and coordinates the **image** (non-photorealistic prompt, real capture, thumbnail, alt text, GPS). Pure Python stdlib. Every fact in
 > `data/` carries a source, a type (official / open-source / study / vendor estimate / heuristic), a confidence grade
 > and a verification date.
 
@@ -24,8 +25,10 @@
 |---|---|
 | "Escreve o post de lançamento do meu projeto" | rascunhos a partir de **fatos seus** (nunca inventa número), moldes verificados (Show HN, post-mortem, benchmark…) e validação por `lint` |
 | "Esse texto parece escrito por IA?" | achados com **evidência, grau de evidência e como corrigir**; sinais fracos só reprovam em **acúmulo**; resíduos objetivos (`Claro! Aqui está…`, `utm_source=chatgpt.com`, segredos) reprovam sempre |
-| "Onde publico minha empresa?" | ranking explicável entre 70 canais (GitHub, Show HN, LinkedIn, X, TabNews, marketplaces de extensões e pacotes, diretórios de lançamento, CFPs e meetups, newsletters, anúncios…) a partir do **seu perfil**, com pré-requisitos, perguntas-portão para canais de nicho, riscos e ordem de lançamento |
+| "Onde publico minha empresa?" | ranking explicável entre 74 canais (GitHub, Show HN, LinkedIn, X, YouTube e Shorts, TabNews, marketplaces de extensões e pacotes, diretórios de lançamento, CFPs e meetups, newsletters, anúncios…) a partir do **seu perfil**, com pré-requisitos, perguntas-portão para canais de nicho, riscos e ordem de lançamento |
 | "Como consigo clientes para minha consultoria/SaaS?" | canais de captação com regra oficial citada: página da empresa e de serviços no LinkedIn, Clutch, G2, Perfil da Empresa no Google, 99Freelas, Toptal, WhatsApp Business, palestras e meetups, anúncios só depois de medir o orgânico |
+| "Como faço meu canal do YouTube técnico crescer?" | plano dentro e fora do YouTube com a regra oficial citada: título (até 100), descrição e capítulos validados pelo `lint`, miniatura pelo `image-check`, Teste A/B decidido por tempo de exibição, Shorts com vídeo relacionado, colaborações, políticas (spam, engajamento falso, promoção paga), mitos desmontados e o que **não** foi verificado |
+| "Como divulgo a marca da minha empresa?" | Página do LinkedIn (newsletter, Live, sem a antiga aba de advocacy), posts das pessoas do time, casos autorizados e Thought Leader Ads só depois de medir o orgânico; números de marca B2B marcados como estimativa de quem vende mídia |
 | "Qual título eu uso? Isso é clickbait?" | `ad.py titles`: fórmulas por rede com a evidência de cada uma, pontuação com peso derivado do efeito medido × confiança, e reprovação de isca de clique, promessa ao leitor e número que não está na ficha de fatos |
 | qualquer pedido | um **time de subagentes** (`ad.py agents`): fatos → produção em paralelo → validadores independentes que não viram o raciocínio de quem escreveu, em até 3 rodadas |
 | "O que posso esperar dessa campanha?" | faixas pessimista/base/otimista **com a base de cada número**, funil, como medir (UTM, referrers do GitHub) e o que **não prometer** |
@@ -46,10 +49,12 @@ python scripts/ad.py agents --task post --platform linkedin
 # 1) validar um texto
 python scripts/ad.py lint rascunho.txt --platform linkedin
 python scripts/ad.py fold rascunho.txt                         # o que aparece antes do "ver mais"
+python scripts/ad.py lint rascunho.txt --platform youtube      # descrição de vídeo: limite, hashtags e capítulos
 
 # 2) onde publicar (perfil em JSON; modelo em assets/profile.example.json)
 python scripts/ad.py where --profile perfil.json
 python scripts/ad.py where --type oss-library --goal adoption --geo BR --has public_repo,demo_no_signup --hours 4 --budget 0
+python scripts/ad.py where --type youtube-channel --goal audience --geo BR --has video_demo --hours 6 --budget 0
 
 # 3) títulos e ganchos com evidência
 python scripts/ad.py titles formulas --platform hn
@@ -194,8 +199,8 @@ A skill nasceu de um manual técnico de construção de posts para devs (2026). 
 injeção de prompts, auditoria de lacunas e revisão adversarial) e guardou só o que se sustenta.
 
 - Os números abaixo saem de `python scripts/ad.py kb stats` (e `tests/test_readme_counts.py` falha se este texto divergir dos dados).
-- **1.510 itens** verificados em `data/kb.json`, ligados a **868 fontes** (410 de nível A: documentação oficial,
-  código aberto e artigos revistos; 762 foram lidas por trechos e 106 na íntegra).
+- **1.555 itens** verificados em `data/kb.json`, ligados a **911 fontes** (449 de nível A: documentação oficial,
+  código aberto e artigos revistos; 805 foram lidas por trechos e 106 na íntegra).
 - **Cobertura total do manual de origem:** cada uma das 106 unidades substantivas e os 5 gráficos têm item na base
   (`data/coverage.json`; o `check_skill.py` falha se alguma ficar sem cobertura).
 - **Verificação adversarial independente:** 184 afirmações centrais (limites, políticas, correções, canais, expectativas,
@@ -206,7 +211,12 @@ injeção de prompts, auditoria de lacunas e revisão adversarial) e guardou só
 - **Catálogo de canais revisto:** os 33 canais originais foram auditados contra as fontes (ex.: o fórum do Cursor virou
   Grok Build em 30/11/2026; Lobsters e a lista awesome principal recusam texto feito por IA) e 37 canais entraram com
   regras lidas na fonte primária e trechos conferidos automaticamente na página.
-- **A pesquisa corrigiu o manual:** 46 afirmações corrigidas, 9 refutadas, 337 parcialmente confirmadas e 188 que **não
+- **YouTube e marca de empresa (05/12/2026):** pesquisa profunda com 5 ângulos e 26 fontes buscadas; 25 afirmações
+  centrais passaram por 3 verificadores independentes (21 confirmações e 4 refutações, deixadas fora da base, como o
+  antigo limite de 5 colaboradores por vídeo) e os demais itens citam trechos conferidos na página. Entraram 45 itens e
+  43 fontes, 39 delas oficiais ou revistas (Ajuda e blog do YouTube, Ajuda do LinkedIn, artigo da RecSys 2019);
+  "os limiares do YPP dobraram" e "Shorts com mais de 30 dias perdem alcance" ficaram como não verificados.
+- **A pesquisa corrigiu o manual:** 46 afirmações corrigidas, 9 refutadas, 337 parcialmente confirmadas e 190 que **não
   foi possível verificar** (marcadas como tal). Veja `python scripts/ad.py kb corrections`. Exemplos:
   - o **360Brew** é um modelo de pesquisa de jan/2025 (base Mixtral 8x22), não o feed de 2026, e o VP de Engenharia do
     LinkedIn respondeu em 14/04/2026 que ele não é usado no ranking (foi um teste encerrado);

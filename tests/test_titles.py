@@ -155,6 +155,18 @@ class TitlesScoringTests(unittest.TestCase):
         self.assertIn("title.limit", ids(li["findings"]))
         self.assertEqual(li["verdict"], "ajustar")  # dobra do LinkedIn é aviso, não erro
 
+    def test_youtube_title_limit_comes_from_the_linter(self):
+        ok = titles.score_one("pgcrate: migrar um schema de 40 tabelas em 3 minutos (demo)", "youtube")
+        self.assertEqual(ok["verdict"], "aprovado")
+        self.assertEqual(ok["length"]["max"], 100)
+        self.assertEqual(titles.score_one("a" * 100, "youtube")["verdict"], "aprovado")
+        long = titles.score_one("a" * 101, "youtube")
+        self.assertIn("limit.title", ids(long["findings"]))
+        self.assertEqual(long["verdict"], "reprovado")
+        for alias in ("yt", "youtube-shorts", "shorts", "youtube-promote"):
+            self.assertEqual(titles.resolve_platform(alias), "youtube", alias)
+        self.assertEqual(titles.resolve_platform("linkedin-thought-leader-ads"), "linkedin")
+
     def test_numbers_outside_the_fact_sheet_fail(self):
         ficha = "| F1 | p99 antes | 200 ms | README.md:42 |\n| F2 | p99 depois | 84 ms | bench.txt:7 |\n"
         ok = titles.score_one("Cortei o p99 de 200 ms para 84 ms", "linkedin", facts=ficha)

@@ -209,6 +209,15 @@ class BuildTeamTests(unittest.TestCase):
             self.assertIn(f'--profile "{prof.resolve().as_posix()}"', text)
             self.assertNotIn("--profile meu perfil.json", text)
 
+    def test_youtube_targets_use_the_youtube_linter_titles_and_personas(self):
+        targets = {t["label"]: t for t in agents.resolve_targets(["youtube", "youtube-shorts", "yt"])}
+        self.assertEqual(set(targets), {"youtube", "youtube-shorts"})  # 'yt' é apelido da rede, que aponta para o canal youtube
+        for label, target in targets.items():
+            self.assertEqual(target["lint_platform"], "youtube", label)
+            self.assertEqual(target["title_platform"], "youtube", label)
+            self.assertEqual(target["persona"], DATA["personas"][label], label)
+            self.assertEqual(target["ai_text"]["status"], "tolerada", label)
+
     def test_mastodon_titles_use_the_generic_profile(self):
         target = agents.resolve_targets(["mastodon-foss"])[0]
         self.assertEqual(target["title_platform"], "generic")

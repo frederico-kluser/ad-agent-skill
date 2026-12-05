@@ -1,0 +1,14 @@
+{
+  "name": "Ponte Software",
+  "one_liner": "Software house que constrói e mantém plataformas web para fintechs",
+  "type": "agency-consultancy",
+  "goals": ["awareness", "leads"],
+  "geo": "BR",
+  "lang": "pt-BR",
+  "hours_per_week": 5,
+  "budget_usd_month": 300,
+  "buyer": "CTO e head de produto de fintech",
+  "assets": { "case_studies": true, "portfolio": true, "client_reviews": true, "founder_photo": true, "landing_page": true, "video_demo": true },
+  "followers": { "linkedin": 2500 },
+  "constraints": []
+}

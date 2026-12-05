@@ -103,7 +103,7 @@ python scripts/ad.py kb show li.hashtags.0-2-regra-nao-verificada-q01a
 python scripts/ad.py kb stats                     # contagens que o README cita
 python scripts/ad.py limits linkedin              # limites e políticas, com evidência por valor
 python scripts/ad.py compliance --area lgpd       # CONAR/CDC, LGPD/ANPD, imagem, autoral, IA, GDPR, plataformas
-python scripts/ad.py blueprint --json             # os 7 moldes (show-hn, post-mortem, benchmark, case-cliente…)
+python scripts/ad.py blueprint --json             # os 8 moldes (show-hn, post-mortem, benchmark, case-cliente, video-youtube…)
 ```
 
 Toda resposta sai com **fonte, tipo, confiança e data**; item `nao-verificavel` diz exatamente por quê. `compliance`
@@ -114,6 +114,9 @@ não é aconselhamento jurídico.
 | Quero… | Comando |
 |---|---|
 | ver o que o leitor vê antes do "ver mais" | `ad.py fold post.txt` |
+| validar a descrição de um vídeo do YouTube (limite, hashtags, capítulos) | `ad.py lint descricao.txt --platform youtube --blueprint video-youtube` |
+| validar o título e a miniatura do vídeo | `ad.py titles score --text "…" --platform youtube` e `ad.py image-check miniatura.png --platform youtube` |
+| plano para um canal do YouTube técnico | `ad.py where --type youtube-channel --goal audience --has video_demo` |
 | checar os 10 pontos | `ad.py checklist` |
 | listar as regras do linter | `ad.py rules` |
 | ler em inglês | `ad.py lint post.txt --output-lang en` |
