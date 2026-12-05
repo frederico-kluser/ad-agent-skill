@@ -34,7 +34,8 @@ VERDICTS = {"confirmada", "parcial", "extensao", "corrigida", "refutada", "conte
 VOLATILITY = {"high", "medium", "low"}
 KB_REQUIRED = ("id", "title", "claim", "type", "confidence", "sources", "verified_on", "topic", "platform", "manual_lines", "manual_verdict", "q",
                "verification_level", "supersedes", "superseded_by")
-ASSET_KINDS = ("public_repo", "demo_no_signup", "landing_page", "video_demo", "benchmarks", "case_studies", "founder_photo", "screenshots", "newsletter")
+ASSET_KINDS = ("public_repo", "demo_no_signup", "landing_page", "video_demo", "benchmarks", "case_studies", "founder_photo", "screenshots", "newsletter",
+               "published_package", "portfolio", "client_reviews")
 ALT = "Gráfico de latência p99 antes e depois do índice, de 200 ms para 84 ms"
 
 
@@ -82,7 +83,7 @@ def walk(obj, path=()):
 
 class DataFilesTests(unittest.TestCase):
     def test_all_documented_files_exist(self):
-        esperados = {"assets", "benchmarks", "blueprints", "channels", "checklist", "coverage", "kb", "lexicon", "lint_config", "platforms", "sources"}
+        esperados = {"agents", "assets", "benchmarks", "blueprints", "channels", "checklist", "coverage", "kb", "lexicon", "lint_config", "platforms", "sources", "titles"}
         self.assertEqual(sorted(esperados - set(DATA_FILES)), [])
 
     def test_every_file_is_utf8_json_without_bom(self):
@@ -396,7 +397,7 @@ class KbSearchSupersessionTests(unittest.TestCase):
 
 
 class CrossReferenceTests(unittest.TestCase):
-    FILES = ("channels", "benchmarks", "blueprints", "platforms", "lexicon", "assets", "checklist")
+    FILES = ("channels", "benchmarks", "blueprints", "platforms", "lexicon", "assets", "checklist", "agents", "titles")
 
     def test_every_kb_reference_resolves(self):
         ids = kb_ids()

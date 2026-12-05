@@ -6,15 +6,17 @@
 ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)
 ![Dependencies: none](https://img.shields.io/badge/dependencies-none-brightgreen)
 
-**Consultor de divulgação para programadores, projetos open-source e empresas tech — com números verificados, não folclore.**
+**Consultor de divulgação e captação de clientes para programadores, projetos open-source e empresas tech — com números verificados, não folclore.**
 
-> **TL;DR (English):** an agent skill that helps developers and founders promote a project. It answers questions,
-> drafts and **lints** posts (LinkedIn, X, Hacker News/Show HN, Reddit, Threads, Bluesky), recommends **where to
-> publish** from a company profile (Brazilian channels included), explains **what to expect** from each campaign
-> without promising results, and coordinates the **image**: a non-photorealistic prompt (optional generation via
-> OpenRouter) or step-by-step capture of the product screenshot, terminal demo or the person's photo, plus file
-> checks (bytes, ratio, GPS, alt text). Pure Python stdlib. Every fact in `data/` carries a source, a type
-> (official / open-source / study / vendor estimate / heuristic), a confidence grade and a verification date.
+> **TL;DR (English):** an agent skill that helps developers promote their own projects and helps tech companies,
+> agencies and consultancies win clients. Every request runs as a **team of independent subagents plus separate
+> validators** (`ad.py agents`). It recommends **where to publish** among 70 channels (social networks, communities,
+> extension and package marketplaces, launch directories, events, B2B directories, ads; Brazilian channels included),
+> proposes **titles and hooks** scored against graded evidence (`ad.py titles`), drafts and **lints** posts (LinkedIn,
+> X, Hacker News/Show HN, Reddit, Threads, Bluesky), explains **what to expect** without promising results, and
+> coordinates the **image** (non-photorealistic prompt, real capture, alt text, GPS). Pure Python stdlib. Every fact in
+> `data/` carries a source, a type (official / open-source / study / vendor estimate / heuristic), a confidence grade
+> and a verification date.
 
 ## O que a skill faz
 
@@ -22,7 +24,10 @@
 |---|---|
 | "Escreve o post de lançamento do meu projeto" | rascunhos a partir de **fatos seus** (nunca inventa número), moldes verificados (Show HN, post-mortem, benchmark…) e validação por `lint` |
 | "Esse texto parece escrito por IA?" | achados com **evidência, grau de evidência e como corrigir**; sinais fracos só reprovam em **acúmulo**; resíduos objetivos (`Claro! Aqui está…`, `utm_source=chatgpt.com`, segredos) reprovam sempre |
-| "Onde publico minha empresa?" | ranking explicável de canais (GitHub, Show HN, LinkedIn, X, TabNews, r/selfhosted, Product Hunt, newsletters, anúncios…) a partir do **seu perfil**, com pré-requisitos, riscos e ordem de lançamento |
+| "Onde publico minha empresa?" | ranking explicável entre 70 canais (GitHub, Show HN, LinkedIn, X, TabNews, marketplaces de extensões e pacotes, diretórios de lançamento, CFPs e meetups, newsletters, anúncios…) a partir do **seu perfil**, com pré-requisitos, perguntas-portão para canais de nicho, riscos e ordem de lançamento |
+| "Como consigo clientes para minha consultoria/SaaS?" | canais de captação com regra oficial citada: página da empresa e de serviços no LinkedIn, Clutch, G2, Perfil da Empresa no Google, 99Freelas, Toptal, WhatsApp Business, palestras e meetups, anúncios só depois de medir o orgânico |
+| "Qual título eu uso? Isso é clickbait?" | `ad.py titles`: fórmulas por rede com a evidência de cada uma, pontuação com peso derivado do efeito medido × confiança, e reprovação de isca de clique, promessa ao leitor e número que não está na ficha de fatos |
+| qualquer pedido | um **time de subagentes** (`ad.py agents`): fatos → produção em paralelo → validadores independentes que não viram o raciocínio de quem escreveu, em até 3 rodadas |
 | "O que posso esperar dessa campanha?" | faixas pessimista/base/otimista **com a base de cada número**, funil, como medir (UTM, referrers do GitHub) e o que **não prometer** |
 | "Que imagem uso? Como pego o print/foto?" | árvore de decisão, **prompt não fotorrealista** por família de modelo, `.tape` do VHS, guia de captura, remoção de GPS, checagem de peso/proporção/alt |
 | "Qual é o limite de X no LinkedIn/Bluesky…?" | o valor, o **tipo** (oficial ou estimativa), a **confiança** e a **data** |
@@ -35,6 +40,9 @@ git clone https://github.com/frederico-kluser/ad-agent-skill.git
 cd ad-agent-skill
 python scripts/ad.py doctor                                    # diagnóstico (Python, dados, fontes, prazo de verificação)
 
+# 0) o time de subagentes do pedido (briefs, validadores, laço)
+python scripts/ad.py agents --task post --platform linkedin
+
 # 1) validar um texto
 python scripts/ad.py lint rascunho.txt --platform linkedin
 python scripts/ad.py fold rascunho.txt                         # o que aparece antes do "ver mais"
@@ -43,17 +51,21 @@ python scripts/ad.py fold rascunho.txt                         # o que aparece a
 python scripts/ad.py where --profile perfil.json
 python scripts/ad.py where --type oss-library --goal adoption --geo BR --has public_repo,demo_no_signup --hours 4 --budget 0
 
-# 3) o que esperar
+# 3) títulos e ganchos com evidência
+python scripts/ad.py titles formulas --platform hn
+python scripts/ad.py titles score --text "Cortei o p99 da nossa API de 200 ms para 84 ms sem cache" --platform linkedin
+
+# 4) o que esperar
 python scripts/ad.py expect --channel show-hn
 python scripts/ad.py expect --impressions 20000 --ctr 0.01 --signup-rate 0.05 --paid-rate 0.02
 
-# 4) imagem
+# 5) imagem
 python scripts/ad.py capture terminal-demo --commands 'git clone https://github.com/a/b; ./run --bench' --out demo.tape
 python scripts/ad.py image-prompt --type diagram --platform linkedin --title "Pool de conexões" --text "API" --text "PgBouncer" --text "Postgres"
 python scripts/ad.py image-check capa.png --platform linkedin --alt "Gráfico: p99 caiu de 200 ms para 84 ms"
 python scripts/ad.py strip-gps foto.jpg foto-limpa.jpg
 
-# 5) dúvidas e correções ao manual de origem
+# 6) dúvidas e correções ao manual de origem
 python scripts/ad.py limits bluesky
 python scripts/ad.py kb search "hashtags linkedin"
 python scripts/ad.py kb corrections
@@ -145,16 +157,23 @@ Depois de qualquer atualização, rode `python <raiz>/ad-agent-skill/scripts/ad.
 
 ## Como o agente usa a skill
 
-O agente conduz uma conversa: entende a empresa (tipo, objetivo, público, ativos, horas, orçamento, seguidores),
-recomenda canais, explica expectativas, escreve a partir dos fatos do usuário, valida com o linter até aprovar,
-resolve a imagem (captura real antes de IA) e fecha com um pacote: plano de canais, texto por rede com contagem,
-1º comentário, ativo visual validado, checklist de 10 pontos, expectativa com base, avisos de compliance e a lista
-do que **ficou não verificado**. O roteiro completo está em [SKILL.md](SKILL.md) e em `references/`.
+Todo pedido vira um **time de subagentes** montado por `ad.py agents`: um coletor de fatos, trabalhadores em paralelo
+(títulos, redação, visual, expectativa, compliance) e **validadores independentes** (`v-lint` roda as ferramentas,
+`v-fatos` confere cada afirmação na ficha, `v-cetico` lê como o público do canal, `v-regras` confere as regras oficiais).
+Quem escreve nunca valida o próprio texto, porque autocorreção sem retorno externo não melhora o resultado e juízes de
+LLM favorecem o próprio texto (evidência em `ad.py kb list --topic orquestracao`). O agente entende a empresa (tipo,
+objetivo, público, ativos, horas, orçamento, seguidores), recomenda canais, propõe títulos, escreve a partir dos fatos
+do usuário, valida até aprovar e fecha com um pacote: plano de canais, títulos com pontuação, texto por rede com
+contagem, 1º comentário, ativo visual validado, checklist de 10 pontos, expectativa com base, avisos de compliance,
+relatório de validação e a lista do que **ficou não verificado**. O roteiro completo está em [SKILL.md](SKILL.md) e em
+`references/`.
 
 ## Comandos
 
 | Comando | Faz |
 |---|---|
+| `agents` | monta o time de subagentes do pedido: briefs por estágio, validadores independentes, laço e entrega |
+| `titles formulas` / `titles score` | fórmulas de título por rede com evidência / pontua candidatos e reprova isca de clique |
 | `lint` | valida texto (post, título, comentário, thread, alt) por plataforma e molde (`--blueprint`) |
 | `fold` / `checklist` | dobra do "ver mais" / os 10 pontos pré-publicação com evidência |
 | `limits` | limites e políticas verificados por rede, com confiança por valor |
@@ -175,14 +194,19 @@ A skill nasceu de um manual técnico de construção de posts para devs (2026). 
 injeção de prompts, auditoria de lacunas e revisão adversarial) e guardou só o que se sustenta.
 
 - Os números abaixo saem de `python scripts/ad.py kb stats` (e `tests/test_readme_counts.py` falha se este texto divergir dos dados).
-- **1.338 itens** verificados em `data/kb.json`, ligados a **730 fontes** (278 de nível A: documentação oficial,
-  código aberto e artigos revistos; 641 foram lidas por trechos e 89 na íntegra).
+- **1.510 itens** verificados em `data/kb.json`, ligados a **868 fontes** (410 de nível A: documentação oficial,
+  código aberto e artigos revistos; 762 foram lidas por trechos e 106 na íntegra).
 - **Cobertura total do manual de origem:** cada uma das 106 unidades substantivas e os 5 gráficos têm item na base
   (`data/coverage.json`; o `check_skill.py` falha se alguma ficar sem cobertura).
 - **Verificação adversarial independente:** 184 afirmações centrais (limites, políticas, correções, canais, expectativas,
   conformidade) foram relidas na fonte primária por 3 ou mais verificadores cada: 495 confirmações, 77 parciais e 3 refutações,
   todas corrigidas na base (ex.: existe um Show HN do Excalidraw; o Bluesky aceita até 10 imagens por post desde jun/2026).
-- **A pesquisa corrigiu o manual:** 46 afirmações corrigidas, 9 refutadas, 337 parcialmente confirmadas e 182 que **não
+  Na revisão de canais de 05/12/2026, 25 afirmações sobre 10 canais passaram por 3 votos: 22 confirmações e 3 refutações
+  (preços pagos do Uneed, blog como fonte no daily.dev e uma suposta aposentadoria de tokens no VS Code Marketplace).
+- **Catálogo de canais revisto:** os 33 canais originais foram auditados contra as fontes (ex.: o fórum do Cursor virou
+  Grok Build em 30/11/2026; Lobsters e a lista awesome principal recusam texto feito por IA) e 37 canais entraram com
+  regras lidas na fonte primária e trechos conferidos automaticamente na página.
+- **A pesquisa corrigiu o manual:** 46 afirmações corrigidas, 9 refutadas, 337 parcialmente confirmadas e 188 que **não
   foi possível verificar** (marcadas como tal). Veja `python scripts/ad.py kb corrections`. Exemplos:
   - o **360Brew** é um modelo de pesquisa de jan/2025 (base Mixtral 8x22), não o feed de 2026, e o VP de Engenharia do
     LinkedIn respondeu em 14/04/2026 que ele não é usado no ranking (foi um teste encerrado);
@@ -193,9 +217,9 @@ injeção de prompts, auditoria de lacunas e revisão adversarial) e guardou só
   - o estudo da Flypost é **observacional, intra-criador** (não "controlado").
 - **Cada fato diz o que é:** `oficial`, `codigo-aberto`, `estudo-controlado`, `estudo-observacional`,
   `estimativa-de-fornecedor`, `opiniao`, `pratica` ou `inferencia`, com confiança (`alta` a `muito-baixa`),
-  `verified_on` (03/12/2026) e `volatility`. `python scripts/ad.py kb stale` lista o que venceu.
+  `verified_on` (03 a 05/12/2026) e `volatility`. `python scripts/ad.py kb stale` lista o que venceu.
 
-> **Limites honestos.** Esta é a v0.1 (SemVer pré-1.0): o que ainda falta (linter, imagens, planejador, pesquisa) está em [docs/DEBITO_TECNICO.md](docs/DEBITO_TECNICO.md). Regras de rede mudam (X Premium e Bluesky mudaram 4 vezes em 2026): reconfirme antes de publicar.
+> **Limites honestos.** Esta é a v0.1 (SemVer pré-1.0): o que ainda falta (linter, imagens, planejador, pesquisa) está em [docs/DEBITO_TECNICO.md](docs/DEBITO_TECNICO.md). Regras de rede mudam (só em 2026 o Bluesky mudou limites de mídia ao menos 3 vezes e o Cursor virou Grok Build): reconfirme antes de publicar.
 > Faixas de resultado de fornecedores e agências são estimativas, não benchmarks oficiais. O linter mede **forma**, não
 > verdade nem autoria. A conformidade legal é orientação, **não aconselhamento jurídico**.
 
@@ -212,8 +236,8 @@ injeção de prompts, auditoria de lacunas e revisão adversarial) e guardou só
 ```text
 SKILL.md              instruções para o agente (fluxo, princípios, afirmações a evitar)
 references/           consultoria, escrita e imagens (leia sob demanda)
-scripts/ad.py         CLI;  scripts/adlib/  motor (lint, planner, expect, imagens, OpenRouter, parsers)
-data/                 conhecimento verificado (kb, sources, platforms, lexicon, blueprints, channels, benchmarks, assets…)
+scripts/ad.py         CLI;  scripts/adlib/  motor (agents, titles, lint, planner, expect, imagens, OpenRouter, parsers)
+data/                 conhecimento verificado (kb, sources, platforms, lexicon, blueprints, channels, agents, titles, benchmarks…)
 assets/               perfil de exemplo
 tests/                testes offline;  scripts/check_skill.py  integridade do pacote e dos dados
 examples/             posts e perfis de exemplo

@@ -1,4 +1,4 @@
-"""CLI da ad-agent-skill: lint, fold, limits, kb, rules, where, expect, blueprint, image-prompt, capture, image-check, strip-gps, generate, doctor."""
+"""CLI da ad-agent-skill: agents, titles, lint, fold, limits, kb, rules, where, expect, blueprint, compliance, checklist, image-prompt, capture, image-check, strip-gps, generate, doctor."""
 
 from __future__ import annotations
 
@@ -622,6 +622,44 @@ def cmd_blueprint(a: argparse.Namespace) -> int:
     return planner.run_blueprint_cli(a)
 
 
+def cmd_agents(a: argparse.Namespace) -> int:
+    from . import agents
+
+    return agents.run_cli(a)
+
+
+TITLE_ACTIONS = ("formulas", "score")
+
+
+def cmd_titles(a: argparse.Namespace) -> int:
+    from . import titles
+
+    _choice(a.action, TITLE_ACTIONS, "ação de titles")
+    if a.action == "formulas":
+        emit(titles.formulas(a.platform), a.json, titles.render_formulas)
+        return 0
+    _choice(a.lang, LINT_LANGS, "lang")
+    if a.top is not None and a.top < 1:
+        raise AdError(f"--top inválido: {a.top}", hint="use um inteiro maior que zero, ex.: --top 3")
+    if a.text:
+        candidates = list(a.text)
+    else:
+        try:
+            candidates = read_input(a.file, None).splitlines()
+        except AdError as e:
+            if a.file not in (None, "-"):
+                raise
+            raise AdError("nenhum candidato recebido", hint="passe um arquivo com um título por linha "
+                          "(ad.py titles score candidatos.txt --platform hn), --text '...' ou '-' para ler do stdin") from e
+    facts = read_input(a.facts, None) if a.facts else None
+    r = titles.score_many(candidates, a.platform, a.lang, facts)
+    failed = any(x["verdict"] == "reprovado" for x in r["results"])
+    if a.top:
+        r["results"] = r["results"][: a.top]
+    emit(r, a.json, titles.render_score)
+    return 1 if failed else 0
+
+
 def cmd_image_prompt(a: argparse.Namespace) -> int:
     from . import imageprompt
 
@@ -705,10 +743,12 @@ def cmd_doctor(a: argparse.Namespace) -> int:
 
     v = sys.version_info
     add("Python >= 3.10", v >= (3, 10), f"{v.major}.{v.minor}.{v.micro}")
-    for name in ("platforms", "lexicon", "lint_config", "sources", "kb", "blueprints", "channels", "benchmarks", "assets", "checklist"):
+    for name in ("platforms", "lexicon", "lint_config", "sources", "kb", "blueprints", "channels", "benchmarks", "assets", "checklist",
+                 "agents", "titles"):
         try:
             data = kb.load(name)
-            n = len(data.get("items", data.get("sources", data.get("platforms", data.get("channels", data.get("blueprints", data.get("vocab", data)))))))
+            n = len(data.get("items", data.get("sources", data.get("platforms", data.get("channels", data.get("blueprints",
+                    data.get("roles", data.get("vocab", data))))))))
             add(f"data/{name}.json", True, f"{n} entradas")
         except AdError as e:
             add(f"data/{name}.json", False, e.message)
@@ -828,7 +868,7 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--lang", help="pt-BR|en")
     s.add_argument("--hours", help="horas por semana disponíveis (aceita 1.500, 1,5 e 1%%)")
     s.add_argument("--budget", help="orçamento mensal em US$ (0 = só orgânico; aceita 3.200 e 0,01)")
-    s.add_argument("--has", help="ativos disponíveis, separados por vírgula: public_repo,demo_no_signup,video_demo,benchmarks,case_studies,founder_photo,screenshots,landing_page")
+    s.add_argument("--has", help="ativos disponíveis, separados por vírgula: public_repo,demo_no_signup,video_demo,benchmarks,case_studies,founder_photo,screenshots,landing_page,newsletter,published_package,portfolio,client_reviews")
     s.add_argument("--followers", action="append", help="canal=N (ex.: linkedin=500) repetível")
     s.add_argument("--answer", action="append", help="responde uma pergunta de avoid_when: chave=sim|nao (repetível)")
     s.add_argument("--top", type=int, default=8, help="quantos canais detalhar (padrão 8)")
@@ -855,6 +895,26 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--platform", "-p")
     s.add_argument("--json", action="store_true")
     s.set_defaults(fn=cmd_blueprint)
+
+    s = sub.add_parser("agents", help="monta o time de subagentes do pedido: trabalhadores em paralelo + validadores independentes, com portões")
+    s.add_argument("--task", "-t", help="duvida|canais|post|campanha|titulos|revisao|imagem")
+    s.add_argument("--platform", "-p", action="append", help="rede do linter (linkedin, x, hn, reddit, threads, bluesky) ou id de canal (ex.: tabnews); repetível")
+    s.add_argument("--request", "--pedido", dest="request", help="resumo do pedido do usuário (entra em todos os briefs)")
+    s.add_argument("--profile", help="caminho do perfil JSON (entra nos briefs que usam o perfil)")
+    s.add_argument("--list", action="store_true", help="lista as tarefas e os papéis")
+    s.add_argument("--json", action="store_true")
+    s.set_defaults(fn=cmd_agents)
+
+    s = sub.add_parser("titles", help="títulos e ganchos: fórmulas por rede com evidência (formulas) e pontuação de candidatos que reprova isca de clique (score)")
+    s.add_argument("action", help="formulas | score")
+    s.add_argument("file", nargs="?", help="score: arquivo com um candidato por linha ('-' lê do stdin)")
+    s.add_argument("--text", action="append", help="score: candidato direto (repetível)")
+    s.add_argument("--platform", "-p", help="hn, reddit, linkedin, x, threads, bluesky, tabnews, product-hunt, blog, youtube, generic (ou o id do canal)")
+    s.add_argument("--lang", default="auto", help="auto|pt|en")
+    s.add_argument("--facts", help="score: ficha de fatos; número do título fora dela reprova o candidato")
+    s.add_argument("--top", type=int, help="score: mostra só os N melhores (o código de saída considera todos)")
+    s.add_argument("--json", action="store_true")
+    s.set_defaults(fn=cmd_titles)
 
     s = sub.add_parser("image-prompt", help="monta o prompt de geração de imagem (não fotorrealista) + especificações + alt text")
     s.add_argument("--type", "-t", required=True, help="diagram|code-card|cover|carousel-slide|stat-card")

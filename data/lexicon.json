@@ -1,6 +1,6 @@
 {
  "version": 1,
- "verified_on": "2026-12-03",
+ "verified_on": "2026-12-05",
  "note": "Regex em texto minúsculo e SEM acentos (o motor dobra o texto 1:1). Categorias e pesos vêm do manual + pesquisa; ajuste com cuidado e rode os testes.",
  "patterns": [
   {
@@ -1693,7 +1693,7 @@
    "id": "bait.tag",
    "lang": "pt",
    "severity": "warn",
-   "regex": "marque\\s+(?:um|uma|alguem|seu|sua)\\b",
+   "regex": "marque\\s+(?:(?:um|uma|seu|sua|seus|suas)\\s+(?:amig[oa]s?|colegas?|parceir[oa]s?|devs?|chefe|time)\\b|alguem\\b|quem\\b)",
    "msg": "Pedido de marcação ('marque alguém'): isca de engajamento que a audiência técnica rejeita.",
    "fix": "Entregue valor; deixe a marcação acontecer sozinha.",
    "msg_en": "Request to tag someone ('tag a friend'): engagement bait that technical audiences reject.",
@@ -1703,7 +1703,7 @@
    "id": "bait.tag.en",
    "lang": "en",
    "severity": "warn",
-   "regex": "tag\\s+(?:a|someone|your|that)\\s+\\w+",
+   "regex": "tag\\s+(?:(?:a|your|that)\\s+(?:friends?|colleagues?|co-?workers?|teammates?|team|devs?|developers?|person|people|buddy|mate)\\b|someone\\b|somebody\\b)",
    "msg": "Request to tag someone: engagement bait that technical audiences reject.",
    "fix": "Deliver value; let sharing happen on its own."
   },
@@ -1861,10 +1861,26 @@
   "LINUX",
   "POSIX",
   "OPENAI",
-  "GITHUB"
+  "GITHUB",
+  "README",
+  "CHANGELOG",
+  "LICENSE",
+  "FIXME",
+  "NGINX",
+  "OWASP",
+  "NVIDIA",
+  "HIPAA",
+  "FAANG",
+  "COBOL",
+  "FORTRAN",
+  "WHATWG",
+  "SOLID",
+  "SQLITE",
+  "MYSQL",
+  "GRAPHQL"
  ],
  "first_person": {
-  "pt": "\\b(?:eu|nós|nosso|nossa|nossos|nossas|meu|minha|meus|minhas|comigo|fiz|fizemos|perdi|descobri|aprendi|decidi|percebi|construí|abri|medi|reduzi|escrevi|desenvolvi|tentei|usei|[a-zà-ú]{3,}(?:ei|amos|emos|imos))\\b",
+  "pt": "\\b(?:eu|nós|nosso|nossa|nossos|nossas|meu|minha|meus|minhas|comigo|sou|estou|tenho|vou|fui|posso|quero|somos|temos|vamos|fomos|éramos|fiz|fizemos|perdi|descobri|aprendi|decidi|percebi|construí|abri|medi|reduzi|escrevi|desenvolvi|tentei|usei|[a-zà-ú]{3,}(?:ei|amos)|(?!extremos\\b|supremos\\b)(?:(?![áéíóúâêô])[a-zà-ú]){3,}(?:emos|imos)|[a-zà-ú]+(?:ssemos|ímos))\\b",
   "en": "\\b(?:i|we|my|our|me|us|i'm|i've|we've|i'd|we'd|i'll|we'll|we're|mine|ours)\\b"
  },
  "second_person_prescriptive": {

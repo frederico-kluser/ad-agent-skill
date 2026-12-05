@@ -23,9 +23,9 @@ REQUIRED = (
     "scripts/ad.py", "scripts/install.py", "scripts/check_skill.py",
     "scripts/adlib/cli.py", "scripts/adlib/lint.py", "scripts/adlib/textutil.py", "scripts/adlib/kb.py", "scripts/adlib/planner.py",
     "scripts/adlib/expect.py", "scripts/adlib/imageprompt.py", "scripts/adlib/imagecheck.py", "scripts/adlib/imageparse.py",
-    "scripts/adlib/mediaparse.py", "scripts/adlib/imagestrip.py", "scripts/adlib/openrouter.py",
+    "scripts/adlib/mediaparse.py", "scripts/adlib/imagestrip.py", "scripts/adlib/openrouter.py", "scripts/adlib/agents.py", "scripts/adlib/titles.py",
     "data/platforms.json", "data/lexicon.json", "data/lint_config.json", "data/kb.json", "data/sources.json", "data/coverage.json",
-    "data/blueprints.json", "data/channels.json", "data/benchmarks.json", "data/assets.json", "data/checklist.json",
+    "data/blueprints.json", "data/channels.json", "data/benchmarks.json", "data/assets.json", "data/checklist.json", "data/agents.json", "data/titles.json",
     "assets/profile.example.json",
 )
 ALLOWED_FRONTMATTER = {"name", "description", "license", "compatibility"}
@@ -175,6 +175,8 @@ def check_data(root: Path, errors: list[str]) -> None:
         chan = load("channels")
         bench = load("benchmarks")
         bps = load("blueprints")["blueprints"]
+        agents = load("agents")
+        titles = load("titles")
     except (OSError, ValueError, KeyError) as exc:
         errors.append(f"dados ilegíveis: {exc}")
         return
@@ -251,7 +253,7 @@ def check_data(root: Path, errors: list[str]) -> None:
     for slug in set(re.findall(r'"([a-z0-9][a-z0-9-]{4,})"', "".join(re.findall(r"src=\[([^\]]*)\]", lint_src)))):
         if slug not in sources:
             errors.append(f"lint.py cita fonte inexistente: {slug}")
-    for blob_name, blob in (("lexicon", lex), ("blueprints", bps), ("channels", chan), ("benchmarks", bench)):
+    for blob_name, blob in (("lexicon", lex), ("blueprints", bps), ("channels", chan), ("benchmarks", bench), ("agents", agents), ("titles", titles)):
         text = json.dumps(blob)
         for ref in set(re.findall(r'"kb": \[([^\]]*)\]', text)):
             for kid in re.findall(r'"([^"]+)"', ref):

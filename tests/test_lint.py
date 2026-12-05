@@ -188,6 +188,30 @@ class PlatformScopeTests(unittest.TestCase):
         self.assertIn("hook.question", ids(lint.lint_text(pt, platform="linkedin"), "warn"))
         self.assertIn("hook.question", ids(lint.lint_text(en, platform="linkedin"), "warn"))
 
+    def test_first_person_ignores_adjectives_and_sees_short_verbs(self):
+        # 'próximos'/'últimos' terminam em -imos sem serem 1ª pessoa; 'sou', 'tenho' e 'pudéssemos' são
+        base = self.NO_NUMBER + " Os próximos passos e os últimos ajustes ficam para a revisão."
+        self.assertIn("voice.first_person", ids(lint.lint_text(base, platform="linkedin")))
+        for extra in ("Sou o mantenedor do projeto.", "Tenho dúvidas sobre o resultado.", "Talvez pudéssemos medir de novo.",
+                      "Construímos o índice em uma tarde."):
+            with self.subTest(extra=extra):
+                self.assertNotIn("voice.first_person", ids(lint.lint_text(base + " " + extra, platform="linkedin")))
+
+    def test_tag_bait_needs_a_person_not_a_git_tag(self):
+        # regra por idioma: a frase em inglês vai num post em inglês, a em português num post em português
+        for base, text in ((GOOD_EN, "Next step: tag your Docker images with git SHAs and tag a release from CI."),
+                           (GOOD_PT, "Marque seu calendário: meetup de Rust em março, com transmissão aberta e gravação.")):
+            with self.subTest(text=text):
+                self.assertNotIn("cta.engagement_bait", ids(lint.lint_text(base + "\n\n" + text, platform="linkedin")))
+        for base, text in ((GOOD_PT, "Marque um amigo que precisa disso."), (GOOD_EN, "Tag a friend who needs this."),
+                           (GOOD_PT, "Marque alguém do seu time.")):
+            with self.subTest(text=text):
+                self.assertIn("cta.engagement_bait", ids(lint.lint_text(base + "\n\n" + text, platform="linkedin")))
+
+    def test_common_tech_acronyms_are_not_shouting(self):
+        r = lint.lint_text("Show HN: NGINX and OWASP checks for your README", platform="hn", kind="title")
+        self.assertFalse([f for f in r["findings"] if f["id"] == "hn.title" and "MAIÚSCULAS" in f["message"]], r["findings"])
+
     def test_linkedin_only_rules_do_not_fire_on_other_platforms(self):
         for plat in ("bluesky", "threads", "hn", "reddit"):
             with self.subTest(platform=plat):

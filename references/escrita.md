@@ -4,15 +4,35 @@ Protocolo para escrever (ou revisar) texto de divulgação em PT-BR ou EN **sem*
 
 ## 1. Protocolo
 
-1. **Fatos primeiro.** Peça: o que foi feito, para quem, a dor vivida, o número medido (antes/depois, com unidade e condições), a decisão e o trade-off, a limitação que ainda existe, a licença e o link. Sem número real? `[PREENCHER: número real]`.
-2. **Molde.** `ad.py blueprint <nome>` (`show-hn`, `post-mortem`, `workflow-in-public`, `benchmark`, `saveable`, `humor`). Cada molde traz estrutura, o que fazer/evitar, **exemplos reais verificados** e **ressalvas de evidência**.
-3. **Rascunho.** Duas versões por rede: enxuta (gancho + prova + convite) e detalhada. Escreva na 1ª pessoa, com verbos diretos.
-4. **Lint.** `ad.py lint rascunho.txt --platform <rede> [--blueprint <nome>]`. Corrija o que o achado pede; rode de novo até `aprovado` (ou `ajustar` justificado).
-5. **Revisão humana.** O usuário confere números, nomes e limitações. Avise o que ele **precisa** verificar.
+1. **Fatos primeiro.** Monte `ficha-de-fatos.md` (id F1, F2…, valor com unidade, condições e origem): o que foi feito, para quem, a dor vivida, o número medido (antes/depois), a decisão e o trade-off, a limitação que ainda existe, a licença e o link. Sem número real? `[PREENCHER: número real]`.
+2. **Título e gancho.** `ad.py titles formulas --platform <rede>` mostra as regras do canal, as fórmulas e a evidência. Escreva de 5 a 10 candidatos **só com fatos da ficha** e rode `ad.py titles score candidatos.txt --platform <rede> --facts ficha-de-fatos.md`; fique com os 3 melhores (seção 2).
+3. **Molde.** `ad.py blueprint <nome>` (`show-hn`, `post-mortem`, `workflow-in-public`, `benchmark`, `saveable`, `humor`, `case-cliente`). Cada molde traz estrutura, o que fazer/evitar, **exemplos reais verificados** e **ressalvas de evidência**.
+4. **Rascunho.** Siga a política de IA do canal (coluna "IA no texto" do `where`): **tolerada** = duas versões (enxuta e detalhada); **não verificada** = rascunho marcado para o autor reescrever; **proibida** = só roteiro de perguntas e revisão. Escreva na 1ª pessoa, com verbos diretos.
+5. **Lint.** `ad.py lint rascunho.txt --platform <rede> [--blueprint <nome>]`. Corrija o que o achado pede; rode de novo até `aprovado` (ou `ajustar` justificado).
+6. **Validação independente.** Os validadores do time (`ad.py agents`) não escreveram o texto: `v-lint` roda as ferramentas, `v-fatos` confere cada afirmação na ficha, `v-cetico` lê como o público do canal e `v-regras` confere as regras oficiais. No máximo 3 rodadas; o que sobrar vai para o relatório de validação.
+7. **Revisão humana.** O usuário confere números, nomes e limitações. Avise o que ele **precisa** verificar.
 
 > O linter mede **forma** (limites, dobra, padrões catalogados, resíduos de chatbot, segredos). A veracidade e a voz são do autor. Não "humanize" por substituição de palavras: troque vagueza por detalhe verificável.
 
-## 2. Anatomia por rede
+## 2. Títulos e ganchos: o que a evidência sustenta
+
+A evidência mais forte sobre títulos vem de testes A/B randomizados de manchetes de notícia em inglês (Upworthy 2013–15, Chartbeat 2015–20, Washington Post 2021–22) e de experimentos sobre clickbait. Não há estudo verificado de títulos no HN, LinkedIn, X, YouTube, Product Hunt, assunto de e-mail nem em português: nessas redes valem antes as regras oficiais e os estudos observacionais da própria rede (`ad.py titles formulas --platform <rede>`).
+
+| Faça | Evidência | Força |
+|---|---|---|
+| Escreva de 5 a 10 variantes e deixe validadores (ou um teste real) escolherem | Nem modelos com todos os traços do texto acertaram a manchete vencedora em mais de 54–61% dos pares (acaso = 50%); repetir o mesmo teste repetiu a vencedora em só 74% dos de 2 variantes | testes A/B, alta (`title.ab.weakly-predictable`) |
+| Diga o que foi feito ou medido, sem clickbait | Clickbait não rendeu mais cliques que a manchete simples (56% vs 37–52% de intenção de "ler mais") e derrubou credibilidade e compartilhamento, mais ainda em conteúdo verdadeiro | experimentos e um estudo observacional, moderada a alta (`title.clickbait.no-click-gain`, `title.clickbait.credibility-penalty`) |
+| Prefira "eu" a "nós" em manchete; em conta de empresa, a voz de uma pessoa ou o nome do produto | "Eu" aumentou a chance de vencer o teste (β=+0,24); "nós" reduziu (β=−0,15); "você" sem efeito confiável | um registered report, moderada (`title.ab.pronoun-i-beats-we`) |
+| Use palavras comuns e deixe o limite da rede decidir o comprimento | Simplicidade ajudou pouco (r=0,02–0,06); comprimento sem direção consistente | testes A/B, moderada (`title.ab.plain-words-length-no-rule`) |
+| No LinkedIn, abra na 1ª pessoa e com o número medido; não abra com pergunta nem com "você precisa…" | +19% (1ª pessoa), ≈+8% (número), −17% (pergunta) e −10% ("você/seu") em reações, contra os outros posts do mesmo criador | observacional (Flypost), moderada |
+| No Reddit, use o vocabulário do subreddit e nunca reaproveite um título | O título pesa menos que conteúdo, comunidade e horário; vocabulário da comunidade em dose intermediária foi melhor; repetir a redação previu resultado pior | observacional, moderada (`rd.title.community-vocabulary`) |
+| No HN, `Show HN: Nome – o que faz`, título original, sem número gratuito nem elogio | Diretrizes oficiais; títulos reais ancorados numa categoria conhecida | oficial, alta (`hn.title.*`, `hn.show.*`) |
+
+**Não use:** "lacuna de curiosidade dá +4,4%", "pergunta dá −3,3%", "número dá +2,1%" (rascunho de 2021 que os autores pediram para não citar: `title.refuted.banerjee-urminsky-draft`); "cada palavra positiva custa 1%" (não resistiu a outro dicionário nem à reanálise do mesmo arquivo); "título curto dá mais clique". Palavra negativa rende ≈+0,03 p.p. por palavra: cite o problema só quando ele for verdade.
+
+**Como ler a pontuação:** `titles score` soma à base os sinais detectados, com peso = efeito medido na fonte × confiança; ela só ordena candidatos do mesmo pedido, nunca prevê cliques. Erro (isca de clique, promessa ao leitor, limite da rede, número fora da ficha) reprova; aviso pede ajuste. Sinal com confiança muito baixa (pergunta e "deveria" em manchete) só desempata.
+
+## 3. Anatomia por rede
 
 | Rede | O que escrever | Evite |
 |---|---|---|
@@ -23,7 +43,7 @@ Protocolo para escrever (ou revisar) texto de divulgação em PT-BR ou EN **sem*
 | **Hacker News** | Título `Show HN: Nome – o que faz (detalhe técnico)` sem MAIÚSCULAS/`!`/elogio; 1º comentário do autor em prosa: o que é, a dor, uma decisão e o trade-off, limitações, licença, convite técnico | Texto gerado ou editado por IA (proibido), pedir votos, landing page/cadastro como destino |
 | **Reddit** | Leia as regras do **subreddit**; título ≤300; declare afiliação quando for seu projeto; entregue valor técnico | Autopromoção sem ler as regras; r/brdev não aceita divulgar produto |
 
-## 3. Voz (PT-BR)
+## 4. Voz (PT-BR)
 
 - **Primeira pessoa** e verbos concretos ("cortei", "medi", "descobri", "perdi duas semanas"). Escreva por quem constrói, não em voz institucional.
 - **Detalhe de primeira mão**: erro real, p99, custo, versão, trecho de código, limitação. Posts com detalhes concretos e história pessoal tiveram mais reações (Flypost, observacional); modelos conseguem simular marcas de autenticidade, então valorize o que é **verificável**.
@@ -31,7 +51,7 @@ Protocolo para escrever (ou revisar) texto de divulgação em PT-BR ou EN **sem*
 - **Corte** ~30% das palavras supérfluas (regra de bolso). Fecho: o último fato concreto, ou **uma** pergunta técnica específica sobre um trade-off real. Evite "O que você acha?".
 - **Fatos antes de adjetivos**: "p99 de 200 ms para 84 ms" vence "robusto e escalável".
 
-## 4. Antes e depois
+## 5. Antes e depois
 
 **Antes (reprovado: acúmulo de sinais de IA):**
 
@@ -51,7 +71,7 @@ Protocolo para escrever (ou revisar) texto de divulgação em PT-BR ou EN **sem*
 
 O "depois" não passa no linter por truque: tem número, erro real, decisão, limitação e nenhum padrão de enchimento.
 
-## 5. Corrigir cada achado do lint
+## 6. Corrigir cada achado do lint
 
 | Achado | O que fazer |
 |---|---|
@@ -69,10 +89,10 @@ O "depois" não passa no linter por truque: tem número, erro real, decisão, li
 | `secrets.leak` / `privacy.pii` | Remova, e **revogue** a credencial se ela já saiu da máquina; confirme que dados pessoais são públicos e consentidos (LGPD) |
 | `alt.*` | Fato principal primeiro; sem "imagem de"; transcreva código/texto da captura; respeite o limite da rede |
 
-## 6. Hacker News: texto do autor
+## 7. Hacker News: texto do autor
 
 As diretrizes oficiais pedem: "Please don't put generated text in HN posts. Write your text yourself" e, nos comentários, "Don't post generated text or AI-edited text". Então:
 
-- Entregue **roteiro de perguntas** (o que é, qual dor, qual decisão/trade-off, quais limitações, licença, como rodar) e **revise** o texto que o autor escrever; não escreva o título nem o 1º comentário por ele.
+- Entregue **roteiro de perguntas** (o que é, qual dor, qual decisão/trade-off, quais limitações, licença, como rodar) e **revise** o texto que o autor escrever; não escreva o título nem o 1º comentário por ele. Para o título, mostre `ad.py titles formulas --platform hn` e pontue os candidatos que ele escrever (`ad.py titles score`).
 - `ad.py lint --kind title --platform hn` e `--blueprint show-hn` checam a forma.
 - Show HN precisa de algo que se possa experimentar, de preferência sem cadastro; atualização pequena não conta; não peça votos nem a amigos.

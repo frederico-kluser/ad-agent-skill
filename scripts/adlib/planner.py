@@ -16,7 +16,8 @@ from . import kb
 from . import textutil as tu
 from .errors import AdError
 
-KNOWN_ASSETS = ("public_repo", "demo_no_signup", "landing_page", "video_demo", "benchmarks", "case_studies", "founder_photo", "screenshots", "newsletter")
+KNOWN_ASSETS = ("public_repo", "demo_no_signup", "landing_page", "video_demo", "benchmarks", "case_studies", "founder_photo", "screenshots", "newsletter",
+                "published_package", "portfolio", "client_reviews")
 
 # canais que entram no plano; os demais tiers são "evitar" e "ainda-nao"
 PLAN_TIERS = ("principal", "secundario", "opcional")
@@ -338,12 +339,34 @@ def _paid_exclusion(c: dict, prof: dict) -> str | None:
     return None
 
 
+GATED_SHOWN = 5  # perguntas de nicho exibidas no texto; o JSON traz todas
+
+
+def _gate(c: dict, prof: dict) -> dict | None:
+    """Pergunta-portão sem resposta: o canal só serve a um tipo de produto (extensão de editor, servidor MCP, projeto Rust…).
+
+    Sem a resposta, o canal fica fora do ranking (com a pergunta), em vez de ser recomendado a quem não se encaixa."""
+    for ask in c.get("ask", []):
+        if ask.get("gate") and ask["key"] not in prof["answers"]:
+            answer = "não" if ask.get("avoid_if") else "sim"
+            return {"key": ask["key"], "question": ask["question"], "answer": answer}
+    return None
+
+
 def _exclusion_reason(c: dict, prof: dict) -> str | None:
     """Motivo para o canal ficar fora do ranking (None = entra)."""
     if "no_english" in prof["constraints"] and c.get("languages") == ["en"]:
         return "canal só em inglês e a restrição 'no_english' foi marcada"
+    if (prof["geo"] and prof["geo"] != "BR" and not prof["lang"].lower().startswith("pt")
+            and c.get("geo") == ["BR"] and c.get("languages") == ["pt"]):
+        return "canal brasileiro, em português; o perfil é de público fora do Brasil e texto em outro idioma"
     if c.get("paid"):
-        return _paid_exclusion(c, prof)
+        why = _paid_exclusion(c, prof)
+        if why:
+            return why
+    gate = _gate(c, prof)
+    if gate:
+        return f"só vale se a resposta for '{gate['answer']}': {gate['question']} (--answer {gate['key']}={gate['answer']})"
     return None
 
 
@@ -396,7 +419,13 @@ def recommend(prof: dict) -> dict:
     for cid, c in sorted(ch["channels"].items()):
         why = _exclusion_reason(c, prof)
         if why:
-            excluded.append({"id": cid, "name": c["name"], "reason": why})
+            entry = {"id": cid, "name": c["name"], "reason": why}
+            gate = _gate(c, prof) if why.startswith("só vale se") else None
+            if gate:
+                entry["gate"] = gate
+                # adequação se a resposta for a esperada: só serve para ordenar as perguntas (não entra no ranking)
+                entry["score_if_yes"] = max(0, min(100, round(100 * score_channel(cid, c, prof, sc)["raw"] / max_raw)))
+            excluded.append(entry)
             continue
         s = score_channel(cid, c, prof, sc)
         score = max(0, min(100, round(100 * s["raw"] / max_raw)))
@@ -567,8 +596,10 @@ def render(r: dict) -> str:
             status = {"proibida": "proibida", "tolerada": "tolerada", "nao-verificada": "não verificada"}.get(ai["status"], ai["status"])
             detail = ai.get("kb") or ai.get("note") or ""
             L.append(f"    IA no texto: {status}" + (f" ({detail})" if detail else ""))
-            if ai["status"] in ("proibida", "nao-verificada"):
+            if ai["status"] == "proibida":
                 L.append("      → o agente entrega roteiro e revisão, não o texto pronto")
+            elif ai["status"] == "nao-verificada":
+                L.append("      → o agente entrega rascunho marcado como rascunho, para o autor reescrever com a própria voz")
         if x["missing"]:
             L.append(f"    Antes de publicar, falta: {'; '.join(x['missing'])}")
         L.append("")
@@ -598,8 +629,25 @@ def render(r: dict) -> str:
     if r["avoid"]:
         L.append("NÃO PRIORIZE: " + "; ".join(f"{a['name']}" + (f" ({a['why'][0]})" if a.get("why") else "") for a in r["avoid"]))
         L.append("")
-    if r["excluded"]:
-        L.append("Excluídos pelo perfil: " + "; ".join(f"{e['name']} ({e['reason']})" for e in r["excluded"]))
+    plain = [e for e in r["excluded"] if not e.get("gate")]
+    gated = [e for e in r["excluded"] if e.get("gate")]
+    if plain:
+        por_motivo: dict[str, list[str]] = {}
+        for e in plain:
+            por_motivo.setdefault(e["reason"], []).append(e["name"])
+        L.append("Excluídos pelo perfil: " + "; ".join(f"{', '.join(nomes)} ({motivo})" for motivo, nomes in por_motivo.items()))
+        L.append("")
+    if gated:
+        L.append("DEPENDEM DE UMA RESPOSTA (canais de nicho; responda com --answer e rode de novo):")
+        por_pergunta: dict[str, list[dict]] = {}
+        for e in sorted(gated, key=lambda e: (-e.get("score_if_yes", 0), e["id"])):
+            por_pergunta.setdefault(e["gate"]["key"], []).append(e)
+        limite = GATED_SHOWN if not r.get("top") or r["top"] < 99 else len(por_pergunta)
+        for key, es in list(por_pergunta.items())[:limite]:
+            g = es[0]["gate"]
+            L.append(f"  ? {g['question']} → {', '.join(e['name'] for e in es)} (--answer {key}={g['answer']})")
+        if len(por_pergunta) > limite:
+            L.append(f"  (+{len(por_pergunta) - limite} pergunta(s) de nicho: ad.py where ... --json, campo excluded[].gate)")
         L.append("")
     if r["questions"]:
         L.append("PERGUNTAS PARA REFINAR:")

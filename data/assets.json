@@ -1,6 +1,6 @@
 {
  "version": 1,
- "verified_on": "2026-12-03",
+ "verified_on": "2026-12-05",
  "default_model": "google/gemini-3.1-flash-image",
  "default_resolution": "1K",
  "platform_ratios": {
